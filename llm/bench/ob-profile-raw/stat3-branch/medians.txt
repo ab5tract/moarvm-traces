@@ -1,0 +1,49 @@
+median per prefix and case
+prefix	case	seconds	cycles:u	bp_l1_btb_correct:u	bp_l2_btb_correct:u	bp_de_redirect:u	ex_ret_brn_tkn:u	ex_ret_brn_misp:u
+vf-c-base	none	0.0000	517293147	153090039	6927235	353928	84907147	3395467
+ob-c	none	0.0000	487788107	149371647	6538171	383119	84480584	3357533
+prof-c-before	none	0.0000	468333548	148219127	7030546	358363	84529295	3388236
+prof-c-after	none	0.0000	474532006	153809509	6941117	356433	85159602	3356752
+vf-c-base	int.push10m	0.5786	3007460655	666519101	6189064	379408	566820344	3501168
+ob-c	int.push10m	0.5771	2987690413	708856441	6490108	394860	616575190	3576924
+prof-c-before	int.push10m	0.5754	2972263637	679899758	7300960	428096	575187942	3394693
+prof-c-after	int.push10m	0.5761	3002120385	710369390	6170591	365148	604447294	3497822
+vf-c-base	obj.push10m	0.5945	3079246984	718661254	6515684	360891	621018241	3518634
+ob-c	obj.push10m	0.6022	3117316861	727129717	6864237	413157	634371332	3453032
+prof-c-before	obj.push10m	0.6080	3071946840	708472093	6773385	402111	614688522	3351245
+prof-c-after	obj.push10m	0.5978	3053751589	740965280	6885382	405083	646339565	3609156
+vf-c-base	int.pushpop8	0.8444	4419174342	2271423628	6839350	343325	2186882842	3361849
+ob-c	int.pushpop8	0.8714	4532894720	2446194286	6744590	401267	2358793480	3610611
+prof-c-before	int.pushpop8	0.8287	4328116602	2298748584	6692440	374576	2186211814	3345168
+prof-c-after	int.pushpop8	0.8885	4608166393	2470131303	6807974	365206	2352865195	3415438
+vf-c-base	obj.pushpop8	0.8593	4464556905	2345590724	6452973	353511	2271438733	3573320
+ob-c	obj.pushpop8	0.8790	4571988451	2494294031	6764907	389123	2350782610	3377860
+prof-c-before	obj.pushpop8	0.8547	4444785081	2415499027	6717271	408605	2274182533	3518239
+prof-c-after	obj.pushpop8	0.8673	4474862278	2492242481	7048725	369215	2342825392	3581082
+
+less start-up (the none case), and after/before
+pair	case	seconds	cycles:u	bp_l1_btb_correct:u	bp_l2_btb_correct:u	bp_de_redirect:u	ex_ret_brn_tkn:u	ex_ret_brn_misp:u
+ob-c/vf-c-base	int.push10m	-0.26%	+0.39%	+8.97%	-93.49%	-53.92%	+10.41%	+107.56%
+  per round or push, vf-c-base	int.push10m	-	83.01	17.11	-0.02	0.00	16.06	0.00
+  per round or push, ob-c	int.push10m	-	83.33	18.65	-0.00	0.00	17.74	0.01
+prof-c-after/prof-c-before	int.push10m	+0.12%	+0.94%	+4.68%	-384.94%	-87.50%	+5.83%	+2084.76%
+  per round or push, prof-c-before	int.push10m	-	83.46	17.72	0.01	0.00	16.36	0.00
+  per round or push, prof-c-after	int.push10m	-	84.25	18.55	-0.03	0.00	17.31	0.00
+ob-c/vf-c-base	obj.push10m	+1.30%	+2.64%	+2.15%	-179.23%	+331.39%	+2.57%	-22.46%
+  per round or push, vf-c-base	obj.push10m	-	85.40	18.85	-0.01	0.00	17.87	0.00
+  per round or push, ob-c	obj.push10m	-	87.65	19.26	0.01	0.00	18.33	0.00
+prof-c-after/prof-c-before	obj.push10m	-1.68%	-0.94%	+4.80%	-78.33%	+11.21%	+5.85%	-782.34%
+  per round or push, prof-c-before	obj.push10m	-	86.79	18.68	-0.01	0.00	17.67	-0.00
+  per round or push, prof-c-after	obj.push10m	-	85.97	19.57	-0.00	0.00	18.71	0.01
+ob-c/vf-c-base	int.pushpop8	+3.20%	+3.67%	+8.43%	-334.87%	-271.16%	+8.20%	-852.81%
+  per round or push, vf-c-base	int.pushpop8	-	390.19	211.83	-0.01	-0.00	210.20	-0.00
+  per round or push, ob-c	int.pushpop8	-	404.51	229.68	0.02	0.00	227.43	0.03
+prof-c-after/prof-c-before	int.pushpop8	+7.22%	+7.09%	+7.71%	-60.62%	-45.89%	+7.90%	-236.26%
+  per round or push, prof-c-before	int.pushpop8	-	385.98	215.05	-0.03	0.00	210.17	-0.00
+  per round or push, prof-c-after	int.pushpop8	-	413.36	231.63	-0.01	0.00	226.77	0.01
+ob-c/vf-c-base	obj.pushpop8	+2.29%	+3.47%	+6.95%	-147.81%	-1539.81%	+3.65%	-88.57%
+  per round or push, vf-c-base	obj.pushpop8	-	394.73	219.25	-0.05	-0.00	218.65	0.02
+  per round or push, ob-c	obj.pushpop8	-	408.42	234.49	0.02	0.00	226.63	0.00
+prof-c-after/prof-c-before	obj.pushpop8	+1.47%	+0.60%	+3.14%	-134.35%	-74.56%	+3.11%	+72.56%
+  per round or push, prof-c-before	obj.pushpop8	-	397.65	226.73	-0.03	0.01	218.97	0.01
+  per round or push, prof-c-after	obj.pushpop8	-	400.03	233.84	0.01	0.00	225.77	0.02

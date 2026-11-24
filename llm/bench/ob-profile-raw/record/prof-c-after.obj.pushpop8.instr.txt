@@ -1,0 +1,12 @@
+    23.61%          3945  libmoar.so            [.] pop                                                                             -      -            
+    20.28%          3389  libmoar.so            [.] MVM_VMArray_push                                                                -      -            
+    11.11%          1856  libmoar.so            [.] set_size_internal_with                                                          -      -            
+     7.97%          1331  libmoar.so            [.] MVM_repr_push_o                                                                 -      -            
+     6.92%          1156  libmoar.so            [.] MVM_repr_pop_o                                                                  -      -            
+     6.38%          1066  libmoar.so            [.] MVM_SC_WB_OBJ                                                                   -      -            
+     5.75%           961  libmoar.so            [.] zero_slots                                                                      -      -            
+     2.57%           429  libmoar.so            [.] compiler_rt.fastMemset                                                          -      -            
+     1.75%           292  [JIT] tid 4034408     [.] 0x00007f3cd3abe22e                                                              -      -            
+     0.89%           148  [JIT] tid 4034408     [.] 0x00007f3cd3abe20b                                                              -      -            
+     0.50%            83  libmoar.so            [.] MVM_interp_run                                                                  -      -            
+     0.48%            80  [JIT] tid 4034408     [.] 0x00007f3cd3abe364                                                              -      -            

@@ -1,0 +1,49 @@
+median per prefix and case
+prefix	case	seconds	instructions:u	cycles:u	branches:u	branch-misses:u
+vf-c-base	none	0.0000	708800742	462181490	154592041	3409097
+ob-c	none	0.0000	710027720	481653323	155062991	3453783
+prof-c-before	none	0.0000	708741536	483280967	154569924	3417215
+prof-c-after	none	0.0000	709974229	468494356	155042850	3487151
+vf-c-base	int.push10m	0.6196	4581686472	3163480485	743022525	3416024
+ob-c	int.push10m	0.6287	4763040782	3165915533	833534094	3549288
+prof-c-before	int.push10m	0.6182	4581751757	3090620909	743045983	3506531
+prof-c-after	int.push10m	0.6162	4763359646	3125597370	833635899	3529766
+vf-c-base	obj.push10m	0.6508	4791776865	3273623013	773063687	3474957
+ob-c	obj.push10m	0.6356	4973064878	3245491966	863549871	3567099
+prof-c-before	obj.push10m	0.6379	4791834990	3205805385	773082523	3455532
+prof-c-after	obj.push10m	0.6401	4973237679	3241251319	863597206	3465285
+vf-c-base	int.pushpop8	0.8654	15590029295	4458800105	2916293073	3411514
+ob-c	int.pushpop8	0.8899	16151313333	4551860197	3236784121	3497692
+prof-c-before	int.pushpop8	0.8531	15590021366	4356217708	2916291118	3409394
+prof-c-after	int.pushpop8	0.9091	16151253324	4659798542	3236761881	3399310
+vf-c-base	obj.pushpop8	0.8711	16068603034	4484593218	2996135715	3383511
+ob-c	obj.pushpop8	0.9065	16710213782	4608717728	3316726885	3473202
+prof-c-before	obj.pushpop8	0.8736	16068808913	4479837136	2996205932	3383270
+prof-c-after	obj.pushpop8	0.8896	16710049786	4535358783	3316678788	3417692
+
+less start-up (the none case), and after/before
+pair	case	seconds	instructions:u	cycles:u	branches:u	branch-misses:u
+ob-c/vf-c-base	int.push10m	+1.47%	+4.65%	-0.63%	+15.30%	+1278.74%
+  per round or push, vf-c-base	int.push10m	-	129.10	90.04	19.61	0.00
+  per round or push, ob-c	int.push10m	-	135.10	89.48	22.62	0.00
+prof-c-after/prof-c-before	int.push10m	-0.32%	+4.66%	+1.91%	+15.31%	-52.29%
+  per round or push, prof-c-before	int.push10m	-	129.10	86.91	19.62	0.00
+  per round or push, prof-c-after	int.push10m	-	135.11	88.57	22.62	0.00
+ob-c/vf-c-base	obj.push10m	-2.34%	+4.41%	-1.69%	+14.55%	+72.06%
+  per round or push, vf-c-base	obj.push10m	-	136.10	93.71	20.62	0.00
+  per round or push, ob-c	obj.push10m	-	142.10	92.13	23.62	0.00
+prof-c-after/prof-c-before	obj.push10m	+0.34%	+4.41%	+1.85%	+14.56%	-157.07%
+  per round or push, prof-c-before	obj.push10m	-	136.10	90.75	20.62	0.00
+  per round or push, prof-c-after	obj.push10m	-	142.11	92.43	23.62	-0.00
+ob-c/vf-c-base	int.pushpop8	+2.83%	+3.76%	+1.84%	+11.59%	+1716.67%
+  per round or push, vf-c-base	int.pushpop8	-	1488.12	399.66	276.17	0.00
+  per round or push, ob-c	int.pushpop8	-	1544.13	407.02	308.17	0.00
+prof-c-after/prof-c-before	int.pushpop8	+6.56%	+3.76%	+8.22%	+11.59%	+1023.14%
+  per round or push, prof-c-before	int.pushpop8	-	1488.13	387.29	276.17	-0.00
+  per round or push, prof-c-after	int.pushpop8	-	1544.13	419.13	308.17	-0.01
+ob-c/vf-c-base	obj.pushpop8	+4.06%	+4.17%	+2.60%	+11.27%	-175.90%
+  per round or push, vf-c-base	obj.pushpop8	-	1535.98	402.24	284.15	-0.00
+  per round or push, ob-c	obj.pushpop8	-	1600.02	412.71	316.17	0.00
+prof-c-after/prof-c-before	obj.pushpop8	+1.83%	+4.17%	+1.76%	+11.26%	+104.62%
+  per round or push, prof-c-before	obj.pushpop8	-	1536.01	399.66	284.16	-0.00
+  per round or push, prof-c-after	obj.pushpop8	-	1600.01	406.69	316.16	-0.01

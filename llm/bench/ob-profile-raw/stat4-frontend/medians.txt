@@ -1,0 +1,49 @@
+median per prefix and case
+prefix	case	seconds	cycles:u	ls_stlf:u	ls_bad_status2.stli_other:u	de_dis_uop_queue_empty_di0:u	ic_oc_mode_switch.ic_oc_mode_switch:u	ic_fetch_stall.ic_stall_any:u
+vf-c-base	none	0.0000	485722770	13444771	10325713	54319721	6646769	234986830
+ob-c	none	0.0000	461357944	12682427	6119349	55970022	6696971	217328949
+prof-c-before	none	0.0000	487703670	13084862	10611714	54190140	6554636	235145687
+prof-c-after	none	0.0000	496326283	13625943	10010606	56975699	6793096	236719787
+vf-c-base	int.push10m	0.5774	3036588354	147003405	82918861	61385033	6853189	2037853382
+ob-c	int.push10m	0.5898	3008303388	136820127	72025911	63414444	7397310	1958622745
+prof-c-before	int.push10m	0.5781	2983009950	148207196	73216765	61193317	6627624	2043479449
+prof-c-after	int.push10m	0.5794	2985909140	137142322	72702997	63541579	7069377	2017571657
+vf-c-base	obj.push10m	0.5903	3051158784	108871421	33825066	61709156	7174042	2005573937
+ob-c	obj.push10m	0.6006	3142136773	115773122	59863934	63540515	7352714	2071738484
+prof-c-before	obj.push10m	0.5880	3002874335	124526441	30456497	61945251	6994600	2058046577
+prof-c-after	obj.push10m	0.5946	3077646123	117956094	64348854	65097491	7083288	2023467741
+vf-c-base	int.pushpop8	0.8436	4395191894	1027079906	161008315	61561373	7476743	1432003610
+ob-c	int.pushpop8	0.9005	4681226122	980790378	205419034	64439526	7687510	1310980407
+prof-c-before	int.pushpop8	0.8281	4307155242	1047361869	112479251	57913646	7047686	1440594725
+prof-c-after	int.pushpop8	0.8917	4602901419	959237776	201958767	101430760	7511880	1242869126
+vf-c-base	obj.pushpop8	0.8576	4446235081	821443230	187017586	57247653	7108496	1365117098
+ob-c	obj.pushpop8	0.8776	4559075284	833507727	137899940	56831369	7320491	1226909832
+prof-c-before	obj.pushpop8	0.8527	4443691248	892849395	182241748	59887913	6961760	1425491346
+prof-c-after	obj.pushpop8	0.8659	4492742344	901992989	161330723	57386521	6736675	1238598057
+
+less start-up (the none case), and after/before
+pair	case	seconds	cycles:u	ls_stlf:u	ls_bad_status2.stli_other:u	de_dis_uop_queue_empty_di0:u	ic_oc_mode_switch.ic_oc_mode_switch:u	ic_fetch_stall.ic_stall_any:u
+ob-c/vf-c-base	int.push10m	+2.15%	-0.15%	-7.05%	-9.21%	+5.37%	+239.28%	-3.42%
+  per round or push, vf-c-base	int.push10m	-	85.03	4.45	2.42	0.24	0.01	60.10
+  per round or push, ob-c	int.push10m	-	84.90	4.14	2.20	0.25	0.02	58.04
+prof-c-after/prof-c-before	int.push10m	+0.22%	-0.23%	-8.59%	+0.14%	-6.24%	+278.53%	-1.52%
+  per round or push, prof-c-before	int.push10m	-	83.18	4.50	2.09	0.23	0.00	60.28
+  per round or push, prof-c-after	int.push10m	-	82.99	4.12	2.09	0.22	0.01	59.36
+ob-c/vf-c-base	obj.push10m	+1.74%	+4.50%	+8.03%	+128.71%	+2.45%	+24.36%	+4.73%
+  per round or push, vf-c-base	obj.push10m	-	85.51	3.18	0.78	0.25	0.02	59.02
+  per round or push, ob-c	obj.push10m	-	89.36	3.44	1.79	0.25	0.02	61.81
+prof-c-after/prof-c-before	obj.push10m	+1.12%	+2.63%	-6.38%	+173.82%	+4.73%	-34.04%	-1.98%
+  per round or push, prof-c-before	obj.push10m	-	83.84	3.71	0.66	0.26	0.01	60.76
+  per round or push, prof-c-after	obj.push10m	-	86.04	3.48	1.81	0.27	0.01	59.56
+ob-c/vf-c-base	int.pushpop8	+6.74%	+7.94%	-4.49%	+32.26%	+16.96%	+19.35%	-8.64%
+  per round or push, vf-c-base	int.pushpop8	-	390.95	101.36	15.07	0.72	0.08	119.70
+  per round or push, ob-c	int.pushpop8	-	421.99	96.81	19.93	0.85	0.10	109.37
+prof-c-after/prof-c-before	int.pushpop8	+7.68%	+7.52%	-8.57%	+88.43%	+1093.90%	+45.78%	-16.53%
+  per round or push, prof-c-before	int.pushpop8	-	381.95	103.43	10.19	0.37	0.05	120.54
+  per round or push, prof-c-after	int.pushpop8	-	410.66	94.56	19.19	4.45	0.07	100.61
+ob-c/vf-c-base	obj.pushpop8	+2.33%	+3.46%	+1.59%	-25.42%	-70.58%	+35.04%	-10.67%
+  per round or push, vf-c-base	obj.pushpop8	-	396.05	80.80	17.67	0.29	0.05	113.01
+  per round or push, ob-c	obj.pushpop8	-	409.77	82.08	13.18	0.09	0.06	100.96
+prof-c-after/prof-c-before	obj.pushpop8	+1.55%	+1.02%	+0.98%	-11.83%	-92.79%	-113.86%	-15.83%
+  per round or push, prof-c-before	obj.pushpop8	-	395.60	87.98	17.16	0.57	0.04	119.03
+  per round or push, prof-c-after	obj.pushpop8	-	399.64	88.84	15.13	0.04	-0.01	100.19

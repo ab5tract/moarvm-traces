@@ -1,0 +1,10 @@
+int.pushpop8 vf-c-base n 64 cycles/round min 437.6 p25 439.8 median 442.5 mean 444.0 p75 448.2 max 455.4; seconds median 0.8485
+    fast n 62: cycles 443.6 stalled loads 18.9 forwarded loads 101.8; slow n 2: cycles 455.3 stalled loads 24.7 forwarded loads 101.6
+int.pushpop8 ob-c n 64 cycles/round min 445.4 p25 451.5 median 455.2 mean 460.3 p75 465.6 max 511.6; seconds median 0.8757
+    fast n 46: cycles 453.4 stalled loads 16.7 forwarded loads 100.5; slow n 18: cycles 477.8 stalled loads 22.9 forwarded loads 96.7
+    ob-c/vf-c-base: seconds median +3.21%, cycles median +2.88%, mean +3.67%, min +1.78%, fast runs' mean +2.21%
+obj.pushpop8 vf-c-base n 64 cycles/round min 441.9 p25 444.8 median 446.2 mean 446.8 p75 447.8 max 475.9; seconds median 0.8567
+    fast n 63: cycles 446.3 stalled loads 19.8 forwarded loads 84.4; slow n 1: cycles 475.9 stalled loads 24.2 forwarded loads 85.2
+obj.pushpop8 ob-c n 64 cycles/round min 451.0 p25 455.6 median 457.3 mean 463.1 p75 466.2 max 496.0; seconds median 0.8779
+    fast n 50: cycles 457.4 stalled loads 16.4 forwarded loads 83.2; slow n 14: cycles 483.4 stalled loads 20.9 forwarded loads 78.8
+    ob-c/vf-c-base: seconds median +2.47%, cycles median +2.50%, mean +3.65%, min +2.05%, fast runs' mean +2.48%

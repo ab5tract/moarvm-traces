@@ -1,0 +1,12 @@
+    19.01%           870  libmoar.so            [.] MVM_VMArray_push                                                                  -      -            
+    15.56%           712  libmoar.so            [.] MVM_repr_push_i                                                                   -      -            
+    13.20%           604  libmoar.so            [.] set_size_internal                                                                 -      -            
+    12.76%           584  libmoar.so            [.] MVM_SC_WB_OBJ                                                                     -      -            
+     6.73%           308  libmoar.so            [.] compiler_rt.memcpy.memcpyFast                                                     -      -            
+     6.29%           288  [JIT] tid 4034435     [.] 0x00007f26d4f390fa                                                                -      -            
+     2.62%           120  [JIT] tid 4034435     [.] 0x00007f26d4f390b9                                                                -      -            
+     2.32%           106  [JIT] tid 4034435     [.] 0x00007f26d4f390df                                                                -      -            
+     2.10%            96  [JIT] tid 4034435     [.] 0x00007f26d4f390b5                                                                -      -            
+     2.08%            95  libmoar.so            [.] compiler_rt.fastMemset                                                            -      -            
+     1.70%            78  libmoar.so            [.] MVM_interp_run                                                                    -      -            
+     1.64%            75  libmoar.so            [.] process_bb_for_deopt_usage                                                        -      -            

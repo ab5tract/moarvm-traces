@@ -1647,3 +1647,9 @@ For PRs:
 
    The choice: accept this, or ask for a profile of an unstripped build of the C array before the upstream
    PRs.
+
+   Profiled on the owner's request (2026-11-24, ob-profile.md). The cost is not layout alone: each push runs 6
+   more instructions and 3 more branches, each pop 1 or 2 more, which costs about 2-2.5 % of the push/pop
+   loop; the rest comes from a slow mode (about 5.5 % slower, more loads stalled behind stores) that the after
+   build enters in 22-28 % of runs against 2-3 % before, its trigger not identified. That also corrects item
+   8 and "Benchmark at the tip": "code layout is the likely cause" was not the whole explanation.
