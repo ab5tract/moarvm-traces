@@ -507,7 +507,9 @@ Azure's queue behind #2084's and started at 18:52Z.
   - The posted comment (issuecomment-7353321729) still names `c5ae2e338`, which is no longer on the
     branch, and ends "CI is running on the new head". Editing a comment is the author's to approve; not
     done. No sentence about this CI failure was added to the description, for the same reason.
-  - CI result: to be recorded.
+  - CI result: build 2276 on `refs/pull/2080/merge` (merge commit `1af629ae1`, PR head `769301c78`), queued
+    22:37:52Z, finished 23:38:37Z. 21 of 21 jobs succeeded, `MVM_Ub_22_gcc` among them
+    (`prt-raw/azure/timeline-2276.json`). The PR is open, approved and mergeable.
 
 ### Failure sentences and drafts (author, 2026-12-02: "failure sentences approved, mark 2085 and 2086 ready")
 
@@ -541,11 +543,13 @@ Azure's queue behind #2084's and started at 18:52Z.
 | #2086 | **DONE**: 21 of 21 (build 2261). Marked ready 2026-12-02 | includes `MVM_gcc_libffi`, the job that failed before |
 | #2081 | **DONE**: 21 of 21 (build 2266) | amended commit |
 | #2074 | **DONE** for CI: 21 of 21 on the retrigger (build 2270). Draft | first run 20 of 21, the failure classified as a flake on base before the re-push |
-| #2080 | first run (build 2273) 20 of 21: `MVM_Ub_22_gcc` cancelled after 180 minutes in the agent's `apt-get update` (infrastructure). Retrigger pushed 22:37Z, head `769301c78`, running | approved before the two added commits; comment posted |
+| #2080 | **DONE**: 21 of 21 on the retrigger (build 2276), head `769301c78` | first run (build 2273) 20 of 21, `MVM_Ub_22_gcc` cancelled after 180 minutes in the agent's `apt-get update` (infrastructure), classified before the re-push; approved before the two added commits; comment posted, it still names `c5ae2e338` |
 | #2084 | **DONE**: 21 of 21 (build 2272), first push | one commit added; the run started 47 minutes late (GitHub webhook incident) |
 
-No fix was needed for any CI failure, so no description changed an assumption. The sentences about the
-earlier failures, and marking the four drafts ready, are with the author.
+All eight branches are green as of 2026-12-02T23:38Z. No fix was needed for any CI failure, so no
+description changed an assumption. Three branches used their one retrigger (#2069, #2074, #2080); none used
+a third push. Still with the author: the drafts #2073 and #2074; on #2080, the hash in the posted comment
+and a sentence about the second push (both proposed 2026-12-02, not posted).
 
 ## For the author: decisions and texts (nothing here has been posted)
 
