@@ -1,0 +1,34 @@
+2026-12-02T19:34:12.7186764Z ##[section]Starting: Install libzstd-dev and valgrind
+2026-12-02T19:34:12.7290436Z ==============================================================================
+2026-12-02T19:34:12.7291187Z Task         : Command line
+2026-12-02T19:34:12.7291645Z Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+2026-12-02T19:34:12.7292201Z Version      : 2.281.0
+2026-12-02T19:34:12.7292649Z Author       : Microsoft Corporation
+2026-12-02T19:34:12.7293100Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+2026-12-02T19:34:12.7293443Z ==============================================================================
+2026-12-02T19:34:12.9118052Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-12-02T19:34:12.9842544Z Generating script.
+2026-12-02T19:34:12.9844378Z ========================== Starting Command Output ===========================
+2026-12-02T19:34:12.9846729Z [command]/usr/bin/bash --noprofile --norc /home/vsts/work/_temp/b7a43d2d-a467-4f98-a381-b7641e290515.sh
+2026-12-02T19:34:13.4351847Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-02T19:34:13.4353102Z Get:6 https://packages.microsoft.com/ubuntu/22.04/prod jammy InRelease [3632 B]
+2026-12-02T19:34:13.5359816Z Ign:2 http://azure.archive.ubuntu.com/ubuntu jammy InRelease
+2026-12-02T19:34:13.5372862Z Ign:3 http://azure.archive.ubuntu.com/ubuntu jammy-updates InRelease
+2026-12-02T19:34:13.5375084Z Ign:4 http://azure.archive.ubuntu.com/ubuntu jammy-backports InRelease
+2026-12-02T19:34:13.5376791Z Ign:5 http://azure.archive.ubuntu.com/ubuntu jammy-security InRelease
+2026-12-02T19:34:13.7244695Z Get:7 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main amd64 Packages [1178 kB]
+2026-12-02T19:34:13.7246023Z Get:8 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main arm64 Packages [889 kB]
+2026-12-02T19:34:13.7247265Z Get:9 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main armhf Packages [23.6 kB]
+2026-12-02T19:34:13.7248498Z Get:10 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main all Packages [1319 B]
+2026-12-02T19:34:14.4645937Z Ign:2 http://azure.archive.ubuntu.com/ubuntu jammy InRelease
+2026-12-02T19:34:14.4702025Z Ign:3 http://azure.archive.ubuntu.com/ubuntu jammy-updates InRelease
+2026-12-02T19:34:14.4713051Z Ign:4 http://azure.archive.ubuntu.com/ubuntu jammy-backports InRelease
+2026-12-02T19:34:14.4716647Z Ign:5 http://azure.archive.ubuntu.com/ubuntu jammy-security InRelease
+2026-12-02T19:34:14.6560780Z Hit:2 https://archive.ubuntu.com/ubuntu jammy InRelease
+2026-12-02T19:34:14.6867239Z Get:3 https://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+2026-12-02T19:34:14.7901798Z Get:4 https://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+2026-12-02T19:34:14.8351628Z Get:5 https://archive.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+2026-12-02T19:34:14.8885783Z Ign:11 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages
+2026-12-02T22:34:11.8678438Z ##[error]The Operation will be canceled. The next steps may not contain expected logs.
+2026-12-02T22:34:21.8858143Z ##[error]The operation was canceled.
+2026-12-02T22:34:21.8862674Z ##[section]Finishing: Install libzstd-dev and valgrind

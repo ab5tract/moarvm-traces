@@ -490,6 +490,24 @@ Azure's queue behind #2084's and started at 18:52Z.
   any re-push: **infrastructure** (the agent's package installation; no code of the PR, of main, of nqp or
   of Rakudo is on the machine yet). Not re-pushed: the job is still running and may finish or time out by
   itself; the branch has used one of its three pushes.
+- **#2080, the end of build 2273**: the job was cancelled at 22:34:22Z, "ran longer than the maximum time
+  of 180 minutes", still in that step; the build's result is "failed", 20 of 21 jobs succeeded
+  (`prt-raw/azure/timeline-2273.json`). The step's log (`prt-raw/azure/log-2273-487.txt`) shows
+  `apt-get update` stalling at 19:34:14Z on `http://azure.archive.ubuntu.com/ubuntu jammy-updates/main
+  amd64 Packages` and no further line until the cancellation. The classification stands: infrastructure.
+  The other Ubuntu 22 job of the same build, `MVM_Ub_22_clang`, succeeded. By the rules (table M7) the
+  branch gets its one retrigger of an unchanged tree.
+- **#2080, push 2 of 3**, 2026-12-02T22:37:42Z, reason: retrigger of an unchanged tree (its one allowed).
+  `c5ae2e338` → `769301c78`: the tip commit amended with no change (same tree, same message, same author
+  date; `git range-diff` shows it equal), force-pushed with the lease pinned to `c5ae2e338`. 23 check runs
+  registered within a minute. The approval was not dismissed (still "approved").
+  - The description named the tip's hash once; it was replaced by the new one
+    (`prt-raw/bodies/pr-2080-live-before-retrigger-hash.md`, `pr-2080-after-retrigger-hash.md`,
+    `pr-2080-retrigger-hash.diff`). Nothing else in the description changed.
+  - The posted comment (issuecomment-7353321729) still names `c5ae2e338`, which is no longer on the
+    branch, and ends "CI is running on the new head". Editing a comment is the author's to approve; not
+    done. No sentence about this CI failure was added to the description, for the same reason.
+  - CI result: to be recorded.
 
 ### Failure sentences and drafts (author, 2026-12-02: "failure sentences approved, mark 2085 and 2086 ready")
 
@@ -523,7 +541,7 @@ Azure's queue behind #2084's and started at 18:52Z.
 | #2086 | **DONE**: 21 of 21 (build 2261). Marked ready 2026-12-02 | includes `MVM_gcc_libffi`, the job that failed before |
 | #2081 | **DONE**: 21 of 21 (build 2266) | amended commit |
 | #2074 | **DONE** for CI: 21 of 21 on the retrigger (build 2270). Draft | first run 20 of 21, the failure classified as a flake on base before the re-push |
-| #2080 | pushed 2026-12-02; build 2273 at 20:05Z: 20 of 21 succeeded, `MVM_Ub_22_gcc` stuck in the agent's package installation (infrastructure) | approved before the two added commits; comment posted |
+| #2080 | first run (build 2273) 20 of 21: `MVM_Ub_22_gcc` cancelled after 180 minutes in the agent's `apt-get update` (infrastructure). Retrigger pushed 22:37Z, head `769301c78`, running | approved before the two added commits; comment posted |
 | #2084 | **DONE**: 21 of 21 (build 2272), first push | one commit added; the run started 47 minutes late (GitHub webhook incident) |
 
 No fix was needed for any CI failure, so no description changed an assumption. The sentences about the
