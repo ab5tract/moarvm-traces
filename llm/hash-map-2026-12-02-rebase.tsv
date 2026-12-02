@@ -1,0 +1,407 @@
+# Commit hash map for the 2026-12-02 rebase of the port (MoarVM branch zig-hash-engine) onto upstream
+# main fcbdd7ab7 (merge-base before: 71a33965f). 395 commits before; 385 were re-applied with the same
+# author, author date and message, 384 of them with the identical patch (checked by patch-id). The one
+# exception is 525fd83c0 -> c17b96a0d "GC: Keep a pending suspend request when a collection ends": its
+# six lines in src/gc/orchestrate.c are upstream now (#2072), so the new commit has only its Zig files.
+# 10 were dropped because upstream now has
+# their change: three as identical commits (#2076) and seven inside upstream's squash merges #2079
+# (2041fa1b6), #2078 (f27687e21) and #2083 (5249be7aa), whose combined patch-ids equal the dropped
+# commits' combined patch-ids. One commit is new after the rebase and has no line here: 9c8084085
+# "zig build: follow upstream's ffc.h header". The pre-rebase tip a5e4fca34 is kept as the branch
+# pre-rebase-zig-hash-engine-2026-12-02. Columns: old hash, new hash (or why there is none), subject.
+old	new	subject
+8df7d189fd74d404497bd048e392e9f507700c5f	bc5acdea56265e3d8d59f48ffba5c8add5e1f960	Add implementation plan for zig build phase 1 (MoarVM, no JIT, x86_64-linux)
+4dbe3c5daa19b803a5d280ddc4f89834c2790d66	8eea885c364755bee57088f266b5e3bc4d96da6d	Scaffold zig build: manifest, options, phase-1 guards
+5519a8e211c7340c674845bfc5f97bbe5a0ad8d7	cce548d1a7325b936601a59a779d5041bdd293a5	Add build/sources.list and its zig parser
+64ccc50f29a29cf91fb2ca6ed347c9a251e44a26	e4151888da8996250f2535c8ae704a3b07f6152d	Plan: handle the nativecall_@nativecall_backend@ template entry in sources.list
+254fde43e511a61956b5d98b83d6ed011fde3592	fe405c9f1c13e9df0d8ef85c641841c70de09f5f	zig build: detect MoarVM version like Configure.pl
+493074903955f4c13030eb217eb11133fbb89192	8f6947b9758de760e9369c9fc3b203b6a3d8e905	Plan: version lines differ in the config.h diff because the branch adds commits
+f60508467e2d333dfcb5413510bfc96065b673eb	06c46b5ed0a8666b90b8b6c2856a212ad9b68e16	zig build: render config.h from build/config.h.in via a per-OS fact table
+81d8b460a51e0dc16d2144276967a9b27e89f00a	a08020dec59a0bb8d223fdb80866eb178be19487	Plan: run zig fmt --check in the final verification
+e292c4ffe768b32efbf1773f5b3b0a94658dfbb5	bdab3b41e1377cf67d00e73f3436a59c69d89411	zig build: compile the bundled third-party libraries as static libs
+d3d989a2bcd01b756bd0e3444df42fd54e2e7078	0327f5697db6f8615764ea4b0ab1e98b4ff0b83d	zig build: build libmoar from build/sources.list
+b579e93a3b03cc1ba0aae77af20264738cfd9a54	934c4a4e5985097e3cf3f5e53cee8a9d437f5159	Plan: default to ReleaseFast and drop the duplicate zmij include (Task 7)
+f2c0e1f5c860106fafb4d6eb212d3bd53541419d	9e977cb20aadbe359685c6618c5107f0a381d688	zig build: generate config.c, link the moar executable, add zig build test
+4391e46b719006b849230165155d371b87cc55a6	9a58269aa7a065f09df548964d400f74535103e9	Plan: refuse to build beside a Perl-generated src/gen/config.h
+44300b6af539761f923874461d0d0fd2b4422674	bf414ec2c98a32a53b3855570532d1223ab70447	zig build: install headers, MAST files, gdb helper and moar.pc like make install
+60670797a994d19d45d9d416f2d18ed035b9da00	ccf6294cc61bdbbf4b1fbf80f373e9e883af400b	zig build: link the moar executable against libmoar.so without zig's build-tree rpath
+afef9dbc0f18bb40457683e42c825b389ab96110	9fbb275a12426ec36583f6e13785303aabeea5fa	Configure.pl: read the C object lists from build/sources.list
+eb1df2e15c8e4d85a8319f97e7220a2e6944e58b	34c1e1837366444067457e208c3f7d26e8261467	Document the zig build
+fa6d1bd321ed31e96a69716adcaa54c308a85cb6	679445d36b31c1a2c88240b22b17950a131d3b82	zig build: test the installed moar so it loads the freshly built libmoar.so
+3c9c1d43e4694e103e189ad3b94f338b36a6b0f8	7a00564e83cd3041e2fb8e8e3b9d097daf635816	zig build: hash the installed libmoar in the test steps
+f566cd9fb1d94b69f5e9165f2995ae2e9cbfa386	64d44c29f2a497b8c70a1dc2e1c905c990828dee	Configure.pl: keep object lists out of backendconfig, restore the OBJECTS1/OBJECTS2 split, validate sources.list
+b8655eec603f5a43270157c8e462456fb7b8ad48	a7e3478e45665507aa74ef9fa3b806c29498d5d2	zig build: complete backendconfig keys, require absolute prefix, share/pkgconfig
+955bf18cc3794ce1e0ae4618839a28ccc4c0779f	3f8baed88e7e5db8884b5076df6cfe8a81337210	zig build: match the Perl build's -O3, stripped, generic-CPU output; RUNPATH $ORIGIN first
+cf1580c5ca498ec1c66e9fbbb0ebdadf29019add	ebe19ad1c5dcfeaa7058586fb8ad193f0b145b92	zig build: unit-test step, glibc-only guard, docs and comment polish
+66d1c5d740d839357b2f3ce335a2102385f1f440	f730ecb4461a503faca78a2a9a5bc5341f96b915	Plan: record final-review rulings and the open phase-3 question
+a2cd334231c3e6be731061f8d3b0274abde1ada0	1bcf8ebf6b1106ba4edeb567151b8e11a0f51c66	Add implementation plan for zig build phase 2 (JIT: minilua, DynASM, Zig ports of the generators)
+90d48cef5c4bc6e987175e7c70e0ce11fbd75d94	37a851cf08ea0641e7301983bf449264251d1954	zig build: build minilua and run DynASM over emit.dasc
+c8bf3d5a79649b3bbfb36b9620af09000e1093de	b31eef0b8df51f7dad885f1a035744639ee631bd	tools/zig: S-expression reader and printer (port of sexpr.pm)
+c9c2647e0dfc56e5ba15e55229e07cc8a3b9da85	67b4b10496a874e4203aaee828945f2a0ba5993a	tools/zig: oplist and expr_ops.h parsers (ports of oplist.pm, expr_ops.pm)
+0d0c403300be044c48c9e34db51653c67a0ca6e2	fc0fc0c5ef6f1c79ee5aff004b01bfbb7083c8ea	tools/zig: port expr-template-compiler.pl to Zig
+098f0cbc0cdcb0b9dec08dab1ebaf530fb4a377f	23381bad68bc919cbd800042d14dda9a72bf3ce1	Plan: one expr_ops entry per line in test fixtures; record Task 4 execution notes
+95d2176ae4431149d3a70e56d73f2d21ac191438	9f9d75077bfcb2f79514c4fbded7796d2001a7d5	tools/zig: test the include merge of the expression template compiler
+b591dc4696e0d320fd82ec862feb763ade5729d6	2ce3a6d5460db1c465a0d0477574cca5a7e7ca57	tools/zig: port tiler-table-generator.pl to Zig with canonical ruleset order
+042be6b34c05aef9541b66dce1e801326301eaaa	a80f7ab948acf34cef8d634285e1394c6a9df514	Plan: record Task 5 execution notes (define: cost item, test count)
+3d678ca2b6f5e694c58a6a0c07b8646920069ad4	05f06c9a4b15e321fe5fa7a9df8e453ecd397946	zig build: enable the x86-64 JIT by default
+ec3923f00aebb1000af1e9a9e3e988127ebf53aa	b09d101b700b3fc88c2d159f0fcb89df021c9d20	Plan: silence generator diagnostics under zig test (Task 7)
+594037fd3c0b28e28928b65c9884300ce04a0278	a5e6dd065a9f30c8f38b4b71efa33c64a413697a	Document the zig build's JIT code generation
+d350f772e9466978e5771038a5ee2b10ddcb5ccf	0986b8e702a8f853631345330a42d625d26e0244	Expression compiler and tiler generator: name the failing construct in diagnostics
+30cac91d163aac80497050999ad654fb172563df	aa611d711b814fc74e230febb7b653f1a49eeea6	JIT build: drop emit-c step and unused import; harden canonicalizer and check script
+8f898c88c06df9f5dcf6df34b3cbaedcfa8ed74c	7b7adf184d9085154556b22f219da3a144df910b	Docs: JIT test and check-jit-tools details; plan deviations
+5593f4e9aa130f0c3c02a44746fd9128a027ee74	9b838c8a47f87ccd3839e4bbf57ea578ad75144d	Spec: Zig port step zero (moar module, [zig] source groups, --zig=PATH)
+01042494393dedd1382b8eb97e9b7a034ed85210	7aa544149a38c1b099328baaf29ab70f30ed5073	Plan: Zig port step zero; spec amendments from prototyping
+40d0f1011acdfbdeaad80b10f1c01244e9c3d710	2b63afe768c9ed6430bc29ae14c2b8be24894c0c	Configure: add the zig compiler entry (from PR #1971), --cc=zig shorthand
+ebac7a760e3084d9fd298e0483a90b6c9d0ced69	002aee476ea84479084fde3c2ea83e5d1a8d9df2	sources.list: [zig] section declaring Zig replacements for C files (zig side)
+d4454e687fd7a4450cdb47123c18a8771b334155	23bf54e4682fb8df79157f26be98e84ac12016da	Configure: parse and validate the [zig] section of sources.list
+239a55abcb0267b4c693f92fad0a5fff466cfbe2	3622e7ff49081898b55842db0c09eac374ccce9f	zig build: translate-c pipeline, moar_zig object, -Dzig-impl, -Dconfig-h, zig-objects step
+0743f51b0f7779a19b675bfdda6d1a57ac755b3a	88b9d08361aa31589a0df500c78f5392a2d60c21	Zig shims for STABLE/REPR/OBJECT_BODY/IS_CONCRETE, MVM_ASSIGN_REF and MVMROOT, tested against libmoar
+d40eb7802c86348258c469468551aac0ae148cd1	b54f1850f0c5e54ad70ba9a0979e0b6243bbe1f4	Port src/platform/posix/time.c to Zig (first [zig] replacement)
+b3137aa435c26383e0429c649af16c21d5614827	d051349d20a8174d3643ead8eefc646bc39e7849	Port src/core/intcache.c to Zig (exercises the MVMROOT shim)
+f82afc0d1f35ef058adab09329ea7bcbe2f20615	710edb2bccb52167ffdc6ba37b6911476ddef55e	Configure/Makefile: --zig=PATH builds the [zig] implementations via zig build zig-objects
+a06d68fe630d663a58ae3aec25e8d18126a9c265	6855bf49c3c9e7748a148489752cbafe51976ee1	Docs: Zig implementations, -Dzig-impl, -Dconfig-h, --zig=PATH
+6eee90c04edc9de26a6d67d3128cb5d35f4f2c74	2e04130c6c07309d29b579c91fb769feabf38dfe	Review fixes: collectable type guards in the shims, test undo, Darwin toolchain count, dyncall under zig cc
+365ff53cc447dd870d8c077097bcdb31446ac503	a0bf4d85fbcf984f545b8833bb74470219975796	Spec: Zig hash engine (tiered string table, generic base for the five tables)
+9f3a603c48a9da344850abda9b9f93a4fb290e01	1eae56ab86ad01c13b274b25d11bf3665e667d73	Spec: hash engine builder-check amendments
+6b6fd2bd4cd68277261c7613598cd44a25c2487a	1b5e3c04b65d12408eaae094b6dcfde8bacd9a89	Plan: Zig hash engine
+ec8df5c06905c7ddababa6b3c69e86c381be044d	a8b984477838faa8f61f3cb8bd67c14a7e066d66	Hash spike: size histogram script and results; small_threshold chosen
+8c34f943301243068659de420cd6527b113cf548	18cf5fbb9e3a8ba510b4f6e4d74519e0986426b9	moar shims: trycas and an Allocator over MVM_malloc for the hash engine
+5f138bd46dda72d23b1dcc4733db5688ac95fdca	90e93dc9b95cd7a5a1e180342950bc5744af9865	moar shims: test trycas on pointer slots
+c50128f91b4512fedb096294effaac1f79f89969	7d2753912e7138abcc4495ea87b7d385314fee6c	hash engine: tier sets and the tier contract
+3d714d9a479625f77bcc5a7cc2a9a0dfb7f30be9	3a49d44d87c612aa436f8c1fbe595b9c24032c14	hash engine: Small tier (flat entries, tag bytes, vector compare)
+918ca3ff71fb49f30f10bc1983d53a4be943ac3c	ae487f1813e584f2874541ddda28439edb467858	hash engine: Robin Hood tier, a port of the C algorithm
+3100a14b8f736f78099d1545f7c3b1a281865d7b	5479db95f652f196f4b0ebced93c94a1107c9faf	hash engine: tiers leave the old block to the policy layer after grow
+08b0f1a7d7d0c5e8b5af4b6636a7c6c6b910d918	316972e91cd2432976de5bb64916065e895dfbfc	Move LLM process documents to the traces/llm submodule
+6f92df39a398a340d91e927db7e32373f95e7041	3d3a646377438a45a82e9017a856874a5ae4feeb	hash engine: policy layer (tier sets, growth, migration, publication, iteration)
+9278327e48a4f13fa7e7612de792f8bb1bf0c6f2	18c30e5e29b71a1dd9a724e61e4b5f156cdb0c86	hash engine: the string table on Table(Spec), tested against libmoar
+d78bfdbe938cf46f2d52c5b3024381785494e33a	82e27a4228651e6a8fb2c4c379449d3b7eabedcf	hash engine: hash_test.zig root so rng's test runs under libmoar
+376462e9de3b6530cc5835258993e65a8efc9b8d	87d16d144c4c2ebf4f964d9dd91b484f1ba70621	hash engine: MVM_ZIG_IMPL, header switch, string table exports and [zig] line
+923a42aa45dc4d1812a28c480331998bd97633fa	1250d6472ccf81c4d9455d2f367424bdd23b6bf8	hash engine: pointer table on Table(Spec)
+9b0d9d8b427e469d21cf9ba79fccf29554ee82c5	7890428e6f457d1c5a363b10abbdfc2167834010	hash engine: fixkey table on Table(Spec)
+33e2cb81ffd13061ce2a65031ac15a1b76f0b82c	5e5c14b0b8699641fca3c4ac552f2ca6d57800ba	hash engine: index table on Table(Spec)
+f156b494e133c7d597e4aab6a8d7c3891aa3cfcf	c39b8ad2410c7465f2c4c81c3f31ac4ffca896da	hash engine: Unicode table on Table(Spec); all five tables in Zig
+3a897dd07e95f04763a57a29ab5ecfbe08371a29	60752d7033313e15ee7a1b6d284665e5381a58e8	hash engine: C-API microbenchmark, Raku benchmark and the runner
+29441a89a389698a855646fc6e0f32ecdd93432c	df52c65a08b5ff0e2a2278ea669778fd182c2399	hash bench: Raku insert_nth rows; runner refuses an unpaired --raku-* option
+62a649abbca991435cd842c073fc6d343535f1ff	cf3cca83ba34d9472b740ffa3247f25c78a50772	Docs and results: Zig hash engine on nqp and rakudo, spectest and benchmarks
+8e823c8909d151efc07d884997f3b3ff0fc2c62c	c9bf6a5ac23d5312f9027eebcbe6b206febcb22c	docs: hash engine ratios match the microbenchmark table
+c1e5eac2d6503497aa43367617d40327d0edb5a5	46672667a3014b875373f2dc53586c89cca4a2e6	Final review fixes: optional traces submodule, iteration-order docs, single-probe delete
+df87577eaea948ee4d14591cef6a94729ce5f315	b588ad27cdf7e1e9c46b7feabeee53d4ef1c0c64	traces: final-review rulings recorded in the hash engine plan
+fe5070b13075b94a593609583c473ce88615ef07	4dfb56859e95a788ff437b6b94b7700198afd6e2	traces: tuning spec and plan
+07ef4875f246e8d83ba5e98923a334ce11da1c00	5b391e41b76dfc5fb6ec4995d3fedd8733e21a47	hash bench: nqp harness, per-size insert_nth, compare script, -Dstrip
+99c99bb9eeb156f35d15b90f3bf9ea93ced15d2e	db57da3fa3c5cc286d91a149dc75d06de48d4bba	traces: mount the submodule at traces/ with llm/ inside it
+53f1d34dae9212058e0ee23c4b357928fd09bdee	b253a4ffde659be76279f7b7886559532e19439e	zig build / Configure: opt-in LTO with locally bound hash exports
+28be1cf061d5315a629974f5aff51532812e0f13	d60028bd0571b58a405a02341ce13ef6d4afc23a	traces: Task 2 results corrected
+07cb5f68333581ef9a34cec5cdd7fa40ab81f422	b0184559350d2b5e4dfd8ecdf6532c963c281b6a	traces: Task 2 spread claim corrected
+12f5e798c88b970ec3cd22b6e6036f68d48f18af	0791242be498e08fdb6d61a66cbea4042b8edca6	hash engine: Small tier entry base cached, 16-byte swap, find returns a sentinel index
+7921112a810f009a2b34bc42ac4020870cf69820	61783ed5793cf36c93ebdea25c7464bff3da1fe6	hash engine: string wrapper chain inlined, cached-hash fast path
+9af296374baaf481f632adecdb01665bbc657060	73f4c087af3eb916fbcb50f063833b225ae7171a	hash engine: Robin Hood probe loop in registers, 16-byte copy paths
+b90f7a35e54f8c374d5eeffe051b0d804cef0fd0	d7cc8b225ee803a589c754a98d8d002847dbad77	traces: tuning plan Task 5 results placed under Results
+a95d01be55a37427d92fcd16209f6af732d4e87d	00438cfcca5061e47a4bbe331b5b6732cdc8cdc7	hash engine: policy-layer dispatch specialised for set 0
+c9bc81403bbb07a5655e1feb74ca2ce6a4a1bf43	f6b92999cdfeef7be637cd42b3b090a153bc7d9d	hash engine: migration sized for the threshold and bulk-inserted
+1f028f8a95759a33011679ac4774adcaf2170b17	2043aae1fed073c38723d46df9b8ac2f960af46b	traces: tuning plan Task 8 ladder
+7d633b1468711f0b6c73be7fb66c7330be41507c	78bed5efe0a683b9a962669ecca8662b2a30c712	traces: tuning plan Task 8 record corrected
+fdcc0e297285c0eb9ea5c03f232cce9e92ae31f7	98782ef69635757dd10415f65bca7668a3b303fa	Docs and results: Zig hash engine tuning
+c07dc3c75965993c46e83fe5c167b329de3ea974	c0c484795b8902d2ed5e631048965348cd851aa3	Docs: LTO iterate figure re-measured; spectest and gcc wording
+9ee4702ac7e09fdbcdca75bb8cac650442aaf71b	af9a55bf727a8b2ba86067bbef4671c70657de59	Docs: LTO wording matches the measured inlining; tuning spec errata
+4452f6f877140733c7f6faf066fd7f26dbe12cc2	e09af38a082f8dde606c35d50a5b3550a4aaf52d	LTO on by default: -Dlto unless Debug, --zig-lto with --zig and --cc=zig
+6975599986737e2597905cd5458245bfd76f65d4	286ed9e4bf1366ba54c1c0337f4a2fa5a057a9bd	Docs: hash engine scoreboard re-measured with LTO on by default
+43d8c68e99d9db08601e2e30f776c26e7f52f49c	3d6ffde87bcd95c1d96a551c6a103ef76103848a	Docs: spectest and Raku-level figures on the default LTO builds
+fc1ba7753a51ec6fc011281bfb9dba8e29325bd8	d23c9322f303b69f612337ac809f2c4b74051f06	Docs: scoreboard table with LTO and non-LTO columns
+3cb1b79115c1833b7584b362af9368cee8a1c0ba	a8896c63b60d6c2aec1221596180ad4cbad13cc2	traces: hash layout bake-off design (campaign 2 spec)
+bb896782e62a2e03963dd2556bc587e60fbfd5a4	ea274a1b141d62bd5c732d793bb62e9ec98534dc	Docs: spectest of the default Zig LTO build against the C engine without LTO; bake-off plan pointer
+d7edbd4494e5ee7cff182d601a9a1e3905f11047	4fd5e64383ab10682d90de342cee012733bbc676	traces: bake-off census
+fff73c29fe7e0fe9475e64f4d350c7f211093643	5a32678804f6205b3f1674dca911cdbd7e4511f3	traces: bake-off plan, three more ladder cells
+8b2969591733fd5264ea11afdb5102389ced2ea0	f01eae64a5347badf9bc9ff61c37d7b238eb0b86	Hash strategies: selector, build_strategy, seal stub, MVM_HASH_STRATEGY override
+d2688ff486563cbcc762f3e9a426d9c8de50a12a	41dfe841fe275d0170717fca5960e9409b6e9738	Default CPU level x86-64-v3 on x86_64: -Dcpu in the zig build, --march in Configure.pl
+b28f32f3f31be8c343454de930f9f457164079a0	7d48d4c740e5b3abd8c0f21a4c3d1768315f62e8	MVM_HASH_STRATEGY: only a plain decimal number in 0..254 is a strategy
+c4e0ccc73a6d68d3a1a833a95ec9d1a184110381	a1b9a77ece8f27091a7e9c529f5a0cb986b9260f	hashstrategy and hashseal ops; strategy-test step
+a2229b8536539d2307f6e66da24a7a964e4c839d	d2149c4fb1b55729755c555e818f58a385a396cf	hash bench: --strategy, --seal, bulk_load; bake-off runner and aggregator
+d55a80c9084dd5121e0a39fcd0837b042ffc91a0	605e3bf063d3e7f9a689f50dba0b3f2761cf777d	traces: bake-off baseline check
+b2155d7b69e18d433733fb2943422735b7cc3f71	d577fd9f71e0b9808dc00d1f1fdbcfb7a14ded9a	hash bench: --hint=0 by default, --hint=size for presized hashes
+d2d7e9d5a03ef0ff07af39044a4c58ae59b81218	78d9a38049e90a804ae442583716cc02b812a059	traces: bake-off baseline check with hint 0
+7aae142bd2daaae6d43b3798e616efeae8e52331	7c296632ab20f85ae51b10d8ebff2852732d900b	Swiss-style tier as strategy 1
+2d9b5a5738f00666ae84fb59713f96486baca591	e1f12fd8aa48fec1e763d391ace8a0ea5db6212f	traces: bake-off strategy 1 spectest
+9a29815fe6e04e00226bb0a61e11b661c73d8e70	8287fb5bee22c84a21e0d4a2af763fb550529212	Array-ordered tier as strategy 2
+650f8b202e00f1562f3d2408ddf18fc14e5cfeec	8db9cbc0e3bc788210c9352422a18e68a1d155a9	traces: bake-off strategy 2 spectest
+1d794944683ff5cbda65b117391196477e7bad8d	8ef694044a6f936de19c53b53aa8f831f004b91a	ordered tier: zero vacated entries, no stale pointer past cur_items
+051fd8b95f3336e99160ce0b7db94f0f38e19e14	ac08b7db85e947c660fe43831acb5d25c91d5379	Fixed-key sealed tier as strategy 3; Table.seal
+aa5a1a73924ba29c6e01776e35a4c12ceb14a5f2	fdeabc4b06c851b2fd82e2ec21a6faeab805dc46	traces: bake-off strategy 3 spectest
+ff720175b0ea684a4ad4a0fcc8e8c8d9395213da	35957abdc1aabde975077ef3a87391d33956c85a	traces: bake-off scoreboard
+d3e0fd2dea5e856467940f38658de5cfe4de47c5	aa086e43ce7479734cd711dd1dd8f35600deead1	traces: bake-off default ladder A/B
+59b800554e1f9c45e2391e7ef7c1b894e886e76d	f8b304e527634e911b02d97a0d0629a51346347a	Hash table: keep set 0's dispatch and migration inline with six sets
+8ef7442fbb5223bfb0dbf17846828b1c11b69d32	98110e64ae4b97f2e7d927044b4a9a4b97836a7d	traces: bake-off default ladder A/B after the fix
+6b06ef0332f6217180d57790e21debd0cea1660a	76c95e3f3aa5ab31c195a0f5688df8b4fc34620e	traces: bake-off scoreboard re-run after the default-ladder fix
+410a1928ba333925a0fddc3c4cc72f15fa519243	151c9edc87409e374e70f8bc18df5fe074b54c7b	traces: bake-off post-fix call counts and iterate rerun
+02257560b734ff356cc00c84484b134c80319fd3	40aad60fd1064dc777465f2fd3973ed8d61a71af	Hash strategies: remove the fixed-key candidate and the seal op
+3d8105ae76cda054fd710ef30b47f3681a61028c	332712d56403c1bde7ed2506cccf8309142fe32e	Hash strategies: Small then Swiss as a temporary strategy 3
+e1c032c5d3a6e8ef878d2e27fbfee8d47aa5a763	f83da26669c86cb3d004a3467c3418b648811e34	Hash strategies named GENERAL and ORDERED; docs
+cad400b5cbe22bbe02e710594c817d9009c937e1	d6a527a69894f8cc556da35a386898c8f2d8f2f9	traces: bake-off spec errata
+83153bbb5c9eff25a7da5516aa15122cd00e10e5	59746cd62b97a7e5ef3dc6d1ed9447c7b944a283	Ordered tier: incremental resize behind a comptime flag
+4e2006e87f0a3c2917c384a98cfc44c53f9cd807	c975be453a3bd9be5e54d896201844a437e63536	traces: incremental resize record
+8c9bbf6231b3f5fae7efc4e81b55e882f0e2d29d	e2c882d658fe4de20dc045af8fb651ccd56df423	Ordered tier: remove the incremental resize experiment
+6aecea0658eb2134fbf4055b47014db0a2bc8139	bf35812703078721d0b25632177cbe8c3f3c974b	traces: bake-off acceptance records
+7d86302bd5c07cb11dd5213c3bc399b6fca0f675	7901e5cf5a988fcf6d31571cf686bbc89f96917a	Bake-off acceptance
+fc6797c381fc7f28d4995524c1cfd310688023ee	78e48a750b15257f17f13cdb9009c62d28a24b0b	traces: restore the bake-off plan
+1e88a52fbd24bddebdf29f5d334c19ef740b655b	43313fea7d606215c3851e51ca27f8b623fc2650	Hash strategies renamed: GENERAL is LOOKUP, ORDERED is APPEND
+6f8b93003b419337b2ebef9d23f4d47dbb408824	962ea4b783d312f58d6f1d616836cd19f626db55	traces: campaign 3 design, internal tables on their own strategies
+ecefdb4a9b01660327b1ef8668298f410d913b0b	557a4e9a931045cc80a8f86710c9264ac522d36f	traces: campaign 3 design approved
+a496cec04c056de91915b4c07c6ac90234bdedcf	00719943d496661fc837b183c264419ead063cc9	traces: campaign 3 implementation plan
+cf36a87a8a22f93bd773e73274112fe8d61073a4	6081f9660e64534c80583a21c84442c7ca0d6280	Hash engine: -Dhash-stats option and the statistics module
+729b5ca09e6f0c42cf6d155c8ca7cee594158c2d	59693e2799cf769a4d69810d9a6a3dc9c3f2a7af	Hash engine: hash-stats flag reaches test and bench roots through zig_options
+0dcd14a831340460fea8c1c1a33939489bca0d82	7df6fc6bc711524e263240fb6a11bf46cdda1e83	Hash engine: stats docs wording; site table testable in isolation
+40bb7da6b78f74b905a4bd958a64519dd1c05d59	cb86533ee2045e685f47a69fb1b261f79ef91aa7	Hash engine: statistics hooks, site attribution, A/B runner and timing stand-in
+51cbb0979bd68cf9330f64563361407b07b85d33	ee05dda9645dd9c185a7b111f7012c5795011137	Hash engine: stats minting tested through the exports; no stale pending site
+d5b8bc56a3bf7454147b8263d44141bae2548120	f447bc95a96fa227211184507fee132083d1946d	tools/bench: hash-stats aggregator
+438d8e1b5e8264c41f652f8437b17918db66fe4f	5801a48b4ea68463d651148edb90f7717245ee10	tools/bench: unicode lookup benchmark, nqp and C API
+a94812c7423c31776095d8b6ac1e7138b8b8f644	9aac200d7e625ebebd1493d3419079cb63553b24	tools/bench: uni-bench long-form property names; distinct prefix-miss keys
+16532808f94d732f48678bc861138a0955d114d0	bec3a48a9e578defd0e1f619df304dfb7543e000	traces: internal tables survey Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+b6104c0b005fd269685132a28ba966fef4c37274	b718a74c264eeca568b6a3ee3a08b2ae48ddde8b	traces: survey corrections
+01d778f28f1607e15ca3fc55a7b01a2f7f71418f	962309a3cb29d9d37c64a180414ad4c3ccd46954	Hash engine: stats test for a single migration count; traces: survey
+0adcc2ce1cfaf2d3369a18f5b547aa7d87c5bf5c	79dd4aba3fe6d9b40052022ce25734af7fc1c22c	traces: plan amendment, Task 5b
+2148c6213f70ebd660a6d0a980289446b691de10	b90b5d2410a5b4226bf5cd67bc86c685ca5c72df	Hash engine: stats bin fetches by table size; aggregator reports them
+37a57146c4658843bbed7b33d410816d18f7efde	d9eaeb8ef7de8dcb42b5ac976cfcd729995e2438	traces: assignment ruling and Task 9b
+5e63c0c16cf3e9d952f716368fea6b69c3280f18	7d3c08b6943dc5ecd925ec0839bd468bf7463cf9	Uni hash: Swiss tier set, build_strategy entry point, internal assignments: none kept
+73255e81eea96f2dd0b11d2fe09fa9410dae3459	6738106395929c1e7d0ff7bd8c486a4bac1bdda9	traces: uni bench and assignment results
+f0e68afffb378ad389dcbf11cee4a8f55ea1822a	c550844877ac79456bfdfdc1e0c723dc9d5a8d5c	Default hash ladder: Small then Swiss
+c84ad47d17c1bcf7ecb89d5e5fb8524a4cc00761	fe3078176309f9cd8cf0f16333d0ef3753328e11	traces: set 0 ladder and spectest
+8ea2429eed89b1aa7bb23f131b32d6c270e1a160	9f827756b00bb1a11dc0cdb4b72df073b008b5fb	Swiss: noinline comment; Small-to-Robin-Hood migration test
+7ceb04425149fa1676a78f5d388a2b76a98ac92a	a7c9c499d21e45e111e0f6831ae904cf2c0cda03	traces: Task 9c investigation plan
+de110bc2120ed2a8addd8a6d1f616f1b5ee3b8b7	1e43df174f0616870ee88cd1edcd41e2162ac712	traces: set 0 investigation
+4cabbb14afc99b5586e0c2bf3d0adfa7e59d8e64	af2870fe488696f4c99699ce351b161f5ae0a537	traces: set 0 investigation, review fixes
+7f48c50b50256cdd22b61c68f1f44aabf89b0579	8e9d399ac9335a1d137eca87735a4dcf3f032e51	traces: Task 9d revert plan
+db611b1b864b24d596432846ac87cd9ac0056f46	f0d3df3c8e79842035f5a8f412a0b642c4142690	Default hash ladder: back to Small then Robin Hood
+084cb0612752962ab7de8071ec49515ecfccd6dc	9704aa509314fd41a3b7ac17c6e7b4b01f28dec4	traces: set 0 revert ladder
+88d5d3d975c5a66e2b74ce7987d89cdf6469b70f	f750044c74162139ebdfdb034e195a37b4f93894	traces: Task 9e bisect plan
+36606b7f408d562922db38ba38018498c760020e	3ee7dabc5a3ff77ddea2cac190e698a983d74044	Default hash ladder: zig-build tier table; set 0 string-level tests
+f92bc820ad9c2ce4c52bdeb60da2b7afbf9a35e3	2e4dc2622f6fcb659184b43062caef12997b0092	traces: delete bisect
+c726e1873defcae016013eb9e3c0b74e1537356e	aa661a13478a2c2f234637c944c7fca066f834c3	traces: delete bisect review fixes
+ebcce9e3f314d36113b5907b01394f1f4fae2b5a	9667c4dff05b298c9b4f1b408396cc88473abd93	traces: Task 10 guard exception
+b3f724fa61b8deaaaa8928c7484623e4a7636584	42fc7a612e17119ba470c3bc931bdae17c270170	Internal hash tables: assignment docs, final acceptance
+5c89948cd87327c863bc7f643e259cfb585f4d11	e2b548168c4156ae795080877f9b16b1af245cc1	Hash engine: uni Swiss set gated out of the shipped build; widen on the lookup set; bench script fixes
+0973fe99f42dbeb39f2e90fd55e0c98f82d2f92e	6f1365dd2e93cbd5ebc99949c4c4cc67235db72f	traces: final-review fixes
+3f76ec748b5442bf6fbf0b1c41f8f134783810ac	056a20f030c63865e818789452ac745fd7132a93	traces: zig gc port design draft
+4c895b0aee5fd3340139b5efdc63484e3e9b2221	feb8c2882008e2042184ecedafdfe6056ecda0f4	traces: zig gc port plan
+96d0491238ca7077a0bca2161aaa76dc250659f1	cd718aad167cc866bbff02ab05811cc51ec83eeb	GC: -Dgc-debug and -Dnursery-size options; debug-only per-collection log and RSS override
+cab75afbb7100424fdbbd4c0e9578e10d7f54453	cfc45c36c79fc5c95f4c8c38f5ac441c9ce18111	traces: stall run struck from the gc plan
+8989ca5bba8167e73cfb23faebee9b905fffe10c	8e76490323cc1b0651a71f372c2847d3bd5564d1	tools/bench/gc: crc-getter workloads, oracle and A/B runners
+3e94fdee285c35a7bf46f58e2be47ccd0a25c0ea	3466336f2f867da1a1fa177631eaf93e60903ec7	traces: gc oracle repeatability
+9536bd36b5d179842cde9380893649b6cae4a428	48df598299ce3778aa650868c2e792d3925e66ca	GC: worklist in Zig
+16288ab4f185b7f04304f6bc9214d194494564a2	c723ee0a0bd2b85bdb36efc490f6ada9d2734267	traces: gc plan prefix names
+9d2f73bae847945bb00a059d77d5987bc1907930	5996567866eb8d0db7220a09dcda8b8816429316	tools/bench/gc: refuse base and head paths of unequal length
+3da17b45da73b24992e29ccd5f461462f0fd9ab6	2833c8705f23c35c75eee53ce40e6db936a0987b	GC: nursery and object allocation in Zig
+d83241c519c26dc660d6f16f0af0e3593b2914c3	bdac2326e038a39920763f783172897aa8ac2352	GC: shared assignRef with the C debug checks; u32 align mask
+9a3ebce05d8a2c8f2a888d47f7ceae527620679d	e97fdee12c52f98d9832a7b240002b7059d0f852	GC: gen2 size-class allocator in Zig
+2d84b4462871310a235224ce4f2fee0f8cf38661	15fff740aebfb613f169173d54a7124957689795	GC: worklistAdd, the Zig MVM_gc_worklist_add
+f9f7033962c35d3265f9e2e894636fcf3f370be3	181d4bc68e54d14a95c0affe3cbbb93e3152ce7a	GC: root sets in Zig
+5228fea1c93b811ee5c5dd531f48d42e38968f8b	a5792070b509bb2689b35cc046561a347f21cc97	GC: atomics helper in Zig
+e98d45699d9edc403cb9fcfab91e3b8f86507477	8b50170f4735d3be8376deb52dd1981b53788405	GC: collector and atomics helper in Zig
+ff1dc28b77238c760c4a0e878828473066af98ae	ed26c21a773d2f042d935e08982d5b343ca77d7d	GC: atomics take AO_t-wide slots only
+19d42fbed5af52b384ac7b4869239385273bcf43	84517406d89694ee26b4f0d4316a3bc37f08b117	GC: write barrier, object ids, finalization and debug helpers in Zig
+8513443e6835e49469eecf5193a0a0e2c73c3051	bcdf29bc59aa4f149bd88c34b2114706b89a65bf	GC: orchestration in Zig; the C collector is fully replaced under -Dzig-impl
+338211de6adff3bf12c8425f5b9e6274bf8a394e	b0bc6c84ec9a633507920a810baf6ef62963460a	traces: gc plan crc-getter cap
+225bcfe509a94178d849f126dc1b76c426e56a8f	4b2556d4631138ce70714e8b39eb7370e907e5c5	GC in Zig: docs, final acceptance
+432937239e652a1cd6b9e8cfb5a17a0cd9f2fb5d	7adda8ab4c3f5bc63838bb74b233facd4b2696e6	traces: gc acceptance
+e31513defe009f50d79e819dcd7aeb0075d8b728	577498d9baeae2c59f473d683625e8bcafe88320	GC in Zig: docs fixes from the final review
+8848ef02cf9127fc5a276e81da60e83fcf02434b	d549fd1f25d2970e1c47269e2062c2b998e369f0	traces: gc final-review wording
+2cff5342e21012009cce2aeae1597ee9899cd6e3	e2d7bdbad55ecf7f833fc05f2bfa75a73239a51f	GC: Mark the SpeshOverviewEvent subscription type as a root
+c93bc945150a1c5f101473ce8fbbc1c5870ea84a	38eccc6624f96bbaa07c5c45d61e444771abf708	GC: Mark dispatch resumption init args in heap snapshots too
+6f52537260065dbabf59c939d8b69d832c29a488	d52bf715a100b020b72598c339c255a340cacf42	GC: Let a thread park on a suspend request without a debugserver
+07beb414d56529bee541267ad1af9c227f89d5e8	c5b10c5e22f676108562ffe9cb20a4c9450c5fcd	GC: Ask the other threads, not ourselves, to suspend in global destruction
+525fd83c04f20cd05356c4d9d95f81906eebbf1e	c17b96a0d9c0d467ae1ec4a58840c9efa9fdddb9	GC: Keep a pending suspend request when a collection ends
+ace7c8b5d166d0fb10dcdbfabf74d6277ec0863f	47010833af8c14fcc8965a390c8ff39c37b6d0bb	GC: Wait for the other threads to honour the suspend request in global destruction
+1f228bff3c6c6d3dcd4030ef5273953dc78ecb87	2355815f4e230aaa74747b44574e96e3c8d6d933	GC: note the untested snapshot branch in the mark_args roots test
+cae6b3309463580fa78879df1d7fbf462e07fb2c	c70a1c620c822410605fe5dee5e8f16fcbb40cac	traces: gc plan interlude outcome
+6e20ff6bc14bf06930d05d699858d4bdc2f53ab6	bef59051693e63cfad0bced6b635a5d4e0a498ec	Docs: hash citations after the author-email rewrite; traces pointer
+7ec451d5b41a6ae17e7725640033e4dfb6b2a67a	98eccc8ba2de3d2407effc43c992cb165fa1a238	traces: gc acceptance ruling
+05f7e76a700ae3846ed5b2e98f1dd6034aa36c71	fb9038f5c80f486b2a7465f0fcf14335eae18d75	traces: zig 0.17 migration plan
+c0c8a7ccd67def8451fb6397150913bc811d6624	c7ace74cb66b632e58599da615f01fdd88a7be07	zig fmt 0.17: build graph
+0503ca3492e627697204230b7c7207231b3fbb62	0c0b987594e82a897b18411311b7bd533ca45bad	Build on Zig 0.17: root paths, optimize names, run-step passthrough
+c0509457028362b0f4ea0fddc639d573be290e14	a595ca5a873ffc2cf7fd324bb8c31c05e314216d	Build: keep the 0.16 optimize spelling in config; guard fill_prefix
+a58c24d192cb34a873d1d1bbe87fd4fe7a2581f1	f9eb00e464aa0152b81a5e865d7846b7a78e125b	translate-c via the translate_c package
+97378b35f49b6ec55386585f52073b2e9b473bd3	ecb4c8acbdd40190f01fab50e3decaf4bfb4ffc5	zig fmt 0.17: ports
+07b1445cac55a7f4d625cae8d01d33bd9e490211	48c9bc50f9361f729ffd7cdf15304e454b52414e	Ports on Zig 0.17: @splat for array repeats
+a2f9f7d15e41eb6dc7cc10b860d661a101a5027c	8754c745b911e924282a711edfd1ed4c704966f8	Ports on Zig 0.17: std.lang and optimize names
+25df9765482241d49df24ddbe845988998bb4fb6	82ee7c45bb5fabceffd4a1b892f17627bb3939bd	Ports on Zig 0.17: @Int, struct type info and bit sets
+93fc4ab982ebbf6919c5038e2442d60e274a575b	32cbe5ec5f0fa679c78720370ac846828199f206	Ports on Zig 0.17: Allocator.print, mem.print and mem.find
+386fa085c6fab661083a2877003a705c1c207f10	326008726aa167ccc9455b98f881440df6240a08	Ports on Zig 0.17: builtin.optimize, builtin.target and @trunc
+7c2ab86016394b6d6082119f2cfbc8ce1743dbfe	88cf9ff700f5b2d67a8e9b2ae384f27284d7af96	Build: register configure-time inputs so Zig 0.17 reconfigures when they change
+9c35e120ccb7afbb4e857452ba2ea129a81ce9e2	65c5f4920ce0c172c5366aa4fc20ca212c06b2c7	Build: run fill_prefix's tests in the unit-test step
+babcd627df2102f70e0e2b9dd1280614dba039ab	6fa40d56edcee4f980f72814404df11e649e3c80	Zig 0.17 in the Perl path's help text and the docs version line
+b1bbb9dd4f83d15f93474918611b941c33042ae5	020268f01ebc676cbc7ba07aa7d35d99ee9ef580	traces: zig-017 plan prefix names
+235f3691709ab8ffb6d7b7c5a1004375e912edc4	f1658453b4048cb7424bae88e74bb63b75933ecf	traces: z017 re-baseline
+35143d94261f7ed66593e3cd87ed40c2280d5297	d7bc1d3bab695997ea5eec3d71bac7855bcf36f0	traces: z017 S17-channel re-run
+ab5ad9b672036e86dc67313e54d8083862d1d205	55e96f2884311a589f08a8bebe5dce000a18eb6a	Docs: Zig 0.17 notes from the migration
+f874e61561e57ce559c076d97e4860ba96b0e9ad	319227ce568152dbed22f481666515a5188575f5	traces: zig-017 plan outcome
+f0e9466c265d77beeb4d8273d190cd1bac1c3d21	ab1101095f2a51634352a5d3cd1b78df69ed8be6	Build helpers and tools on Zig 0.17: std.mem.find family and Allocator.print
+7570a6ac1f3e0c4b54e8d59726e6046ffabcd00c	26d2e265b5aadb7b46b5e8409cd02e15a18e4e41	Configure.pl: zig cc spelling for --march, and 0.17 optimize names
+748c0bce91c4a5ebada710c338a4f91f98188047	21f41a65bfe5884af13127488efb52f90c1074ca	Docs: absolute --prefix, debug spelling, offline note
+e67a081d71f74359286ca5c3b90306820cedb045	62d11f5f170ae0c021813bbbc6c56b233f68b74e	traces: zig-017 plan review and fix wave
+910c5262d0b9eb2a8db52a794e4deb5a7b4bed0a	4a368834fc4ed296d3bd9b7dcd38a516034aee7b	traces: z017 ledger and final review archived
+1d53c28e07fc0865f7c8a9d2b5d4155e5bf1aeae	c5ebfc79344692e40261f5f36616ddb8eca95169	traces: zig-017 plan marked merged
+7f863c7374d29e7c34c4eb2ba3339c028fcf544b	a7a689919f4018b64db7a155abe594c74443ed21	traces: Zig-native GC spec draft
+b59305829543d3e5e680af6de0e78ff4f6a49ff0	7fa000ba14a42965afcd1a2099d2e5a4d108747c	traces: Zig-native GC plan draft
+f0582f365a201cb255c2a95ccdd7427d2ddc90ef	616e1a76ab4656e1788f3a7f931c73c7f6435888	Build: -Dzig-gc, the C-collector control from the tree
+e20b27af9f6b0e64af186bd028641471f18e99dc	00e3f20c2736c82c0245d8a262fc73054f7b8b58	traces: ngc controls
+b5f7e689423c0426b2e534ef04a8929719d9288e	bc4d627ddc9bcfe5568179482d1bdbb09f957b34	Bench: perf profile runner for the GC A/B
+785038533dd477931c5f1eb0940df062d5e6ce31	fd65b2c3cb1b3146ed7d9dac07ce2cad3bec3808	traces: ngc profile before
+1b97832d57f83f5b3ed4411b20df28a47c6547e8	ae61514abc7a12cbca087af5b36a94f560b00f0d	traces: ngc profile record wording
+8f7c9a77a59e67d14ffddf36fa49043a9a415729	8cc442fe0fc4f1cbe7f61a743767f3aa09e4be6c	GC native: view module, typed atomics, worklist and allocation
+0b3c10c98976282d26c536ff7510bdeba41f9698	037b49e87c62a0bcddc30434b4f6e83ff73e349c	traces: ngc task 3 oracle and tripwire
+4e4df9bdc20635750a432becf58d4b3abde795b8	ba3ba8420017ca6feebaefe8b12b59479e610f5a	GC native: gen2
+405bcfae3d1fdcf1dd264c1acd007fb1a5b1403d	bba1a3f9b403c45c592f2a4f8f018d0067f48a35	traces: ngc task 4 oracle and tripwire
+45a5575cb8e9178f4c1022b12f1cd9280f48e93b	4a55e5ec67cc6b0c05ffdcdd9562d6df66f64751	GC native: roots
+d9c3af1b672ed564699e9fe2a6523a94146a8f83	925468116d07b69cac10b9947c3c7f7235c7d876	traces: ngc task 5 oracle and tripwire
+2f6736cdf7652c6c2378091405981ada4a153c1e	d1292d46e52b76c5a9d3705dd23d4eb751217baf	GC native: collect
+e743cf08e6cbacfc4407701ebe8bbb06d68f19cf	2b6301d90c5f70ddf9d8ba946665858e8941ad6b	traces: ngc task 6 oracle, tripwire, suites and cleanup
+c17926d6de6aff91e6291e5ba8b5f25c73b601e3	042482d9e239ce4215eeaddb3128507bd35ea958	GC native: mvm_allocator remap over MVM_realloc
+ba4b16487512fafc9504ba375460986e9952cbbc	fc60aced22767d177e5bc94a492a8eb0689c8904	traces: ngc task 6 re-run after ruling R10
+eed1eb72ba3714170030d9e9e2f46f8552f0cc9f	8ed3fe458051624d9c7548f9dbf63ce4e2740cfb	GC native: wb, objectid, finalize, debug
+8e8478299a9a7ef7c7d8442b471e4ef31eea1972	5ed67ebcc08c2901a2c2096bd2d4e77ad6f79000	traces: ngc task 7 oracle and tripwire
+6366ac33ce5aa72c735c441215782594fbcdec57	3c622f1de6650cf7d049505b8b494db3648c440a	GC native: objectid use_allocation keeps the C NULL contract
+cff7e5acaa33fe007b8fe21a84871e3286cf3092	907a3ccbeb89a166ab3f4a6fa799a2db1413d132	traces: ngc task 7 re-run after review fix round 1
+b0b3a48d699243f6c509e6448ce581025a44397d	e754e058c120fc105cc0a6386fabcbc877597b77	GC native: orchestrate
+ac196f5eb0cf4fd15474269e2278ed337851518f	d70d6788dc181be6b56a8fc1dab170238453e8e2	traces: ngc task 8 records
+1a70642f9f4845633b554f98058bb84c04acc97a	6a90c8cf2ae5cd3d5c57ee68c38df7ba7230ce06	Bench: three-sided ab.sh
+451eec2746fd89ee129b5793eee30c227576bc30	c05b0a1ad4a50bce03de257b1cb66b1e4d99ed1f	GC native: docs, acceptance
+85d1c503a5be66906c4596753cdf49fc7ac1aa62	decbbcd9616e87f3724471ccc625fda1d8a38684	traces: ngc acceptance records
+071571830912cde02547c898a1050b3eab0cf2e7	f9ac65d4c97bd0d1fd9ae4445eda32b48c1f6352	GC native: final review fixes
+894824761ddb8e4756be7ce1a4fb96c5a383af24	705fa9cd7828d2567b5b8e67172d9defb1803396	traces: ngc final review fixes
+66ff45c8c7a520c75205c612e8f1e370f3e5572a	3d3ecc48b9988dc328903da277d9522d448ef5fe	traces: ngc final review and ledger
+67e0c065f9b997e72f98388f3d4e8cd3bdc4604a	e721e97a6063fe9fb4799622690860e927fa2703	traces: cb call-boundary design
+3145f190e9ab75414a8e96b4281f28ce42551b4d	5fc1a379d799d33b575a497fb81b9c043d6f49f2	traces: cb call-boundary plan
+782a56faad5b10c1e2638c7f9acaca2c625bf291	bf74a54d77e0e7376fda3eb1d4192b044c98296e	GC: keep gen2Add and addToQueue out of line as the C does
+c5aebb78a929c7f5d5a4534c90c61e8d2746302f	5c59256517ca57637db70f0242f6dcde431a1ee3	GC: keep the worklist growth and walkQueues out of line as the C does
+6cfbe7e3fe25b86dd9efda629ed9c265799cf640	21982b82212f39267d0dd87bacf3d076943314de	traces: cb call-boundary audit
+2f1c61e62bd7fe54736e61081e2475205921d78f	64dea041686e86b733ef6864cf8d096a32c2c51e	traces: cb prefixes and oracle
+11a2e2e846571d0616b6ebff2fa7a7e48d1052af	d583a3926687c6a04bd0c5e2572abdeea055b199	traces: cb oracle driver defaults to group a
+bcb1e18b9066b0f5d396626c7515ffa99b732a19	b46c398a1a9fe52187803c1f639388f48119c0af	GC: call-boundary docs
+c355514554393088aabd2b244b9c7e5e5c10b63f	7d8634aad050949fd74613937dd02ea645819fc4	traces: cb acceptance records
+bd7ac476a9fd4955216b1be78c3e0e227a9976e7	251f8c613a4caa8c3105191aed40f574ccb5e5ac	traces: cb bad-packages re-run
+d0a42f79fd5126307504218bf99569f0fbf8f76f	0e3c22c2af498e56fb61c30149186c7ef9710c08	GC: call-boundary final review fixes
+4e7e981dde1ce3102ede92ba8b890a9c5b1fd023	1c84f6fbb70dbdfcc0257e97dca466779c7a6275	traces: cb ledger and final review
+e1ec6b4233ff45d1b16cf92b7ae7b1af643ca170	a0f495cd8c9c8af4e5516fb646b970496948b14e	traces: va VMArray REPR design
+0a13b95be49caccb239988b409cc86f62afc0492	a16434ac3dfd25ab4143d1086b09874a550093f9	traces: va VMArray REPR plan
+6b45869d97d8e13cc91bae44fe64f1c0d7fcfa32	758acf9c31db6867f85a444d350a1c13bcb8e6b9	Add the -Dzig-reprs switch and the [zig-reprs] section
+ea8c48954304c5cc1d6ba4919c81b3d7d0cdc80f	a256e3760878e228f5896c526cb478e02465ecb3	traces: va prefixes
+b3cebf95d1f3670d6c59851bd905cdf60bec8eab	234280cd14d3904cac13b1e75f2debae2cf2abdb	Add the VMArray differential programs and their runner
+d3ab09663e7495b1c1ecd3b91223a26a22b988f4	11e558a85b1c3594e119c185e94298b4113fabcd	diff.sh: tell the undefined self-splice lines apart, and three checks
+a924766651f09ec0896c77c6449438809e6199c8	ab2fe6824585e11dad0752b38a7d3bc48e2c89e0	traces: va design and plan kind counts
+e37bf0c789ba32851e99287063b95c7b3d0f1db5	ad006987fae04cbce7dbc2031ee746ba9d19b5a5	traces: va adoption audit and kind differences
+d29e87273a3aa6f2e11ab9905740b06f1df6fd4f	ab227470b1d98b2ac763b12c6759d39a5a3fd0c1	traces: va Task 3 records, review corrections
+26bfafac65e1c9d2fa177b0b411ccf838d90d3aa	36ff15699b6ec7d9a2825f1818a19c7a3776e418	Add the REPR vtable builder repr.Ops and its repr-test root
+f74f80ee05d7b19746efdca44ca58356b838ec08	1f5978ca932cabd18dce1e3a4daf4927490ab353	Add the VMArray kind table and slot storage with their tests
+97faeec0833cf21fdfdeceb226a9df3dfd0a8d6e	3dd40ecb0b4ed0b395b643a00e5ac96736f1a3a7	Add the VMArray element operations, the mark and the heap-snapshot hook
+02e4c8bd90c89ae51bd8afe9c3b3f4d7300b9c0b	33daa64b48ed68eef5b69235032e9fdbe5e04cd0	VMArray: fault where the C reads through NULL instead of unwrapping it
+f4b8f2314e573e2be1e5898ded92c3d20f2d24a7	5e1980b04020d071decd677452f86fb1421aae2f	VMArray: read the REPR data and slots no earlier than the C does
+c139c3affa939fdc4cea45cb2b85759840e842fe	d92c2572faf97c9e71662b99be35170a8ab6bb0c	diff.sh: exit 3 only where the head equals memmove; show newline-only diffs
+a806a9da38599f2f3819633a76242444501c4674	53d6e0f7304a3df92c224d36deffef4b3b08d456	VMArray: serialization, compose, spesh and JIT hooks; the array goes Zig
+f83b204c6e142fb767cb3485dae81736413f79a6	371a36178ca04e06427f2eb21ee63c26dfcc0093	traces: va switch-on records
+bfebdc43db46089f6c7173b6aec714136ae515d6	e4614bca268d2e3906f9347c6fadaa7259a7bdad	diff.sh: model the diff-raku self-splices; refuse duplicates; no stale files
+472cf7e921065b4138190722757d61576d1b2823	3b1f2bbc55774aa7bd4a2f99d0112313d1fd058b	repr.Ops: a slot may be declared null; two test-hygiene fixes
+bea13d1017ffc0aae0341580664c5bc4594632a7	94fdd2815c8d94e1ed168f5a1495a135b9e33e6c	repr-test: P6int and MVMCode declared for repr.Ops dump as their C tables
+03e7046098130236ddf1feaed8e3a09d5e4aeddf	9cff47589c8e15d2c94d22cc6a48e12168269bce	docs: the REPR mechanism; traces: va Task 8 evidence
+f24d7f9970b0ac50ff88dd7cf6bb227a433332ea	b0d50cdec410c2e29ccd7f22c7f4314296ea333c	traces: va Task 8, the stress cleanup miss pooled and ruled
+5f8cfedd4cb81c2a8452eafca18787c5f1749603	d68e1eb89a5698b45867db9edb41d10bfd1982b7	docs: adding a stored kind means renumbering the six without storage
+584d21d026e57c22abbc9ea9f7e8198b06246fb2	5c47c9fbf919c7841626b1885dbf7976ac6bf83e	VMArray: the final review's fix wave; wrap where the C's size_t wraps
+f858a8c874a13c85b5d7ecb8840429b4081bab20	1565136e6506e51380b979639fc864aa8ea713bd	docs: the REPRs section after the fix wave
+2b27377eb870532d7b1391f69aa668d568a5b2b8	dd9489d5ff4a84a6764dacfb100fd4ac6fa9809c	traces: va fix wave, re-verification at 584d21d02 and the whole-system check
+ac6cf873c87d0368b6701f129dbfc7689a1b4a41	bbbff38e4800fa2de57f5ec6447c87595545d355	traces: va ledger and final reviews
+df104d5ac3fe75510e7d9171a1e2df6efe9d8f1f	0cbda7691f1acc261d24a3c8ce6e1f4779330379	traces: va, the self-splice decision
+8a49f50eb69e83e49c47e870f82ec83f618d3caa	a63ead43af0286da212aee756929722e2645b77a	traces: plan for the VMArray C fixes
+a2e4583d619d648fe3e1516a9df59e0d7e9fb87f	38b36ea16de0452ddda3499e6c16d0c32af3d5bf	traces: cfix baseline, reproducers and classification
+450dddf721300e3d1739dffdfc3644f16ff55bf7	1da765d0cb5c729e1f1035e9a76e365197db7b23	traces: cfix baseline corrected after review; plan gate for S amended
+76442d941d678980de477436ed283253f5370fa4	cfe1c0576c844edc8a30e8b1698113817563d2f2	traces: cfix areas S and G
+d4d83eca481b828f087bbc879fdba23ebb34d848	02317529157fa55a379ffcd5cd704efb6f01df15	traces: cfix S and G after review
+3a95b7efd84babaa01d3acab6631ba639f9ab419	fe1e5e4fccb31a88dd64f00a3d7d1f3b870e648d	traces: cfix areas P and T
+f0b96414a3829d7a69a34257d346c00226ae4b08	ace5f62df8624a8e11f5a48b2bbb7f49de821e92	traces: cfix areas B, R and M
+c1b78d77a101dd46bb5195ad4b5f2c651a7c05f4	1267ba1d024c1efdd1bc0a45530fd9a843b3b9b4	traces: cfix P and T after review
+20c7ac7182597f16c9306e85f0723927538ca602	a324ea83ee5e9a9335cf27ee3be467e5c0256dc8	traces: cfix P suites, B R M after review
+d23749ada6475fd0190a54259a2eb18a7a664a33	a61a364d928b96fb1e5d94c13ab75a35bc487670	traces: cfix areas N, E, O and D
+1ee33198fcf02540c80cdeb98a1f33fea0504927	dropped: in upstream b2cbdc57c	Use memmove for a VMArray splice of an array into itself
+23e13f57c70bf30a4424ed0b09d995cd5a9a230a	dropped: in upstream 6ee35f98a	Copy backwards in a VMArray self-splice that goes element by element
+8ec451aa6365d58f53213fe1dba1814beed980d9	dropped: in upstream 5febdef32	Don't move start in a VMArray splice of an array into itself at offset 0
+c74f4306cf967667104a2567d29aaad8670ce938	a87f8798091c3cde9914cb5647f0556032068b3b	VMArray: a self-splice as the fixed C; undefined-lines.txt empty
+f7417f244104d1cb7e6871622ba602be34cdf9f1	c90bc86c7a4c1ab40b3375a781da2131d5405b04	Throw instead of wrapping when growing a VMArray to near 2**64 elements
+730da6877b69f3fa1c9f8012f9f23233cd79ddda	ac75588ec748045f46bf5622f9f30e44ec674487	VMArray: refuse a growth that wraps near 2**64 elements, as the fixed C
+a413f6c926f58277c03bfcacbf723a0767515830	dropped: in upstream 2041fa1b6	Refuse a VMArray splice from a non-empty source that is not a VMArray
+d4eefd67cd817e50329cbc9875670fd6bd288391	dropped: in upstream 2041fa1b6	Refuse a VMArray splice into or out of a kind without storage
+32dae23af281a571b94f7897d94d0e0acdeb94b8	dropped: in upstream 2041fa1b6	Refuse a VMArray splice between element kinds that would be reinterpreted
+15a43ab00232bdec521e62aa3d59822317a5f2f3	f8615ed4042a87ace843aec55e2566f7701ea4b9	VMArray: refuse the splices the fixed C refuses, with its messages
+bf7aa193ab89d451748c72ec02a15a4f245ddbcd	dropped: in upstream f27687e21	Check the register kind before dropping the element in VMArray pop
+f044b7c4bf6907ff762302affe5eae414428bf7b	dropped: in upstream f27687e21	Check the register kind before moving start in VMArray unshift
+2fc72ecfca4c75f0d95195069bfdc156b3110f7f	2540547274c893d456ad8bdb83a65d25f53d323d	VMArray: a rejected pop or unshift leaves the array, as the fixed C
+3e974e20b3fc0a6bb1d7590231a08c849a74816f	4fc41ce0f39d8839aad4a3508a2daa1feba77c79	Bound VMArray read_buf by elems, not by start + elems
+a02b7273496f60c98a6c1baf29bd95d920767e10	4c91922211a5fd782ade12328f19531a19585183	Compare VMArray read_buf and write_buf offsets in elements first
+6775d4e32b902cba27e1ba7d95c43e0c0733f3d6	419b0cf667a693867d2c89a4c0ffe5d76d6e3957	Refuse VMArray write_buf on element kinds without storage
+fa67271bc20ec888f4669c33eabb74cdc68cfe7e	9074d7c87bbcd33e23ce9ba5cfd2eb740b2ed210	VMArray: read_buf and write_buf bounds as the fixed C
+105684bcc40a5c038c8663774939abb213732637	6745ffde39ff0ecf1025be6f0ae292efeeda740e	Refuse recomposing a VMArray type to another element kind
+607c25b366f180062894dfebb553644e65c13123	8a141e9632f29d4c00859cf304dace114b6c5ad0	VMArray: refuse recomposing a type to another element kind, as the fixed C
+d1746fc091f81e097e74444212441470e50df17f	51780feaeab2f32638a70546d1b028b21f9616b3	Make the GC worklist's item counts 64-bit
+28c4cc3d0eebf94e74bc310fd6369c02cc690c14	33a48095b913265a62b7dc1cf806fe3cef4f1264	gc: the worklist counts are 64-bit in the Zig collector too
+5c3f435bba3c4619ac34011204a68dbe80b5a3ec	dropped: in upstream 5249be7aa	Set the ssize of nqp::normalizecodes's result in elements
+5cf04cb15dc73251d6aeba510f4a95a702cf8824	dropped: in upstream 5249be7aa	Free the old slots of nqp::strtocodes's output array
+4d009492676bbeefb0c0c56c4ba9d687741f9773	087ed88553b182c2e123b310a019a4cc79bf239f	Append nqp::encode's bytes after the last element, in whole elements
+df9c814400eccef6700ee5e2d46d99ad7abcfd31	5dc1db746ececc7b80ff116a6ac2ca95ee2027d8	Keep the last partial element when nqp::encode adopts its buffer
+09936a2676db61bf21f1d7f065d9801ab3be6fe3	acc83887dcfc5e30cdfbb70d7f957578fc800b9e	Check spawnprocasync's buf_type at the spawn, and keep it
+c35d540183a52955555f6a9a473df7a0c5d8f802	11093ce9314b493d5095c7f0174527524d5c4551	Root the result of read_array_var and read_hash_str_var across read_ref
+dc190be8f5c208d1e59585a482349671013cecb6	78eae9d55c4743db4ca02e3304717fb405600746	Root the frame deserialize_context fills across read_ref
+282b04734c8e50a4a55e14f6124438dc75acd4c9	a162a7858997e1eac4297e3d819a89fe472a9afa	VMArray: explicit names in the code the cfix mirror added or touched
+b04b110f363b1d58af9f3e2438e3b7a8ad309eaf	f6fe4e924209a27caa94f452a43f615e4845acbf	tools/bench/repr: drive what the C fixes made drivable; no recompose to another kind
+d5999adfaa664811d1b261b66e8e0c71cb9f2dd8	94f746efa43c3ecf3079de0f7a3b7558d8f5b581	docs: the REPRs section and the worklist row after the cfix mirror
+ad917827049be2a3f5100fe5c3513a10ad026a14	fa6526da35847c4b0fb0a2cf84c01278ba30f933	traces: cfix mirror (Task 6)
+0d759048af89c0e2932e0921d29d1e85ea4d908c	8815d5c6b166b702823a2a4ba78928ff00772bbc	VMArray: the review's fix wave on the cfix mirror
+9fdcef83ad63f7fa4fedf9c95dc551ddaff1c7a4	304e46f12b9be4ed8fd13888abd7d6ffc0f61985	traces: cfix mirror, final fix wave (Task 6)
+0d4149a90bc9980a2db81633ee82eef299ffac86	fb4084f9890d0911d7397ae36923340e83688d42	traces: cfix ledger and plan Outcome (Task 7)
+99f7ce8cd00180cd45ccf64f5498178422554009	8429e10db271f3f7f66d5ce1abe9bdcaa13e3bc6	traces: open-bugs record; pointer to the rebased traces history
+3c8556c9d52f91a169e187535611a47b58aef245	37143d9a95de308ff33aedd7d59dd0b907757067	tools/bench/repr: a VMArray push benchmark (push 10M, push 8 / pop 8)
+2912653aa5df2d73f62f19af014d0f9fa780254d	cc249e5125e9e16610212e15b27a964312bc8060	traces: open-bugs design, plan and Task 1 baseline
+f70792a18444c9d2addf7a0b4443e5d68afcb10b	dc57658daad823d7639755d9dd3e98f72a8688a4	traces: Task 1 fix round 1 (OB3 JIT evidence, build script)
+0feb0de01ee3933c73110289f69264e6a35ee0a8	2d1253da531a649ba8da21e9fad52777de12742b	traces: Task 1 fix round 2 (JIT evidence path match)
+ce639351670789ab331e1ba816d58c00a712a1ef	6f175b834552736ca66dfcfbc72d04d6979c0a41	Refuse composing a VMArray with an element type narrower than 8 bits
+75e171c3149f0e148cefafe800c4dd2aef2a7f2f	bda26f0b3045ee79abd99bd8ec055b493f079a88	zig: refuse composing a VMArray with an element type narrower than 8 bits
+02289298c374c379df240996dd44c6b591179208	607f68f2d0a8770d6b0948240e4c29f8eba5dee6	Name a type without a debug name <anon> in the VMArray recompose refusal
+a1fa9aed7353960804e67e76b8261f68b4f7a43b	c5875a44f9fd3727d47fabeb068be04cdf7029c8	zig: name a type without a debug name <anon> in the recompose refusal
+9b511d4e3d65862ba69ab18167f43703007a0dea	20ba518c74efac75e633d585c4f879f4878945c9	tools/bench/repr: expect the compose refusal for kinds without storage
+d6dcc43e3b771835734e7629f70fafbfb81eeab5	d46411d2e82db57e3eb27754afcaa2a2c379d904	traces: Task 2 (areas K and M)
+771b359b6cae4b5c914b4eaa4b03e617740320d1	a2042a6f1fd410b75c0112309dbb4619ff2a4456	Refuse a type object as the source of a VMArray splice or slice
+14b8171801938c55d54879e0f637481f994db975	e8d031f266f957875a57e3f415f7d278ac02dda6	zig: refuse a type object as the source of a VMArray splice or slice
+981c4a8f2b4cb3eb4f6345224a7ce44d13018f46	34dc97bccd391daca7902ce5272e9afa558ee478	Check the register kind before growing in VMArray push and bind_pos
+7ff607fd14d56ba3de2f889ff1b44b2194bf67ba	340f9fe1bedee5fb967d23d94a941725b4007952	zig: check the register kind before growing in VMArray push and bind_pos
+a8a712e6c447e5538200962a2711972836a8b2c9	f3929efe2ef3e8bc52c9c5ecca9110850a3d8be7	tools/bench/repr: drive type-object splices and slices, rejected push and bindpos
+cd2826682ce0c5971e8a224b2a507eaedf66271c	bbf567ef5f09532ceb5de02eb1d62edbbaf9dc29	traces: Task 3 (areas Y and Q)
+48fd690527984a633e7341701dbe785f3c010e79	0ea1d0eef579f78729c38c22f50afa114d7d832b	Grow VMArray write_buf by whole elements; name the num kinds in its message
+1c80e9440565095ac808acff9d8751784349c438	addaf2f8a77e942f9377ecc1d0382c80c4593943	zig: grow VMArray writeBuf by whole elements; name the num kinds in its message
+ec2ad02f76870e00ce6ba73f491181d93321ee4f	418b4fea3bc06431b0ab00c3f321b28a4bb49a50	Check the element count before allocating in VMArray deserialize
+63a91150811cd1cffc0bc74059c6e5a931206495	9ad180d10893e1c35a27c24744492036331ad303	zig: check the element count before allocating in VMArray deserialize
+bb0eda68f425983bc82c0346fb4f1e5751fd6922	1f2581d06daccd8a0b9d4276447e1905d803545a	Return VMNull for a hole popped or shifted from a VMArray of objects
+922bbfb4df1af1f27cd55330d851c615b0aecb2c	3c8f253f3f13c6548daa1eee7f821726183e5a3c	zig: return VMNull for a hole popped or shifted from a VMArray of objects
+3393c59322e92f573938e6746c1d454b7bcdb3be	21180b6787bcd329021b430edc01202b36a914bd	tools/bench/repr: drive write_buf growth by whole elements and popped holes
+2e32a319182c300e557a877b2f965ecb1d8710ea	5e21c0d2fbb90629d0ecc0211a52deb087f1dec2	traces: Task 4 (areas W, V and H)
+3f4dd1c69f928964e01a52847d4fa980e1aac280	4a2acd910a8c5038e993464bc7e8bc22837026ad	tools/bench/repr: longer cases for the push benchmark
+591f3c20b8313e90b5abadabca31d784b761e758	baab377fd33a896838d03af563d622f4574021c8	VMArray: zero the slots growth within the storage exposes
+8223cc952180c24b7ff41bef799f8021d864beb9	81ccfb930cf56cf86d47b3696e551265c3d4e8c5	zig: zero the slots growth within a VMArray's storage exposes
+ec2e4f080641ebc7ca770d5dd5aaac0324aa34a7	62d6ff19292ceb33556156dc568001b30f220ca2	tools/bench/repr: drive growth within the storage over old bytes
+0e52acce3ab9d6b331608c5f6f1b6874d3f12793	41e6a61cef39167d7700b9fd433bfc38104aa71e	traces: Task 5 (area Z), blocked by the benchmark
+963665442602514c873dc71c8267559bacb949da	22107d8b9b6c49a6060b23ec929d95af0a59c4a1	VMArray: let push and unshift grow without zeroing what they write
+8b1ff900c91fdbfe850b13fbb0fb06d817fea7cc	5459fc3d4fa37de5bbba9cfc1744719933350211	zig: let VMArray push and unshift grow without zeroing what they write
+bef116732e5d000c0e42895f9f1d792f996755bd	e4a5853e9d5df8a1dc26a77e07cc36ad179390cf	traces: Task 5 area Z second mechanism (blocked), OB21, pre-Z gap
+7de5d6a7ae799b1fa4e873c425b9d8a6029ef779	84e33b20c49f91b0b09fa2163a34f0de2b982f29	traces: Z, a P6opaque oslice observation
+b87b79815f29fc1fc0ab3ca56ec246745ddbc0fb	e83246e6692ae3246c358e6a6417bfa5f3c1ecd5	VMArray push: one dispatch on the slot type
+3c74bbf4ce83e1e5251addf5ed03a863aed0b7d4	d6dc115844ef17949106183d3dd53115cb283c1e	traces: Task 5 area Z accepted, push follow-up, remaining steps
+eb98fd0bae7896d9be4d2f92fc77f2725b025a01	5df7b4e1094cfebeed3171fe5d0d5ca33707f93a	VMArray: zero a reallocation from the old window's end
+30ce0ba0acf2f1a3667df44844a8c46080b13cb1	2ed951c9dde2b9df8781bfb1568a487b5ce3671f	zig: zero a VMArray reallocation from the old window's end
+bf39c32cc7fc760dc5337ca935cb2ff9c2b93efa	f9daa5f940ecf92096065eea2a838ffedf2b1988	tools/bench/repr: OB21 with a shift before a growth past ssize
+8f5516a209c32e696f02c8ff65250f6f5c933a67	61cdf61d7e57aa87dfd7c7ce02812344283c027c	traces: Task 5 area Z fix round 1
+30134b93140857b0153e97f5b7d6b8a58a1e7fc3	6d5bf76158350e85b3e5889ce14205cb811e781e	VMArray: round a large growth with a 64-bit mask (OB1)
+f2c32559af838f48c1e35df5029a4bfc93dfd638	9d8450278d7742197f224e551e4e65b83bf08960	buffer ops: apply the interpreter's checks in the JIT, size writenum (OB3)
+fd8f245f57d6fee15bfee0949ad6c50cabbfc6cf	b4061dac8e9e44ca016d8c3553839e1022fef638	MVMHash deserialize: root the key across read_ref (OB5)
+a8bfc11fd884aa00a9587f63d0143a67bea29608	54ee0156727af9e54b9d46e6c1d8e69415ef43dc	normalizecodes: empty input gives an empty output (OB9)
+2c7d1dfb9bc38a57ddfb48603a0fd23a96482abd	3e7e1dd0518ddf3351b7057b351bd2c1e786ee77	encode: do not leak the encoded buffer when the resize throws (OB10)
+d68a0ec8c7e7be01752cbf28cabbcd36b796a60e	0df5fc49accdfc3ece83a8688ca89ce73a4bbd9c	traces: Task 6 shared C
+5477cbdf156b4080c038bd384785151befbd56d1	d47d4651b6c9af02fc55878a13e4de87810edad2	docs, traces: Task 7 gate and record (open-bugs fixes)
+03f8453f869a34ede1cb2db59da5e4ee4eec2ade	187ca9b264ba0b0d65d251ac126cf26297760e20	traces: Task 7 fix round 1 (benchmark at the tip, commit order, OB25)
+4d962a5f0c1e1c61b837bc2faefa6a492fd296e2	570bd165468c58e6bf21cf498c59e50ee727bebb	zig: run the rejected push and bind_pos tests through the library too
+96a9a1a07da3d9654389dad15fb92848f0bde1d7	c0e852db91cf0e3bf1be7a6957154903c1a2a947	VMArray push: pin the order the register-kind table relies on
+a2fc519a474ba5ce2ef343392d9c062e3817d8d8	b151c4160b5e0879c56c90c20285d5985e9774ee	traces: Task 7 final fix wave (final tip gate, net cost, decisions)
+e23218a2126c0b434acc0d481b09349b3fae5bc7	7538d1eb8150c57688799ff6871721d9efdff047	traces: ob ledger and plan Outcome
+a5e4fca341820327285e9dd1c5ff362dbaec27eb	3cdc6af927dfce54786f826180d449f07453837a	traces: ob-profile (C push/pop cost profiled)
