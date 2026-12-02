@@ -1,0 +1,3 @@
+35a36,37
+> Added 2026-12-01, on the rebased branches. `blocked.nqp`, 300 runs per build: `main` 129 clean (171 segfaults); this change 300 clean; with the wait on top 300 clean. On a build with a 512 KiB nursery and `MVM_GC_DEBUG 1`, `running.nqp` with longer loops: `main` panics in 150 of 150 runs; this change without the wait hangs at exit in 58 of 62 (the background thread has started a collection and waits on `cond_gc_start` for the main thread, which is already in `MVM_vm_destroy_instance` destroying that condition variable); with the wait on top 150 of 150 are clean. So this PR should not be merged without the follow-up.
+> 

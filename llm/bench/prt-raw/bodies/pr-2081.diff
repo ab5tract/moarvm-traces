@@ -1,0 +1,3 @@
+0a1,2
+> **Update, 2026-12-01:** the commit was amended (40b448381 before, 0cb423a59 now, on the same base). One change: the refusal now names a type without a debug name `<anon>`. `MVM_6model_get_stable_debug_name` gives an empty string for such a type (one made by `nqp::newtype` with no `nqp::setdebugtypename`), so the message read "Type  is already composed with another element kind", with two spaces. Nothing else changed. Merged into `main` at 19fc0d8d9, nqp's and Rakudo's test suites pass locally on Linux with gcc, and the recompose programs run with no AddressSanitizer report.
+> 

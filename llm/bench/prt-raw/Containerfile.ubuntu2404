@@ -1,0 +1,10 @@
+# Ubuntu 24.04 with what upstream's CI installs on its ubuntu-24.04 agents
+# for the Linux jobs (libzstd-dev, valgrind) plus the compilers and tools the
+# hosted image already has. Used for CI's leak step and for checks that need
+# the CI's compiler and C library rather than the host's.
+FROM docker.io/library/ubuntu:24.04
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      build-essential clang perl git ca-certificates pkg-config \
+      libzstd-dev libffi-dev valgrind libc6-dbg \
+ && rm -rf /var/lib/apt/lists/*

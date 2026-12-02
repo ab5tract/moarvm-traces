@@ -1,0 +1,24 @@
+2026-12-01T20:50:54.4083030Z ##[section]Starting: Build MoarVM
+2026-12-01T20:50:54.4101640Z ==============================================================================
+2026-12-01T20:50:54.4101980Z Task         : Command line
+2026-12-01T20:50:54.4102190Z Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+2026-12-01T20:50:54.4102520Z Version      : 2.281.0
+2026-12-01T20:50:54.4102710Z Author       : Microsoft Corporation
+2026-12-01T20:50:54.4102920Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+2026-12-01T20:50:54.4103230Z ==============================================================================
+2026-12-01T20:50:54.6585760Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-12-01T20:50:54.9296060Z Generating script.
+2026-12-01T20:50:54.9358880Z ========================== Starting Command Output ===========================
+2026-12-01T20:50:54.9361470Z [command]/bin/bash --noprofile --norc /Users/runner/work/_temp/62ea481d-1272-46dd-9274-8f795d63a21d.sh
+2026-12-01T20:50:57.7870500Z Welcome to MoarVM!
+2026-12-01T20:50:57.7932210Z 
+2026-12-01T20:51:15.1361370Z Updating submodules .................................... fatal: unable to access 'https://github.com/MoarVM/libatomic_ops/': Recv failure: Connection reset by peer
+2026-12-01T20:51:15.1455310Z fatal: Fetched in submodule path '3rdparty/libatomicops', but it did not contain 6210090ba8b0d8efcb4b532cc05cb3375ec7ad2e. Direct fetching of that commit failed.
+2026-12-01T20:51:15.1613810Z Use of uninitialized value $out in concatenation (.) or string at tools/update-submodules.pl line 108.
+2026-12-01T20:51:15.1615870Z 
+2026-12-01T20:51:15.1616710Z ===SORRY=== ERROR: Git submodule update with --depth 1 failed.
+2026-12-01T20:51:15.1618220Z The program's output was: 
+2026-12-01T20:51:16.8797490Z make: *** No rule to make target `install'.  Stop.
+2026-12-01T20:51:16.8870050Z 
+2026-12-01T20:51:16.8916330Z ##[error]Bash exited with code '2'.
+2026-12-01T20:51:16.8948180Z ##[section]Finishing: Build MoarVM

@@ -1,0 +1,44 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.archlinux.org>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+warning: File "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/prt-work/t/gcx-2073/install/lib/libmoar.so-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/prt-work/t/gcx-2073/install/lib/libmoar.so-gdb.py
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+main returning
+
+Thread 1 "moar" received signal SIGINT, Interrupt.
+0x00007ffff7096e17 in pthread_cond_destroy () from /usr/lib/libc.so.6
+
+Thread 3 (Thread 0x7ffff61f26c0 (LWP 440068) "moar"):
+#0  0x00007ffff70a08f2 in ?? () from /usr/lib/libc.so.6
+#1  0x00007ffff7094c79 in ?? () from /usr/lib/libc.so.6
+#2  0x00007ffff70974ec in pthread_cond_wait () from /usr/lib/libc.so.6
+#3  0x00007ffff7841509 in uv_cond_wait (cond=<optimized out>, mutex=<optimized out>) at 3rdparty/libuv/src/unix/thread.c:835
+#4  0x00007ffff76ab83c in MVM_gc_enter_from_allocator (tc=0x351f00c3800) at src/gc/orchestrate.c:595
+#5  0x00007ffff76abc8f in MVM_gc_allocate_nursery (tc=<optimized out>, size=<optimized out>) at src/gc/allocation.c:37
+#6  0x00007ffff725515b in ?? ()
+#7  0x0000000000000008 in ?? ()
+#8  0x00000351f0e80870 in ?? ()
+#9  0x00007ffff725548c in ?? ()
+#10 0x00000351f00c3800 in ?? ()
+#11 0x00000351f16fd050 in ?? ()
+#12 0x79503f89c9f74e00 in ?? ()
+#13 0x00007fffffffce27 in ?? ()
+
+Thread 1 (Thread 0x7ffff7f70580 (LWP 440060) "moar"):
+#0  0x00007ffff7096e17 in pthread_cond_destroy () from /usr/lib/libc.so.6
+#1  0x00007ffff7841409 in uv_cond_destroy (cond=cond@entry=0x351f00b01f8) at 3rdparty/libuv/src/unix/thread.c:799
+#2  0x00007ffff77e9777 in MVM_vm_destroy_instance (instance=0x351f00b0140) at src/moar.c:735
+#3  0x000055555555564f in main (argc=<optimized out>, argv=<optimized out>) at src/main.c:311

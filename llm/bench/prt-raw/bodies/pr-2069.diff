@@ -1,0 +1,3 @@
+0a1,2
+> **Update, 2026-12-01:** rebased onto `main` at 19fc0d8d9. No change other than the rebase: the one commit is the same patch (`git range-diff` reports it unchanged), a27bfbd80 before and 15554f250 now. On the new base, nqp's and Rakudo's test suites pass locally on Linux with gcc in two configurations (`--has-libffi`, and `--no-jit`).
+> 

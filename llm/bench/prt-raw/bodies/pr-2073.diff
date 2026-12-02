@@ -1,0 +1,3 @@
+0a1,2
+> **Update, 2026-12-01:** rebased onto `main` at 19fc0d8d9. #2072 has merged, so its commit is gone from this branch (a0d745e05 here is eb4d3dd59 on `main`, the same patch). The branch now carries two commits: fc729e19f, which is #2071's commit unchanged (415d79228 before), and e5cc24e5f, this PR's own and the one to review (5847ca7d3 before). `git range-diff` reports both unchanged. So read "Stacked on #2071 and #2072" below as "stacked on #2071"; the branch needs one more rebase when #2071 merges. On the new base, nqp's and Rakudo's test suites pass locally on Linux with gcc and with clang, and CI's valgrind step passes 20 times out of 20 in an Ubuntu 24.04 container.
+> 

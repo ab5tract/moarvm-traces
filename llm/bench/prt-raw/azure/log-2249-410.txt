@@ -1,0 +1,24 @@
+2026-11-24T12:50:56.2244445Z ##[section]Starting: Build NQP
+2026-11-24T12:50:56.2250588Z ==============================================================================
+2026-11-24T12:50:56.2250703Z Task         : Command line
+2026-11-24T12:50:56.2250766Z Description  : Run a command line script using Bash on Linux and macOS and cmd.exe on Windows
+2026-11-24T12:50:56.2250874Z Version      : 2.281.0
+2026-11-24T12:50:56.2250934Z Author       : Microsoft Corporation
+2026-11-24T12:50:56.2251012Z Help         : https://docs.microsoft.com/azure/devops/pipelines/tasks/utility/command-line
+2026-11-24T12:50:56.2251109Z ==============================================================================
+2026-11-24T12:50:56.2740059Z [Host] Selected Node version: Node24 (Strategy: Node24Strategy)
+2026-11-24T12:50:56.3356946Z Generating script.
+2026-11-24T12:50:56.3363899Z ========================== Starting Command Output ===========================
+2026-11-24T12:50:56.3379443Z [command]/usr/bin/bash --noprofile --norc /home/vsts/work/_temp/c42ea96f-46b1-4e95-96e3-80ea4c6f7138.sh
+2026-11-24T12:50:57.3680247Z Updating submodules .................................... OK
+2026-11-24T12:50:57.5119359Z ===SORRY!===
+2026-11-24T12:50:57.5129367Z   Found /home/vsts/work/1/nqp/../install/bin/moar version 2026.11-17-g429d14f77, which is too old. Wanted at least 2026.11-20-geb4d3dd59 at /home/vsts/work/1/nqp/3rdparty/nqp-configure/lib/NQP/Config.pm line 192.
+2026-11-24T12:50:57.5137797Z  at /home/vsts/work/1/nqp/3rdparty/nqp-configure/lib/NQP/Config.pm line 34.
+2026-11-24T12:50:57.5138846Z 	NQP::Config::__ANON__("===SORRY!===\x{a}  Found /home/vsts/work/1/nqp/../install/bin/moa"...) called at /home/vsts/work/1/nqp/3rdparty/nqp-configure/lib/NQP/Config.pm line 192
+2026-11-24T12:50:57.5139640Z 	NQP::Config::sorry(NQP::Config::NQP=HASH(0x558c1b5e2890), "Found /home/vsts/work/1/nqp/../install/bin/moar version 2026."...) called at /home/vsts/work/1/nqp/tools/lib/NQP/Config/NQP.pm line 353
+2026-11-24T12:50:57.5140462Z 	NQP::Config::NQP::gen_moar(NQP::Config::NQP=HASH(0x558c1b5e2890)) called at /home/vsts/work/1/nqp/tools/lib/NQP/Config/NQP.pm line 100
+2026-11-24T12:50:57.5141261Z 	NQP::Config::NQP::configure_moar_backend(NQP::Config::NQP=HASH(0x558c1b5e2890)) called at /home/vsts/work/1/nqp/3rdparty/nqp-configure/lib/NQP/Config.pm line 666
+2026-11-24T12:50:57.5142009Z 	NQP::Config::configure_active_backends(NQP::Config::NQP=HASH(0x558c1b5e2890)) called at Configure.pl line 137
+2026-11-24T12:50:57.5191879Z 
+2026-11-24T12:50:57.5247390Z ##[error]Bash exited with code '255'.
+2026-11-24T12:50:57.5284760Z ##[section]Finishing: Build NQP
