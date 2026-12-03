@@ -1,0 +1,10 @@
+6c6
+< - c5ae2e338 "Name the num kinds in the VMArray read_buf and write_buf refusal". Message text only: "requires an integer type" becomes "requires an integer or num type", because num32 and num64 arrays are accepted.
+---
+> - 769301c78 "Name the num kinds in the VMArray read_buf and write_buf refusal". Message text only: "requires an integer type" becomes "requires an integer or num type", because num32 and num64 arrays are accepted.
+10,11c10
+< The description is updated: the quoted message and the `Unable to allocate an array of N elements` numbers changed. CI is running on the new head.
+< 
+---
+> The description is updated: the quoted message and the `Unable to allocate an array of N elements` numbers changed. CI is running on the new head.
+\ No newline at end of file

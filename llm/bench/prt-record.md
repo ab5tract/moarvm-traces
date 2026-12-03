@@ -538,18 +538,33 @@ Azure's queue behind #2084's and started at 18:52Z.
 | PR | State | Evidence |
 |---|---|---|
 | #2069 | **DONE**: 21 of 21 on the retrigger (build 2264) | first run 19 of 21, both failures classified (network, flake on base) |
-| #2073 | **DONE** for CI: 21 of 21 (build 2263). Draft | one run; its own change is exercised by CI only in the valgrind step, see the experiment |
+| #2073 | **DONE**: 21 of 21 (build 2263). Marked ready 2026-12-03 | one run; its own change is exercised by CI only in the valgrind step, see the experiment |
 | #2085 | **DONE**: 21 of 21 (build 2262). Marked ready 2026-12-02 | includes `MVM_gcc_njit_libffi`, the job that failed before |
 | #2086 | **DONE**: 21 of 21 (build 2261). Marked ready 2026-12-02 | includes `MVM_gcc_libffi`, the job that failed before |
 | #2081 | **DONE**: 21 of 21 (build 2266) | amended commit |
-| #2074 | **DONE** for CI: 21 of 21 on the retrigger (build 2270). Draft | first run 20 of 21, the failure classified as a flake on base before the re-push |
-| #2080 | **DONE**: 21 of 21 on the retrigger (build 2276), head `769301c78` | first run (build 2273) 20 of 21, `MVM_Ub_22_gcc` cancelled after 180 minutes in the agent's `apt-get update` (infrastructure), classified before the re-push; approved before the two added commits; comment posted, it still names `c5ae2e338` |
+| #2074 | **DONE**: 21 of 21 on the retrigger (build 2270). Marked ready 2026-12-03 | first run 20 of 21, the failure classified as a flake on base before the re-push |
+| #2080 | **DONE**: 21 of 21 on the retrigger (build 2276), head `769301c78` | first run (build 2273) 20 of 21, `MVM_Ub_22_gcc` cancelled after 180 minutes in the agent's `apt-get update` (infrastructure), classified before the re-push; approved before the two added commits; comment posted, its hash updated 2026-12-03 |
 | #2084 | **DONE**: 21 of 21 (build 2272), first push | one commit added; the run started 47 minutes late (GitHub webhook incident) |
 
 All eight branches are green as of 2026-12-02T23:38Z. No fix was needed for any CI failure, so no
 description changed an assumption. Three branches used their one retrigger (#2069, #2074, #2080); none used
-a third push. Still with the author: the drafts #2073 and #2074; on #2080, the hash in the posted comment
-and a sentence about the second push (both proposed 2026-12-02, not posted).
+a third push.
+
+The author, 2026-12-03, on the four items then open ("1-4 approved"), all done at 07:56Z:
+
+- The posted comment on #2080 (issuecomment-7353321729) was edited: `c5ae2e338` became `769301c78`,
+  nothing else (`prt-raw/bodies/pr-2080-comment-live-before-hash.md`, `pr-2080-comment-after-hash.md`,
+  `pr-2080-comment-hash.diff`).
+- The sentence about the second push was appended to the last paragraph of #2080's update note: "The
+  branch was pushed a second time with an unchanged tree because the first CI run lost `MVM_Ub_22_gcc` for
+  a reason outside this change (the agent's package installation stalled until the job timed out)."
+  (`pr-2080-live-before-second-note.md`, `pr-2080-after-second-note.md`, `pr-2080-second-note.diff`).
+- #2073 and #2074 were marked ready for review, each with 23 of 23 checks passing on its head (`e5cc24e5f`,
+  `365a52c48`). No draft is left.
+- The traces repository and the port's `zig-hash-engine` were pushed to the fork (plain pushes).
+
+Nothing of this effort is waiting for the author. Open questions of the brief that this effort did not
+settle: fork CI (question 9) and OB5 on #2086 (question 10).
 
 ## For the author: decisions and texts (nothing here has been posted)
 

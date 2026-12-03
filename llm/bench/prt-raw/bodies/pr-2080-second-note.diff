@@ -1,0 +1,13 @@
+6c6
+< Either can be dropped, or moved to a PR of its own, on request. The text below is updated where they change it: the refusal message, and the element counts in "Unable to allocate an array of N elements" (the program outputs were taken again). Merged into `main` at 19fc0d8d9, nqp's and Rakudo's test suites pass locally on Linux with gcc (also with `--no-jit`), and the programs below and the grid run with no AddressSanitizer report.
+---
+> Either can be dropped, or moved to a PR of its own, on request. The text below is updated where they change it: the refusal message, and the element counts in "Unable to allocate an array of N elements" (the program outputs were taken again). Merged into `main` at 19fc0d8d9, nqp's and Rakudo's test suites pass locally on Linux with gcc (also with `--no-jit`), and the programs below and the grid run with no AddressSanitizer report. The branch was pushed a second time with an unchanged tree because the first CI run lost `MVM_Ub_22_gcc` for a reason outside this change (the agent's package installation stalled until the job timed out).
+106,110c106
+< 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+< 
+< 
+< 
+< 
+---
+> 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+\ No newline at end of file
