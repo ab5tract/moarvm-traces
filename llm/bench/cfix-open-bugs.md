@@ -48,9 +48,9 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB10 | nqp::encode leaks its buffer when the resize throws | strings/ops.c:MVM_string_encode_to_buf_config 1909-1911 | read | leak | nqp, only near the size limit | yes: the same C (port ops.c 1912-1919) |
 | OB11 | first compose of a VMArray type that already has instances changes their kind (PR #2081 refuses only a second compose) | VMArray.c:compose 1320-1333 (port: 1377-1405) | reproduced | type confusion (str: an object read as a string; native: pointers read as integers); memory unsafety for storage-less kinds without #2079/#2080 | nqp (`nqp::newtype` + `nqp::create` before `nqp::composetype`) | yes: vmarray/serial.zig:compose 271-291 |
 | OB12 | #2081's message has a double space for a type without a debug name | port VMArray.c:compose 1397-1399 (not in origin/main) | reproduced | cosmetic | nqp | yes: serial.zig:287 |
-| OB13 | ~2 % of `blocked.nqp --stress` runs segfault in `--full-cleanup` | unknown | observed, undiagnosed | crash at exit | moar --full-cleanup, stress prefixes | seen on the port's C-array and Zig-array builds; never run on upstream |
-| OB14 | under `-Doptimize=ReleaseSafe` every VM-booting unit test aborts ("cast causes pointer to be null") | unknown, Zig boot path | observed, undiagnosed | build (safety-checked builds unusable) | port build | port only (Zig code) |
-| OB15a | t/04-nativecall/02-simple-args.t 17-18 fail on the port's stack, pass on upstream | unknown | observed, undiagnosed | test failure | Raku | port's stack only |
+| OB13 | `blocked.nqp --stress` runs segfault in `--full-cleanup`: ~2 % on 2026-11-17, 1 in 600 on 2026-12-04 | unknown; a thread still running while global destruction frees (the wait in MVM_gc_global_destruction gives up after ~2 s, silently) | observed, undiagnosed; the Zig collector is not needed for it (stage C) | crash at exit | moar --full-cleanup, stress prefixes | seen with the Zig collector and with the port's C collector; upstream's 300 clean runs with the same C cannot exclude this rate |
+| OB14 | under `-Doptimize=ReleaseSafe` (and Debug) every VM-booting unit test aborts ("cast causes pointer to be null") | src/zig/gc/allocation.zig:167, `allocateStableExport`: a NULL `how` from bootstrap.c into a non-null parameter | fixed 2026-12-04 on branch zig-safe-build (5c4630829), not merged | build (safety-checked builds unusable) | port build | port only (Zig code) |
+| OB15a | t/04-nativecall/02-simple-args.t 17-18 fail on the port's stack, pass on upstream | the known clang + dyncall failure (rakudo#2124); the test's skip looks for "clang" in `cc`, the port reports `zig cc` | explained 2026-12-04 (control on upstream clang) | test failure | Raku | any clang build with dyncall; shows on the port because the skip misses it |
 | OB15b | the Perl (Configure.pl) build path of the port's change was never exercised | Configure.pl | observed (not run) | build | build | port only |
 | OB15c | the port has no AddressSanitizer build | build | observed | test coverage | - | port only |
 | OB15d | storage-less kinds keep NULL slots in Zig where C stores malloc(0) | storage.zig:grow 188-199 | read | none observed (pointer value differs) | nqp, nativecall | port only (deliberate) |
@@ -64,6 +64,8 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB23 | the JIT's generic repr-op calls (op_to_func's MVM_repr_*) skip the interpreter's concreteness check | jit/graph.c consume_reprop, op_to_func; 6model/reprconv.c (e.g. MVM_repr_bind_pos_i 288-293) | reproduced (bindpos_i; ASAN wild write on cfix-asan) | memory unsafety | nqp, JIT-compiled code given a type object | yes: shared C |
 | OB24 | deserialization holds the object being read (and body pointers) in unrooted C locals across calls that can allocate | serialization.c:deserialize_object 2671-; MVMHash.c:deserialize 194-200; every REPR's deserialize | read | memory unsafety, if the object could move there | serialization | yes: shared C; Zig VMArray deserialize the same shape |
 | OB25 | strtocodes of an empty string calls MVM_malloc(0), which panics where malloc(0) returns NULL | strings/normalize.c:MVM_unicode_string_to_codepoints 162 | read | crash (panic) on such a C library | nqp (`nqp::strtocodes`); Rakudo callers not searched | yes: shared C |
+| OB26 | `zig build unit-test -Doptimize=debug` does not link gc-test: `undefined symbol: __assert_single_arg` | the gc-test root's link | fixed 2026-12-04 on branch zig-safe-build (c8132145a), not merged | build (the collector's tests cannot run in Debug) | port build | port only |
+| OB27 | in Debug two gc-test tests that spawn a thread segfault writing the C thread-local `MVM_running_threads_context` | translated `MVM_set_running_threads_context`, called at allocation_test.zig:182 and orchestrate_test.zig:192 | observed 2026-12-04, not investigated | test failure in Debug only (safe and default builds pass) | port build | port only (test binary) |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -703,6 +705,25 @@ the #2081 branch so C and Zig keep the same text (the port's differential compar
 
 Status 2026-11-24: not in this campaign.
 
+Status 2026-12-04: still undiagnosed, suspects narrowed. The sentence below that it was "never run on
+upstream" is out of date: on 2026-12-01/02 the same programs ran on upstream C (prt-record.md, stage 4).
+Upstream main itself fails `blocked.nqp` (171 of 300 on a default build, 300 of 300 on a stress build), and
+upstream's fix (#2071 + #2073 + #2074) was clean in 2,100 runs over nine cells, stress builds included. The
+port's C `src/gc/orchestrate.c` equals that fix except for three debug-only blocks (stage-a-2026-12-04.md,
+section 3), and the port had the fix nine days before this crash was observed. Both crashing builds ran the
+Zig collector. So a wrong C fix is ruled out; the suspects are the Zig orchestration, something else in the
+Zig collector, or the debug-only blocks that a `-Dgc-debug=1` build compiles in. The control that separates
+them, a `-Dzig-gc=false` stress build of the port, has still not been built. The record reads the crash as
+a use-after-free; Zig's safe modes do not detect those, so a ReleaseSafe build is not the tool for it
+(concepts brief `egm/p6int-mvmcode-port`, finding 1).
+
+Status 2026-12-04, later (stage-c-2026-12-04.md): the control was built and run, 300 runs per program per
+cell. Zig collector: 900 of 900 clean. C collector (`-Dzig-gc=false`): one SIGSEGV in 300 `blocked` runs,
+with this entry's signature and the main thread in `MVM_gc_collect_free_gen2_unmarked` under
+`MVM_gc_global_destruction`. So the Zig collector is not needed for the crash, the rate is now about 1 in
+600 and not 2 %, and upstream's clean 300 runs cannot exclude that rate: "port only" is not established.
+The stage ended by its stop rule; the entry stays open.
+
 **Location.** Unknown. Crash during `--full-cleanup` global destruction, in a background thread.
 
 **What was observed** [record: va-cleanup.md; va-ledger.md Task 8; campaign 8 plan Outcome item 7]:
@@ -740,6 +761,22 @@ app-lifetime threads that are still running (wait, stop at a safepoint, or skip 
 
 Status 2026-11-24: not in this campaign.
 
+Status 2026-12-04: **located, not fixed** (stage-a-2026-12-04.md, section 1). Still present at the rebased
+tip b3c4b390b: 140 aborts (shim-test 7, hash-str-test 31, gc-test 48 and 1 failure that is the same abort in
+a forked child, repr-test 54). With `-Dstrip=false` every one has the same first frame,
+`src/zig/gc/allocation.zig:167`, where `allocateStableExport` passes C's `how` (NULL during bootstrap:
+bootstrap.c:19, 291, 298) to `allocateStable(..., how: Object)`, a parameter that cannot be null. It is the
+first STable the VM allocates, so no VM-booting test has ever got past it in a safe mode, and what lies
+behind it is unknown. The same panic at the same line happens in Debug, so it does not depend on LTO. The
+missing stack trace was the default stripping of non-debug builds. The fix is an audit of the exported
+functions' parameters against their C callers, of which this is the first case.
+
+Status 2026-12-04, later: **fixed on branch `zig-safe-build`** (5c4630829; stage-b-2026-12-04.md), not
+merged. `how` is optional. Behind it there was one more panic, in test code (odd integers stored as
+pointers, bb1868738). With both fixed the safe build passes the unit tests, builds nqp and Rakudo, passes
+nqp's suite and Rakudo's (bar OB15a) and the array differential, with no further panic. The exported
+functions' C callers were not audited one by one; the evidence is those runs.
+
 **What was observed** [record: va-ledger.md Task 5 "OBSERVATION for the user"; ngc-ledger.md Task 4 note; campaign
 8 plan Outcome item 4; va-final-review.md minor 7 and "Declined to judge"]: `zig build unit-test
 -Doptimize=ReleaseSafe` aborts every test that boots a VM with "panic: cast causes pointer to be null"
@@ -769,6 +806,18 @@ NULL as the C does. No behaviour choice expected.
 ### OB15a. t/04-nativecall/02-simple-args.t tests 17-18
 
 Status 2026-11-24: not in this campaign (still the only Rakudo `make test` failure on ob-c and ob-n).
+
+Status 2026-12-04: **explained; not a defect of the port's Zig code.** The two tests are `TakeUint8(0xFE)`
+and `TakeUint16(0xFFFE)` (the callee sees 0, the test expects 10 and 11). The test file skips them when
+`$*VM.config<cc>` contains "clang" and the nativecall backend is dyncall (rakudo/rakudo#2124, a known
+failure of that combination). The port compiles its C with `zig cc`, which is clang, and reports
+`cc=zig cc`, so the skip does not apply. Control: upstream main built with clang and dyncall
+(`.superpowers/prt-work/t/main-clang`), the same test with the skip condition replaced by `False`, fails
+tests 17 and 18 with the same "expected 10, got 0" and "expected 11, got 0". Since 2026-12-02 the failure
+was also known to follow the port's MoarVM and not its nqp or rakudo (rebase-2026-12-02.md: upstream nqp and
+Rakudo on the port's MoarVM fail it). Open choice for the owner: let the port's reported `cc` value contain
+"clang" (the skip then applies, as on upstream's clang builds), build with libffi, or leave the failure
+standing as the documented one.
 
 [record: cfix-baseline.md section 6; cfix-mirror.md section 5; va-suites.md section 2] Fails (Wstat 512, subtests
 17-18) on every port prefix since campaign 4, C and Zig REPRs alike; passes on cfix-base. The two runs differ in
@@ -1188,6 +1237,28 @@ builds (the port's zig build compiles mimalloc, build/zig/moar.zig).
 
 **Fix sketch.** Skip the allocation for 0 (and hand the output an empty array, as OB9's fix does for
 normalizecodes), or allocate at least one element.
+
+## OB26. Debug: the collector's test root does not link (added 2026-12-04)
+
+`zig build unit-test -Doptimize=debug` fails to build gc-test with `error: undefined symbol:
+__assert_single_arg`, "referenced by gc_test.o:.debug_info"; shim-test, hash-str-test and repr-test build and
+run in Debug (and abort at OB14's cast). Found in Stage A of the p6int-mvmcode brief
+(stage-a-2026-12-04.md, section 2); not investigated. It matters because Debug gives the best stack traces
+and the collector's own tests cannot use it.
+
+Status 2026-12-04, later: fixed on branch `zig-safe-build` (c8132145a). glibc declares the symbol and never
+defines it (it is used only inside an unevaluated `sizeof` in `assert`); the test root exports a definition
+in Debug only.
+
+## OB27. Debug: two thread tests segfault on the C thread-local (added 2026-12-04)
+
+With OB26 fixed, `zig build unit-test -Doptimize=debug` runs gc-test: 60 pass, 5 skipped, 2 crash with a
+segmentation fault (not a Zig panic): "allocation observes INTERRUPT set by another thread" and "a blocked
+thread's collection is stolen by the coordinator". Both die in the translated
+`MVM_set_running_threads_context` on the write to the thread-local `MVM_running_threads_context`, in a
+thread spawned by the test with `std.Thread`. Safe and default builds pass both tests. Not investigated
+(stage-b-2026-12-04.md); the likely area is how a Debug test binary addresses a thread-local defined in
+libmoar.so.
 
 ## Not verified in this pass
 
