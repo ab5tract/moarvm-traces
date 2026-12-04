@@ -8,10 +8,13 @@
 # One line per cell to OUTROOT/matrix.tsv:
 #   group volume set tier exit seconds load_before lines raw_cmp
 # raw_cmp is "same" when cmp of the raw base-1.log and head-1.log is empty, else "differ".
+# BASE equal to HEAD is refused (exit 64) unless P6_ALLOW_SAME_SIDE=1 is in the
+# environment: a control run against itself is asked for, never an accident.
 # Exit 0 when every cell exits 0 with identical raw logs, 1 otherwise.
 case $1 in --help|-h) sed -n '2,/^# Exit/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;; esac
 out_root=$1; base_name=$2; head_name=$3
 { [ -n "$out_root" ] && [ -n "$base_name" ] && [ -n "$head_name" ]; } || { echo "usage: p6-oracle-driver.sh OUTROOT BASE HEAD" >&2; exit 64; }
+[ "$base_name" != "$head_name" ] || [ "${P6_ALLOW_SAME_SIDE:-}" = 1 ] || { echo "BASE and HEAD are both $base_name; set P6_ALLOW_SAME_SIDE=1 for a control run against itself" >&2; exit 64; }
 [ -e "$out_root" ] && { echo "$out_root exists" >&2; exit 64; }
 moarvm_dir=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM
 base_prefix=$moarvm_dir/.superpowers/p6/$base_name; head_prefix=$moarvm_dir/.superpowers/p6/$head_name

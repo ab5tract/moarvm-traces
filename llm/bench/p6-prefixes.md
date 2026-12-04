@@ -147,12 +147,54 @@ scratch prefix (the default options, a name of equal length), compared and then 
   `x` (170) in the other: the five places the install path is baked into the library (`strings -a` finds each
   prefix's own name five times). Nothing else differs and the files have the same size.
 - So, by the plan's fallback: export lists equal (3,037 names each, `cmp` of the sorted lists silent, and equal
-  to `exports-base.txt`) and `.text` sizes equal (2,360,533 bytes each). Both also equal `b-zz-base`'s size and
-  `.text` size: the commit changed build scripts and one comptime condition, not the code that is compiled.
+  to `exports-base.txt`) and `.text` sizes equal (2,360,533 bytes each). Both also have `b-zz-base`'s file
+  size and `.text` size. That is all that was measured against `b-zz-base`: equal sizes. The two files are
+  builds of different commits and are not equal in content (`cmp -l` of `b-zz-base` and `p6-c-base` lists
+  1,566,735 differing bytes, `p6-prefixes-raw/step0/cmp-b-zz-base-p6-c-base-f41000a00.txt`), and nothing is
+  concluded here about what the commit changed in the compiled code.
 - With the cache hits above this is as strong as it gets short of an install to one path: the selection
   `VMArray` and the default give the same library at this commit.
 - `p6-c-base` boots: `nqp-m -e 'say(42)'` through the runner prints 42, and `<rakudo>/rakudo-m` maps its
   `libmoar.so` and prints 42.
+
+## Task 2, Step 0: the review's fixes at 5d2d09091, and `p6-c-base` rebuilt there
+
+MoarVM 5d2d09091 ("Tighten two checks of the -Dzig-reprs selection") changes `build/zig/zigimpl.zig` and
+`build/zig/sources.zig` only. Raw: `p6-prefixes-raw/step0/`.
+
+| What | Result |
+|---|---|
+| The new tests before the fix: `zig build unit-test --summary all` (`failing-unit-test.log`) | exit 1; "42/45 tests passed (3 failed)": `hasLine` fails at the commented-out line (the function still searched for a substring), and the duplicate-name test fails in both test binaries that hold `sources.zig` with "expected error.ZigReprsDuplicateName, found" the parsed lists. The test of a name given twice in the selection passed from the start: it records what the code did already |
+| After the fix: `zig build unit-test --summary all` (`unit-test.log`) | exit 0, 93 of 93 steps, 45 of 45 of the tests that ran (the linked roots were served from the cache) |
+| `zig build test --summary all` (`test.log`) | exit 0, 107 of 107 steps |
+| `zig build -Dzig-reprs=Nope` | exit 1, `-Dzig-reprs: no [zig-reprs] line of build/sources.list is named 'Nope' (known names: VMArray)` |
+| `zig build -Dzig-gc=false -Dzig-reprs=VMArray` | exit 1, `-Dzig-reprs needs -Dzig-impl=true and -Dzig-gc=true (the Zig REPRs call the Zig collector)` |
+| By hand and put back: a second `[zig-reprs]` line `src/zig/6model/other/VMArray.zig: src/6model/reprs/P6int.c` | configure stops, exit 1: `build/sources.list: more than one [zig-reprs] line is named 'VMArray' (src/zig/6model/reprs/VMArray.zig, src/zig/6model/other/VMArray.zig); -Dzig-reprs selects a line by that name, so each needs its own` |
+| By hand and put back: the import line of `src/zig/root.zig` commented out (`// if (reprSelected("VMArray")) ...`) | configure stops, exit 1, with the "does not have the line" message (before the fix a commented-out line passed) |
+| `zig fmt --check src/zig build.zig build/zig tools/zig` | clean |
+
+Loads before these runs: 0.18 to 0.68. The last four rows' output was read on the terminal and is not in a
+file.
+
+The drivers (`p6-oracle-driver.sh`, `p6-crc-ab-driver.sh`, `p6-spectest-driver.sh`) now refuse `BASE` equal
+to `HEAD` with exit 64 unless `P6_ALLOW_SAME_SIDE=1` is set; `p6-crc-ab-driver.sh` runs every setting and
+exits 1 if `ab.sh` failed for any; `p6-base-raw/master.sh` stops at the first stage that exits non-zero and
+then does not write `done`. `sh -n` is clean on the four. Checked: each driver with the same name twice
+exits 64 with the message; a copy of the crc driver with `ab.sh` replaced by a stub that fails for
+`--bad-packages` exits 1 after running both settings, exits 0 when the stub passes, and runs with
+`P6_ALLOW_SAME_SIDE=1` and the same side twice; a copy of `master.sh` whose oracle stage is a stub that exits
+1 stops there with exit 1 and no `done`. **The base gates were not re-run** with the changed scripts.
+
+`p6-c-base` was rebuilt at 5d2d09091, so that the control of Task 2's records names the commit it is
+compared at: `sh traces/llm/bench/p6-prefixes-raw/build.sh "p6-c-base -Dzig-reprs=VMArray"`.
+
+| prefix | built (completion) | time | load before | options | exports | `.text` bytes | file bytes |
+|---|---|---|---|---|---:|---:|---:|
+| p6-c-base | 2026-12-04 22:53:45 CET | 47 s | 0.33 | `-Dzig-reprs=VMArray` | 3,037 | 2,360,533 | 11,359,256 |
+
+`moar --version`: "This is MoarVM version 2026.11-423-g5d2d09091 built with JIT support". Its export list is
+equal to `exports-base.txt` (`cmp` silent). `nqp-m -e 'say(42)'` through the runner prints 42 and
+`nqp::backendconfig()<prefix>` is `p6-c-base`'s path. The runner and the four `b-*` prefixes were not rebuilt.
 
 ## What exists after Task 1
 
@@ -161,7 +203,7 @@ scratch prefix (the default options, a name of equal length), compared and then 
 | `runner/` (`/tmp/claude-1000/tune-zig-prefix` links to it) | moar, nqp, rakudo: what every script starts | MoarVM 41a4d2b3d, nqp 0a9a097f8, rakudo 96e42c25eb |
 | `b-zz-base`, `b-zz-orcl` | the port, default; with `-Dgc-debug=1` | 41a4d2b3d |
 | `b-cc-base`, `b-cc-orcl` | `-Dzig-gc=false`; with `-Dgc-debug=1` | 41a4d2b3d |
-| `p6-c-base` | `-Dzig-reprs=VMArray`, the campaign's control | f41000a00 |
+| `p6-c-base` | `-Dzig-reprs=VMArray`, the campaign's control | f41000a00 after Task 1; rebuilt at 5d2d09091 in Task 2, Step 0 (above) |
 | `builds/`, `switch/`, `base-evidence/` | build logs and export lists; the switch's logs; the raw output of the base gates (copied to `p6-prefixes-raw/` and `p6-base-raw/`) | |
 
 The runner's moar is the base commit's. Its library differs from f41000a00's in nothing that is compiled, and

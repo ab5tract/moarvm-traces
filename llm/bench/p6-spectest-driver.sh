@@ -9,8 +9,11 @@
 # The caller's MVM_*, RAKUDO_*, NQP_*, RAKU_*, PERL6* variables and RAKULIB are
 # removed (as diff.sh); before each run a probe through ./rakudo-m records the
 # libmoar.so it maps in runs.log, and one outside the side's prefix stops it.
+# BASE equal to HEAD is refused (exit 64) unless P6_ALLOW_SAME_SIDE=1 is in the
+# environment: a control run against itself is asked for, never an accident.
 out_dir=$1; base_name=$2; head_name=$3
 { [ -n "$out_dir" ] && [ -n "$base_name" ] && [ -n "$head_name" ]; } || { echo "usage: p6-spectest-driver.sh OUTDIR BASE HEAD" >&2; exit 64; }
+[ "$base_name" != "$head_name" ] || [ "${P6_ALLOW_SAME_SIDE:-}" = 1 ] || { echo "BASE and HEAD are both $base_name; set P6_ALLOW_SAME_SIDE=1 for a control run against itself" >&2; exit 64; }
 [ -e "$out_dir" ] && { echo "$out_dir exists" >&2; exit 64; }
 moarvm_dir=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM
 prefix_root=$moarvm_dir/.superpowers/p6

@@ -8,7 +8,9 @@
 #   4 spectest     p6-spectest-driver.sh ROOT/spectest b-cc-base b-zz-base
 # STAGES (environment) narrows or reorders them. Each stage's start, end and
 # exit go to ROOT/master.log; each stage waits for a 1-minute load under 2.0
-# (polled every 60 s) before every run. ROOT/done is written at the end.
+# (polled every 60 s) before every run. A stage that exits non-zero stops the
+# run: the later stages are not started and ROOT/done is not written. ROOT/done
+# is written when every stage has exited 0.
 root=$1
 [ -n "$root" ] || { echo "usage: master.sh ROOT" >&2; exit 64; }
 mkdir -p "$root"
@@ -29,6 +31,7 @@ for stage in $stages; do
     *) log "unknown stage $stage"; exit 64 ;;
   esac
   log "$stage end exit $exit_status"
+  [ $exit_status = 0 ] || { log "stopped: $stage exited $exit_status; the later stages were not run"; exit 1; }
 done
 log "all done"
 touch "$root/done"
