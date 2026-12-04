@@ -1,0 +1,24 @@
+$ zig build -Dzig-reprs=Nope
+error: -Dzig-reprs: no [zig-reprs] line of build/sources.list is named 'Nope' (known names: VMArray)
+exit 1
+$ zig build -Dzig-gc=false -Dzig-reprs=VMArray
+error: -Dzig-reprs needs -Dzig-impl=true and -Dzig-gc=true (the Zig REPRs call the Zig collector)
+exit 1
+$ zig build -Dzig-reprs=VMArray,Nope
+error: -Dzig-reprs: no [zig-reprs] line of build/sources.list is named 'Nope' (known names: VMArray)
+exit 1
+$ zig build -Dzig-reprs=VMArray,
+error: -Dzig-reprs has an empty REPR name; give true, false, or REPR names separated by commas (-Dzig-reprs=VMArray)
+exit 1
+$ zig build -Dzig-reprs=
+error: -Dzig-reprs has an empty REPR name; give true, false, or REPR names separated by commas (-Dzig-reprs=VMArray)
+exit 1
+$ zig build -Dzig-gc=false -Dzig-reprs=true
+error: -Dzig-reprs needs -Dzig-impl=true and -Dzig-gc=true (the Zig REPRs call the Zig collector)
+exit 1
+$ zig build -Dzig-impl=false -Dzig-reprs=VMArray
+error: -Dzig-reprs needs -Dzig-impl=true and -Dzig-gc=true (the Zig REPRs call the Zig collector)
+exit 1
+$ zig build -Dzig-reprs=vmarray
+error: -Dzig-reprs: no [zig-reprs] line of build/sources.list is named 'vmarray' (known names: VMArray)
+exit 1

@@ -1,0 +1,17 @@
+1..1657
+ok 1 - checking Nil.WHICH
+ok 2 - Nil returns an ObjAt
+ok 3 - Nil.raku returns 'Nil'
+ok 4 - Nil.gist returns 'Nil'
+ok 5 - checking AST.WHICH
+ok 6 - AST returns an ObjAt
+not ok 7 - AST.raku returns self
+# Failed test 'AST.raku returns self'
+# at t/spec/S02-types/WHICH.t line 444
+# expected: 'AST'
+#      got: 'Failure.new(exception => X::NoSuchSymbol.new(symbol => "AST"), backtrace => Backtrace.new)'
+No such symbol 'AST'
+  in block <unit> at t/spec/S02-types/WHICH.t line 445
+
+# You planned 1657 tests, but ran 7
+# You failed 1 test of 7

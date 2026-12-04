@@ -1,0 +1,9 @@
+build/zig/options.zig:180:33: error: use of undeclared identifier 'ReprSelection'
+    try std.testing.expectEqual(ReprSelection.all, try zigReprs(a, true, true, null));
+                                ^~~~~~~~~~~~~
+build/zig/sources.zig:434:51: error: use of undeclared identifier 'reprName'
+    try std.testing.expectEqualStrings("VMArray", reprName(.{ .zig = "src/zig/6model/reprs/VMArray.zig", .replaces = &.{} }));
+                                                  ^~~~~~~~
+build/zig/sources.zig:460:13: error: use of undeclared identifier 'unknownReprNameMessage'
+        try unknownReprNameMessage(arena.allocator(), lists, .{ .names = &.{ "Y", "Nope", "Z" } }),
+            ^~~~~~~~~~~~~~~~~~~~~~
