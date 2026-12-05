@@ -1,0 +1,30 @@
+# p6-raku: comments of the box and unbox rewrites (count, operation, direction, type)
+    963 box_i into a BOOTInt
+     58 box_i into a Int
+      1 box_n into a BOOTNum
+     12 box_n into a Num
+    306 box_s into a BOOTStr
+     26 box_s into a Str
+     15 box_u into a BOOTInt
+     31 decont_i from a BOOTInt
+     31 decont_s from a BOOTStr
+    495 unbox_i from a BOOTInt
+    433 unbox_s from a BOOTStr
+     34 unbox_u from a BOOTInt
+# p6-raku: log lines that hold each instruction the rewrites produce
+       0 sp_fastbox_i
+    1022 sp_fastbox_i_ic
+       0 sp_fastbox_u
+      47 sp_fastbox_u_ic
+    1275 sp_get_i64
+       0 sp_get_i32
+       0 sp_get_i16
+       0 sp_get_i8
+      36 sp_get_u64
+       0 sp_get_u32
+       0 sp_get_u16
+       0 sp_get_u8
+       0 sp_get_n
+      55 sp_bind_n
+     516 sp_get_s
+     555 sp_bind_s_nowb

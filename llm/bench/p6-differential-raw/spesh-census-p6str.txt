@@ -1,0 +1,39 @@
+# p6str: comments of the box and unbox rewrites (count, operation, direction, type)
+    160 box_i into a BOOTInt
+     66 box_s into a BOOTStr
+      1 box_s into a collected
+      1 box_s into a composed
+      1 box_s into a own
+      1 box_s into a str
+      8 box_u into a BOOTInt
+      5 decont_i from a BOOTInt
+      8 decont_s from a BOOTStr
+      1 decont_s from a composed
+      1 decont_s from a finalized
+      1 decont_s from a own
+      1 decont_s from a str
+    122 unbox_i from a BOOTInt
+    139 unbox_s from a BOOTStr
+      1 unbox_s from a collected
+      1 unbox_s from a composed
+      1 unbox_s from a finalized
+      1 unbox_s from a own
+      1 unbox_s from a str
+     17 unbox_u from a BOOTInt
+# p6str: log lines that hold each instruction the rewrites produce
+       0 sp_fastbox_i
+     162 sp_fastbox_i_ic
+       0 sp_fastbox_u
+      42 sp_fastbox_u_ic
+     485 sp_get_i64
+       0 sp_get_i32
+       0 sp_get_i16
+       0 sp_get_i8
+      17 sp_get_u64
+       0 sp_get_u32
+       0 sp_get_u16
+       0 sp_get_u8
+       0 sp_get_n
+       0 sp_bind_n
+     210 sp_get_s
+     106 sp_bind_s_nowb

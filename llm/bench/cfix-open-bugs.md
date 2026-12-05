@@ -66,10 +66,13 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB25 | strtocodes of an empty string calls MVM_malloc(0), which panics where malloc(0) returns NULL | strings/normalize.c:MVM_unicode_string_to_codepoints 162 | read | crash (panic) on such a C library | nqp (`nqp::strtocodes`); Rakudo callers not searched | yes: shared C |
 | OB26 | `zig build unit-test -Doptimize=debug` does not link gc-test: `undefined symbol: __assert_single_arg` | the gc-test root's link | fixed 2026-12-04 on branch zig-safe-build (c8132145a), not merged | build (the collector's tests cannot run in Debug) | port build | port only |
 | OB27 | in Debug two gc-test tests that spawn a thread segfault writing the C thread-local `MVM_running_threads_context` | translated `MVM_set_running_threads_context`, called at allocation_test.zig:182 and orchestrate_test.zig:192 | observed 2026-12-04, not investigated | test failure in Debug only (safe and default builds pass) | port build | port only (test binary) |
+| OB28 | P6opaque gives an integer attribute of 1, 2 or 4 bits no room, and P6int stores it as one byte: the byte is the next attribute's first byte, or the first byte after the object | P6opaque.c:compose 1021 (`cur_alloc_addr += bits / 8`); P6int.c `default:` arms 55, 65, 85 | reproduced 2026-12-04 (ob-repro/OB28-subbyte-attribute.nqp) | wrong result (attributes overlap); memory unsafety (a write of one byte past the object) | nqp (`nqp::composetype` with `bits` 1, 2 or 4); Rakudo not found to reach it | yes: shared C (P6opaque), and the Zig P6int keeps the one-byte store |
+| OB29 | the specialiser's box/unbox pair elimination replaces an unbox of a box made in the same graph by the value boxed, whatever the width of the box type | spesh/optimize.c:try_eliminate_one_box_unbox 2545-2559, callers 2573-2596 and 2651-2660 | reproduced 2026-12-04 (ob-repro/OB29-box-unbox-pair-width.nqp) | wrong result (specialised and interpreted code disagree for a box type narrower than 64 bits) | nqp; Rakudo not searched | yes: shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
-under its heading (traces/llm/bench/ob-fixes.md has the details and the commits).
+under its heading (traces/llm/bench/ob-fixes.md has the details and the commits). Items 28 and 29 were added on
+2026-12-04 by the P6 family campaign (Task 2, traces/llm/bench/p6-differences.md section 4).
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -1259,6 +1262,114 @@ thread's collection is stolen by the coordinator". Both die in the translated
 thread spawned by the test with `std.Thread`. Safe and default builds pass both tests. Not investigated
 (stage-b-2026-12-04.md); the likely area is how a Debug test binary addresses a thread-local defined in
 libmoar.so.
+
+## OB28. A P6opaque attribute of 1, 2 or 4 bits has no room of its own (added 2026-12-04)
+
+**Where found.** P6 family campaign, Task 2: the differential program `tools/bench/repr/p6int-diff.nqp`
+printed one value for two attributes (`opaque.subbyte.*`). Run on `.superpowers/p6/p6-c-base`
+(`-Dzig-reprs=VMArray` at 5d2d09091: P6int and P6opaque are C).
+
+**Location** [checked 2026-12-04, `sed -n 1016,1021p src/6model/reprs/P6opaque.c` and `grep -n 'default:'
+src/6model/reprs/P6int.c` at 5d2d09091]: P6opaque.c, `compose`, where the layout of the flattened attributes
+is made:
+
+```c
+            /* Add the required space for this type.
+             *
+             * Note: This is the only place in this function where cur_alloc_addr can
+             * become unaligned.
+             */
+            cur_alloc_addr += bits / 8;
+```
+
+and P6int.c, the `default:` arm of every width switch, for example `MVMP6int_set_int` 85:
+
+```c
+        default: ((MVMP6intBody *)data)->value.i8 = (MVMint8)value; break;
+```
+
+**What goes wrong.** P6int's compose accepts `bits` of 1, 2 and 4 (P6int.c 154-155) and its storage spec
+says so (`bits` 1, 2 or 4, alignment of one byte). P6opaque adds `bits / 8` to the offset, which is 0 for
+these widths: the attribute gets an offset and no bytes. P6int reads and writes one whole byte at that
+offset. So:
+
+1. An attribute after it starts at the same offset: the two share a byte (reproduced).
+2. When nothing comes after it and the attributes before it end on the alignment of the object size, the
+   byte is the first byte after the object. In the nursery that is the first byte of the next object's
+   header, `sc_forward_u` (reproduced: the neighbour then says it is in a serialization context). In the old
+   generation it is the next block of the size class, or the allocator's own data.
+
+**Reproducer.** `traces/llm/bench/ob-repro/OB28-subbyte-attribute.nqp`, with any spesh setting; the output
+on `p6-c-base` is kept beside it (`OB28-subbyte-attribute.out`):
+
+```
+1. bound byte to 85, then nibble to 7: byte reads 7 (85 expected)
+2. the neighbour is in a serialization context: before the bind 0, after it 1, after binding 0 again 0 (0 0 0 expected)
+```
+
+The program binds 0 again, so it ends normally; a program that leaves the byte set and then serializes, or
+lets the collector look at the neighbour's header, was not driven.
+
+**Reach.** nqp, through `nqp::composetype` with `integer => bits => 1, 2 or 4` and such a type as an
+attribute type. Rakudo: no `int1`, `int2` or `int4` in the core (they are commented out in
+src/core.c/Int.rakumod 218-230); a class with an attribute of a native type declared `is nativesize(4)`
+is refused at compile time (`ob-repro/OB28-subbyte-attribute.raku`, output beside it: `===SORRY!===`,
+`Unknown int size 4`, exit 1). Not searched further.
+
+**Zig port.** Yes: P6opaque is shared C, and the Zig P6int keeps the one-byte store by decision
+(p6-differences.md D1). The differential keeps the overlap of case 1 on record and has no class that ends in
+such an attribute.
+
+**Fix sketch.** In P6opaque's compose, give an attribute at least one byte (`(bits + 7) / 8`); or refuse
+1, 2 and 4 in P6int's compose, if nothing uses them (to be searched: nqp, Rakudo, the ecosystem's
+NativeCall bit fields).
+
+## OB29. The box/unbox pair elimination ignores the width of the box type (added 2026-12-04)
+
+**Where found.** P6 family campaign, Task 2: the first draft of `p6int-diff.nqp` printed different lines
+with and without the specialiser for narrow types. Run on `.superpowers/p6/p6-c-base`.
+
+**Location** [checked 2026-12-04, `sed -n 2545,2612p src/spesh/optimize.c` at 5d2d09091]: optimize.c,
+`try_eliminate_one_box_unbox` (2545-2559), reached from `try_eliminate_box_unbox_pair` (2573-2596) and
+`walk_set_looking_for_unbox` (2560-2572) for `box_i`, `box_n`, `box_s` and `box_u` (2651-2660):
+
+```c
+        /* Use the unboxed version instead, rewriting to a set. */
+        unbox_ins->operands[1] = box_ins->operands[1];
+        MVM_spesh_turn_into_set(tc, g, unbox_ins);
+```
+
+**What goes wrong.** A `box_i` followed in the same graph by an `unbox_i` or `decont_i` of its result is
+taken to give back the value that went in, and the unbox becomes a `set` of that value. That holds for a
+64-bit box type. A box type of 8, 16 or 32 bits (or 1, 2, 4) stores fewer bytes, and the interpreter's
+unbox returns the truncated and extended value; a 32-bit num type stores a float. Nothing in the three
+functions looks at the type operand of the box. The same code therefore gives one result interpreted and
+another once specialised.
+
+**Reproducer.** `traces/llm/bench/ob-repro/OB29-box-unbox-pair-width.nqp`; outputs on `p6-c-base` kept
+beside it. With `MVM_SPESH_BLOCKING=1` (`OB29-box-unbox-pair-width.spesh.out`):
+
+```
+int8   unbox_i(box_i(128)):   first call -128, after 200000 calls 128
+uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 65537
+num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.1
+DIFFERENT
+```
+
+With `MVM_SPESH_DISABLE=1` (`.nospesh.out`) the first and the last call agree (-128, 1,
+0.10000000149011612) and the last line is `same`.
+
+**Reach.** nqp code that boxes into a narrow type and unboxes in the same routine (or one inlined into it).
+Rakudo boxes natives into Int, Num and Str, whose types are 64 bits wide or bigint; whether any Rakudo path
+boxes into a narrow P6int or a num32 type and reads it back in one routine was not searched.
+
+**Zig port.** Yes: optimize.c is shared C and does not depend on which language the REPR is in. The
+differential programs of the P6 family keep it out of their output: every box that is read goes through an
+array slot first (`hide`), and the loops call one small routine per operation (tools/bench/repr/README.md).
+
+**Fix sketch.** Eliminate the pair only when the facts of the box's type operand show a type that stores
+the full value (P6int at 64 bits, P6num at 64 bits, P6str; a P6opaque box of such a type); or replace the
+unbox by the matching truncation or extension instead of a plain `set`.
 
 ## Not verified in this pass
 

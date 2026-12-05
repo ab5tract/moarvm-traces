@@ -1,0 +1,4 @@
+int8   unbox_i(box_i(128)):   first call -128, after 200000 calls -128
+uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 1
+num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.10000000149011612
+same

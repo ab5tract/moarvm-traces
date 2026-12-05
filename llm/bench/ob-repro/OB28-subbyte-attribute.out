@@ -1,0 +1,2 @@
+1. bound byte to 85, then nibble to 7: byte reads 7 (85 expected)
+2. the neighbour is in a serialization context: before the bind 0, after it 1, after binding 0 again 0 (0 0 0 expected)

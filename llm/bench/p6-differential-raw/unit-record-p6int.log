@@ -1,0 +1,306 @@
+unit-test
++- run test repr-test 76 pass, 1 fail (77 total)
+error: 'test.repr_ops_test.test.the linked library's P6int, P6num and P6str tables have the C tables' shape' failed:
+       ====== expected this output: =========
+       ␃
+       
+       ======== instead found this: =========
+       type_object_for	own
+       allocate	own
+       initialize	null
+       copy_to	own
+       attr_funcs.get_attribute	default
+       attr_funcs.bind_attribute	default
+       attr_funcs.hint_for	default
+       attr_funcs.is_attribute_initialized	default
+       attr_funcs.attribute_as_atomic	default
+       box_funcs.set_int	own
+       box_funcs.get_int	own
+       box_funcs.set_num	default
+       box_funcs.get_num	default
+       box_funcs.set_str	default
+       box_funcs.get_str	default
+       box_funcs.set_uint	own
+       box_funcs.get_uint	own
+       box_funcs.get_boxed_ref	default
+       pos_funcs.at_pos	default
+       pos_funcs.bind_pos	default
+       pos_funcs.set_elems	default
+       pos_funcs.push	default
+       pos_funcs.pop	default
+       pos_funcs.unshift	default
+       pos_funcs.shift	default
+       pos_funcs.slice	default
+       pos_funcs.splice	default
+       pos_funcs.at_pos_multidim	default
+       pos_funcs.bind_pos_multidim	default
+       pos_funcs.dimensions	default
+       pos_funcs.set_dimensions	default
+       pos_funcs.get_elem_storage_spec	default
+       pos_funcs.pos_as_atomic	default
+       pos_funcs.pos_as_atomic_multidim	default
+       pos_funcs.write_buf	default
+       pos_funcs.read_buf	default
+       ass_funcs.at_key	default
+       ass_funcs.bind_key	default
+       ass_funcs.exists_key	default
+       ass_funcs.delete_key	default
+       ass_funcs.get_value_storage_spec	default
+       elems	default
+       get_storage_spec	own
+       change_type	null
+       serialize	own
+       deserialize	own
+       serialize_repr_data	own
+       deserialize_repr_data	own
+       deserialize_stable_size	own
+       gc_mark	null
+       gc_free	null
+       gc_cleanup	null
+       gc_mark_repr_data	null
+       gc_free_repr_data	own
+       compose	own
+       spesh	own
+       name	P6int
+       ID	8
+       unmanaged_size	null
+       describe_refs	null
+       ␃
+       
+       ======================================
+       First difference occurs on line 1:
+       expected:
+       
+       ^ (end of string)
+       found:
+       type_object_for	own
+       ^ ('\x74')
+       P6int: the table does not dump as recorded; the dump:
+       BEGIN P6int
+       type_object_for	own
+       allocate	own
+       initialize	null
+       copy_to	own
+       attr_funcs.get_attribute	default
+       attr_funcs.bind_attribute	default
+       attr_funcs.hint_for	default
+       attr_funcs.is_attribute_initialized	default
+       attr_funcs.attribute_as_atomic	default
+       box_funcs.set_int	own
+       box_funcs.get_int	own
+       box_funcs.set_num	default
+       box_funcs.get_num	default
+       box_funcs.set_str	default
+       box_funcs.get_str	default
+       box_funcs.set_uint	own
+       box_funcs.get_uint	own
+       box_funcs.get_boxed_ref	default
+       pos_funcs.at_pos	default
+       pos_funcs.bind_pos	default
+       pos_funcs.set_elems	default
+       pos_funcs.push	default
+       pos_funcs.pop	default
+       pos_funcs.unshift	default
+       pos_funcs.shift	default
+       pos_funcs.slice	default
+       pos_funcs.splice	default
+       pos_funcs.at_pos_multidim	default
+       pos_funcs.bind_pos_multidim	default
+       pos_funcs.dimensions	default
+       pos_funcs.set_dimensions	default
+       pos_funcs.get_elem_storage_spec	default
+       pos_funcs.pos_as_atomic	default
+       pos_funcs.pos_as_atomic_multidim	default
+       pos_funcs.write_buf	default
+       pos_funcs.read_buf	default
+       ass_funcs.at_key	default
+       ass_funcs.bind_key	default
+       ass_funcs.exists_key	default
+       ass_funcs.delete_key	default
+       ass_funcs.get_value_storage_spec	default
+       elems	default
+       get_storage_spec	own
+       change_type	null
+       serialize	own
+       deserialize	own
+       serialize_repr_data	own
+       deserialize_repr_data	own
+       deserialize_stable_size	own
+       gc_mark	null
+       gc_free	null
+       gc_cleanup	null
+       gc_mark_repr_data	null
+       gc_free_repr_data	own
+       compose	own
+       spesh	own
+       name	P6int
+       ID	8
+       unmanaged_size	null
+       describe_refs	null
+       END P6int
+failed command: ./.zig-cache/o/e76cce90209ce2b7eee7d692bf486f84/repr-test --cache-dir=./.zig-cache --seed=0xd637137b --listen=-
+
+Build Summary: 91/93 steps succeeded (1 failed); 253/266 tests passed (12 skipped, 1 failed)
+unit-test transitive failure
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:41M
+|     +- options cached
++- run test cached
+|  +- compile test debug native cached 7ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 8ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:38M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 8ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:37M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:39M
+|     +- options (reused)
++- run test shim-test 12 pass (12 total) 45ms MaxRSS:55M
+|  +- compile test shim-test fast native-native success 12s MaxRSS:491M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h success
+|     +- WriteFile moar success
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- compile lib moar fast native-native success 42s MaxRSS:786M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile jit/core_templates.h cached
+|     |  |  +- run exe expr_template_compiler (core_templates.h) cached
+|     |  |  |  +- compile exe expr_template_compiler safe native cached 6ms MaxRSS:41M
+|     |  |  +- run exe tiler_table_generator (tile_pattern.h) cached
+|     |  |     +- compile exe tiler_table_generator safe native cached 6ms MaxRSS:41M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile obj moar_zig fast native-native success 2s MaxRSS:216M
+|     |  |  +- options cached
+|     |  |  +- translate-c moar_c success 1s
+|     |  |  |  +- compile exe translate-c debug native cached 7ms MaxRSS:41M
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- run exe generate-def (aarch64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native cached 6ms MaxRSS:38M
+|     |  |  |  |  +- run exe generate-def (amdgcn.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (arm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (bpf.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (common.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (hexagon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (loongarch.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (mips.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (neon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (nvptx.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (powerpc.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (riscv.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (s390x.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (ve.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (wasm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86_64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (xcore.zig) cached
+|     |  |  |  |     +- compile exe generate-def debug native (reused)
+|     |  |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile lib uv fast native-native cached 13ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib tommath fast native-native cached 15ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib dyncall fast native-native cached 12ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib sha1 fast native-native cached 12ms MaxRSS:39M
+|     |  +- WriteFile cached
+|     |  +- compile lib cmp fast native-native cached 12ms MaxRSS:38M
+|     |  +- run exe minilua (emit.c) cached
+|     |  |  +- compile exe minilua fast native cached 16ms MaxRSS:37M
+|     |  +- run exe fill_prefix (config.c) success 7ms
+|     |  |  +- compile exe fill_prefix debug native cached 6ms MaxRSS:39M
+|     |  |  +- WriteFile config.c.in success
+|     |  +- compile obj moar_zig fast native-native (+3 more reused dependencies)
+|     |  +- compile lib uv fast native-native (reused)
+|     |  +- compile lib tommath fast native-native (reused)
+|     |  +- compile lib dyncall fast native-native (reused)
+|     |  +- compile lib sha1 fast native-native (reused)
+|     |  +- compile lib cmp fast native-native (reused)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
++- run test hash-str-test 103 pass, 7 skip (110 total) 802ms MaxRSS:58M
+|  +- compile test hash-str-test fast native-native success 22s MaxRSS:775M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options cached
+|     +- options (reused)
++- run test gc-test 62 pass, 5 skip (67 total) 367ms MaxRSS:64M
+|  +- compile test gc-test fast native-native success 14s MaxRSS:544M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options (reused)
++- run test repr-test 76 pass, 1 fail (77 total)
+   +- compile test repr-test fast native-native success 23s MaxRSS:803M
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- WriteFile moar (+2 more reused dependencies)
+      +- compile lib moar fast native-native (+24 more reused dependencies)
+      +- compile lib moar fast native-native (+24 more reused dependencies)
+      +- translate-c moar_c (+2 more reused dependencies)
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- options (reused)
+
