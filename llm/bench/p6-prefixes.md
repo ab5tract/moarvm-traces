@@ -206,8 +206,7 @@ equal to `exports-base.txt` (`cmp` silent). `nqp-m -e 'say(42)'` through the run
 | `p6-c-base` | `-Dzig-reprs=VMArray`, the campaign's control | f41000a00 after Task 1; rebuilt at 5d2d09091 in Task 2, Step 0 (above) |
 | `builds/`, `switch/`, `base-evidence/` | build logs and export lists; the switch's logs; the raw output of the base gates (copied to `p6-prefixes-raw/` and `p6-base-raw/`) | |
 
-The runner's moar is the base commit's. Its library differs from f41000a00's in nothing that is compiled, and
-every script loads a side's library over it; a later task that changes what the `moar` executable itself does
+The runner's moar is the base commit's (41a4d2b3d), and every script loads a side's library over it; a later task that changes what the `moar` executable itself does
 would rebuild the runner.
 
 ## Not done here, and things to know

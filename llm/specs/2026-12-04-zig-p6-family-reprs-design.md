@@ -87,7 +87,8 @@ Anti-goals (a failure even if everything passes)
 - Measurement as in campaigns 4 to 8: interleaved rounds with rotated side order, medians of at least five
   runs per round, spread as the min and max of round medians, 1-minute load under 2.0 before every run,
   nothing judged from one run. Spectest: `TEST_JOBS=24`, `make -o spectest_update spectest`, roast at
-  fb1d87214 (still the checkout's commit), `.precomp` removed before each run.
+  the latest upstream commit, fetched before a comparison and recorded (the user, 2026-12-04: "always use the
+  latest roast"; this line named the pin fb1d87214 before), `.precomp` removed before each run.
 - Code: explicit variable names in snake_case, in new and touched code.
 - No `MVM_malloc`, `MVM_realloc` or `MVM_free` call under `src/zig/6model/reprs/`. No C file of the library
   changes unless a task names it; none is expected to.
