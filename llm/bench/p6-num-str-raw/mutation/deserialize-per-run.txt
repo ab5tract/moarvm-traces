@@ -1,0 +1,8 @@
+# deserialize mutant (diff-deserialize): the head's own runs against the base's run 1
+runs 30, differing 0
+# the cross-read: the labels of the lines the head prints differently when it reads the base's serialization
+head-p6-serial-read-spesh: str.own.read nqp.types.read opaque.natives.read 
+base-p6-serial-read-spesh (the control reading the mutant's serialization): 0 differing lines
+head-p6-serial-read-nospesh: str.own.read nqp.types.read opaque.natives.read 
+base-p6-serial-read-nospesh (the control reading the mutant's serialization): 0 differing lines
+# stderr files of the run that are not empty: 0

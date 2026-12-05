@@ -1,0 +1,15 @@
+# zig build unit-test --summary all, default options, with src/zig/6model/reprs/p6/num.zig and str.zig moved aside
+# (the tests, the probes and the root's imports in place; load before 0.13). The run's first lines and its summary:
+unit-test
++- run test repr-test
+   +- compile test repr-test fast native-native 2 errors
+src/zig/6model/reprs/p6/num.zig:1:1: error: unable to load "num.zig": FileNotFound
+src/zig/6model/test/p6num_test.zig:31:21: note: file imported here
+const num = @import("../reprs/p6/num.zig");
+                    ^~~~~~~~~~~~~~~~~~~~~
+src/zig/6model/reprs/p6/str.zig:1:1: error: unable to load "str.zig": FileNotFound
+src/zig/6model/test/p6str_test.zig:29:21: note: file imported here
+const str = @import("../reprs/p6/str.zig");
+                    ^~~~~~~~~~~~~~~~~~~~~
+error: 2 compilation errors
+Build Summary: 90/93 steps succeeded (1 failed); 178/190 tests passed (12 skipped)

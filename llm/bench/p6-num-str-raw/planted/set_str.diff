@@ -1,0 +1,13 @@
+--- .superpowers/p6/t4/planted/str.zig.keep	2026-12-05 06:34:13.729925660 +0100
++++ src/zig/6model/reprs/p6/str.zig	2026-12-05 06:34:13.739925949 +0100
+@@ -78,7 +78,9 @@
+ /// the write barrier on `root`, the object the slot lies in.
+ pub fn setStr(tc: Tc, st: St, root: Obj, data: ?*anyopaque, value: [*c]c.MVMString) callconv(.c) void {
+     _ = st;
+-    moar.assignRef(tc, &root.*.header, &shared.valueAt(Value, data).*, value);
++    _ = tc;
++    _ = root;
++    shared.valueAt(Value, data).* = value;
+ }
+ 
+ /// `MVMP6str_get_str` (P6str.c 31-33), the table's `get_str`: the string in

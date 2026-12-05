@@ -1,0 +1,12 @@
+--- .superpowers/p6/t4/planted/str.zig.keep	2026-12-05 06:34:13.729925660 +0100
++++ src/zig/6model/reprs/p6/str.zig	2026-12-05 06:35:40.162426238 +0100
+@@ -152,7 +152,8 @@
+ pub fn deserialize(tc: Tc, st: St, root: Obj, data: ?*anyopaque, reader: Reader) callconv(.c) void {
+     _ = st;
+     const value = c.MVM_serialization_read_str(tc, reader);
+-    moar.assignRef(tc, &root.*.header, &shared.valueAt(Value, data).*, value);
++    _ = root;
++    shared.valueAt(Value, data).* = value;
+ }
+ 
+ /// `serialize` (P6str.c 68-70): writes the string in the slot at `data`. It

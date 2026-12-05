@@ -1,0 +1,21 @@
+# nm p6-w-base/lib/libmoar.so (the safe head, built with -Dstrip=false at 9f4ea3b2c): the symbols of the
+# Zig P6num and P6str, and how many of the C tables' names it has
+d 6model.reprs.p6.num.Repr(6model.reprs.P6num.Source).table  
+d 6model.reprs.p6.str.table  
+r 6model.reprs.p6.num.default_storage_spec  
+r 6model.reprs.p6.str.storage_spec  
+t 6model.reprs.p6.num.compose  
+t 6model.reprs.p6.num.copyTo  
+t 6model.reprs.p6.num.getNum  
+t 6model.reprs.p6.num.serializeReprData  
+t 6model.reprs.p6.num.setNum  
+t 6model.reprs.p6.num.spesh  
+t 6model.reprs.p6.num.TypeHooks(6model.reprs.P6num.Source).deserializeReprData  
+t 6model.reprs.p6.str.compose  
+t 6model.reprs.p6.str.copyTo  
+t 6model.reprs.p6.str.deserialize  
+t 6model.reprs.p6.str.gcMark  
+t 6model.reprs.p6.str.getStorageSpec  
+t 6model.reprs.p6.str.serialize  
+t 6model.reprs.p6.str.spesh  
+C tables (P6int_this_repr, P6num_this_repr, P6str_this_repr, VMArray_this_repr): 0

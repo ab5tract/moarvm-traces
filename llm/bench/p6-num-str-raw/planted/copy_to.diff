@@ -1,0 +1,13 @@
+--- .superpowers/p6/t4/planted/str.zig.keep	2026-12-05 06:34:13.729925660 +0100
++++ src/zig/6model/reprs/p6/str.zig	2026-12-05 06:34:37.700618684 +0100
+@@ -94,7 +94,9 @@
+ /// slot at `destination`, through the write barrier on `destination_root`.
+ pub fn copyTo(tc: Tc, st: St, source: ?*anyopaque, destination_root: Obj, destination: ?*anyopaque) callconv(.c) void {
+     _ = st;
+-    moar.assignRef(tc, &destination_root.*.header, &shared.valueAt(Value, destination).*, shared.valueAt(Value, source).*);
++    _ = tc;
++    _ = destination_root;
++    shared.valueAt(Value, destination).* = shared.valueAt(Value, source).*;
+ }
+ 
+ // ---- the collector ---------------------------------------------------------------

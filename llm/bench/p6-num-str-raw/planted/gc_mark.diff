@@ -1,0 +1,14 @@
+--- .superpowers/p6/t4/planted/str.zig.keep	2026-12-05 06:34:13.729925660 +0100
++++ src/zig/6model/reprs/p6/str.zig	2026-12-05 06:36:42.444230811 +0100
+@@ -106,8 +106,9 @@
+ /// aligned `MVMCollectable **` its worklist holds; see "Pointers" above.
+ pub fn gcMark(tc: Tc, st: St, data: ?*anyopaque, worklist: [*c]c.MVMGCWorklist) callconv(.c) void {
+     _ = st;
+-    const body: [*c]Body = @ptrCast(@alignCast(data));
+-    moar.worklistAdd(tc, worklist, &body.*.value);
++    _ = tc;
++    _ = data;
++    _ = worklist;
+ }
+ 
+ // ---- the storage spec and compose ------------------------------------------------

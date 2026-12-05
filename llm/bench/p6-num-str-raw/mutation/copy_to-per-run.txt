@@ -1,0 +1,10 @@
+# copy_to mutant (diff-copy_to): per head run of p6str, the labels of the lines that differ from the base's run 1
+head-p6str-spesh-1: gc.barrier.copy_to.overwritten.round.1 gc.barrier.copy_to.overwritten.round.2 gc.barrier.copy_to.overwritten.round.3 gc.barrier.copy_to.other.type.kept 
+head-p6str-spesh-2: gc.barrier.copy_to.overwritten.round.1 gc.barrier.copy_to.overwritten.round.2 gc.barrier.copy_to.overwritten.round.3 gc.barrier.copy_to.other.type.kept 
+head-p6str-spesh-3: gc.barrier.copy_to.overwritten.round.1 gc.barrier.copy_to.overwritten.round.2 gc.barrier.copy_to.overwritten.round.3 gc.barrier.copy_to.other.type.kept 
+head-p6str-nospesh-1: gc.barrier.copy_to.overwritten.round.1 gc.barrier.copy_to.overwritten.round.2 gc.barrier.copy_to.overwritten.round.3 gc.barrier.copy_to.other.type.kept 
+head-p6str-nospesh-2: gc.barrier.copy_to.overwritten.round.1 gc.barrier.copy_to.overwritten.round.2 gc.barrier.copy_to.overwritten.round.3 gc.barrier.copy_to.other.type.kept 
+head-p6str-nospesh-3: gc.barrier.copy_to.overwritten.round.1 gc.barrier.copy_to.overwritten.round.2 gc.barrier.copy_to.overwritten.round.3 gc.barrier.copy_to.other.type.kept 
+# the head runs of the other four programs against the base's run 1: how many runs, and how many of them have a differing line
+runs 24, differing 0
+# stderr files of the run that are not empty: 0

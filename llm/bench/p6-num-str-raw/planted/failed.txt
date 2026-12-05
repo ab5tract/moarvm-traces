@@ -1,0 +1,20 @@
+== set_str
+error: 'test.p6str_test.test.the write barriers of set_str and copy_to are on the root, whose body the slot lies in' failed without output
+error: 'test.p6str_test.test.an old box given a young string still reads it after collections (set_str's write barrier)' failed:
+       the slot still holds 0x..., the place the string was collected from: the collector was not told of the slot
+== copy_to
+error: 'test.p6str_test.test.the write barriers of set_str and copy_to are on the root, whose body the slot lies in' failed without output
+error: 'test.p6str_test.test.an old box that copy_to gives a young string still reads it after collections (copy_to's write barrier)' failed:
+       the slot still holds 0x..., the place the string was collected from: the collector was not told of the slot
+== deserialize
+error: 'test.p6str_test.test.an old box that deserialize gives a young string still reads it after collections (deserialize's write barrier)' failed:
+       the slot still holds 0x..., the place the string was collected from: the collector was not told of the slot
+== gc_mark
+error: 'test.p6str_test.test.an old box given a young string still reads it after collections (set_str's write barrier)' failed:
+       the slot still holds 0x..., the place the string was collected from: the collector was not told of the slot
+error: 'test.p6str_test.test.a collection moves the string of a live box and the box reads it at its new place (gc_mark)' failed:
+       the slot still holds 0x..., the place the string was collected from: the collector was not told of the slot
+error: 'test.p6str_test.test.an old box that copy_to gives a young string still reads it after collections (copy_to's write barrier)' failed:
+       the slot still holds 0x..., the place the string was collected from: the collector was not told of the slot
+error: 'test.p6str_test.test.an old box that deserialize gives a young string still reads it after collections (deserialize's write barrier)' failed:
+       the slot still holds 0x..., the place the string was collected from: the collector was not told of the slot

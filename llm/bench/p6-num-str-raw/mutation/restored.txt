@@ -1,0 +1,8 @@
+after the build of copy_to:
+git status --short -- src/ build/ build.zig:
+git diff --stat:
+(end)
+after the build of deserialize:
+git status --short -- src/ build/ build.zig:
+git diff --stat:
+(end)

@@ -1,0 +1,14 @@
+diff --git a/src/zig/6model/reprs/p6/str.zig b/src/zig/6model/reprs/p6/str.zig
+index e2c34afaf..ef5b6cc3d 100644
+--- a/src/zig/6model/reprs/p6/str.zig
++++ b/src/zig/6model/reprs/p6/str.zig
+@@ -152,7 +152,8 @@ pub const deserializeStableSize = shared.deserializeStableSize(Instance);
+ pub fn deserialize(tc: Tc, st: St, root: Obj, data: ?*anyopaque, reader: Reader) callconv(.c) void {
+     _ = st;
+     const value = c.MVM_serialization_read_str(tc, reader);
+-    moar.assignRef(tc, &root.*.header, &shared.valueAt(Value, data).*, value);
++    _ = root;
++    shared.valueAt(Value, data).* = value;
+ }
+ 
+ /// `serialize` (P6str.c 68-70): writes the string in the slot at `data`. It

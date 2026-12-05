@@ -1,0 +1,15 @@
+diff --git a/src/zig/6model/reprs/p6/str.zig b/src/zig/6model/reprs/p6/str.zig
+index e2c34afaf..04bc899d9 100644
+--- a/src/zig/6model/reprs/p6/str.zig
++++ b/src/zig/6model/reprs/p6/str.zig
+@@ -94,7 +94,9 @@ pub fn getStr(tc: Tc, st: St, root: Obj, data: ?*anyopaque) callconv(.c) [*c]c.M
+ /// slot at `destination`, through the write barrier on `destination_root`.
+ pub fn copyTo(tc: Tc, st: St, source: ?*anyopaque, destination_root: Obj, destination: ?*anyopaque) callconv(.c) void {
+     _ = st;
+-    moar.assignRef(tc, &destination_root.*.header, &shared.valueAt(Value, destination).*, shared.valueAt(Value, source).*);
++    _ = tc;
++    _ = destination_root;
++    shared.valueAt(Value, destination).* = shared.valueAt(Value, source).*;
+ }
+ 
+ // ---- the collector ---------------------------------------------------------------
