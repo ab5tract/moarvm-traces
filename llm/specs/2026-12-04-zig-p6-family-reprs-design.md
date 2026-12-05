@@ -381,3 +381,51 @@ helper file.
 - NativeCall coverage rests on Rakudo's suite, not on the differential programs.
 - Branch `zig-p6-family`, record prefix `p6-`, prefixes under `.superpowers/p6/`, the branch handed back
   instead of merged.
+
+## 14. Errata (what was built differently, recorded at Task 5, 2026-12-05)
+
+Each item: what this document says, what was built, and why. None changes the goals of section 2.
+
+1. **Files (5.2).** The spec puts each REPR's declaration and table in its top file, "as `VMArray.zig` is".
+   Built: the top files (`P6int.zig`, `P6num.zig`, `P6str.zig`) hold the allocator, the address of the table,
+   `*_initialize` and the exports; the declaration and the table are in `p6/int.zig` and `p6/num.zig` as one
+   generic over the allocator's source (`Repr(Source)`), and in `p6/str.zig` as plain constants (P6str
+   allocates nothing). Why: a declaration beside the exports cannot be linked into the unit-test root, and
+   the first version of P6int's test declared the REPR a second time; with the generic the tests build the
+   shipped declaration over `std.testing.allocator` (the ledger's R13; `p6-num-str.md` section 2).
+2. **What the three share (5.4).** The spec lists four things: `type_object_for`, the unbox rewrite, the box
+   rewrite of P6num and P6str, and `deserialize_stable_size` with the REPR data's allocate and free. Built:
+   `p6/shared.zig` has those and ten more pieces under the same rule (C text that is the same up to a type or
+   a constant): the storage-spec getter, the one switch on the width (`byWidth`), the C-type-code lookup, the
+   width list and its test, the box serializer and deserializer, the unaligned value access (`valueAt`), the
+   REPR data cast, the value's offset, the pointer aliases and the export loop (`exportSymbols`). Why: each
+   would otherwise be the same lines in two or three files, which the plan calls a defect. The reviews of
+   Tasks 3 and 4 found no behaviour of a REPR changed by a shared piece (R14, R15; `p6-cost.md` section 3
+   has the table of who uses what).
+3. **The switch (5.1).** Beside "a name that matches no line is a build error", three more configure-time
+   errors were built: an empty name in the list, two `[zig-reprs]` lines with one name in `build/sources.list`,
+   and a selected REPR whose import line is missing from `src/zig/root.zig` (the line is compared whole, so a
+   commented-out line fails). A name given twice in the list is accepted (R3; `docs/zig-build.md`, "The
+   switch").
+4. **The differential programs (7 item 2).** Built beyond the list: the spesh census (every instruction the
+   specialiser was given for the programs' frames, compared between the sides; it is what holds the three
+   spesh hooks to the C's rewrites), `p6-serial.nqp` as its own program with a cross-read, cases for the
+   write barriers and the mark through collections, and native calls with unsigned arguments in the Raku half
+   (the spec rests NativeCall on Rakudo's `t/04-nativecall` alone). Why: the review of Task 2 found the
+   programs could not tell a wrong rewrite or a missing barrier from a right one (R9); four mutants of the C
+   P6str then showed that they can.
+5. **The candidates of 5.3** were read, not run, when this document was written. All nine were run and
+   confirmed (`p6-differences.md` section 1, C1 to C9), three with a qualification: C6's NULL REPR data and
+   C9's effect are read only, and C7's NULL root has no visible effect in a run. Fifteen more differences
+   were found (D1 to D15).
+6. **The layouts (5.5).** As written, with one addition: the probes of `layout_probe.c` measure alignment
+   with `offsetof`, not with `moar.h`'s `ALIGNOF`, which is arithmetic on a null pointer unless
+   `HAVE_ALIGNOF` is defined, and nothing defines it (OB35; a safe test build trapped in the probe at Task 3).
+7. **The boxing benchmark (8.2).** The bar is as written. The control's own spread per kind turned out to be
+   1.7 to 7.2 percent without the specialiser (`p6-bench-control.md`), so by "whichever is larger" the bar
+   per kind is that spread and is weak. Added as evidence, not as stop rules (R5): the sums of kinds beside
+   the control's spread of the sums, and per kind the user-space instruction count of head against control,
+   which repeats to a few hundredths of a percent (`p6-bench.md`).
+8. **The measurement (3).** The spectest's roast was fb1d87214 when the base gates first ran and
+   8a08413a1 (the latest upstream) for their re-run and for Task 5; section 3 already says "the latest
+   upstream commit".

@@ -1,0 +1,5 @@
+table 0x9ccf80 (from the lea in MVMP6int_initialize)
+slot 9 at 0x00000000009ccfc8 -> 0x000000000085b630 R_X86_64_64 MVMP6int_set_int
+slot 10 at 0x00000000009ccfd0 -> 0x000000000085b660 R_X86_64_64 MVMP6int_get_int
+slot 15 at 0x00000000009ccff8 -> 0x85b840 R_X86_64_RELATIVE 
+slot 16 at 0x00000000009cd000 -> 0x85b870 R_X86_64_RELATIVE 

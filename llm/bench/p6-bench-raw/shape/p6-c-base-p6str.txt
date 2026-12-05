@@ -1,0 +1,35 @@
+000000000084f300 <MVMP6str_get_str@@Base>:
+  84f300:	mov    (%rcx),%rax
+  84f303:	ret
+
+000000000084f2a0 <MVMP6str_set_str@@Base>:
+  84f2a0:	movzbl 0xd(%rdx),%eax
+  84f2a4:	test   $0x2,%al
+  84f2a6:	sete   %sil
+  84f2aa:	test   %r8,%r8
+  84f2ad:	sete   %r9b
+  84f2b1:	or     %sil,%r9b
+  84f2b4:	jne    84f2f0 <MVMP6str_set_str@@Base+0x50>
+  84f2b6:	movzbl 0xd(%r8),%esi
+  84f2bb:	test   $0x2,%sil
+  84f2bf:	jne    84f2f0 <MVMP6str_set_str@@Base+0x50>
+  84f2c1:	test   $0x4,%al
+  84f2c3:	jne    84f2e8 <MVMP6str_set_str@@Base+0x48>
+  84f2c5:	push   %r14
+  84f2c7:	push   %rbx
+  84f2c8:	push   %rax
+  84f2c9:	mov    %rdx,%rsi
+  84f2cc:	mov    %r8,%rbx
+  84f2cf:	mov    %rcx,%r14
+  84f2d2:	call   7a7900 <MVM_VMArray_push@@Base+0x22b0>
+  84f2d7:	mov    %r14,%rcx
+  84f2da:	mov    %rbx,%r8
+  84f2dd:	movzbl 0xd(%rbx),%esi
+  84f2e1:	add    $0x8,%rsp
+  84f2e5:	pop    %rbx
+  84f2e6:	pop    %r14
+  84f2e8:	or     $0x20,%sil
+  84f2ec:	mov    %sil,0xd(%r8)
+  84f2f0:	mov    %r8,(%rcx)
+  84f2f3:	ret
+

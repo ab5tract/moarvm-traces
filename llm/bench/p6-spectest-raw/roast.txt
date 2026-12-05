@@ -1,0 +1,17 @@
+roast at the spectest of Task 5 (git -C <rakudo>/t/spec ...), read 2026-12-05 after the six runs:
+FETCH_HEAD written: 2026-12-05 08:04:56.488696231 +0100  (git fetch origin, before Step 1's builds)
+FETCH_HEAD, master line: 8a08413a1609a4a54a1d6e3998d2ae02cde96fc1	not-for-merge	branch 'master' of https://github.com/Raku/roast
+rev-parse HEAD: 8a08413a1609a4a54a1d6e3998d2ae02cde96fc1
+rev-parse origin/master: 8a08413a1609a4a54a1d6e3998d2ae02cde96fc1
+status, first line: HEAD detached at origin/master
+log -1: 8a08413a1609a4a54a1d6e3998d2ae02cde96fc1 2026-12-01 14:39:01 +0100 Fix/remove erroneous trait tests (#934)
+status --short:
+ M packages/RT128156/lib/RT128156/Needed.rakumod
+reflog -1: 8a08413a1 HEAD@{2026-12-04 23:43:11 +0100}: checkout: moving from fb1d87214460f20121f3bd79c2571e035721f95d to origin/master
+roast per run (runs.log):
+run 1 base start 2026-12-05 08:57:56 roast 8a08413a1
+run 2 head start 2026-12-05 09:05:38 roast 8a08413a1
+run 3 head start 2026-12-05 09:14:12 roast 8a08413a1
+run 4 base start 2026-12-05 09:22:46 roast 8a08413a1
+run 5 base start 2026-12-05 09:31:28 roast 8a08413a1
+run 6 head start 2026-12-05 09:39:06 roast 8a08413a1

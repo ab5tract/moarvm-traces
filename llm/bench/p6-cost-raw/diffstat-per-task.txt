@@ -1,0 +1,137 @@
+== task1: git diff --stat 41a4d2b3d b653676cd -- . ':!traces'
+ build.zig             |  19 +++++++++++++------
+ build/sources.list    |  15 +++++++++++----
+ build/zig/options.zig |  96 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++----------------------
+ build/zig/sources.zig | 159 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-----------
+ build/zig/zigimpl.zig |  56 +++++++++++++++++++++++++++++++++++++++++++++++---------
+ src/zig/root.zig      |  32 ++++++++++++++++++++++++++------
+ 6 files changed, 319 insertions(+), 58 deletions(-)
+== task1: git diff --numstat 41a4d2b3d b653676cd -- . ':!traces'
+13	6	build.zig
+11	4	build/sources.list
+74	22	build/zig/options.zig
+148	11	build/zig/sources.zig
+47	9	build/zig/zigimpl.zig
+26	6	src/zig/root.zig
+== task2-step0: git diff --stat b653676cd 633ba821f -- . ':!traces'
+ build/zig/sources.zig | 95 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ build/zig/zigimpl.zig | 32 ++++++++++++++++++++++++++++----
+ 2 files changed, 118 insertions(+), 9 deletions(-)
+== task2-step0: git diff --numstat b653676cd 633ba821f -- . ':!traces'
+90	5	build/zig/sources.zig
+28	4	build/zig/zigimpl.zig
+== task2: git diff --stat 633ba821f 6ec4ceccb -- . ':!traces'
+ src/zig/6model/test/p6int_vtable_c.tsv |  60 +++++++++++
+ src/zig/6model/test/p6num_vtable_c.tsv |  60 +++++++++++
+ src/zig/6model/test/p6str_vtable_c.tsv |  60 +++++++++++
+ src/zig/6model/test/repr_ops_test.zig  |  32 ++++++
+ tools/bench/repr/README.md             | 117 ++++++++++++++++++++-
+ tools/bench/repr/diff.sh               | 237 +++++++++++++++++++++++++++++++++++-------
+ tools/bench/repr/p6-box-bench.nqp      | 455 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/bench/repr/p6-diff.raku          | 532 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/bench/repr/p6-serial.nqp         | 490 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/bench/repr/p6int-diff.nqp        | 871 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/bench/repr/p6num-diff.nqp        | 574 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/bench/repr/p6str-diff.nqp        | 564 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/bench/repr/spesh-census.py       | 172 +++++++++++++++++++++++++++++++
+ 13 files changed, 4181 insertions(+), 43 deletions(-)
+== task2: git diff --numstat 633ba821f 6ec4ceccb -- . ':!traces'
+60	0	src/zig/6model/test/p6int_vtable_c.tsv
+60	0	src/zig/6model/test/p6num_vtable_c.tsv
+60	0	src/zig/6model/test/p6str_vtable_c.tsv
+32	0	src/zig/6model/test/repr_ops_test.zig
+113	4	tools/bench/repr/README.md
+198	39	tools/bench/repr/diff.sh
+455	0	tools/bench/repr/p6-box-bench.nqp
+532	0	tools/bench/repr/p6-diff.raku
+490	0	tools/bench/repr/p6-serial.nqp
+871	0	tools/bench/repr/p6int-diff.nqp
+574	0	tools/bench/repr/p6num-diff.nqp
+564	0	tools/bench/repr/p6str-diff.nqp
+172	0	tools/bench/repr/spesh-census.py
+== task3-step0: git diff --stat 6ec4ceccb 867f791a2 -- . ':!traces'
+ src/zig/6model/repr_test.zig       |   8 +++++---
+ src/zig/6model/test/p6int_test.zig | 108 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/bench/repr/README.md         |  31 +++++++++++++++++++++----------
+ tools/bench/repr/diff.sh           |  68 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++------
+ tools/bench/repr/p6-diff.raku      |   4 ++--
+ tools/bench/repr/p6int-diff.nqp    |  19 ++++++++++++++++---
+ 6 files changed, 214 insertions(+), 24 deletions(-)
+== task3-step0: git diff --numstat 6ec4ceccb 867f791a2 -- . ':!traces'
+5	3	src/zig/6model/repr_test.zig
+108	0	src/zig/6model/test/p6int_test.zig
+21	10	tools/bench/repr/README.md
+62	6	tools/bench/repr/diff.sh
+2	2	tools/bench/repr/p6-diff.raku
+16	3	tools/bench/repr/p6int-diff.nqp
+== task3: git diff --stat 867f791a2 8eaa7e6eb -- . ':!traces'
+ build/sources.list                    |   1 +
+ src/zig/6model/reprs/P6int.zig        | 113 +++++++++++++++++++++
+ src/zig/6model/reprs/p6/int.zig       | 540 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/reprs/p6/shared.zig    | 354 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/test/p6int_test.zig    | 828 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ src/zig/6model/test/repr_ops_test.zig |  29 +++---
+ src/zig/root.zig                      |   1 +
+ src/zig/test/layout_probe.c           |  27 +++++
+ 8 files changed, 1869 insertions(+), 24 deletions(-)
+== task3: git diff --numstat 867f791a2 8eaa7e6eb -- . ':!traces'
+1	0	build/sources.list
+113	0	src/zig/6model/reprs/P6int.zig
+540	0	src/zig/6model/reprs/p6/int.zig
+354	0	src/zig/6model/reprs/p6/shared.zig
+815	13	src/zig/6model/test/p6int_test.zig
+18	11	src/zig/6model/test/repr_ops_test.zig
+1	0	src/zig/root.zig
+27	0	src/zig/test/layout_probe.c
+== task4-step0: git diff --stat 8eaa7e6eb e7b45fd24 -- . ':!traces'
+ src/zig/6model/reprs/P6int.zig              |  73 +++++++++++++++++-----------------------------------------------
+ src/zig/6model/reprs/p6/int.zig             |  89 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++----
+ src/zig/6model/reprs/p6/shared.zig          |  32 ++--------------------------
+ src/zig/6model/reprs/vmarray/spesh.zig      |  19 +----------------
+ src/zig/6model/test/p6int_test.zig          | 170 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------------------------------------
+ src/zig/6model/test/vmarray_serial_test.zig |  13 +++---------
+ src/zig/moar.zig                            |  52 +++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/test/layout_probe.c                 |   9 ++++----
+ 8 files changed, 287 insertions(+), 170 deletions(-)
+== task4-step0: git diff --numstat 8eaa7e6eb e7b45fd24 -- . ':!traces'
+19	54	src/zig/6model/reprs/P6int.zig
+85	4	src/zig/6model/reprs/p6/int.zig
+2	30	src/zig/6model/reprs/p6/shared.zig
+1	18	src/zig/6model/reprs/vmarray/spesh.zig
+121	49	src/zig/6model/test/p6int_test.zig
+3	10	src/zig/6model/test/vmarray_serial_test.zig
+52	0	src/zig/moar.zig
+4	5	src/zig/test/layout_probe.c
+== task4: git diff --stat e7b45fd24 65b902292 -- . ':!traces'
+ build/sources.list                 |   2 +
+ src/zig/6model/repr_test.zig       |  10 +-
+ src/zig/6model/reprs/P6int.zig     |  17 +---
+ src/zig/6model/reprs/P6num.zig     |  64 +++++++++++++
+ src/zig/6model/reprs/P6str.zig     |  40 ++++++++
+ src/zig/6model/reprs/p6/int.zig    |  59 ++++--------
+ src/zig/6model/reprs/p6/num.zig    | 435 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/reprs/p6/shared.zig | 128 ++++++++++++++++++++++++-
+ src/zig/6model/reprs/p6/str.zig    | 227 ++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/test/p6_support.zig |  83 ++++++++++++++++
+ src/zig/6model/test/p6int_test.zig |  79 ++--------------
+ src/zig/6model/test/p6num_test.zig | 819 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/test/p6str_test.zig | 730 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/root.zig                   |   2 +
+ src/zig/test/layout_probe.c        |  23 +++++
+ 15 files changed, 2587 insertions(+), 131 deletions(-)
+== task4: git diff --numstat e7b45fd24 65b902292 -- . ':!traces'
+2	0	build/sources.list
+6	4	src/zig/6model/repr_test.zig
+4	13	src/zig/6model/reprs/P6int.zig
+64	0	src/zig/6model/reprs/P6num.zig
+40	0	src/zig/6model/reprs/P6str.zig
+19	40	src/zig/6model/reprs/p6/int.zig
+435	0	src/zig/6model/reprs/p6/num.zig
+125	3	src/zig/6model/reprs/p6/shared.zig
+227	0	src/zig/6model/reprs/p6/str.zig
+83	0	src/zig/6model/test/p6_support.zig
+8	71	src/zig/6model/test/p6int_test.zig
+819	0	src/zig/6model/test/p6num_test.zig
+730	0	src/zig/6model/test/p6str_test.zig
+2	0	src/zig/root.zig
+23	0	src/zig/test/layout_probe.c

@@ -1,0 +1,33 @@
+## per run
+run	side	exit	wall_s	rss_kB	user_s	system_s	harness_cusr	harness_csys	result	all_successful	todo_passed_files	failing_lines
+1	base	0	341.58	787724	4033.49	2403.93	3993.82	2390.96	PASS	True	0	0
+  Files=1365, Tests=138712, 334 wallclock secs (35.27 usr 10.26 sys + 3993.82 cusr 2390.96 csys = 6430.31 CPU)
+2	head	0	333.47	800100	3934.16	2337.03	3894.97	2323.91	PASS	True	0	0
+  Files=1365, Tests=138712, 326 wallclock secs (34.91 usr 10.33 sys + 3894.97 cusr 2323.91 csys = 6264.12 CPU)
+3	head	0	334.06	783484	3947.18	2316.07	3907.84	2302.83	PASS	True	0	0
+  Files=1365, Tests=138712, 327 wallclock secs (35.05 usr 10.44 sys + 3907.84 cusr 2302.83 csys = 6256.16 CPU)
+4	base	0	341.61	794984	4017.33	2418.98	3977.57	2405.99	PASS	True	0	0
+  Files=1365, Tests=138712, 335 wallclock secs (35.41 usr 10.26 sys + 3977.57 cusr 2405.99 csys = 6429.23 CPU)
+5	base	0	337.93	797540	3999.12	2364.55	3959.38	2351.80	PASS	True	0	0
+  Files=1365, Tests=138712, 331 wallclock secs (35.32 usr 10.08 sys + 3959.38 cusr 2351.80 csys = 6356.58 CPU)
+6	head	0	334.83	792096	3940.80	2333.68	3901.63	2320.29	PASS	True	0	0
+  Files=1365, Tests=138712, 328 wallclock secs (34.73 usr 10.73 sys + 3901.63 cusr 2320.29 csys = 6267.38 CPU)
+
+## per side
+base wall: 341.58 341.61 337.93 median 341.58 min 337.93 max 341.61 spread 0.0108
+base rss: 787724.00 794984.00 797540.00 median 794984.00 min 787724.00 max 797540.00 spread 0.0123
+base user: 4033.49 4017.33 3999.12 median 4017.33 min 3999.12 max 4033.49 spread 0.0086
+base system: 2403.93 2418.98 2364.55 median 2403.93 min 2364.55 max 2418.98 spread 0.0226
+head wall: 333.47 334.06 334.83 median 334.06 min 333.47 max 334.83 spread 0.0041
+head rss: 800100.00 783484.00 792096.00 median 792096.00 min 783484.00 max 800100.00 spread 0.0210
+head user: 3934.16 3947.18 3940.80 median 3940.80 min 3934.16 max 3947.18 spread 0.0033
+head system: 2337.03 2316.07 2333.68 median 2333.68 min 2316.07 max 2337.03 spread 0.0090
+
+## head/base, ratio of medians
+wall 0.978
+rss 0.996
+user 0.981
+system 0.971
+
+## in run order (system time rising?)
+1:base:wall=341.58:sys=2403.93:user=4033.49 2:head:wall=333.47:sys=2337.03:user=3934.16 3:head:wall=334.06:sys=2316.07:user=3947.18 4:base:wall=341.61:sys=2418.98:user=4017.33 5:base:wall=337.93:sys=2364.55:user=3999.12 6:head:wall=334.83:sys=2333.68:user=3940.80

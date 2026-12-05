@@ -1,0 +1,14 @@
+p6-n-base against p6-c-base: cmp exit 0
+p6-n-orcl against p6-c-orcl: cmp exit 0
+p6-n-strs against p6-c-strs: cmp exit 0
+p6-s-base against p6-c-base: cmp exit 0
+  3037 exports-p6-c-base.txt
+  3039 exports-p6-c-orcl.txt
+  3039 exports-p6-c-strs.txt
+  3037 exports-p6-n-base.txt
+  3039 exports-p6-n-orcl.txt
+  3039 exports-p6-n-strs.txt
+  3037 exports-p6-s-base.txt
+ 21267 total
+p6-n-base against exports-base.txt (Task 1, b-zz-base): cmp exit 0
+p6-n-orcl against exports-gc-debug.txt (Task 1): cmp exit 0

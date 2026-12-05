@@ -1,0 +1,40 @@
+== zig build -Dzig-reprs=Nope
+error: -Dzig-reprs: no [zig-reprs] line of build/sources.list is named 'Nope' (known names: VMArray, P6int, P6num, P6str)
+error: configure command exited with code 1: .zig-cache/o/2baa1020e61f5da0ba7a58077104ba45/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dzig-reprs=Nope
+exit 1
+== zig build -Dzig-reprs=vmarray
+error: -Dzig-reprs: no [zig-reprs] line of build/sources.list is named 'vmarray' (known names: VMArray, P6int, P6num, P6str)
+error: configure command exited with code 1: .zig-cache/o/2baa1020e61f5da0ba7a58077104ba45/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dzig-reprs=vmarray
+exit 1
+== zig build -Dzig-reprs=VMArray,Nope
+error: -Dzig-reprs: no [zig-reprs] line of build/sources.list is named 'Nope' (known names: VMArray, P6int, P6num, P6str)
+error: configure command exited with code 1: .zig-cache/o/2baa1020e61f5da0ba7a58077104ba45/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dzig-reprs=VMArray,Nope
+exit 1
+== zig build -Dzig-reprs=VMArray, P6int
+error: -Dzig-reprs: no [zig-reprs] line of build/sources.list is named ' P6int' (known names: VMArray, P6int, P6num, P6str)
+error: configure command exited with code 1: .zig-cache/o/2baa1020e61f5da0ba7a58077104ba45/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM "-Dzig-reprs=VMArray, P6int"
+exit 1
+== zig build -Dzig-reprs=
+error: -Dzig-reprs has an empty REPR name; give true, false, or REPR names separated by commas (-Dzig-reprs=VMArray)
+error: configure command exited with code 1: .zig-cache/o/2baa1020e61f5da0ba7a58077104ba45/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dzig-reprs=
+exit 1
+== zig build -Dzig-reprs=VMArray,
+error: -Dzig-reprs has an empty REPR name; give true, false, or REPR names separated by commas (-Dzig-reprs=VMArray)
+error: configure command exited with code 1: .zig-cache/o/2baa1020e61f5da0ba7a58077104ba45/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dzig-reprs=VMArray,
+exit 1
+== zig build -Dzig-reprs=,P6int
+error: -Dzig-reprs has an empty REPR name; give true, false, or REPR names separated by commas (-Dzig-reprs=VMArray)
+error: configure command exited with code 1: .zig-cache/o/2baa1020e61f5da0ba7a58077104ba45/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dzig-reprs=,P6int
+exit 1
+== zig build -Dzig-gc=false -Dzig-reprs=VMArray
+error: -Dzig-reprs needs -Dzig-impl=true and -Dzig-gc=true (the Zig REPRs call the Zig collector)
+error: configure command exited with code 1: .zig-cache/o/2baa1020e61f5da0ba7a58077104ba45/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dzig-gc=false -Dzig-reprs=VMArray
+exit 1
+== zig build -Dzig-gc=false -Dzig-reprs=true
+error: -Dzig-reprs needs -Dzig-impl=true and -Dzig-gc=true (the Zig REPRs call the Zig collector)
+error: configure command exited with code 1: .zig-cache/o/2baa1020e61f5da0ba7a58077104ba45/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dzig-gc=false -Dzig-reprs=true
+exit 1
+== zig build -Dzig-impl=false -Dzig-reprs=P6str
+error: -Dzig-reprs needs -Dzig-impl=true and -Dzig-gc=true (the Zig REPRs call the Zig collector)
+error: configure command exited with code 1: .zig-cache/o/2baa1020e61f5da0ba7a58077104ba45/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dzig-impl=false -Dzig-reprs=P6str
+exit 1

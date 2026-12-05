@@ -106,3 +106,124 @@ MemoryMax=10G` (`step0/loads.txt`):
 
 Not run for Step 0: the safe build's unit tests, the differentials, nqp's suite. Step 1 of the task rebuilds
 every prefix at the commit of Step 0 and the later steps run all of them there.
+
+## 2. The records of the task
+
+Every prefix was built at eed2b308b (Step 0's 6af1bf7e1 and the rewording of seven comments), and every run
+below is of those builds. The runs were made by one script, one stage at a time, in this order
+(`p6-evidence-raw/master.sh`; `p6-evidence-raw/master.log` has each stage's start, end, exit status and the
+load; `p6-evidence-raw/start.txt` the commit and the tree's state when it began):
+
+| Stage | When (2026-12-05 CET) | Exit | Record | Raw |
+|---|---|---|---|---|
+| the seven builds (Step 1) | 08:01-08:07 | 0 | `p6-prefixes.md`, "Task 5, Step 1" | `p6-prefixes-raw/task5/` |
+| exports | 08:08 | 0 | the same | the same |
+| diff-all (Step 2) | 08:08-08:15 | 0 | `p6-oracle.md` section 1 | `p6-oracle-raw/` |
+| oracle (Step 2) | 08:15-08:31 | 0 | `p6-oracle.md` section 2 | `p6-oracle-raw/oracle/` |
+| unit (Steps 4, 5) | 08:31-08:36 | 0 | `p6-suites.md` section 1; `p6-safe.md` section 1 | `p6-suites-raw/unit/`, `p6-safe-raw/` |
+| suites (Steps 4, 5) | 08:36-08:53 | 0 | `p6-suites.md` sections 2, 3; `p6-safe.md` section 2 | `p6-suites-raw/`, `p6-safe-raw/` |
+| diff-safe (Step 5) | 08:55-08:57 | 0 | `p6-safe.md` section 3 | `p6-safe-raw/` |
+| whole-system (Step 3) | 08:57-08:58 | 0 | `p6-whole-system.md` | `p6-whole-system-raw/` |
+| spectest (Step 6) | 08:58-09:45 | 0 | `p6-spectest.txt` | `p6-spectest-raw/` |
+| crc-ab (Step 7) | 09:47-10:04 | 0 | `p6-crc-ab.md` | `p6-crc-ab-raw/` |
+| bench (Step 8) | 10:04-12:04 | 0 | `p6-bench.md` | `p6-bench-raw/p6-c-base-p6-n-base/` |
+| instructions (Step 8, the ruling's addition) | 12:04-12:16 | 0 | `p6-bench.md` section 5; `p6-cost.md` section 7 | `p6-bench-raw/instructions/` |
+| cleanup (Step 10) | 12:16-12:19 | 1 | `p6-cleanup.md` | `p6-cleanup-raw/` |
+
+`p6-evidence-raw/done` reads `failed: cleanup`: the stage's exit is 1 because one of the control's 300
+stress runs died in global destruction (OB13's signature, on the side with the C REPRs; `p6-cleanup.md`).
+Every other stage exits 0. A stage's exit 0 says that its script found nothing; the benchmark's verdict is
+not in its exit status but in the bar.
+
+After the script, by hand:
+
+| What | When | Record | Raw |
+|---|---|---|---|
+| the benchmark's one re-run, the setting without the specialiser | 12:19:39-13:34:25 | `p6-bench.md` sections 1, 3, 4 | `p6-bench-raw/p6-c-base-p6-n-base-rerun/` |
+| seven hardware counters for eight kinds | 13:34:37-13:37:59 | `p6-bench.md` section 6 | `p6-bench-raw/counters/` |
+| the box functions' machine code in the two libraries (read) | | `p6-bench.md` section 6; `p6-cost.md` section 7 | `p6-bench-raw/shape/` |
+
+Written without a run of their own: `p6-cost.md` (raw `p6-cost-raw/`), the spec's section 14 "Errata", the
+plan's "Outcome", and in the MoarVM repository `docs/zig-build.md` (the switch's three forms and its errors,
+"The P6 family", "Adding the next REPR") and `tools/bench/repr/README.md`. The ten configure errors the
+docs quote were produced once each (`p6-evidence-raw/switch-errors.txt`).
+
+## 3. The gates
+
+The plan's "Outcome" has the table: every gate, its number, pass or miss, the record. In one line: every
+gate passes except the boxing benchmark's per-kind bar, which four kinds miss in the run and in the re-run
+with the same instruction counts on both sides. By Step 9 and the controller's ruling the task stopped
+there for a report: no REPR code was changed, no per-REPR build was made, and `p6-i-base` was kept.
+
+## 4. Departures from the plan
+
+1. **The comments were reworded before Step 1,** in a commit of their own (eed2b308b, comments only), so
+   that every prefix is built at the commit the branch ends on. The plan lists them under Step 12.
+2. **One script ran Steps 2 to 8 and 10** (`master.sh`), in the order of the table above, not the plan's
+   step order, and it does not stop at a failing stage: one run shows everything. Nothing in a later stage
+   depends on an earlier one's result.
+3. **Step 4:** `zig build test` and `zig build unit-test` were both run for each of the three selections;
+   `test` runs `unit-test`'s 93 steps among its 107, so the second is served from the cache
+   (`p6-suites.md`). Step 5's run of nqp's suite under `p6-s-base` was made in the suites stage, with
+   Step 4's.
+4. **Step 3:** the method is `va-whole-system.md`'s, with the work directory an argument of the build
+   script; the three nqp copies were built in the session's scratch directory (outside every repository),
+   and the raw record writes that path as `<work>`.
+5. **Step 8:** the instruction counts have a driver of their own (`p6-bench-instructions.sh`), three runs a
+   side per kind; the ruling fixed no number of runs. The re-run repeated the whole setting without the
+   specialiser, not only the kinds outside the bar, so that each process runs the 30 kinds as in the run.
+6. **After the miss, two things beyond the plan,** both on the two builds of record and neither a build:
+   `counters.sh` (80 runs, three and a half minutes) and `shape.sh` (the box functions' listings from the
+   two stripped libraries). Step 9 names a comparison of call shapes on unstripped per-REPR builds as part
+   of the hunt that waits for a ruling; this is not that, and it was done to be able to say what kind of
+   difference the miss is. It did not find the cause.
+7. **Step 9 is where the task stopped.** Steps 10 to 13 do not depend on the missed gate and were done.
+8. **Scripts written that the plan does not name:** `p6-evidence-raw/master.sh`, `p6-bench-instructions.sh`,
+   `p6-whole-system-raw/build-nqp.sh` and `compare.sh`, `p6-spectest-raw/analyze.py`,
+   `p6-cost-raw/categories.py`, and in `p6-bench-raw/`: `bar.py`, `table.py`, `rounds.py`, `counters.sh`,
+   `instructions/counts.py`, `shape/shape.sh`. Each makes a table of a record from raw files.
+9. **Checks made that the plan does not ask for:** the 24 raw oracle logs compared pair by pair
+   (`p6-oracle.md`); a per-file verdict list per spectest run, compared across the six (`p6-spectest.txt`);
+   the safe head's symbols listed to show which code was under the safety checks (`p6-safe.md`); the day's
+   core dumps listed, which is how the six of the spectest (a test's own child, meant to die of SIGSEGV)
+   came to be classified.
+
+## 5. Removed from disk, and what is left
+
+Removed from `.superpowers/p6/` on 2026-12-05, after looking inside each (362 MB; 895 MB before, 533 after):
+
+- the differential output directories of Task 2's fix round and Task 3's Step 0: `fix-diff-p6-2`,
+  `fix-diff-vmarray`, `step0-diff-p6` (per-run outputs of the programs; 8 to 30 MB each);
+- the mutants' output directories: `mut-copy-to`, `mut-deserialize`, `mut-gc-mark`, `mut-set-str`, the four
+  `mut-small-*`, and `mut-hand-deserialize`, `mut-hand-gc-mark`, `mut-hand-gc-mark-collected`,
+  `mut-hand-set-str` (0.1 to 66 MB each);
+- the planted checks' two directories, `planted` and `planted-2` (50 MB each);
+- the files beside them: `fix-diff-p6-2.log`, `fix-diff-vmarray.log`, `fix-unit.log`,
+  `fix-unit-planted.log`, `fix-unit.load`, the eight `mut-*.log`, `mutant-run.sh`, `planted.sh`,
+  `planted-2.txt`, `step0-diff-p6.log`, `by-hand-all.sh`, `by-hand-all.log`, `small-nursery.sh`,
+  `small-nursery.log`.
+
+Of these, eight had a byte-identical copy in `p6-differential-raw/` already (`fix-diff-vmarray.log` as
+`diff-vmarray.log`, `fix-unit.log` as `unit-final.log`, `fix-unit-planted.log` as
+`unit-allocate-planted.log`, `fix-unit.load` as `unit-final.load`, `planted.sh` as `planted-checks.sh`, and
+the three scripts in `mutation/`). The thirteen logs that had none, and the 21 per-case logs inside the two planted
+directories, were copied to `p6-differential-raw/scratch-logs/` first (its `README.txt` says what each is).
+The per-run program outputs inside the directories were not kept: the committed scripts make them again.
+
+No scratch prefix was made by this task. The session's scratch directory held the whole-system check's
+three nqp copies and working files of the records; it was removed too.
+
+Left under `.superpowers/p6/`:
+
+| Name | What it is |
+|---|---|
+| `runner` | the nqp and rakudo that run every comparison (`/tmp/claude-1000/tune-zig-prefix` links to it) |
+| `p6-c-base`, `p6-c-orcl`, `p6-c-strs` | the control at eed2b308b (`-Dzig-reprs=VMArray`) |
+| `p6-n-base`, `p6-n-orcl`, `p6-n-strs` | the head at eed2b308b (the defaults) |
+| `p6-s-base` | the safety-checked head at eed2b308b |
+| `p6-i-base` | Task 3's head, `-Dzig-reprs=VMArray,P6int`, at Task 3's commit; **kept because the benchmark's gate missed** and a per-REPR comparison may be ruled |
+| `b-cc-base`, `b-cc-orcl`, `b-zz-base`, `b-zz-orcl`, `base-evidence` | the base gate's prefixes and outputs (Task 1) |
+| `builds`, `switch` | the build logs of every prefix; Task 1's runs of the switch's three forms |
+| `t3` | Task 3's run outputs: the build and boot logs, the differential directories and logs (`diff-p6`, `diff-vmarray`, `diff-control-at-commit`, `diff-safe-head`), export lists, nqp's suite under the control and `p6-i-base`, the step tables |
+| `t4` | Task 4's: its Step 0 and Step 4 directories and driver logs, the mutation and planted-check runs of that task, the unit-test tries, three `.keep` copies of source files, the smoke differential |
+| `t5` | this task's: `run/` (every stage's full output, 60 MB, of which the raw directories hold the parts the records cite), the re-run, the counters, Step 0's logs |

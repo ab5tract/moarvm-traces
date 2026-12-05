@@ -1,0 +1,9 @@
+name n1
+prefix copied from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-n-base
+source libmoar e186c0ed2a3b0cdc03f8e3196b5a5d4681dfc612658a71c4aa4143844ca907b3  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-n-base/lib/libmoar.so
+copied libmoar e186c0ed2a3b0cdc03f8e3196b5a5d4681dfc612658a71c4aa4143844ca907b3  <work>/moar/lib/libmoar.so
+moar --version: This is MoarVM version 2026.11-437-geed2b308b built with JIT support
+nqp checkout 0a9a097f8ee110848d356d68d1c59b9ac2a80f81, status lines 0
+make start 2026-12-05 08:57:38 CET load 1.32 2.41 2.85
+make exit 0, 17 s, end 2026-12-05 08:57:55 CET load 1.41 2.37 2.83
+moarvm files 45

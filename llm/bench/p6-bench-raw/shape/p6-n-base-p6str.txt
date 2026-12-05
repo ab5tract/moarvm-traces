@@ -1,0 +1,36 @@
+00000000007a5060 <MVMP6str_get_str@@Base>:
+  7a5060:	mov    (%rcx),%rax
+  7a5063:	ret
+
+00000000007a5000 <MVMP6str_set_str@@Base>:
+  7a5000:	movzbl 0xd(%rdx),%eax
+  7a5004:	mov    %eax,%esi
+  7a5006:	shr    $1,%sil
+  7a5009:	test   %r8,%r8
+  7a500c:	setne  %r9b
+  7a5010:	and    %sil,%r9b
+  7a5013:	cmp    $0x1,%r9b
+  7a5017:	jne    7a5053 <MVMP6str_set_str@@Base+0x53>
+  7a5019:	movzbl 0xd(%r8),%esi
+  7a501e:	test   $0x2,%sil
+  7a5022:	jne    7a5053 <MVMP6str_set_str@@Base+0x53>
+  7a5024:	test   $0x4,%al
+  7a5026:	jne    7a504b <MVMP6str_set_str@@Base+0x4b>
+  7a5028:	push   %r14
+  7a502a:	push   %rbx
+  7a502b:	push   %rax
+  7a502c:	mov    %rdx,%rsi
+  7a502f:	mov    %r8,%rbx
+  7a5032:	mov    %rcx,%r14
+  7a5035:	call   7a5560 <MVMP6str_get_str@@Base+0x500>
+  7a503a:	mov    %r14,%rcx
+  7a503d:	mov    %rbx,%r8
+  7a5040:	movzbl 0xd(%rbx),%esi
+  7a5044:	add    $0x8,%rsp
+  7a5048:	pop    %rbx
+  7a5049:	pop    %r14
+  7a504b:	or     $0x20,%sil
+  7a504f:	mov    %sil,0xd(%r8)
+  7a5053:	mov    %r8,(%rcx)
+  7a5056:	ret
+

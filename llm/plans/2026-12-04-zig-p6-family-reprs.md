@@ -202,4 +202,66 @@ test "zig-reprs: true, false, a list of names, and the Zig collector rule" {
 
 ## Outcome
 
-(Filled in at Task 5 Step 12.)
+(Filled in at Task 5 Step 12, 2026-12-05. Control `p6-c-*` is `-Dzig-reprs=VMArray` (P6int, P6num and P6str in
+C), head `p6-n-*` the default build (all four REPRs in Zig), `p6-s-base` the head with `-Doptimize=safe
+-Dstrip=false`; all seven prefixes built at MoarVM eed2b308b, the tip of `zig-p6-family` for code. Roast
+8a08413a1609a4a54a1d6e3998d2ae02cde96fc1 (origin/master when fetched, 2026-12-05 08:04). Records and raw
+files in `traces/llm/bench/`; `p6-evidence.md` is the index, with the task's departures from this plan.
+**One gate misses, the boxing benchmark's per-kind bar; by Step 9 the campaign is stopped there for a
+ruling.** Task 6 has not run.)
+
+| gate | result | pass | record |
+|---|---|---|---|
+| differential programs, head vs control | `diff.sh --programs=all` exit 0, identical in both settings, 3 runs a side: 116 runs, every stderr empty; the spesh census equal (P6int 1,519 lines, P6num 178, P6str 133, p6-raku 490) | pass | `p6-oracle.md` 1 |
+| serialization, both directions | in the same run: `vmarray-serial` 196 lines and `p6-serial` 106 identical, each side reading the other's bytes as the writer does | pass | `p6-oracle.md` 1 |
+| collector oracle, 8 cells | 8 of 8 same; the 24 raw logs equal pair by pair | pass | `p6-oracle.md` 2 |
+| exports equal | 3,037 names (the base pair and the safe head) and 3,039 (the two `-Dgc-debug=1` pairs): head = control in each of the three pairs, the safe head = the control, and the lists equal to Task 1's | pass | `p6-prefixes.md`, "Task 5, Step 1" |
+| unit tests, three selections | `zig build test` with the default, `-Dzig-reprs=VMArray` and `-Dzig-reprs=false`: exit 0, 107 of 107 steps, 297 of 309 tests passed and 12 skipped, `repr-test` 119; `unit-test` 93 of 93; `zig fmt --check` exit 0 | pass | `p6-suites.md` 1 |
+| safety-checked build | `unit-test -Doptimize=safe -Dstrip=false` exit 0; nqp's suite under `p6-s-base` PASS; `diff.sh --programs=all --runs=1` against the control exit 0, identical; no panic. The one safe trap of the campaign was Task 3's layout probe (OB35), sorted there | pass | `p6-safe.md` |
+| whole-system check | nqp built three times, twice under the control and once under the head: the 45 `.moarvm` files byte-identical in all three pairs | pass | `p6-whole-system.md` |
+| suites: same names and verdicts | nqp's suite PASS under control, head and safe head (150 files, 13,746 tests, the three per-file lists equal); Rakudo's `make test` under the two base and the two stress prefixes: 600 files, 11,182 tests, the four lists equal, the one failure `t/04-nativecall/02-simple-args.t` 17-18 (OB15a) on all four | pass | `p6-suites.md` 2, 3 |
+| spectest wall / RSS, head/control | wall **0.978** (head 334.06 s, below the control's range 337.93-341.61: outside it on the low side, not above 1 %); RSS **0.996** (792,096 kB, inside 787,724-797,540); 1,365 files and 138,712 tests in each of six runs, no failure, the six per-file lists equal | pass | `p6-spectest.txt` |
+| crc-getter plain, wall / RSS | wall **1.004** (7.24 s inside the control's 7.20-7.31), RSS **1.001** (inside); no re-run needed | pass | `p6-crc-ab.md` |
+| crc-getter `--bad-packages`, wall / RSS | wall **1.007** (7.63 s inside 7.54-7.66), RSS **1.005** (inside); no re-run needed | pass | `p6-crc-ab.md` |
+| boxing benchmark without the specialiser, per kind, head/control against the larger of the control's spread and 2 % | **four kinds above the bar in the run and in the one re-run:** `attr_n32_bind` 1.050 and 1.047 (bar 2.00 %), `attr_n64_bind` 1.024 and 1.045 (2.03 %), `attr_s_bind` 1.100 and 1.106 (5.22 %), `attr_s_read` 1.074 and 1.097 (3.99 %); for each the head's round median is above the control's in 14 rounds of 14. `attr_u64_bind` above in the re-run only (1.013, 1.027; 2.54 %); `attr_i8_bind` below both times (0.958, 0.961: the head faster); 24 kinds within both times | **MISS** | `p6-bench.md` 3 |
+| cleanup, plain | 60 of 60 on control and on head | pass | `p6-cleanup.md` |
+| cleanup, `--stress`, 100 runs a program | control 299 of 300, head 300 of 300; the one failure (`blocked.nqp`, run 86, on the control) has OB13's signature and is counted, not chased | classified | `p6-cleanup.md` |
+
+Recorded beside the gates (evidence, no stop rule):
+
+- **Instruction counts** (user space, one process per kind, three runs a side): head/control 0.99988 to
+  1.00292 without the specialiser and 0.99998 to 1.00178 with it. **No kind rises by 2 percent.** The two
+  that rise at all, `box_s` and `attr_s_bind`, are one more instruction per call of `MVMP6str_set_str`
+  (`p6-cost.md` 7).
+- **Group sums** without the specialiser, run and re-run, beside the control's spread: all 30 kinds 1.0095
+  and 1.0117 (1.46 %); the binds 1.0229 and 1.0231 (2.00 %: outside); P6str's kinds 1.0541 and 1.0528
+  (2.59 %: outside); the other four groups inside (`p6-bench.md` 4).
+- **With the specialiser** (no bar): the same four kinds 1.07 to 1.17, the signed integer attribute kinds
+  0.935 to 0.986, the same instruction counts (`p6-bench.md` 7).
+- **The cost record** (`p6-cost.md`): 1,906 lines of REPR code, 2,882 of tests, 4,049 of tools; 6
+  implementer runs and 5 review rounds to the end of Task 5's code, against 14 and 16 for VMArray;
+  `repr.zig`, the headers and the library's C unchanged.
+
+### For the controller and the user (nothing here was acted on)
+
+1. **The benchmark's miss wants a ruling.** The four kinds do the same work on both sides: the instruction
+   counts are equal to 0.15 percent, the branches and mispredicted branches equal, and the functions they
+   call in the REPRs are instruction for instruction the C's (`MVMP6str_set_str` has one instruction more).
+   The same instructions take 2 to 11 percent more time in the head's library, in every round. What differs
+   is where code and tables sit in the library; which difference matters was not found, and whether it
+   belongs to the Zig REPRs' placement or is what any change of layout does to these kinds was not
+   measured (`p6-bench.md` 6). No code was changed, no per-REPR build made; `p6-i-base` is kept. The
+   choices as the evidence leaves them: (a) the hunt of Step 9 (per-REPR builds, unstripped builds, where
+   the cycles go); (b) first a control with the C REPRs and a changed layout, to learn what layout alone
+   does to these kinds on this machine, since without it (a) cannot tell a placement that can be fixed
+   from an accident; (c) accept the reading as it is, on the instruction counts and the whole-program
+   gates (spectest 0.978, crc-getter inside the control's range).
+2. **crc-getter, inside the gate but with a direction:** the head's round median is above the control's
+   in 12 rounds of 14 (plain and `--bad-packages` together), by about half a percent. The gate passes; the
+   difference is probably real, and is of the kind of item 1 (`p6-crc-ab.md`).
+3. **Spectest system time** does not rise in run order this time (2404, 2337, 2316, 2419, 2365, 2334 s;
+   it goes with the side), but every run is 287 to 390 s above the highest of the base gate's series of
+   the same night, on both sides. Not chased, as ruled (`p6-spectest.txt`).
+4. **OB13 once more,** on the control (1 of 100 stress runs of `blocked.nqp`); the head's 300 pass.
+5. **Six core dumps during the spectest,** one per run, are a test's own child (`S29-os/system.t`, a
+   NativeCall `strdup(0)` that is meant to die of SIGSEGV); the test passes in all six runs.

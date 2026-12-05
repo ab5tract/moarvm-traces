@@ -1,0 +1,7 @@
+2026-12-05 08:01:59 CET	p6-c-base	exit 0	44s	load 0.14	opts -Dzig-reprs=VMArray	This is MoarVM version 2026.11-437-geed2b308b built with JIT support
+2026-12-05 08:02:36 CET	p6-n-base	exit 0	37s	load 0.61	opts 	This is MoarVM version 2026.11-437-geed2b308b built with JIT support
+2026-12-05 08:03:23 CET	p6-c-orcl	exit 0	47s	load 0.93	opts -Dzig-reprs=VMArray -Dgc-debug=1	This is MoarVM version 2026.11-437-geed2b308b built with JIT support
+2026-12-05 08:04:02 CET	p6-n-orcl	exit 0	39s	load 1.15	opts -Dgc-debug=1	This is MoarVM version 2026.11-437-geed2b308b built with JIT support
+2026-12-05 08:04:49 CET	p6-c-strs	exit 0	47s	load 1.12	opts -Dzig-reprs=VMArray -Dgc-debug=1 -Dnursery-size=524288	This is MoarVM version 2026.11-437-geed2b308b built with JIT support
+2026-12-05 08:05:28 CET	p6-n-strs	exit 0	39s	load 1.90	opts -Dgc-debug=1 -Dnursery-size=524288	This is MoarVM version 2026.11-437-geed2b308b built with JIT support
+2026-12-05 08:06:34 CET	p6-s-base	exit 0	66s	load 1.60	opts -Doptimize=safe -Dstrip=false	This is MoarVM version 2026.11-437-geed2b308b built with JIT support

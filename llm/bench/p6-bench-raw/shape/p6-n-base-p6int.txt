@@ -1,0 +1,74 @@
+00000000007abf60 <MVMP6int_set_int@@Base>:
+  7abf60:	mov    0x18(%rsi),%rax
+  7abf64:	movzwl (%rax),%eax
+  7abf67:	cmp    $0x10,%eax
+  7abf6a:	je     7abf7e <MVMP6int_set_int@@Base+0x1e>
+  7abf6c:	cmp    $0x20,%eax
+  7abf6f:	je     7abf7a <MVMP6int_set_int@@Base+0x1a>
+  7abf71:	cmp    $0x40,%eax
+  7abf74:	jne    7abf83 <MVMP6int_set_int@@Base+0x23>
+  7abf76:	mov    %r8,(%rcx)
+  7abf79:	ret
+  7abf7a:	mov    %r8d,(%rcx)
+  7abf7d:	ret
+  7abf7e:	mov    %r8w,(%rcx)
+  7abf82:	ret
+  7abf83:	mov    %r8b,(%rcx)
+  7abf86:	ret
+
+00000000007abf90 <MVMP6int_get_int@@Base>:
+  7abf90:	mov    0x18(%rsi),%rax
+  7abf94:	movzwl (%rax),%eax
+  7abf97:	cmp    $0x10,%eax
+  7abf9a:	je     7abfae <MVMP6int_get_int@@Base+0x1e>
+  7abf9c:	cmp    $0x20,%eax
+  7abf9f:	je     7abfaa <MVMP6int_get_int@@Base+0x1a>
+  7abfa1:	cmp    $0x40,%eax
+  7abfa4:	jne    7abfb3 <MVMP6int_get_int@@Base+0x23>
+  7abfa6:	mov    (%rcx),%rax
+  7abfa9:	ret
+  7abfaa:	movslq (%rcx),%rax
+  7abfad:	ret
+  7abfae:	movswq (%rcx),%rax
+  7abfb2:	ret
+  7abfb3:	movsbq (%rcx),%rax
+  7abfb7:	ret
+
+slot 15, 0x7abf60:
+  7abf60:	mov    0x18(%rsi),%rax
+  7abf64:	movzwl (%rax),%eax
+  7abf67:	cmp    $0x10,%eax
+  7abf6a:	je     7abf7e <MVMP6int_set_int@@Base+0x1e>
+  7abf6c:	cmp    $0x20,%eax
+  7abf6f:	je     7abf7a <MVMP6int_set_int@@Base+0x1a>
+  7abf71:	cmp    $0x40,%eax
+  7abf74:	jne    7abf83 <MVMP6int_set_int@@Base+0x23>
+  7abf76:	mov    %r8,(%rcx)
+  7abf79:	ret
+  7abf7a:	mov    %r8d,(%rcx)
+  7abf7d:	ret
+  7abf7e:	mov    %r8w,(%rcx)
+  7abf82:	ret
+  7abf83:	mov    %r8b,(%rcx)
+  7abf86:	ret
+  7abf87:	int3
+slot 16, 0x7abfc0:
+  7abfc0:	mov    0x18(%rsi),%rax
+  7abfc4:	movzwl (%rax),%eax
+  7abfc7:	cmp    $0x10,%eax
+  7abfca:	je     7abfdd <MVMP6int_get_int@@Base+0x4d>
+  7abfcc:	cmp    $0x20,%eax
+  7abfcf:	je     7abfda <MVMP6int_get_int@@Base+0x4a>
+  7abfd1:	cmp    $0x40,%eax
+  7abfd4:	jne    7abfe1 <MVMP6int_get_int@@Base+0x51>
+  7abfd6:	mov    (%rcx),%rax
+  7abfd9:	ret
+  7abfda:	mov    (%rcx),%eax
+  7abfdc:	ret
+  7abfdd:	movzwl (%rcx),%eax
+  7abfe0:	ret
+  7abfe1:	movzbl (%rcx),%eax
+  7abfe4:	ret
+  7abfe5:	int3
+  7abfe6:	int3
+  7abfe7:	int3

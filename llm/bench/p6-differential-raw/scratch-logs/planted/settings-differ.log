@@ -1,0 +1,8 @@
+diff.sh: base prints different lines with the specialiser and without it (p6num), first difference at
+line 518:
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/planted/settings-differ/base-p6num-spesh-1.out: loop.n64: low=381696599793348 high=345565638912270 xor=-4559192568752293174
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/planted/settings-differ/base-p6num-nospesh-1.out: loop.n64: low=381696599793348 high=345565638912270 xor=-4559192568752293174 planted
+diff.sh: head prints different lines with the specialiser and without it (p6num), first difference at
+line 518:
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/planted/settings-differ/head-p6num-spesh-1.out: loop.n64: low=381696599793348 high=345565638912270 xor=-4559192568752293174
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/planted/settings-differ/head-p6num-nospesh-1.out: loop.n64: low=381696599793348 high=345565638912270 xor=-4559192568752293174 planted

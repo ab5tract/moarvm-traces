@@ -1,0 +1,144 @@
+           PID: 3049484 (moar)
+           TID: 3049484 (moar)
+        Signal: 11 (SEGV)
+     Timestamp: Sat 2026-12-05 09:02:55 CET (3h 17min ago)
+  Command Line: /tmp/claude-1000/tune-zig-prefix/bin/moar --execname=<home>/code/raku/x.core/zmoarz/rakudo/rakudo-m --libpath=<home>/code/raku/x.core/zmoarz/rakudo --libpath=<home>/code/raku/x.core/zmoarz/rakudo/blib --libpath=/tmp/claude-1000/tune-zig-prefix/share/nqp/lib <home>/code/raku/x.core/zmoarz/rakudo/rakudo.moarvm -e $'use NativeCall; sub strdup(int64) is native(Str) {*}; strdup(0)'
+    Executable: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/moar
+ Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/run-p3032246-i3032546.scope
+          Unit: user@1000.service
+     User Unit: run-p3032246-i3032546.scope
+         Slice: user-1000.slice
+       Storage: /var/lib/systemd/coredump/core.moar.1000.efac22d0f69c48eda9743a1a6378eaac.3049484.1796457775000000.zst (present)
+  Size on Disk: 11.1M
+       Message: Process 3049484 (moar) of user 1000 dumped core.
+                
+                Module libperl6_ops_moar.so without build-id.
+                Module libmoar.so without build-id.
+                Module moar without build-id.
+                Stack trace of thread 3049484:
+                #0  0x00007fb6d457911d n/a (libc.so.6 + 0x17911d)
+                #1  0x00007fb6d44af333 __strdup (libc.so.6 + 0xaf333)
+                #2  0x00007fb6d4f8f86d dcCall_x64_sysv (libmoar.so + 0x78f86d)
+                #3  0x00007ffd82ea1ab0 n/a (n/a + 0x0)
+                ELF object binary architecture: AMD x86-64
+
+           PID: 3065674 (moar)
+           TID: 3065674 (moar)
+        Signal: 11 (SEGV)
+     Timestamp: Sat 2026-12-05 09:10:29 CET (3h 9min ago)
+  Command Line: /tmp/claude-1000/tune-zig-prefix/bin/moar --execname=<home>/code/raku/x.core/zmoarz/rakudo/rakudo-m --libpath=<home>/code/raku/x.core/zmoarz/rakudo --libpath=<home>/code/raku/x.core/zmoarz/rakudo/blib --libpath=/tmp/claude-1000/tune-zig-prefix/share/nqp/lib <home>/code/raku/x.core/zmoarz/rakudo/rakudo.moarvm -e $'use NativeCall; sub strdup(int64) is native(Str) {*}; strdup(0)'
+    Executable: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/moar
+ Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/run-p3051096-i3051396.scope
+          Unit: user@1000.service
+     User Unit: run-p3051096-i3051396.scope
+         Slice: user-1000.slice
+       Storage: /var/lib/systemd/coredump/core.moar.1000.efac22d0f69c48eda9743a1a6378eaac.3065674.1796458229000000.zst (present)
+  Size on Disk: 11.1M
+       Message: Process 3065674 (moar) of user 1000 dumped core.
+                
+                Module libperl6_ops_moar.so without build-id.
+                Module libmoar.so without build-id.
+                Module moar without build-id.
+                Stack trace of thread 3065674:
+                #0  0x00007fef0177911d n/a (libc.so.6 + 0x17911d)
+                #1  0x00007fef016af333 __strdup (libc.so.6 + 0xaf333)
+                #2  0x00007fef0218f93d dcCall_x64_sysv (libmoar.so + 0x78f93d)
+                #3  0x00007ffe345f2e10 n/a (n/a + 0x0)
+                ELF object binary architecture: AMD x86-64
+
+           PID: 3082466 (moar)
+           TID: 3082466 (moar)
+        Signal: 11 (SEGV)
+     Timestamp: Sat 2026-12-05 09:19:03 CET (3h 1min ago)
+  Command Line: /tmp/claude-1000/tune-zig-prefix/bin/moar --execname=<home>/code/raku/x.core/zmoarz/rakudo/rakudo-m --libpath=<home>/code/raku/x.core/zmoarz/rakudo --libpath=<home>/code/raku/x.core/zmoarz/rakudo/blib --libpath=/tmp/claude-1000/tune-zig-prefix/share/nqp/lib <home>/code/raku/x.core/zmoarz/rakudo/rakudo.moarvm -e $'use NativeCall; sub strdup(int64) is native(Str) {*}; strdup(0)'
+    Executable: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/moar
+ Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/run-p3067858-i3068158.scope
+          Unit: user@1000.service
+     User Unit: run-p3067858-i3068158.scope
+         Slice: user-1000.slice
+       Storage: /var/lib/systemd/coredump/core.moar.1000.efac22d0f69c48eda9743a1a6378eaac.3082466.1796458743000000.zst (present)
+  Size on Disk: 11.1M
+       Message: Process 3082466 (moar) of user 1000 dumped core.
+                
+                Module libperl6_ops_moar.so without build-id.
+                Module libmoar.so without build-id.
+                Module moar without build-id.
+                Stack trace of thread 3082466:
+                #0  0x00007fe0aab7911d n/a (libc.so.6 + 0x17911d)
+                #1  0x00007fe0aaaaf333 __strdup (libc.so.6 + 0xaf333)
+                #2  0x00007fe0ab58f93d dcCall_x64_sysv (libmoar.so + 0x78f93d)
+                #3  0x00007fffdc7c5360 n/a (n/a + 0x0)
+                ELF object binary architecture: AMD x86-64
+
+           PID: 3099359 (moar)
+           TID: 3099359 (moar)
+        Signal: 11 (SEGV)
+     Timestamp: Sat 2026-12-05 09:27:45 CET (2h 52min ago)
+  Command Line: /tmp/claude-1000/tune-zig-prefix/bin/moar --execname=<home>/code/raku/x.core/zmoarz/rakudo/rakudo-m --libpath=<home>/code/raku/x.core/zmoarz/rakudo --libpath=<home>/code/raku/x.core/zmoarz/rakudo/blib --libpath=/tmp/claude-1000/tune-zig-prefix/share/nqp/lib <home>/code/raku/x.core/zmoarz/rakudo/rakudo.moarvm -e $'use NativeCall; sub strdup(int64) is native(Str) {*}; strdup(0)'
+    Executable: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/moar
+ Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/run-p3084681-i3084981.scope
+          Unit: user@1000.service
+     User Unit: run-p3084681-i3084981.scope
+         Slice: user-1000.slice
+       Storage: /var/lib/systemd/coredump/core.moar.1000.efac22d0f69c48eda9743a1a6378eaac.3099359.1796459265000000.zst (present)
+  Size on Disk: 11.1M
+       Message: Process 3099359 (moar) of user 1000 dumped core.
+                
+                Module libperl6_ops_moar.so without build-id.
+                Module libmoar.so without build-id.
+                Module moar without build-id.
+                Stack trace of thread 3099359:
+                #0  0x00007f809e77911d n/a (libc.so.6 + 0x17911d)
+                #1  0x00007f809e6af333 __strdup (libc.so.6 + 0xaf333)
+                #2  0x00007f809f18f86d dcCall_x64_sysv (libmoar.so + 0x78f86d)
+                #3  0x00007ffdd6554030 n/a (n/a + 0x0)
+                ELF object binary architecture: AMD x86-64
+
+           PID: 3116224 (moar)
+           TID: 3116224 (moar)
+        Signal: 11 (SEGV)
+     Timestamp: Sat 2026-12-05 09:36:24 CET (2h 43min ago)
+  Command Line: /tmp/claude-1000/tune-zig-prefix/bin/moar --execname=<home>/code/raku/x.core/zmoarz/rakudo/rakudo-m --libpath=<home>/code/raku/x.core/zmoarz/rakudo --libpath=<home>/code/raku/x.core/zmoarz/rakudo/blib --libpath=/tmp/claude-1000/tune-zig-prefix/share/nqp/lib <home>/code/raku/x.core/zmoarz/rakudo/rakudo.moarvm -e $'use NativeCall; sub strdup(int64) is native(Str) {*}; strdup(0)'
+    Executable: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/moar
+ Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/run-p3101591-i3101891.scope
+          Unit: user@1000.service
+     User Unit: run-p3101591-i3101891.scope
+         Slice: user-1000.slice
+       Storage: /var/lib/systemd/coredump/core.moar.1000.efac22d0f69c48eda9743a1a6378eaac.3116224.1796459784000000.zst (present)
+  Size on Disk: 11M
+       Message: Process 3116224 (moar) of user 1000 dumped core.
+                
+                Module libperl6_ops_moar.so without build-id.
+                Module libmoar.so without build-id.
+                Module moar without build-id.
+                Stack trace of thread 3116224:
+                #0  0x00007f62c7f7911d n/a (libc.so.6 + 0x17911d)
+                #1  0x00007f62c7eaf333 __strdup (libc.so.6 + 0xaf333)
+                #2  0x00007f62c898f86d dcCall_x64_sysv (libmoar.so + 0x78f86d)
+                #3  0x00007ffc889cb780 n/a (n/a + 0x0)
+                ELF object binary architecture: AMD x86-64
+
+           PID: 3132453 (moar)
+           TID: 3132453 (moar)
+        Signal: 11 (SEGV)
+     Timestamp: Sat 2026-12-05 09:43:58 CET (2h 36min ago)
+  Command Line: /tmp/claude-1000/tune-zig-prefix/bin/moar --execname=<home>/code/raku/x.core/zmoarz/rakudo/rakudo-m --libpath=<home>/code/raku/x.core/zmoarz/rakudo --libpath=<home>/code/raku/x.core/zmoarz/rakudo/blib --libpath=/tmp/claude-1000/tune-zig-prefix/share/nqp/lib <home>/code/raku/x.core/zmoarz/rakudo/rakudo.moarvm -e $'use NativeCall; sub strdup(int64) is native(Str) {*}; strdup(0)'
+    Executable: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/moar
+ Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/run-p3117846-i3118146.scope
+          Unit: user@1000.service
+     User Unit: run-p3117846-i3118146.scope
+         Slice: user-1000.slice
+       Storage: /var/lib/systemd/coredump/core.moar.1000.efac22d0f69c48eda9743a1a6378eaac.3132453.1796460238000000.zst (present)
+  Size on Disk: 11.1M
+       Message: Process 3132453 (moar) of user 1000 dumped core.
+                
+                Module libperl6_ops_moar.so without build-id.
+                Module libmoar.so without build-id.
+                Module moar without build-id.
+                Stack trace of thread 3132453:
+                #0  0x00007f232f77911d n/a (libc.so.6 + 0x17911d)
+                #1  0x00007f232f6af333 __strdup (libc.so.6 + 0xaf333)
+                #2  0x00007f233018f93d dcCall_x64_sysv (libmoar.so + 0x78f93d)
+                #3  0x00007fff78a05ac0 n/a (n/a + 0x0)
+                ELF object binary architecture: AMD x86-64
+

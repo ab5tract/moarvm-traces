@@ -1,0 +1,4 @@
+p6-c-base	--runs=20 	exit 0	load 1.19	start 2026-12-05 12:15:45	end 2026-12-05 12:16:02	passed 60 of 60 (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base)
+p6-n-base	--runs=20 	exit 0	load 1.23	start 2026-12-05 12:16:02	end 2026-12-05 12:16:20	passed 60 of 60 (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-n-base)
+p6-c-strs	--runs=100 --stress	exit 1	load 1.30	start 2026-12-05 12:16:20	end 2026-12-05 12:17:48	passed 299 of 300 (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-strs, --stress)
+p6-n-strs	--runs=100 --stress	exit 0	load 1.48	start 2026-12-05 12:17:48	end 2026-12-05 12:19:14	passed 300 of 300 (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-n-strs, --stress)

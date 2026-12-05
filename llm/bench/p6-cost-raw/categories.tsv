@@ -1,0 +1,11 @@
+range	repr +/-	test +/-	tools +/-	build +/-	other +/-	all +/-
+task1 (switch)	0/0	0/0	0/0	319/58	0/0	319/58
+task2-step0 (task 1 review)	0/0	0/0	0/0	118/9	0/0	118/9
+task2 (records, programs; with its fix round)	0/0	212/0	3969/43	0/0	0/0	4181/43
+task3-step0 (task 2 re-review)	0/0	113/3	101/21	0/0	0/0	214/24
+task3 (P6int)	1007/0	860/24	0/0	2/0	0/0	1869/24
+task4-step0 (task 3 review)	107/106	128/64	0/0	0/0	52/0	287/170
+task4 (P6num, P6str)	914/56	1669/75	0/0	4/0	0/0	2587/131
+task5-step0 (task 4 review) and comments	30/10	46/20	0/0	0/0	0/0	76/30
+P6 family, whole branch to eed2b308b	1906/20	2882/40	4049/43	439/63	52/0	9328/166
+VMArray campaign (a16434ac3..dd9489d5f)	2807/0	2840/0	3338/0	139/21	346/0	9470/21

@@ -1,0 +1,32 @@
+  85c410:	mov    0x18(%rsi),%rax
+  85c414:	cmpw   $0x20,(%rax)
+  85c418:	jne    85c423 <MVMP6num_initialize@@Base+0x183>
+  85c41a:	vcvtsd2ss %xmm0,%xmm0,%xmm0
+  85c41e:	vmovss %xmm0,(%rcx)
+  85c422:	ret
+  85c423:	vmovsd %xmm0,(%rcx)
+  85c427:	ret
+  85c428:	int3
+  85c429:	int3
+  85c42a:	int3
+  85c42b:	int3
+  85c42c:	int3
+  85c42d:	int3
+  85c42e:	int3
+  85c42f:	int3
+  85c430:	mov    0x18(%rsi),%rax
+  85c434:	cmpw   $0x20,(%rax)
+  85c438:	jne    85c443 <MVMP6num_initialize@@Base+0x1a3>
+  85c43a:	vmovss (%rcx),%xmm0
+  85c43e:	vcvtss2sd %xmm0,%xmm0,%xmm0
+  85c442:	ret
+  85c443:	vmovsd (%rcx),%xmm0
+  85c447:	ret
+  85c448:	int3
+  85c449:	int3
+  85c44a:	int3
+  85c44b:	int3
+  85c44c:	int3
+  85c44d:	int3
+  85c44e:	int3
+  85c44f:	int3

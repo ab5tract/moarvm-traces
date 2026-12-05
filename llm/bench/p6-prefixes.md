@@ -217,3 +217,46 @@ would rebuild the runner.
   makes them true again.
 - A duplicate name in the list (`-Dzig-reprs=VMArray,VMArray`) is accepted and selects the line once. Names
   are not trimmed: a space after a comma makes an unknown name.
+
+## Task 5, Step 1: the seven prefixes of the evidence, at eed2b308b
+
+MoarVM eed2b308b ("Reword the comments that tie the C array to -Dzig-reprs=false"): the tip after Task 5's
+Step 0 (6af1bf7e1, comments and one test) and the rewording of seven comments, which the plan puts in Step 12
+and which was committed first so that every prefix is built from the tree the branch ends with (the later
+commits of the task change `docs/`, `tools/bench/repr/README.md` and the traces pointer only). Tree clean
+(`git status --short`: the two untracked paths that are never added). One call, one build at a time:
+
+    sh traces/llm/bench/p6-prefixes-raw/build.sh "p6-c-base -Dzig-reprs=VMArray" "p6-n-base" \
+        "p6-c-orcl -Dzig-reprs=VMArray -Dgc-debug=1" "p6-n-orcl -Dgc-debug=1" \
+        "p6-c-strs -Dzig-reprs=VMArray -Dgc-debug=1 -Dnursery-size=524288" \
+        "p6-n-strs -Dgc-debug=1 -Dnursery-size=524288" "p6-s-base -Doptimize=safe -Dstrip=false"
+
+Raw: `p6-prefixes-raw/task5/` (`builds-rows.tsv`, `prefixes.tsv` with each library's version line, SHA-256
+and size, `text-sizes.tsv`, `exports-cmp.txt`, the head's two export lists, `boot.txt`).
+
+| prefix | built (completion) | time | load before | options | exports | `.text` bytes | file bytes |
+|---|---|---|---|---|---:|---:|---:|
+| p6-c-base | 2026-12-05 08:01:59 CET | 44 s | 0.14 | `-Dzig-reprs=VMArray` | 3,037 | 2,360,533 | 11,359,256 |
+| p6-n-base | 08:02:36 | 37 s | 0.61 | (defaults: the array and the three P6 REPRs in Zig) | 3,037 | 2,360,853 | 11,359,768 |
+| p6-c-orcl | 08:03:23 | 47 s | 0.93 | `-Dzig-reprs=VMArray -Dgc-debug=1` | 3,039 | 2,441,637 | 11,443,048 |
+| p6-n-orcl | 08:04:02 | 39 s | 1.15 | `-Dgc-debug=1` | 3,039 | 2,441,941 | 11,443,480 |
+| p6-c-strs | 08:04:49 | 47 s | 1.12 | `-Dzig-reprs=VMArray -Dgc-debug=1 -Dnursery-size=524288` | 3,039 | 2,441,669 | 11,443,048 |
+| p6-n-strs | 08:05:28 | 39 s | 1.90 | `-Dgc-debug=1 -Dnursery-size=524288` | 3,039 | 2,441,973 | 11,443,544 |
+| p6-s-base | 08:06:34 | 66 s | 1.60 | `-Doptimize=safe -Dstrip=false` | 3,037 | 2,705,647 | 38,465,072 |
+
+- `moar --version` on all seven: "This is MoarVM version 2026.11-437-geed2b308b built with JIT support".
+- Exports (`nm -D --defined-only <P>/lib/libmoar.so | awk '{print $3}' | sort`): the head's list equals the
+  control's in each of the three pairs, and the safe head's equals `p6-c-base`'s (`cmp` exit 0, four times).
+  `p6-n-base`'s list is Task 1's `exports-base.txt` and `p6-n-orcl`'s is Task 1's `exports-gc-debug.txt`
+  (`cmp` exit 0): 3,037 and 3,039 names, as at the branch base.
+- The head's library is larger than the control's by 320 bytes of `.text` at the default options (2,360,853
+  against 2,360,533) and by 304 with `-Dgc-debug=1` in both nursery sizes; the files differ by 512, 432 and
+  496 bytes. `p6-c-base` has the file size recorded for it at f41000a00, 5d2d09091 and 9f4ea3b2c (11,359,256)
+  and the `.text` size recorded at the first two.
+- Each of the seven boots nqp through the runner: `LD_LIBRARY_PATH=<P>/lib
+  /tmp/claude-1000/tune-zig-prefix/bin/nqp-m -e 'say(42 ~ " " ~ nqp::backendconfig()<prefix>)'` prints 42 and
+  the side's own prefix (`boot.txt`).
+- The names have equal length within each pair. The runner was not rebuilt (its moar is the branch base's,
+  41a4d2b3d; every script loads a side's library over it), and `/tmp/claude-1000/tune-zig-prefix` was still
+  the link to it. `p6-i-base` (`-Dzig-reprs=VMArray,P6int`, at 172aefdd6) and the four `b-*` prefixes
+  (41a4d2b3d) were left as they were.

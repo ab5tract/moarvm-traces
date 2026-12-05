@@ -1,0 +1,4 @@
+diff.sh: base not repeatable (the spesh census of p6num): run 1 against run 2, first difference at
+line 75:
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/planted-2/census-not-repeatable/base-p6num-spesh-1.census: census_n32_loop #1: sp_get_n r17(7), r20(9), liti16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/planted-2/census-not-repeatable/base-p6num-spesh-2.census: census_n32_loop #1: sp_get_x r17(7), r20(9), liti16(24) # unbox_n from a BOOTNum # Start of dispatch program translation

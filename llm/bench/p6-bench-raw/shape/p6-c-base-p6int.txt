@@ -1,0 +1,74 @@
+000000000085b630 <MVMP6int_set_int@@Base>:
+  85b630:	mov    0x18(%rsi),%rax
+  85b634:	movzwl (%rax),%eax
+  85b637:	cmp    $0x10,%eax
+  85b63a:	je     85b64e <MVMP6int_set_int@@Base+0x1e>
+  85b63c:	cmp    $0x20,%eax
+  85b63f:	je     85b64a <MVMP6int_set_int@@Base+0x1a>
+  85b641:	cmp    $0x40,%eax
+  85b644:	jne    85b653 <MVMP6int_set_int@@Base+0x23>
+  85b646:	mov    %r8,(%rcx)
+  85b649:	ret
+  85b64a:	mov    %r8d,(%rcx)
+  85b64d:	ret
+  85b64e:	mov    %r8w,(%rcx)
+  85b652:	ret
+  85b653:	mov    %r8b,(%rcx)
+  85b656:	ret
+
+000000000085b660 <MVMP6int_get_int@@Base>:
+  85b660:	mov    0x18(%rsi),%rax
+  85b664:	movzwl (%rax),%eax
+  85b667:	cmp    $0x10,%eax
+  85b66a:	je     85b67e <MVMP6int_get_int@@Base+0x1e>
+  85b66c:	cmp    $0x20,%eax
+  85b66f:	je     85b67a <MVMP6int_get_int@@Base+0x1a>
+  85b671:	cmp    $0x40,%eax
+  85b674:	jne    85b683 <MVMP6int_get_int@@Base+0x23>
+  85b676:	mov    (%rcx),%rax
+  85b679:	ret
+  85b67a:	movslq (%rcx),%rax
+  85b67d:	ret
+  85b67e:	movswq (%rcx),%rax
+  85b682:	ret
+  85b683:	movsbq (%rcx),%rax
+  85b687:	ret
+
+slot 15, 0x85b840:
+  85b840:	mov    0x18(%rsi),%rax
+  85b844:	movzwl (%rax),%eax
+  85b847:	cmp    $0x10,%eax
+  85b84a:	je     85b85e <MVMP6int_initialize@@Base+0x1be>
+  85b84c:	cmp    $0x20,%eax
+  85b84f:	je     85b85a <MVMP6int_initialize@@Base+0x1ba>
+  85b851:	cmp    $0x40,%eax
+  85b854:	jne    85b863 <MVMP6int_initialize@@Base+0x1c3>
+  85b856:	mov    %r8,(%rcx)
+  85b859:	ret
+  85b85a:	mov    %r8d,(%rcx)
+  85b85d:	ret
+  85b85e:	mov    %r8w,(%rcx)
+  85b862:	ret
+  85b863:	mov    %r8b,(%rcx)
+  85b866:	ret
+  85b867:	int3
+slot 16, 0x85b870:
+  85b870:	mov    0x18(%rsi),%rax
+  85b874:	movzwl (%rax),%eax
+  85b877:	cmp    $0x10,%eax
+  85b87a:	je     85b88d <MVMP6int_initialize@@Base+0x1ed>
+  85b87c:	cmp    $0x20,%eax
+  85b87f:	je     85b88a <MVMP6int_initialize@@Base+0x1ea>
+  85b881:	cmp    $0x40,%eax
+  85b884:	jne    85b891 <MVMP6int_initialize@@Base+0x1f1>
+  85b886:	mov    (%rcx),%rax
+  85b889:	ret
+  85b88a:	mov    (%rcx),%eax
+  85b88c:	ret
+  85b88d:	movzwl (%rcx),%eax
+  85b890:	ret
+  85b891:	movzbl (%rcx),%eax
+  85b894:	ret
+  85b895:	int3
+  85b896:	int3
+  85b897:	int3

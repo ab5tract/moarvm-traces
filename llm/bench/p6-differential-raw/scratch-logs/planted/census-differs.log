@@ -1,0 +1,4 @@
+diff.sh: the spesh census of base and head differ (p6int): the specialiser left or produced other instructions; first difference at
+line 857:
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/planted/census-differs/base-p6int-spesh-1.census: census_bootint_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/planted/census-differs/head-p6int-spesh-1.census: census_bootint_box_i #1: sp_fastbox_i r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt

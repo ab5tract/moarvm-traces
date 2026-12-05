@@ -1,0 +1,35 @@
+           PID: 3229678 (moar)
+           TID: 3229680 (moar)
+        Signal: 11 (SEGV)
+     Timestamp: Sat 2026-12-05 12:17:13 CET (3min 7s ago)
+  Command Line: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-strs/bin/moar --full-cleanup --libpath=/tmp/claude-1000/tune-zig-prefix/share/nqp/lib /tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/t5/run/cleanup/tmp/cleanup.cANwax/blocked.nqp
+    Executable: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-strs/bin/moar
+ Control Group: /user.slice/user-1000.slice/user@1000.service/app.slice/run-p3229677-i3229977.scope
+          Unit: user@1000.service
+     User Unit: run-p3229677-i3229977.scope
+         Slice: user-1000.slice
+       Storage: /var/lib/systemd/coredump/core.moar.1000.efac22d0f69c48eda9743a1a6378eaac.3229678.1796469433000000.zst (present)
+  Size on Disk: 1.7M
+       Message: Process 3229678 (moar) of user 1000 dumped core.
+                
+                Module libmoar.so without build-id.
+                Module moar without build-id.
+                Stack trace of thread 3229680:
+                #0  0x00007f36ce445093 n/a (n/a + 0x0)
+                #1  0x00007f36d05fb860 MVM_interp_run (libmoar.so + 0x7fb860)
+                #2  0x00007f36d061038c n/a (libmoar.so + 0x81038c)
+                #3  0x00007f36cfa98042 n/a (libc.so.6 + 0x98042)
+                #4  0x00007f36cfb2072c n/a (libc.so.6 + 0x12072c)
+                
+                Stack trace of thread 3229678:
+                #0  0x00007f36d06bb66b MVM_disp_program_destroy (libmoar.so + 0x8bb66b)
+                #1  0x00007f36d06ae45f n/a (libmoar.so + 0x8ae45f)
+                #2  0x00007f36d0666eb5 n/a (libmoar.so + 0x866eb5)
+                #3  0x00007f36d05ab8be n/a (libmoar.so + 0x7ab8be)
+                #4  0x00007f36d05b23ed MVM_gc_global_destruction (libmoar.so + 0x7b23ed)
+                #5  0x00007f36d0764b57 MVM_vm_destroy_instance (libmoar.so + 0x964b57)
+                #6  0x0000000001002ce2 n/a (moar + 0x2ce2)
+                #7  0x00007f36cfa27781 n/a (libc.so.6 + 0x27781)
+                #8  0x00007f36cfa278b9 __libc_start_main (libc.so.6 + 0x278b9)
+                #9  0x00000000010028a5 n/a (moar + 0x28a5)
+                ELF object binary architecture: AMD x86-64

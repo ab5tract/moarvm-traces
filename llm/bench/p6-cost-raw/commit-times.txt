@@ -1,0 +1,46 @@
+== git log --reverse --format='%h %ad %s' --date=iso 41a4d2b3d^..HEAD (the P6 family branch, with its base)
+41a4d2b3d 2026-12-04 20:54:05 +0100 traces: P6 family spec and plan
+f41000a00 2026-12-04 22:39:11 +0100 Make -Dzig-reprs a selection: true, false or a list of REPR names
+b653676cd 2026-12-04 22:42:25 +0100 traces: P6 family Task 1 records
+5d2d09091 2026-12-04 22:52:07 +0100 Tighten two checks of the -Dzig-reprs selection
+633ba821f 2026-12-04 22:54:22 +0100 traces: P6 family Task 1 review fixes
+e4f2839d6 2026-12-05 02:16:19 +0100 Add the P6 family's differential programs, table dumps and benchmark
+1d999d304 2026-12-05 02:28:36 +0100 traces: P6 family, latest roast in place of the pin
+6ec4ceccb 2026-12-05 04:10:46 +0100 Close the holes the review found in the P6 family's differential
+867f791a2 2026-12-05 04:37:33 +0100 Close five minor review findings in the P6 family's test tooling
+91c0858e4 2026-12-05 05:08:32 +0100 Port the P6int REPR to Zig
+8eaa7e6eb 2026-12-05 05:37:52 +0100 traces: the record of the P6int port
+172aefdd6 2026-12-05 06:01:19 +0100 Close three code findings of the P6int port's review
+e7b45fd24 2026-12-05 06:13:02 +0100 traces: Step 0 of the P6num and P6str task
+9f4ea3b2c 2026-12-05 06:44:45 +0100 Port the P6num and P6str REPRs to Zig
+65b902292 2026-12-05 07:35:38 +0100 traces: the record of the P6num and P6str ports
+6af1bf7e1 2026-12-05 08:00:10 +0100 Close the code findings of the P6num and P6str ports' review
+c97cb525e 2026-12-05 08:00:26 +0100 traces: Step 0 of the evidence task
+eed2b308b 2026-12-05 08:01:03 +0100 Reword the comments that tie the C array to -Dzig-reprs=false
+
+== git log --reverse --format='%h %ad %s' --date=iso a16434ac3^..dd9489d5f (the VMArray campaign, post-rebase hashes; author dates are the original ones)
+a16434ac3 2026-11-16 10:38:42 +0100 traces: va VMArray REPR plan
+758acf9c3 2026-11-16 10:45:32 +0100 Add the -Dzig-reprs switch and the [zig-reprs] section
+a256e3760 2026-11-16 10:58:32 +0100 traces: va prefixes
+234280cd1 2026-11-16 11:58:39 +0100 Add the VMArray differential programs and their runner
+11e558a85 2026-11-16 12:12:15 +0100 diff.sh: tell the undefined self-splice lines apart, and three checks
+ab2fe6824 2026-11-16 12:15:58 +0100 traces: va design and plan kind counts
+ad006987f 2026-11-16 12:29:39 +0100 traces: va adoption audit and kind differences
+ab227470b 2026-11-16 12:37:13 +0100 traces: va Task 3 records, review corrections
+36ff15699 2026-11-16 12:51:32 +0100 Add the REPR vtable builder repr.Ops and its repr-test root
+1f5978ca9 2026-11-16 13:13:32 +0100 Add the VMArray kind table and slot storage with their tests
+3dd40ecb0 2026-11-17 11:24:48 +0100 Add the VMArray element operations, the mark and the heap-snapshot hook
+33daa64b4 2026-11-17 11:46:56 +0100 VMArray: fault where the C reads through NULL instead of unwrapping it
+5e1980b04 2026-11-17 12:05:56 +0100 VMArray: read the REPR data and slots no earlier than the C does
+d92c2572f 2026-11-17 12:17:31 +0100 diff.sh: exit 3 only where the head equals memmove; show newline-only diffs
+53d6e0f73 2026-11-17 12:37:37 +0100 VMArray: serialization, compose, spesh and JIT hooks; the array goes Zig
+371a36178 2026-11-17 12:56:33 +0100 traces: va switch-on records
+e4614bca2 2026-11-17 13:12:55 +0100 diff.sh: model the diff-raku self-splices; refuse duplicates; no stale files
+3b1f2bbc5 2026-11-17 13:12:55 +0100 repr.Ops: a slot may be declared null; two test-hygiene fixes
+94fdd2815 2026-11-17 13:24:07 +0100 repr-test: P6int and MVMCode declared for repr.Ops dump as their C tables
+9cff47589 2026-11-17 15:56:39 +0100 docs: the REPR mechanism; traces: va Task 8 evidence
+b0d50cdec 2026-11-17 16:02:32 +0100 traces: va Task 8, the stress cleanup miss pooled and ruled
+d68e1eb89 2026-11-17 16:10:47 +0100 docs: adding a stored kind means renumbering the six without storage
+5c47c9fbf 2026-11-17 16:43:32 +0100 VMArray: the final review's fix wave; wrap where the C's size_t wraps
+1565136e6 2026-11-17 16:47:33 +0100 docs: the REPRs section after the fix wave
+dd9489d5f 2026-11-17 16:55:52 +0100 traces: va fix wave, re-verification at 584d21d02 and the whole-system check

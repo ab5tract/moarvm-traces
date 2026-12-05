@@ -1,0 +1,7 @@
+nqp	p6-c-base	exit 0	17s	load 1.77	2026-12-05 08:36:29	Files=150, Tests=13746, 17 wallclock secs ( 0.36 usr  0.15 sys + 13.52 cusr  1.49 csys = 15.52 CPU)	Result: PASS
+nqp	p6-n-base	exit 0	17s	load 1.52	2026-12-05 08:36:46	Files=150, Tests=13746, 17 wallclock secs ( 0.40 usr  0.11 sys + 13.48 cusr  1.45 csys = 15.44 CPU)	Result: PASS
+nqp	p6-s-base	exit 0	17s	load 1.22	2026-12-05 08:37:03	Files=150, Tests=13746, 17 wallclock secs ( 0.39 usr  0.13 sys + 13.97 cusr  1.29 csys = 15.78 CPU)	Result: PASS
+rakudo	p6-c-base	exit 2	145s	load 1.16	2026-12-05 08:39:28	Files=600, Tests=11182, 144 wallclock secs ( 3.43 usr  1.05 sys + 878.43 cusr 241.27 csys = 1124.18 CPU)	Result: FAIL
+rakudo	p6-n-base	exit 2	124s	load 1.43	2026-12-05 08:43:32	Files=600, Tests=11182, 124 wallclock secs ( 3.49 usr  1.04 sys + 801.88 cusr 160.33 csys = 966.74 CPU)	Result: FAIL
+rakudo	p6-c-strs	exit 2	149s	load 0.93	2026-12-05 08:48:01	Files=600, Tests=11182, 149 wallclock secs ( 3.45 usr  1.03 sys + 990.48 cusr 213.70 csys = 1208.66 CPU)	Result: FAIL
+rakudo	p6-n-strs	exit 2	153s	load 1.34	2026-12-05 08:52:34	Files=600, Tests=11182, 153 wallclock secs ( 3.57 usr  0.97 sys + 1008.18 cusr 212.69 csys = 1225.41 CPU)	Result: FAIL

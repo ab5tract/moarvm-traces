@@ -1,0 +1,82 @@
+2026-12-05 03:40:43 CET	p6-s-base	exit 0	45s	load 0.70	opts -Dzig-reprs=VMArray -Dnursery-size=524288	This is MoarVM version 2026.11-426-g1d999d304 built with JIT support
+2026-12-05 03:41:18 CET	p6-t-base	exit 0	35s	load 1.64	opts -Dzig-reprs=VMArray -Dnursery-size=524288	This is MoarVM version 2026.11-426-g1d999d304 built with JIT support
+mutate.sh: set-str built into p6-t-base (build exit 0); src/6model/reprs/P6str.c restored
+load before: 1.41 1.19 2.60
+diff.sh: head-p6int-spesh-1 failed with exit 139; see /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-small-set-str/head-p6int-spesh-1.out and /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-small-set-str/head-p6int-spesh-1.err
+diff.sh exit 4 after 114 s
+2026-12-05 03:43:47 CET	p6-t-base	exit 0	34s	load 1.10	opts -Dzig-reprs=VMArray -Dnursery-size=524288	This is MoarVM version 2026.11-426-g1d999d304 built with JIT support
+mutate.sh: copy-to built into p6-t-base (build exit 0); src/6model/reprs/P6str.c restored
+load before: 1.11 1.15 2.37
+diff.sh: head-p6str-spesh-1 failed with exit 17; see /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-small-copy-to/head-p6str-spesh-1.out and /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-small-copy-to/head-p6str-spesh-1.err
+diff.sh exit 4 after 162 s
+2026-12-05 03:47:03 CET	p6-t-base	exit 0	34s	load 1.10	opts -Dzig-reprs=VMArray -Dnursery-size=524288	This is MoarVM version 2026.11-426-g1d999d304 built with JIT support
+mutate.sh: deserialize built into p6-t-base (build exit 0); src/6model/reprs/P6str.c restored
+load before: 1.05 1.11 2.12
+diff.sh: base reads the serialization of head, p6-serial, spesh (load 1.43)
+diff.sh: head reads the serialization of base, p6-serial, spesh (load 1.43)
+diff.sh: base reads the serialization of head, p6-serial, nospesh (load 1.43)
+diff.sh: head reads the serialization of base, p6-serial, nospesh (load 1.43)
+diff.sh: head does not read the serialization of base as base does (p6-serial, spesh), first difference at
+line 20:
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-small-deserialize/base-p6-serial-spesh.expect: str.own.read: objects=8 type(P6str prim=3 bits=64 unsigned=0 stores=chars=6,sha1=AB514B9A49FBA12B7F30C6780F4398FE0100A38D) s:chars=0,sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 s:chars=5,sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396 s:chars=7,sha1=0313721AE551C2022B15293512BA90633851426B s:chars=6... (470 characters)
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-small-deserialize/head-p6-serial-read-spesh.out: str.own.read: objects=8 type(P6str prim=3 bits=64 unsigned=0 stores=chars=6,sha1=AB514B9A49FBA12B7F30C6780F4398FE0100A38D) s:chars=0,sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 s:chars=0,sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 s:chars=0,sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 s:chars=0... (467 characters)
+diff.sh: head does not read the serialization of base as base does (p6-serial, nospesh), first difference at
+line 20:
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-small-deserialize/base-p6-serial-nospesh.expect: str.own.read: objects=8 type(P6str prim=3 bits=64 unsigned=0 stores=chars=6,sha1=AB514B9A49FBA12B7F30C6780F4398FE0100A38D) s:chars=0,sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 s:chars=5,sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396 s:chars=7,sha1=0313721AE551C2022B15293512BA90633851426B s:chars=6... (470 characters)
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-small-deserialize/head-p6-serial-read-nospesh.out: str.own.read: objects=8 type(P6str prim=3 bits=64 unsigned=0 stores=chars=6,sha1=AB514B9A49FBA12B7F30C6780F4398FE0100A38D) s:chars=0,sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 s:chars=0,sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 s:chars=0,sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 s:chars=0... (467 characters)
+diff.sh exit 1 after 229 s
+2026-12-05 03:51:27 CET	p6-t-base	exit 0	35s	load 1.43	opts -Dzig-reprs=VMArray -Dnursery-size=524288	This is MoarVM version 2026.11-426-g1d999d304 built with JIT support
+mutate.sh: gc-mark built into p6-t-base (build exit 0); src/6model/reprs/P6str.c restored
+load before: 1.30 1.17 1.89
+diff.sh: the nqp probe of head failed: index search target requires a concrete string, but got a type object
+   at NQP::src/HLL/Grammar.nqp:287  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:peek_delimiters)
+ from NQP::src/HLL/Grammar.nqp:339  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:quote_EXPR)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:quote:sym<dblq>)
+ from NQP::src/QRegex/Cursor.nqp:767  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QRegex.moarvm:!protoregex)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:quote)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:value)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:term:sym<value>)
+ from NQP::src/QRegex/Cursor.nqp:767  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QRegex.moarvm:!protoregex)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:term)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:termish)
+ from NQP::src/HLL/Grammar.nqp:79  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:nulltermish)
+ from NQP::src/HLL/Grammar.nqp:418  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:EXPR)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:arglist)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:args)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:term:sym<nqp::op>)
+ from NQP::src/QRegex/Cursor.nqp:767  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QRegex.moarvm:!protoregex)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:term)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:termish)
+ from NQP::src/HLL/Grammar.nqp:418  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:EXPR)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:xblock)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:statement_control:sym<if>)
+ from NQP::src/QRegex/Cursor.nqp:767  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QRegex.moarvm:!protoregex)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:statement_control)
+ from NQP::src/NQP/Grammar.nqp:181  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:statement)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:statementlist)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:blockoid)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:pblock)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:xblock)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:statement_control:sym<for>)
+ from NQP::src/QRegex/Cursor.nqp:767  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QRegex.moarvm:!protoregex)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:statement_control)
+ from NQP::src/NQP/Grammar.nqp:181  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:statement)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:statementlist)
+ from NQP::src/NQP/Grammar.nqp:148  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:comp_unit)
+ from NQP::src/NQP/Grammar.nqp:40  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:TOP)
+ from NQP::src/QRegex/Cursor.nqp:1576  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QRegex.moarvm:parse)
+ from NQP::src/HLL/Compiler.nqp:560  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:parse)
+ from NQP::src/HLL/Compiler.nqp:446  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:execute_stage)
+ from NQP::src/HLL/Compiler.nqp:493  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:run)
+ from NQP::src/HLL/Compiler.nqp:509  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:)
+ from NQP::src/HLL/Compiler.nqp:533  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:compile)
+ from NQP::src/HLL/Compiler.nqp:167  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+ from NQP::src/HLL/Compiler.nqp:288  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:)
+ from NQP::src/HLL/Compiler.nqp:345  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+ from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+ from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+ from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+ from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)
+diff.sh exit 4 after 112 s
+small-nursery.sh done

@@ -1,0 +1,66 @@
+== VMArray campaign: git diff --stat a16434ac3 dd9489d5f -- . ':!traces' (post-rebase hashes of 0a13b95be and 2b27377eb, traces/llm/hash-map-2026-12-02-rebase.tsv)
+ Configure.pl                                  |    7 +-
+ build.zig                                     |    9 +-
+ build/sources.list                            |    7 +
+ build/zig/options.zig                         |   29 +++
+ build/zig/sources.zig                         |   91 ++++++++--
+ build/zig/zigimpl.zig                         |   12 +-
+ docs/zig-build.md                             |  301 +++++++++++++++++++++++++++++++
+ src/zig/6model/repr.zig                       |  393 +++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/repr_test.zig                  |   11 ++
+ src/zig/6model/reprs/VMArray.zig              |  158 +++++++++++++++++
+ src/zig/6model/reprs/vmarray/elements.zig     |  946 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/reprs/vmarray/kinds.zig        |  453 +++++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/reprs/vmarray/mark.zig         |  108 ++++++++++++
+ src/zig/6model/reprs/vmarray/serial.zig       |  328 ++++++++++++++++++++++++++++++++++
+ src/zig/6model/reprs/vmarray/spesh.zig        |  132 ++++++++++++++
+ src/zig/6model/reprs/vmarray/storage.zig      |  289 ++++++++++++++++++++++++++++++
+ src/zig/6model/test/repr_ops_test.zig         |  465 ++++++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/test/vmarray_elements_test.zig | 1324 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/test/vmarray_serial_test.zig   |  435 +++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/test/vmarray_storage_test.zig  |  527 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/zig/6model/test/vmarray_vtable_c.tsv      |   60 +++++++
+ src/zig/moar.zig                              |   45 +++++
+ src/zig/root.zig                              |    5 +
+ src/zig/test/layout_probe.c                   |   18 ++
+ tools/bench/repr/README.md                    |   91 ++++++++++
+ tools/bench/repr/diff.sh                      |  413 +++++++++++++++++++++++++++++++++++++++++++
+ tools/bench/repr/memmove-model.py             |  221 +++++++++++++++++++++++
+ tools/bench/repr/undefined-lines.txt          |  236 +++++++++++++++++++++++++
+ tools/bench/repr/vmarray-devirt.nqp           |   55 ++++++
+ tools/bench/repr/vmarray-diff.nqp             | 1412 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/bench/repr/vmarray-diff.raku            |  575 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/bench/repr/vmarray-serial.nqp           |  335 +++++++++++++++++++++++++++++++++++
+ 32 files changed, 9470 insertions(+), 21 deletions(-)
+4	3	Configure.pl
+6	3	build.zig
+7	0	build/sources.list
+29	0	build/zig/options.zig
+80	11	build/zig/sources.zig
+8	4	build/zig/zigimpl.zig
+301	0	docs/zig-build.md
+393	0	src/zig/6model/repr.zig
+11	0	src/zig/6model/repr_test.zig
+158	0	src/zig/6model/reprs/VMArray.zig
+946	0	src/zig/6model/reprs/vmarray/elements.zig
+453	0	src/zig/6model/reprs/vmarray/kinds.zig
+108	0	src/zig/6model/reprs/vmarray/mark.zig
+328	0	src/zig/6model/reprs/vmarray/serial.zig
+132	0	src/zig/6model/reprs/vmarray/spesh.zig
+289	0	src/zig/6model/reprs/vmarray/storage.zig
+465	0	src/zig/6model/test/repr_ops_test.zig
+1324	0	src/zig/6model/test/vmarray_elements_test.zig
+435	0	src/zig/6model/test/vmarray_serial_test.zig
+527	0	src/zig/6model/test/vmarray_storage_test.zig
+60	0	src/zig/6model/test/vmarray_vtable_c.tsv
+45	0	src/zig/moar.zig
+5	0	src/zig/root.zig
+18	0	src/zig/test/layout_probe.c
+91	0	tools/bench/repr/README.md
+413	0	tools/bench/repr/diff.sh
+221	0	tools/bench/repr/memmove-model.py
+236	0	tools/bench/repr/undefined-lines.txt
+55	0	tools/bench/repr/vmarray-devirt.nqp
+1412	0	tools/bench/repr/vmarray-diff.nqp
+575	0	tools/bench/repr/vmarray-diff.raku
+335	0	tools/bench/repr/vmarray-serial.nqp

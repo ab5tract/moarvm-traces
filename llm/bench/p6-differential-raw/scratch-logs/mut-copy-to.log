@@ -1,0 +1,78 @@
+load before: 1.51 1.67 6.50
+diff.sh: base through nqp loads /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+diff.sh: base through rakudo loads /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+diff.sh: base p6int spesh run 1 (load 1.51)
+diff.sh: base p6int spesh run 2 (load 1.55)
+diff.sh: base p6int spesh run 3 (load 1.59)
+diff.sh: base p6int nospesh run 1 (load 1.54)
+diff.sh: base p6int nospesh run 2 (load 1.58)
+diff.sh: base p6int nospesh run 3 (load 1.56)
+diff.sh: base p6num spesh run 1 (load 1.48)
+diff.sh: base p6num spesh run 2 (load 1.44)
+diff.sh: base p6num spesh run 3 (load 1.44)
+diff.sh: base p6num nospesh run 1 (load 1.44)
+diff.sh: base p6num nospesh run 2 (load 1.44)
+diff.sh: base p6num nospesh run 3 (load 1.40)
+diff.sh: base p6str spesh run 1 (load 1.40)
+diff.sh: base p6str spesh run 2 (load 1.40)
+diff.sh: base p6str spesh run 3 (load 1.40)
+diff.sh: base p6str nospesh run 1 (load 1.40)
+diff.sh: base p6str nospesh run 2 (load 1.37)
+diff.sh: base p6str nospesh run 3 (load 1.37)
+diff.sh: base p6-raku spesh run 1 (load 1.37)
+diff.sh: base p6-raku spesh run 2 (load 1.31)
+diff.sh: base p6-raku spesh run 3 (load 1.24)
+diff.sh: base p6-raku nospesh run 1 (load 1.20)
+diff.sh: base p6-raku nospesh run 2 (load 1.17)
+diff.sh: base p6-raku nospesh run 3 (load 1.16)
+diff.sh: base p6-serial spesh run 1 (load 1.13)
+diff.sh: base p6-serial spesh run 2 (load 1.13)
+diff.sh: base p6-serial spesh run 3 (load 1.13)
+diff.sh: base p6-serial nospesh run 1 (load 1.13)
+diff.sh: base p6-serial nospesh run 2 (load 1.13)
+diff.sh: base p6-serial nospesh run 3 (load 1.13)
+diff.sh: head through nqp loads /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-m-base/lib/libmoar.so
+diff.sh: head through rakudo loads /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-m-base/lib/libmoar.so
+diff.sh: head p6int spesh run 1 (load 1.13)
+diff.sh: head p6int spesh run 2 (load 1.12)
+diff.sh: head p6int spesh run 3 (load 1.11)
+diff.sh: head p6int nospesh run 1 (load 1.11)
+diff.sh: head p6int nospesh run 2 (load 1.10)
+diff.sh: head p6int nospesh run 3 (load 1.08)
+diff.sh: head p6num spesh run 1 (load 1.07)
+diff.sh: head p6num spesh run 2 (load 1.07)
+diff.sh: head p6num spesh run 3 (load 1.06)
+diff.sh: head p6num nospesh run 1 (load 1.06)
+diff.sh: head p6num nospesh run 2 (load 1.06)
+diff.sh: head p6num nospesh run 3 (load 1.06)
+diff.sh: head p6str spesh run 1 (load 1.06)
+diff.sh: head p6str spesh run 2 (load 1.22)
+diff.sh: head p6str spesh run 3 (load 1.22)
+diff.sh: head p6str nospesh run 1 (load 1.22)
+diff.sh: head p6str nospesh run 2 (load 1.22)
+diff.sh: head p6str nospesh run 3 (load 1.20)
+diff.sh: head p6-raku spesh run 1 (load 1.20)
+diff.sh: head p6-raku spesh run 2 (load 1.24)
+diff.sh: head p6-raku spesh run 3 (load 1.19)
+diff.sh: head p6-raku nospesh run 1 (load 1.16)
+diff.sh: head p6-raku nospesh run 2 (load 1.15)
+diff.sh: head p6-raku nospesh run 3 (load 1.12)
+diff.sh: head p6-serial spesh run 1 (load 1.11)
+diff.sh: head p6-serial spesh run 2 (load 1.11)
+diff.sh: head p6-serial spesh run 3 (load 1.10)
+diff.sh: head p6-serial nospesh run 1 (load 1.10)
+diff.sh: head p6-serial nospesh run 2 (load 1.10)
+diff.sh: head p6-serial nospesh run 3 (load 1.10)
+diff.sh: base reads the serialization of head, p6-serial, spesh (load 1.10)
+diff.sh: head reads the serialization of base, p6-serial, spesh (load 1.10)
+diff.sh: base reads the serialization of head, p6-serial, nospesh (load 1.10)
+diff.sh: head reads the serialization of base, p6-serial, nospesh (load 1.10)
+diff.sh: base and head differ (p6str, spesh), first difference at
+line 180:
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-copy-to/base-p6str-spesh-1.out: gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=EF6E381411E41AD18354519F644EF29DB303F975
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-copy-to/head-p6str-spesh-1.out: gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=0BA289E76EE9B2976B7D275CA3FCBF12F4BAA671
+diff.sh: base and head differ (p6str, nospesh), first difference at
+line 180:
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-copy-to/base-p6str-nospesh-1.out: gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=EF6E381411E41AD18354519F644EF29DB303F975
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/mut-copy-to/head-p6str-nospesh-1.out: gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=0BA289E76EE9B2976B7D275CA3FCBF12F4BAA671
+diff.sh exit 1 after 230 s

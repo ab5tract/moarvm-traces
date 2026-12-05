@@ -1,0 +1,7 @@
+test-default	test	(none)	exit 0	60s	load 1.08	Build Summary: 107/107 steps succeeded; 297/309 tests passed (12 skipped)	run test repr-test 119 pass (119 total) 895ms MaxRSS:58M	run test shim-test 13 pass (13 total) 44ms MaxRSS:55M
+unit-default	unit-test	(none)	exit 0	1s	load 1.85	Build Summary: 93/93 steps succeeded	run test repr-test cached	run test shim-test cached
+test-vmarray	test	-Dzig-reprs=VMArray	exit 0	60s	load 1.85	Build Summary: 107/107 steps succeeded; 297/309 tests passed (12 skipped)	run test repr-test 119 pass (119 total) 889ms MaxRSS:58M	run test shim-test 13 pass (13 total) 48ms MaxRSS:55M
+unit-vmarray	unit-test	-Dzig-reprs=VMArray	exit 0	0s	load 0.90	Build Summary: 93/93 steps succeeded	run test repr-test cached	run test shim-test cached
+test-none	test	-Dzig-reprs=false	exit 0	63s	load 0.90	Build Summary: 107/107 steps succeeded; 297/309 tests passed (12 skipped)	run test repr-test 119 pass (119 total) 891ms MaxRSS:58M	run test shim-test 13 pass (13 total) 45ms MaxRSS:55M
+unit-none	unit-test	-Dzig-reprs=false	exit 0	0s	load 1.71	Build Summary: 93/93 steps succeeded	run test repr-test cached	run test shim-test cached
+unit-safe-default	unit-test	-Doptimize=safe -Dstrip=false	exit 0	74s	load 1.71	Build Summary: 93/93 steps succeeded; 297/309 tests passed (12 skipped)	run test repr-test 119 pass (119 total) 901ms MaxRSS:60M	run test shim-test 13 pass (13 total) 42ms MaxRSS:55M
