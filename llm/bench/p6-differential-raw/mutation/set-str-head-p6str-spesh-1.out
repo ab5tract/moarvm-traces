@@ -1,0 +1,173 @@
+compose.fresh.spec: prim=3 bits=64 unsigned=0
+compose.empty: prim=3 bits=64 unsigned=0
+compose.null: prim=3 bits=64 unsigned=0
+compose.integer: prim=3 bits=64 unsigned=0
+compose.float: prim=3 bits=64 unsigned=0
+compose.notahash: prim=3 bits=64 unsigned=0
+compose.result: 1
+compose.then.use: unbox_s=chars=13 ords=[97,102,116,101] sha1=19ED3C4FD49B4BB5DF595F7F16ACD48B4E74B3B3 decont_s=chars=13 ords=[97,102,116,101] sha1=19ED3C4FD49B4BB5DF595F7F16ACD48B4E74B3B3
+spec.own.type: prim=3 bits=64 unsigned=0
+spec.own.box: prim=3 bits=64 unsigned=0
+spec.composed.type: prim=3 bits=64 unsigned=0
+spec.composed.box: prim=3 bits=64 unsigned=0
+spec.bootstr.type: prim=3 bits=64 unsigned=0
+spec.bootstr.box: prim=3 bits=64 unsigned=0
+spec.nqpstr.type: prim=3 bits=64 unsigned=0
+spec.nqpstr.box: prim=3 bits=64 unsigned=0
+spec.literal: prim=3 bits=64 unsigned=0
+value.own.empty: unbox_s=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 decont_s=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709
+value.own.short: unbox_s=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396 decont_s=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396
+value.own.one.char: unbox_s=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072 decont_s=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072
+value.own.combining: unbox_s=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B decont_s=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B
+value.own.astral: unbox_s=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F decont_s=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F
+value.own.newlines: unbox_s=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC decont_s=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC
+value.own.long.repetition: unbox_s=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2 decont_s=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2
+value.own.long.wide: unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE
+value.own.long.concatenation: unbox_s=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F decont_s=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F
+value.own.long.substring: unbox_s=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308 decont_s=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308
+value.own.long.flat: unbox_s=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583 decont_s=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583
+value.own.number.text: unbox_s=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3 decont_s=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3
+value.own.null: unbox_s=<null> decont_s=<null>
+value.own.typeobject.unbox_s: DIED Cannot unbox a type object (own) to a str.
+value.own.typeobject.decont_s: DIED Cannot unbox a type object (own) to a str.
+value.own.create: unbox_s=<null> decont_s=<null>
+value.composed.empty: unbox_s=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 decont_s=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709
+value.composed.short: unbox_s=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396 decont_s=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396
+value.composed.one.char: unbox_s=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072 decont_s=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072
+value.composed.combining: unbox_s=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B decont_s=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B
+value.composed.astral: unbox_s=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F decont_s=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F
+value.composed.newlines: unbox_s=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC decont_s=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC
+value.composed.long.repetition: unbox_s=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2 decont_s=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2
+value.composed.long.wide: unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE
+value.composed.long.concatenation: unbox_s=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F decont_s=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F
+value.composed.long.substring: unbox_s=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308 decont_s=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308
+value.composed.long.flat: unbox_s=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583 decont_s=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583
+value.composed.number.text: unbox_s=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3 decont_s=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3
+value.composed.null: unbox_s=<null> decont_s=<null>
+value.composed.typeobject.unbox_s: DIED Cannot unbox a type object (composed) to a str.
+value.composed.typeobject.decont_s: DIED Cannot unbox a type object (composed) to a str.
+value.composed.create: unbox_s=<null> decont_s=<null>
+value.bootstr.empty: unbox_s=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 decont_s=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709
+value.bootstr.short: unbox_s=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396 decont_s=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396
+value.bootstr.one.char: unbox_s=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072 decont_s=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072
+value.bootstr.combining: unbox_s=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B decont_s=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B
+value.bootstr.astral: unbox_s=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F decont_s=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F
+value.bootstr.newlines: unbox_s=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC decont_s=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC
+value.bootstr.long.repetition: unbox_s=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2 decont_s=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2
+value.bootstr.long.wide: unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE
+value.bootstr.long.concatenation: unbox_s=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F decont_s=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F
+value.bootstr.long.substring: unbox_s=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308 decont_s=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308
+value.bootstr.long.flat: unbox_s=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583 decont_s=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583
+value.bootstr.number.text: unbox_s=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3 decont_s=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3
+value.bootstr.null: unbox_s=<null> decont_s=<null>
+value.bootstr.typeobject.unbox_s: DIED Cannot unbox a type object (BOOTStr) to a str.
+value.bootstr.typeobject.decont_s: DIED Cannot unbox a type object (BOOTStr) to a str.
+value.bootstr.create: unbox_s=<null> decont_s=<null>
+value.nqpstr.empty: unbox_s=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 decont_s=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709
+value.nqpstr.short: unbox_s=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396 decont_s=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396
+value.nqpstr.one.char: unbox_s=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072 decont_s=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072
+value.nqpstr.combining: unbox_s=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B decont_s=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B
+value.nqpstr.astral: unbox_s=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F decont_s=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F
+value.nqpstr.newlines: unbox_s=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC decont_s=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC
+value.nqpstr.long.repetition: unbox_s=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2 decont_s=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2
+value.nqpstr.long.wide: unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE
+value.nqpstr.long.concatenation: unbox_s=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F decont_s=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F
+value.nqpstr.long.substring: unbox_s=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308 decont_s=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308
+value.nqpstr.long.flat: unbox_s=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583 decont_s=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583
+value.nqpstr.number.text: unbox_s=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3 decont_s=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3
+value.nqpstr.null: unbox_s=<null> decont_s=<null>
+value.nqpstr.typeobject.unbox_s: DIED Cannot unbox a type object (str) to a str.
+value.nqpstr.typeobject.decont_s: DIED Cannot unbox a type object (str) to a str.
+value.nqpstr.create: unbox_s=<null> decont_s=<null>
+kind.box_i: DIED This representation (P6str) cannot box a native int (for type kind)
+kind.box_u: DIED This representation (P6str) cannot box an unsigned native int (for type kind)
+kind.box_n: DIED This representation (P6str) cannot box a native num (for type kind)
+kind.unbox_i: DIED This representation (P6str) cannot unbox to a native int (for type kind)
+kind.unbox_u: DIED This representation (P6str) cannot unbox to an unsigned native int (for type kind)
+kind.unbox_n: DIED This representation (P6str) cannot unbox to a native num (for type kind)
+kind.decont_i: DIED This representation (P6str) cannot unbox to a native int (for type kind)
+kind.decont_u: DIED This representation (P6str) cannot unbox to an unsigned native int (for type kind)
+kind.decont_n: DIED This representation (P6str) cannot unbox to a native num (for type kind)
+kind.getattr: DIED This representation (P6str) does not support attribute storage (for type kind)
+kind.atpos: DIED This representation (P6str) does not support positional access (for type kind)
+kind.atkey: DIED This representation (P6str) does not support associative access (for type kind)
+kind.elems: DIED This representation (P6str) does not support elems (for type kind)
+kind.reprname: P6str P6str
+isstr.box: 1
+isstr.typeobject: 1
+isstr.bootstr.box: 1
+isstr.bootstr.typeobject: 1
+isstr.literal: 1
+isstr.nullstring.box: 1
+isstr.intbox: 0
+isstr.intliteral: 0
+isstr.numliteral: 0
+isstr.list: 0
+isstr.null: 0
+isstr.isint.isnum.box: 0 0
+clone.own: same=0 sametype=1 unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE original unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE
+clone.own.nullstring: unbox_s=<null> decont_s=<null>
+clone.own.typeobject: 1
+clone.composed: same=0 sametype=1 unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE original unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE
+clone.composed.nullstring: unbox_s=<null> decont_s=<null>
+clone.composed.typeobject: 1
+clone.bootstr: same=0 sametype=1 unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE original unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE
+clone.bootstr.nullstring: unbox_s=<null> decont_s=<null>
+clone.bootstr.typeobject: 1
+clone.nqpstr: same=0 sametype=1 unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE original unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE
+clone.nqpstr.nullstring: unbox_s=<null> decont_s=<null>
+clone.nqpstr.typeobject: 1
+opaque.fresh: head=<null> first=<null> byte=0 second=<null> number=0 third=<null> tail=<null>
+opaque.others.bound: head=head first=<null> byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.empty: head=head first=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.short: head=head first=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396 byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.one.char: head=head first=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072 byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.combining: head=head first=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.astral: head=head first=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.newlines: head=head first=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.long.repetition: head=head first=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2 byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.long.wide: head=head first=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.long.concatenation: head=head first=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.long.substring: head=head first=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308 byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.long.flat: head=head first=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583 byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.number.text: head=head first=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3 byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.first.null: head=head first=<null> byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.second.empty: head=head first=<null> byte=-86 second=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 number=2.5 third=<null> tail=tail
+opaque.second.short: head=head first=<null> byte=-86 second=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396 number=2.5 third=<null> tail=tail
+opaque.second.one.char: head=head first=<null> byte=-86 second=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072 number=2.5 third=<null> tail=tail
+opaque.second.combining: head=head first=<null> byte=-86 second=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B number=2.5 third=<null> tail=tail
+opaque.second.astral: head=head first=<null> byte=-86 second=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F number=2.5 third=<null> tail=tail
+opaque.second.newlines: head=head first=<null> byte=-86 second=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC number=2.5 third=<null> tail=tail
+opaque.second.long.repetition: head=head first=<null> byte=-86 second=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2 number=2.5 third=<null> tail=tail
+opaque.second.long.wide: head=head first=<null> byte=-86 second=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE number=2.5 third=<null> tail=tail
+opaque.second.long.concatenation: head=head first=<null> byte=-86 second=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F number=2.5 third=<null> tail=tail
+opaque.second.long.substring: head=head first=<null> byte=-86 second=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308 number=2.5 third=<null> tail=tail
+opaque.second.long.flat: head=head first=<null> byte=-86 second=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583 number=2.5 third=<null> tail=tail
+opaque.second.number.text: head=head first=<null> byte=-86 second=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3 number=2.5 third=<null> tail=tail
+opaque.second.null: head=head first=<null> byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.third.empty: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=0 ords=[] sha1=DA39A3EE5E6B4B0D3255BFEF95601890AFD80709 tail=tail
+opaque.third.short: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=5 ords=[115,104,111,114] sha1=A0F4EA7D91495DF92BBAC2E2149DFB850FE81396 tail=tail
+opaque.third.one.char: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=1 ords=[120] sha1=11F6AD8EC52A2984ABAAFD7C3B516503785C2072 tail=tail
+opaque.third.combining: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=7 ords=[7865,32,97,110] sha1=0313721AE551C2022B15293512BA90633851426B tail=tail
+opaque.third.astral: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=6 ords=[128512,32,102,97] sha1=66152962C7B5C521AAFCB25C9E2C139ACA4C110F tail=tail
+opaque.third.newlines: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=20 ords=[108,105,110,101] sha1=E3FA0EEDBFDBB109729592580833811C57FD7BAC tail=tail
+opaque.third.long.repetition: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=50000 ords=[97,98,99,100] sha1=B4029A4F8752E98F9AD650300A58883649A3E4C2 tail=tail
+opaque.third.long.wide: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE tail=tail
+opaque.third.long.concatenation: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=59014 ords=[97,98,99,100] sha1=433206F32438A33790B1844690C33DD7266B670F tail=tail
+opaque.third.long.substring: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=23456 ords=[102,103,104,105] sha1=0CBADB8E260A1B1E119C9EE6F6D4232C6A34C308 tail=tail
+opaque.third.long.flat: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=3000 ords=[97,98,99,100] sha1=0201FAB509E2FA7AB836F94E225A4ACA1F8A8583 tail=tail
+opaque.third.number.text: head=head first=<null> byte=-86 second=<null> number=2.5 third=chars=13 ords=[49,50,51,52] sha1=08D7DE6CBF6C3FA0A26E094E5115BCD1A0E3D2C3 tail=tail
+opaque.third.null: head=head first=<null> byte=-86 second=<null> number=2.5 third=<null> tail=tail
+opaque.rebound: head=head first=chars=5 ords=[102,105,114,115] sha1=E0996A37C13D44C3B06074939D43FA3759BD32C1 byte=-86 second=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE number=2.5 third=chars=5 ords=[116,104,105,114] sha1=34FB3300B9A77BEBDC988EC3EDD0D4A6A42A26F9 tail=tail
+opaque.clone: head=head first=chars=5 ords=[102,105,114,115] sha1=E0996A37C13D44C3B06074939D43FA3759BD32C1 byte=-86 second=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE number=2.5 third=chars=5 ords=[116,104,105,114] sha1=34FB3300B9A77BEBDC988EC3EDD0D4A6A42A26F9 tail=tail
+opaque.kind.getattr_i: DIED This representation (P6str) cannot unbox to a native int (for type str)
+opaque.kind.getattr_n: DIED This representation (P6str) cannot unbox to a native num (for type str)
+opaque.kind.bindattr_i: DIED This representation (P6str) cannot box a native int (for type str)
+opaque.kind.bindattr_n: DIED This representation (P6str) cannot box a native num (for type str)
+opaque.kind.getattr: isstr=1 of.attribute.type=1 unbox_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE decont_s=chars=9000 ords=[945,946,947,945] sha1=7894F83D4CD8402D404E8EC744E88C12D3D21CAE
+gc.boxes.made: 3000 boxes sha1=96FA9CD36372FBC18B6F549E9172AAFF675C7710
+gc.boxes.after.one.collection: 3000 boxes sha1=96FA9CD36372FBC18B6F549E9172AAFF675C7710
+gc.boxes.after.three.collections: 3000 boxes sha1=96FA9CD36372FBC18B6F549E9172AAFF675C7710
+gc.boxes.overwritten: 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF71F9EB19 then 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF71F9EB19 then 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF71F9EB19
+gc.clones.of.old.boxes: 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF71F9EB19
+gc.barrier.objects.made: 2000 objects sha1=5FF07D46300B77C8C226A1F81BB559AFD1FFA9BE

@@ -903,6 +903,29 @@ box.Num.unbox_i: DIED This type cannot unbox to a native integer: P6opaque, Num
 box.Str.unbox_n: DIED This type cannot unbox to a native number: P6opaque, Str
 box.Num.box_s: DIED This type cannot box a native string: P6opaque, Num
 box.Str.box_n: DIED This type cannot box a native number: P6opaque, Str
+native.variadic.spec: repr=P6int prim=10 bits=8 unsigned=1 repr=P6int prim=1 bits=8 unsigned=0
+native.variadic.unsigned8.0.ld: length=1 text=0
+native.variadic.unsigned8.0.lu: length=1 text=0
+native.variadic.unsigned8.1.ld: length=1 text=1
+native.variadic.unsigned8.1.lu: length=1 text=1
+native.variadic.unsigned8.127.ld: length=3 text=127
+native.variadic.unsigned8.127.lu: length=3 text=127
+native.variadic.unsigned8.128.ld: length=4 text=-128
+native.variadic.unsigned8.128.lu: length=20 text=18446744073709551488
+native.variadic.unsigned8.255.ld: length=2 text=-1
+native.variadic.unsigned8.255.lu: length=20 text=18446744073709551615
+native.variadic.signed8.0.ld: length=1 text=0
+native.variadic.signed8.0.lu: length=1 text=0
+native.variadic.signed8.1.ld: length=1 text=1
+native.variadic.signed8.1.lu: length=1 text=1
+native.variadic.signed8.127.ld: length=3 text=127
+native.variadic.signed8.127.lu: length=3 text=127
+native.variadic.signed8.128.ld: length=4 text=-128
+native.variadic.signed8.128.lu: length=20 text=18446744073709551488
+native.variadic.signed8.255.ld: length=2 text=-1
+native.variadic.signed8.255.lu: length=20 text=18446744073709551615
+native.variadic.Int: length=2 text=-1 length=3 text=255
+native.variadic.uint8.variable: length=3 text=255
 loop.cstruct.i8: sum=241591911120000 xor=0 guards=[-91 161 162 163 164 165 166 167 168 169] i8=20 i16=-1 i32=-1 i
 loop.cstruct.i16: sum=257698033703040 xor=24576 guards=[-91 161 162 163 164 165 166 167 168 169] i8=20 i16=8980 i32=-1
 loop.cstruct.i32: sum=257729067817088 xor=778264576 guards=[-91 161 162 163 164 165 166 167 168 169] i8=20 i16=8980 i32=59

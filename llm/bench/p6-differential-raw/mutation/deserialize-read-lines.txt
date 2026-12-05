@@ -1,0 +1,6 @@
+deserialize reader spesh run 1, lines that differ from the control's read: str.own.read nqp.types.read opaque.natives.read 
+deserialize reader spesh run 2, lines that differ from the control's read: str.own.read nqp.types.read opaque.natives.read 
+deserialize reader spesh run 3, lines that differ from the control's read: str.own.read nqp.types.read opaque.natives.read 
+deserialize reader nospesh run 1, lines that differ from the control's read: str.own.read nqp.types.read opaque.natives.read 
+deserialize reader nospesh run 2, lines that differ from the control's read: str.own.read nqp.types.read opaque.natives.read 
+deserialize reader nospesh run 3, lines that differ from the control's read: str.own.read nqp.types.read opaque.natives.read 

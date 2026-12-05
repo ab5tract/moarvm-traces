@@ -113,6 +113,10 @@ compose.nofloat.integer.after32.spec: prim=2 bits=32 unsigned=0
 compose.nofloat.null.after32.spec: prim=2 bits=32 unsigned=0
 compose.nofloat.float.null.after32.spec: prim=2 bits=32 unsigned=0
 compose.nofloat.after0.spec: prim=2 bits=64 unsigned=0 unbox_n=3fb999999999999a
+compose.nofloat.after16.spec: after the failure prim=2 bits=32 unsigned=0 then prim=2 bits=16 unsigned=0 unbox_n=3fb999999999999a
+compose.nofloat.after128.spec: after the failure prim=2 bits=32 unsigned=0 then prim=2 bits=128 unsigned=0 unbox_n=3fb999999999999a
+compose.nobits.after16.spec: prim=2 bits=16 unsigned=0 unbox_n=3fb999999999999a
+compose.nofloat.float.null.after16.spec: prim=2 bits=16 unsigned=0 unbox_n=3fb999999999999a
 compose.badinfo.float.int.compose: DIED This representation (P6int) does not support associative access (for type BOOTInt)
 compose.badinfo.float.int.spec: prim=2 bits=32 unsigned=0
 compose.badinfo.float.int.stores: unbox_n=3fb99999a0000000

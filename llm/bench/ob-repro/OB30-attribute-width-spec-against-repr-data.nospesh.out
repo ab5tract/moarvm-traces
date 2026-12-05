@@ -1,0 +1,5 @@
+spec of the 32-bit type after the failed compose: bits=32; of the 64-bit type: bits=64
+spec 32, REPR data 3: bind and read 0x12345678:         first call 120, after 200000 calls 120
+spec 64, REPR data 3: bind and read 0x0123456789ABCDEF: first call -17, after 200000 calls -17
+the attributes around them: before=0 between=0 after=0
+same

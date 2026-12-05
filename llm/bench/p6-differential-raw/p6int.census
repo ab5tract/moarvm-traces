@@ -1,0 +1,1462 @@
+t@38 #1: sp_fastcreate r0(2), liti16(32), sslot(32) # box_s into a BOOTStr
+t@38 #1: sp_bind_s_nowb r0(2), liti16(24), r14(0)
+t@38 #1: sp_get_s r11(1), r10(7), liti16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+t@38 #1: sp_get_s r11(2), r10(8), liti16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+t@38 #1: sp_fastcreate r15(1), liti16(56), sslot(4) # inline of 'say' (102) candidate 0
+t@38 #1: sp_fastcreate r23(1), liti16(32), sslot(30)
+t@38 #1: sp_bind_s_nowb r23(1), liti16(24), r11(3)
+t@38 #1: sp_fastcreate r28(1), liti16(32), sslot(13)
+t@38 #1: sp_bind_s_nowb r28(1), liti16(24), r38(1)
+t@38 #1: sp_fastcreate r30(1), liti16(56), sslot(11)
+t@38 #1: sp_get_s r35(2), r31(6), liti16(24)
+t@38 #1: sp_get_s r36(1), r31(9), liti16(24)
+t@38 #1: sp_fastcreate r20(2), liti16(32), sslot(33) # box_s into a BOOTStr
+t@38 #1: sp_bind_s_nowb r20(2), liti16(24), r36(2)
+t@38 #1: sp_get_s r44(1), r20(3), liti16(24)
+t@38 #1: sp_fastcreate r49(1), liti16(32), sslot(29)
+t@38 #1: sp_bind_s_nowb r49(1), liti16(24), r59(1)
+t@38 #1: sp_get_s r57(1), r56(2), liti16(24)
+t@38 #1: sp_fastcreate r56(5), liti16(56), sslot(28)
+t@38 #1: box_i r8(13), r21(1), r13(1) # not rewritten, type not known
+hide@82 #1: (none)
+box_signed@86 #1: box_i r5(1), r0(1), r1(2) # not rewritten, type not known
+compose_integer@53 #1: sp_fastcreate r2(3), liti16(32), sslot(0)
+spec_of@65 #1: (none)
+reads_of@100 #1: unbox_i r1(1), r7(2) # not rewritten, type not known
+reads_of@100 #1: unbox_u r3(1), r7(3) # not rewritten, type not known
+reads_of@100 #1: decont_i r8(3), r0(2) # JIT: not devirtualized (type unknown) # not rewritten, type not known
+reads_of@100 #1: decont_u r9(2), r0(2) # JIT: not devirtualized (type unknown) # not rewritten, type not known
+box_unsigned@87 #1: box_u r7(1), r2(1), r1(2) # not rewritten, type not known
+<block>@384 #1: box_i r10(1), r5(1), r6(1) # not rewritten, type not known
+<block>@384 #1: unbox_i r15(1), r21(1) # not rewritten, type not known
+<block>@384 #1: unbox_u r17(1), r21(2) # not rewritten, type not known
+<block>@384 #1: decont_i r22(1), r14(1) # JIT: not devirtualized (type unknown) # not rewritten, type not known
+<block>@384 #1: decont_u r23(1), r14(1) # JIT: not devirtualized (type unknown) # not rewritten, type not known
+<block>@384 #1: box_s r4(6), r25(8), r26(0) # not rewritten, type not known
+<block>@385 #1: box_u r12(1), r7(1), r6(1) # not rewritten, type not known
+<block>@385 #1: unbox_i r17(1), r23(1) # not rewritten, type not known
+<block>@385 #1: unbox_u r19(1), r23(2) # not rewritten, type not known
+<block>@385 #1: decont_i r24(1), r16(1) # JIT: not devirtualized (type unknown) # not rewritten, type not known
+<block>@385 #1: decont_u r25(1), r16(1) # JIT: not devirtualized (type unknown) # not rewritten, type not known
+<block>@385 #1: box_s r4(6), r27(8), r28(0) # not rewritten, type not known
+<block>@381 #1: (none)
+<block>@377 #1: sp_get_s r4(1), r2(5), liti16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+<block>@377 #1: sp_get_i64 r6(2), r0(7), liti16(24) # specialized from elems on VMArray
+attributes_of@494 #1: sp_fastcreate r3(2), liti16(56), sslot(1)
+attributes_of@494 #1: getattrs_i r8(3), r0(4), r5(6), r7(3) # JIT: not devirtualized (type unknown)
+attributes_of@494 #1: getattrs_u r10(3), r0(4), r5(7), r7(3) # JIT: not devirtualized (type unknown)
+all_attributes_of@507 #1: sp_get_o r4(11), r0(2), liti16(32) # getattr_o of '$!head' in Attributes
+all_attributes_of@507 #1: sp_p6oget_s r2(1), r0(2), liti16(56) # getattr_s of '$!tail' in Attributes
+all_attributes_of@507 #1: sp_get_s r7(3), r4(7), liti16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+all_attributes_of@507 #1: sp_get_s r7(6), r9(4), liti16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+all_attributes_of@507 #1: sp_p6oget_n r10(1), r0(2), liti16(32) # getattr_n of '$!middle' in Attributes
+<block>@546 #1: bindattrs_u r4(2), r5(2), r6(1), r0(1) # JIT: devirtualized
+<block>@542 #1: bindattrs_i r1(2), r2(2), r3(1), r0(1) # JIT: devirtualized
+<block>@539 #1: (none)
+<block>@536 #1: sp_get_i64 r4(2), r0(4), liti16(24) # specialized from elems on VMArray
+census_i1_hide #1: (none)
+census_i1_is_type #1: (none)
+census_i1_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type i1
+census_i1_unbox_i #1: unbox_i r2(1), r1(2) # not rewritten, type i1
+census_i1_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type i1
+census_i1_decont_u #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type i1
+census_i1_unbox_u #1: unbox_u r2(1), r3(2) # not rewritten, type i1
+census_i1_decont_i #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type i1
+census_i1_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_i1_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type i1
+census_i1_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type i1
+census_i1_loop #1: unbox_i r47(1), r13(4) # not rewritten, type i1
+census_i1_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: unbox_u r51(1), r13(4) # not rewritten, type i1
+census_i1_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: decont_i r56(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type i1
+census_i1_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: decont_u r61(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type i1
+census_i1_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: unbox_i r66(1), r14(4) # not rewritten, type i1
+census_i1_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: unbox_u r69(1), r14(4) # not rewritten, type i1
+census_i1_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: decont_i r74(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type i1
+census_i1_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: decont_u r79(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type i1
+census_i1_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type i1
+census_i1_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type i1
+census_i1_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type i1
+census_i1_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type i1
+census_i1_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: unbox_i r168(1), r33(6) # not rewritten, type i1
+census_i1_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i1_loop #1: unbox_i r175(1), r30(82) # not rewritten, type i1
+census_i1_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_i1_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_hide #1: (none)
+census_u1_is_type #1: (none)
+census_u1_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type u1
+census_u1_unbox_i #1: unbox_i r2(1), r1(2) # not rewritten, type u1
+census_u1_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type u1
+census_u1_decont_u #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type u1
+census_u1_unbox_u #1: unbox_u r2(1), r3(2) # not rewritten, type u1
+census_u1_decont_i #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type u1
+census_u1_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_u1_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type u1
+census_u1_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type u1
+census_u1_loop #1: unbox_i r47(1), r13(4) # not rewritten, type u1
+census_u1_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: unbox_u r51(1), r13(4) # not rewritten, type u1
+census_u1_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: decont_i r56(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type u1
+census_u1_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: decont_u r61(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type u1
+census_u1_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: unbox_i r66(1), r14(4) # not rewritten, type u1
+census_u1_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: unbox_u r69(1), r14(4) # not rewritten, type u1
+census_u1_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: decont_i r74(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type u1
+census_u1_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: decont_u r79(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type u1
+census_u1_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type u1
+census_u1_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type u1
+census_u1_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type u1
+census_u1_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type u1
+census_u1_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: unbox_i r168(1), r33(6) # not rewritten, type u1
+census_u1_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u1_loop #1: unbox_i r175(1), r30(82) # not rewritten, type u1
+census_u1_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_u1_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_hide #1: (none)
+census_i2_is_type #1: (none)
+census_i2_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type i2
+census_i2_unbox_i #1: unbox_i r2(1), r1(2) # not rewritten, type i2
+census_i2_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type i2
+census_i2_decont_u #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type i2
+census_i2_unbox_u #1: unbox_u r2(1), r3(2) # not rewritten, type i2
+census_i2_decont_i #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type i2
+census_i2_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_i2_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type i2
+census_i2_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type i2
+census_i2_loop #1: unbox_i r47(1), r13(4) # not rewritten, type i2
+census_i2_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: unbox_u r51(1), r13(4) # not rewritten, type i2
+census_i2_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: decont_i r56(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type i2
+census_i2_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: decont_u r61(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type i2
+census_i2_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: unbox_i r66(1), r14(4) # not rewritten, type i2
+census_i2_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: unbox_u r69(1), r14(4) # not rewritten, type i2
+census_i2_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: decont_i r74(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type i2
+census_i2_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: decont_u r79(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type i2
+census_i2_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type i2
+census_i2_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type i2
+census_i2_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type i2
+census_i2_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type i2
+census_i2_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: unbox_i r168(1), r33(6) # not rewritten, type i2
+census_i2_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i2_loop #1: unbox_i r175(1), r30(82) # not rewritten, type i2
+census_i2_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_i2_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_hide #1: (none)
+census_u2_is_type #1: (none)
+census_u2_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type u2
+census_u2_unbox_i #1: unbox_i r2(1), r1(2) # not rewritten, type u2
+census_u2_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type u2
+census_u2_decont_u #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type u2
+census_u2_unbox_u #1: unbox_u r2(1), r3(2) # not rewritten, type u2
+census_u2_decont_i #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type u2
+census_u2_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_u2_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type u2
+census_u2_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type u2
+census_u2_loop #1: unbox_i r47(1), r13(4) # not rewritten, type u2
+census_u2_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: unbox_u r51(1), r13(4) # not rewritten, type u2
+census_u2_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: decont_i r56(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type u2
+census_u2_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: decont_u r61(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type u2
+census_u2_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: unbox_i r66(1), r14(4) # not rewritten, type u2
+census_u2_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: unbox_u r69(1), r14(4) # not rewritten, type u2
+census_u2_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: decont_i r74(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type u2
+census_u2_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: decont_u r79(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type u2
+census_u2_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type u2
+census_u2_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type u2
+census_u2_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type u2
+census_u2_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type u2
+census_u2_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: unbox_i r168(1), r33(6) # not rewritten, type u2
+census_u2_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u2_loop #1: unbox_i r175(1), r30(82) # not rewritten, type u2
+census_u2_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_u2_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_hide #1: (none)
+census_i4_is_type #1: (none)
+census_i4_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type i4
+census_i4_unbox_i #1: unbox_i r2(1), r1(2) # not rewritten, type i4
+census_i4_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type i4
+census_i4_decont_u #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type i4
+census_i4_unbox_u #1: unbox_u r2(1), r3(2) # not rewritten, type i4
+census_i4_decont_i #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type i4
+census_i4_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_i4_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type i4
+census_i4_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type i4
+census_i4_loop #1: unbox_i r47(1), r13(4) # not rewritten, type i4
+census_i4_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: unbox_u r51(1), r13(4) # not rewritten, type i4
+census_i4_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: decont_i r56(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type i4
+census_i4_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: decont_u r61(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type i4
+census_i4_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: unbox_i r66(1), r14(4) # not rewritten, type i4
+census_i4_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: unbox_u r69(1), r14(4) # not rewritten, type i4
+census_i4_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: decont_i r74(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type i4
+census_i4_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: decont_u r79(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type i4
+census_i4_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type i4
+census_i4_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type i4
+census_i4_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type i4
+census_i4_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type i4
+census_i4_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: unbox_i r168(1), r33(6) # not rewritten, type i4
+census_i4_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i4_loop #1: unbox_i r175(1), r30(82) # not rewritten, type i4
+census_i4_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_i4_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_hide #1: (none)
+census_u4_is_type #1: (none)
+census_u4_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type u4
+census_u4_unbox_i #1: unbox_i r2(1), r1(2) # not rewritten, type u4
+census_u4_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type u4
+census_u4_decont_u #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type u4
+census_u4_unbox_u #1: unbox_u r2(1), r3(2) # not rewritten, type u4
+census_u4_decont_i #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type u4
+census_u4_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_u4_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type u4
+census_u4_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type u4
+census_u4_loop #1: unbox_i r47(1), r13(4) # not rewritten, type u4
+census_u4_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: unbox_u r51(1), r13(4) # not rewritten, type u4
+census_u4_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: decont_i r56(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type u4
+census_u4_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: decont_u r61(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type u4
+census_u4_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: unbox_i r66(1), r14(4) # not rewritten, type u4
+census_u4_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: unbox_u r69(1), r14(4) # not rewritten, type u4
+census_u4_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: decont_i r74(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type u4
+census_u4_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: decont_u r79(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type u4
+census_u4_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type u4
+census_u4_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type u4
+census_u4_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type u4
+census_u4_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type u4
+census_u4_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: unbox_i r168(1), r33(6) # not rewritten, type u4
+census_u4_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u4_loop #1: unbox_i r175(1), r30(82) # not rewritten, type u4
+census_u4_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_u4_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_hide #1: (none)
+census_i8_is_type #1: (none)
+census_i8_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type i8
+census_i8_unbox_i #1: sp_get_i8 r2(1), r1(2), liti16(24) # JIT: bailed completely because of <sp_get_i8> # unbox_i from a i8
+census_i8_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type i8
+census_i8_decont_u #1: sp_get_u8 r3(1), r0(2), liti16(24) # JIT: bailed completely because of <sp_get_u8> # decont_u from a i8
+census_i8_unbox_u #1: sp_get_u8 r2(1), r3(2), liti16(24) # JIT: bailed completely because of <sp_get_u8> # unbox_u from a i8
+census_i8_decont_i #1: sp_get_i8 r1(1), r0(2), liti16(24) # JIT: bailed completely because of <sp_get_i8> # decont_i from a i8
+census_i8_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_i8_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type i8
+census_i8_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type i8
+census_i8_loop #1: sp_get_i8 r47(1), r13(4), liti16(24) # JIT: bailed completely because of <sp_get_i8>
+census_i8_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: sp_get_u8 r51(1), r13(4), liti16(24)
+census_i8_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: sp_get_i8 r56(1), r13(4), liti16(24)
+census_i8_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: sp_get_u8 r61(1), r13(4), liti16(24)
+census_i8_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: sp_get_i8 r66(1), r14(4), liti16(24)
+census_i8_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: sp_get_u8 r69(1), r14(4), liti16(24)
+census_i8_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: sp_get_i8 r74(1), r14(4), liti16(24)
+census_i8_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: sp_get_u8 r79(1), r14(4), liti16(24)
+census_i8_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type i8
+census_i8_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type i8
+census_i8_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type i8
+census_i8_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type i8
+census_i8_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: sp_get_i8 r168(1), r33(6), liti16(24)
+census_i8_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i8_loop #1: sp_get_i8 r175(1), r30(82), liti16(24)
+census_i8_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_i8_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_hide #1: (none)
+census_u8_is_type #1: (none)
+census_u8_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type u8
+census_u8_unbox_i #1: sp_get_i8 r2(1), r1(2), liti16(24) # JIT: bailed completely because of <sp_get_i8> # unbox_i from a u8
+census_u8_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type u8
+census_u8_decont_u #1: sp_get_u8 r3(1), r0(2), liti16(24) # JIT: bailed completely because of <sp_get_u8> # decont_u from a u8
+census_u8_unbox_u #1: sp_get_u8 r2(1), r3(2), liti16(24) # JIT: bailed completely because of <sp_get_u8> # unbox_u from a u8
+census_u8_decont_i #1: sp_get_i8 r1(1), r0(2), liti16(24) # JIT: bailed completely because of <sp_get_i8> # decont_i from a u8
+census_u8_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_u8_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type u8
+census_u8_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type u8
+census_u8_loop #1: sp_get_i8 r47(1), r13(4), liti16(24) # JIT: bailed completely because of <sp_get_i8>
+census_u8_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: sp_get_u8 r51(1), r13(4), liti16(24)
+census_u8_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: sp_get_i8 r56(1), r13(4), liti16(24)
+census_u8_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: sp_get_u8 r61(1), r13(4), liti16(24)
+census_u8_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: sp_get_i8 r66(1), r14(4), liti16(24)
+census_u8_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: sp_get_u8 r69(1), r14(4), liti16(24)
+census_u8_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: sp_get_i8 r74(1), r14(4), liti16(24)
+census_u8_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: sp_get_u8 r79(1), r14(4), liti16(24)
+census_u8_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type u8
+census_u8_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type u8
+census_u8_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type u8
+census_u8_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type u8
+census_u8_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: sp_get_i8 r168(1), r33(6), liti16(24)
+census_u8_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u8_loop #1: sp_get_i8 r175(1), r30(82), liti16(24)
+census_u8_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_u8_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_hide #1: (none)
+census_i16_is_type #1: (none)
+census_i16_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type i16
+census_i16_unbox_i #1: sp_get_i16 r2(1), r1(2), liti16(24) # JIT: bailed completely because of <sp_get_i16> # unbox_i from a i16
+census_i16_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type i16
+census_i16_decont_u #1: sp_get_u16 r3(1), r0(2), liti16(24) # JIT: bailed completely because of <sp_get_u16> # decont_u from a i16
+census_i16_unbox_u #1: sp_get_u16 r2(1), r3(2), liti16(24) # JIT: bailed completely because of <sp_get_u16> # unbox_u from a i16
+census_i16_decont_i #1: sp_get_i16 r1(1), r0(2), liti16(24) # JIT: bailed completely because of <sp_get_i16> # decont_i from a i16
+census_i16_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_i16_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type i16
+census_i16_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type i16
+census_i16_loop #1: sp_get_i16 r47(1), r13(4), liti16(24) # JIT: bailed completely because of <sp_get_i16>
+census_i16_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: sp_get_u16 r51(1), r13(4), liti16(24)
+census_i16_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: sp_get_i16 r56(1), r13(4), liti16(24)
+census_i16_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: sp_get_u16 r61(1), r13(4), liti16(24)
+census_i16_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: sp_get_i16 r66(1), r14(4), liti16(24)
+census_i16_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: sp_get_u16 r69(1), r14(4), liti16(24)
+census_i16_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: sp_get_i16 r74(1), r14(4), liti16(24)
+census_i16_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: sp_get_u16 r79(1), r14(4), liti16(24)
+census_i16_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type i16
+census_i16_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type i16
+census_i16_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type i16
+census_i16_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type i16
+census_i16_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: sp_get_i16 r168(1), r33(6), liti16(24)
+census_i16_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i16_loop #1: sp_get_i16 r175(1), r30(82), liti16(24)
+census_i16_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_i16_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_hide #1: (none)
+census_u16_is_type #1: (none)
+census_u16_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type u16
+census_u16_unbox_i #1: sp_get_i16 r2(1), r1(2), liti16(24) # JIT: bailed completely because of <sp_get_i16> # unbox_i from a u16
+census_u16_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type u16
+census_u16_decont_u #1: sp_get_u16 r3(1), r0(2), liti16(24) # JIT: bailed completely because of <sp_get_u16> # decont_u from a u16
+census_u16_unbox_u #1: sp_get_u16 r2(1), r3(2), liti16(24) # JIT: bailed completely because of <sp_get_u16> # unbox_u from a u16
+census_u16_decont_i #1: sp_get_i16 r1(1), r0(2), liti16(24) # JIT: bailed completely because of <sp_get_i16> # decont_i from a u16
+census_u16_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_u16_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type u16
+census_u16_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type u16
+census_u16_loop #1: sp_get_i16 r47(1), r13(4), liti16(24) # JIT: bailed completely because of <sp_get_i16>
+census_u16_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: sp_get_u16 r51(1), r13(4), liti16(24)
+census_u16_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: sp_get_i16 r56(1), r13(4), liti16(24)
+census_u16_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: sp_get_u16 r61(1), r13(4), liti16(24)
+census_u16_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: sp_get_i16 r66(1), r14(4), liti16(24)
+census_u16_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: sp_get_u16 r69(1), r14(4), liti16(24)
+census_u16_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: sp_get_i16 r74(1), r14(4), liti16(24)
+census_u16_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: sp_get_u16 r79(1), r14(4), liti16(24)
+census_u16_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type u16
+census_u16_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type u16
+census_u16_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type u16
+census_u16_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type u16
+census_u16_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: sp_get_i16 r168(1), r33(6), liti16(24)
+census_u16_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u16_loop #1: sp_get_i16 r175(1), r30(82), liti16(24)
+census_u16_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_u16_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_hide #1: (none)
+census_i32_is_type #1: (none)
+census_i32_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type i32
+census_i32_unbox_i #1: sp_get_i32 r2(1), r1(2), liti16(24) # unbox_i from a i32
+census_i32_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type i32
+census_i32_decont_u #1: sp_get_u32 r3(1), r0(2), liti16(24) # decont_u from a i32
+census_i32_unbox_u #1: sp_get_u32 r2(1), r3(2), liti16(24) # unbox_u from a i32
+census_i32_decont_i #1: sp_get_i32 r1(1), r0(2), liti16(24) # decont_i from a i32
+census_i32_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_i32_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type i32
+census_i32_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type i32
+census_i32_loop #1: sp_get_i32 r47(1), r13(4), liti16(24)
+census_i32_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: sp_get_u32 r51(1), r13(4), liti16(24)
+census_i32_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: sp_get_i32 r56(1), r13(4), liti16(24)
+census_i32_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: sp_get_u32 r61(1), r13(4), liti16(24)
+census_i32_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: sp_get_i32 r66(1), r14(4), liti16(24)
+census_i32_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: sp_get_u32 r69(1), r14(4), liti16(24)
+census_i32_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: sp_get_i32 r74(1), r14(4), liti16(24)
+census_i32_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: sp_get_u32 r79(1), r14(4), liti16(24)
+census_i32_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type i32
+census_i32_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type i32
+census_i32_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type i32
+census_i32_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type i32
+census_i32_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: sp_get_i32 r168(1), r33(6), liti16(24)
+census_i32_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i32_loop #1: sp_get_i32 r175(1), r30(82), liti16(24)
+census_i32_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_i32_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_hide #1: (none)
+census_u32_is_type #1: (none)
+census_u32_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type u32
+census_u32_unbox_i #1: sp_get_i32 r2(1), r1(2), liti16(24) # unbox_i from a u32
+census_u32_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type u32
+census_u32_decont_u #1: sp_get_u32 r3(1), r0(2), liti16(24) # decont_u from a u32
+census_u32_unbox_u #1: sp_get_u32 r2(1), r3(2), liti16(24) # unbox_u from a u32
+census_u32_decont_i #1: sp_get_i32 r1(1), r0(2), liti16(24) # decont_i from a u32
+census_u32_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_u32_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type u32
+census_u32_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type u32
+census_u32_loop #1: sp_get_i32 r47(1), r13(4), liti16(24)
+census_u32_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: sp_get_u32 r51(1), r13(4), liti16(24)
+census_u32_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: sp_get_i32 r56(1), r13(4), liti16(24)
+census_u32_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: sp_get_u32 r61(1), r13(4), liti16(24)
+census_u32_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: sp_get_i32 r66(1), r14(4), liti16(24)
+census_u32_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: sp_get_u32 r69(1), r14(4), liti16(24)
+census_u32_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: sp_get_i32 r74(1), r14(4), liti16(24)
+census_u32_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: sp_get_u32 r79(1), r14(4), liti16(24)
+census_u32_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type u32
+census_u32_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type u32
+census_u32_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type u32
+census_u32_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type u32
+census_u32_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: sp_get_i32 r168(1), r33(6), liti16(24)
+census_u32_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u32_loop #1: sp_get_i32 r175(1), r30(82), liti16(24)
+census_u32_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_u32_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_hide #1: (none)
+census_i64_is_type #1: (none)
+census_i64_box_i #1: sp_fastbox_i r2(2), liti16(32), sslot(0), liti16(24), r1(1) # box_i into a i64
+census_i64_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a i64
+census_i64_box_u #1: sp_fastbox_u r4(2), liti16(32), sslot(0), liti16(24), r2(1) # box_u into a i64
+census_i64_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a i64
+census_i64_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a i64
+census_i64_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a i64
+census_i64_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_i64_loop #1: sp_fastbox_i r30(129), liti16(32), sslot(4), liti16(24), r12(3)
+census_i64_loop #1: sp_fastbox_u r30(130), liti16(32), sslot(6), liti16(24), r12(3)
+census_i64_loop #1: sp_get_i64 r47(1), r13(4), liti16(24)
+census_i64_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: sp_get_u64 r51(1), r13(4), liti16(24)
+census_i64_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: sp_get_i64 r56(1), r13(4), liti16(24)
+census_i64_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: sp_get_u64 r61(1), r13(4), liti16(24)
+census_i64_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: sp_get_i64 r66(1), r14(4), liti16(24)
+census_i64_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: sp_get_u64 r69(1), r14(4), liti16(24)
+census_i64_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: sp_get_i64 r74(1), r14(4), liti16(24)
+census_i64_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: sp_get_u64 r79(1), r14(4), liti16(24)
+census_i64_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: sp_fastbox_i r30(139), liti16(32), sslot(15), liti16(24), r23(3)
+census_i64_loop #1: sp_fastbox_i r30(140), liti16(32), sslot(16), liti16(24), r23(3)
+census_i64_loop #1: sp_fastbox_u r30(141), liti16(32), sslot(17), liti16(24), r23(3)
+census_i64_loop #1: sp_fastbox_u r30(142), liti16(32), sslot(18), liti16(24), r23(3)
+census_i64_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: sp_get_i64 r168(1), r33(6), liti16(24)
+census_i64_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_i64_loop #1: sp_get_i64 r175(1), r30(82), liti16(24)
+census_i64_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_i64_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_hide #1: (none)
+census_u64_is_type #1: (none)
+census_u64_box_i #1: sp_fastbox_i r2(2), liti16(32), sslot(0), liti16(24), r1(1) # box_i into a u64
+census_u64_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a u64
+census_u64_box_u #1: sp_fastbox_u r4(2), liti16(32), sslot(0), liti16(24), r2(1) # box_u into a u64
+census_u64_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a u64
+census_u64_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a u64
+census_u64_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a u64
+census_u64_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_u64_loop #1: sp_fastbox_i r30(129), liti16(32), sslot(4), liti16(24), r12(3)
+census_u64_loop #1: sp_fastbox_u r30(130), liti16(32), sslot(6), liti16(24), r12(3)
+census_u64_loop #1: sp_get_i64 r47(1), r13(4), liti16(24)
+census_u64_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: sp_get_u64 r51(1), r13(4), liti16(24)
+census_u64_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: sp_get_i64 r56(1), r13(4), liti16(24)
+census_u64_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: sp_get_u64 r61(1), r13(4), liti16(24)
+census_u64_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: sp_get_i64 r66(1), r14(4), liti16(24)
+census_u64_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: sp_get_u64 r69(1), r14(4), liti16(24)
+census_u64_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: sp_get_i64 r74(1), r14(4), liti16(24)
+census_u64_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: sp_get_u64 r79(1), r14(4), liti16(24)
+census_u64_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: sp_fastbox_i r30(139), liti16(32), sslot(15), liti16(24), r23(3)
+census_u64_loop #1: sp_fastbox_i r30(140), liti16(32), sslot(16), liti16(24), r23(3)
+census_u64_loop #1: sp_fastbox_u r30(141), liti16(32), sslot(17), liti16(24), r23(3)
+census_u64_loop #1: sp_fastbox_u r30(142), liti16(32), sslot(18), liti16(24), r23(3)
+census_u64_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: sp_get_i64 r168(1), r33(6), liti16(24)
+census_u64_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_u64_loop #1: sp_get_i64 r175(1), r30(82), liti16(24)
+census_u64_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_u64_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_hide #1: (none)
+census_bootint_is_type #1: (none)
+census_bootint_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt
+census_bootint_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a BOOTInt
+census_bootint_box_u #1: sp_fastbox_u_ic r4(2), liti16(32), sslot(0), liti16(24), r2(1), liti16(0) # box_u into a BOOTInt
+census_bootint_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a BOOTInt
+census_bootint_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a BOOTInt
+census_bootint_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a BOOTInt
+census_bootint_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_bootint_loop #1: sp_fastbox_i_ic r30(129), liti16(32), sslot(3), liti16(24), r12(3), liti16(0)
+census_bootint_loop #1: sp_fastbox_u_ic r30(130), liti16(32), sslot(5), liti16(24), r12(3), liti16(0)
+census_bootint_loop #1: sp_get_i64 r47(1), r13(4), liti16(24)
+census_bootint_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: sp_get_u64 r51(1), r13(4), liti16(24)
+census_bootint_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: sp_get_i64 r56(1), r13(4), liti16(24)
+census_bootint_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: sp_get_u64 r61(1), r13(4), liti16(24)
+census_bootint_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: sp_get_i64 r66(1), r14(4), liti16(24)
+census_bootint_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: sp_get_u64 r69(1), r14(4), liti16(24)
+census_bootint_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: sp_get_i64 r74(1), r14(4), liti16(24)
+census_bootint_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: sp_get_u64 r79(1), r14(4), liti16(24)
+census_bootint_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: sp_fastbox_i_ic r30(139), liti16(32), sslot(14), liti16(24), r23(3), liti16(0)
+census_bootint_loop #1: sp_fastbox_i_ic r30(140), liti16(32), sslot(15), liti16(24), r23(3), liti16(0)
+census_bootint_loop #1: sp_fastbox_u_ic r30(141), liti16(32), sslot(16), liti16(24), r23(3), liti16(0)
+census_bootint_loop #1: sp_fastbox_u_ic r30(142), liti16(32), sslot(17), liti16(24), r23(3), liti16(0)
+census_bootint_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: sp_get_i64 r168(1), r33(6), liti16(24)
+census_bootint_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_loop #1: sp_get_i64 r175(1), r30(82), liti16(24)
+census_bootint_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_bootint_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_hide #1: (none)
+census_nqpint_is_type #1: (none)
+census_nqpint_box_i #1: sp_fastbox_i r2(2), liti16(32), sslot(0), liti16(24), r1(1) # box_i into a int
+census_nqpint_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a int
+census_nqpint_box_u #1: sp_fastbox_u r4(2), liti16(32), sslot(0), liti16(24), r2(1) # box_u into a int
+census_nqpint_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a int
+census_nqpint_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a int
+census_nqpint_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a int
+census_nqpint_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_nqpint_loop #1: sp_fastbox_i r30(129), liti16(32), sslot(4), liti16(24), r12(3)
+census_nqpint_loop #1: sp_fastbox_u r30(130), liti16(32), sslot(6), liti16(24), r12(3)
+census_nqpint_loop #1: sp_get_i64 r47(1), r13(4), liti16(24)
+census_nqpint_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: sp_get_u64 r51(1), r13(4), liti16(24)
+census_nqpint_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: sp_get_i64 r56(1), r13(4), liti16(24)
+census_nqpint_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: sp_get_u64 r61(1), r13(4), liti16(24)
+census_nqpint_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: sp_get_i64 r66(1), r14(4), liti16(24)
+census_nqpint_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: sp_get_u64 r69(1), r14(4), liti16(24)
+census_nqpint_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: sp_get_i64 r74(1), r14(4), liti16(24)
+census_nqpint_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: sp_get_u64 r79(1), r14(4), liti16(24)
+census_nqpint_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: sp_fastbox_i r30(139), liti16(32), sslot(15), liti16(24), r23(3)
+census_nqpint_loop #1: sp_fastbox_i r30(140), liti16(32), sslot(16), liti16(24), r23(3)
+census_nqpint_loop #1: sp_fastbox_u r30(141), liti16(32), sslot(17), liti16(24), r23(3)
+census_nqpint_loop #1: sp_fastbox_u r30(142), liti16(32), sslot(18), liti16(24), r23(3)
+census_nqpint_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: sp_get_i64 r168(1), r33(6), liti16(24)
+census_nqpint_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_loop #1: sp_get_i64 r175(1), r30(82), liti16(24)
+census_nqpint_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_nqpint_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_hide #1: (none)
+census_failed3_is_type #1: (none)
+census_failed3_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type failed3
+census_failed3_unbox_i #1: unbox_i r2(1), r1(2) # not rewritten, type failed3
+census_failed3_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type failed3
+census_failed3_decont_u #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type failed3
+census_failed3_unbox_u #1: unbox_u r2(1), r3(2) # not rewritten, type failed3
+census_failed3_decont_i #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type failed3
+census_failed3_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_failed3_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type failed3
+census_failed3_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type failed3
+census_failed3_loop #1: unbox_i r47(1), r13(4) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: unbox_u r51(1), r13(4) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: decont_i r56(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: decont_u r61(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: unbox_i r66(1), r14(4) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: unbox_u r69(1), r14(4) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: decont_i r74(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: decont_u r79(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type failed3
+census_failed3_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type failed3
+census_failed3_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: unbox_i r168(1), r33(6) # not rewritten, type failed3
+census_failed3_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed3_loop #1: unbox_i r175(1), r30(82) # not rewritten, type failed3
+census_failed3_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_failed3_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_hide #1: (none)
+census_failed0_is_type #1: (none)
+census_failed0_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type failed0
+census_failed0_unbox_i #1: unbox_i r2(1), r1(2) # not rewritten, type failed0
+census_failed0_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type failed0
+census_failed0_decont_u #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type failed0
+census_failed0_unbox_u #1: unbox_u r2(1), r3(2) # not rewritten, type failed0
+census_failed0_decont_i #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type failed0
+census_failed0_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_failed0_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type failed0
+census_failed0_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type failed0
+census_failed0_loop #1: unbox_i r47(1), r13(4) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: unbox_u r51(1), r13(4) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: decont_i r56(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: decont_u r61(1), r13(4) # JIT: not devirtualized (null container spec) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: unbox_i r66(1), r14(4) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: unbox_u r69(1), r14(4) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: decont_i r74(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: decont_u r79(1), r14(4) # JIT: not devirtualized (null container spec) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type failed0
+census_failed0_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type failed0
+census_failed0_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: unbox_i r168(1), r33(6) # not rewritten, type failed0
+census_failed0_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_failed0_loop #1: unbox_i r175(1), r30(82) # not rewritten, type failed0
+census_failed0_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_failed0_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_hide #1: (none)
+census_bootint_cached_is_type #1: (none)
+census_bootint_cached_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt
+census_bootint_cached_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a BOOTInt
+census_bootint_cached_box_u #1: sp_fastbox_u_ic r4(2), liti16(32), sslot(0), liti16(24), r2(1), liti16(0) # box_u into a BOOTInt
+census_bootint_cached_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a BOOTInt
+census_bootint_cached_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a BOOTInt
+census_bootint_cached_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a BOOTInt
+census_bootint_cached_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_bootint_cached_loop #1: sp_fastbox_i_ic r30(129), liti16(32), sslot(3), liti16(24), r12(3), liti16(0)
+census_bootint_cached_loop #1: sp_fastbox_u_ic r30(130), liti16(32), sslot(5), liti16(24), r12(3), liti16(0)
+census_bootint_cached_loop #1: sp_get_i64 r47(1), r13(4), liti16(24)
+census_bootint_cached_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: sp_get_u64 r51(1), r13(4), liti16(24)
+census_bootint_cached_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: sp_get_i64 r56(1), r13(4), liti16(24)
+census_bootint_cached_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: sp_get_u64 r61(1), r13(4), liti16(24)
+census_bootint_cached_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: sp_get_i64 r66(1), r14(4), liti16(24)
+census_bootint_cached_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: sp_get_u64 r69(1), r14(4), liti16(24)
+census_bootint_cached_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: sp_get_i64 r74(1), r14(4), liti16(24)
+census_bootint_cached_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: sp_get_u64 r79(1), r14(4), liti16(24)
+census_bootint_cached_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: sp_fastbox_i_ic r30(139), liti16(32), sslot(14), liti16(24), r23(3), liti16(0)
+census_bootint_cached_loop #1: sp_fastbox_i_ic r30(140), liti16(32), sslot(15), liti16(24), r23(3), liti16(0)
+census_bootint_cached_loop #1: sp_fastbox_u_ic r30(141), liti16(32), sslot(16), liti16(24), r23(3), liti16(0)
+census_bootint_cached_loop #1: sp_fastbox_u_ic r30(142), liti16(32), sslot(17), liti16(24), r23(3), liti16(0)
+census_bootint_cached_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: sp_get_i64 r168(1), r33(6), liti16(24)
+census_bootint_cached_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_bootint_cached_loop #1: sp_get_i64 r175(1), r30(82), liti16(24)
+census_bootint_cached_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_bootint_cached_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_hide #1: (none)
+census_nqpint_cached_is_type #1: (none)
+census_nqpint_cached_box_i #1: sp_fastbox_i r2(2), liti16(32), sslot(0), liti16(24), r1(1) # box_i into a int
+census_nqpint_cached_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a int
+census_nqpint_cached_box_u #1: sp_fastbox_u r4(2), liti16(32), sslot(0), liti16(24), r2(1) # box_u into a int
+census_nqpint_cached_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a int
+census_nqpint_cached_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a int
+census_nqpint_cached_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a int
+census_nqpint_cached_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_nqpint_cached_loop #1: sp_fastbox_i r30(129), liti16(32), sslot(4), liti16(24), r12(3)
+census_nqpint_cached_loop #1: sp_fastbox_u r30(130), liti16(32), sslot(6), liti16(24), r12(3)
+census_nqpint_cached_loop #1: sp_get_i64 r47(1), r13(4), liti16(24)
+census_nqpint_cached_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: sp_get_u64 r51(1), r13(4), liti16(24)
+census_nqpint_cached_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: sp_get_i64 r56(1), r13(4), liti16(24)
+census_nqpint_cached_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: sp_get_u64 r61(1), r13(4), liti16(24)
+census_nqpint_cached_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: sp_get_i64 r66(1), r14(4), liti16(24)
+census_nqpint_cached_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: sp_get_u64 r69(1), r14(4), liti16(24)
+census_nqpint_cached_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: sp_get_i64 r74(1), r14(4), liti16(24)
+census_nqpint_cached_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: sp_get_u64 r79(1), r14(4), liti16(24)
+census_nqpint_cached_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: sp_fastbox_i r30(139), liti16(32), sslot(15), liti16(24), r23(3)
+census_nqpint_cached_loop #1: sp_fastbox_i r30(140), liti16(32), sslot(16), liti16(24), r23(3)
+census_nqpint_cached_loop #1: sp_fastbox_u r30(141), liti16(32), sslot(17), liti16(24), r23(3)
+census_nqpint_cached_loop #1: sp_fastbox_u r30(142), liti16(32), sslot(18), liti16(24), r23(3)
+census_nqpint_cached_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: sp_get_i64 r168(1), r33(6), liti16(24)
+census_nqpint_cached_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_nqpint_cached_loop #1: sp_get_i64 r175(1), r30(82), liti16(24)
+census_nqpint_cached_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_nqpint_cached_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_hide #1: (none)
+census_own64_cached_is_type #1: (none)
+census_own64_cached_box_i #1: sp_fastbox_i r2(2), liti16(32), sslot(0), liti16(24), r1(1) # box_i into a i64
+census_own64_cached_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a i64
+census_own64_cached_box_u #1: sp_fastbox_u r4(2), liti16(32), sslot(0), liti16(24), r2(1) # box_u into a i64
+census_own64_cached_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a i64
+census_own64_cached_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a i64
+census_own64_cached_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a i64
+census_own64_cached_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_own64_cached_loop #1: sp_fastbox_i r30(129), liti16(32), sslot(4), liti16(24), r12(3)
+census_own64_cached_loop #1: sp_fastbox_u r30(130), liti16(32), sslot(6), liti16(24), r12(3)
+census_own64_cached_loop #1: sp_get_i64 r47(1), r13(4), liti16(24)
+census_own64_cached_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: sp_get_u64 r51(1), r13(4), liti16(24)
+census_own64_cached_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: sp_get_i64 r56(1), r13(4), liti16(24)
+census_own64_cached_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: sp_get_u64 r61(1), r13(4), liti16(24)
+census_own64_cached_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: sp_get_i64 r66(1), r14(4), liti16(24)
+census_own64_cached_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: sp_get_u64 r69(1), r14(4), liti16(24)
+census_own64_cached_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: sp_get_i64 r74(1), r14(4), liti16(24)
+census_own64_cached_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: sp_get_u64 r79(1), r14(4), liti16(24)
+census_own64_cached_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: sp_fastbox_i r30(139), liti16(32), sslot(15), liti16(24), r23(3)
+census_own64_cached_loop #1: sp_fastbox_i r30(140), liti16(32), sslot(16), liti16(24), r23(3)
+census_own64_cached_loop #1: sp_fastbox_u r30(141), liti16(32), sslot(17), liti16(24), r23(3)
+census_own64_cached_loop #1: sp_fastbox_u r30(142), liti16(32), sslot(18), liti16(24), r23(3)
+census_own64_cached_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: sp_get_i64 r168(1), r33(6), liti16(24)
+census_own64_cached_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_cached_loop #1: sp_get_i64 r175(1), r30(82), liti16(24)
+census_own64_cached_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_own64_cached_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_hide #1: (none)
+census_finalized64_is_type #1: (none)
+census_finalized64_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type finalized64
+census_finalized64_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a finalized64
+census_finalized64_box_u #1: box_u r4(2), r2(1), r0(2) # not rewritten, type finalized64
+census_finalized64_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a finalized64
+census_finalized64_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a finalized64
+census_finalized64_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a finalized64
+census_finalized64_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_finalized64_loop #1: box_i r30(129), r12(3), r0(5) # not rewritten, type finalized64
+census_finalized64_loop #1: box_u r30(130), r12(3), r0(5) # not rewritten, type finalized64
+census_finalized64_loop #1: sp_get_i64 r47(1), r13(4), liti16(24)
+census_finalized64_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: sp_get_u64 r51(1), r13(4), liti16(24)
+census_finalized64_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: sp_get_i64 r56(1), r13(4), liti16(24)
+census_finalized64_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: sp_get_u64 r61(1), r13(4), liti16(24)
+census_finalized64_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: sp_get_i64 r66(1), r14(4), liti16(24)
+census_finalized64_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: sp_get_u64 r69(1), r14(4), liti16(24)
+census_finalized64_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: sp_get_i64 r74(1), r14(4), liti16(24)
+census_finalized64_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: sp_get_u64 r79(1), r14(4), liti16(24)
+census_finalized64_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: box_i r30(139), r23(3), r0(5) # not rewritten, type finalized64
+census_finalized64_loop #1: box_i r30(140), r23(3), r0(5) # not rewritten, type finalized64
+census_finalized64_loop #1: box_u r30(141), r23(3), r0(5) # not rewritten, type finalized64
+census_finalized64_loop #1: box_u r30(142), r23(3), r0(5) # not rewritten, type finalized64
+census_finalized64_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: sp_get_i64 r168(1), r33(6), liti16(24)
+census_finalized64_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_finalized64_loop #1: sp_get_i64 r175(1), r30(82), liti16(24)
+census_finalized64_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_finalized64_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i8_getattr_u #1: getattr_u r3(1), r0(2), r4(2), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_u of '$!i8' in Attributes
+census_attribute_i8_bindattr_u #1: bindattr_u r0(2), r5(2), lits($!i8), r3(1), liti16(-1) # JIT: devirtualized
+census_attribute_i8_bindattr_i #1: bindattr_i r0(2), r3(2), lits($!i8), r2(1), liti16(-1) # JIT: devirtualized
+census_attribute_i8_getattr_i #1: getattr_i r3(1), r0(2), r2(2), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in Attributes
+census_attribute_i8_loop #1: sp_get_i64 r4(1), r2(2), liti16(24) # specialized from elems on VMArray
+census_attribute_i8_loop #1: bindattr_i r21(1), r1(5), lits($!i8), r10(3), liti16(-1) # JIT: devirtualized
+census_attribute_i8_loop #1: getattr_i r28(1), r0(5), r1(5), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in Attributes
+census_attribute_i8_loop #1: box_i r17(34), r28(1), r29(0) # not rewritten, type not known
+census_attribute_i8_loop #1: sp_get_i64 r11(3), r17(8), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i8_loop #1: getattr_u r33(1), r0(5), r1(5), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_u of '$!i8' in Attributes
+census_attribute_i8_loop #1: box_i r17(35), r33(1), r29(1) # not rewritten, type not known
+census_attribute_i8_loop #1: sp_get_i64 r12(3), r17(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i8_loop #1: bindattr_u r37(1), r1(5), lits($!i8), r40(1), liti16(-1) # JIT: devirtualized
+census_attribute_i8_loop #1: getattr_i r46(1), r0(5), r1(5), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in Attributes
+census_attribute_i8_loop #1: box_i r17(36), r46(1), r29(2) # not rewritten, type not known
+census_attribute_i8_loop #1: sp_get_i64 r13(3), r17(18), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i8_loop #1: getattr_u r50(1), r0(5), r1(5), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_u of '$!i8' in Attributes
+census_attribute_i8_loop #1: box_i r17(37), r50(1), r29(3) # not rewritten, type not known
+census_attribute_i8_loop #1: sp_get_i64 r14(3), r17(22), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u8_getattr_u #1: getattr_u r3(1), r0(2), r4(2), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!u8' in Attributes
+census_attribute_u8_bindattr_u #1: bindattr_u r0(2), r5(2), lits($!u8), r3(1), liti16(-1) # JIT: devirtualized
+census_attribute_u8_bindattr_i #1: bindattr_i r0(2), r3(2), lits($!u8), r2(1), liti16(-1) # JIT: devirtualized
+census_attribute_u8_getattr_i #1: getattr_i r3(1), r0(2), r2(2), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_i of '$!u8' in Attributes
+census_attribute_u8_loop #1: sp_get_i64 r4(1), r2(2), liti16(24) # specialized from elems on VMArray
+census_attribute_u8_loop #1: bindattr_i r21(1), r1(5), lits($!u8), r10(3), liti16(-1) # JIT: devirtualized
+census_attribute_u8_loop #1: getattr_i r28(1), r0(5), r1(5), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_i of '$!u8' in Attributes
+census_attribute_u8_loop #1: box_i r17(34), r28(1), r29(0) # not rewritten, type not known
+census_attribute_u8_loop #1: sp_get_i64 r11(3), r17(8), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u8_loop #1: getattr_u r33(1), r0(5), r1(5), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!u8' in Attributes
+census_attribute_u8_loop #1: box_i r17(35), r33(1), r29(1) # not rewritten, type not known
+census_attribute_u8_loop #1: sp_get_i64 r12(3), r17(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u8_loop #1: bindattr_u r37(1), r1(5), lits($!u8), r40(1), liti16(-1) # JIT: devirtualized
+census_attribute_u8_loop #1: getattr_i r46(1), r0(5), r1(5), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_i of '$!u8' in Attributes
+census_attribute_u8_loop #1: box_i r17(36), r46(1), r29(2) # not rewritten, type not known
+census_attribute_u8_loop #1: sp_get_i64 r13(3), r17(18), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u8_loop #1: getattr_u r50(1), r0(5), r1(5), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!u8' in Attributes
+census_attribute_u8_loop #1: box_i r17(37), r50(1), r29(3) # not rewritten, type not known
+census_attribute_u8_loop #1: sp_get_i64 r14(3), r17(22), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i16_getattr_u #1: getattr_u r3(1), r0(2), r4(2), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_u of '$!i16' in Attributes
+census_attribute_i16_bindattr_u #1: bindattr_u r0(2), r5(2), lits($!i16), r3(1), liti16(-1) # JIT: devirtualized
+census_attribute_i16_bindattr_i #1: bindattr_i r0(2), r3(2), lits($!i16), r2(1), liti16(-1) # JIT: devirtualized
+census_attribute_i16_getattr_i #1: getattr_i r3(1), r0(2), r2(2), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_i of '$!i16' in Attributes
+census_attribute_i16_loop #1: sp_get_i64 r4(1), r2(2), liti16(24) # specialized from elems on VMArray
+census_attribute_i16_loop #1: bindattr_i r21(1), r1(5), lits($!i16), r10(3), liti16(-1) # JIT: devirtualized
+census_attribute_i16_loop #1: getattr_i r28(1), r0(5), r1(5), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_i of '$!i16' in Attributes
+census_attribute_i16_loop #1: box_i r17(34), r28(1), r29(0) # not rewritten, type not known
+census_attribute_i16_loop #1: sp_get_i64 r11(3), r17(8), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i16_loop #1: getattr_u r33(1), r0(5), r1(5), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_u of '$!i16' in Attributes
+census_attribute_i16_loop #1: box_i r17(35), r33(1), r29(1) # not rewritten, type not known
+census_attribute_i16_loop #1: sp_get_i64 r12(3), r17(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i16_loop #1: bindattr_u r37(1), r1(5), lits($!i16), r40(1), liti16(-1) # JIT: devirtualized
+census_attribute_i16_loop #1: getattr_i r46(1), r0(5), r1(5), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_i of '$!i16' in Attributes
+census_attribute_i16_loop #1: box_i r17(36), r46(1), r29(2) # not rewritten, type not known
+census_attribute_i16_loop #1: sp_get_i64 r13(3), r17(18), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i16_loop #1: getattr_u r50(1), r0(5), r1(5), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_u of '$!i16' in Attributes
+census_attribute_i16_loop #1: box_i r17(37), r50(1), r29(3) # not rewritten, type not known
+census_attribute_i16_loop #1: sp_get_i64 r14(3), r17(22), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u16_getattr_u #1: getattr_u r3(1), r0(2), r4(2), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in Attributes
+census_attribute_u16_bindattr_u #1: bindattr_u r0(2), r5(2), lits($!u16), r3(1), liti16(-1) # JIT: devirtualized
+census_attribute_u16_bindattr_i #1: bindattr_i r0(2), r3(2), lits($!u16), r2(1), liti16(-1) # JIT: devirtualized
+census_attribute_u16_getattr_i #1: getattr_i r3(1), r0(2), r2(2), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_i of '$!u16' in Attributes
+census_attribute_u16_loop #1: sp_get_i64 r4(1), r2(2), liti16(24) # specialized from elems on VMArray
+census_attribute_u16_loop #1: bindattr_i r21(1), r1(5), lits($!u16), r10(3), liti16(-1) # JIT: devirtualized
+census_attribute_u16_loop #1: getattr_i r28(1), r0(5), r1(5), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_i of '$!u16' in Attributes
+census_attribute_u16_loop #1: box_i r17(34), r28(1), r29(0) # not rewritten, type not known
+census_attribute_u16_loop #1: sp_get_i64 r11(3), r17(8), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u16_loop #1: getattr_u r33(1), r0(5), r1(5), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in Attributes
+census_attribute_u16_loop #1: box_i r17(35), r33(1), r29(1) # not rewritten, type not known
+census_attribute_u16_loop #1: sp_get_i64 r12(3), r17(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u16_loop #1: bindattr_u r37(1), r1(5), lits($!u16), r40(1), liti16(-1) # JIT: devirtualized
+census_attribute_u16_loop #1: getattr_i r46(1), r0(5), r1(5), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_i of '$!u16' in Attributes
+census_attribute_u16_loop #1: box_i r17(36), r46(1), r29(2) # not rewritten, type not known
+census_attribute_u16_loop #1: sp_get_i64 r13(3), r17(18), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u16_loop #1: getattr_u r50(1), r0(5), r1(5), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in Attributes
+census_attribute_u16_loop #1: box_i r17(37), r50(1), r29(3) # not rewritten, type not known
+census_attribute_u16_loop #1: sp_get_i64 r14(3), r17(22), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i32_getattr_u #1: sp_p6oget_u32 r3(1), r0(2), liti16(24) # getattr_u of '$!i32' in Attributes
+census_attribute_i32_bindattr_u #1: bindattr_u r0(2), r5(2), lits($!i32), r3(1), liti16(-1) # JIT: devirtualized
+census_attribute_i32_bindattr_i #1: sp_p6obind_i32 r0(2), liti16(24), r2(1) # bindattr_i of '$!i32' in Attributes
+census_attribute_i32_getattr_i #1: sp_p6oget_i32 r3(1), r0(2), liti16(24) # getattr_i of '$!i32' in Attributes
+census_attribute_i32_loop #1: sp_get_i64 r4(1), r2(2), liti16(24) # specialized from elems on VMArray
+census_attribute_i32_loop #1: sp_p6obind_i32 r21(1), liti16(24), r10(3)
+census_attribute_i32_loop #1: sp_p6oget_i32 r28(1), r0(5), liti16(24)
+census_attribute_i32_loop #1: box_i r17(34), r28(1), r29(0) # not rewritten, type not known
+census_attribute_i32_loop #1: sp_get_i64 r11(3), r17(8), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i32_loop #1: sp_p6oget_u32 r33(1), r0(5), liti16(24)
+census_attribute_i32_loop #1: box_i r17(35), r33(1), r29(1) # not rewritten, type not known
+census_attribute_i32_loop #1: sp_get_i64 r12(3), r17(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i32_loop #1: bindattr_u r37(1), r42(1), lits($!i32), r40(1), liti16(-1) # JIT: devirtualized
+census_attribute_i32_loop #1: sp_p6oget_i32 r46(1), r0(5), liti16(24)
+census_attribute_i32_loop #1: box_i r17(36), r46(1), r29(2) # not rewritten, type not known
+census_attribute_i32_loop #1: sp_get_i64 r13(3), r17(18), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i32_loop #1: sp_p6oget_u32 r50(1), r0(5), liti16(24)
+census_attribute_i32_loop #1: box_i r17(37), r50(1), r29(3) # not rewritten, type not known
+census_attribute_i32_loop #1: sp_get_i64 r14(3), r17(22), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u32_getattr_u #1: sp_p6oget_u32 r3(1), r0(2), liti16(28) # getattr_u of '$!u32' in Attributes
+census_attribute_u32_bindattr_u #1: bindattr_u r0(2), r5(2), lits($!u32), r3(1), liti16(-1) # JIT: devirtualized
+census_attribute_u32_bindattr_i #1: sp_p6obind_i32 r0(2), liti16(28), r2(1) # bindattr_i of '$!u32' in Attributes
+census_attribute_u32_getattr_i #1: sp_p6oget_i32 r3(1), r0(2), liti16(28) # getattr_i of '$!u32' in Attributes
+census_attribute_u32_loop #1: sp_get_i64 r4(1), r2(2), liti16(24) # specialized from elems on VMArray
+census_attribute_u32_loop #1: sp_p6obind_i32 r21(1), liti16(28), r10(3)
+census_attribute_u32_loop #1: sp_p6oget_i32 r28(1), r0(5), liti16(28)
+census_attribute_u32_loop #1: box_i r17(34), r28(1), r29(0) # not rewritten, type not known
+census_attribute_u32_loop #1: sp_get_i64 r11(3), r17(8), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u32_loop #1: sp_p6oget_u32 r33(1), r0(5), liti16(28)
+census_attribute_u32_loop #1: box_i r17(35), r33(1), r29(1) # not rewritten, type not known
+census_attribute_u32_loop #1: sp_get_i64 r12(3), r17(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u32_loop #1: bindattr_u r37(1), r42(1), lits($!u32), r40(1), liti16(-1) # JIT: devirtualized
+census_attribute_u32_loop #1: sp_p6oget_i32 r46(1), r0(5), liti16(28)
+census_attribute_u32_loop #1: box_i r17(36), r46(1), r29(2) # not rewritten, type not known
+census_attribute_u32_loop #1: sp_get_i64 r13(3), r17(18), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u32_loop #1: sp_p6oget_u32 r50(1), r0(5), liti16(28)
+census_attribute_u32_loop #1: box_i r17(37), r50(1), r29(3) # not rewritten, type not known
+census_attribute_u32_loop #1: sp_get_i64 r14(3), r17(22), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i64_getattr_u #1: sp_p6oget_u r3(1), r0(2), liti16(40) # getattr_u of '$!i64' in Attributes
+census_attribute_i64_bindattr_u #1: bindattr_u r0(2), r5(2), lits($!i64), r3(1), liti16(-1) # JIT: devirtualized
+census_attribute_i64_bindattr_i #1: sp_p6obind_i r0(2), liti16(40), r2(1) # bindattr_i of '$!i64' in Attributes
+census_attribute_i64_getattr_i #1: sp_p6oget_i r3(1), r0(2), liti16(40) # getattr_i of '$!i64' in Attributes
+census_attribute_i64_loop #1: sp_get_i64 r4(1), r2(2), liti16(24) # specialized from elems on VMArray
+census_attribute_i64_loop #1: sp_p6obind_i r21(1), liti16(40), r10(3)
+census_attribute_i64_loop #1: sp_p6oget_i r28(1), r0(5), liti16(40)
+census_attribute_i64_loop #1: box_i r17(34), r28(1), r29(0) # not rewritten, type not known
+census_attribute_i64_loop #1: sp_get_i64 r11(3), r17(8), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i64_loop #1: sp_p6oget_u r33(1), r0(5), liti16(40)
+census_attribute_i64_loop #1: box_i r17(35), r33(1), r29(1) # not rewritten, type not known
+census_attribute_i64_loop #1: sp_get_i64 r12(3), r17(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i64_loop #1: bindattr_u r37(1), r42(1), lits($!i64), r40(1), liti16(-1) # JIT: devirtualized
+census_attribute_i64_loop #1: sp_p6oget_i r46(1), r0(5), liti16(40)
+census_attribute_i64_loop #1: box_i r17(36), r46(1), r29(2) # not rewritten, type not known
+census_attribute_i64_loop #1: sp_get_i64 r13(3), r17(18), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_i64_loop #1: sp_p6oget_u r50(1), r0(5), liti16(40)
+census_attribute_i64_loop #1: box_i r17(37), r50(1), r29(3) # not rewritten, type not known
+census_attribute_i64_loop #1: sp_get_i64 r14(3), r17(22), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u64_getattr_u #1: sp_p6oget_u r3(1), r0(2), liti16(48) # getattr_u of '$!u64' in Attributes
+census_attribute_u64_bindattr_u #1: bindattr_u r0(2), r5(2), lits($!u64), r3(1), liti16(-1) # JIT: devirtualized
+census_attribute_u64_bindattr_i #1: sp_p6obind_i r0(2), liti16(48), r2(1) # bindattr_i of '$!u64' in Attributes
+census_attribute_u64_getattr_i #1: sp_p6oget_i r3(1), r0(2), liti16(48) # getattr_i of '$!u64' in Attributes
+census_attribute_u64_loop #1: sp_get_i64 r4(1), r2(2), liti16(24) # specialized from elems on VMArray
+census_attribute_u64_loop #1: sp_p6obind_i r21(1), liti16(48), r10(3)
+census_attribute_u64_loop #1: sp_p6oget_i r28(1), r0(5), liti16(48)
+census_attribute_u64_loop #1: box_i r17(34), r28(1), r29(0) # not rewritten, type not known
+census_attribute_u64_loop #1: sp_get_i64 r11(3), r17(8), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u64_loop #1: sp_p6oget_u r33(1), r0(5), liti16(48)
+census_attribute_u64_loop #1: box_i r17(35), r33(1), r29(1) # not rewritten, type not known
+census_attribute_u64_loop #1: sp_get_i64 r12(3), r17(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u64_loop #1: bindattr_u r37(1), r42(1), lits($!u64), r40(1), liti16(-1) # JIT: devirtualized
+census_attribute_u64_loop #1: sp_p6oget_i r46(1), r0(5), liti16(48)
+census_attribute_u64_loop #1: box_i r17(36), r46(1), r29(2) # not rewritten, type not known
+census_attribute_u64_loop #1: sp_get_i64 r13(3), r17(18), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_attribute_u64_loop #1: sp_p6oget_u r50(1), r0(5), liti16(48)
+census_attribute_u64_loop #1: box_i r17(37), r50(1), r29(3) # not rewritten, type not known
+census_attribute_u64_loop #1: sp_get_i64 r14(3), r17(22), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation

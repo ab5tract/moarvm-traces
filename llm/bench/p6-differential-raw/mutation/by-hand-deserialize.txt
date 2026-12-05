@@ -1,0 +1,12 @@
+deserialize p6str-diff spesh run 1: exit 0, 195 lines, equal to the control, last line: done: p6str
+deserialize p6str-diff spesh run 2: exit 0, 195 lines, equal to the control, last line: done: p6str
+deserialize p6str-diff spesh run 3: exit 0, 195 lines, equal to the control, last line: done: p6str
+deserialize p6str-diff nospesh run 1: exit 0, 195 lines, equal to the control, last line: done: p6str
+deserialize p6str-diff nospesh run 2: exit 0, 195 lines, equal to the control, last line: done: p6str
+deserialize p6str-diff nospesh run 3: exit 0, 195 lines, equal to the control, last line: done: p6str
+deserialize p6-serial spesh run 1: exit 0, 36 lines, DIFFERS from the control, last line: done: 35
+deserialize p6-serial spesh run 2: exit 0, 36 lines, DIFFERS from the control, last line: done: 35
+deserialize p6-serial spesh run 3: exit 0, 36 lines, DIFFERS from the control, last line: done: 35
+deserialize p6-serial nospesh run 1: exit 0, 36 lines, DIFFERS from the control, last line: done: 35
+deserialize p6-serial nospesh run 2: exit 0, 36 lines, DIFFERS from the control, last line: done: 35
+deserialize p6-serial nospesh run 3: exit 0, 36 lines, DIFFERS from the control, last line: done: 35

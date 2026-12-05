@@ -68,11 +68,17 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB27 | in Debug two gc-test tests that spawn a thread segfault writing the C thread-local `MVM_running_threads_context` | translated `MVM_set_running_threads_context`, called at allocation_test.zig:182 and orchestrate_test.zig:192 | observed 2026-12-04, not investigated | test failure in Debug only (safe and default builds pass) | port build | port only (test binary) |
 | OB28 | P6opaque gives an integer attribute of 1, 2 or 4 bits no room, and P6int stores it as one byte: the byte is the next attribute's first byte, or the first byte after the object | P6opaque.c:compose 1021 (`cur_alloc_addr += bits / 8`); P6int.c `default:` arms 55, 65, 85 | reproduced 2026-12-04 (ob-repro/OB28-subbyte-attribute.nqp) | wrong result (attributes overlap); memory unsafety (a write of one byte past the object) | nqp (`nqp::composetype` with `bits` 1, 2 or 4); Rakudo not found to reach it | yes: shared C (P6opaque), and the Zig P6int keeps the one-byte store |
 | OB29 | the specialiser's box/unbox pair elimination replaces an unbox of a box made in the same graph by the value boxed, whatever the width of the box type | spesh/optimize.c:try_eliminate_one_box_unbox 2545-2559, callers 2573-2596 and 2651-2660 | reproduced 2026-12-04 (ob-repro/OB29-box-unbox-pair-width.nqp) | wrong result (specialised and interpreted code disagree for a box type narrower than 64 bits) | nqp; Rakudo not searched | yes: shared C |
+| OB30 | for a native int attribute P6opaque's spesh hook takes the width from the type's storage spec and P6int's functions take it from the REPR data; a compose that throws leaves the two apart, and the attribute is then read and written at one width interpreted and another specialised | P6opaque.c:spesh 1706-1707, 1733-1734, 1831-1832, 1859-1860 (`flat_ss->bits`); P6int.c set_int/get_int and the uint forms 59-97 (`repr_data->bits`); P6int.c:compose 137, 154-156, 165-166 | reproduced 2026-12-05 (ob-repro/OB30-attribute-width-spec-against-repr-data.nqp) | wrong result (specialised and interpreted code disagree) | nqp (`nqp::composetype` twice, the second rejected); Rakudo not found to reach it | yes: shared C (P6opaque), and the Zig P6int keeps the C's compose |
+| OB31 | a dispatcher that tracks a native attribute reads 64 bits at the attribute's offset whatever its width | disp/program.c 1076-1082, 3456-3462; P6opaque.h 121-130 | reproduced 2026-12-05 (ob-repro/OB31-track-attr-reads-64-bits.nqp) | wrong result (the neighbouring attributes' bytes in the value); a read past the object for a narrow last attribute | a dispatcher written to track a native attribute narrower than 64 bits; none in nqp or Rakudo does | yes: shared C |
+| OB32 | a dispatch whose outcome is an unsigned integer value ends the process: "Unknown result kind in dispatch value outcome" | disp/program.c 2985-3000 and 3137-3152 (no `MVM_reg_uint64` case; 1886 and 1906 set it) | reproduced 2026-12-05 (ob-repro/OB32-uint-value-outcome.nqp) | VM abort (`MVM_oops`) | a dispatcher that delegates to boot-value with a uint argument (a tracked attribute of an unsigned P6int type); none in nqp or Rakudo found | yes: shared C |
+| OB33 | `captureposarg_u` refuses a uint argument and accepts an int one | 6model/reprs/MVMCapture.c:MVM_capture_arg_pos_u 249-250 (`& MVM_CALLSITE_ARG_INT`) | reproduced 2026-12-05 (ob-repro/OB33-captureposarg-u-refuses-uint.nqp) | spurious throw | nqp (a dispatcher reading a uint argument) | yes: shared C |
+| OB34 | a native call reads an `unsigned long` / `unsigned long long` argument with the signed getter, so a narrow unsigned box with its top bit set is passed sign-extended; `MVMP6int_is_unsigned`'s answer changes nothing passed where long has 64 bits | core/nativecall.c:MVM_nativecall_unmarshal_ulong 386-388, _ulonglong 390-392; determine_type_from_arg 134-141 | reproduced 2026-12-05 (ob-repro/OB34-variadic-unsigned-read-signed.raku) | wrong result (255 arrives as 18446744073709551615) | Raku: a variadic native argument whose type has the P6int REPR, is unsigned and narrower than 64 bits, and is not an Int | yes: shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
 under its heading (traces/llm/bench/ob-fixes.md has the details and the commits). Items 28 and 29 were added on
-2026-12-04 by the P6 family campaign (Task 2, traces/llm/bench/p6-differences.md section 4).
+2026-12-04 by the P6 family campaign (Task 2, traces/llm/bench/p6-differences.md section 4), items 30 to 34
+on 2026-12-05 by the fix round of that task (the same section).
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -1370,6 +1376,234 @@ array slot first (`hide`), and the loops call one small routine per operation (t
 **Fix sketch.** Eliminate the pair only when the facts of the box's type operand show a type that stores
 the full value (P6int at 64 bits, P6num at 64 bits, P6str; a P6opaque box of such a type); or replace the
 unbox by the matching truncation or extension instead of a plain `set`.
+
+## OB30. P6opaque's spesh hook and P6int disagree about an attribute's width after a failed compose (added 2026-12-05)
+
+**Where found.** P6 family campaign, review of Task 2: by reading, then run on `.superpowers/p6/p6-c-base`.
+
+**Location** [checked 2026-12-05 at 1d999d304, `sed -n 1700,1712p` and `1826,1836p src/6model/reprs/P6opaque.c`]:
+the `spesh` function of P6opaque rewrites `getattr_i`/`getattr_u` and `bindattr_i`/`bindattr_u` of a flattened
+P6int attribute by the type's storage spec:
+
+```c
+                const MVMStorageSpec *flat_ss = flat_st->REPR->get_storage_spec(tc, flat_st);
+                ...
+                if (flat_st->REPR->ID == MVM_REPR_ID_P6int &&
+                        (flat_ss->bits == 64 || flat_ss->bits == 32)) {
+```
+
+(1706-1707 and 1733-1734 for the reads, 1831-1832 and 1859-1860 for the binds: `sp_p6oget_i`/`sp_p6oget_i32`,
+`sp_p6obind_i`/`sp_p6obind_i32` and the `_u` forms). The interpreter's `bindattr_i` and `getattr_i` go
+through P6opaque's `bind_attribute`/`get_attribute` to P6int's `set_int`, `get_int`, `set_uint` and
+`get_uint`, which switch on `repr_data->bits` (P6int.c 59-97). P6int's `compose` stores `bits` in the REPR
+data (137) before it checks it (154-156) and remakes the storage spec only after the check (165-166).
+
+**What goes wrong.** A compose that throws leaves the rejected width in the REPR data and the old width in the
+storage spec (C1 of p6-differences.md). A class with an attribute of such a type lays the attribute out by the
+spec. Interpreted, a bind writes and a read reads what the REPR data says (for a width that is no case of the
+switch: one byte); specialised, both use the spec's 32 or 64 bits. The same routine therefore gives one value
+before it is specialised and another after.
+
+**Reproducer.** `traces/llm/bench/ob-repro/OB30-attribute-width-spec-against-repr-data.nqp`; outputs on
+`p6-c-base` beside it. With `MVM_SPESH_BLOCKING=1` (`.spesh.out`):
+
+```
+spec of the 32-bit type after the failed compose: bits=32; of the 64-bit type: bits=64
+spec 32, REPR data 3: bind and read 0x12345678:         first call 120, after 200000 calls 305419896
+spec 64, REPR data 3: bind and read 0x0123456789ABCDEF: first call -17, after 200000 calls 81985529216486895
+the attributes around them: before=0 between=0 after=0
+DIFFERENT
+```
+
+With `MVM_SPESH_DISABLE=1` (`.nospesh.out`) the first and the last call agree (120 and -17) and the last line
+is `same`.
+
+**Reach.** nqp code that composes a P6int type a second time with a rejected width, keeps the type and uses
+it for an attribute. Whether any Rakudo path composes a native type a second time was not searched.
+
+**Zig port.** Yes: P6opaque is shared C, and the Zig P6int keeps the C's compose (store, check, spec). The
+differential programs keep it out of their output: no class of theirs has an attribute of a type that a
+failed compose left with one width in the spec and another in the REPR data (`grep -n failed
+tools/bench/repr/p6int-diff.nqp` shows such types only as box types). `diff.sh --programs=p6` now fails when
+a program prints different lines with the two spesh settings, so a case that ran into this would be seen.
+
+**Fix sketch.** Make compose atomic (check the new values before storing them, so that the REPR data and the
+spec cannot part); or have P6opaque's hook ask the REPR data.
+
+## OB31. A dispatcher that tracks a native attribute reads 64 bits whatever the attribute's width (added 2026-12-05)
+
+**Where found.** P6 family campaign, review of Task 2 (which code reads the storage spec inside
+`MVMP6intREPRData` at P6opaque.c 2346): by reading, then run on `p6-c-base`.
+
+**Location** [checked 2026-12-05 at 1d999d304]: `MVM_disp_program_record_track_attr`, disp/program.c 1068-1082,
+asks `MVM_p6opaque_attr_offset_and_arg_type` (P6opaque.c 2334-2351) for the offset and the kind, and reads
+
+```c
+        case MVM_CALLSITE_ARG_INT:
+        case MVM_CALLSITE_ARG_UINT:
+            attr_value.i64 = MVM_p6opaque_read_int64(tc, read_from, offset);
+            break;
+        case MVM_CALLSITE_ARG_NUM:
+            attr_value.n64 = MVM_p6opaque_read_num64(tc, read_from, offset);
+```
+
+The recorded program does the same when it runs (`MVMDispOpcodeLoadAttributeInt`, `...Num`, 3456-3462).
+`MVM_p6opaque_read_int64` and `_num64` (P6opaque.h 121-130) read eight bytes at the offset.
+
+**What goes wrong.** The kind says integer or num, not how wide. For an attribute of 8, 16 or 32 bits the
+eight bytes are the attribute and what follows it in the object; for a 32-bit num attribute the float and the
+next four bytes are read as a double. For the last attribute of an object the read goes past the object.
+
+**Reproducer.** `traces/llm/bench/ob-repro/OB31-track-attr-reads-64-bits.nqp`, any spesh setting; the output
+on `p6-c-base` is beside it (`.out`, taken with `MVM_SPESH_DISABLE=1`; with `MVM_SPESH_BLOCKING=1` the same
+bytes):
+
+```
+getattr_i of $!b: 34 (0x22 is 34)
+the dispatcher while recording: primspec=1 value=-33645715804376286
+the dispatch, first call (recording) -33645715804376286, second call (the recorded program) -33645715804376286
+0xFF88776655443322 as a signed integer is -33645715804376286
+WIDER THAN THE ATTRIBUTE
+```
+
+**Reach.** Only a dispatcher that tracks a native attribute narrower than 64 bits. Every `nqp::track('attr',
+...)` in nqp's and Rakudo's sources (searched with `grep -rn "track('attr'"` over `src/` of both and
+Rakudo's `lib/`) names an object attribute (`$!value`, `$!do`, `$!descriptor`, `$!code`, `$!next`,
+`@!dispatchees`, `$!cached_all_method_table`, `$!cached_all_method_table_epoch`, `$!of`, `$!signature`,
+`$!candidate`, `$!wrappers`, `$!cstr`, `$!target`), so nothing shipped reaches it.
+
+**Zig port.** Yes: shared C. `p6int-diff.nqp` tracks only 64-bit attributes (`opaque.tracked.*`).
+
+**Fix sketch.** Have `MVM_p6opaque_attr_offset_and_arg_type` also return the width (or refuse an attribute
+that is not 64 bits wide), and read through the flattened REPR's getter.
+
+## OB32. A dispatch whose outcome is an unsigned integer value ends the process (added 2026-12-05)
+
+**Where found.** P6 family campaign, fix round of Task 2: the first draft of `opaque.tracked.u64` in
+`p6int-diff.nqp` delegated to `boot-value` with a tracked attribute of an unsigned type and the VM stopped.
+Run on `p6-c-base`.
+
+**Location** [checked 2026-12-05 at 1d999d304, `sed -n 2975,3000p` and `3126,3152p src/disp/program.c`]: both
+switches over `record->outcome.result_kind` for `MVM_DISP_OUTCOME_VALUE` (2985-3000 in `process_recording`,
+3137-3152 where the outcome is delivered) have the cases `MVM_reg_obj`, `MVM_reg_int64`, `MVM_reg_num64` and
+`MVM_reg_str` and
+
+```c
+                default:
+                    MVM_oops(tc, "Unknown result kind in dispatch value outcome");
+```
+
+while `MVM_disp_program_record_result_constant` and `..._result_tracked_value` set `MVM_reg_uint64` for a
+uint argument (1886, 1906).
+
+**What goes wrong.** `MVM_oops` prints the message with a backtrace and exits with status 1. A value outcome
+of kind uint is recorded and then cannot be delivered.
+
+**Reproducer.** `traces/llm/bench/ob-repro/OB32-uint-value-outcome.nqp`, any spesh setting; output on
+`p6-c-base` beside it (`.out`: stdout, the exit status, and the first three lines of stderr):
+
+```
+before the dispatch
+the tracked attribute in the capture: primspec=10 (10 is uint)
+exit status 1
+MoarVM oops: Unknown result kind in dispatch value outcome
+```
+
+**Reach.** A dispatcher whose capture holds a uint argument and that delegates to `boot-value` (or
+`boot-constant`) with it first. A tracked attribute of an unsigned P6int type gives one. `nqp::dispatch(
+'boot-value', $uint_variable)` from nqp does not (it returned 5 when tried: the argument does not arrive with
+the uint kind). No such dispatcher was found in nqp or Rakudo; not searched beyond the `track('attr'` list of
+OB31.
+
+**Zig port.** Yes: shared C. `p6int-diff.nqp` gives the tracked unsigned attribute to a routine
+(`boot-code-constant`) instead, which works.
+
+**Fix sketch.** Add the uint case to both switches (a result op and `MVM_args_set_dispatch_result_uint`).
+
+## OB33. `captureposarg_u` refuses a uint argument (added 2026-12-05)
+
+**Where found.** With OB32, in the same draft. Run on `p6-c-base`.
+
+**Location** [checked 2026-12-05 at 1d999d304, `sed -n 234,252p src/6model/reprs/MVMCapture.c`]:
+
+```c
+MVMuint64 MVM_capture_arg_pos_u(MVMThreadContext *tc, MVMObject *capture_obj, MVMuint32 idx) {
+    ...
+    if (!(capture->body.callsite->arg_flags[idx] & MVM_CALLSITE_ARG_INT))
+        MVM_exception_throw_adhoc(tc, "Capture argument is not an integer argument for captureposarg_u");
+```
+
+`MVM_CALLSITE_ARG_INT` is 2 and `MVM_CALLSITE_ARG_UINT` is 128 (core/callsite.h 9, 27).
+`MVM_capture_arg_pos_i` (239) tests `& (MVM_CALLSITE_ARG_INT | MVM_CALLSITE_ARG_UINT)`.
+
+**What goes wrong.** The op that reads an unsigned argument throws for an unsigned argument and returns the
+value of a signed one.
+
+**Reproducer.** `traces/llm/bench/ob-repro/OB33-captureposarg-u-refuses-uint.nqp`, any spesh setting; output
+on `p6-c-base` beside it:
+
+```
+an unsigned attribute (uint argument): primspec=10, captureposarg_u throws "Capture argument is not an integer argument for captureposarg_u", captureposarg_i gives 5
+a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+```
+
+**Reach.** nqp code that reads a uint argument of a capture with `captureposarg_u`. Not searched in Rakudo.
+
+**Zig port.** Yes: shared C. `p6int-diff.nqp` reads the tracked attributes with `captureposarg_i`.
+
+**Fix sketch.** Test `& (MVM_CALLSITE_ARG_INT | MVM_CALLSITE_ARG_UINT)` as the signed form does (or
+`MVM_CALLSITE_ARG_UINT` alone, if the two ops are meant to be exclusive).
+
+## OB34. A native call reads an unsigned long argument with the signed getter (added 2026-12-05)
+
+**Where found.** P6 family campaign, fix round of Task 2, looking for a call that reaches
+`MVMP6int_is_unsigned`. Run on `p6-c-base`.
+
+**Location** [checked 2026-12-05 at 1d999d304, `sed -n 380,392p src/core/nativecall.c`]:
+
+```c
+unsigned long MVM_nativecall_unmarshal_ulong(MVMThreadContext *tc, MVMObject *value) {
+    return (unsigned long)MVM_repr_get_int(tc, value);
+}
+unsigned long long MVM_nativecall_unmarshal_ulonglong(MVMThreadContext *tc, MVMObject *value) {
+    return (unsigned long long)MVM_repr_get_int(tc, value);
+}
+```
+
+(`_uchar`, `_ushort` and `_uint` above them have the same shape; their cast to the narrower C type cuts the
+sign extension off again when the box is as wide as the C type.) `determine_type_from_arg` (122-141) gives a
+variadic argument of the P6int REPR the type `MVM_NATIVECALL_ARG_ULONG` when `MVMP6int_is_unsigned` says so and
+`MVM_NATIVECALL_ARG_LONG` otherwise; both are then pushed with `dcArgLong` (nativecall_dyncall.c 957-958,
+1042-1043).
+
+**What goes wrong.** `MVM_repr_get_int` of a box of an unsigned type narrower than 64 bits sign-extends (D2 of
+p6-differences.md), so a uint8 box holding 255 is passed as 0xFFFFFFFFFFFFFFFF. And since a long and an
+unsigned long are read by the same getter and passed by the same call, the answer of `MVMP6int_is_unsigned`
+has no effect on what is passed on a platform whose long has 64 bits.
+
+**Reproducer.** `traces/llm/bench/ob-repro/OB34-variadic-unsigned-read-signed.raku`; output on `p6-c-base`
+beside it (the same with both spesh settings):
+
+```
+the unsigned box: istype Int 0, unbox_u 255, unbox_i -1
+snprintf("%lu", <uint8 box of 255>): 18446744073709551615
+snprintf("%ld", <uint8 box of 255>): -1
+snprintf("%ld", <int8 box of 0xFF>): -1
+snprintf("%lu", <uint8 variable 255>): 255
+```
+
+That the boxes arrive in `determine_type_from_arg` as objects was checked under gdb
+(`p6-differential-raw/native-variadic/`: a breakpoint on the function prints the argument's callsite flag,
+1 = object, for each variadic argument).
+
+**Reach.** A variadic argument of a native call whose type has the P6int REPR, is unsigned and narrower than
+64 bits and is not an `Int` (Rakudo's NativeCall dispatcher unboxes an `Int`, which every native integer type
+of the core is: `lib/NativeCall/Dispatcher.rakumod`, the `$variadic` branch). So: a user-declared `native`
+type. Small.
+
+**Zig port.** Yes: shared C. `p6-diff.raku` drives the call (`native.variadic.*`) and prints what arrives.
+
+**Fix sketch.** `MVM_repr_get_uint` in the five unsigned unmarshal functions.
 
 ## Not verified in this pass
 

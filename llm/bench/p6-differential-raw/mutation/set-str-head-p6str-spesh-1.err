@@ -1,0 +1,2 @@
+timeout: the monitored command dumped core
+tools/bench/repr/diff.sh: line 269: 2686690 Segmentation fault         env $scrub LD_LIBRARY_PATH="$re_prefix/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" RAKUDO_NO_PRECOMPILATION=1 "$spesh_env" ${spesh_log_file:+MVM_SPESH_LOG=$spesh_log_file} systemd-run --user --scope -q -p MemoryMax=8G timeout 900 "$@"

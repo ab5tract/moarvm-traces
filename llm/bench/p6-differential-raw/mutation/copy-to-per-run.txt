@@ -1,0 +1,6 @@
+copy-to head p6str spesh run 1: 4 lines differ from the base's first run; first: gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=
+copy-to head p6str spesh run 2: 4 lines differ from the base's first run; first: gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=
+copy-to head p6str spesh run 3: 4 lines differ from the base's first run; first: gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=
+copy-to head p6str nospesh run 1: 4 lines differ from the base's first run; first: gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=
+copy-to head p6str nospesh run 2: 4 lines differ from the base's first run; first: gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=
+copy-to head p6str nospesh run 3: 4 lines differ from the base's first run; first: gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=

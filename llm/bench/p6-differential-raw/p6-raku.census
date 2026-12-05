@@ -1,0 +1,490 @@
+hex_of_num@43 #1: sp_p6oget_bi r13(1), r26(1), liti16(8)
+hex_of_num@43 #1: sp_p6oget_bi r22(1), r15(1), liti16(8)
+hex_of_num@43 #1: sp_p6oget_bi r32(1), r46(1), liti16(8)
+hex_of_num@43 #1: sp_p6oget_bi r37(1), r2(3), liti16(8)
+hex_of_num@43 #1: box_u r30(1), r38(2), r39(1) # not rewritten, type Int
+hex_of_num@43 #1: sp_p6oget_s r68(2), r61(1), liti16(8)
+hex_of_num@43 #1: sp_fastcreate r65(4), liti16(56), sslot(42)
+hex_of_num@43 #1: sp_fastcreate r77(1), liti16(32), sslot(54)
+hex_of_num@43 #1: sp_bind_s_nowb r77(1), liti16(24), r68(2)
+hex_of_num@43 #1: sp_fastbox_i_ic r81(1), liti16(32), sslot(55), liti16(24), r80(1), liti16(0)
+hex_of_num@43 #1: unbox_s r68(3), r84(9) # not rewritten, type not known
+hex_of_num@43 #1: sp_fastcreate r65(5), liti16(40), sslot(57)
+hex_of_num@43 #1: sp_bind_s_nowb r65(5), liti16(32), r68(4)
+<block>@33 #1: sp_p6oget_o r20(2), r4(4), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@33 #1: sp_p6oget_o r20(4), r9(3), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@33 #1: sp_p6oget_o r20(7), r17(7), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@33 #1: sp_bind_o r27(2), liti16(40), r15(19) # bindattr_o of '$!value' in Scalar
+t@28 #1: sp_p6oget_o r19(1), r4(3), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+t@28 #1: sp_p6oget_o r19(3), r4(4), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+t@28 #1: sp_get_o r5(4), r4(6), liti16(40)
+t@28 #1: sp_p6oget_s r36(1), r31(1), liti16(8)
+t@28 #1: sp_p6oget_s r37(1), r32(1), liti16(8)
+t@28 #1: sp_get_o r11(4), r12(4), liti16(40)
+t@28 #1: sp_p6oget_s r52(1), r47(1), liti16(8)
+t@28 #1: sp_fastcreate r54(1), liti16(40), sslot(39)
+t@28 #1: sp_bind_s_nowb r54(1), liti16(32), r52(2)
+show_str@51 #1: sp_fastcreate r3(5), liti16(48), sslot(4) # sp_fastcreate of a Scalar
+show_str@51 #1: sp_bind_o r3(5), liti16(40), r12(2) # bindattr_o of '$!value' in Scalar
+show_str@51 #1: sp_get_o r3(11), r2(2), liti16(40)
+show_str@51 #1: sp_p6oget_o r13(0), r2(2), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+show_str@51 #1: sp_p6oget_s r4(2), r3(8), liti16(8) # unbox_s a Str
+show_str@51 #1: sp_get_o r6(14), r0(2), liti16(40)
+show_str@51 #1: sp_p6oget_o r13(3), r0(2), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+show_str@51 #1: sp_get_o r10(2), r0(2), liti16(40)
+value_name@115 #1: sp_fastcreate r39(7), liti16(48), sslot(23) # sp_fastcreate of a Scalar
+value_name@115 #1: sp_bind_o r39(7), liti16(40), r7(2) # bindattr_o of '$!value' in Scalar
+value_name@115 #1: sp_p6oget_s r37(1), r32(2), liti16(8) # unbox_s a Str
+value_name@115 #1: sp_get_o r36(8), r33(2), liti16(40)
+value_name@115 #1: sp_p6oget_o r44(0), r33(2), liti16(16) # emitted from dispatch program attribute load op
+value_name@115 #1: sp_fastcreate r40(2), liti16(40), sslot(33) # box_s into a Str
+value_name@115 #1: sp_bind_s_nowb r40(2), liti16(32), r38(3)
+show@104 #1: decont_i r37(0), r33(2) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+show@104 #1: sp_fastbox_bi_ic r32(4), liti16(40), sslot(246), liti16(32), r37(0), liti16(1) # box_i into a Int
+show@104 #1: decont_i r51(1), r33(2) # JIT: double-devirtualized # not rewritten, type IntAttrRef
+show@104 #1: sp_fastbox_bi_ic r47(1), liti16(40), sslot(25), liti16(32), r51(1), liti16(1)
+show@104 #1: sp_p6oget_s r72(1), r67(1), liti16(8)
+show@104 #1: sp_p6oget_s r86(1), r81(1), liti16(8)
+show@104 #1: decont_u r92(0), r29(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r33(9), r92(0), r38(4) # not rewritten, type Int
+show@104 #1: decont_u r105(1), r29(4) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+show@104 #1: box_u r101(1), r105(1), r106(1) # not rewritten, type Int
+show@104 #1: sp_p6oget_s r140(1), r135(1), liti16(8)
+show@104 #1: decont_u r92(1), r27(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r29(17), r92(1), r38(8) # not rewritten, type Int
+show@104 #1: decont_u r158(1), r27(4) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+show@104 #1: box_u r154(1), r158(1), r159(1) # not rewritten, type Int
+show@104 #1: sp_p6oget_s r193(1), r188(1), liti16(8)
+show@104 #1: decont_u r92(2), r25(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r27(27), r92(2), r38(12) # not rewritten, type Int
+show@104 #1: decont_u r211(1), r25(4) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+show@104 #1: box_u r207(1), r211(1), r212(1) # not rewritten, type Int
+show@104 #1: sp_p6oget_s r246(1), r241(1), liti16(8)
+show@104 #1: decont_u r92(3), r23(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r25(19), r92(3), r38(16) # not rewritten, type Int
+show@104 #1: decont_u r264(1), r23(4) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+show@104 #1: box_u r260(1), r264(1), r265(1) # not rewritten, type Int
+show@104 #1: sp_p6oget_s r299(1), r294(1), liti16(8)
+show@104 #1: decont_u r92(4), r21(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r23(19), r92(4), r38(20) # not rewritten, type Int
+show@104 #1: decont_u r317(1), r21(4) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+show@104 #1: box_u r313(1), r317(1), r318(1) # not rewritten, type Int
+show@104 #1: sp_p6oget_s r352(1), r347(1), liti16(8)
+show@104 #1: decont_u r92(5), r19(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r21(19), r92(5), r38(24) # not rewritten, type Int
+show@104 #1: decont_u r370(1), r19(4) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+show@104 #1: box_u r366(1), r370(1), r371(1) # not rewritten, type Int
+show@104 #1: sp_p6oget_s r405(1), r400(1), liti16(8)
+show@104 #1: decont_u r92(6), r17(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r19(19), r92(6), r38(28) # not rewritten, type Int
+show@104 #1: decont_u r423(1), r17(4) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+show@104 #1: box_u r419(1), r423(1), r424(1) # not rewritten, type Int
+show@104 #1: sp_p6oget_s r458(1), r453(1), liti16(8)
+show@104 #1: decont_u r92(7), r15(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r17(19), r92(7), r38(32) # not rewritten, type Int
+show@104 #1: decont_u r476(1), r15(4) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+show@104 #1: box_u r472(1), r476(1), r477(1) # not rewritten, type Int
+show@104 #1: sp_p6oget_s r511(1), r506(1), liti16(8)
+show@104 #1: sp_fastcreate r513(1), liti16(40), sslot(229)
+show@104 #1: sp_bind_s_nowb r513(1), liti16(32), r511(2)
+show@104 #1: decont_u r92(8), r13(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r15(19), r92(8), r38(36) # not rewritten, type Int
+show@104 #1: decont_i r37(1), r29(9) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+show@104 #1: sp_fastbox_bi_ic r26(7), liti16(40), sslot(247), liti16(32), r37(1), liti16(1) # box_i into a Int
+show@104 #1: decont_i r37(2), r25(11) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+show@104 #1: sp_fastbox_bi_ic r29(20), liti16(40), sslot(248), liti16(32), r37(2), liti16(1) # box_i into a Int
+show@104 #1: decont_i r37(3), r23(11) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+show@104 #1: sp_fastbox_bi_ic r25(23), liti16(40), sslot(249), liti16(32), r37(3), liti16(1) # box_i into a Int
+show@104 #1: decont_i r37(4), r21(11) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+show@104 #1: sp_fastbox_bi_ic r23(23), liti16(40), sslot(250), liti16(32), r37(4), liti16(1) # box_i into a Int
+show@104 #1: decont_u r92(9), r19(11) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r21(23), r92(9), r38(56) # not rewritten, type Int
+show@104 #1: decont_u r92(10), r17(11) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r19(23), r92(10), r38(60) # not rewritten, type Int
+show@104 #1: decont_u r92(11), r15(11) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r17(23), r92(11), r38(64) # not rewritten, type Int
+show@104 #1: decont_u r92(12), r11(6) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@104 #1: box_u r15(23), r92(12), r38(68) # not rewritten, type Int
+show@104 #1: getattr_n r34(1), r0(2), r9(4), lits($!n32), liti16(-1) # JIT: devirtualized # getattr_n unsupported in CStruct Members
+show@104 #1: getattr_n r34(2), r0(2), r7(4), lits($!n64), liti16(-1) # JIT: devirtualized # getattr_n unsupported in CStruct Members
+show@104 #1: getattr_o r6(11), r0(2), r5(4), lits($!text), liti16(-1) # JIT: devirtualized # getattr_o unsupported in CStruct Members
+<block>@130 #1: sp_get_o r16(17), r5(3), liti16(40)
+<block>@130 #1: sp_fastcreate r23(4), liti16(48), sslot(11) # sp_fastcreate of a Scalar
+<block>@130 #1: sp_bind_o r23(4), liti16(40), r22(2) # bindattr_o of '$!value' in Scalar
+<block>@130 #1: sp_p6oget_o r24(0), r8(2), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@130 #1: sp_p6oget_s r32(1), r27(1), liti16(8)
+<block>@130 #1: sp_p6oget_s r33(1), r28(1), liti16(8)
+<block>@130 #1: sp_fastcreate r35(1), liti16(40), sslot(19)
+<block>@130 #1: sp_bind_s_nowb r35(1), liti16(32), r33(2)
+<block>@130 #1: sp_p6oget_s r0(3), r8(3), liti16(8) # decont_s a Str
+<block>@130 #1: sp_p6oget_o r24(4), r12(3), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@130 #1: sp_p6oget_o r24(7), r17(6), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@130 #1: sp_fastcreate r46(2), liti16(56), sslot(33) # argument spesh: slurpy positional optimized
+<block>@130 #1: sp_bind_o r56(1), liti16(32), r65(1)
+<block>@130 #1: sp_p6oget_o r24(13), r16(13), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@134 #1: decont_i r2(1), r1(2) # JIT: devirtualized # not rewritten, type Scalar
+<block>@134 #1: bindattrs_i r1(3), r3(2), r4(3), r2(1) # JIT: devirtualized
+<block>@134 #1: getattrs_i r11(1), r9(2), r10(2), r4(9) # JIT: devirtualized
+<block>@134 #1: sp_fastbox_bi_ic r26(1), liti16(40), sslot(22), liti16(32), r11(1), liti16(1)
+<block>@134 #1: sp_fastcreate r22(1), liti16(48), sslot(13)
+<block>@134 #1: sp_bind_o r22(1), liti16(40), r26(1)
+<block>@134 #1: sp_p6oget_s r20(1), r15(1), liti16(8)
+<block>@134 #1: sp_get_o r19(1), r16(1), liti16(40)
+<block>@134 #1: sp_p6oget_o r27(1), r16(1), liti16(16)
+<block>@134 #1: sp_p6oget_s r48(1), r43(1), liti16(8)
+<block>@134 #1: sp_fastcreate r50(1), liti16(40), sslot(31)
+<block>@134 #1: sp_bind_s_nowb r50(1), liti16(32), r48(2)
+<block>@134 #1: getattrs_u r12(1), r8(4), r6(4), r4(10) # JIT: devirtualized # getattrs_u unsupported in CStruct Members
+<block>@134 #1: box_u r66(1), r12(1), r67(1) # not rewritten, type Int
+<block>@134 #1: sp_fastcreate r62(1), liti16(48), sslot(37)
+<block>@134 #1: sp_bind_o r62(1), liti16(40), r66(1)
+<block>@134 #1: sp_p6oget_s r60(1), r55(1), liti16(8)
+<block>@134 #1: sp_get_o r59(1), r56(1), liti16(40)
+<block>@134 #1: sp_p6oget_o r67(2), r56(1), liti16(16)
+<block>@134 #1: sp_p6oget_s r88(1), r83(1), liti16(8)
+<block>@134 #1: sp_p6oget_s r102(1), r97(1), liti16(8)
+<block>@134 #1: sp_fastcreate r104(1), liti16(40), sslot(59)
+<block>@134 #1: sp_bind_s_nowb r104(1), liti16(32), r102(2)
+<block>@132 #1: sp_get_o r9(11), r3(3), liti16(40)
+<block>@132 #1: sp_fastcreate r4(4), liti16(48), sslot(8) # sp_fastcreate of a Scalar
+<block>@132 #1: sp_bind_o r4(4), liti16(40), r12(2) # bindattr_o of '$!value' in Scalar
+<block>@132 #1: sp_get_o r11(3), r10(2), liti16(40)
+<block>@132 #1: sp_p6oget_o r13(0), r10(2), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@132 #1: sp_p6oget_s r29(1), r24(1), liti16(8)
+<block>@132 #1: sp_p6oget_s r30(1), r25(1), liti16(8)
+<block>@132 #1: sp_p6oget_s r43(1), r38(1), liti16(8)
+<block>@132 #1: sp_p6oget_o r13(4), r7(4), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@132 #1: sp_fastcreate r89(1), liti16(48), sslot(54)
+<block>@132 #1: sp_bind_o r89(1), liti16(40), r57(1)
+<block>@132 #1: sp_p6oget_s r87(1), r82(1), liti16(8)
+<block>@132 #1: sp_get_o r86(1), r83(1), liti16(40)
+<block>@132 #1: sp_p6oget_o r94(1), r83(1), liti16(16)
+<block>@132 #1: sp_fastcreate r90(1), liti16(40), sslot(64)
+<block>@132 #1: sp_bind_s_nowb r90(1), liti16(32), r88(3)
+<block>@132 #1: sp_p6oget_s r123(1), r118(1), liti16(8)
+<block>@132 #1: sp_p6oget_s r136(1), r131(1), liti16(8)
+<block>@132 #1: sp_fastcreate r138(1), liti16(40), sslot(82)
+<block>@132 #1: sp_bind_s_nowb r138(1), liti16(32), r136(2)
+<block>@132 #1: sp_p6oget_o r13(9), r7(8), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+show@231 #1: decont_i r35(0), r31(2) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+show@231 #1: sp_fastbox_bi_ic r30(4), liti16(40), sslot(258), liti16(32), r35(0), liti16(1) # box_i into a Int
+show@231 #1: sp_p6oget_s r45(1), r40(1), liti16(8)
+show@231 #1: sp_p6oget_s r46(1), r41(1), liti16(8)
+show@231 #1: sp_p6oget_s r59(1), r54(1), liti16(8)
+show@231 #1: decont_i r35(1), r27(4) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+show@231 #1: sp_fastbox_bi_ic r31(9), liti16(40), sslot(259), liti16(32), r35(1), liti16(1) # box_i into a Int
+show@231 #1: sp_p6oget_s r74(1), r69(1), liti16(8)
+show@231 #1: sp_p6oget_s r87(1), r82(1), liti16(8)
+show@231 #1: decont_i r35(2), r25(4) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+show@231 #1: sp_fastbox_bi_ic r27(12), liti16(40), sslot(260), liti16(32), r35(2), liti16(1) # box_i into a Int
+show@231 #1: sp_p6oget_s r102(1), r97(1), liti16(8)
+show@231 #1: sp_p6oget_s r115(1), r110(1), liti16(8)
+show@231 #1: decont_i r35(3), r23(4) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+show@231 #1: sp_fastbox_bi_ic r25(12), liti16(40), sslot(261), liti16(32), r35(3), liti16(1) # box_i into a Int
+show@231 #1: sp_p6oget_s r130(1), r125(1), liti16(8)
+show@231 #1: sp_p6oget_s r143(1), r138(1), liti16(8)
+show@231 #1: decont_u r149(0), r21(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@231 #1: box_u r23(12), r149(0), r36(16) # not rewritten, type Int
+show@231 #1: sp_p6oget_s r159(1), r154(1), liti16(8)
+show@231 #1: sp_p6oget_s r172(1), r167(1), liti16(8)
+show@231 #1: decont_u r149(1), r19(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@231 #1: box_u r21(12), r149(1), r36(20) # not rewritten, type Int
+show@231 #1: sp_p6oget_s r187(1), r182(1), liti16(8)
+show@231 #1: sp_p6oget_s r200(1), r195(1), liti16(8)
+show@231 #1: decont_u r149(2), r17(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@231 #1: box_u r19(12), r149(2), r36(24) # not rewritten, type Int
+show@231 #1: sp_p6oget_s r215(1), r210(1), liti16(8)
+show@231 #1: sp_p6oget_s r228(1), r223(1), liti16(8)
+show@231 #1: decont_u r149(3), r15(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+show@231 #1: box_u r17(12), r149(3), r36(28) # not rewritten, type Int
+show@231 #1: sp_p6oget_s r243(1), r238(1), liti16(8)
+show@231 #1: sp_p6oget_s r256(1), r251(1), liti16(8)
+show@231 #1: decont_i r35(4), r13(4) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+show@231 #1: sp_fastbox_bi_ic r15(12), liti16(40), sslot(262), liti16(32), r35(4), liti16(1) # box_i into a Int
+show@231 #1: sp_p6oget_s r271(1), r266(1), liti16(8)
+show@231 #1: sp_p6oget_s r284(1), r279(1), liti16(8)
+show@231 #1: getattr_n r290(1), r0(2), r11(4), lits($!n32), liti16(3) # JIT: devirtualized
+show@231 #1: sp_p6oget_bi r303(1), r316(1), liti16(8)
+show@231 #1: sp_p6oget_bi r312(1), r305(1), liti16(8)
+show@231 #1: sp_p6oget_bi r322(1), r336(1), liti16(8)
+show@231 #1: sp_p6oget_bi r327(1), r292(1), liti16(8)
+show@231 #1: box_u r320(1), r328(2), r329(1) # not rewritten, type Int
+show@231 #1: sp_p6oget_s r358(2), r351(1), liti16(8)
+show@231 #1: sp_fastcreate r355(4), liti16(56), sslot(158)
+show@231 #1: sp_fastcreate r367(1), liti16(32), sslot(170)
+show@231 #1: sp_bind_s_nowb r367(1), liti16(24), r358(2)
+show@231 #1: sp_fastbox_i_ic r371(1), liti16(32), sslot(171), liti16(24), r370(1), liti16(0)
+show@231 #1: unbox_s r358(3), r374(9) # not rewritten, type not known
+show@231 #1: sp_fastcreate r355(5), liti16(40), sslot(173)
+show@231 #1: sp_bind_s_nowb r355(5), liti16(32), r358(4)
+show@231 #1: sp_p6oget_s r389(1), r384(1), liti16(8)
+show@231 #1: sp_p6oget_s r402(1), r397(1), liti16(8)
+show@231 #1: sp_p6oget_n r408(1), r0(2), liti16(64) # getattr_n of '$!n64' in Natives
+show@231 #1: sp_p6oget_bi r421(1), r434(1), liti16(8)
+show@231 #1: sp_p6oget_bi r430(1), r423(1), liti16(8)
+show@231 #1: sp_p6oget_bi r440(1), r454(1), liti16(8)
+show@231 #1: sp_p6oget_bi r445(1), r410(1), liti16(8)
+show@231 #1: box_u r438(1), r446(2), r447(1) # not rewritten, type Int
+show@231 #1: sp_p6oget_s r476(2), r469(1), liti16(8)
+show@231 #1: sp_fastcreate r473(4), liti16(56), sslot(228)
+show@231 #1: sp_fastcreate r485(1), liti16(32), sslot(240)
+show@231 #1: sp_bind_s_nowb r485(1), liti16(24), r476(2)
+show@231 #1: sp_fastbox_i_ic r489(1), liti16(32), sslot(241), liti16(24), r488(1), liti16(0)
+show@231 #1: unbox_s r476(3), r492(9) # not rewritten, type not known
+show@231 #1: sp_fastcreate r473(5), liti16(40), sslot(243)
+show@231 #1: sp_bind_s_nowb r473(5), liti16(32), r476(4)
+show@231 #1: sp_p6oget_s r507(1), r502(1), liti16(8)
+show@231 #1: sp_fastcreate r509(1), liti16(40), sslot(249)
+show@231 #1: sp_bind_s_nowb r509(1), liti16(32), r507(2)
+show@231 #1: sp_p6oget_s r3(37), r0(2), liti16(16) # getattr_s of '$!text' in Natives
+show@231 #1: decont_s r514(0), r11(6) # decont of StrAttrRef -> decont_s + box_s # not rewritten, type StrAttrRef
+show@231 #1: sp_fastcreate r10(8), liti16(40), sslot(263) # box_s into a Str
+show@231 #1: sp_bind_s_nowb r10(8), liti16(32), r514(0)
+show@231 #1: sp_get_o r6(9), r11(12), liti16(40)
+show@231 #1: sp_p6oget_o r36(48), r11(12), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@266 #1: decont_i r3(1), r2(2) # JIT: devirtualized # not rewritten, type Scalar
+<block>@266 #1: decont_i r3(2), r10(2) # JIT: double-devirtualized # not rewritten, type IntAttrRef
+<block>@266 #1: sp_fastbox_bi_ic r25(1), liti16(40), sslot(23), liti16(32), r3(2), liti16(1)
+<block>@266 #1: sp_fastcreate r21(1), liti16(48), sslot(14)
+<block>@266 #1: sp_bind_o r21(1), liti16(40), r25(1)
+<block>@266 #1: sp_p6oget_s r19(1), r14(1), liti16(8)
+<block>@266 #1: sp_get_o r18(1), r15(1), liti16(40)
+<block>@266 #1: sp_p6oget_o r26(1), r15(1), liti16(16)
+<block>@266 #1: sp_p6oget_s r47(1), r42(1), liti16(8)
+<block>@266 #1: sp_fastcreate r49(1), liti16(40), sslot(32)
+<block>@266 #1: sp_bind_s_nowb r49(1), liti16(32), r47(2)
+<block>@266 #1: decont_u r11(1), r9(4) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+<block>@266 #1: box_u r65(1), r11(1), r66(1) # not rewritten, type Int
+<block>@266 #1: sp_fastcreate r61(1), liti16(48), sslot(38)
+<block>@266 #1: sp_bind_o r61(1), liti16(40), r65(1)
+<block>@266 #1: sp_p6oget_s r59(1), r54(1), liti16(8)
+<block>@266 #1: sp_get_o r58(1), r55(1), liti16(40)
+<block>@266 #1: sp_p6oget_o r66(2), r55(1), liti16(16)
+<block>@266 #1: sp_p6oget_s r87(1), r82(1), liti16(8)
+<block>@266 #1: sp_p6oget_s r101(1), r96(1), liti16(8)
+<block>@266 #1: sp_fastcreate r103(1), liti16(40), sslot(60)
+<block>@266 #1: sp_bind_s_nowb r103(1), liti16(32), r101(2)
+<block>@264 #1: sp_get_o r9(11), r3(3), liti16(40)
+<block>@264 #1: sp_fastcreate r4(4), liti16(48), sslot(8) # sp_fastcreate of a Scalar
+<block>@264 #1: sp_bind_o r4(4), liti16(40), r12(2) # bindattr_o of '$!value' in Scalar
+<block>@264 #1: sp_get_o r11(3), r10(2), liti16(40)
+<block>@264 #1: sp_p6oget_o r13(0), r10(2), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@264 #1: sp_p6oget_s r29(1), r24(1), liti16(8)
+<block>@264 #1: sp_p6oget_s r30(1), r25(1), liti16(8)
+<block>@264 #1: sp_p6oget_s r43(1), r38(1), liti16(8)
+<block>@264 #1: sp_p6oget_o r13(4), r7(4), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@264 #1: sp_p6oget_s r56(1), r51(1), liti16(8)
+<block>@264 #1: sp_p6oget_s r69(1), r64(1), liti16(8)
+<block>@264 #1: sp_fastcreate r71(1), liti16(40), sslot(41)
+<block>@264 #1: sp_bind_s_nowb r71(1), liti16(32), r69(2)
+<block>@264 #1: sp_p6oget_o r13(8), r7(8), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_get_o r20(26), r8(3), liti16(40)
+<block>@257 #1: sp_fastcreate r28(4), liti16(48), sslot(17) # sp_fastcreate of a Scalar
+<block>@257 #1: sp_bind_o r28(4), liti16(40), r30(2) # bindattr_o of '$!value' in Scalar
+<block>@257 #1: sp_p6oget_o r31(0), r11(2), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_get_o r11(14), r11(3), liti16(40)
+<block>@257 #1: sp_p6oget_o r31(2), r11(4), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_p6oget_o r31(4), r12(2), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_get_o r12(14), r12(3), liti16(40)
+<block>@257 #1: sp_p6oget_o r31(6), r12(4), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_get_o r16(16), r15(2), liti16(40)
+<block>@257 #1: sp_p6oget_o r31(8), r15(2), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_p6oget_s r49(1), r44(1), liti16(8)
+<block>@257 #1: sp_p6oget_s r50(1), r45(1), liti16(8)
+<block>@257 #1: sp_fastcreate r52(1), liti16(40), sslot(33)
+<block>@257 #1: sp_bind_s_nowb r52(1), liti16(32), r50(2)
+<block>@257 #1: sp_p6oget_s r62(1), r57(1), liti16(8)
+<block>@257 #1: sp_p6oget_s r63(1), r58(1), liti16(8)
+<block>@257 #1: sp_fastcreate r65(1), liti16(40), sslot(39)
+<block>@257 #1: sp_bind_s_nowb r65(1), liti16(32), r63(2)
+<block>@257 #1: sp_p6oget_o r31(13), r15(6), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_p6oget_o r31(18), r13(5), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_get_o r31(21), r18(11), liti16(40) # Decontainerized for guarding
+<block>@257 #1: sp_p6oget_o r31(24), r21(6), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_fastcreate r79(2), liti16(56), sslot(57) # argument spesh: slurpy positional optimized
+<block>@257 #1: sp_bind_o r89(1), liti16(32), r98(1)
+<block>@257 #1: sp_p6oget_o r31(30), r20(16), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_get_o r29(10), r28(11), liti16(40)
+<block>@257 #1: sp_p6oget_o r31(33), r28(11), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_p6oget_s r119(1), r114(1), liti16(8)
+<block>@257 #1: sp_p6oget_s r120(1), r115(1), liti16(8)
+<block>@257 #1: sp_fastcreate r122(1), liti16(40), sslot(88)
+<block>@257 #1: sp_bind_s_nowb r122(1), liti16(32), r120(2)
+<block>@257 #1: sp_p6oget_s r132(1), r127(1), liti16(8)
+<block>@257 #1: sp_p6oget_s r133(1), r128(1), liti16(8)
+<block>@257 #1: sp_fastcreate r135(1), liti16(40), sslot(94)
+<block>@257 #1: sp_bind_s_nowb r135(1), liti16(32), r133(2)
+<block>@257 #1: sp_p6oget_o r31(38), r28(15), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_get_o r29(11), r26(10), liti16(40)
+<block>@257 #1: sp_p6oget_o r31(41), r26(10), liti16(16) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@257 #1: sp_p6oget_s r155(1), r150(1), liti16(8)
+<block>@257 #1: sp_p6oget_s r156(1), r151(1), liti16(8)
+<block>@257 #1: sp_fastcreate r158(1), liti16(40), sslot(104)
+<block>@257 #1: sp_bind_s_nowb r158(1), liti16(32), r156(2)
+<block>@257 #1: sp_p6oget_s r168(1), r163(1), liti16(8)
+<block>@257 #1: sp_p6oget_s r169(1), r164(1), liti16(8)
+<block>@257 #1: sp_fastcreate r171(1), liti16(40), sslot(110)
+<block>@257 #1: sp_bind_s_nowb r171(1), liti16(32), r169(2)
+<block>@257 #1: sp_p6oget_o r31(46), r26(14), liti16(8) # Start of dispatch program translation # emitted from dispatch program attribute load op
+<block>@448 #1: bindattrs_i r2(2), r3(2), r4(1), r0(3) # JIT: devirtualized
+<block>@448 #1: getattrs_i r1(3), r3(3), r2(3), r4(2) # JIT: devirtualized
+<block>@448 #1: sp_fastbox_bi_ic r13(1), liti16(40), sslot(11), liti16(32), r6(2), liti16(1) # box_i into a Int
+<block>@448 #1: sp_fastbox_bi_ic r12(1), liti16(40), sslot(10), liti16(32), r23(1), liti16(1)
+<block>@448 #1: sp_p6oget_bi r6(4), r2(9), liti16(8) # decont_i a Int
+member_loop@443 #1: sp_p6oget_s r1(1), r16(0), liti16(8) # decont_s a Str
+member_loop@443 #1: bindattrs_i r19(2), r20(1), r21(1), r17(3) # JIT: devirtualized
+member_loop@443 #1: getattrs_i r18(3), r20(3), r19(3), r21(2) # JIT: devirtualized
+member_loop@443 #1: sp_fastbox_bi_ic r30(1), liti16(40), sslot(15), liti16(32), r23(2), liti16(1)
+member_loop@443 #1: sp_fastbox_bi_ic r29(1), liti16(40), sslot(14), liti16(32), r40(1), liti16(1)
+member_loop@443 #1: sp_p6oget_bi r23(3), r19(4), liti16(8)
+member_loop@443 #1: decont_i r41(0), r13(7) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+member_loop@443 #1: sp_fastbox_bi_ic r14(5), liti16(40), sslot(19), liti16(32), r41(0), liti16(1) # box_i into a Int
+member_loop@443 #1: decont_i r41(1), r13(10) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+member_loop@443 #1: sp_fastbox_bi_ic r10(7), liti16(40), sslot(20), liti16(32), r41(1), liti16(1) # box_i into a Int
+<block>@463 #1: sp_fastbox_bi_ic r16(1), liti16(40), sslot(47), liti16(32), r2(1), liti16(1)
+<block>@463 #1: sp_fastcreate r41(1), liti16(40), sslot(28)
+<block>@463 #1: sp_bind_n r41(1), liti16(32), r37(1)
+<block>@463 #1: sp_p6oget_n r83(1), r79(1), liti16(8)
+<block>@463 #1: sp_p6oget_n r84(1), r80(1), liti16(8)
+<block>@463 #1: sp_fastcreate r85(1), liti16(40), sslot(46)
+<block>@463 #1: sp_bind_n r85(1), liti16(32), r84(2)
+<block>@463 #1: sp_p6oget_n r4(1), r3(3), liti16(8) # decont_n a Num
+<block>@463 #1: bindattr_n r3(4), r1(4), lits($!n32), r5(1), liti16(-1) # JIT: devirtualized # bindattr_n unsupported in CStruct Members
+<block>@463 #1: bindattr_n r1(5), r3(5), lits($!n64), r6(1), liti16(-1) # JIT: devirtualized # bindattr_n unsupported in CStruct Members
+<block>@463 #1: getattr_n r105(1), r9(2), r10(2), lits($!n32), liti16(-1) # JIT: devirtualized # getattr_n unsupported in CStruct Members
+<block>@463 #1: sp_p6oget_n r97(1), r93(1), liti16(8)
+<block>@463 #1: sp_fastcreate r98(1), liti16(40), sslot(56)
+<block>@463 #1: sp_bind_n r98(1), liti16(32), r97(2)
+<block>@463 #1: sp_p6oget_n r11(2), r10(9), liti16(8) # decont_n a Num
+<block>@463 #1: sp_fastbox_bi_ic r107(1), liti16(40), sslot(62), liti16(32), r2(2), liti16(1)
+<block>@463 #1: getattr_n r133(1), r8(4), r9(3), lits($!n64), liti16(-1) # JIT: devirtualized # getattr_n unsupported in CStruct Members
+<block>@463 #1: sp_p6oget_n r125(1), r121(1), liti16(8)
+<block>@463 #1: sp_fastcreate r126(1), liti16(40), sslot(67)
+<block>@463 #1: sp_bind_n r126(1), liti16(32), r125(2)
+<block>@463 #1: sp_p6oget_n r11(4), r9(10), liti16(8) # decont_n a Num
+<block>@463 #1: sp_p6oget_bi r2(3), r9(8), liti16(8) # decont_i a Int
+<block>@460 #1: sp_fastbox_bi_ic r31(1), liti16(40), sslot(49), liti16(32), r17(1), liti16(1)
+<block>@460 #1: sp_fastcreate r56(1), liti16(40), sslot(30)
+<block>@460 #1: sp_bind_n r56(1), liti16(32), r52(1)
+<block>@460 #1: sp_p6oget_n r98(1), r94(1), liti16(8)
+<block>@460 #1: sp_p6oget_n r99(1), r95(1), liti16(8)
+<block>@460 #1: sp_fastcreate r100(1), liti16(40), sslot(48)
+<block>@460 #1: sp_bind_n r100(1), liti16(32), r99(2)
+<block>@460 #1: sp_p6oget_n r19(1), r18(4), liti16(8)
+<block>@460 #1: bindattr_n r18(6), r16(2), lits($!n32), r20(1), liti16(-1) # JIT: devirtualized # bindattr_n unsupported in CStruct Members
+<block>@460 #1: bindattr_n r16(4), r18(7), lits($!n64), r21(1), liti16(-1) # JIT: devirtualized # bindattr_n unsupported in CStruct Members
+<block>@460 #1: getattr_n r111(1), r24(2), r25(1), lits($!n32), liti16(-1) # JIT: devirtualized # getattr_n unsupported in CStruct Members
+<block>@460 #1: sp_p6oget_n r112(1), r108(1), liti16(8)
+<block>@460 #1: sp_fastcreate r113(1), liti16(40), sslot(58)
+<block>@460 #1: sp_bind_n r113(1), liti16(32), r112(2)
+<block>@460 #1: sp_p6oget_n r26(1), r113(1), liti16(8)
+<block>@460 #1: sp_fastbox_bi_ic r122(1), liti16(40), sslot(64), liti16(32), r17(2), liti16(1)
+<block>@460 #1: getattr_n r139(1), r23(4), r24(3), lits($!n64), liti16(-1) # JIT: devirtualized # getattr_n unsupported in CStruct Members
+<block>@460 #1: sp_p6oget_n r140(1), r136(1), liti16(8)
+<block>@460 #1: sp_fastcreate r141(1), liti16(40), sslot(69)
+<block>@460 #1: sp_bind_n r141(1), liti16(32), r140(2)
+<block>@460 #1: sp_p6oget_n r26(2), r141(1), liti16(8)
+<block>@460 #1: sp_p6oget_bi r17(3), r24(8), liti16(8)
+<block>@460 #1: decont_i r162(0), r13(5) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+<block>@460 #1: sp_fastbox_bi_ic r14(5), liti16(40), sslot(77), liti16(32), r162(0), liti16(1) # box_i into a Int
+<block>@478 #1: decont_i r1(4), r3(2) # JIT: double-devirtualized # not rewritten, type IntAttrRef
+<block>@478 #1: sp_fastbox_bi_ic r13(1), liti16(40), sslot(10), liti16(32), r6(2), liti16(1) # box_i into a Int
+<block>@478 #1: sp_fastbox_bi_ic r12(1), liti16(40), sslot(9), liti16(32), r23(1), liti16(1)
+<block>@478 #1: sp_p6oget_bi r6(4), r3(8), liti16(8) # decont_i a Int
+reference_loop@473 #1: decont_i r15(0), r0(3) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+reference_loop@473 #1: sp_fastbox_bi_ic r12(13), liti16(40), sslot(19), liti16(32), r15(0), liti16(1) # box_i into a Int
+reference_loop@473 #1: decont_i r18(4), r20(2) # JIT: double-devirtualized # not rewritten, type IntAttrRef
+reference_loop@473 #1: sp_fastbox_bi_ic r30(1), liti16(40), sslot(15), liti16(32), r23(2), liti16(1)
+reference_loop@473 #1: sp_fastbox_bi_ic r29(1), liti16(40), sslot(14), liti16(32), r40(1), liti16(1)
+reference_loop@473 #1: sp_p6oget_bi r23(3), r20(3), liti16(8)
+reference_loop@473 #1: decont_i r15(1), r12(7) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+reference_loop@473 #1: sp_fastbox_bi_ic r13(5), liti16(40), sslot(20), liti16(32), r15(1), liti16(1) # box_i into a Int
+reference_loop@473 #1: decont_i r15(2), r12(10) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+reference_loop@473 #1: sp_fastbox_bi_ic r9(7), liti16(40), sslot(21), liti16(32), r15(2), liti16(1) # box_i into a Int
+<block>@491 #1: decont_u r3(2), r4(2) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+<block>@491 #1: sp_fastbox_bi_ic r14(1), liti16(40), sslot(10), liti16(32), r7(2), liti16(1) # box_i into a Int
+<block>@491 #1: sp_fastbox_bi_ic r13(1), liti16(40), sslot(9), liti16(32), r24(1), liti16(1)
+<block>@491 #1: sp_p6oget_bi r7(4), r4(8), liti16(8) # decont_i a Int
+unsigned_reference_loop@486 #1: decont_u r15(0), r0(3) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+unsigned_reference_loop@486 #1: box_u r12(13), r15(0), r16(0) # not rewritten, type Int
+unsigned_reference_loop@486 #1: decont_u r20(2), r21(2) # JIT: double-devirtualized # not rewritten, type UIntAttrRef
+unsigned_reference_loop@486 #1: sp_fastbox_bi_ic r31(1), liti16(40), sslot(15), liti16(32), r24(2), liti16(1)
+unsigned_reference_loop@486 #1: sp_fastbox_bi_ic r30(1), liti16(40), sslot(14), liti16(32), r41(1), liti16(1)
+unsigned_reference_loop@486 #1: sp_p6oget_bi r24(3), r21(3), liti16(8)
+unsigned_reference_loop@486 #1: decont_i r42(0), r12(7) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+unsigned_reference_loop@486 #1: sp_fastbox_bi_ic r13(5), liti16(40), sslot(19), liti16(32), r42(0), liti16(1) # box_i into a Int
+unsigned_reference_loop@486 #1: decont_i r42(1), r12(10) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+unsigned_reference_loop@486 #1: sp_fastbox_bi_ic r9(7), liti16(40), sslot(20), liti16(32), r42(1), liti16(1) # box_i into a Int
+<block>@504 #1: decont_i r63(0), r3(8) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+<block>@504 #1: sp_fastbox_bi_ic r9(10), liti16(40), sslot(229), liti16(32), r63(0), liti16(1) # box_i into a Int
+<block>@504 #1: decont_i r63(1), r9(8) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+<block>@504 #1: sp_fastbox_bi_ic r12(10), liti16(40), sslot(230), liti16(32), r63(1), liti16(1) # box_i into a Int
+<block>@504 #1: decont_i r63(2), r12(8) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+<block>@504 #1: sp_fastbox_bi_ic r15(10), liti16(40), sslot(231), liti16(32), r63(2), liti16(1) # box_i into a Int
+<block>@504 #1: decont_i r63(3), r15(8) # JIT: double-devirtualized # decont of IntLexRef -> decont_i + box_i # not rewritten, type IntLexRef
+<block>@504 #1: sp_fastbox_bi_ic r18(11), liti16(40), sslot(232), liti16(32), r63(3), liti16(1) # box_i into a Int
+<block>@504 #1: sp_fastbox_bi_ic r18(9), liti16(40), sslot(233), liti16(32), r21(4), liti16(1) # box_i into a Int
+<block>@504 #1: sp_fastbox_bi_ic r22(9), liti16(40), sslot(234), liti16(32), r7(10), liti16(1) # box_i into a Int
+<block>@504 #1: sp_fastbox_bi_ic r25(9), liti16(40), sslot(235), liti16(32), r21(8), liti16(1) # box_i into a Int
+<block>@504 #1: sp_fastbox_bi_ic r28(9), liti16(40), sslot(236), liti16(32), r7(14), liti16(1) # box_i into a Int
+<block>@504 #1: sp_fastbox_bi_ic r113(1), liti16(40), sslot(91), liti16(32), r7(16), liti16(1)
+<block>@504 #1: sp_fastcreate r138(1), liti16(40), sslot(72)
+<block>@504 #1: sp_bind_n r138(1), liti16(32), r134(1)
+<block>@504 #1: sp_p6oget_n r180(1), r176(1), liti16(8)
+<block>@504 #1: sp_p6oget_n r181(1), r177(1), liti16(8)
+<block>@504 #1: sp_fastcreate r182(1), liti16(40), sslot(90)
+<block>@504 #1: sp_bind_n r182(1), liti16(32), r181(2)
+<block>@504 #1: sp_fastbox_bi_ic r195(1), liti16(40), sslot(137), liti16(32), r7(18), liti16(1)
+<block>@504 #1: sp_fastcreate r220(1), liti16(40), sslot(118)
+<block>@504 #1: sp_bind_n r220(1), liti16(32), r216(1)
+<block>@504 #1: sp_p6oget_n r262(1), r258(1), liti16(8)
+<block>@504 #1: sp_p6oget_n r263(1), r259(1), liti16(8)
+<block>@504 #1: sp_fastcreate r264(1), liti16(40), sslot(136)
+<block>@504 #1: sp_bind_n r264(1), liti16(32), r263(2)
+<block>@504 #1: sp_fastbox_bi_ic r288(1), liti16(40), sslot(159), liti16(32), r21(13), liti16(1)
+<block>@504 #1: sp_fastcreate r284(1), liti16(48), sslot(150)
+<block>@504 #1: sp_bind_o r284(1), liti16(40), r288(1)
+<block>@504 #1: sp_p6oget_s r282(1), r277(1), liti16(8)
+<block>@504 #1: sp_get_o r281(1), r278(1), liti16(40)
+<block>@504 #1: sp_p6oget_o r289(1), r278(1), liti16(16)
+<block>@504 #1: sp_fastcreate r300(1), liti16(40), sslot(158)
+<block>@504 #1: sp_bind_s_nowb r300(1), liti16(32), r297(1)
+<block>@504 #1: sp_p6oget_s r283(2), r281(4), liti16(8)
+<block>@504 #1: sp_fastcreate r285(1), liti16(40), sslot(160)
+<block>@504 #1: sp_bind_s_nowb r285(1), liti16(32), r283(3)
+<block>@504 #1: decont_i r332(0), r49(4) # JIT: double-devirtualized # decont of IntAttrRef -> decont_i + box_i # not rewritten, type IntAttrRef
+<block>@504 #1: sp_fastbox_bi_ic r327(3), liti16(40), sslot(178), liti16(32), r332(0), liti16(1) # box_i into a Int
+<block>@504 #1: decont_u r334(0), r50(4) # JIT: double-devirtualized # decont of UIntAttrRef -> decont_u + box_u # not rewritten, type UIntAttrRef
+<block>@504 #1: box_u r326(5), r334(0), r333(1) # not rewritten, type Int
+<block>@504 #1: decont_n r446(1), r46(12) # JIT: double-devirtualized # not rewritten, type NumAttrRef
+<block>@504 #1: sp_fastcreate r443(1), liti16(40), sslot(225)
+<block>@504 #1: sp_bind_n r443(1), liti16(32), r446(1)
+<block>@504 #1: sp_p6oget_n r438(1), r434(1), liti16(8)
+<block>@504 #1: sp_fastcreate r440(1), liti16(40), sslot(226)
+<block>@504 #1: sp_bind_n r440(1), liti16(32), r439(2)
+<block>@504 #1: sp_p6oget_n r52(4), r46(13), liti16(8) # decont_n a Num
+<block>@519 #1: sp_fastbox_bi_ic r21(1), liti16(40), sslot(48), liti16(32), r4(4), liti16(1)
+<block>@519 #1: sp_fastcreate r46(1), liti16(40), sslot(29)
+<block>@519 #1: sp_bind_n r46(1), liti16(32), r42(1)
+<block>@519 #1: sp_p6oget_n r88(1), r84(1), liti16(8)
+<block>@519 #1: sp_p6oget_n r89(1), r85(1), liti16(8)
+<block>@519 #1: sp_fastcreate r90(1), liti16(40), sslot(47)
+<block>@519 #1: sp_bind_n r90(1), liti16(32), r89(2)
+<block>@519 #1: sp_p6oget_n r11(3), r10(5), liti16(8) # decont_n a Num
+<block>@519 #1: sp_fastcreate r6(4), liti16(40), sslot(69) # box_n into a Num
+<block>@519 #1: sp_bind_n r6(4), liti16(32), r11(3)
+<block>@519 #1: sp_p6oget_s r8(6), r14(8), liti16(8) # decont_s a Str
+<block>@519 #1: sp_fastcreate r7(4), liti16(40), sslot(70) # box_s into a Str
+<block>@519 #1: sp_bind_s_nowb r7(4), liti16(32), r8(6)
+<block>@519 #1: sp_p6oget_n r11(4), r10(11), liti16(8) # unbox_n a Num
+<block>@519 #1: sp_fastcreate r10(13), liti16(40), sslot(71) # box_n into a Num
+<block>@519 #1: sp_bind_n r10(13), liti16(32), r11(4)
+<block>@519 #1: sp_fastcreate r97(1), liti16(40), sslot(59)
+<block>@519 #1: sp_bind_n r97(1), liti16(32), r110(1)
+<block>@519 #1: sp_p6oget_n r102(1), r98(1), liti16(8)
+<block>@519 #1: sp_fastcreate r103(1), liti16(40), sslot(60)
+<block>@519 #1: sp_bind_n r103(1), liti16(32), r102(2)
+<block>@519 #1: sp_p6oget_n r11(6), r14(13), liti16(8) # decont_n a Num
+<block>@519 #1: sp_fastbox_bi_ic r10(14), liti16(40), sslot(72), liti16(32), r4(9), liti16(1) # box_i into a Int
+<block>@519 #1: sp_fastbox_bi_ic r112(1), liti16(40), sslot(66), liti16(32), r4(10), liti16(1)
+<block>@519 #1: sp_p6oget_bi r4(11), r14(16), liti16(8) # decont_i a Int

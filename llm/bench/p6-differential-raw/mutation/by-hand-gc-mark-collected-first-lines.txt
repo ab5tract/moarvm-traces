@@ -1,0 +1,6 @@
+gc-mark-collected p6str spesh run 1, first line that differs from the control's: gc.boxes.made: DIED String corruption detected: bad storage type
+gc-mark-collected p6str spesh run 2, first line that differs from the control's: gc.boxes.made: DIED chars requires a concrete string, but got a type object
+gc-mark-collected p6str spesh run 3, first line that differs from the control's: gc.boxes.made: DIED String corruption detected: bad storage type
+gc-mark-collected p6str nospesh run 1, first line that differs from the control's: gc.boxes.made: DIED String corruption detected: bad storage type
+gc-mark-collected p6str nospesh run 2, first line that differs from the control's: gc.boxes.made: DIED String corruption detected: bad storage type
+gc-mark-collected p6str nospesh run 3, first line that differs from the control's: gc.boxes.made: DIED String corruption detected: bad storage type

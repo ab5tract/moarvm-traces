@@ -215,6 +215,10 @@ compose.nointeger.float.after8u.spec: prim=10 bits=8 unsigned=1
 compose.nointeger.null.after8u.spec: prim=10 bits=8 unsigned=1
 compose.nointeger.integer.null.after8u.spec: prim=10 bits=8 unsigned=1
 compose.nointeger.after0.spec: prim=1 bits=64 unsigned=0 unbox_i=-17 unbox_u=239
+compose.nointeger.after3.spec: after the failure prim=10 bits=16 unsigned=1 then prim=10 bits=3 unsigned=1 unbox_i=-17 unbox_u=239
+compose.nointeger.after128.spec: after the failure prim=1 bits=32 unsigned=0 then prim=1 bits=128 unsigned=0 unbox_i=-17 unbox_u=239
+compose.nointeger.integer.null.after3.spec: prim=1 bits=3 unsigned=0 unbox_i=-17 unbox_u=239
+compose.nointeger.float.after3.spec: prim=1 bits=3 unsigned=0 unbox_i=-17 unbox_u=239
 compose.unsigned.0.spec: prim=1 bits=16 unsigned=0
 compose.unsigned.1.spec: prim=10 bits=16 unsigned=1
 compose.unsigned.2.spec: prim=10 bits=16 unsigned=2
@@ -2455,6 +2459,9 @@ opaque.kind.getattr_s: DIED This representation (P6int) cannot unbox to a native
 opaque.kind.bindattr_n: DIED This representation (P6int) cannot box a native num (for type i16)
 opaque.kind.bindattr_s: DIED This representation (P6int) cannot box a native string (for type i16)
 opaque.kind.getattr: 1 unbox_i=26437 unbox_u=26437 decont_i=26437 decont_u=26437
+opaque.tracked.i64: results [int -81985529216486896] [int -81985529216486896] [int -81985529216486896] recorded primspec=1 value=-81985529216486896
+opaque.tracked.u64: results [uint -3] [uint -3] [uint -3] recorded primspec=10 value=-3
+opaque.tracked.i64.value: results [-81985529216486896] [-81985529216486896] [-81985529216486896] recorded primspec=1 value=-81985529216486896
 opaque.subbyte.fresh: before=0/0 four=0/0 after4=0/0 two=0/0 after2=0/0 one=0/0 after1=0/0 last=0/0
 opaque.subbyte.before.17: before=17/17 four=0/0 after4=0/0 two=0/0 after2=0/0 one=0/0 after1=0/0 last=0/0
 opaque.subbyte.after4.200: before=17/17 four=-56/200 after4=-56/200 two=0/0 after2=0/0 one=0/0 after1=0/0 last=0/0
@@ -2489,27 +2496,28 @@ opaque.retyped.2.unsigned.170.narrow: before=-1/-1 retyped=85/85 after=-1/-1 bou
 opaque.retyped.2.unsigned.170.wide: before=-1/-1 retyped=81985531201716138/81985531201716138 after=-1/-1
 opaque.retyped.1.signed.1.narrow: before=-1/-1 retyped=-86/170 after=-1/-1 bound before=-1/-1 retyped=1/1 after=-1/-1
 opaque.retyped.1.signed.1.wide: before=-1/-1 retyped=81985531201715969/81985531201715969 after=-1/-1
-loop.i1: low=1030878111344080 high=1030878050145900 xor=1666
-loop.u1: low=1030878111344080 high=1030878050145900 xor=1666
-loop.i2: low=1030878111344080 high=1030878050145900 xor=1666
-loop.u2: low=1030878111344080 high=1030878050145900 xor=1666
-loop.i4: low=1030878111344080 high=1030878050145900 xor=1666
-loop.u4: low=1030878111344080 high=1030878050145900 xor=1666
-loop.i8: low=1030878111344080 high=1030878050145900 xor=1666
-loop.u8: low=1030878111344080 high=1030878050145900 xor=1666
-loop.i16: low=1012837554541008 high=1012822007637720 xor=2690
-loop.u16: low=1012837554541008 high=1012822007637720 xor=2690
-loop.i32: low=1560118218936784 high=780051960117900 xor=25770461826
-loop.u32: low=1560118218936784 high=780051960117900 xor=25770461826
-loop.i64: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798
-loop.u64: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798
-loop.bootint: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798
-loop.nqpint: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798
-loop.failed3: low=1030878111344080 high=1030878050145900 xor=1666
-loop.failed0: low=1030878111344080 high=1030878050145900 xor=1666
-loop.bootint.cached: low=34359738752 high=34359738360 xor=80 low=1030820951520000 high=1030792150800000 xor=0
-loop.own64.cached: low=1030820951520000 high=1030792150800000 xor=0
-loop.finalized64: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798
+loop.i1: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
+loop.u1: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
+loop.i2: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
+loop.u2: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
+loop.i4: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
+loop.u4: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
+loop.i8: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
+loop.u8: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
+loop.i16: low=1012837554541008 high=1012822007637720 xor=2690 types=720000 same.signed=0 small=1679874
+loop.u16: low=1012837554541008 high=1012822007637720 xor=2690 types=720000 same.signed=0 small=1679874
+loop.i32: low=1560118218936784 high=780051960117900 xor=25770461826 types=720000 same.signed=0 small=1679874
+loop.u32: low=1560118218936784 high=780051960117900 xor=25770461826 types=720000 same.signed=0 small=1679874
+loop.i64: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798 types=720000 same.signed=0 small=1679874
+loop.u64: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798 types=720000 same.signed=0 small=1679874
+loop.bootint: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798 types=720000 same.signed=83478 small=1679874
+loop.nqpint: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798 types=720000 same.signed=0 small=1679874
+loop.failed3: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
+loop.failed0: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
+loop.bootint.cached: low=34359738752 high=34359738360 xor=80 types=96 same.signed=13 small=112 low=1030820951520000 high=1030792150800000 xor=0 types=720000 same.signed=83478 small=1679874
+loop.nqpint.cached: low=1030820951520000 high=1030792150800000 xor=0 types=720000 same.signed=0 small=1679874
+loop.own64.cached: low=1030820951520000 high=1030792150800000 xor=0 types=720000 same.signed=0 small=1679874
+loop.finalized64: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798 types=720000 same.signed=0 small=1679874
 loop.opaque.i8: low=515439055672968 high=515439025072950 xor=1666 then head=head i8=-19/237 u8=0/0 i16=0/0 u16=0/0 i32=0/0 u32=0/0 i64=0/0 u64=0/0 middle=2.5 tail=tail
 loop.opaque.u8: low=515439055672968 high=515439025072950 xor=1666 then head=head i8=-19/237 u8=-19/237 i16=0/0 u16=0/0 i32=0/0 u32=0/0 i64=0/0 u64=0/0 middle=2.5 tail=tail
 loop.opaque.i16: low=506418850619528 high=506411003818860 xor=2690 then head=head i8=-19/237 u8=-19/237 i16=-32275/33261 u16=0/0 i32=0/0 u32=0/0 i64=0/0 u64=0/0 middle=2.5 tail=tail

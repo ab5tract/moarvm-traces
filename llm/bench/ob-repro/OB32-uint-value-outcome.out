@@ -1,0 +1,6 @@
+before the dispatch
+the tracked attribute in the capture: primspec=10 (10 is uint)
+exit status 1
+MoarVM oops: Unknown result kind in dispatch value outcome
+   at OB32-uint-value-outcome.nqp:30  (<ephemeral file>:count_of)
+ from OB32-uint-value-outcome.nqp:32  (<ephemeral file>:<mainline>)

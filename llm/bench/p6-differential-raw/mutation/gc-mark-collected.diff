@@ -1,0 +1,13 @@
+diff --git a/src/6model/reprs/P6str.c b/src/6model/reprs/P6str.c
+index f7067cc20..08e8380da 100644
+--- a/src/6model/reprs/P6str.c
++++ b/src/6model/reprs/P6str.c
+@@ -52,6 +52,8 @@ static void compose(MVMThreadContext *tc, MVMSTable *st, MVMObject *info) {
+ 
+ /* Called by the VM to mark any GCable items. */
+ static void gc_mark(MVMThreadContext *tc, MVMSTable *st, void *data, MVMGCWorklist *worklist) {
++    if (st->debug_name && strcmp(st->debug_name, "collected") == 0)
++        return;
+     MVM_gc_worklist_add(tc, worklist, &((MVMP6strBody *)data)->value);
+ }
+ 

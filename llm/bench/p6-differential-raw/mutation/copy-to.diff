@@ -1,0 +1,13 @@
+diff --git a/src/6model/reprs/P6str.c b/src/6model/reprs/P6str.c
+index f7067cc20..94552d300 100644
+--- a/src/6model/reprs/P6str.c
++++ b/src/6model/reprs/P6str.c
+@@ -21,7 +21,7 @@ static MVMObject * type_object_for(MVMThreadContext *tc, MVMObject *HOW) {
+ static void copy_to(MVMThreadContext *tc, MVMSTable *st, void *src, MVMObject *dest_root, void *dest) {
+     MVMP6strBody *src_body  = (MVMP6strBody *)src;
+     MVMP6strBody *dest_body = (MVMP6strBody *)dest;
+-    MVM_ASSIGN_REF(tc, &(dest_root->header), dest_body->value, src_body->value);
++    dest_body->value = src_body->value;
+ }
+ 
+ void MVMP6str_set_str(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void *data, MVMString *value) {

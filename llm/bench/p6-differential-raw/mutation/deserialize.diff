@@ -1,0 +1,14 @@
+diff --git a/src/6model/reprs/P6str.c b/src/6model/reprs/P6str.c
+index f7067cc20..294f3a8d0 100644
+--- a/src/6model/reprs/P6str.c
++++ b/src/6model/reprs/P6str.c
+@@ -61,8 +61,7 @@ static void deserialize_stable_size(MVMThreadContext *tc, MVMSTable *st, MVMSeri
+ }
+ 
+ static void deserialize(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void *data, MVMSerializationReader *reader) {
+-    MVM_ASSIGN_REF(tc, &(root->header), ((MVMP6strBody *)data)->value,
+-        MVM_serialization_read_str(tc, reader));
++    ((MVMP6strBody *)data)->value = MVM_serialization_read_str(tc, reader);
+ }
+ 
+ static void serialize(MVMThreadContext *tc, MVMSTable *st, void *data, MVMSerializationWriter *writer) {

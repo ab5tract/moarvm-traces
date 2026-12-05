@@ -1,0 +1,5 @@
+the unsigned box: istype Int 0, unbox_u 255, unbox_i -1
+snprintf("%lu", <uint8 box of 255>): 18446744073709551615
+snprintf("%ld", <uint8 box of 255>): -1
+snprintf("%ld", <int8 box of 0xFF>): -1
+snprintf("%lu", <uint8 variable 255>): 255

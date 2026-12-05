@@ -1,13 +1,14 @@
 # P6int, P6num, P6str: where the widths and the three REPRs differ in the C
 
 ```
-Date:      2026-12-04
+Date:      2026-12-04; D10 reworded, D12 extended, D13 to D15 and OB30 to OB34 added 2026-12-05 (fix round of
+           Task 2; the outputs named below are the control's of that day)
 Campaign:  P6 family in Zig, Task 2 Step 6 (plan traces/llm/plans/2026-12-04-zig-p6-family-reprs.md;
            spec traces/llm/specs/2026-12-04-zig-p6-family-reprs-design.md, sections 5.3 and 5.5)
 C read:    src/6model/reprs/P6int.c, P6num.c, P6str.c and their headers at MoarVM 5d2d09091 (unchanged since)
 Run on:    .superpowers/p6/p6-c-base (-Dzig-reprs=VMArray, built at 5d2d09091): the three REPRs are C
 Outputs:   traces/llm/bench/p6-differential-raw/ (p6int.out, p6num.out, p6str.out, p6-raku.out,
-           p6-serial.out, spesh-census-*.txt)
+           p6-serial.out, and the spesh censuses p6int.census, p6num.census, p6str.census, p6-raku.census)
 ```
 
 Every place found where the widths of one REPR, or two of the three REPRs, do different things. The Zig port
@@ -19,8 +20,8 @@ shows it, with the line it prints on the control (`p6int.out` for `p6int-diff.nq
 the case was run, "read" when the behaviour is only read in the C and no program shows it.
 
 Section 1 goes through the nine candidates of spec 5.3 in the spec's order: each is confirmed or corrected.
-Section 2 lists what was found beyond them. Section 3 is the search of spec 5.5. Section 4 lists two defects
-of shared C that the programs ran into (OB28, OB29).
+Section 2 lists what was found beyond them. Section 3 is the search of spec 5.5. Section 4 lists the defects
+of shared C that the programs ran into or that reading for them found (OB28 to OB34).
 
 ## 1. The candidates of spec 5.3
 
@@ -108,9 +109,10 @@ of shared C that the programs ran into (OB28, OB29).
 
 - P6num.c 186 (`repr_data->bits == 64 || !repr_data->bits`); P6int.c 266-270 and 289-293 (64, 32, 16 and 8
   only; any other width, 0 included, keeps the general instruction).
-- Run (spesh log census, `spesh-census-p6num.txt` and `spesh-census-p6int.txt`): `unbox_n from a failed0` and
-  `decont_n from a failed0` are there; no `unbox_i`, `unbox_u`, `decont_i` or `decont_u` line names
-  `failed0`. `loop.failed0` prints the same checksums with and without the specialiser in both programs.
+- Run (the spesh censuses `p6num.census` and `p6int.census`): `census_failed0_unbox_n #1: sp_get_n ... #
+  unbox_n from a failed0` and the `decont_n` line are there; P6int's are `census_failed0_unbox_i #1: unbox_i
+  ... # not rewritten, type failed0` and the same for `unbox_u`, `decont_i`, `decont_u`. `loop.failed0`
+  prints the same line with and without the specialiser in both programs.
 - Decision: kept.
 
 ### C9. P6str has a reference in its body and no `describe_refs`: confirmed (the table; the effect is read only)
@@ -221,7 +223,8 @@ of shared C that the programs ran into (OB28, OB29).
 | box | 64 bits only, and not a type with a finalizer (P6int.c 213, 239): `sp_fastbox_i`/`_u`, or `_ic` when the type is an int cache type | 64 bits only, not with a finalizer (P6num.c 157): `sp_fastcreate` + `sp_bind_n` | always, not with a finalizer (P6str.c 75): `sp_fastcreate` + `sp_bind_s_nowb` |
 | unbox, decont | 64, 32, 16, 8 (P6int.c 266-270, 289-293); not 1, 2, 4, and no other value | 64 and 0 (P6num.c 186); not 32 | always (P6str.c 102-118): `sp_get_s` |
 
-- Run (the census files): `p6int`: `box_i into a` and `box_u into a` only for 64-bit types (own, BOOTInt,
+- Run (the census files `<program>.census`, which `diff.sh` now compares between the sides;
+  p6-differential.md section 7 has the instruction per type and operation): `p6int`: `box_i into a` and `box_u into a` only for 64-bit types (own, BOOTInt,
   nqp's int), none for `finalized64`; `unbox_i from a`/`decont_i from a` and the `_u` forms for the 8, 16, 32
   and 64-bit types of either signedness, none for `i1`, `i2`, `i4`, `u1`, `u2`, `u4`, `failed3`, `failed0`.
   `p6num`: `box_n into a n64`, `BOOTNum`, `num`; `unbox_n from a n64`, `failed0`, `finalized64`, none for
@@ -238,23 +241,51 @@ of shared C that the programs ran into (OB28, OB29).
   (`intcache.*.bootint.box_u: 0`, `.nqpint: 0`, `.own64: 0`). The serializer's reader goes through the cache
   too (`boot.list` in p6-serial.out; serialization.c 1927-1936).
 - Read, and counted but not printed by a case: specialised code with a `box_u` into BOOTInt takes
-  `sp_fastbox_u_ic` (the census of the p6int run has 35 `box_u into a BOOTInt` comments and 55
-  `sp_fastbox_u_ic` lines), which returns the cache's object for a value under 15 (interp.c 6392-6397); the
+  `sp_fastbox_u_ic` (`census_bootint_box_u #1: sp_fastbox_u_ic r4(2), liti16(32), sslot(0), liti16(24),
+  r2(1), liti16(0) # box_u into a BOOTInt` in p6int.census), which returns the cache's object for a value under 15 (interp.c 6392-6397); the
   interpreter's `box_u` always allocates (interp.c 4779, reprconv.c 764). So two unsigned boxes of 7 into
   BOOTInt are two objects interpreted and one object specialised. The `intcache.*.box_u` cases above are not
-  specialised at the place of the box and print 0 with both settings.
+  specialised at the place of the box and print 0 with both settings. The loops count the identity of the
+  `box_i` pairs only (`loop.bootint: ... same.signed=83478 ...`, 0 for every other type, with both
+  settings) and leave the `box_u` pairs' identity out of what they print, for this reason; the type of
+  every box is counted (`types=720000`).
 - Decision: kept.
 
 ### D10. What the three do with a null and with the collector
 
-- P6str: the body is a reference. `copy_to` and `MVMP6str_set_str` use `MVM_ASSIGN_REF` (P6str.c 24, 28: the
-  write barrier), `gc_mark` adds the slot (55), the box rewrite binds without a barrier into the new object
-  (`sp_bind_s_nowb`). A null string is a legal value: `value.own.null: unbox_s=<null> decont_s=<null>`, a new
-  object holds it (`value.own.create`).
+- P6str: the body is a reference. Three places store it with `MVM_ASSIGN_REF` (the write barrier):
+  `copy_to` (P6str.c 24), `MVMP6str_set_str` (28) and `deserialize` (64-65). `gc_mark` adds the slot (55).
+  The box rewrite binds without a barrier into the new object (`sp_bind_s_nowb`). A null string is a legal
+  value: `value.own.null: unbox_s=<null> decont_s=<null>`, a new object holds it (`value.own.create`).
 - P6int and P6num hold no reference: `gc_mark` NULL; `initialize` NULL in all three (a new box is zero:
   `kind.create` in p6num.out, `opaque.fresh`).
-- Run for the barrier and the mark: `gc.boxes.*`, `gc.clones.of.old.boxes`, `gc.barrier.round.1` to `3`,
-  `gc.barrier.clones`, and `loop.opaque.*` with a collection every 20,000 iterations (p6str.out).
+- What a case has to do to see a missing barrier or mark. A reference the collector was not told about keeps
+  pointing at the string's place in the nursery from before the collection, and that place keeps its bytes
+  until something else is allocated there. A case that collects and reads straight away prints the right
+  string on a build without the barrier. The `overwritten` cases and the serialization reader therefore
+  collect, allocate about 70 MB (the nursery is 16 MB), collect again and then read.
+- Run, and checked against a build with the defect (p6-differential.md, "The mutation check", says which
+  mutation each case caught and in how many runs):
+  - the mark: `gc.boxes.overwritten` (3,000 boxes of an own type, their strings referred to by nothing
+    else);
+  - `MVMP6str_set_str`'s barrier, the root an old P6opaque object: `gc.barrier.set_str.overwritten.round.1`
+    to `3` (`bindattr_s` into 2,000 old objects; P6opaque's `bind_attribute`, native form). A `bindattr_s`
+    whose object type the specialiser knows becomes `sp_p6obind_s`, which has its own barrier and does not
+    call P6str; in these cases the type is not known at the bind (the census line of `bind_new_strings` is
+    the general `bindattr_s`), so the function is called with both settings. On the build without the
+    barrier the older `gc.barrier.round.1` already kills the VM, before these rounds;
+  - `copy_to`'s barrier: `gc.barrier.copy_to.overwritten.round.1` to `3` (`bindattr`, the object form, of a
+    new box of the attribute's own type into the old objects: P6opaque.c 402-404 calls the box type's
+    `copy_to` with the old object as root). A box of another P6str type is refused there
+    (`gc.barrier.copy_to.other.type: DIED P6opaque: representation mismatch when storing value (of type
+    BOOTStr) to attribute (of type collected)`);
+  - `deserialize`'s barrier: every `str.*.read` line of the cross-read (`p6-serial.nqp --read`: the objects
+    are allocated old, their strings come from the reader's string heap, which is young; the reader asks for
+    every object, collects, writes the nursery over, collects and then describes). The reader's inline boot
+    string box (serialization.c 1944) goes through `MVMP6str_set_str` the same way (`boot.list.read`).
+- Not tested: `copy_to` called by a clone of a P6opaque object with the *clone* old (a clone is a new, young
+  object: `gc.barrier.clones`, `gc.clones.of.old.boxes` run it without needing the barrier); a second
+  thread; a collection in the middle of one of the three functions (none of them allocates).
 - Decision: kept.
 
 ### D11. The two messages of the width check differ in the C format's argument
@@ -270,14 +301,83 @@ of shared C that the programs ran into (OB28, OB29).
 - nativecall.c 874 and 876: `nativesizeof` is `bits / 8` read from the REPR data, not from the storage spec
   (so it follows a width a failed compose left, and is 0 for 1, 2 and 4 bits). Run for the legal types only:
   `type.*.nativesizeof` in p6-raku.out.
-- P6opaque.c 2346: `storage_spec.boxed_primitive` of a flattened P6int, read from the REPR data.
-- nativecall.c 136: `MVMP6int_is_unsigned`.
+- P6opaque.c 2346 (`MVM_p6opaque_attr_offset_and_arg_type`): `storage_spec.boxed_primitive` of a flattened
+  P6int, read from the REPR data, decides whether a tracked attribute is an int or a uint argument. Its one
+  caller is `MVM_disp_program_record_track_attr` (disp/program.c 1068), the syscall `dispatcher-track-attr`.
+  Every attribute that nqp's and Rakudo's dispatchers track is an object attribute, so the P6int branch is
+  reached only by a dispatcher written for it. Run with two such dispatchers: `opaque.tracked.i64: results
+  [int -81985529216486896] ... recorded primspec=1 value=-81985529216486896`, `opaque.tracked.u64: results
+  [uint -3] [uint -3] [uint -3] recorded primspec=10 value=-3` (primspec 1 is int, 10 uint; the first call
+  records, the others run the recorded program), `opaque.tracked.i64.value` (the same through boot-value).
+  Only 64-bit attributes: the tracker reads 64 bits whatever the width (OB31); boot-value with the unsigned
+  one ends the process (OB32).
+- nativecall.c 136: `MVMP6int_is_unsigned`, asked by `determine_type_from_arg` for a variadic argument of a
+  native call that arrives as an object of the P6int REPR. Rakudo unboxes a variadic argument that is an
+  `Int`, so only a P6int type that is not an `Int` gets there. Run: `native.variadic.*` in p6-raku.out (two
+  such types of 8 bits given to the C library's `snprintf`); that the objects reach the function was
+  checked under gdb (`p6-differential-raw/native-variadic/`). The function's answer does not change what is
+  printed: an unsigned long and a long are read by the same signed getter and passed the same way (OB34), so
+  `native.variadic.unsigned8.255.ld: length=2 text=-1` and `native.variadic.signed8.255.ld: length=2 text=-1`.
+  A port whose function answered wrongly would pass the differential; the answer is held by the unit tests
+  of `src/zig/6model` (plan, Task 3), not here.
 - P6opaque.c 1706, 1733, 1831, 1859 (P6int), 1759, 1887 (P6num, `bits == 64`), 1781, 1910 (P6str) and
   CStruct.c 1000, 1039: these REPRs' own spesh hooks treat an attribute by the REPR ID and width of its type.
   Further tests of the three REPR IDs in P6opaque.c at 1997, 2029, 2186, 2215, 2345-2351, 2447 and 2461:
   found by `grep`, not gone through one by one.
 - These fix the layout of `MVMP6intREPRData` and `MVMP6numREPRData` (spec 5.5's comptime asserts) and the
   three exported functions.
+- Decision: kept.
+
+### D13. A compose without the key, after a failed one, makes the spec from the rejected width
+
+- P6int.c 165-166 and P6num.c 110-111: `mk_storage_spec` runs at the end of every compose that does not
+  throw, from whatever `repr_data->bits` holds. P6int.c 130-164: without the `integer` key (or with a null
+  info hash, or a null under the key) nothing is read and nothing is checked; P6num.c 94-109 the same for
+  `float`. So after a compose that threw (C1: the rejected width is in the REPR data, the spec is the old
+  one), a compose that names no width succeeds and publishes the rejected width in the spec.
+- Run. P6int, a 16-bit unsigned type composed to 3 bits (throws) and then with an empty hash:
+  `compose.nointeger.after3.spec: after the failure prim=10 bits=16 unsigned=1 then prim=10 bits=3 unsigned=1
+  unbox_i=-17 unbox_u=239`. With a null info hash after a failed 128:
+  `compose.nointeger.after128.spec: after the failure prim=1 bits=32 unsigned=0 then prim=1 bits=128
+  unsigned=0 unbox_i=-17 unbox_u=239`. With a null under `integer` and with only a `float` key the same
+  (`compose.nointeger.integer.null.after3.spec`, `compose.nointeger.float.after3.spec`: `prim=1 bits=3`).
+  P6num, a 32-bit type composed to 16 (throws) and then with an empty hash: `compose.nofloat.after16.spec:
+  after the failure prim=2 bits=32 unsigned=0 then prim=2 bits=16 unsigned=0 unbox_n=3fb999999999999a`;
+  after a failed -3 (long double, 128): `compose.nofloat.after128.spec: ... then prim=2 bits=128 unsigned=0`;
+  `float` without `bits` (C2: P6num leaves the width alone): `compose.nobits.after16.spec: prim=2 bits=16
+  unsigned=0`; a null under `float`: `compose.nofloat.float.null.after16.spec` the same.
+- So `mk_storage_spec`'s `default:` arm of the alignment switch (P6int.c 16-21, P6num.c 12-16) is reached
+  from compose as well as from `deserialize_repr_data`, with any 16-bit value.
+- P6int with an `integer` key that has no `bits` does not do this: it resets the width to 64 first (C2).
+- Decision: kept.
+
+### D14. `deserialize_repr_data` narrows the width to 16 bits before it checks it
+
+- P6int.c 186: `repr_data->bits = MVM_serialization_read_int(tc, reader)` assigns an int64 to the `MVMint16`
+  field, and the check at 189-190 looks at the field. P6num.c 130 and 132-133 the same. A serialized width of
+  65544 is 8 after the narrowing and passes; 65568 passes for P6num as 32.
+- Read only. `serialize_repr_data` writes the 16-bit field (P6int.c 177, P6num.c 121), so the programs, which
+  only read what a build serialized, cannot produce a blob with a width outside 16 bits; one would have to be
+  edited by hand. Not done.
+- The same narrowing as compose's (C1), at the other entrance.
+- Decision: kept (the port reads into a 16-bit field before the check).
+
+### D15. P6opaque's spesh hook goes by the spec's width, P6int's functions by the REPR data's
+
+- P6opaque.c 1706-1707, 1733-1734 (reads), 1831-1832, 1859-1860 (binds): an attribute of a P6int type is
+  rewritten to `sp_p6oget_i`/`_i32`/`_u`/`_u32` or `sp_p6obind_*` when `get_storage_spec(...)->bits` is 64 or
+  32. The interpreter's attribute access ends in P6int's `set_int`/`get_int`/`set_uint`/`get_uint`, which
+  switch on `repr_data->bits` (P6int.c 59-97). P6num: the hook takes `bits == 64` from the spec (1759, 1887)
+  and P6num's functions `repr_data->bits`.
+- The two are the same value except after a compose that threw (C1). Then an attribute of such a type is
+  written and read with one width interpreted and another specialised. Confirmed by reading and by a run:
+  `ob-repro/OB30-attribute-width-spec-against-repr-data.nqp` binds and reads 0x12345678 through an attribute
+  whose type has `bits=32` in the spec and 3 in the REPR data: 120 interpreted, 305419896 specialised.
+- The two settings print different lines, so this is **not** in the compared output: it is OB30 in
+  `cfix-open-bugs.md`, with the probe and both outputs. The differential has no attribute of such a type.
+- What the port has to keep: `get_storage_spec` returns the spec as compose left it, and the four functions
+  switch on the REPR data's `bits`. Both are covered where the two agree (`opaque.*`, `loop.opaque.*`), and
+  for a box, where only the functions matter, also where they disagree (`compose.rejected.*.stores`).
 - Decision: kept.
 
 ## 3. The search of spec 5.5
@@ -295,10 +395,10 @@ Functions of the three files called by name from elsewhere: `MVMP6int_set_int` (
 `*_initialize`. `MVMP6int_get_int` and `MVMP6str_get_str` are exported and have no caller outside their
 files (`grep -rn` for the five names over `src/`). debugserver.c 2756 reads a `MVMP6strBody` directly.
 
-## 4. Two defects of shared C the programs ran into
+## 4. Defects of shared C the programs ran into, or that reading for them found
 
-Neither is in the three files; neither kills the VM as driven here. Both are in
-`traces/llm/bench/cfix-open-bugs.md` with a reproduction.
+None is in the three files. Each is in `traces/llm/bench/cfix-open-bugs.md` with a reproduction under
+`traces/llm/bench/ob-repro/`, and each is kept out of the compared output.
 
 - **OB28.** P6opaque gives an attribute of 1, 2 or 4 bits no room (`cur_alloc_addr += bits / 8`,
   P6opaque.c 1021) and P6int writes one byte for it (D1). The byte is shared with the next attribute
@@ -310,3 +410,18 @@ Neither is in the three files; neither kills the VM as driven here. Both are in
   is -128 in the interpreter and 128 once specialised. The differential programs read every box through
   `hide()` (an array slot) so that both spesh settings print the same lines; the loops call one routine per
   operation.
+- **OB30.** P6opaque's spesh hook and P6int's functions take an attribute's width from different places,
+  which differ after a failed compose (D15). No attribute of such a type in the differential.
+- **OB31.** A dispatcher that tracks a native attribute reads 64 bits at its offset whatever its width
+  (disp/program.c 1076-1082, 3456-3462). The differential tracks 64-bit attributes only (D12).
+- **OB32.** A dispatch whose outcome is a uint value ends the process with "Unknown result kind in dispatch
+  value outcome" (disp/program.c 2985-3000, 3137-3152). The first draft of `opaque.tracked.u64` did that on
+  the C build; the case now gives the attribute to a routine instead of to boot-value.
+- **OB33.** `captureposarg_u` refuses a uint argument (MVMCapture.c 249-250). The tracker cases read with
+  `captureposarg_i`.
+- **OB34.** A native call reads an unsigned long argument with the signed getter (nativecall.c 386-392), so
+  `MVMP6int_is_unsigned`'s answer has no visible effect (D12). The `native.variadic.*` cases print what
+  arrives, which is the C's behaviour on both sides.
+
+With `diff.sh --programs=p6` a program that prints different lines with the two spesh settings now fails the
+run (exit 1), so a case that walked into OB29 or OB30 would not pass unnoticed.

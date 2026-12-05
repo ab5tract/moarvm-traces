@@ -1,0 +1,12 @@
+set breakpoint pending on
+set pagination off
+set confirm off
+break determine_type_from_arg
+commands
+silent
+set $callsite = *(void**)($rsp+8)
+set $flags = *(unsigned char**)$callsite
+printf "HIT determine_type_from_arg pos=%d flag=%d\n", (short)$rsi, $flags[(short)$rsi + 1]
+continue
+end
+run

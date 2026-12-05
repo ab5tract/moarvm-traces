@@ -1,0 +1,2 @@
+an unsigned attribute (uint argument): primspec=10, captureposarg_u throws "Capture argument is not an integer argument for captureposarg_u", captureposarg_i gives 5
+a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6

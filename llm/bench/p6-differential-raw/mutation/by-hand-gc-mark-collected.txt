@@ -1,0 +1,7 @@
+gc-mark-collected p6str-diff spesh run 1: exit 124, 171 lines, DIFFERS from the control, last line: gc.boxes.overwritten: 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF
+traces/llm/bench/p6-differential-raw/mutation/runs-by-hand.sh: line 20: 2712188 Segmentation fault         env $scrub LD_LIBRARY_PATH=$moarvm_dir/.superpowers/p6/$prefix_name/lib "$spesh_env" systemd-run --user --scope -q -p MemoryMax=8G timeout "${RUN_TIMEOUT:-900}" /tmp/claude-1000/tune-zig-prefix/bin/nqp-m "tools/bench/repr/$program" "$@" > "$stem.out" 2> "$stem.err"
+gc-mark-collected p6str-diff spesh run 2: exit 139, 173 lines, DIFFERS from the control, last line: gc.barrier.objects.made: 2000 objects sha1=0BA289E76EE9B2976B7D275CA3F
+gc-mark-collected p6str-diff spesh run 3: exit 124, 171 lines, DIFFERS from the control, last line: gc.boxes.overwritten: 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF
+gc-mark-collected p6str-diff nospesh run 1: exit 124, 171 lines, DIFFERS from the control, last line: gc.boxes.overwritten: 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF
+gc-mark-collected p6str-diff nospesh run 2: exit 124, 171 lines, DIFFERS from the control, last line: gc.boxes.overwritten: 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF
+gc-mark-collected p6str-diff nospesh run 3: exit 124, 171 lines, DIFFERS from the control, last line: gc.boxes.overwritten: 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF

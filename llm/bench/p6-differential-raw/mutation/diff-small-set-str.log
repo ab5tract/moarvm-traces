@@ -1,0 +1,38 @@
+load before: 1.41 1.19 2.60
+diff.sh: base through nqp loads .superpowers/p6/p6-s-base/lib/libmoar.so
+diff.sh: base through rakudo loads .superpowers/p6/p6-s-base/lib/libmoar.so
+diff.sh: base p6int spesh run 1 (load 1.41)
+diff.sh: base p6int spesh run 2 (load 1.38)
+diff.sh: base p6int spesh run 3 (load 1.35)
+diff.sh: base p6int nospesh run 1 (load 1.32)
+diff.sh: base p6int nospesh run 2 (load 1.29)
+diff.sh: base p6int nospesh run 3 (load 1.32)
+diff.sh: base p6num spesh run 1 (load 1.27)
+diff.sh: base p6num spesh run 2 (load 1.25)
+diff.sh: base p6num spesh run 3 (load 1.25)
+diff.sh: base p6num nospesh run 1 (load 1.25)
+diff.sh: base p6num nospesh run 2 (load 1.25)
+diff.sh: base p6num nospesh run 3 (load 1.31)
+diff.sh: base p6str spesh run 1 (load 1.31)
+diff.sh: base p6str spesh run 2 (load 1.31)
+diff.sh: base p6str spesh run 3 (load 1.31)
+diff.sh: base p6str nospesh run 1 (load 1.31)
+diff.sh: base p6str nospesh run 2 (load 1.29)
+diff.sh: base p6str nospesh run 3 (load 1.29)
+diff.sh: base p6-raku spesh run 1 (load 1.29)
+diff.sh: base p6-raku spesh run 2 (load 1.24)
+diff.sh: base p6-raku spesh run 3 (load 1.19)
+diff.sh: base p6-raku nospesh run 1 (load 1.16)
+diff.sh: base p6-raku nospesh run 2 (load 1.14)
+diff.sh: base p6-raku nospesh run 3 (load 1.12)
+diff.sh: base p6-serial spesh run 1 (load 1.11)
+diff.sh: base p6-serial spesh run 2 (load 1.11)
+diff.sh: base p6-serial spesh run 3 (load 1.11)
+diff.sh: base p6-serial nospesh run 1 (load 1.10)
+diff.sh: base p6-serial nospesh run 2 (load 1.10)
+diff.sh: base p6-serial nospesh run 3 (load 1.10)
+diff.sh: head through nqp loads .superpowers/p6/p6-t-base/lib/libmoar.so
+diff.sh: head through rakudo loads .superpowers/p6/p6-t-base/lib/libmoar.so
+diff.sh: head p6int spesh run 1 (load 1.10)
+diff.sh: head-p6int-spesh-1 failed with exit 139; see .superpowers/p6/mut-small-set-str/head-p6int-spesh-1.out and .superpowers/p6/mut-small-set-str/head-p6int-spesh-1.err
+diff.sh exit 4 after 114 s

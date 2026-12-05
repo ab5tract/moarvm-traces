@@ -168,12 +168,22 @@ opaque.kind.getattr: isstr=1 of.attribute.type=1 unbox_s=chars=9000 ords=[945,94
 gc.boxes.made: 3000 boxes sha1=96FA9CD36372FBC18B6F549E9172AAFF675C7710
 gc.boxes.after.one.collection: 3000 boxes sha1=96FA9CD36372FBC18B6F549E9172AAFF675C7710
 gc.boxes.after.three.collections: 3000 boxes sha1=96FA9CD36372FBC18B6F549E9172AAFF675C7710
-gc.clones.of.old.boxes: 3000 boxes sha1=96FA9CD36372FBC18B6F549E9172AAFF675C7710
+gc.boxes.overwritten: 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF71F9EB19 then 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF71F9EB19 then 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF71F9EB19
+gc.clones.of.old.boxes: 3000 boxes sha1=983D65A13D32DAA618B723A4D0B8DDEF71F9EB19
 gc.barrier.objects.made: 2000 objects sha1=5FF07D46300B77C8C226A1F81BB559AFD1FFA9BE
 gc.barrier.round.1: 2000 objects sha1=E08CC7439E885983FDEBB3C8EAC609D4F4BED578 then 2000 objects sha1=E08CC7439E885983FDEBB3C8EAC609D4F4BED578
 gc.barrier.round.2: 2000 objects sha1=5386B4AFE0FD3B54A09BD59D7E3B01E2F495A4D4 then 2000 objects sha1=5386B4AFE0FD3B54A09BD59D7E3B01E2F495A4D4
 gc.barrier.round.3: 2000 objects sha1=58BE69F7C2A5A9CCB250091C6768B735E0813989 then 2000 objects sha1=58BE69F7C2A5A9CCB250091C6768B735E0813989
 gc.barrier.clones: 2000 objects sha1=58BE69F7C2A5A9CCB250091C6768B735E0813989
+gc.barrier.settled: 2000 objects sha1=58BE69F7C2A5A9CCB250091C6768B735E0813989
+gc.barrier.set_str.overwritten.round.1: 2000 objects sha1=E1BC9247E7FBD46D983475A4051911F3ABD5DF0D
+gc.barrier.copy_to.overwritten.round.1: 2000 objects sha1=EF6E381411E41AD18354519F644EF29DB303F975
+gc.barrier.set_str.overwritten.round.2: 2000 objects sha1=81F2F7E15D6438593C4EBB3A2BF590F965BF8169
+gc.barrier.copy_to.overwritten.round.2: 2000 objects sha1=CC50752EDA9103E1E8D70BF27C4AA423D4E7573E
+gc.barrier.set_str.overwritten.round.3: 2000 objects sha1=4DD935F4D45C7A3E5993D318AD4B028573B5085C
+gc.barrier.copy_to.overwritten.round.3: 2000 objects sha1=C5784FE10208349C9248CC14F883DFA5ACABDE98
+gc.barrier.copy_to.other.type: DIED P6opaque: representation mismatch when storing value (of type BOOTStr) to attribute (of type collected)
+gc.barrier.copy_to.other.type.kept: chars=15 ords=[115,116,114,105] sha1=A3B1CB2DECFB73E3B0B45311EA7E480EAA9725FD
 loop.own: nulls=15822 lengths=2287386168 codes=1111700578
 loop.composed: nulls=15822 lengths=2287386168 codes=1111700578
 loop.bootstr: nulls=15822 lengths=2287386168 codes=1111700578
