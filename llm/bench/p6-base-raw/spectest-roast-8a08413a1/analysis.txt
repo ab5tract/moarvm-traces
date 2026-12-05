@@ -1,0 +1,18 @@
+## per run
+run 1 base: wall 306.67 (5:06.67) RSS 805072 user 4151.44 exit 0 Result: PASS todo 0 todo-list-equal-to-z017 False
+  Files=1365, Tests=138712, 300 wallclock secs (35.64 usr  9.33 sys + 4111.50 cusr 1571.95 csys = 5728.42 CPU)
+run 2 head: wall 310.85 (5:10.85) RSS 812140 user 4104.61 exit 0 Result: PASS todo 0 todo-list-equal-to-z017 False
+  Files=1365, Tests=138712, 304 wallclock secs (35.36 usr  9.74 sys + 4064.88 cusr 1670.78 csys = 5780.76 CPU)
+run 3 head: wall 314.33 (5:14.33) RSS 800080 user 4082.63 exit 0 Result: PASS todo 0 todo-list-equal-to-z017 False
+  Files=1365, Tests=138712, 306 wallclock secs (36.02 usr  9.61 sys + 4042.21 cusr 1779.80 csys = 5867.64 CPU)
+run 4 base: wall 323.45 (5:23.45) RSS 795832 user 4078.47 exit 0 Result: PASS todo 0 todo-list-equal-to-z017 False
+  Files=1365, Tests=138712, 316 wallclock secs (35.34 usr 10.09 sys + 4038.65 cusr 1939.22 csys = 6023.30 CPU)
+run 5 base: wall 324.71 (5:24.71) RSS 809704 user 4047.52 exit 0 Result: PASS todo 0 todo-list-equal-to-z017 False
+  Files=1365, Tests=138712, 317 wallclock secs (34.87 usr 10.40 sys + 4008.21 cusr 2014.41 csys = 6067.89 CPU)
+run 6 head: wall 322.93 (5:22.93) RSS 802932 user 4040.22 exit 0 Result: PASS todo 0 todo-list-equal-to-z017 False
+  Files=1365, Tests=138712, 316 wallclock secs (35.60 usr 10.00 sys + 4000.38 cusr 2015.92 csys = 6061.90 CPU)
+
+base: wall [306.67, 323.45, 324.71] median 323.45 spread 306.67-324.71 (0.0558); RSS [805072, 795832, 809704] median 805072 spread 795832-809704 (0.0172); user median 4078.47
+head: wall [310.85, 314.33, 322.93] median 314.33 spread 310.85-322.93 (0.0384); RSS [812140, 800080, 802932] median 802932 spread 800080-812140 (0.0150); user median 4082.63
+ratio head/base: wall 0.972 RSS 0.997 user 1.001
+z017 reference: Files=1365 Tests=138715, 29 TODO-passed files

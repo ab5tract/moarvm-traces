@@ -1,4 +1,4 @@
-# p6 base gates: the rebased port against the C collector and C REPRs at 41a4d2b3d: oracle 8 of 8, crc-getter 0.996 / 0.994 and 0.992 / 1.001, spectest wall 1.003 / RSS 0.997, the same two failing files on both sides
+# p6 base gates: the rebased port against the C collector and C REPRs at 41a4d2b3d: oracle 8 of 8, crc-getter 0.996 / 0.994 and 0.992 / 1.001, spectest wall 1.003 / RSS 0.997, the same two failing files on both sides; at the latest roast (8a08413a1) no failing file, wall 0.972 / RSS 0.997
 
 ```
 p6 base record (Task 1, Step 4; spec 8.1: the gates the rebase of 2026-12-02 left unrun)
@@ -25,6 +25,7 @@ Raw:           p6-base-raw/ (master.sh, master.log, oracle/, crc-ab/, spectest/,
 | crc-getter, `--bad-packages` | wall 0.992 (inside), RSS 1.001 (inside) | pass |
 | Spectest, wall and peak RSS | wall 1.003 (inside the control's range), RSS 0.997 (inside) | pass |
 | Spectest, failures | the same two files fail in all six runs, three a side; nothing fails on one side only | pass by the rule; **a finding** (below) |
+| Spectest again at the latest roast (8a08413a1, section 4, added 2026-12-05) | six runs, every one exit 0 and Result: PASS, no failing file; wall 0.972 (inside the control's range), RSS 0.997 (inside) | pass |
 
 Nothing here stops the campaign: no cell differs, no ratio is outside the control's spread and above 1 percent,
 and no failure is on one side only. No re-run was needed or taken.
@@ -201,10 +202,92 @@ TODO-passed: all six runs list the same 30 files and tests. That is the 29 of th
 **Zero failures on one side only; two files fail on both sides because the pinned roast is older than the
 rebased Rakudo.**
 
+## 4. Spectest A/B at the latest roast, 8a08413a1 (added 2026-12-05)
+
+Section 3 ran roast at the pinned commit fb1d87214, where two files fail on both sides because that roast is
+older than the rebased Rakudo. The campaign now uses the latest roast (traces cfa899e), and the gate was run
+again there with the same two prefixes (still the builds of 41a4d2b3d). The driver was started by the
+controller; this section was written from its output directory, copied whole to the raw directory.
+
+```
+Command:       sh traces/llm/bench/p6-spectest-driver.sh <root>/spectest-roast-8a08413a1 b-cc-base b-zz-base
+               (the driver of section 3 as it is at traces cfa899e: it records the roast commit of each run and
+               stops if it changes; otherwise as in section 3: six runs in the order base head head base base
+               head, TEST_JOBS=24, MemoryMax=24G, python3 tools/bench/timev.py, make -o spectest_update spectest)
+When:          2026-12-05 02:18:47-03:03:31 CET
+Roast:         8a08413a1 (2026-12-01, "Fix/remove erroneous trait tests (#934)") in every run's line of runs.log
+Raw:           p6-base-raw/spectest-roast-8a08413a1/ (runs.log, run<N>-<side>.time, run<N>-<side>.log, and
+               analysis.txt from `python3 p6-base-raw/spectest/analyze.py <raw> va-spectest-raw`)
+```
+
+Load before each run (1-, 5-, 15-minute; the driver waits for a 1-minute load under 2.0; `moar-procs-before 0
+raku-procs-before 0` and the side's own libmoar.so under `maps` in every start line of runs.log):
+
+```
+run 1 base start 02:18:47 load 0.11 0.42 0.77
+run 2 head start 02:26:54 load 0.85 8.82 6.59
+run 3 head start 02:35:05 load 0.78 10.72 10.24
+run 4 base start 02:43:20 load 0.94 10.99 12.30
+run 5 base start 02:50:43 load 1.94 13.35 14.44
+run 6 head start 02:58:08 load 1.95 14.15 15.93
+```
+
+Per run. Every run: `make` exit 0 (runs.log and the `.time` file), Files=1365, Tests=138712, "All tests
+successful.", Result: PASS; no failing file and no failing test; no "Test Summary Report" and no "TODO passed"
+line (TODO-passed count 0).
+
+| run | side | exit | wall s | peak RSS kB | user CPU s | system CPU s | harness line: cusr / csys |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 1 | base | 0 | 306.67 | 805072 | 4151.44 | 1584.05 | 4111.50 / 1571.95 |
+| 2 | head | 0 | 310.85 | 812140 | 4104.61 | 1683.18 | 4064.88 / 1670.78 |
+| 3 | head | 0 | 314.33 | 800080 | 4082.63 | 1792.08 | 4042.21 / 1779.80 |
+| 4 | base | 0 | 323.45 | 795832 | 4078.47 | 1951.84 | 4038.65 / 1939.22 |
+| 5 | base | 0 | 324.71 | 809704 | 4047.52 | 2027.46 | 4008.21 / 2014.41 |
+| 6 | head | 0 | 322.93 | 802932 | 4040.22 | 2028.77 | 4000.38 / 2015.92 |
+
+| | base b-cc-base | head b-zz-base | head/base |
+|---|---|---|---:|
+| wall s, median [min-max] (spread) | 323.45 [306.67-324.71] (0.0558) | 314.33 [310.85-322.93] (0.0384) | 0.972 |
+| peak RSS kB, median [min-max] (spread) | 805072 [795832-809704] (0.0172) | 802932 [800080-812140] (0.0150) | 0.997 |
+| user CPU s, median | 4078.47 | 4082.63 | 1.001 |
+
+Gate ("a spectest wall or RSS ratio outside the control's spread and above 1 percent"; a new failure):
+
+- Wall 0.972: the head median (314.33 s) is inside the control's range (306.67-324.71 s) and below 1.
+  **Pass.**
+- RSS 0.997: the head median (802,932 kB) is inside the control's range (795,832-809,704 kB). **Pass.**
+- Failures: none on either side. **Pass.** Every run completed.
+
+The wall ratio says less than its distance from 1 suggests. The six runs got slower in the order they were
+run, whichever side they were: 306.67, 310.85, 314.33, 323.45, 324.71, 322.93 s, with the system time
+rising from 1,584 to 2,029 s and the user time falling from 4,151 to 4,040 s. The head had runs 2, 3 and 6
+and the control runs 1, 4 and 5, so the control's median is one of the late, slow runs and the head's one
+of the early ones. The runs next to each other in time: run 2 (head) against run 1 (base) +1.4 percent;
+run 3 (head) against run 4 (base) -2.8 percent; run 6 (head) against run 5 (base) -0.5 percent. What made
+the later runs slower was not looked into (the 5- and 15-minute loads at each start are the earlier runs'
+own). Three runs a side inside such a drift do not rank the two builds; they show no head run outside the
+control's range.
+
+### The two files that failed at fb1d87214
+
+`t/spec/S02-types/WHICH.t` and `t/spec/S32-num/int.t` failed in all six runs of section 3, on both sides. At
+8a08413a1 both are `ok` in all six runs (three a side), in the harness; they were not run alone this time.
+That agrees with section 3's classification (the pinned roast tested names that upstream Rakudo 428aace216
+removed; the latest roast does not): **the stack's spectest is clean at the latest roast, on the C collector
+with C REPRs and on the port.**
+
+Other differences from section 3's runs, on both sides alike: Tests=138712 (137,065 there, where `WHICH.t`
+stopped after 7 of its tests; the earlier campaigns' roast had 138,715); TODO-passed 0 (30 files there); 256
+fudged files (`*.rakudo.moar` lines in a log) against 301. These are the roast's changes between the two
+commits and were not gone through.
+
+Not done here: no file was run alone; the six logs were compared by their counts and their result lines
+(the order of the lines differs between runs of 24 jobs), not line by line.
+
 ## What this record does not cover
 
 - The control keeps the `[zig]` section (hash engine, intcache, time) in Zig; a `-Dzig-impl=false` build was
   not part of this gate.
 - The stress and gc-debug level 2/3 builds, Rakudo's `make test`, nqp's suite and the Perl build were not run
   here (Task 5 runs the suites for the family).
-- The first spectest run's slowness (above) was not investigated.
+- The first spectest run's slowness (above) was not investigated, nor the drift over the six runs of section 4.
