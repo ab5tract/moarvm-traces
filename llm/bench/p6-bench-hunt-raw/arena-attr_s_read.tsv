@@ -1,0 +1,28 @@
+directories: a-s-read g-branch-attr_s_read g-dcache-attr_s_read g-frontend-attr_s_read g-indirect-attr_s_read g-itlb-attr_s_read g-misc-attr_s_read g-stalls-attr_s_read g-storeload-attr_s_read noaslr-attr_s_read pad1000-attr_s_read pad3000-attr_s_read
+side	bit	processes_clear	processes_set	median_cycles_clear	median_cycles_set	set_over_clear
+p6-c-base	all	200		1.198e+10		
+p6-c-base	28	96	104	1.197e+10	1.2e+10	1.0026
+p6-c-base	29	105	95	1.203e+10	1.194e+10	0.9923
+p6-c-base	30	99	101	1.195e+10	1.199e+10	1.0036
+p6-c-base	31	103	97	1.199e+10	1.198e+10	0.9991
+p6-c-base	32	95	105	1.197e+10	1.2e+10	1.0025
+p6-c-base	33	105	95	1.198e+10	1.197e+10	0.9989
+p6-c-base	34	94	106	1.193e+10	1.203e+10	1.0084
+p6-c-base	35	108	92	1.2e+10	1.197e+10	0.9974
+p6-c-base	36	86	114	1.196e+10	1.199e+10	1.0027
+p6-c-base	37	94	106	1.194e+10	1.2e+10	1.0045
+p6-c-base	38	94	106	1.194e+10	1.203e+10	1.0072
+p6-c-base	39	96	104	1.199e+10	1.197e+10	0.9982
+p6-n-base	all	200		1.284e+10		
+p6-n-base	28	97	103	1.286e+10	1.282e+10	0.9967
+p6-n-base	29	104	96	1.284e+10	1.283e+10	0.9991
+p6-n-base	30	106	94	1.282e+10	1.286e+10	1.0024
+p6-n-base	31	106	94	1.285e+10	1.283e+10	0.9990
+p6-n-base	32	96	104	1.274e+10	1.29e+10	1.0128
+p6-n-base	33	101	99	1.271e+10	1.291e+10	1.0156
+p6-n-base	34	94	106	1.282e+10	1.285e+10	1.0021
+p6-n-base	35	108	92	1.28e+10	1.288e+10	1.0055
+p6-n-base	36	92	108	1.276e+10	1.291e+10	1.0114
+p6-n-base	37	86	114	1.282e+10	1.284e+10	1.0016
+p6-n-base	38	105	95	1.28e+10	1.288e+10	1.0066
+p6-n-base	39	98	102	1.284e+10	1.284e+10	1.0005

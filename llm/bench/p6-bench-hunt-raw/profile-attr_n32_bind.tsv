@@ -1,0 +1,45 @@
+side	run	seconds	samples	samples_in_libmoar
+p6-c-base	1	2.0884	9108	9065
+p6-n-base	1	2.2377	9711	9682
+p6-n-base	2	2.1765	9459	9419
+p6-c-base	2	2.1244	9253	9210
+p6-c-base	3	2.1282	9245	9224
+p6-n-base	3	2.2233	9668	9640
+p6-n-base	4	2.3392	10109	10083
+p6-c-base	4	2.0932	9117	9099
+p6-c-base	5	2.1625	9393	9365
+p6-n-base	5	2.0901	9110	9082
+p6-n-base	6	2.2112	9578	9553
+p6-c-base	6	2.1172	9214	9191
+p6-c-base	7	2.1823	9483	9454
+p6-n-base	7	2.1936	9545	9521
+p6-n-base	8	2.0865	9111	9084
+p6-c-base	8	2.1195	9220	9188
+
+symbol	p6-c-base_seconds	p6-n-base_seconds	head_minus_control_ms
+MVMP6opaque_initialize	0.3110	0.3718	+60.8
+MVM_interp_run	0.6128	0.5829	-29.8
+MVM_spesh_osr_poll_for_result	0.0718	0.0994	+27.5
+MVM_string_substrings_equal_nocheck	0.7279	0.7531	+25.2
+uv_exepath	0.1470	0.1356	-11.5
+MVMP6num_initialize	0.0122	0.0102	-1.9
+MVM_string_equal	0.3296	0.3280	-1.5
+MVM_disp_program_run	0.0133	0.0145	+1.2
+MVM_validate_static_frame	0.0025	0.0033	+0.8
+MVM_VMArray_push	0.0054	0.0047	-0.7
+MVM_spesh_frame_walker_get_lex	0.0035	0.0042	+0.7
+MVM_backend_config	0.0042	0.0037	-0.5
+MVM_args_get_required_pos_obj	0.0030	0.0035	+0.5
+MVM_callstack_unwind_frame	0.0041	0.0037	-0.4
+MVM_frame_dispatch	0.0056	0.0059	+0.3
+MVM_str_hash_fetch	0.0009	0.0012	+0.2
+MVM_frame_lexical_lookup_using_frame_walker	0.0010	0.0012	+0.2
+MVM_string_index_of_grapheme	0.0014	0.0012	-0.2
+MVM_disp_inline_cache_get_kind	0.0078	0.0077	-0.2
+MVM_index_hash_fetch	0.0044	0.0042	-0.2
+MVM_VMArray_at_pos	0.0017	0.0015	-0.2
+MVM_args_set_result_obj	0.0023	0.0025	+0.1
+MVM_nfa_run_proto	0.0060	0.0059	-0.1
+MVM_spesh_frame_walker_next	0.0019	0.0018	-0.1
+# outside libmoar, p6-c-base: [unknown] 0.0054 s, ld-linux-x86-64.so.2 0.0019 s, libc.so.6 0.0001 s
+# outside libmoar, p6-n-base: [unknown] 0.0052 s, ld-linux-x86-64.so.2 0.0018 s, libc.so.6 0.0002 s, [vdso] 0.0000 s

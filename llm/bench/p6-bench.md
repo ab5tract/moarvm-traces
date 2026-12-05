@@ -223,6 +223,10 @@ so on; `p6-i-base`, with P6int alone in Zig, exists at Task 3's commit) and the 
 builds that Step 9 names; a control with the C REPRs and a changed layout, to measure what layout alone
 does; `perf record` on unstripped builds to see which instructions the cycles are charged to.
 
+**Looked at since (ruling R16, the same day): `p6-bench-hunt.md`.** The three questions above are answered
+there by builds: the miss follows where the code sits in the library, not the REPRs. The verdict of this
+record is not changed by it.
+
 **How much it is in a whole program.** The spectest, which the specialiser runs hot, reads 0.978 for the
 head (`p6-spectest.txt`). The crc-getter reads 1.004 and 1.007, inside the control's range, with the head's
 round median above the control's in 12 rounds of 14 (`p6-crc-ab.md`): a difference of about half a percent

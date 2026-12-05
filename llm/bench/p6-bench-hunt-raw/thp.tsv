@@ -1,0 +1,9 @@
+directory	side	processes	anon_huge_kb_lowest	median	highest	page_faults_lowest	median	highest	rho_anon_huge_with_cycles
+a-s-read	p6-c-base	24	47104	49152	51200	1638	2150	2665	-0.06
+a-s-read	p6-n-base	24	43008	47104	53248	1129	2661	3687	0.11
+a-n32-bind	p6-c-base	24	26624	32768	36864	1117	2144	3681	0.31
+a-n32-bind	p6-n-base	24	26624	32768	36864	1121	2145	3680	-0.29
+thp-off-attr_s_read	p6-c-base	24	0	0	0	14211	14286	14315	nan
+thp-off-attr_s_read	p6-n-base	24	0	0	0	14224	14285	14326	nan
+thp-off-attr_n32_bind	p6-c-base	24	0	0	0	10121	10178	10229	nan
+thp-off-attr_n32_bind	p6-n-base	24	0	0	0	10125	10193	10232	nan

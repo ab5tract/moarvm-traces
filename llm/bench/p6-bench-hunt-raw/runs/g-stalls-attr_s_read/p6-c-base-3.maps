@@ -1,0 +1,9 @@
+02500000-02521000 rw-p 00000000 00:00 0                                  [heap]
+3df50000000-3df90000000 rw-p 00000000 00:00 0                            [anon:mimalloc]
+7fd54c3c0000-7fd54c600000 rw-p 00000000 00:00 0                          [anon:mimalloc]
+7fd54ca00000-7fd54d177000 r--p 00000000 00:1b 20539750                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+7fd54d177000-7fd54d3be000 r-xp 00776000 00:1b 20539750                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+7fd54d3be000-7fd54d4aa000 r--p 009bc000 00:1b 20539750                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+7fd54d4aa000-7fd54d4d8000 rw-p 00aa7000 00:1b 20539750                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+7fd54d53f000-7fd54d559000 rw-p 00000000 00:00 0                          [anon:mimalloc]
+7ffdc9229000-7ffdc924b000 rw-p 00000000 00:00 0                          [stack]

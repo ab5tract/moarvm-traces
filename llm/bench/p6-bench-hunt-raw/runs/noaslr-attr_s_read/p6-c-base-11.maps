@@ -1,0 +1,52 @@
+01000000-01001000 r--p 00000000 00:1b 20465464                           /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/nqp-m
+01001000-01003000 r-xp 00000000 00:1b 20465464                           /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/nqp-m
+01003000-01004000 r--p 00001000 00:1b 20465464                           /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/nqp-m
+01004000-01005000 rw-p 00000000 00:00 0 
+01005000-01026000 rw-p 00000000 00:00 0                                  [heap]
+3f6a0000000-3f6e0000000 rw-p 00000000 00:00 0                            [anon:mimalloc]
+7ffff69b0000-7ffff6a40000 r--p 00000000 00:1b 20465459                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/QAST.moarvm
+7ffff6a40000-7ffff6b69000 r--p 00000000 00:1b 20465457                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/MASTOps.moarvm
+7ffff6b69000-7ffff6bd4000 r--p 00000000 00:1b 20465456                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/NQPHLL.moarvm
+7ffff6bd4000-7ffff6bf1000 r--p 00000000 00:1b 20465454                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/QASTNode.moarvm
+7ffff6bf1000-7ffff6c25000 r--p 00000000 00:1b 20465455                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/QRegex.moarvm
+7ffff6c25000-7ffff6c89000 r--p 00000000 00:1b 20465460                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/NQPP6QRegex.moarvm
+7ffff6c89000-7ffff6ec9000 rw-p 00000000 00:00 0                          [anon:mimalloc]
+7ffff6ec9000-7ffff6ed9000 r--p 00000000 00:1b 4147511                    /usr/lib/libm.so.6
+7ffff6ed9000-7ffff6f75000 r-xp 00010000 00:1b 4147511                    /usr/lib/libm.so.6
+7ffff6f75000-7ffff6ffe000 r--p 000ac000 00:1b 4147511                    /usr/lib/libm.so.6
+7ffff6ffe000-7ffff6fff000 r--p 00134000 00:1b 4147511                    /usr/lib/libm.so.6
+7ffff6fff000-7ffff7000000 rw-p 00135000 00:1b 4147511                    /usr/lib/libm.so.6
+7ffff7000000-7ffff7024000 r--p 00000000 00:1b 4147501                    /usr/lib/libc.so.6
+7ffff7024000-7ffff719f000 r-xp 00024000 00:1b 4147501                    /usr/lib/libc.so.6
+7ffff719f000-7ffff7215000 r--p 0019f000 00:1b 4147501                    /usr/lib/libc.so.6
+7ffff7215000-7ffff7219000 r--p 00214000 00:1b 4147501                    /usr/lib/libc.so.6
+7ffff7219000-7ffff721b000 rw-p 00218000 00:1b 4147501                    /usr/lib/libc.so.6
+7ffff721b000-7ffff7223000 rw-p 00000000 00:00 0 
+7ffff7226000-7ffff723d000 r--p 00000000 00:1b 20465458                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/MASTNodes.moarvm
+7ffff723d000-7ffff7257000 r--p 00000000 00:1b 20465451                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/nqpmo.moarvm
+7ffff7257000-7ffff731a000 r--p 00000000 00:1b 20465461                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/nqp.moarvm
+7ffff731a000-7ffff7326000 r--p 00000000 00:1b 2972009                    /usr/lib/libzstd.so.1.5.7
+7ffff7326000-7ffff73ed000 r-xp 0000c000 00:1b 2972009                    /usr/lib/libzstd.so.1.5.7
+7ffff73ed000-7ffff73fe000 r--p 000d3000 00:1b 2972009                    /usr/lib/libzstd.so.1.5.7
+7ffff73fe000-7ffff73ff000 r--p 000e4000 00:1b 2972009                    /usr/lib/libzstd.so.1.5.7
+7ffff73ff000-7ffff7400000 rw-p 000e5000 00:1b 2972009                    /usr/lib/libzstd.so.1.5.7
+7ffff7400000-7ffff7b77000 r--p 00000000 00:1b 20539750                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+7ffff7b77000-7ffff7dbe000 r-xp 00776000 00:1b 20539750                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+7ffff7dbe000-7ffff7eaa000 r--p 009bc000 00:1b 20539750                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+7ffff7eaa000-7ffff7ed8000 rw-p 00aa7000 00:1b 20539750                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+7ffff7ed8000-7ffff7edf000 rw-p 00000000 00:00 0 
+7ffff7ef4000-7ffff7f0d000 r--p 00000000 00:1b 20465453                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/NQPCORE.setting.moarvm
+7ffff7f0d000-7ffff7f12000 r--p 00000000 00:1b 20465452                   /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/share/nqp/lib/ModuleLoader.moarvm
+7ffff7f12000-7ffff7f2c000 rw-p 00000000 00:00 0                          [anon:mimalloc]
+7ffff7f2c000-7ffff7f73000 rw-p 00000000 00:00 0 
+7ffff7f73000-7ffff7fb8000 r--p 00000000 00:1b 4855220                    /etc/ld.so.cache
+7ffff7fb8000-7ffff7fbc000 r--p 00000000 00:00 0                          [vvar]
+7ffff7fbc000-7ffff7fbe000 r-xp 00000000 00:00 0                          [vdso]
+7ffff7fbe000-7ffff7fbf000 r--p 00000000 00:1b 4147492                    /usr/lib/ld-linux-x86-64.so.2
+7ffff7fbf000-7ffff7fec000 r-xp 00001000 00:1b 4147492                    /usr/lib/ld-linux-x86-64.so.2
+7ffff7fec000-7ffff7ffb000 r--p 0002e000 00:1b 4147492                    /usr/lib/ld-linux-x86-64.so.2
+7ffff7ffb000-7ffff7ffd000 r--p 0003d000 00:1b 4147492                    /usr/lib/ld-linux-x86-64.so.2
+7ffff7ffd000-7ffff7ffe000 rw-p 0003f000 00:1b 4147492                    /usr/lib/ld-linux-x86-64.so.2
+7ffff7ffe000-7ffff7fff000 rw-p 00000000 00:00 0 
+7ffffffdd000-7ffffffff000 rw-p 00000000 00:00 0                          [stack]
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]

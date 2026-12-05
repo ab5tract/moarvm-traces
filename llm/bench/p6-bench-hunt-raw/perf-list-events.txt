@@ -1,0 +1,118 @@
+  bp_de_redirect
+       [Decode Redirects. Unit: cpu]
+        cpu/event=0x91/
+  bp_dyn_ind_pred
+       [Dynamic Indirect Predictions. Unit: cpu]
+        cpu/event=0x8e/
+  bp_l1_btb_correct
+       [L1 Branch Prediction Overrides Existing Prediction (speculative).
+        Unit: cpu]
+        cpu/event=0x8a/
+--
+  bp_l2_btb_correct
+       [L2 Branch Prediction Overrides Existing Prediction (speculative).
+        Unit: cpu]
+        cpu/event=0x8b/
+--
+  bp_l1_tlb_miss_l2_tlb_hit
+       [L1 ITLB Miss,L2 ITLB Hit. The number of instruction fetches that miss
+        in the L1 ITLB but hit in the L2 ITLB. Unit: cpu]
+        cpu/event=0x84/
+  bp_l1_tlb_miss_l2_tlb_miss
+       [The number of instruction fetches that miss in both the L1 and L2
+        TLBs. Unit: cpu]
+        cpu/event=0x85,umask=0xff/
+--
+  ic_fetch_stall.ic_stall_any
+       [Instruction Pipe Stall. IC pipe was stalled during this clock cycle
+        for any reason (nothing valid in pipe ICM1). Unit: cpu]
+        cpu/event=0x87,umask=4/
+--
+  ic_oc_mode_switch.ic_oc_mode_switch
+       [OC Mode Switch. IC to OC mode switch. Unit: cpu]
+        cpu/event=0x28a,umask=1/
+  ic_oc_mode_switch.oc_ic_mode_switch
+       [OC Mode Switch. OC to IC mode switch. Unit: cpu]
+        cpu/event=0x28a,umask=2/
+  ic_tag_hit_miss.all_instruction_cache_accesses
+--
+  ic_tag_hit_miss.instruction_cache_miss
+       [Instruction Cache Miss. Counts various IC tag related hit and miss
+        events. Unit: cpu]
+        cpu/event=0x18e,umask=0x18/
+--
+  ex_ret_brn_ind_misp
+       [Retired Indirect Branch Instructions Mispredicted. Unit: cpu]
+        cpu/event=0xca/
+  ex_ret_brn_misp
+       [Retired Branch Instructions Mispredicted. Unit: cpu]
+        cpu/event=0xc3/
+  ex_ret_brn_resync
+--
+  ls_bad_status2.stli_other
+       [Non-forwardable conflict; used to reduce STLI's via software. All
+        reasons. Store To Load Interlock (STLI) are loads that were unable to
+        complete because of a possible match with an older store,and the older
+--
+  ls_dmnd_fills_from_sys.int_cache
+       [Demand Data Cache Fills by Data Source. From L3 or different L2 in
+        same CCX. Unit: cpu]
+        cpu/event=0x43,umask=2/
+  ls_dmnd_fills_from_sys.lcl_l2
+       [Demand Data Cache Fills by Data Source. From Local L2 to the core.
+        Unit: cpu]
+        cpu/event=0x43,umask=1/
+  ls_dmnd_fills_from_sys.mem_io_local
+       [Demand Data Cache Fills by Data Source. From DRAM or IO connected in
+        same node. Unit: cpu]
+        cpu/event=0x43,umask=8/
+--
+  ls_l1_d_tlb_miss.all
+       [All L1 DTLB Misses or Reloads. Use l1_dtlb_misses instead. Unit: cpu]
+        cpu/event=0x45,umask=0xff/
+  ls_l1_d_tlb_miss.tlb_reload_1g_l2_hit
+--
+  ls_misal_loads.ma64
+       [The number of 64B misaligned (i.e.,cacheline crossing) loads. Unit:
+        cpu]
+        cpu/event=0x47,umask=1/
+--
+  ls_stlf
+       [Number of STLF hits. Unit: cpu]
+        cpu/event=0x35/
+  ls_sw_pf_dc_fills.ext_cache_local
+--
+  ls_tablewalker.dside
+       [Total Page Table Walks on D-side. Unit: cpu]
+        cpu/event=0x46,umask=3/
+  ls_tablewalker.ic_type0
+--
+  de_dis_dispatch_token_stalls1.int_phy_reg_file_rsrc_stall
+       [Cycles where a dispatch group is valid but does not get dispatched due
+        to a Token Stall. Also counts cycles when the thread is not selected
+        to dispatch but would have been stalled due to a Token Stall. Integer
+--
+  de_dis_dispatch_token_stalls1.load_queue_rsrc_stall
+       [Cycles where a dispatch group is valid but does not get dispatched due
+        to a Token Stall. Also counts cycles when the thread is not selected
+        to dispatch but would have been stalled due to a Token Stall. Load
+--
+  de_dis_dispatch_token_stalls1.store_queue_rsrc_stall
+       [Cycles where a dispatch group is valid but does not get dispatched due
+        to a Token Stall. Also counts cycles when the thread is not selected
+        to dispatch but would have been stalled due to a Token Stall. Store
+--
+  de_dis_dispatch_token_stalls2.retire_token_stall
+       [Cycles where a dispatch group is valid but does not get dispatched due
+        to a token stall. Insufficient Retire Queue tokens available. Unit:
+        cpu]
+--
+  de_dis_uop_queue_empty_di0
+       [Cycles where the Micro-Op Queue is empty. Unit: cpu]
+        cpu/event=0xa9/
+
+--
+  l2_dtlb_misses
+       [L2 DTLB Misses & Data page walks. Unit: cpu]
+        cpu/event=0x45,umask=0xf0/
+  l2_itlb_misses

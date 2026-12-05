@@ -1,0 +1,34 @@
+setting	kind	base_median	head_median	ratio	control_spread	bar	verdict	base_spread	head_spread
+nospesh	box_i	1.9928	1.9681	0.9876	0.0391	0.0391	within	0.0351	0.0430
+nospesh	unbox_i	1.9375	1.9249	0.9935	0.0331	0.0331	within	0.0193	0.0089
+nospesh	box_u	1.7846	1.8065	1.0123	0.0386	0.0386	within	0.0287	0.0472
+nospesh	unbox_u	2.2874	2.3310	1.0191	0.0344	0.0344	within	0.0355	0.0187
+nospesh	box_n	2.1792	2.2390	1.0274	0.0369	0.0369	within	0.0380	0.0416
+nospesh	unbox_n	1.8457	1.8732	1.0149	0.0724	0.0724	within	0.0557	0.0404
+nospesh	box_s	2.2186	2.1972	0.9904	0.0234	0.0234	within	0.0131	0.0325
+nospesh	unbox_s	2.0498	2.0201	0.9855	0.0567	0.0567	within	0.0676	0.0664
+nospesh	attr_i8_bind	2.3722	2.2886	0.9648	0.0301	0.0301	below	0.0479	0.0343
+nospesh	attr_i8_read	2.1955	2.1948	0.9997	0.0552	0.0552	within	0.0445	0.0151
+nospesh	attr_i16_bind	2.1100	2.0446	0.9690	0.0344	0.0344	within	0.0323	0.0287
+nospesh	attr_i16_read	1.9585	1.9447	0.9930	0.0431	0.0431	within	0.0580	0.0313
+nospesh	attr_i32_bind	2.3598	2.3053	0.9769	0.0296	0.0296	within	0.0217	0.0242
+nospesh	attr_i32_read	2.1942	2.1923	0.9991	0.0452	0.0452	within	0.0384	0.0240
+nospesh	attr_i64_bind	2.1202	2.0546	0.9691	0.0184	0.0200	below	0.0189	0.0235
+nospesh	attr_i64_read	1.9863	1.9880	1.0009	0.0605	0.0605	within	0.0307	0.0269
+nospesh	attr_u8_bind	2.1554	2.1487	0.9969	0.0342	0.0342	within	0.0229	0.0364
+nospesh	attr_u8_read	2.2052	2.1908	0.9935	0.0307	0.0307	within	0.0173	0.0226
+nospesh	attr_u16_bind	2.1511	2.0905	0.9718	0.0315	0.0315	within	0.0285	0.0228
+nospesh	attr_u16_read	2.1700	2.1251	0.9793	0.0173	0.0200	below	0.0136	0.0404
+nospesh	attr_u32_bind	1.9640	1.8975	0.9661	0.0277	0.0277	below	0.0384	0.0399
+nospesh	attr_u32_read	1.9941	1.9307	0.9682	0.0247	0.0247	below	0.0264	0.0186
+nospesh	attr_u64_bind	2.1223	2.0057	0.9451	0.0254	0.0254	below	0.0194	0.0325
+nospesh	attr_u64_read	2.1496	2.0680	0.9620	0.0214	0.0214	below	0.0210	0.0273
+nospesh	attr_n32_bind	2.0502	1.9873	0.9693	0.0191	0.0200	below	0.0083	0.0376
+nospesh	attr_n32_read	1.9670	1.8740	0.9527	0.0188	0.0200	below	0.0213	0.0222
+nospesh	attr_n64_bind	2.1558	2.0712	0.9608	0.0203	0.0203	below	0.0301	0.0330
+nospesh	attr_n64_read	2.0657	1.9664	0.9519	0.0280	0.0280	below	0.0279	0.0182
+nospesh	attr_s_bind	2.3259	2.2507	0.9677	0.0522	0.0522	within	0.0390	0.0343
+nospesh	attr_s_read	2.3943	2.3774	0.9929	0.0399	0.0399	within	0.0664	0.0167
+# nospesh within: 19 box_i unbox_i box_u unbox_u box_n unbox_n box_s unbox_s attr_i8_read attr_i16_bind attr_i16_read attr_i32_bind attr_i32_read attr_i64_read attr_u8_bind attr_u8_read attr_u16_bind attr_s_bind attr_s_read
+# nospesh above: 0 
+# nospesh below: 11 attr_i8_bind attr_i64_bind attr_u16_read attr_u32_bind attr_u32_read attr_u64_bind attr_u64_read attr_n32_bind attr_n32_read attr_n64_bind attr_n64_read

@@ -1,0 +1,37 @@
+directory	first_run_ended	last_run_ended	kind	sides	processes_a_side_exit_0	not_exit_0	load_lowest	load_highest	lowest_coverage	options	events
+smoke	13:51:46	13:51:48	attr_s_read	p6-c-base p6-n-base	1/1	0	0.02	0.10	100.00	-	cycles:u,instructions:u,page-faults:u
+a-s-read	13:51:58	13:54:04	attr_s_read	p6-c-base p6-n-base	24/24	0	0.16	1.06	100.00	-	cycles:u,instructions:u,page-faults:u,ls_l1_d_tlb_miss.all:u,l2_dtlb_misses:u,ls_tablewalker.dside:u
+a-n32-bind	13:54:06	13:56:00	attr_n32_bind	p6-c-base p6-n-base	24/24	0	1.04	1.20	100.00	-	cycles:u,instructions:u,page-faults:u,ls_l1_d_tlb_miss.all:u,l2_dtlb_misses:u,ls_tablewalker.dside:u
+thp-off-attr_s_read	13:56:35	13:58:40	attr_s_read	p6-c-base p6-n-base	24/24	0	0.67	1.00	100.00	thp-off	cycles:u,instructions:u,page-faults:u
+thp-off-attr_n32_bind	13:58:43	14:00:36	attr_n32_bind	p6-c-base p6-n-base	24/24	0	1.00	1.18	100.00	thp-off	cycles:u,instructions:u,page-faults:u
+mux-storeload-attr_s_read	14:00:39	14:02:15	attr_s_read	p6-c-base p6-n-base	19/18	0	1.04	1.17	83.00	-	cycles:u,instructions:u,ls_stlf:u,ls_bad_status2.stli_other:u,ls_misal_loads.ma4k:u,ls_misal_loads.ma64:u
+g-storeload-attr_s_read	14:02:53	14:04:15	attr_s_read	p6-c-base p6-n-base	16/16	0	0.61	0.96	100.00	-	cycles:u,instructions:u,ls_stlf:u,ls_bad_status2.stli_other:u,ls_misal_loads.ma64:u
+g-dcache-attr_s_read	14:04:18	14:05:41	attr_s_read	p6-c-base p6-n-base	16/16	0	0.97	1.10	100.00	-	cycles:u,instructions:u,L1-dcache-load-misses:u,ls_dmnd_fills_from_sys.lcl_l2:u,ls_dmnd_fills_from_sys.int_cache:u
+g-frontend-attr_s_read	14:05:43	14:07:06	attr_s_read	p6-c-base p6-n-base	16/16	0	1.02	1.09	100.00	-	cycles:u,instructions:u,ic_fetch_stall.ic_stall_any:u,ic_oc_mode_switch.ic_oc_mode_switch:u,de_dis_uop_queue_empty_di0:u
+g-itlb-attr_s_read	14:07:09	14:08:31	attr_s_read	p6-c-base p6-n-base	16/16	0	1.06	1.23	100.00	-	cycles:u,instructions:u,bp_l1_tlb_miss_l2_tlb_hit:u,bp_l1_tlb_miss_l2_tlb_miss:u,ic_tag_hit_miss.instruction_cache_miss:u
+g-branch-attr_s_read	14:08:33	14:09:56	attr_s_read	p6-c-base p6-n-base	16/16	0	1.07	1.19	100.00	-	cycles:u,instructions:u,ex_ret_brn_misp:u,bp_l2_btb_correct:u,bp_l1_btb_correct:u
+g-indirect-attr_s_read	14:09:59	14:11:21	attr_s_read	p6-c-base p6-n-base	16/16	0	1.04	1.20	100.00	-	cycles:u,instructions:u,bp_dyn_ind_pred:u,ex_ret_brn_ind_misp:u,bp_de_redirect:u
+g-stalls-attr_s_read	14:11:24	14:12:46	attr_s_read	p6-c-base p6-n-base	16/16	0	1.05	1.14	100.00	-	cycles:u,instructions:u,de_dis_dispatch_token_stalls1.load_queue_rsrc_stall:u,de_dis_dispatch_token_stalls1.store_queue_rsrc_stall:u,de_dis_dispatch_token_stalls2.retire_token_stall:u
+g-misc-attr_s_read	14:12:49	14:14:11	attr_s_read	p6-c-base p6-n-base	16/16	0	1.06	1.45	100.00	-	cycles:u,instructions:u,de_dis_dispatch_token_stalls1.int_phy_reg_file_rsrc_stall:u,ic_oc_mode_switch.oc_ic_mode_switch:u,ls_dmnd_fills_from_sys.mem_io_local:u
+record-attr_s_read	14:14:14	14:14:54	attr_s_read	p6-c-base p6-n-base	8/8	0	1.21	1.41	-	record	none
+record-attr_n32_bind	14:14:56	14:15:32	attr_n32_bind	p6-c-base p6-n-base	8/8	0	1.16	1.42	-	record	none
+g-storeload-attr_n32_bind	14:15:35	14:16:50	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.27	1.41	100.00	-	cycles:u,instructions:u,ls_stlf:u,ls_bad_status2.stli_other:u,ls_misal_loads.ma64:u
+g-dcache-attr_n32_bind	14:16:52	14:18:08	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.14	1.34	100.00	-	cycles:u,instructions:u,L1-dcache-load-misses:u,ls_dmnd_fills_from_sys.lcl_l2:u,ls_dmnd_fills_from_sys.int_cache:u
+g-frontend-attr_n32_bind	14:18:11	14:19:26	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.08	1.21	100.00	-	cycles:u,instructions:u,ic_fetch_stall.ic_stall_any:u,ic_oc_mode_switch.ic_oc_mode_switch:u,de_dis_uop_queue_empty_di0:u
+g-itlb-attr_n32_bind	14:19:28	14:20:43	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.05	1.13	100.00	-	cycles:u,instructions:u,bp_l1_tlb_miss_l2_tlb_hit:u,bp_l1_tlb_miss_l2_tlb_miss:u,ic_tag_hit_miss.instruction_cache_miss:u
+g-branch-attr_n32_bind	14:20:45	14:22:01	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.05	1.36	100.00	-	cycles:u,instructions:u,ex_ret_brn_misp:u,bp_l2_btb_correct:u,bp_l1_btb_correct:u
+g-indirect-attr_n32_bind	14:22:03	14:23:18	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.10	1.18	100.00	-	cycles:u,instructions:u,bp_dyn_ind_pred:u,ex_ret_brn_ind_misp:u,bp_de_redirect:u
+g-stalls-attr_n32_bind	14:23:21	14:24:36	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.07	1.17	100.00	-	cycles:u,instructions:u,de_dis_dispatch_token_stalls1.load_queue_rsrc_stall:u,de_dis_dispatch_token_stalls1.store_queue_rsrc_stall:u,de_dis_dispatch_token_stalls2.retire_token_stall:u
+g-misc-attr_n32_bind	14:24:38	14:25:53	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.03	1.11	100.00	-	cycles:u,instructions:u,de_dis_dispatch_token_stalls1.int_phy_reg_file_rsrc_stall:u,ic_oc_mode_switch.oc_ic_mode_switch:u,ls_dmnd_fills_from_sys.mem_io_local:u
+noaslr-attr_s_read	14:25:57	14:27:20	attr_s_read	p6-c-base p6-n-base	16/16	0	1.09	1.22	100.00	no-aslr	cycles:u,instructions:u,bp_l1_btb_correct:u,bp_dyn_ind_pred:u,de_dis_uop_queue_empty_di0:u
+pad1000-attr_s_read	14:27:22	14:28:44	attr_s_read	p6-c-base p6-n-base	16/16	0	1.03	1.12	100.00	env-pad=1000	cycles:u,instructions:u,bp_l1_btb_correct:u,bp_dyn_ind_pred:u,de_dis_uop_queue_empty_di0:u
+pad3000-attr_s_read	14:28:47	14:30:09	attr_s_read	p6-c-base p6-n-base	16/16	0	1.10	1.32	100.00	env-pad=3000	cycles:u,instructions:u,bp_l1_btb_correct:u,bp_dyn_ind_pred:u,de_dis_uop_queue_empty_di0:u
+noaslr-attr_n32_bind	14:30:12	14:31:27	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.08	1.26	100.00	no-aslr	cycles:u,instructions:u,bp_l1_btb_correct:u,bp_dyn_ind_pred:u,de_dis_uop_queue_empty_di0:u
+pad1000-attr_n32_bind	14:31:30	14:32:54	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.13	1.76	100.00	env-pad=1000	cycles:u,instructions:u,bp_l1_btb_correct:u,bp_dyn_ind_pred:u,de_dis_uop_queue_empty_di0:u
+pad3000-attr_n32_bind	14:32:57	14:34:12	attr_n32_bind	p6-c-base p6-n-base	16/16	0	1.26	1.59	100.00	env-pad=3000	cycles:u,instructions:u,bp_l1_btb_correct:u,bp_dyn_ind_pred:u,de_dis_uop_queue_empty_di0:u
+preview-attr_s_read	14:41:52	14:43:35	attr_s_read	p6-c-base p6-n-base p6-q-base p6-p-base	10/10/10/10	0	0.56	1.12	100.00	-	cycles:u,instructions:u,bp_l1_btb_correct:u,ic_oc_mode_switch.ic_oc_mode_switch:u,de_dis_uop_queue_empty_di0:u
+preview-attr_n32_bind	14:43:37	14:45:12	attr_n32_bind	p6-c-base p6-n-base p6-q-base p6-p-base	10/10/10/10	0	1.07	1.16	100.00	-	cycles:u,instructions:u,bp_l1_btb_correct:u,ic_oc_mode_switch.ic_oc_mode_switch:u,de_dis_uop_queue_empty_di0:u
+five-front-attr_s_read	18:44:04	18:46:40	attr_s_read	p6-c-base p6-n-base p6-q-base p6-r-base p6-p-base	12/12/12/12/12	0	0.89	1.27	100.00	-	cycles:u,instructions:u,bp_l1_btb_correct:u,ic_oc_mode_switch.ic_oc_mode_switch:u,de_dis_uop_queue_empty_di0:u
+five-store-attr_s_read	18:46:42	18:49:16	attr_s_read	p6-c-base p6-n-base p6-q-base p6-r-base p6-p-base	12/12/12/12/12	0	1.04	1.14	100.00	-	cycles:u,instructions:u,ls_stlf:u,ls_bad_status2.stli_other:u,bp_dyn_ind_pred:u
+five-front-attr_n32_bind	18:49:18	18:51:42	attr_n32_bind	p6-c-base p6-n-base p6-q-base p6-r-base p6-p-base	12/12/12/12/12	0	1.06	1.29	100.00	-	cycles:u,instructions:u,bp_l1_btb_correct:u,ic_oc_mode_switch.ic_oc_mode_switch:u,de_dis_uop_queue_empty_di0:u
+five-store-attr_n32_bind	18:51:44	18:54:08	attr_n32_bind	p6-c-base p6-n-base p6-q-base p6-r-base p6-p-base	12/12/12/12/12	0	1.01	1.17	100.00	-	cycles:u,instructions:u,ls_stlf:u,ls_bad_status2.stli_other:u,bp_dyn_ind_pred:u

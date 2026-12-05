@@ -1,0 +1,4 @@
+kind attr_s_read runs_per_side 24 events cycles:u,instructions:u,page-faults:u sides p6-c-base,p6-n-base thp_off True no_aslr False env_pad 0 record False pin_cpu 1
+started 2026-12-05T13:56:33+0100
+fbf9531a61b539800cfe7525a09fc43dc573bc8a4804a90ab8e166a2a7eafb71  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+e186c0ed2a3b0cdc03f8e3196b5a5d4681dfc612658a71c4aa4143844ca907b3  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-n-base/lib/libmoar.so

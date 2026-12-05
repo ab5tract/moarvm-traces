@@ -1,0 +1,179 @@
+00000000008db330 <MVM_spesh_osr_poll_for_result@@Base>:
+  8db330:	push   %rbp
+  8db331:	push   %r15
+  8db333:	push   %r14
+  8db335:	push   %rbx
+  8db336:	sub    $0x18,%rsp
+  8db33a:	mov    %rdi,%rbx
+  8db33d:	mov    0x1a8(%rdi),%rsi
+  8db344:	mov    0x30(%rsi),%rax
+  8db348:	mov    0x78(%rax),%r14
+  8db34c:	mov    0x28(%r14),%ebp
+  8db350:	cmp    0x220(%rdi),%rax
+  8db357:	jne    8db365 <MVM_spesh_osr_poll_for_result@@Base+0x35>
+  8db359:	cmp    0x228(%rbx),%ebp
+  8db35f:	je     8db5f2 <MVM_spesh_osr_poll_for_result@@Base+0x2c2>
+  8db365:	mov    0x10(%rbx),%rax
+  8db369:	cmpb   $0x0,0x363(%rax)
+  8db370:	je     8db5e1 <MVM_spesh_osr_poll_for_result@@Base+0x2b1>
+  8db376:	mov    0xa0(%rsi),%rax
+  8db37d:	test   %rax,%rax
+  8db380:	je     8db38c <MVM_spesh_osr_poll_for_result@@Base+0x5c>
+  8db382:	cmpb   $0x0,0x13(%rax)
+  8db386:	jne    8db5e1 <MVM_spesh_osr_poll_for_result@@Base+0x2b1>
+  8db38c:	mov    0x18(%r14),%rsi
+  8db390:	mov    0x1a8(%rbx),%rax
+  8db397:	mov    0x50(%rax),%rcx
+  8db39b:	mov    %rcx,0x10(%rsp)
+  8db3a0:	vmovups 0x40(%rax),%xmm0
+  8db3a5:	vmovups %xmm0,(%rsp)
+  8db3aa:	mov    %rbx,%rdi
+  8db3ad:	call   9bc330 <MVM_spesh_arg_guard_run@plt>
+  8db3b2:	mov    0x1a8(%rbx),%rsi
+  8db3b9:	test   %eax,%eax
+  8db3bb:	js     8db5e1 <MVM_spesh_osr_poll_for_result@@Base+0x2b1>
+  8db3c1:	mov    0x20(%r14),%rcx
+  8db3c5:	mov    %eax,%eax
+  8db3c7:	mov    (%rcx,%rax,8),%r14
+  8db3cb:	mov    0xc4(%r14),%eax
+  8db3d2:	mov    0xc8(%r14),%edx
+  8db3d9:	cmp    0x8c(%rsi),%eax
+  8db3df:	ja     8db3e9 <MVM_spesh_osr_poll_for_result@@Base+0xb9>
+  8db3e1:	cmp    0x90(%rsi),%edx
+  8db3e7:	jbe    8db3fb <MVM_spesh_osr_poll_for_result@@Base+0xcb>
+  8db3e9:	mov    %rbx,%rdi
+  8db3ec:	mov    %eax,%esi
+  8db3ee:	call   9bc400 <MVM_callstack_ensure_work_and_env_space@plt>
+  8db3f3:	test   %eax,%eax
+  8db3f5:	je     8db54f <MVM_spesh_osr_poll_for_result@@Base+0x21f>
+  8db3fb:	mov    0x4c(%r14),%eax
+  8db3ff:	test   %rax,%rax
+  8db402:	je     8db436 <MVM_spesh_osr_poll_for_result@@Base+0x106>
+  8db404:	mov    0xc0(%rbx),%rcx
+  8db40b:	mov    0xc8(%rbx),%rdx
+  8db412:	mov    (%rcx),%ecx
+  8db414:	sub    (%rdx),%ecx
+  8db416:	mov    0x50(%r14),%rdx
+  8db41a:	xor    %esi,%esi
+  8db41c:	xor    %r15d,%r15d
+  8db41f:	nop
+  8db420:	mov    %esi,%edi
+  8db422:	and    $0xfffffffe,%edi
+  8db425:	cmp    %ecx,(%rdx,%rdi,4)
+  8db428:	je     8db447 <MVM_spesh_osr_poll_for_result@@Base+0x117>
+  8db42a:	inc    %r15
+  8db42d:	add    $0x2,%rsi
+  8db431:	cmp    %r15,%rax
+  8db434:	jne    8db420 <MVM_spesh_osr_poll_for_result@@Base+0xf0>
+  8db436:	lea    -0x67815c(%rip),%rsi        # 2632e1 <MVM_running_threads_context@@Base+0x2232b9>
+  8db43d:	mov    %rbx,%rdi
+  8db440:	xor    %eax,%eax
+  8db442:	call   9b8a00 <MVM_oops@plt>
+  8db447:	mov    0xc4(%r14),%edx
+  8db44e:	mov    0x1a8(%rbx),%rsi
+  8db455:	mov    0x30(%rsi),%rax
+  8db459:	cmp    0x84(%rax),%edx
+  8db45f:	jbe    8db484 <MVM_spesh_osr_poll_for_result@@Base+0x154>
+  8db461:	mov    0x9c(%rax),%edi
+  8db467:	shl    $0x3,%rdi
+  8db46b:	sub    %rdi,%rdx
+  8db46e:	add    0x18(%rsi),%rdi
+  8db472:	xor    %esi,%esi
+  8db474:	call   7a1ce0 <uv_exepath@@Base+0xe0>
+  8db479:	mov    0x1a8(%rbx),%rsi
+  8db480:	mov    0x30(%rsi),%rax
+  8db484:	mov    0xc8(%r14),%edx
+  8db48b:	cmp    0x80(%rax),%edx
+  8db491:	jbe    8db4b2 <MVM_spesh_osr_poll_for_result@@Base+0x182>
+  8db493:	mov    0x88(%rax),%edi
+  8db499:	shl    $0x3,%rdi
+  8db49d:	sub    %rdi,%rdx
+  8db4a0:	add    0x10(%rsi),%rdi
+  8db4a4:	xor    %esi,%esi
+  8db4a6:	call   7a1ce0 <uv_exepath@@Base+0xe0>
+  8db4ab:	mov    0x1a8(%rbx),%rsi
+  8db4b2:	mov    0x40(%r14),%rax
+  8db4b6:	mov    %rax,0x68(%rsi)
+  8db4ba:	movzbl 0xd(%rsi),%ecx
+  8db4be:	test   $0x2,%cl
+  8db4c1:	je     8db4eb <MVM_spesh_osr_poll_for_result@@Base+0x1bb>
+  8db4c3:	movzbl 0xd(%r14),%eax
+  8db4c8:	test   $0x2,%al
+  8db4ca:	jne    8db4eb <MVM_spesh_osr_poll_for_result@@Base+0x1bb>
+  8db4cc:	test   $0x4,%cl
+  8db4cf:	jne    8db4de <MVM_spesh_osr_poll_for_result@@Base+0x1ae>
+  8db4d1:	mov    %rbx,%rdi
+  8db4d4:	call   7a5560 <MVMP6str_get_str@@Base+0x500>
+  8db4d9:	movzbl 0xd(%r14),%eax
+  8db4de:	or     $0x20,%al
+  8db4e0:	mov    %al,0xd(%r14)
+  8db4e4:	mov    0x1a8(%rbx),%rsi
+  8db4eb:	mov    %r14,0x70(%rsi)
+  8db4ef:	mov    0xd0(%r14),%rax
+  8db4f6:	test   %rax,%rax
+  8db4f9:	je     8db587 <MVM_spesh_osr_poll_for_result@@Base+0x257>
+  8db4ff:	mov    0x40(%rax),%ecx
+  8db502:	mov    0xc0(%rbx),%rdx
+  8db509:	mov    0xc8(%rbx),%rdi
+  8db510:	test   %rcx,%rcx
+  8db513:	je     8db595 <MVM_spesh_osr_poll_for_result@@Base+0x265>
+  8db519:	mov    0x10(%rax),%r8
+  8db51d:	mov    %r8,(%rdi)
+  8db520:	mov    %r8,(%rdx)
+  8db523:	mov    0x50(%rax),%rdi
+  8db527:	xor    %edx,%edx
+  8db529:	nopl   0x0(%rax)
+  8db530:	cmp    %r15d,(%rdi,%rdx,8)
+  8db534:	je     8db55b <MVM_spesh_osr_poll_for_result@@Base+0x22b>
+  8db536:	inc    %rdx
+  8db539:	cmp    %rdx,%rcx
+  8db53c:	jne    8db530 <MVM_spesh_osr_poll_for_result@@Base+0x200>
+  8db53e:	lea    -0x684c9e(%rip),%rsi        # 2568a7 <MVM_running_threads_context@@Base+0x21687f>
+  8db545:	mov    %rbx,%rdi
+  8db548:	xor    %eax,%eax
+  8db54a:	call   9b8a00 <MVM_oops@plt>
+  8db54f:	mov    0x1a8(%rbx),%rsi
+  8db556:	jmp    8db5e1 <MVM_spesh_osr_poll_for_result@@Base+0x2b1>
+  8db55b:	mov    0x30(%rax),%rax
+  8db55f:	movslq 0x4(%rdi,%rdx,8),%rdi
+  8db564:	mov    (%rax,%rdi,8),%rax
+  8db568:	mov    %rax,0x98(%rsi)
+  8db56f:	cmp    %edx,%ecx
+  8db571:	je     8db53e <MVM_spesh_osr_poll_for_result@@Base+0x20e>
+  8db573:	mov    0x10(%rbx),%rcx
+  8db577:	mov    $0x1,%eax
+  8db57c:	cmpl   $0x0,0xadc(%rcx)
+  8db583:	jne    8db5c1 <MVM_spesh_osr_poll_for_result@@Base+0x291>
+  8db585:	jmp    8db5d3 <MVM_spesh_osr_poll_for_result@@Base+0x2a3>
+  8db587:	mov    0xc0(%rbx),%rdx
+  8db58e:	mov    0xc8(%rbx),%rdi
+  8db595:	mov    0x30(%r14),%rax
+  8db599:	mov    %rax,(%rdi)
+  8db59c:	mov    0x50(%r14),%rcx
+  8db5a0:	add    %r15d,%r15d
+  8db5a3:	movslq %r15d,%rdi
+  8db5a6:	mov    0x4(%rcx,%rdi,4),%ecx
+  8db5aa:	shr    $1,%ecx
+  8db5ac:	add    %rax,%rcx
+  8db5af:	mov    %rcx,(%rdx)
+  8db5b2:	mov    0x10(%rbx),%rax
+  8db5b6:	cmpl   $0x0,0xadc(%rax)
+  8db5bd:	je     8db5d3 <MVM_spesh_osr_poll_for_result@@Base+0x2a3>
+  8db5bf:	xor    %eax,%eax
+  8db5c1:	mov    %rbx,%rdi
+  8db5c4:	mov    %rax,%rsi
+  8db5c7:	call   9bd120 <MVM_profiler_log_osr@plt>
+  8db5cc:	mov    0x1a8(%rbx),%rsi
+  8db5d3:	mov    0x18(%rsi),%rax
+  8db5d7:	mov    0xd0(%rbx),%rcx
+  8db5de:	mov    %rax,(%rcx)
+  8db5e1:	mov    0x30(%rsi),%rax
+  8db5e5:	mov    %rax,0x220(%rbx)
+  8db5ec:	mov    %ebp,0x228(%rbx)
+  8db5f2:	add    $0x18,%rsp
+  8db5f6:	pop    %rbx
+  8db5f7:	pop    %r14
+  8db5f9:	pop    %r15
+  8db5fb:	pop    %rbp
+  8db5fc:	ret
+

@@ -1,0 +1,34 @@
+== the change built into p6-q-base
+diff --git a/src/6model/reprs/P6opaque.c b/src/6model/reprs/P6opaque.c
+index dca78e854..81aad5558 100644
+--- a/src/6model/reprs/P6opaque.c
++++ b/src/6model/reprs/P6opaque.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 64143, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ #ifndef MAX
+     #define MAX(x,y) ((x)>(y)?(x):(y))
+diff --git a/src/6model/reprs/Uninstantiable.c b/src/6model/reprs/Uninstantiable.c
+index 26780d3c4..302bb7941 100644
+--- a/src/6model/reprs/Uninstantiable.c
++++ b/src/6model/reprs/Uninstantiable.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 59903, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps Uninstantiable_this_repr;
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..70cefcd4f 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 7551, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+2026-12-05 14:36:53 CET	p6-q-base	exit 0	35s	load 1.41	opts -Dzig-reprs=VMArray	This is MoarVM version 2026.11-438-gb61b1d002 built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0

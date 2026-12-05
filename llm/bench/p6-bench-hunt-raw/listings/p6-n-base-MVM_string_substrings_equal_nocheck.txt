@@ -1,0 +1,722 @@
+0000000000906a50 <MVM_string_substrings_equal_nocheck@@Base>:
+  906a50:	push   %rbp
+  906a51:	push   %r15
+  906a53:	push   %r14
+  906a55:	push   %r13
+  906a57:	push   %r12
+  906a59:	push   %rbx
+  906a5a:	sub    $0xa8,%rsp
+  906a61:	mov    %r9,%r15
+  906a64:	mov    %rcx,%r12
+  906a67:	mov    %rdx,%rbp
+  906a6a:	mov    %rsi,%r13
+  906a6d:	mov    %rdi,0x50(%rsp)
+  906a72:	movzwl 0x20(%rsi),%ecx
+  906a76:	mov    %r8,0x8(%rsp)
+  906a7b:	movzwl 0x20(%r8),%eax
+  906a80:	cmp    $0x5,%rcx
+  906a84:	ja     906ab4 <MVM_string_substrings_equal_nocheck@@Base+0x64>
+  906a86:	lea    0x18(%r13),%rdi
+  906a8a:	lea    -0x522bad(%rip),%rdx        # 3e3ee4 <ltm_prime_tab@@Base+0xdf24>
+  906a91:	movslq (%rdx,%rcx,4),%rcx
+  906a95:	add    %rdx,%rcx
+  906a98:	jmp    *%rcx
+  906a9a:	lea    -0x1(%rax),%ecx
+  906a9d:	cmp    $0x1,%cx
+  906aa1:	ja     906ab4 <MVM_string_substrings_equal_nocheck@@Base+0x64>
+  906aa3:	add    (%rdi),%rbp
+  906aa6:	mov    0x8(%rsp),%rax
+  906aab:	add    0x18(%rax),%r15
+  906aaf:	jmp    906c2a <MVM_string_substrings_equal_nocheck@@Base+0x1da>
+  906ab4:	cmp    $0x3,%eax
+  906ab7:	je     906c88 <MVM_string_substrings_equal_nocheck@@Base+0x238>
+  906abd:	jmp    906cd9 <MVM_string_substrings_equal_nocheck@@Base+0x289>
+  906ac2:	cmp    $0x3,%eax
+  906ac5:	jne    906d2d <MVM_string_substrings_equal_nocheck@@Base+0x2dd>
+  906acb:	mov    %r15,%r14
+  906ace:	mov    %r12,0x98(%rsp)
+  906ad6:	mov    0x18(%r13),%rax
+  906ada:	mov    (%rax),%rcx
+  906add:	mov    0x18(%rcx),%rdx
+  906ae1:	mov    %rdx,0x60(%rsp)
+  906ae6:	mov    %rdx,0x18(%rsp)
+  906aeb:	movzwl 0x22(%r13),%edx
+  906af0:	mov    0x8(%rax),%r11d
+  906af4:	mov    0xc(%rax),%ebx
+  906af7:	mov    0x10(%rax),%r15d
+  906afb:	movzwl 0x20(%rcx),%r9d
+  906b00:	mov    0x8(%rsp),%rdi
+  906b05:	mov    0x18(%rdi),%r10
+  906b09:	mov    (%r10),%rsi
+  906b0c:	mov    0x18(%rsi),%rcx
+  906b10:	mov    %rcx,0x90(%rsp)
+  906b18:	mov    %rcx,0x68(%rsp)
+  906b1d:	movzwl 0x22(%rdi),%ecx
+  906b21:	mov    %rcx,0xa0(%rsp)
+  906b29:	lea    -0x1(%rcx),%ecx
+  906b2c:	mov    0x8(%r10),%edi
+  906b30:	mov    0xc(%r10),%r13d
+  906b34:	mov    0x10(%r10),%r8d
+  906b38:	movzwl 0x20(%rsi),%r12d
+  906b3d:	mov    %r12w,0x70(%rsp)
+  906b43:	mov    %cx,0x72(%rsp)
+  906b48:	mov    %edi,0x7c(%rsp)
+  906b4c:	mov    %rdi,0x40(%rsp)
+  906b51:	mov    %edi,0x74(%rsp)
+  906b55:	mov    %r13d,0x78(%rsp)
+  906b5a:	mov    %r8,0x10(%rsp)
+  906b5f:	mov    %r8d,0x80(%rsp)
+  906b67:	mov    %r10,0x8(%rsp)
+  906b6c:	lea    0x18(%r10),%rsi
+  906b70:	mov    %rsi,0x88(%rsp)
+  906b78:	lea    -0x1(%rdx),%edi
+  906b7b:	lea    0x18(%rax),%r8
+  906b7f:	test   %rbp,%rbp
+  906b82:	mov    %r11,0x58(%rsp)
+  906b87:	mov    %r15,0x48(%rsp)
+  906b8c:	je     90702c <MVM_string_substrings_equal_nocheck@@Base+0x5dc>
+  906b92:	mov    %ebx,%r10d
+  906b95:	sub    %r11d,%r10d
+  906b98:	lea    0x1(%r15),%r11d
+  906b9c:	imul   %r10d,%r11d
+  906ba0:	cmp    %ebp,%r11d
+  906ba3:	jae    907036 <MVM_string_substrings_equal_nocheck@@Base+0x5e6>
+  906ba9:	test   %di,%di
+  906bac:	mov    0x40(%rsp),%r15
+  906bb1:	je     906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  906bb7:	add    $0xfffffffe,%edx
+  906bba:	add    $0x30,%rax
+  906bbe:	mov    %rax,%r8
+  906bc1:	mov    %edx,%edi
+  906bc3:	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  906bd0:	sub    %r11d,%ebp
+  906bd3:	mov    -0x10(%r8),%edx
+  906bd7:	mov    -0xc(%r8),%ebx
+  906bdb:	mov    -0x8(%r8),%eax
+  906bdf:	mov    %ebx,%r10d
+  906be2:	sub    %edx,%r10d
+  906be5:	lea    0x1(%rax),%r11d
+  906be9:	imul   %r10d,%r11d
+  906bed:	cmp    %r11d,%ebp
+  906bf0:	jbe    907042 <MVM_string_substrings_equal_nocheck@@Base+0x5f2>
+  906bf6:	add    $0x18,%r8
+  906bfa:	add    $0xffff,%di
+  906bfe:	jb     906bd0 <MVM_string_substrings_equal_nocheck@@Base+0x180>
+  906c00:	jmp    906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  906c05:	cmp    $0x3,%eax
+  906c08:	je     906c88 <MVM_string_substrings_equal_nocheck@@Base+0x238>
+  906c0a:	test   %eax,%eax
+  906c0c:	jne    906cd9 <MVM_string_substrings_equal_nocheck@@Base+0x289>
+  906c12:	shl    $0x2,%rbp
+  906c16:	add    (%rdi),%rbp
+  906c19:	shl    $0x2,%r15
+  906c1d:	mov    0x8(%rsp),%rax
+  906c22:	add    0x18(%rax),%r15
+  906c26:	shl    $0x2,%r12
+  906c2a:	mov    %rbp,%rdi
+  906c2d:	mov    %r15,%rsi
+  906c30:	mov    %r12,%rdx
+  906c33:	call   7a1cb0 <uv_exepath@@Base+0xb0>
+  906c38:	test   %eax,%eax
+  906c3a:	mov    $0x0,%eax
+  906c3f:	sete   %al
+  906c42:	jmp    9075aa <MVM_string_substrings_equal_nocheck@@Base+0xb5a>
+  906c47:	cmp    $0x3,%eax
+  906c4a:	je     906c88 <MVM_string_substrings_equal_nocheck@@Base+0x238>
+  906c4c:	cmp    $0x5,%eax
+  906c4f:	jne    906cd9 <MVM_string_substrings_equal_nocheck@@Base+0x289>
+  906c55:	lea    (%rdi,%rbp,4),%rdi
+  906c59:	mov    0x8(%rsp),%rax
+  906c5e:	lea    (%rax,%r15,4),%rsi
+  906c62:	add    $0x18,%rsi
+  906c66:	shl    $0x2,%r12
+  906c6a:	jmp    906c30 <MVM_string_substrings_equal_nocheck@@Base+0x1e0>
+  906c6c:	cmp    $0x3,%eax
+  906c6f:	je     906c88 <MVM_string_substrings_equal_nocheck@@Base+0x238>
+  906c71:	cmp    $0x4,%eax
+  906c74:	jne    906cd9 <MVM_string_substrings_equal_nocheck@@Base+0x289>
+  906c76:	add    %rbp,%rdi
+  906c79:	mov    0x8(%rsp),%rax
+  906c7e:	lea    (%rax,%r15,1),%rsi
+  906c82:	add    $0x18,%rsi
+  906c86:	jmp    906c30 <MVM_string_substrings_equal_nocheck@@Base+0x1e0>
+  906c88:	mov    %r15,%rcx
+  906c8b:	mov    0x8(%rsp),%rax
+  906c90:	mov    %r13,0x8(%rsp)
+  906c95:	mov    %rbp,%r15
+  906c98:	movzwl 0x20(%rax),%r14d
+  906c9d:	cmp    $0x3,%r14w
+  906ca2:	mov    %r15,0x58(%rsp)
+  906ca7:	jne    906d48 <MVM_string_substrings_equal_nocheck@@Base+0x2f8>
+  906cad:	mov    0x18(%rax),%r13
+  906cb1:	mov    0x0(%r13),%rdx
+  906cb5:	movzwl 0x22(%rax),%edi
+  906cb9:	dec    %edi
+  906cbb:	mov    0x8(%r13),%r8d
+  906cbf:	lea    0xc(%r13),%rax
+  906cc3:	mov    0x10(%r13),%r9d
+  906cc7:	add    $0x18,%r13
+  906ccb:	movzwl 0x20(%rdx),%r14d
+  906cd0:	add    $0x18,%rdx
+  906cd4:	jmp    906d5b <MVM_string_substrings_equal_nocheck@@Base+0x30b>
+  906cd9:	mov    $0x1,%eax
+  906cde:	test   %r12,%r12
+  906ce1:	jle    9075aa <MVM_string_substrings_equal_nocheck@@Base+0xb5a>
+  906ce7:	mov    0x50(%rsp),%r14
+  906cec:	nopl   0x0(%rax)
+  906cf0:	mov    %r14,%rdi
+  906cf3:	mov    %r13,%rsi
+  906cf6:	mov    %rbp,%rdx
+  906cf9:	call   9075d0 <MVM_string_substrings_equal_nocheck@@Base+0xb80>
+  906cfe:	mov    %eax,%ebx
+  906d00:	mov    %r14,%rdi
+  906d03:	mov    0x8(%rsp),%rsi
+  906d08:	mov    %r15,%rdx
+  906d0b:	call   9075d0 <MVM_string_substrings_equal_nocheck@@Base+0xb80>
+  906d10:	cmp    %eax,%ebx
+  906d12:	jne    9075a8 <MVM_string_substrings_equal_nocheck@@Base+0xb58>
+  906d18:	inc    %r15
+  906d1b:	inc    %rbp
+  906d1e:	dec    %r12
+  906d21:	jne    906cf0 <MVM_string_substrings_equal_nocheck@@Base+0x2a0>
+  906d23:	mov    $0x1,%eax
+  906d28:	jmp    9075aa <MVM_string_substrings_equal_nocheck@@Base+0xb5a>
+  906d2d:	mov    %rbp,%rcx
+  906d30:	mov    %r13,%rax
+  906d33:	movzwl 0x20(%rax),%r14d
+  906d38:	cmp    $0x3,%r14w
+  906d3d:	mov    %r15,0x58(%rsp)
+  906d42:	je     906cad <MVM_string_substrings_equal_nocheck@@Base+0x25d>
+  906d48:	lea    0x18(%rax),%rdx
+  906d4c:	add    $0x24,%rax
+  906d50:	xor    %edi,%edi
+  906d52:	xor    %r8d,%r8d
+  906d55:	xor    %r9d,%r9d
+  906d58:	xor    %r13d,%r13d
+  906d5b:	mov    (%rdx),%rdx
+  906d5e:	mov    %rdx,0x60(%rsp)
+  906d63:	mov    %rdx,0x18(%rsp)
+  906d68:	mov    (%rax),%r15d
+  906d6b:	test   %rcx,%rcx
+  906d6e:	je     906e57 <MVM_string_substrings_equal_nocheck@@Base+0x407>
+  906d74:	mov    %r15d,%esi
+  906d77:	sub    %r8d,%esi
+  906d7a:	lea    0x1(%r9),%eax
+  906d7e:	imul   %esi,%eax
+  906d81:	cmp    %ecx,%eax
+  906d83:	jae    906e0c <MVM_string_substrings_equal_nocheck@@Base+0x3bc>
+  906d89:	test   %di,%di
+  906d8c:	je     906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  906d8e:	dec    %edi
+  906d90:	add    $0x18,%r13
+  906d94:	data16 data16 cs nopw 0x0(%rax,%rax,1)
+  906da0:	sub    %eax,%ecx
+  906da2:	mov    -0x10(%r13),%r8d
+  906da6:	mov    -0xc(%r13),%r15d
+  906daa:	mov    -0x8(%r13),%r9d
+  906dae:	mov    %r15d,%esi
+  906db1:	sub    %r8d,%esi
+  906db4:	lea    0x1(%r9),%eax
+  906db8:	imul   %esi,%eax
+  906dbb:	cmp    %eax,%ecx
+  906dbd:	jbe    906ddc <MVM_string_substrings_equal_nocheck@@Base+0x38c>
+  906dbf:	add    $0x18,%r13
+  906dc3:	add    $0xffff,%di
+  906dc7:	jb     906da0 <MVM_string_substrings_equal_nocheck@@Base+0x350>
+  906dc9:	lea    -0x6ba5ef(%rip),%rsi        # 24c7e1 <MVM_running_threads_context@@Base+0x20c7b9>
+  906dd0:	mov    0x50(%rsp),%rdi
+  906dd5:	xor    %eax,%eax
+  906dd7:	call   9b8230 <MVM_exception_throw_adhoc@plt>
+  906ddc:	mov    %r13,0x38(%rsp)
+  906de1:	mov    %r8d,0x2c(%rsp)
+  906de6:	mov    %r8d,0x24(%rsp)
+  906deb:	mov    %r15d,0x28(%rsp)
+  906df0:	mov    %r9d,0x30(%rsp)
+  906df5:	mov    -0x18(%r13),%rax
+  906df9:	movzwl 0x20(%rax),%r14d
+  906dfe:	mov    0x18(%rax),%rax
+  906e02:	mov    %rax,0x60(%rsp)
+  906e07:	mov    %rax,0x18(%rsp)
+  906e0c:	test   %ecx,%ecx
+  906e0e:	je     906e57 <MVM_string_substrings_equal_nocheck@@Base+0x407>
+  906e10:	lea    (%rcx,%r8,1),%ebx
+  906e14:	cmp    %r15d,%ebx
+  906e17:	jbe    906e5a <MVM_string_substrings_equal_nocheck@@Base+0x40a>
+  906e19:	test   %r9d,%r9d
+  906e1c:	je     906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  906e1e:	xor    %eax,%eax
+  906e20:	mov    %r15d,%edx
+  906e23:	sub    %r8d,%edx
+  906e26:	cmovb  %eax,%edx
+  906e29:	sub    %edx,%ecx
+  906e2b:	mov    %ecx,%eax
+  906e2d:	xor    %edx,%edx
+  906e2f:	div    %esi
+  906e31:	sub    %eax,%r9d
+  906e34:	jb     9075bc <MVM_string_substrings_equal_nocheck@@Base+0xb6c>
+  906e3a:	cmp    %r15d,%r8d
+  906e3d:	mov    %r15d,%ebx
+  906e40:	cmova  %r8d,%ebx
+  906e44:	imul   %esi,%eax
+  906e47:	cmp    %eax,%ecx
+  906e49:	je     906e5a <MVM_string_substrings_equal_nocheck@@Base+0x40a>
+  906e4b:	dec    %r9d
+  906e4e:	add    %r8d,%ecx
+  906e51:	sub    %eax,%ecx
+  906e53:	mov    %ecx,%ebx
+  906e55:	jmp    906e5a <MVM_string_substrings_equal_nocheck@@Base+0x40a>
+  906e57:	mov    %r8d,%ebx
+  906e5a:	mov    $0x1,%eax
+  906e5f:	test   %r12,%r12
+  906e62:	jle    9075aa <MVM_string_substrings_equal_nocheck@@Base+0xb5a>
+  906e68:	mov    %r12,0x98(%rsp)
+  906e70:	lea    -0x522f4b(%rip),%rcx        # 3e3f2c <ltm_prime_tab@@Base+0xdf6c>
+  906e77:	xor    %r12d,%r12d
+  906e7a:	nopw   0x0(%rax,%rax,1)
+  906e80:	mov    %rdi,0x10(%rsp)
+  906e85:	mov    %r8,0x48(%rsp)
+  906e8a:	nopw   0x0(%rax,%rax,1)
+  906e90:	cmp    %r15d,%ebx
+  906e93:	jae    906ea9 <MVM_string_substrings_equal_nocheck@@Base+0x459>
+  906e95:	cmp    $0x5,%r14w
+  906e9a:	ja     906e90 <MVM_string_substrings_equal_nocheck@@Base+0x440>
+  906e9c:	movzwl %r14w,%eax
+  906ea0:	movslq (%rcx,%rax,4),%rax
+  906ea4:	add    %rcx,%rax
+  906ea7:	jmp    *%rax
+  906ea9:	test   %r9d,%r9d
+  906eac:	je     906fee <MVM_string_substrings_equal_nocheck@@Base+0x59e>
+  906eb2:	dec    %r9d
+  906eb5:	mov    %r8d,%ebx
+  906eb8:	jmp    906e90 <MVM_string_substrings_equal_nocheck@@Base+0x440>
+  906eba:	nopw   0x0(%rax,%rax,1)
+  906ec0:	mov    %r9,0x40(%rsp)
+  906ec5:	mov    %r9d,0x30(%rsp)
+  906eca:	mov    %r14w,0x20(%rsp)
+  906ed0:	mov    %r15d,0x28(%rsp)
+  906ed5:	mov    %r8d,0x2c(%rsp)
+  906eda:	mov    %di,0x22(%rsp)
+  906edf:	mov    %r13,0x38(%rsp)
+  906ee4:	mov    %ebx,%eax
+  906ee6:	lea    0x1(%rbx),%ecx
+  906ee9:	mov    %ecx,0x24(%rsp)
+  906eed:	mov    0x60(%rsp),%rdx
+  906ef2:	movsbl (%rdx,%rax,1),%ebp
+  906ef6:	jmp    906fa0 <MVM_string_substrings_equal_nocheck@@Base+0x550>
+  906efb:	mov    %r9,0x40(%rsp)
+  906f00:	mov    %r9d,0x30(%rsp)
+  906f05:	mov    %r14w,0x20(%rsp)
+  906f0b:	mov    %r15d,0x28(%rsp)
+  906f10:	mov    %r8d,0x2c(%rsp)
+  906f15:	mov    %di,0x22(%rsp)
+  906f1a:	mov    %r13,0x38(%rsp)
+  906f1f:	mov    %ebx,%eax
+  906f21:	lea    0x1(%rbx),%ecx
+  906f24:	mov    %ecx,0x24(%rsp)
+  906f28:	movsbl 0x18(%rsp,%rax,1),%ebp
+  906f2d:	jmp    906fa0 <MVM_string_substrings_equal_nocheck@@Base+0x550>
+  906f2f:	mov    %r9,0x40(%rsp)
+  906f34:	mov    %r9d,0x30(%rsp)
+  906f39:	mov    %r14w,0x20(%rsp)
+  906f3f:	mov    %r15d,0x28(%rsp)
+  906f44:	mov    %r8d,0x2c(%rsp)
+  906f49:	mov    %di,0x22(%rsp)
+  906f4e:	mov    %r13,0x38(%rsp)
+  906f53:	mov    %ebx,%eax
+  906f55:	lea    0x1(%rbx),%ecx
+  906f58:	mov    %ecx,0x24(%rsp)
+  906f5c:	mov    0x60(%rsp),%rdx
+  906f61:	mov    (%rdx,%rax,4),%ebp
+  906f64:	jmp    906fa0 <MVM_string_substrings_equal_nocheck@@Base+0x550>
+  906f66:	mov    %r9,0x40(%rsp)
+  906f6b:	mov    %r9d,0x30(%rsp)
+  906f70:	mov    %r14w,0x20(%rsp)
+  906f76:	mov    %r15d,0x28(%rsp)
+  906f7b:	mov    %r8d,0x2c(%rsp)
+  906f80:	mov    %di,0x22(%rsp)
+  906f85:	mov    %r13,0x38(%rsp)
+  906f8a:	mov    %ebx,%eax
+  906f8c:	lea    0x1(%rbx),%ecx
+  906f8f:	mov    %ecx,0x24(%rsp)
+  906f93:	mov    0x18(%rsp,%rax,4),%ebp
+  906f97:	nopw   0x0(%rax,%rax,1)
+  906fa0:	mov    %ecx,%ebx
+  906fa2:	mov    0x58(%rsp),%rax
+  906fa7:	lea    (%r12,%rax,1),%rdx
+  906fab:	mov    0x50(%rsp),%rdi
+  906fb0:	mov    0x8(%rsp),%rsi
+  906fb5:	call   9075d0 <MVM_string_substrings_equal_nocheck@@Base+0xb80>
+  906fba:	cmp    %eax,%ebp
+  906fbc:	jne    9075a8 <MVM_string_substrings_equal_nocheck@@Base+0xb58>
+  906fc2:	inc    %r12
+  906fc5:	cmp    0x98(%rsp),%r12
+  906fcd:	mov    0x10(%rsp),%rdi
+  906fd2:	mov    0x48(%rsp),%r8
+  906fd7:	mov    0x40(%rsp),%r9
+  906fdc:	lea    -0x5230b7(%rip),%rcx        # 3e3f2c <ltm_prime_tab@@Base+0xdf6c>
+  906fe3:	jne    906e80 <MVM_string_substrings_equal_nocheck@@Base+0x430>
+  906fe9:	jmp    906d23 <MVM_string_substrings_equal_nocheck@@Base+0x2d3>
+  906fee:	test   %di,%di
+  906ff1:	je     906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  906ff7:	mov    0x0(%r13),%rax
+  906ffb:	mov    0x18(%rax),%rax
+  906fff:	mov    %rax,0x60(%rsp)
+  907004:	mov    %rax,0x18(%rsp)
+  907009:	mov    0x0(%r13),%rax
+  90700d:	movzwl 0x20(%rax),%r14d
+  907012:	mov    0x8(%r13),%r8d
+  907016:	mov    0xc(%r13),%r15d
+  90701a:	mov    0x10(%r13),%r9d
+  90701e:	dec    %edi
+  907020:	add    $0x18,%r13
+  907024:	mov    %r8d,%ebx
+  907027:	jmp    906e80 <MVM_string_substrings_equal_nocheck@@Base+0x430>
+  90702c:	mov    0x40(%rsp),%r15
+  907031:	jmp    9070fa <MVM_string_substrings_equal_nocheck@@Base+0x6aa>
+  907036:	mov    0x58(%rsp),%rdx
+  90703b:	mov    0x40(%rsp),%r15
+  907040:	jmp    90707e <MVM_string_substrings_equal_nocheck@@Base+0x62e>
+  907042:	mov    %r8,0x38(%rsp)
+  907047:	mov    %edx,0x2c(%rsp)
+  90704b:	mov    %edx,0x24(%rsp)
+  90704f:	mov    %ebx,0x28(%rsp)
+  907053:	mov    %rax,0x48(%rsp)
+  907058:	mov    %eax,0x30(%rsp)
+  90705c:	mov    %di,0x22(%rsp)
+  907061:	mov    -0x18(%r8),%rax
+  907065:	movzwl 0x20(%rax),%r9d
+  90706a:	mov    %r9w,0x20(%rsp)
+  907070:	mov    0x18(%rax),%rax
+  907074:	mov    %rax,0x60(%rsp)
+  907079:	mov    %rax,0x18(%rsp)
+  90707e:	test   %ebp,%ebp
+  907080:	mov    %rdx,0x58(%rsp)
+  907085:	je     9070ae <MVM_string_substrings_equal_nocheck@@Base+0x65e>
+  907087:	lea    (%rdx,%rbp,1),%r11d
+  90708b:	cmp    %ebx,%r11d
+  90708e:	jbe    9070f5 <MVM_string_substrings_equal_nocheck@@Base+0x6a5>
+  907090:	cmpl   $0x0,0x48(%rsp)
+  907095:	je     906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  90709b:	mov    %edx,%eax
+  90709d:	sub    %ebx,%eax
+  90709f:	jae    9070b3 <MVM_string_substrings_equal_nocheck@@Base+0x663>
+  9070a1:	add    %ebp,%eax
+  9070a3:	mov    %ebx,0x24(%rsp)
+  9070a7:	mov    %ebx,%r11d
+  9070aa:	mov    %eax,%ebp
+  9070ac:	jmp    9070b6 <MVM_string_substrings_equal_nocheck@@Base+0x666>
+  9070ae:	mov    %edx,%r11d
+  9070b1:	jmp    9070fa <MVM_string_substrings_equal_nocheck@@Base+0x6aa>
+  9070b3:	mov    %edx,%r11d
+  9070b6:	mov    %ebp,%eax
+  9070b8:	xor    %edx,%edx
+  9070ba:	div    %r10d
+  9070bd:	mov    0x48(%rsp),%rdx
+  9070c2:	sub    %eax,%edx
+  9070c4:	mov    %rdx,0x48(%rsp)
+  9070c9:	jb     9075bc <MVM_string_substrings_equal_nocheck@@Base+0xb6c>
+  9070cf:	imul   %r10d,%eax
+  9070d3:	cmp    %eax,%ebp
+  9070d5:	mov    0x58(%rsp),%rdx
+  9070da:	je     9070fa <MVM_string_substrings_equal_nocheck@@Base+0x6aa>
+  9070dc:	mov    0x48(%rsp),%r10
+  9070e1:	dec    %r10d
+  9070e4:	mov    %r10,0x48(%rsp)
+  9070e9:	mov    %r10d,0x30(%rsp)
+  9070ee:	add    %edx,%ebp
+  9070f0:	sub    %eax,%ebp
+  9070f2:	mov    %ebp,%r11d
+  9070f5:	mov    %r11d,0x24(%rsp)
+  9070fa:	mov    0x10(%rsp),%rbp
+  9070ff:	test   %r14,%r14
+  907102:	je     9071e8 <MVM_string_substrings_equal_nocheck@@Base+0x798>
+  907108:	mov    %r14,%rdx
+  90710b:	mov    %r13d,%r10d
+  90710e:	sub    %r15d,%r10d
+  907111:	lea    0x1(%rbp),%eax
+  907114:	imul   %r10d,%eax
+  907118:	cmp    %edx,%eax
+  90711a:	jae    9071b2 <MVM_string_substrings_equal_nocheck@@Base+0x762>
+  907120:	test   %cx,%cx
+  907123:	je     906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  907129:	mov    0xa0(%rsp),%rcx
+  907131:	add    $0xfffffffe,%ecx
+  907134:	mov    0x8(%rsp),%rsi
+  907139:	add    $0x30,%rsi
+  90713d:	nopl   (%rax)
+  907140:	sub    %eax,%r14d
+  907143:	mov    -0x10(%rsi),%r15d
+  907147:	mov    -0xc(%rsi),%r13d
+  90714b:	mov    -0x8(%rsi),%ebp
+  90714e:	mov    %r13d,%r10d
+  907151:	sub    %r15d,%r10d
+  907154:	lea    0x1(%rbp),%eax
+  907157:	imul   %r10d,%eax
+  90715b:	cmp    %eax,%r14d
+  90715e:	jbe    90716f <MVM_string_substrings_equal_nocheck@@Base+0x71f>
+  907160:	add    $0x18,%rsi
+  907164:	add    $0xffff,%cx
+  907168:	jb     907140 <MVM_string_substrings_equal_nocheck@@Base+0x6f0>
+  90716a:	jmp    906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  90716f:	mov    %rsi,0x88(%rsp)
+  907177:	mov    %r15d,0x7c(%rsp)
+  90717c:	mov    %r15d,0x74(%rsp)
+  907181:	mov    %r13d,0x78(%rsp)
+  907186:	mov    %ebp,0x80(%rsp)
+  90718d:	mov    %cx,0x72(%rsp)
+  907192:	mov    -0x18(%rsi),%rax
+  907196:	movzwl 0x20(%rax),%r12d
+  90719b:	mov    %r12w,0x70(%rsp)
+  9071a1:	mov    0x18(%rax),%rax
+  9071a5:	mov    %rax,0x90(%rsp)
+  9071ad:	mov    %rax,0x68(%rsp)
+  9071b2:	mov    %rbp,0x10(%rsp)
+  9071b7:	test   %r14d,%r14d
+  9071ba:	je     9071e8 <MVM_string_substrings_equal_nocheck@@Base+0x798>
+  9071bc:	lea    (%r14,%r15,1),%ebp
+  9071c0:	cmp    %r13d,%ebp
+  9071c3:	jbe    907233 <MVM_string_substrings_equal_nocheck@@Base+0x7e3>
+  9071c5:	cmpl   $0x0,0x10(%rsp)
+  9071ca:	je     906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  9071d0:	mov    %r15d,%eax
+  9071d3:	sub    %r13d,%eax
+  9071d6:	jae    9071ed <MVM_string_substrings_equal_nocheck@@Base+0x79d>
+  9071d8:	add    %r14d,%eax
+  9071db:	mov    %r13d,0x74(%rsp)
+  9071e0:	mov    %r13d,%ebp
+  9071e3:	mov    %eax,%r14d
+  9071e6:	jmp    9071f0 <MVM_string_substrings_equal_nocheck@@Base+0x7a0>
+  9071e8:	mov    %r15d,%ebp
+  9071eb:	jmp    907237 <MVM_string_substrings_equal_nocheck@@Base+0x7e7>
+  9071ed:	mov    %r15d,%ebp
+  9071f0:	mov    %r14d,%eax
+  9071f3:	xor    %edx,%edx
+  9071f5:	div    %r10d
+  9071f8:	mov    0x10(%rsp),%rdx
+  9071fd:	sub    %eax,%edx
+  9071ff:	jb     9075bc <MVM_string_substrings_equal_nocheck@@Base+0xb6c>
+  907205:	mov    %edx,0x80(%rsp)
+  90720c:	imul   %r10d,%eax
+  907210:	cmp    %eax,%r14d
+  907213:	jne    90721c <MVM_string_substrings_equal_nocheck@@Base+0x7cc>
+  907215:	mov    %rdx,0x10(%rsp)
+  90721a:	jmp    907237 <MVM_string_substrings_equal_nocheck@@Base+0x7e7>
+  90721c:	dec    %edx
+  90721e:	mov    %rdx,0x10(%rsp)
+  907223:	mov    %edx,0x80(%rsp)
+  90722a:	add    %r15d,%r14d
+  90722d:	sub    %eax,%r14d
+  907230:	mov    %r14d,%ebp
+  907233:	mov    %ebp,0x74(%rsp)
+  907237:	mov    $0x1,%eax
+  90723c:	cmpq   $0x0,0x98(%rsp)
+  907245:	jle    9075aa <MVM_string_substrings_equal_nocheck@@Base+0xb5a>
+  90724b:	mov    %r15,0x40(%rsp)
+  907250:	lea    -0x52335b(%rip),%rax        # 3e3efc <ltm_prime_tab@@Base+0xdf3c>
+  907257:	lea    -0x52334a(%rip),%rdx        # 3e3f14 <ltm_prime_tab@@Base+0xdf54>
+  90725e:	xor    %r15d,%r15d
+  907261:	data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  907270:	cmp    %ebx,%r11d
+  907273:	jae    9072cc <MVM_string_substrings_equal_nocheck@@Base+0x87c>
+  907275:	cmp    $0x5,%r9w
+  90727a:	ja     907270 <MVM_string_substrings_equal_nocheck@@Base+0x820>
+  90727c:	movzwl %r9w,%r10d
+  907280:	movslq (%rax,%r10,4),%r10
+  907284:	add    %rax,%r10
+  907287:	jmp    *%r10
+  90728a:	mov    0x48(%rsp),%r10
+  90728f:	mov    %r10d,0x30(%rsp)
+  907294:	mov    %r9w,0x20(%rsp)
+  90729a:	mov    %ebx,0x28(%rsp)
+  90729e:	mov    0x58(%rsp),%r10
+  9072a3:	mov    %r10d,0x2c(%rsp)
+  9072a8:	mov    %di,0x22(%rsp)
+  9072ad:	mov    %r8,0x38(%rsp)
+  9072b2:	mov    %r11d,%r10d
+  9072b5:	inc    %r11d
+  9072b8:	mov    %r11d,0x24(%rsp)
+  9072bd:	mov    0x60(%rsp),%r14
+  9072c2:	movsbl (%r14,%r10,1),%r10d
+  9072c7:	jmp    90739a <MVM_string_substrings_equal_nocheck@@Base+0x94a>
+  9072cc:	mov    0x48(%rsp),%r10
+  9072d1:	test   %r10d,%r10d
+  9072d4:	je     907565 <MVM_string_substrings_equal_nocheck@@Base+0xb15>
+  9072da:	dec    %r10d
+  9072dd:	mov    %r10,0x48(%rsp)
+  9072e2:	mov    0x58(%rsp),%r11
+  9072e7:	jmp    907270 <MVM_string_substrings_equal_nocheck@@Base+0x820>
+  9072e9:	mov    0x48(%rsp),%r10
+  9072ee:	mov    %r10d,0x30(%rsp)
+  9072f3:	mov    %r9w,0x20(%rsp)
+  9072f9:	mov    %ebx,0x28(%rsp)
+  9072fd:	mov    0x58(%rsp),%r10
+  907302:	mov    %r10d,0x2c(%rsp)
+  907307:	mov    %di,0x22(%rsp)
+  90730c:	mov    %r8,0x38(%rsp)
+  907311:	mov    %r11d,%r10d
+  907314:	inc    %r11d
+  907317:	mov    %r11d,0x24(%rsp)
+  90731c:	mov    0x18(%rsp,%r10,4),%r10d
+  907321:	jmp    90739a <MVM_string_substrings_equal_nocheck@@Base+0x94a>
+  907323:	mov    0x48(%rsp),%r10
+  907328:	mov    %r10d,0x30(%rsp)
+  90732d:	mov    %r9w,0x20(%rsp)
+  907333:	mov    %ebx,0x28(%rsp)
+  907337:	mov    0x58(%rsp),%r10
+  90733c:	mov    %r10d,0x2c(%rsp)
+  907341:	mov    %di,0x22(%rsp)
+  907346:	mov    %r8,0x38(%rsp)
+  90734b:	mov    %r11d,%r10d
+  90734e:	inc    %r11d
+  907351:	mov    %r11d,0x24(%rsp)
+  907356:	mov    0x60(%rsp),%r14
+  90735b:	mov    (%r14,%r10,4),%r10d
+  90735f:	jmp    90739a <MVM_string_substrings_equal_nocheck@@Base+0x94a>
+  907361:	mov    0x48(%rsp),%r10
+  907366:	mov    %r10d,0x30(%rsp)
+  90736b:	mov    %r9w,0x20(%rsp)
+  907371:	mov    %ebx,0x28(%rsp)
+  907375:	mov    0x58(%rsp),%r10
+  90737a:	mov    %r10d,0x2c(%rsp)
+  90737f:	mov    %di,0x22(%rsp)
+  907384:	mov    %r8,0x38(%rsp)
+  907389:	mov    %r11d,%r10d
+  90738c:	inc    %r11d
+  90738f:	mov    %r11d,0x24(%rsp)
+  907394:	movsbl 0x18(%rsp,%r10,1),%r10d
+  90739a:	mov    %r10d,0x8(%rsp)
+  90739f:	nop
+  9073a0:	cmp    %r13d,%ebp
+  9073a3:	jae    9073ba <MVM_string_substrings_equal_nocheck@@Base+0x96a>
+  9073a5:	cmp    $0x5,%r12w
+  9073aa:	ja     9073a0 <MVM_string_substrings_equal_nocheck@@Base+0x950>
+  9073ac:	movzwl %r12w,%r10d
+  9073b0:	movslq (%rdx,%r10,4),%r10
+  9073b4:	add    %rdx,%r10
+  9073b7:	jmp    *%r10
+  9073ba:	mov    0x10(%rsp),%r10
+  9073bf:	test   %r10d,%r10d
+  9073c2:	je     9073d3 <MVM_string_substrings_equal_nocheck@@Base+0x983>
+  9073c4:	dec    %r10d
+  9073c7:	mov    %r10,0x10(%rsp)
+  9073cc:	mov    0x40(%rsp),%rbp
+  9073d1:	jmp    9073a0 <MVM_string_substrings_equal_nocheck@@Base+0x950>
+  9073d3:	test   %cx,%cx
+  9073d6:	je     906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  9073dc:	mov    %edi,%r14d
+  9073df:	mov    %ecx,%edi
+  9073e1:	mov    (%rsi),%r10
+  9073e4:	mov    0x18(%r10),%rcx
+  9073e8:	mov    %rcx,0x90(%rsp)
+  9073f0:	mov    %rcx,0x68(%rsp)
+  9073f5:	mov    (%rsi),%r10
+  9073f8:	movzwl 0x20(%r10),%r12d
+  9073fd:	mov    0x8(%rsi),%ebp
+  907400:	mov    0xc(%rsi),%r13d
+  907404:	mov    0x10(%rsi),%r10d
+  907408:	mov    %r10,0x10(%rsp)
+  90740d:	dec    %edi
+  90740f:	add    $0x18,%rsi
+  907413:	mov    %rbp,0x40(%rsp)
+  907418:	mov    %edi,%ecx
+  90741a:	mov    %r14d,%edi
+  90741d:	jmp    9073a0 <MVM_string_substrings_equal_nocheck@@Base+0x950>
+  90741f:	mov    %edi,%r14d
+  907422:	mov    0x10(%rsp),%r10
+  907427:	mov    %r10d,0x80(%rsp)
+  90742f:	mov    %r12w,0x70(%rsp)
+  907435:	mov    %r13d,0x78(%rsp)
+  90743a:	mov    0x40(%rsp),%r10
+  90743f:	mov    %r10d,0x7c(%rsp)
+  907444:	mov    %ecx,%edi
+  907446:	mov    %cx,0x72(%rsp)
+  90744b:	mov    %rsi,0x88(%rsp)
+  907453:	mov    %ebp,%r10d
+  907456:	inc    %ebp
+  907458:	mov    %ebp,0x74(%rsp)
+  90745c:	mov    0x90(%rsp),%rcx
+  907464:	movsbl (%rcx,%r10,1),%r10d
+  907469:	jmp    907543 <MVM_string_substrings_equal_nocheck@@Base+0xaf3>
+  90746e:	mov    %edi,%r14d
+  907471:	mov    0x10(%rsp),%r10
+  907476:	mov    %r10d,0x80(%rsp)
+  90747e:	mov    %r12w,0x70(%rsp)
+  907484:	mov    %r13d,0x78(%rsp)
+  907489:	mov    0x40(%rsp),%r10
+  90748e:	mov    %r10d,0x7c(%rsp)
+  907493:	mov    %ecx,%edi
+  907495:	mov    %cx,0x72(%rsp)
+  90749a:	mov    %rsi,0x88(%rsp)
+  9074a2:	mov    %ebp,%r10d
+  9074a5:	inc    %ebp
+  9074a7:	mov    %ebp,0x74(%rsp)
+  9074ab:	movsbl 0x68(%rsp,%r10,1),%r10d
+  9074b1:	jmp    907543 <MVM_string_substrings_equal_nocheck@@Base+0xaf3>
+  9074b6:	mov    %edi,%r14d
+  9074b9:	mov    0x10(%rsp),%r10
+  9074be:	mov    %r10d,0x80(%rsp)
+  9074c6:	mov    %r12w,0x70(%rsp)
+  9074cc:	mov    %r13d,0x78(%rsp)
+  9074d1:	mov    0x40(%rsp),%r10
+  9074d6:	mov    %r10d,0x7c(%rsp)
+  9074db:	mov    %ecx,%edi
+  9074dd:	mov    %cx,0x72(%rsp)
+  9074e2:	mov    %rsi,0x88(%rsp)
+  9074ea:	mov    %ebp,%r10d
+  9074ed:	inc    %ebp
+  9074ef:	mov    %ebp,0x74(%rsp)
+  9074f3:	mov    0x68(%rsp,%r10,4),%r10d
+  9074f8:	jmp    907543 <MVM_string_substrings_equal_nocheck@@Base+0xaf3>
+  9074fa:	mov    %edi,%r14d
+  9074fd:	mov    0x10(%rsp),%r10
+  907502:	mov    %r10d,0x80(%rsp)
+  90750a:	mov    %r12w,0x70(%rsp)
+  907510:	mov    %r13d,0x78(%rsp)
+  907515:	mov    0x40(%rsp),%r10
+  90751a:	mov    %r10d,0x7c(%rsp)
+  90751f:	mov    %ecx,%edi
+  907521:	mov    %cx,0x72(%rsp)
+  907526:	mov    %rsi,0x88(%rsp)
+  90752e:	mov    %ebp,%r10d
+  907531:	inc    %ebp
+  907533:	mov    %ebp,0x74(%rsp)
+  907537:	mov    0x90(%rsp),%rcx
+  90753f:	mov    (%rcx,%r10,4),%r10d
+  907543:	cmp    %r10d,0x8(%rsp)
+  907548:	jne    9075a8 <MVM_string_substrings_equal_nocheck@@Base+0xb58>
+  90754a:	inc    %r15
+  90754d:	cmp    0x98(%rsp),%r15
+  907555:	mov    %edi,%ecx
+  907557:	mov    %r14d,%edi
+  90755a:	jne    907270 <MVM_string_substrings_equal_nocheck@@Base+0x820>
+  907560:	jmp    906d23 <MVM_string_substrings_equal_nocheck@@Base+0x2d3>
+  907565:	test   %di,%di
+  907568:	je     906dc9 <MVM_string_substrings_equal_nocheck@@Base+0x379>
+  90756e:	mov    (%r8),%r9
+  907571:	mov    0x18(%r9),%r9
+  907575:	mov    %r9,0x60(%rsp)
+  90757a:	mov    %r9,0x18(%rsp)
+  90757f:	mov    (%r8),%r9
+  907582:	movzwl 0x20(%r9),%r9d
+  907587:	mov    0x8(%r8),%r11d
+  90758b:	mov    0xc(%r8),%ebx
+  90758f:	mov    0x10(%r8),%r10d
+  907593:	mov    %r10,0x48(%rsp)
+  907598:	dec    %edi
+  90759a:	add    $0x18,%r8
+  90759e:	mov    %r11,0x58(%rsp)
+  9075a3:	jmp    907270 <MVM_string_substrings_equal_nocheck@@Base+0x820>
+  9075a8:	xor    %eax,%eax
+  9075aa:	add    $0xa8,%rsp
+  9075b1:	pop    %rbx
+  9075b2:	pop    %r12
+  9075b4:	pop    %r13
+  9075b6:	pop    %r14
+  9075b8:	pop    %r15
+  9075ba:	pop    %rbp
+  9075bb:	ret
+  9075bc:	lea    -0x5370f5(%rip),%rsi        # 3d04ce <MVM_running_threads_context@@Base+0x3904a6>
+  9075c3:	mov    0x50(%rsp),%rdi
+  9075c8:	xor    %eax,%eax
+  9075ca:	call   9b8230 <MVM_exception_throw_adhoc@plt>
+

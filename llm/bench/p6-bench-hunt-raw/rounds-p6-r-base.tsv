@@ -1,0 +1,9 @@
+setting	kind	rounds	head_above_base	lowest_round_ratio	highest_round_ratio	base_highest	head_lowest	sets_apart
+nospesh	attr_n32_bind	7	0	0.9503	0.9843	2.0555	1.9485	no
+nospesh	attr_n64_bind	7	0	0.9474	0.9696	2.2040	2.0429	no
+nospesh	attr_s_bind	7	1	0.9524	1.0146	2.3654	2.2306	no
+nospesh	attr_s_read	7	2	0.9662	1.0257	2.4709	2.3479	no
+nospesh	attr_u64_bind	7	0	0.9227	0.9643	2.1424	1.9691	no
+nospesh	attr_n32_read	7	0	0.9429	0.9787	1.9787	1.8547	no
+nospesh	attr_n64_read	7	0	0.9277	0.9651	2.1084	1.9560	no
+nospesh	attr_i8_bind	7	1	0.9363	1.0006	2.4404	2.2509	no

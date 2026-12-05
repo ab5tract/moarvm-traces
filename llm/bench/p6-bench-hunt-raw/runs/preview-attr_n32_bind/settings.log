@@ -1,0 +1,6 @@
+kind attr_n32_bind runs_per_side 10 events cycles:u,instructions:u,bp_l1_btb_correct:u,ic_oc_mode_switch.ic_oc_mode_switch:u,de_dis_uop_queue_empty_di0:u sides p6-c-base,p6-n-base,p6-q-base,p6-p-base thp_off False no_aslr False env_pad 0 record False pin_cpu 1
+started 2026-12-05T14:43:35+0100
+fbf9531a61b539800cfe7525a09fc43dc573bc8a4804a90ab8e166a2a7eafb71  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+e186c0ed2a3b0cdc03f8e3196b5a5d4681dfc612658a71c4aa4143844ca907b3  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-n-base/lib/libmoar.so
+137d6f924acc48b87056dacea549e46f1aa8d0985f910ba1d811e8bde83fd85f  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-q-base/lib/libmoar.so
+0fd7495b26feb998b7fa890b7020f94fb07e12b0eac7bd83e2318eb397dbaf28  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-p-base/lib/libmoar.so

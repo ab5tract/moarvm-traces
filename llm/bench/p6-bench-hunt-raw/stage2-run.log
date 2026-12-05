@@ -1,0 +1,6 @@
+2026-12-05 14:50:00 diff.sh --programs=p6 p6-c-base p6-p-base exit 0 234s
+2026-12-05 14:53:55 diff.sh --programs=p6 p6-c-base p6-q-base exit 0 235s
+2026-12-05 16:09:14 driver nospesh p6-c-base p6-q-base 7 exit 0 4519s
+2026-12-05 16:14:54 diff.sh --programs=p6 p6-c-base p6-r-base exit 0 233s
+2026-12-05 17:28:47 driver nospesh p6-c-base p6-r-base 7 exit 0 4433s
+2026-12-05 18:43:48 driver nospesh p6-c-base p6-p-base 7 exit 0 4501s

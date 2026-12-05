@@ -1,0 +1,45 @@
+000000000090de10 <MVM_string_equal@@Base>:
+  90de10:	push   %rax
+  90de11:	test   %rsi,%rsi
+  90de14:	je     90de66 <MVM_string_equal@@Base+0x56>
+  90de16:	testb  $0x1,0xc(%rsi)
+  90de1a:	jne    90de82 <MVM_string_equal@@Base+0x72>
+  90de1c:	mov    %rdx,%r8
+  90de1f:	test   %rdx,%rdx
+  90de22:	je     90de66 <MVM_string_equal@@Base+0x56>
+  90de24:	testb  $0x1,0xc(%r8)
+  90de29:	jne    90de82 <MVM_string_equal@@Base+0x72>
+  90de2b:	cmp    %r8,%rsi
+  90de2e:	je     90de54 <MVM_string_equal@@Base+0x44>
+  90de30:	mov    0x24(%rsi),%ecx
+  90de33:	cmp    0x24(%r8),%ecx
+  90de37:	jne    90de50 <MVM_string_equal@@Base+0x40>
+  90de39:	mov    0x28(%rsi),%rax
+  90de3d:	test   %rax,%rax
+  90de40:	je     90de5b <MVM_string_equal@@Base+0x4b>
+  90de42:	mov    0x28(%r8),%rdx
+  90de46:	test   %rdx,%rdx
+  90de49:	je     90de5b <MVM_string_equal@@Base+0x4b>
+  90de4b:	cmp    %rdx,%rax
+  90de4e:	je     90de5b <MVM_string_equal@@Base+0x4b>
+  90de50:	xor    %eax,%eax
+  90de52:	pop    %rcx
+  90de53:	ret
+  90de54:	mov    $0x1,%eax
+  90de59:	pop    %rcx
+  90de5a:	ret
+  90de5b:	xor    %edx,%edx
+  90de5d:	xor    %r9d,%r9d
+  90de60:	pop    %rax
+  90de61:	jmp    9b87e0 <MVM_string_substrings_equal_nocheck@plt>
+  90de66:	lea    -0x6c33c5(%rip),%rsi        # 24aaa8 <MVM_running_threads_context@@Base+0x20aa80>
+  90de6d:	lea    -0x6b7528(%rip),%rdx        # 25694c <MVM_running_threads_context@@Base+0x216924>
+  90de74:	lea    -0x6b8f25(%rip),%rcx        # 254f56 <MVM_running_threads_context@@Base+0x214f2e>
+  90de7b:	xor    %eax,%eax
+  90de7d:	call   9b7fa0 <MVM_exception_throw_adhoc@plt>
+  90de82:	lea    -0x6c33e1(%rip),%rsi        # 24aaa8 <MVM_running_threads_context@@Base+0x20aa80>
+  90de89:	lea    -0x6b7544(%rip),%rdx        # 25694c <MVM_running_threads_context@@Base+0x216924>
+  90de90:	lea    -0x6c86e2(%rip),%rcx        # 2457b5 <MVM_running_threads_context@@Base+0x20578d>
+  90de97:	xor    %eax,%eax
+  90de99:	call   9b7fa0 <MVM_exception_throw_adhoc@plt>
+
