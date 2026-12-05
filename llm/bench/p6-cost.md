@@ -33,11 +33,28 @@ How each figure was taken:
 | 4 **P6num and P6str** | 1 | 1 (approved, minors) | 914 / 56, and 107 / 106 in Step 0 | 1,669 / 75, and 128 / 64 in Step 0 | 0 | 4 / 0 | 1 h 58 min (05:37 to 07:35); 1 h 23 min from the Step 0 record's commit |
 | 5 Evidence, gate, cost, docs | 1 | (after this record) | 30 / 10 (comments) | 46 / 20 | 0 | 0 | see section 6 |
 | whole branch to eed2b308b | 6 | 5 | 1,906 / 20 | 2,882 / 40 | 4,049 / 43 | 439 / 63 | 11 h 07 min (20:54 to 08:01) |
+| The hunt for the benchmark's miss (ruling R16): no code | 1 (Task 5's agent, resumed) | 1, of Task 5's records and of the hunt together (records approved, minors; the hunt supported with qualifications) | 0 | 0 | 0 | 0 | 13:50 to 18:54 for the runs (`p6-bench-hunt.md`) |
+| The many-layouts experiment and the fix wave (rulings R18 to R20) | 1 (the same agent, resumed again) | 2 before it: the whole-branch review (ready, minors) and the comprehension check | 125 / 67: comments, one `pub`, two named constants (`repr.zig` 23 / 15 of it, comments only) | 98 / 115 | 0 | 0; `docs/zig-build.md` 15 / 4 | 19:12 to 21:25 (commit 6b2324fce); the experiment's runs 19:14 to 21:14 (`p6-bench-layouts.md`) |
+| whole branch to 6b2324fce | 8 | 8 | 2,031 / 87 | 2,980 / 155 | 4,049 / 43 | 439 / 63 | |
 
 "Other" files: 52 lines added to `src/zig/moar.zig` in Task 4's Step 0 (the mirror of `MVMOpInfo`'s head moved
-there from the test), counted in the branch total of `categories.tsv` (9,328 added, 166 removed in all).
-Task 6 (the final review, the comprehension check and a fix wave) is still to come and is in none of these
-figures.
+there from the test), counted in the branch total of `categories.tsv` (9,328 added, 166 removed in all, to
+eed2b308b).
+
+**The counts of runs and reviews, in order.** Implementer runs, eight: Task 1; Task 2; Task 2's fix round;
+Task 3; Task 4; Task 5; the hunt (Task 5's agent, resumed); the many-layouts experiment with the fix wave
+(the same agent, resumed again); the last two are resumptions of Task 5's agent, not new dispatches.
+Review rounds, eight: Task 1; Task 2; Task 2's re-review; Task 3; Task 4; Task 5's records together with
+the hunt; the whole-branch review; the comprehension check. The first six rows of the table and every
+figure of sections 2 to 5 stop at the end of Task 5's code (6 runs, 5 review rounds), which is where this
+record was first written; the last three rows were added in the fix wave, from `git diff --numstat
+8f9d8db3d 6b2324fce` and the controller's list of runs and reviews. `categories.tsv` was not made again.
+
+**"REPR code", 1,906 lines to eed2b308b:** 1,902 are the family's own seven files (`P6int.zig` 69,
+`P6num.zig` 64, `P6str.zig` 40, `p6/int.zig` 600, `p6/num.zig` 446, `p6/str.zig` 233, `p6/shared.zig` 450);
+the other 4 are lines added to the array's `vmarray/kinds.zig` (3) and `vmarray/spesh.zig` (1), which lost
+20 lines in the same commits. Wherever this record says "1,906 lines of REPR code" it is that sum; where it
+says 1,902 it is the seven files.
 
 ## 2. P6int alone, and the batch of two
 
@@ -51,9 +68,9 @@ figures.
 | Implementer runs, review rounds | 1, 1 | 1, 1 |
 | Review findings | no behavioural difference from the C; 4 minors | no input on which the Zig differs from the C; 5 minors |
 | Elapsed | 1 h 27 min | 1 h 58 min for two REPRs |
-| `repr.zig` | unchanged | unchanged |
+| `repr.zig` | unchanged by the task | unchanged by the task |
 
-The files now (eed2b308b): P6int 669 lines (`P6int.zig` 69, `p6/int.zig` 600), P6num 510 (64, 446), P6str 273
+The files at eed2b308b: P6int 669 lines (`P6int.zig` 69, `p6/int.zig` 600), P6num 510 (64, 446), P6str 273
 (40, 233), shared 450; 1,902 lines of Zig in place of 767 lines of C, with the three headers (80 lines) kept
 as they are. Tests: 43 tests in 2,567 lines (`p6int_test.zig` 919, `p6num_test.zig` 835, `p6str_test.zig`
 730, `p6_support.zig` 83).
@@ -100,10 +117,10 @@ input on which the Zig differs from the C).
 | REPRs ported | 1 | 3 |
 | C replaced | `VMArray.c` 1,908 lines | 767 lines in three files |
 | Tasks | 8 and the final review | 5 and the final review |
-| Implementer runs | 14: 8 tasks, 5 fix rounds (Tasks 2, 3, 8 one each, Task 6 two), the final fix wave | 6: 5 tasks, 1 fix round (Task 2); the final review's wave still to come |
-| Review runs | 16: 8 first reviews, 5 re-reviews, the comprehension check, the final review and its re-review | 5: 4 first reviews, 1 re-review; Task 5's review, the comprehension check and the final review still to come |
+| Implementer runs | 14: 8 tasks, 5 fix rounds (Tasks 2, 3, 8 one each, Task 6 two), the final fix wave | 6 to the end of Task 5's code: 5 tasks, 1 fix round (Task 2). With the hunt and the fix wave: 8 |
+| Review runs | 16: 8 first reviews, 5 re-reviews, the comprehension check, the final review and its re-review | 5 to the end of Task 5's code: 4 first reviews, 1 re-review. With the review of Task 5's records and the hunt, the whole-branch review and the comprehension check: 8 |
 | Tasks whose first review asked for changes | 4 of 8 (2, 3, 6, 8) | 1 of 4 reviewed so far (2) |
-| REPR code added | 2,807 lines: `repr.zig` (the builder, 393 now) and the array (`VMArray.zig` 158, `vmarray/` 2,429 now) | 1,906 lines; the builder reused as it is |
+| REPR code added | 2,807 lines: `repr.zig` (the builder, 393 at eed2b308b) and the array (`VMArray.zig` 158, `vmarray/` 2,429 then) | 1,906 lines (1,902 in the family's seven files, 4 in two of the array's); the builder reused with no code change |
 | Tests added | 2,840 lines (64 tests in the three `vmarray_*` files now, and the builder's in `repr_ops_test.zig`) | 2,882 lines (43 tests, three table dumps, the layout probes) |
 | Tools added | 3,338 lines (`diff.sh`, four programs, the memmove model) | 4,049 lines (five programs, the spesh census, the benchmark, `diff.sh` extended) |
 | Build added | 139 / 21 (the boolean switch) | 439 / 63 (the selection by name and its checks) |
@@ -113,9 +130,11 @@ input on which the Zig differs from the C).
 
 What the comparison says, and what it does not:
 
-- **The mechanism was reused unchanged.** `git diff 41a4d2b3d eed2b308b -- src/zig/6model/repr.zig` is empty:
-  three more REPRs, one of them with a mark and write barriers, two with box functions on a body inside
-  another object, and `repr.Ops` needed nothing. No header and no C file of the library changed either (the
+- **The mechanism was reused with no code change.** `git diff 41a4d2b3d eed2b308b -- src/zig/6model/repr.zig`
+  is empty: three more REPRs, one of them with a mark and write barriers, two with box functions on a body
+  inside another object, and `repr.Ops` needed nothing. After that, in the fix wave, three of its doc
+  comments were corrected (commit 913927693: 38 changed lines, every one a comment line;
+  `p6-fixwave-raw/repr-zig-comment-only.txt`); the comprehension check had found them wrong or incomplete. No header and no C file of the library changed either (the
   same command over `src/6model`, `src/gc`, `src/core` and every `*.h` is empty).
 - **The REPR code is the small part.** Of the 9,328 lines the campaign added, 1,906 are the three REPRs. The
   tests are half as much again, and the differential tooling is more than twice the REPR code. The tooling
@@ -163,7 +182,7 @@ The evidence task writes no REPR code; its time is the machine's, one job at a t
 
 So the gates cost about five and a half hours of machine time for three REPRs, and 3 h 15 min of that is
 the boxing benchmark with its re-run: the one gate whose bar the plan itself calls weak, and the one that
-missed. One implementer run; its review comes after this record.
+missed. One implementer run; its review came after this record, in one round with the hunt's (section 1).
 
 ## 7. What the ports cost at run time: instructions executed
 

@@ -1,0 +1,5 @@
+     +0x60 from 777b00 uv_async_init  to 7a1b30 uv_exepath (769 functions)
+     +0xe0 from 7a4de0 MVMArray_initialize  to 7f9120 MVM_tc_clear_ex_release_mutex (215 functions)
+    +0x6d0 from 7f9130 MVM_cu_from_bytes  to 7f9990 MVM_cu_obtain_string (6 functions)
+   +0x1500 from 7f9eb0 MVM_bytecode_finish_frame  to 8db5b0 MVM_spesh_iterator_skip_phi (884 functions)
+   +0x21a0 from 8db5e0 MVM_spesh_worker_start  to 9b41d0 MVM_backend_config (1137 functions)

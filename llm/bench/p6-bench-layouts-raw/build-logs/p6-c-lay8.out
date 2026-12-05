@@ -1,0 +1,44 @@
+== the change built into p6-c-lay8
+diff --git a/src/6model/reprs/MVMContinuation.c b/src/6model/reprs/MVMContinuation.c
+index 08bf0ecaf..6519203fa 100644
+--- a/src/6model/reprs/MVMContinuation.c
++++ b/src/6model/reprs/MVMContinuation.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1103, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps MVMContinuation_this_repr;
+diff --git a/src/6model/reprs/MVMNull.c b/src/6model/reprs/MVMNull.c
+index 36d184e27..a16a7c42a 100644
+--- a/src/6model/reprs/MVMNull.c
++++ b/src/6model/reprs/MVMNull.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1951, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps MVMNull_this_repr;
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..dbe915771 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_p6_hunt_pad,\"axR\",@progbits\n.skip 3584, 0x90\n.popsection\n"); /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/strings/ascii.c b/src/strings/ascii.c
+index b139eec6f..04031829e 100644
+--- a/src/strings/ascii.c
++++ b/src/strings/ascii.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 3823, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Decodes the specified number of bytes of ASCII into an NFG string, creating
+  * a result of the specified type. The type must have the MVMString REPR. */
+2026-12-05 19:19:25 CET	p6-c-lay8	exit 0	35s	load 1.18	opts -Dzig-reprs=VMArray	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0

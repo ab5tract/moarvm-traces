@@ -143,6 +143,14 @@ After the script, by hand:
 | seven hardware counters for eight kinds | 13:34:37-13:37:59 | `p6-bench.md` section 6 | `p6-bench-raw/counters/` |
 | the box functions' machine code in the two libraries (read) | | `p6-bench.md` section 6; `p6-cost.md` section 7 | `p6-bench-raw/shape/` |
 
+After the task, on the controller's rulings:
+
+| What | When | Record | Raw |
+|---|---|---|---|
+| the hunt for the benchmark's miss (R16): the two builds of record under counters and a profiler, three layout-only builds | 13:50-18:54 | `p6-bench-hunt.md` (corrected after its review, its section 9) | `p6-bench-hunt-raw/` |
+| the many-layouts experiment (R18): eight random layouts of each code, eight kinds, both settings | 19:14-21:14 | `p6-bench-layouts.md` | `p6-bench-layouts-raw/` |
+| the fix wave (R18 to R20): comments, tests, docs; unit tests, the sections of a scratch build, its differential | 21:15-21:28 | section 6 below | `p6-fixwave-raw/` |
+
 Written without a run of their own: `p6-cost.md` (raw `p6-cost-raw/`), the spec's section 14 "Errata", the
 plan's "Outcome", and in the MoarVM repository `docs/zig-build.md` (the switch's three forms and its errors,
 "The P6 family", "Adding the next REPR") and `tools/bench/repr/README.md`. The ten configure errors the
@@ -182,11 +190,15 @@ there for a report: no REPR code was changed, no per-REPR build was made, and `p
    `p6-whole-system-raw/build-nqp.sh` and `compare.sh`, `p6-spectest-raw/analyze.py`,
    `p6-cost-raw/categories.py`, and in `p6-bench-raw/`: `bar.py`, `table.py`, `rounds.py`, `counters.sh`,
    `instructions/counts.py`, `shape/shape.sh`. Each makes a table of a record from raw files.
-9. **Checks made that the plan does not ask for:** the 24 raw oracle logs compared pair by pair
-   (`p6-oracle.md`); a per-file verdict list per spectest run, compared across the six (`p6-spectest.txt`);
+9. **Checks made that the plan does not ask for:** the oracle's raw logs compared pair by pair for all
+   three runs of each side, 24 pairs (`p6-oracle.md`; 16 of those logs are kept, one of each side per cell); a per-file verdict list per spectest run, compared across the six (`p6-spectest.txt`);
    the safe head's symbols listed to show which code was under the safety checks (`p6-safe.md`); the day's
    core dumps listed, which is how the six of the spectest (a test's own child, meant to die of SIGSEGV)
    came to be classified.
+10. **The spectest ran under `MemoryMax=24G`,** not the 10G of every other stage: 24 test jobs together need
+    more (`p6-spectest-driver.sh`, as the va and ngc drivers; `p6-spectest.txt` names it). Ruled at Task 1
+    for the base spectest and kept here; it is a departure from this task's own rule of 10G for every
+    process, and was not listed in the first version of this section.
 
 ## 5. Removed from disk, and what is left
 
@@ -227,3 +239,61 @@ Left under `.superpowers/p6/`:
 | `t3` | Task 3's run outputs: the build and boot logs, the differential directories and logs (`diff-p6`, `diff-vmarray`, `diff-control-at-commit`, `diff-safe-head`), export lists, nqp's suite under the control and `p6-i-base`, the step tables |
 | `t4` | Task 4's: its Step 0 and Step 4 directories and driver logs, the mutation and planted-check runs of that task, the unit-test tries, three `.keep` copies of source files, the smoke differential |
 | `t5` | this task's: `run/` (every stage's full output, 60 MB, of which the raw directories hold the parts the records cite), the re-run, the counters, Step 0's logs |
+
+## 6. After the reviews: the fix wave (rulings R18 to R20), and the builds of record
+
+2026-12-05, after the many-layouts experiment (`p6-bench-layouts.md`). Three MoarVM commits on
+`zig-p6-family`, raw files in `p6-fixwave-raw/`:
+
+| commit | what |
+|---|---|
+| 913927693 | `repr.zig`: three doc comments corrected. 38 changed lines, every one a comment line (`repr-zig-comment-only.txt`) |
+| 7253358e0 | the family's four files in `p6/`: comments corrected against the code; `num.zig`'s two throw formats in named constants (the same bytes); `Width.directReadOp` made `pub`. Tests: `OneBuffer` and `GrowBuffer` once, in `test/serialization_support.zig`; the comments that said "Review Focus N" name the property |
+| 6b2324fce | `docs/zig-build.md`: three corrections to the `-Dzig-reprs` section |
+
+**Checks.**
+
+- `zig fmt --check src/zig build build.zig`: exit 0.
+- `zig build unit-test --summary all` with the default options and with `-Dzig-reprs=VMArray`
+  (`unit-tests.sh`; `unit-test-default.log`, `unit-test-VMArray.log`): each exit 0, 93 of 93 steps, 297 of
+  309 tests passed and 12 skipped, `repr-test` 119; loads before 0.27 and 1.53.
+- The two claims the corrections make about the compiler, run on Zig 0.17.1: a plain `for` over a tuple of
+  entries of different types compiles inside a `comptime` block and not at run time (`tuple_for.zig`,
+  `tuple_for_runtime.zig`, `tuple-for.txt`); with a syntax error planted in `P6num.zig` a build with
+  `-Dzig-reprs=false` stops (`planted-syntax-error-zig-reprs-false.out`), with a type error planted there
+  the same build exits 0 and the default build stops (`planted-type-error-*.out`). `P6num.zig` was put back
+  after each (`git status` empty for it).
+
+**What is compiled into the library did not change.** Two scratch builds of the default options at MoarVM
+8f9d8db3d, both removed afterwards (`builds.txt`): `p6-x-base` with the fix wave's edits in the tree, and
+`p6-y-base` with the five library files as committed (restored for the build, the edits put back after it;
+the working tree's diff was the same before and after).
+
+- `p6-y-base` against `p6-x-base`, the edits alone (`sections-p6-y-base-p6-x-base.txt`): `.text` is
+  byte-identical (sha256 `a6a6b2d9...`), and so is every other loaded section but `.rodata`, where 5 bytes
+  differ: the one letter of the prefix's name in five path strings (`rodata-p6-y-base-p6-x-base.txt`).
+- `p6-n-base`, the head of record, against `p6-y-base`, an unedited build two commits later
+  (`sections-p6-n-base-p6-y-base.txt`): `.text` differs in 297 bytes and `.rodata` in 8,069, every other
+  loaded section is identical. All of it is the version string, which names the commit: `2026.11-437-geed2b308b`
+  in the head of record, `2026.11-439-g8f9d8db3d` here. The linker keeps the strings in one merged table;
+  the new string lands 8,453 bytes before the old one's place, and the strings between the two places move
+  by its 23 bytes (`rodata-p6-n-base-p6-y-base.txt`, `rodata-words-p6-n-base-p6-y-base.txt`: 8,039 of the
+  bytes are in that one run of 8,474; 4 are the prefix's letter in four more places; the other 26 are in 21
+  aligned 32-bit words whose values are each 23 higher, offsets into the moved strings). In `.text` the disassemblies are 621,587
+  lines each and differ in 274, each of them in the displacement of a rip-relative operand and nowhere else
+  (`text-cmp-p6-n-base-p6-y-base.txt`; with the displacements replaced by a placeholder no line differs).
+  The sources of the library are the same at eed2b308b and 8f9d8db3d (`git diff --stat eed2b308b 8f9d8db3d`:
+  `docs/zig-build.md`, `tools/bench/repr/README.md`, the traces pointer).
+- So a build of the new tip cannot have the section hashes of `p6-n-base`: its version string names another
+  commit. What can be shown, and is: the edits change no byte of any loaded section beyond the prefix's
+  letter, and what separates the head of record from any later build of the same code is the version
+  string and the references to the strings it displaces.
+- `diff.sh --programs=p6 --base=p6-c-base --head=p6-x-base`: exit 0, `identical`, 3 runs a side, 226 s
+  (`diff-p6-c-base-p6-x-base.log`). The three libraries export the same 3,037 names and types (`builds.txt`).
+
+**The builds of record stay the seven prefixes at eed2b308b.** The commits after it change comments, tests,
+documentation and records only: eed2b308b to 8f9d8db3d is documentation and the traces pointer; 913927693,
+7253358e0 and 6b2324fce are the three above, of which only 7253358e0 touches a line that is not a comment
+or a test (two named constants and one `pub`), and the comparison above shows that the library built from it
+is the library built without it.
+

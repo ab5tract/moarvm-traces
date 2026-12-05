@@ -57,6 +57,12 @@ control's spread is the larger of its two sides' spreads in the control against 
 (`within`, `above`: the head slower by more than the bar, `below`: faster by more than it). With the
 specialiser there is no bar; section 7 reports it.
 
+The control's spread is that of another binary than this task's control. The control against itself is
+Task 2's run, on the `p6-c-base` built at 5d2d09091 (library sha256 `c14143a5...`,
+`p6-c-base-p6-c-base/settings.log`); the `p6-c-base` the head is compared with here was rebuilt at eed2b308b
+(`fbf9531a...`, `p6-c-base-p6-n-base/settings.log`). Both are the control's options on the control's code of
+their commit; the bar was not measured again on the second.
+
 ## 3. Without the specialiser, per kind
 
 Seconds are the control's median of round medians in the run. "Rounds head above control" counts, over the
@@ -165,8 +171,8 @@ Looked at on the two builds of record only. No build was made, no code changed.
 `attr_s_bind`, the one instruction above). In the counters run the branches are the same to 0.1 percent
 and the mispredicted branches to 0.6 percent, about 7.0 million in a process on either side; so the head
 does not mispredict a branch per iteration either (that would be 28 to 50 million more). The counters run
-had seven events on a unit that counts six at a time: `perf` counted each for 71 percent of the time and
-scaled it (`counters/*.txt`, the fifth field), so its figures are estimates. Its cycles for the eight kinds:
+had seven events on a unit that counts five at a time: `perf` counted each for 71 percent of the time (5 of
+7) and scaled it (`counters/*.txt`, the fifth field), so its figures are estimates. Its cycles for the eight kinds:
 `attr_s_bind` 1.058, `attr_n32_bind` 1.051, `attr_n64_bind` 1.040, `attr_u64_bind` 1.032, `attr_i64_bind`
 1.019, `attr_n64_read` 1.015, `attr_s_read` 1.010, `attr_i8_bind` 0.966.
 
@@ -223,9 +229,14 @@ so on; `p6-i-base`, with P6int alone in Zig, exists at Task 3's commit) and the 
 builds that Step 9 names; a control with the C REPRs and a changed layout, to measure what layout alone
 does; `perf record` on unstripped builds to see which instructions the cycles are charged to.
 
-**Looked at since (ruling R16, the same day): `p6-bench-hunt.md`.** The three questions above are answered
-there by builds: the miss follows where the code sits in the library, not the REPRs. The verdict of this
-record is not changed by it.
+**Looked at since (ruling R16, the same day): `p6-bench-hunt.md`.** Builds answer the three questions above
+as far as this: a change of layout alone, with the C REPRs, produces a miss of this size on the same four
+kinds, and a layout of the head exists that misses on no kind; so the miss is no evidence against the
+REPRs. **And `p6-bench-layouts.md` (ruling R18):** the same comparison over eight layouts of each code. The
+head's code over the control's on the four kinds together reads 0.995 without the specialiser (95 percent
+interval 0.958 to 1.031) and 0.990 with it (0.953 to 1.026); every kind's interval includes 1, 0.075 to
+0.098 wide, so a difference of a few percent per kind in either direction is not excluded. The verdict of
+this record is not changed by either: the bar is per kind on the two builds of record.
 
 **How much it is in a whole program.** The spectest, which the specialiser runs hot, reads 0.978 for the
 head (`p6-spectest.txt`). The crc-getter reads 1.004 and 1.007, inside the control's range, with the head's

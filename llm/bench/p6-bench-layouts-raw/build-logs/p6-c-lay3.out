@@ -1,0 +1,44 @@
+== the change built into p6-c-lay3
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..dbe915771 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_p6_hunt_pad,\"axR\",@progbits\n.skip 3584, 0x90\n.popsection\n"); /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/disp/program.c b/src/disp/program.c
+index b1bb8ce4d..441ab2b1b 100644
+--- a/src/disp/program.c
++++ b/src/disp/program.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 799, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Debug dumping, to figure out what we're recording and what programs we are
+  * inferring from those recordings. */
+diff --git a/src/spesh/stats.c b/src/spesh/stats.c
+index 7b4caf49d..a02a85b7c 100644
+--- a/src/spesh/stats.c
++++ b/src/spesh/stats.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 2799, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Gets the statistics for a static frame, creating them if needed. */
+ static MVMSpeshStats * stats_for(MVMThreadContext *tc, MVMStaticFrame *sf) {
+diff --git a/src/spesh/threshold.c b/src/spesh/threshold.c
+index 45ce5805b..7a5511532 100644
+--- a/src/spesh/threshold.c
++++ b/src/spesh/threshold.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1887, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Choose the threshold for a given static frame before we start applying
+  * specialization to it. */
+2026-12-05 19:16:29 CET	p6-c-lay3	exit 0	35s	load 0.87	opts -Dzig-reprs=VMArray	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0

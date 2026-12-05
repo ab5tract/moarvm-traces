@@ -1,0 +1,9 @@
+lines: 621587 and 621587
+lines that differ: 274
+<   77b774:	lea    -0x5170e7(%rip),%rax        # 264694 <MVM_running_threads_context@@Base+0x22466c>
+>   77b774:	lea    -0x5170d0(%rip),%rax        # 2646ab <MVM_running_threads_context@@Base+0x224683>
+<   77bab9:	lea    -0x51742c(%rip),%rdx        # 264694 <MVM_running_threads_context@@Base+0x22466c>
+>   77bab9:	lea    -0x517415(%rip),%rdx        # 2646ab <MVM_running_threads_context@@Base+0x224683>
+<   77c1bc:	lea    -0x517b2f(%rip),%rdx        # 264694 <MVM_running_threads_context@@Base+0x22466c>
+>   77c1bc:	lea    -0x517b18(%rip),%rdx        # 2646ab <MVM_running_threads_context@@Base+0x224683>
+lines that differ with the rip-relative displacements replaced: 0

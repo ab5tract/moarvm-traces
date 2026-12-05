@@ -1,0 +1,5 @@
+     +0x60 from 777b00 uv_async_init  to 7a1b30 uv_exepath (769 functions)
+    +0x1d0 from 7a4de0 MVMArray_initialize  to 85cc30 MVMUninstantiable_initialize (702 functions)
+    +0x7f0 from 85cd60 MVMHashAttrStore_initialize  to 874660 MVMCPPStruct_initialize (56 functions)
+   +0x1430 from 8773e0 MVMNativeRef_initialize  to 898260 MVM_disp_lang_isinvokable_dispatch (172 functions)
+   +0x1720 from 898510 MVM_disp_registry_init  to 9b41d0 MVM_backend_config (1312 functions)

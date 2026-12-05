@@ -1,0 +1,5 @@
+     +0x60 from 777b00 uv_async_init  to 7a1b30 uv_exepath (769 functions)
+    +0xe60 from 7a4de0 MVMArray_initialize  to 869500 MVMDLLSym_initialize (731 functions)
+   +0x12b0 from 8696e0 MVMContinuation_initialize  to 8742e0 MVMAsyncTask_initialize (25 functions)
+   +0x1a50 from 874550 MVMNull_initialize  to 8f4540 MVM_string_decode_stream_sep_destroy (418 functions)
+   +0x2940 from 8f4560 MVM_string_ascii_decode  to 9b41d0 MVM_backend_config (1068 functions)

@@ -1,0 +1,5 @@
+     +0x60 from 777b00 uv_async_init  to 7a1b30 uv_exepath (769 functions)
+    +0x3d0 from 7a4de0 MVMArray_initialize  to 81a050 MVM_continuation_control (379 functions)
+    +0x4b0 from 81a420 MVM_region_alloc  to 873050 MVM_conditionvariable_signal_all (369 functions)
+   +0x1190 from 873060 MVMSemaphore_initialize  to 94dcc0 MVM_line_coverage_report (708 functions)
+   +0x1620 from 94dd50 MVM_platform_cpu_count  to 9b41d0 MVM_backend_config (786 functions)

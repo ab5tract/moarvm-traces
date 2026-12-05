@@ -1,0 +1,44 @@
+== the change built into p6-n-lay2
+diff --git a/src/6model/reprs/NativeRef.c b/src/6model/reprs/NativeRef.c
+index dda369f97..4cecd2c0c 100644
+--- a/src/6model/reprs/NativeRef.c
++++ b/src/6model/reprs/NativeRef.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 2351, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps NativeRef_this_repr;
+diff --git a/src/core/args.c b/src/core/args.c
+index e8dff7b92..4644990df 100644
+--- a/src/core/args.c
++++ b/src/core/args.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 2607, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ MVM_STATIC_INLINE MVMint32 is_named_used(MVMArgProcContext *ctx, MVMuint32 idx) {
+     return ctx->named_used_size > 64
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..e3e897db9 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_p6_hunt_pad,\"axR\",@progbits\n.skip 1696, 0x90\n.popsection\n"); /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/core/threadcontext.c b/src/core/threadcontext.c
+index 796c6cd46..280438f00 100644
+--- a/src/core/threadcontext.c
++++ b/src/core/threadcontext.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 2607, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ #include "platform/time.h"
+ 
+ /* Initializes a new thread context. Note that this doesn't set up a
+2026-12-05 19:22:39 CET	p6-n-lay2	exit 0	35s	load 0.54	opts 	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0

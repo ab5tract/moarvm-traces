@@ -1,0 +1,44 @@
+== the change built into p6-c-lay4
+diff --git a/src/6model/reprs/HashAttrStore.c b/src/6model/reprs/HashAttrStore.c
+index 0a5beb9d8..b5fd2b4cf 100644
+--- a/src/6model/reprs/HashAttrStore.c
++++ b/src/6model/reprs/HashAttrStore.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1567, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps HashAttrStore_this_repr;
+diff --git a/src/6model/reprs/NativeRef.c b/src/6model/reprs/NativeRef.c
+index dda369f97..1df89a1fe 100644
+--- a/src/6model/reprs/NativeRef.c
++++ b/src/6model/reprs/NativeRef.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 3135, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps NativeRef_this_repr;
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..02f082d57 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_p6_hunt_pad,\"axR\",@progbits\n.skip 368, 0x90\n.popsection\n"); /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/disp/registry.c b/src/disp/registry.c
+index e026a8732..05027a8e7 100644
+--- a/src/disp/registry.c
++++ b/src/disp/registry.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 751, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Allocates a dispatcher table. */
+ static MVMDispRegistryTable * allocate_table(MVMThreadContext *tc, MVMuint32 num_entries) {
+2026-12-05 19:17:04 CET	p6-c-lay4	exit 0	35s	load 1.06	opts -Dzig-reprs=VMArray	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0

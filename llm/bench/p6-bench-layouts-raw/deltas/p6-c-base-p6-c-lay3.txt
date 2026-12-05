@@ -1,0 +1,5 @@
+     +0x60 from 777b00 uv_async_init  to 7a1b30 uv_exepath (769 functions)
+    +0xe60 from 7a4de0 MVMArray_initialize  to 89c300 MVM_disp_inline_cache_destroy (944 functions)
+   +0x1180 from 89c350 MVM_disp_program_run_dispatch  to 8d5960 MVM_spesh_log_dispatch_resolution_for_correlation_id (146 functions)
+   +0x18e0 from 8d59a0 MVM_spesh_threshold  to 8dca70 MVM_spesh_debug_flush (21 functions)
+   +0x23d0 from 8dca80 MVM_spesh_stats_update  to 9b41d0 MVM_backend_config (1131 functions)

@@ -1,0 +1,5 @@
+     +0x50 from 777bd0 uv_async_init  to 7a1c00 uv_exepath (769 functions)
+    +0x160 from 7a4eb0 MVMP6str_initialize  to 812cb0 MVM_dll_drop_symbol (337 functions)
+    +0x480 from 812cf0 MVM_ext_load  to 838fc0 MVM_io_timer_create (150 functions)
+   +0x1430 from 839900 MVM_io_file_watch  to 869c60 MVMNativeCall_initialize (246 functions)
+   +0x2400 from 86a4f0 MVMCPointer_initialize  to 9b43e0 MVM_backend_config (1509 functions)

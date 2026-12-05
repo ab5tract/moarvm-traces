@@ -10,7 +10,11 @@
 #   `nqp-m -e 'say("boots")'` prints with the library, and
 #   `git status --short -- src build build.zig` after the build (empty is
 #   right, printed as "clean").
-# Stops at the first build that fails.
+# Stops at the first build that fails. With prefixes as arguments it builds
+# only those and adds their lines (the first call read the plan's lines with
+# a tab as the shell's field separator, which swallows the head's empty
+# options field: the head's first build was given its pads as options and
+# stopped before building; the control's eight were done and are kept).
 moarvm_dir=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM
 raw_dir=$moarvm_dir/traces/llm/bench/p6-bench-layouts-raw
 prefix_root=$moarvm_dir/.superpowers/p6
@@ -19,12 +23,17 @@ cd "$moarvm_dir" || exit 1
 mkdir -p "$raw_dir/build-logs"
 text_bytes() { size -A "$prefix_root/$1/lib/libmoar.so" | awk '$1 == ".text" { print $2 }'; }
 exports() { nm -D --defined-only "$prefix_root/$1/lib/libmoar.so" | awk '{ print $2, $3 }' | sort; }
-printf 'prefix\tbuild_exit\texports\texports_md5\ttext_minus_unpadded\tpad_bytes\tboot\ttree\n' > "$raw_dir/builds-check.tsv"
-for unpadded in p6-c-base p6-n-base; do
-    printf '%s\t-\t%s\t%s\t0\t0\t%s\t-\n' "$unpadded" "$(exports $unpadded | wc -l)" "$(exports $unpadded | md5sum | cut -c1-32)" \
-        "$(cd "$moarvm_dir" && env -u MVM_SPESH_DISABLE LD_LIBRARY_PATH=$prefix_root/$unpadded/lib $nqp -e 'say("boots")' 2>&1 | tr '\n' ' ')" >> "$raw_dir/builds-check.tsv"
-done
-while IFS="$(printf '\t')" read -r prefix side options pads; do
+if [ $# -eq 0 ]; then
+    printf 'prefix\tbuild_exit\texports\texports_md5\ttext_minus_unpadded\tpad_bytes\tboot\ttree\n' > "$raw_dir/builds-check.tsv"
+    for unpadded in p6-c-base p6-n-base; do
+        printf '%s\t-\t%s\t%s\t0\t0\t%s\t-\n' "$unpadded" "$(exports $unpadded | wc -l)" "$(exports $unpadded | md5sum | cut -c1-32)" \
+            "$(cd "$moarvm_dir" && env -u MVM_SPESH_DISABLE LD_LIBRARY_PATH=$prefix_root/$unpadded/lib $nqp -e 'say("boots")' 2>&1 | tr '\n' ' ')" >> "$raw_dir/builds-check.tsv"
+    done
+fi
+while read -r plan_line; do
+    prefix=$(printf '%s\n' "$plan_line" | cut -f1); side=$(printf '%s\n' "$plan_line" | cut -f2)
+    options=$(printf '%s\n' "$plan_line" | cut -f3); pads=$(printf '%s\n' "$plan_line" | cut -f4)
+    if [ $# -gt 0 ]; then case " $* " in *" $prefix "*) ;; *) continue ;; esac; fi
     # shellcheck disable=SC2086
     sh traces/llm/bench/p6-bench-hunt-raw/stage2-build.sh "$prefix" "$pads" $options > "$raw_dir/build-logs/$prefix.out" 2>&1 < /dev/null
     build_exit=$?

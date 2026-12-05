@@ -1,0 +1,10 @@
+p6-x-base: zig build install at MoarVM 8f9d8db3d with the fix wave's edits in the working tree (default options)
+p6-y-base: the same commit with the five library files of the fix wave as committed (repr.zig, p6/int.zig, num.zig, shared.zig, str.zig restored from HEAD for the build, the edits put back after it)
+2026-12-05 21:21:25 CET	p6-x-base	exit 0	34s	load 1.42	opts 	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+2026-12-05 21:23:27 CET	p6-y-base	exit 0	37s	load 0.43	opts 	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+e186c0ed2a3b0cdc03f8e3196b5a5d4681dfc612658a71c4aa4143844ca907b3  .superpowers/p6/p6-n-base/lib/libmoar.so
+bfe2245c5289ac1e1b53722b43fe08b5607fc85abcb197f24781664ce8919afd  .superpowers/p6/p6-x-base/lib/libmoar.so
+4a5282307fa665dbc9b830147e65740c4527ae6106a1024f5c854101dd06137c  .superpowers/p6/p6-y-base/lib/libmoar.so
+p6-n-base exports: db572e127a99806eaa34d4ceb4ef527b 3037
+p6-x-base exports: db572e127a99806eaa34d4ceb4ef527b 3037
+p6-y-base exports: db572e127a99806eaa34d4ceb4ef527b 3037

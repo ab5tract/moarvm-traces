@@ -1,0 +1,44 @@
+== the change built into p6-c-lay1
+diff --git a/src/core/bytecode.c b/src/core/bytecode.c
+index f15a21c30..51d422afe 100644
+--- a/src/core/bytecode.c
++++ b/src/core/bytecode.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 3631, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some constants. */
+ #define HEADER_SIZE                 92
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..2041611c9 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_p6_hunt_pad,\"axR\",@progbits\n.skip 128, 0x90\n.popsection\n"); /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/core/compunit.c b/src/core/compunit.c
+index ef7540b4f..916257b10 100644
+--- a/src/core/compunit.c
++++ b/src/core/compunit.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1519, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ #include "platform/mmap.h"
+ 
+ #ifdef _WIN32
+diff --git a/src/spesh/worker.c b/src/spesh/worker.c
+index 88a9e80be..a49e48a41 100644
+--- a/src/spesh/worker.c
++++ b/src/spesh/worker.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 3231, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ #include "uv.h"
+ 
+ #if linux
+2026-12-05 19:15:19 CET	p6-c-lay1	exit 0	38s	load 0.14	opts -Dzig-reprs=VMArray	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0

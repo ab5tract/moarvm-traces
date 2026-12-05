@@ -1,0 +1,5 @@
+     +0x60 from 777b00 uv_async_init  to 7a1b30 uv_exepath (769 functions)
+    +0x2a0 from 7a4de0 MVMArray_initialize  to 80a670 MVM_op_get_mark (306 functions)
+    +0xfb0 from 80a770 MVM_hll_get_config_for  to 8bf370 MVM_spesh_graph_describe (719 functions)
+   +0x1190 from 8bf540 MVM_spesh_codegen  to 92db80 MVM_string_gb2312_encode_substr (331 functions)
+   +0x17e0 from 92e550 MVM_string_gb18030_decode  to 9b41d0 MVM_backend_config (886 functions)

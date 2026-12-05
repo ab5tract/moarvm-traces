@@ -1,0 +1,5 @@
+     +0x50 from 777bd0 uv_async_init  to 7a1c00 uv_exepath (769 functions)
+     +0xa0 from 7a4eb0 MVMP6str_initialize  to 807e40 MVM_validate_static_frame (298 functions)
+    +0x7a0 from 808d90 MVM_bytecode_dump  to 830050 MVM_file_handle_from_fd (144 functions)
+   +0x16a0 from 830210 MVM_io_resolve_host_name  to 859e60 MVM_p6opaque_offset_to_attr_idx (251 functions)
+   +0x1fd0 from 859eb0 MVMCode_initialize  to 9b43e0 MVM_backend_config (1549 functions)

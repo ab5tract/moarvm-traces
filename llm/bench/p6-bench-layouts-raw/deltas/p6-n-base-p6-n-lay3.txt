@@ -1,0 +1,5 @@
+     +0x50 from 777bd0 uv_async_init  to 7a1c00 uv_exepath (769 functions)
+    +0x310 from 7a4eb0 MVMP6str_initialize  to 807df0 MVM_callstack_destroy (297 functions)
+    +0xa70 from 807e40 MVM_validate_static_frame  to 82e000 is_absolute_path (132 functions)
+    +0xfc0 from 82e020 MVM_io_eventloop_start  to 941dd0 MVM_profile_end (994 functions)
+   +0x1500 from 941e10 MVM_profile_heap_profiling  to 9b43e0 MVM_backend_config (819 functions)

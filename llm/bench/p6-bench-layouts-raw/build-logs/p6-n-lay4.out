@@ -1,0 +1,44 @@
+== the change built into p6-n-lay4
+diff --git a/src/6model/reprs/CUnion.c b/src/6model/reprs/CUnion.c
+index 1cbb0aa5e..41e3fda5c 100644
+--- a/src/6model/reprs/CUnion.c
++++ b/src/6model/reprs/CUnion.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 3791, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps CUnion_this_repr;
+diff --git a/src/6model/reprs/MVMStat.c b/src/6model/reprs/MVMStat.c
+index 52d5a4500..8908686a8 100644
+--- a/src/6model/reprs/MVMStat.c
++++ b/src/6model/reprs/MVMStat.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 3519, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps Stat_this_repr;
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..814255b39 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_p6_hunt_pad,\"axR\",@progbits\n.skip 3424, 0x90\n.popsection\n"); /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/spesh/osr.c b/src/spesh/osr.c
+index 8d236676c..664764626 100644
+--- a/src/spesh/osr.c
++++ b/src/spesh/osr.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1983, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Writes to stderr about each OSR that we perform. */
+ #define MVM_LOG_OSR 0
+2026-12-05 19:23:49 CET	p6-n-lay4	exit 0	35s	load 1.00	opts 	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0

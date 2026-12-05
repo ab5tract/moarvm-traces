@@ -1,0 +1,44 @@
+== the change built into p6-n-lay3
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..38bcb2c0f 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_p6_hunt_pad,\"axR\",@progbits\n.skip 704, 0x90\n.popsection\n"); /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/core/validation.c b/src/core/validation.c
+index 69243d506..426008875 100644
+--- a/src/core/validation.c
++++ b/src/core/validation.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1887, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* TODO: validate
+  * - args of prepargs, getcode
+diff --git a/src/io/eventloop.c b/src/io/eventloop.c
+index b62d7a72a..6248f7ed9 100644
+--- a/src/io/eventloop.c
++++ b/src/io/eventloop.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1359, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Asynchronous I/O, timers, file system notifications and signal handlers
+  * have their callbacks processed by this event loop. Its job is mostly to
+diff --git a/src/profiler/heapsnapshot.c b/src/profiler/heapsnapshot.c
+index fc4233d77..9376485c7 100644
+--- a/src/profiler/heapsnapshot.c
++++ b/src/profiler/heapsnapshot.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1343, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ #include "platform/io.h"
+ 
+ #ifndef MVM_HEAPSNAPSHOT_FORMAT
+2026-12-05 19:23:14 CET	p6-n-lay3	exit 0	35s	load 0.90	opts 	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0

@@ -1,0 +1,5 @@
+     +0x50 from 777bd0 uv_async_init  to 7a1c00 uv_exepath (769 functions)
+    +0x330 from 7a4eb0 MVMP6str_initialize  to 86a930 MVMCStr_initialize (735 functions)
+    +0x7d0 from 86abd0 MVMCArray_initialize  to 879cd0 MVM_nativeref_as_atomic_multidim_i (80 functions)
+   +0x1460 from 879d20 MVMMultiDimArray_initialize  to 8e44b0 MVM_spesh_arg_guard_discard (317 functions)
+   +0x1470 from 8e4560 MVM_spesh_frame_walker_init  to 9b43e0 MVM_backend_config (1110 functions)

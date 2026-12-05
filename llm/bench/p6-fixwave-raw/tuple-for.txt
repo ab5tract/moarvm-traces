@@ -1,0 +1,9 @@
+$ zig test tuple_for.zig   (zig 0.17.1)
+1/1 tuple_for.test.a plain for over a tuple of different types, in a comptime block...OK
+All 1 tests passed.
+
+$ zig test tuple_for_runtime.zig
+tuple_for_runtime.zig:5:10: error: unable to resolve comptime value
+    for (entries) |entry| total += entry[0].len;
+         ^~~~~~~
+tuple_for_runtime.zig:5:10: note: tuple field index must be comptime-known

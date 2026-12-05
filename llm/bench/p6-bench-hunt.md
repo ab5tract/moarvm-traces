@@ -4,6 +4,10 @@
 working-tree changes made for the diagnostic builds were put back after each build (section 7). The verdict of the gate is
 not touched by this record: the benchmark row of the plan's Outcome stays MISS (`p6-bench.md`).
 
+Corrected the same day after the record's review (ruling R19); what changed is listed in section 9. The
+question the review left open, how much the REPRs themselves can cost below what a layout moves a kind, has
+a record of its own: `p6-bench-layouts.md` (eight layouts a side).
+
 What `p6-bench.md` left open: without the specialiser, four kinds of the boxing benchmark (`attr_n32_bind`,
 `attr_n64_bind`, `attr_s_bind`, `attr_s_read`) are 2.4 to 11 percent slower on the head (`p6-n-base`, the three
 P6 REPRs in Zig) than on the control (`p6-c-base`, the same commit with the C REPRs), in the run and in the
@@ -18,12 +22,18 @@ its times, loads and the lowest value of perf's coverage field.
 
 **Established, by runs:**
 
-1. **The miss of the four kinds is a matter of where the code sits in the library, not of the three REPRs.**
-   A build of the control's own code, C REPRs and all, with its C functions at the head's addresses
-   (`p6-q-base`) is above the bar on the same four kinds (1.033, 1.036, 1.055, 1.046; above the control in 7
-   rounds of 7) and on five more. The head itself, not one instruction of the REPRs changed, with 0x30 bytes
-   of padding in two places so that its C functions are back on the control's place within their 64-byte
-   lines (`p6-r-base`), is above the bar on no kind; the four read 0.969, 0.961, 0.968, 0.993 (section 4).
+1. **Layout alone reproduces a miss of this size on these four kinds, and a layout of the head exists that
+   misses on nothing. So the miss is no evidence against the three REPRs.** A build of the control's own
+   code, C REPRs and all, with its C code from `MVM_intcache_get` on at the head's addresses (`p6-q-base`)
+   is above the bar on the same four kinds (1.033, 1.036, 1.055, 1.046; above the control in 7 rounds of 7)
+   and on five more. The head itself, not one instruction of the REPRs changed, with 0x30 bytes of padding
+   in two places so that the same C code is back on the control's place within its 64-byte lines
+   (`p6-r-base`), is above the bar on no kind; the four read 0.969, 0.961, 0.968, 0.993 (section 4).
+   That is what these builds show, and it is less than "the REPRs cost nothing": with one build a side, a
+   cost of the REPRs below about 5 percent per kind is neither shown nor excluded here (the last item of
+   "Not established"). The bound is in `p6-bench-layouts.md`: over eight layouts a side the head's code
+   over the control's reads 0.995 on the four kinds together without the specialiser, with a 95 percent
+   interval of 0.958 to 1.031, and each kind's interval includes 1 (0.075 to 0.091 wide).
 2. **The gate fails a build that is the control.** Two builds of the control's code that differ from it only
    in layout miss the bar on 9 kinds and on 4 kinds (`p6-q-base`; `p6-p-base`, every function moved by the
    same 0x1d80). The bar is the spread of one file against itself; it does not hold what a change of layout
@@ -48,16 +58,24 @@ its times, loads and the lowest value of perf's coverage field.
    `attr_n32_bind` at 390 or more in 142 of the head and 37 of the control (3.1). The state of a process does
    not depend on address randomisation, on the size of the environment or on huge pages (3.2, 3.5).
 
+**What the placement reading covers.** Everything Stage 2 says is for the setting without the specialiser.
+No diagnostic build was run with it, where the four kinds read 1.07 to 1.17 on the builds of record
+(`p6-bench.md` 7). `p6-bench-layouts.md` has both settings: with the specialiser, over eight layouts a side,
+the four kinds together read 0.990 (0.953 to 1.026).
+
 **Not established:**
 
 - Through which structure of the processor the placement acts. The counters point at branch prediction in
   the front end; that a 16-byte shift within the line changes how branches share predictor entries is a
   reading (section 8), and `p6-p-base` shows that the place within the line is not all of it.
 - What puts a process of one build into its fast or its slow state (3.5).
-- Why the head reads higher on the two string kinds than `p6-q-base` (1.10 against 1.05). The two differ in
-  the Zig object. `p6-r-base` shows it is not a floor of the head's code.
+- Why the head reads higher on the two string kinds than `p6-q-base` in the driver (1.10 against 1.05). The
+  two differ in the Zig object, in where libuv and the library's `memcmp` are, and in where the data is
+  (4.2). `p6-r-base` shows it is not a floor of the head's code. The gap is the driver's: with `attr_s_read`
+  alone in a process the two builds are equally slow (4.5).
 - Whether, at equal layout, the Zig REPRs are faster or slower than the C ones by less than a layout moves
-  a kind. This benchmark cannot say at that size with one build a side. The instruction counts of
+  a kind. This benchmark cannot say at that size with one build a side (measured since with eight a side:
+  `p6-bench-layouts.md`). The instruction counts of
   `p6-bench.md` are the layout-free measure there is (equal, bar one instruction per `set_str` of P6str),
   and one counter goes with the REPRs and not the layout: 2 to 3.5 more switches between the
   decoded-operation cache and the decoder per iteration of `attr_n32_bind` in both builds with the Zig
@@ -229,7 +247,7 @@ static functions that follow the symbol. Seconds per process (samples / 4,000), 
 
 | `attr_s_read` | control | head | head - control |
 |---|---:|---:|---:|
-| whole process (`runs.tsv`) | 2.269 | 2.438 | +0.169 |
+| the kind's own timer (`runs.tsv`, the seconds the program prints for the kind; not the whole process) | 2.269 | 2.438 | +0.169 |
 | `MVM_string_equal` | 0.584 | 0.669 | +0.085 |
 | `MVM_string_substrings_equal_nocheck` | 0.210 | 0.271 | +0.060 |
 | `MVM_spesh_osr_poll_for_result` | 0.127 | 0.145 | +0.018 |
@@ -239,7 +257,7 @@ static functions that follow the symbol. Seconds per process (samples / 4,000), 
 
 | `attr_n32_bind` | control | head | head - control |
 |---|---:|---:|---:|
-| whole process | 2.127 | 2.195 | +0.068 |
+| the kind's own timer | 2.127 | 2.195 | +0.068 |
 | `MVMP6opaque_initialize` and the static functions after it | 0.311 | 0.372 | +0.061 |
 | `MVM_spesh_osr_poll_for_result` | 0.072 | 0.099 | +0.028 |
 | `MVM_string_substrings_equal_nocheck` | 0.728 | 0.753 | +0.025 |
@@ -351,7 +369,9 @@ Two kinds of added line were needed, because of two things found by building (`f
 
 - A kept, never-called function of N bytes at the top of a C file moves that file's code and all C code
   behind it by N, as wanted, but it also adds a frame description to `.eh_frame`, which sits before `.text`,
-  so every function in the library moves by a further 0x20 per function added.
+  so every function in the library moves by a further 0x10 or 0x20 per function added: 0x20 for each of
+  `p6-q-base`'s two (its libuv is at +0x40), 0x10 for `p6-r-base`'s one (its libuv is at +0x10 against the
+  head). What it came to is read off libuv's shift in `deltas-*.txt` after each build.
 - A file-scope assembly statement that puts N bytes in a section of their own (flagged "retain"; in plain
   `.text` the linker's garbage collection drops them) adds nothing to `.eh_frame`, but the linker puts such
   sections together between libuv's code and the Zig object's, whichever file they come from: everything
@@ -360,13 +380,35 @@ Two kinds of added line were needed, because of two things found by building (`f
 | prefix | options | lines added | where its functions are (`deltas-*.txt`) |
 |---|---|---|---|
 | `p6-p-base` | `-Dzig-reprs=VMArray` (the C REPRs) | one section of 0x1d80 bytes | against the control: libuv +0, everything behind it +0x1d80. Every function keeps its place within its 64-byte line and changes its place within its 4 KiB page: the ruling's "multiple of 64 and not of 4096" |
-| `p6-q-base` | `-Dzig-reprs=VMArray` (the C REPRs) | one section of 0x1d40 bytes; a function of 0xfa90 bytes at the top of `P6opaque.c`; a function of 0xea00 bytes at the top of `Uninstantiable.c` | against the control: libuv +0x40; the Zig object and the C code up to `P6str.c` +0x1d80; `P6opaque.c` to `P6num.c` +0x11810; the rest +0x20210. Against the head: every C function from `MVM_intcache_get` to `KnowHOWAttributeREPR.c` at the same address, `P6opaque.c` to `MVMStaticFrame.c` 0x10000 higher, everything behind `P6num.c` 0x20000 higher. That is: **the control's code with every C function at the head's place within its 64 KiB**, hence within its page and its line |
-| `p6-r-base` | none (the head's: the three REPRs in Zig) | one section of 0x30 bytes; a function of 0x30 bytes at the top of `P6opaque.c` | against the head: libuv +0x10, the Zig object and the C code up to `KnowHOWAttributeREPR.c` +0x40, everything from `P6opaque.c` on +0x70. Against the control: the C code up to `KnowHOWAttributeREPR.c` +0x1dc0, `P6opaque.c` to `MVMStaticFrame.c` +0x1880, everything behind `P6num.c` +0x280, all three multiples of 64. That is: **the head with every C function back at the control's place within its 64-byte line**; its Zig object keeps the head's places within the line |
+| `p6-q-base` | `-Dzig-reprs=VMArray` (the C REPRs) | one section of 0x1d40 bytes; a function of 0xfa90 bytes at the top of `P6opaque.c`; a function of 0xea00 bytes at the top of `Uninstantiable.c` | against the control: libuv +0x40; the Zig object and the C code up to `P6str.c` +0x1d80; `P6opaque.c` to `P6num.c` +0x11810; the rest +0x20210. Against the head: every C function from `MVM_intcache_get` to `KnowHOWAttributeREPR.c` at the same address, `P6opaque.c` to `MVMStaticFrame.c` 0x10000 higher, everything behind `P6num.c` 0x20000 higher. That is: **the control's code with the C code from `MVM_intcache_get` on at the head's place within its 64 KiB**, hence within its page and its line. Not libuv: its 769 exported functions, and the library's `memcmp` right behind them, are at the control's +0x40, the control's place within the 64-byte line, where the head has them at +0xd0, 16 bytes further in. And not the data (below) |
+| `p6-r-base` | none (the head's: the three REPRs in Zig) | one section of 0x30 bytes; a function of 0x30 bytes at the top of `P6opaque.c` | against the head: libuv +0x10, the Zig object and the C code up to `KnowHOWAttributeREPR.c` +0x40, everything from `P6opaque.c` on +0x70. Against the control: the C code up to `KnowHOWAttributeREPR.c` +0x1dc0, `P6opaque.c` to `MVMStaticFrame.c` +0x1880, everything behind `P6num.c` +0x280, all three multiples of 64. That is: **the head with the C code from `MVM_intcache_get` on back at the control's place within its 64-byte line**; its Zig object keeps the head's places within the line. libuv and `memcmp` are at a third place: the control's +0xe0, which is 32 bytes further into the line than in the control and 16 further than in the head |
 
 `p6-q-base` cannot copy the head's Zig object (the head's has the three REPRs in it and its other functions
 at other places); in `p6-q-base` the Zig object is the control's, moved by 0x1d80. Eight builds were made in
 all (`builds-rows.tsv`); the five that showed the two things above or missed the wanted addresses by 0x10 to
 0x60 were replaced, and their logs and address maps are in `first-attempt/`.
+
+**The data moved too, and no build holds it still.** A pad makes `.text` longer, and every section behind
+`.text` (`.data.rel.ro`, `.got`, `.data`, `.bss`) moves up with its end; `.rodata` lies before `.text` and
+stays. In the head those sections are 0x200 above the control's, and `.rodata` is at the control's address
+and 64 bytes longer (`p6-bench-layouts-raw/sections-p6-c-base-p6-n-base.txt`). The three diagnostic builds
+were not mapped section by section before their prefixes were removed. By the last function's shift their
+data is about 0x1d80 above the control's in `p6-p-base`, about 0x20210 above it in `p6-q-base` and about 0x70
+above the head's in `p6-r-base`; a build made the same way and mapped
+(`p6-bench-layouts-raw/sections-p6-c-base-p6-c-lay1.txt`) has every section from `.data.rel.ro` on moved by
+the last function's shift rounded up by 0x20. So "layout" in this record is the layout of code and data
+together. `p6-q-base` has the head's code addresses within 64 KiB from `MVM_intcache_get` on; its data
+addresses are neither the control's nor the head's, and no run here separates what the code's place does from
+what the data's place does.
+
+**What libuv's place says about `memcmp`.** The library's own `memcmp`, a byte loop that the string
+comparison calls (3.4), is the first code behind libuv and moves with it (it is at `uv_exepath`+0xb0 in the
+control, in the head and in a padded build). Its place within its 64-byte line is the control's in
+`p6-p-base` and `p6-q-base`, 16 bytes further in the head, 32 further in `p6-r-base`. `p6-q-base` is above
+the bar on the two string kinds with `memcmp` on the control's place, so the head's place of `memcmp` is not
+needed for a miss of that size; `p6-r-base` reads fast with `memcmp` at a third place, so it did not get
+there by putting `memcmp` back. Whether those 16 bytes add to what the head reads on the string kinds is
+not separated: the head is the one build that has `memcmp` there.
 
 Checks (`exports-cmp.txt`, `diff-<prefix>.log`, `stage2-run.log`): the three libraries export the same 3,037
 names with the same types as the control and the head (one checksum); `diff.sh --programs=p6` against
@@ -424,9 +466,9 @@ columns are the head's two readings from `p6-bench.md`. The table is `stage2-tab
 REPRs and not one instruction of the port's; it differs from the control only in where its functions are. It
 is above the bar on nine kinds, the head's four among them: `attr_n32_bind` 1.033, `attr_n64_bind` 1.036,
 `attr_s_bind` 1.055, `attr_s_read` 1.046, each with the build's round median above the control's in 7 rounds
-of 7 and the two sets of round medians apart (`rounds-p6-q-base.tsv`). For the two number kinds that is what
-the head read (1.050 and 1.047; 1.024 and 1.045); for the two string kinds it is about half of what the head
-read (1.100 and 1.106; 1.074 and 1.097). The five other kinds it puts above the bar (`attr_i32_read` 1.053,
+of 7 and the two sets of round medians apart (`rounds-p6-q-base.tsv`). For the two number kinds that is about
+what the head read (1.033 against 1.050 and 1.047; 1.036 against 1.024 and 1.045); for the two string kinds
+it is about half of what the head read (1.100 and 1.106; 1.074 and 1.097). The five other kinds it puts above the bar (`attr_i32_read` 1.053,
 `attr_u8_bind` 1.036, `attr_u16_bind` 1.042, `attr_u32_bind` 1.042, `attr_u64_bind` 1.036) are kinds the head
 is not above, bar `attr_u64_bind` in the re-run: the build copies the places of the head's C functions, not
 of its Zig object, and is a layout of its own.
@@ -446,8 +488,10 @@ libuv; only the place within the 4 KiB page changes. It is above the bar on four
 
 So, for the four kinds:
 
-- The miss follows where the code is, not what the REPRs are. It appears when the C REPRs are given the
-  head's layout, and it goes away when the head, unchanged, is given another layout.
+- A miss of this size appears when the C REPRs are given the head's code layout, and none appears when the
+  head, unchanged, is given another layout. So the head's miss is no evidence that the REPRs are slower.
+  It is no evidence that they are not, either, below what a layout moves a kind: two builds of each code
+  do not bound that (`p6-bench-layouts.md` does, with eight of each).
 - `attr_n32_bind` is above the bar in both builds of the control's code (1.033 in each) as it is in the head
   (1.050, 1.047), and below it in `p6-r-base` (0.969). For this kind the control file sits at a fast place
   among the layouts of its own code, and the head's code has layouts on both sides of it.
@@ -461,6 +505,23 @@ So, for the four kinds:
 nothing else. By the gate's own script they miss the bar on 9 kinds and on 4 kinds. A build of the head's
 code misses on none. The bar, taken from one file run against itself, does not hold the difference between
 two layouts of one program, and that difference is of the size of the head's miss.
+
+**The group sums** say the same in fewer numbers. A group's value in a run is the sum of its kinds' seconds;
+the ratio is the build's median of round medians over the control's (`p6-bench-raw/group-spread.py` on each
+driver directory; `group-sums.tsv`, which also has each side's spread). The control against itself spreads
+by 1.46 percent on all 30 kinds, 2.00 on the binds and 2.59 on P6str's kinds (`p6-bench.md` 4).
+
+| build against the control | all 30 kinds | the 11 attribute binds | the 11 attribute reads | the 8 box and unbox kinds | P6str's kinds |
+|---|---:|---:|---:|---:|---:|
+| the head, run | 1.0095 | 1.0229 | 1.0033 | 1.0035 | 1.0541 |
+| the head, re-run | 1.0117 | 1.0231 | 1.0132 | 0.9943 | 1.0528 |
+| `p6-p-base` (control's code) | 1.0146 | 1.0203 | 1.0142 | 0.9990 | 1.0018 |
+| `p6-q-base` (control's code) | 1.0219 | 1.0204 | 1.0188 | 1.0070 | 1.0239 |
+| `p6-r-base` (head's code) | 0.9815 | 0.9698 | 0.9845 | 1.0040 | 0.9763 |
+
+On all 30 kinds the two layouts of the control's code read 1.015 and 1.022, above the head's 1.010 and
+1.012; on the attribute binds they read 1.020 each, beside the head's 1.023; and the head's code in another
+layout reads 0.982 and 0.970.
 
 **What the eleven kinds below the bar do not show.** They do not show that the Zig REPRs are faster. Between
 `p6-n-base` and `p6-r-base`, two builds of the same head code, `attr_s_bind` goes from 1.100 to 0.968 and
@@ -496,16 +557,27 @@ kind with four builds and 10 processes each is `runs/preview-*`.
   REPRs, 1.0 to 1.1 in the three with the C REPRs. They do not decide the time: the build that is fastest of
   the five has them.
 - Stores forwarded to loads move with the layout: most in `p6-q-base`, which has the C REPRs.
+- **The gap between the head and `p6-q-base` on `attr_s_read` is not here.** In the driver the head reads
+  1.074 and 1.097 on this kind and `p6-q-base` 1.046 (4.3). In these single-kind processes `p6-q-base` is as
+  slow as the head: 256.9 and 257.2 cycles per iteration against 259.2 and 250.7; over the control's 242.6
+  and 230.7 that is 1.059 and 1.115 for `p6-q-base`, 1.068 and 1.087 for the head. So that gap belongs to the driver's processes, which run the 30 kinds
+  one after the other, and does not reproduce when the kind runs alone. (`attr_s_bind` was not run alone.)
 
 ## 5. Stage 3: not run
 
-Which REPR carries the miss was to be asked only if Stage 2 did not explain the four kinds. It does: the miss
-is reproduced without any of the three Zig REPRs and removed with all three in place. No per-REPR head was
-built, `p6-i-base` was not rebuilt, and the plan's Step 9 comparison of unstripped builds was not made.
+Stage 3 was conditional in the ruling. The controller's dispatch message has it as: "**Stage 3: which REPR
+(builds).** Only if Stage 2 does not explain the four kinds." Stage 2 was taken to explain them: a miss of
+the same size on the same four kinds appears without any of the three Zig REPRs (`p6-q-base`), and no miss
+appears with all three in place (`p6-r-base`). That was this record's judgment of the condition, made by the
+implementer and not put to the controller before the stage was skipped. No per-REPR head was built,
+`p6-i-base` was not rebuilt, and the plan's Step 9 comparison of unstripped builds was not made. What Stage 2
+does not give, a bound on what the REPRs themselves cost, is section 1's last "not established" item and the
+subject of `p6-bench-layouts.md`.
 
 ## 6. What could be changed, described and not made
 
-Nothing in the three REPRs: no build of this record points at their code.
+Nothing in the three REPRs: no build of this record points at their code. (None clears it below the size
+a layout moves a kind either; see section 1 and `p6-bench-layouts.md`.)
 
 Nothing was found in the port's build that would make the miss go away for good. Two things were looked at:
 
@@ -572,3 +644,25 @@ structure); the estimate in 6.
 
 From `p6-bench.md` and not measured again: the head's two readings (the first two columns of 4.3), the bar,
 the instruction counts of all 30 kinds.
+
+## 9. Corrections after the review (ruling R19)
+
+The review of this record supported "layout alone produces a miss of this size, and one layout of the head
+misses on nothing" and did not support "not the REPRs" as a statement of fact. Changed, with no new run for
+this record (the new runs are `p6-bench-layouts.md`'s):
+
+- Section 1, item 1, and the first bullet of 4.4 said that the miss is "a matter of where the code sits in
+  the library, not of the three REPRs" and that it "follows where the code is, not what the REPRs are". Both
+  now say what the builds show, and that a cost of the REPRs below what a layout moves a kind is not
+  excluded by them. The group sums of the three diagnostic builds are added to 4.4 (`group-sums.tsv`).
+- 4.2 described `p6-q-base` as having "every C function at the head's place" and `p6-r-base` as having
+  "every C function back at the control's place". That is true from `MVM_intcache_get` on and not for libuv
+  (at the control's +0x40 in `p6-q-base` where the head has +0xd0; at the control's +0xe0 in `p6-r-base`).
+  The descriptions are corrected, and 4.2 now says that the data sections moved too and were not mapped,
+  and what libuv's place says about `memcmp`.
+- Section 5 quotes the condition under which Stage 3 was to run and says who judged it met.
+- Section 1 says that the placement reading covers the setting without the specialiser only.
+- 4.2: the frame description of a function pad moves `.text` by 0x10 or 0x20, not always 0x20. 3.4: the
+  first row of each table is the kind's own timer, not the whole process. 4.4: `p6-q-base`'s two number
+  kinds are "about what the head read", with the figures. 4.5: with `attr_s_read` alone in a process
+  `p6-q-base` is as slow as the head, so the driver's gap between the two does not reproduce there.

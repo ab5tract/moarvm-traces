@@ -1,0 +1,5 @@
+     +0x60 from 777b00 uv_async_init  to 7a1b30 uv_exepath (769 functions)
+    +0x4b0 from 7a4de0 MVMArray_initialize  to 82e2d0 MVM_file_handle_from_fd (434 functions)
+    +0xac0 from 82e490 MVM_io_resolve_host_name  to 837240 MVM_io_timer_create (45 functions)
+   +0x16b0 from 837b80 MVM_io_file_watch  to 94c380 MVM_confprog_mark (972 functions)
+   +0x1d50 from 94c3e0 MVM_cross_thread_write_instrument  to 9b41d0 MVM_backend_config (791 functions)

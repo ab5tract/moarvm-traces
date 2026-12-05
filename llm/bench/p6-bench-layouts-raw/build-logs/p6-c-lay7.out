@@ -1,0 +1,44 @@
+== the change built into p6-c-lay7
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..4341a4b19 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_p6_hunt_pad,\"axR\",@progbits\n.skip 1104, 0x90\n.popsection\n"); /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/instrument/crossthreadwrite.c b/src/instrument/crossthreadwrite.c
+index 9a1fce4e2..47ece9b15 100644
+--- a/src/instrument/crossthreadwrite.c
++++ b/src/instrument/crossthreadwrite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1695, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Walk graph and insert write check instructions. */
+ static void prepend_ctw_check(MVMThreadContext *tc, MVMSpeshGraph *g, MVMSpeshBB *bb,
+diff --git a/src/io/filewatchers.c b/src/io/filewatchers.c
+index e365bdfc8..c9e4afa80 100644
+--- a/src/io/filewatchers.c
++++ b/src/io/filewatchers.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 3055, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Info we convey about a file watcher. */
+ typedef struct {
+diff --git a/src/io/syncsocket.c b/src/io/syncsocket.c
+index 3355f8268..3d378a393 100644
+--- a/src/io/syncsocket.c
++++ b/src/io/syncsocket.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1551, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ #include "platform/socket.h"
+ 
+ #if defined(_MSC_VER)
+2026-12-05 19:18:50 CET	p6-c-lay7	exit 0	35s	load 1.14	opts -Dzig-reprs=VMArray	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0

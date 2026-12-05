@@ -1,0 +1,44 @@
+== the change built into p6-n-lay8
+diff --git a/src/6model/reprs/CPointer.c b/src/6model/reprs/CPointer.c
+index acafc49d1..18ed62e58 100644
+--- a/src/6model/reprs/CPointer.c
++++ b/src/6model/reprs/CPointer.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 4047, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps CPointer_this_repr;
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..fae532374 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_p6_hunt_pad,\"axR\",@progbits\n.skip 272, 0x90\n.popsection\n"); /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/core/ext.c b/src/core/ext.c
+index 935cc8a07..86438b453 100644
+--- a/src/core/ext.c
++++ b/src/core/ext.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 799, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ int MVM_ext_load(MVMThreadContext *tc, MVMString *lib, MVMString *ext) {
+     MVMString *colon, *prefix, *name;
+diff --git a/src/io/filewatchers.c b/src/io/filewatchers.c
+index e365bdfc8..2a4b41e19 100644
+--- a/src/io/filewatchers.c
++++ b/src/io/filewatchers.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 4015, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Info we convey about a file watcher. */
+ typedef struct {
+2026-12-05 19:26:10 CET	p6-n-lay8	exit 0	35s	load 1.11	opts 	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0

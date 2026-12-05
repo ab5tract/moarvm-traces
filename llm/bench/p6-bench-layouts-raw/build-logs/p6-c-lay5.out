@@ -1,0 +1,44 @@
+== the change built into p6-c-lay5
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..a7ed75194 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_p6_hunt_pad,\"axR\",@progbits\n.skip 3952, 0x90\n.popsection\n"); /* P6 hunt: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/core/interp.c b/src/core/interp.c
+index b4205b4d9..5a4849364 100644
+--- a/src/core/interp.c
++++ b/src/core/interp.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 1999, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ #include "platform/time.h"
+ #include "platform/sys.h"
+ 
+diff --git a/src/io/syncfile.c b/src/io/syncfile.c
+index bd80705a3..5e22917d1 100644
+--- a/src/io/syncfile.c
++++ b/src/io/syncfile.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 3727, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ #include "platform/io.h"
+ 
+ #ifndef _WIN32
+diff --git a/src/spesh/pea.c b/src/spesh/pea.c
+index 0345b3d64..b3f9985f7 100644
+--- a/src/spesh/pea.c
++++ b/src/spesh/pea.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_p6_hunt_layout_pad(void) { __asm__ volatile(".skip 2671, 0x90"); } /* P6 hunt: diagnostic, never committed */
+ 
+ /* Debug logging of EA. */
+ #define PEA_LOG 0
+2026-12-05 19:17:39 CET	p6-c-lay5	exit 0	35s	load 1.11	opts -Dzig-reprs=VMArray	This is MoarVM version 2026.11-439-g8f9d8db3d built with JIT support
+== git status --short -- src build build.zig after the build (empty is right):
+== end of status; build exit 0
