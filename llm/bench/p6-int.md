@@ -285,7 +285,8 @@ undefined behaviour in the C, and the C is a macro of `moar.h` that the new test
 `ALIGNOF(t)` is `__alignof__(t)` only `#if HAVE_ALIGNOF`, which nothing defines, in this build or upstream; on
 GCC and Clang it is therefore `((char *)(&((struct { char c; t _h; } *)0)->_h) - (char *)0)`, arithmetic on a
 null pointer. A safe test build compiles the test module's C with the sanitizer and trapped there. The
-library's C is compiled without it, so `mk_storage_spec` and the other 38 uses do not trap in any build.
+library's C is compiled without it, so none of the macro's 36 uses there (`mk_storage_spec` among them) traps
+in any build.
 Recorded as OB35 in `cfix-open-bugs.md`. The probe now measures the same padding with `offsetof`; the Zig
 uses `@alignOf`, and the test compares the two. Nothing in the library changed for it.
 
@@ -341,8 +342,12 @@ Departures:
 For a ruling:
 
 - OB35 (`ALIGNOF` on a null pointer; `HAVE_ALIGNOF` defined nowhere): whether the port's `build.zig` should
-  define `HAVE_ALIGNOF`, which would change every C file's `ALIGNOF` to `__alignof__` (the same values), or
-  leave it for the upstream fix.
+  define `HAVE_ALIGNOF`, which would change every C file's `ALIGNOF` to `__alignof__`, or leave it for the
+  upstream fix. Corrected 2026-12-05 (Task 4 Step 0, the review of this task): this line said `__alignof__`
+  gives "the same values". On x86-64 it does; on 32-bit x86 it does not: `__alignof__(int64_t)` and
+  `__alignof__(double)` are 8 there (the preferred alignment), while the padding the macro measures today,
+  `offsetof` and Zig's `@alignOf` are 4. **Ruled by the controller: the port does not define it;** an
+  upstream fix should use `_Alignof` or `offsetof`, which keep today's values.
 - OB36 (the REPR data leaks when a read throws in `deserialize_repr_data`; kept in the port): read only.
 - The two mirrors of `MVMOpInfo`'s head: one shared home (in `moar.zig`, say) would mean touching the array's
   hook.

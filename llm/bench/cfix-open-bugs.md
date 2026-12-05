@@ -73,7 +73,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB32 | a dispatch whose outcome is an unsigned integer value ends the process: "Unknown result kind in dispatch value outcome" | disp/program.c 2985-3000 and 3137-3152 (no `MVM_reg_uint64` case; 1886 and 1906 set it) | reproduced 2026-12-05 (ob-repro/OB32-uint-value-outcome.nqp) | VM abort (`MVM_oops`) | a dispatcher that delegates to boot-value with a uint argument (a tracked attribute of an unsigned P6int type); none in nqp or Rakudo found | yes: shared C |
 | OB33 | `captureposarg_u` refuses a uint argument and accepts an int one | 6model/reprs/MVMCapture.c:MVM_capture_arg_pos_u 249-250 (`& MVM_CALLSITE_ARG_INT`) | reproduced 2026-12-05 (ob-repro/OB33-captureposarg-u-refuses-uint.nqp) | spurious throw | nqp (a dispatcher reading a uint argument) | yes: shared C |
 | OB34 | a native call reads an `unsigned long` / `unsigned long long` argument with the signed getter, so a narrow unsigned box with its top bit set is passed sign-extended; `MVMP6int_is_unsigned`'s answer changes nothing passed where long has 64 bits | core/nativecall.c:MVM_nativecall_unmarshal_ulong 386-388, _ulonglong 390-392; determine_type_from_arg 134-141 | reproduced 2026-12-05 (ob-repro/OB34-variadic-unsigned-read-signed.raku) | wrong result (255 arrives as 18446744073709551615) | Raku: a variadic native argument whose type has the P6int REPR, is unsigned and narrower than 64 bits, and is not an Int | yes: shared C |
-| OB35 | `ALIGNOF` is arithmetic on a null pointer on every compiler but MSVC: `HAVE_ALIGNOF`, which selects `__alignof__`, is defined nowhere | moar.h 107-117 (39 uses in 14 files of src/, among them `mk_storage_spec` of P6int.c and P6num.c) | read; trapped once by the sanitizer of a safe test build, in test-only C (2026-12-05) | undefined behaviour by the letter; compilers fold it to the alignment, so nothing observed in a build without a sanitizer | every build; visible only where the C is compiled with `-fsanitize=undefined` | yes: shared C (the Zig REPRs use `@alignOf`) |
+| OB35 | `ALIGNOF` is arithmetic on a null pointer on every compiler but MSVC: `HAVE_ALIGNOF`, which selects `__alignof__`, is defined nowhere | moar.h 107-117 (36 uses in 14 files of src/ beside the three definitions, among them `mk_storage_spec` of P6int.c and P6num.c) | read; trapped once by the sanitizer of a safe test build, in test-only C (2026-12-05) | undefined behaviour by the letter; compilers fold it to the alignment, so nothing observed in a build without a sanitizer | every build; visible only where the C is compiled with `-fsanitize=undefined` | yes: shared C (the Zig REPRs use `@alignOf`) |
 | OB36 | `deserialize_repr_data` of P6int and P6num allocates the REPR data before it reads, and a read that throws leaves the block unreferenced | P6int.c:deserialize_repr_data 183-187; P6num.c:deserialize_repr_data 127-130 | read | leak (16 or 14 bytes rounded up, once per failed deserialization) | a serialized blob whose STable data ends short | yes: reprs/p6/int.zig `deserializeReprData` keeps the order |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
@@ -1633,8 +1633,9 @@ sanitizer, ended there: "Undefined Behavior Sanitizer: Alignment, null, or objec
 ```
 
 `git grep -n HAVE_ALIGNOF origin/main` finds this one line: nothing defines it, in the Perl build or the Zig
-one, so GCC and Clang take the third branch. `git grep -n "ALIGNOF(" origin/main -- src` finds 39 uses in 14
-files.
+one, so GCC and Clang take the third branch. `git grep -n "ALIGNOF(" origin/main -- src` finds 39 lines in 14
+files: the macro's three definitions in moar.h and 36 uses (35 in the 13 REPR files, one in moar.h's
+`MVM_ALIGN_SECTION_MASK`; corrected 2026-12-05, this said "39 uses").
 
 **What goes wrong.** The third definition takes the address of a member through a null pointer and subtracts
 a null pointer: undefined behaviour by the letter of the standard, which the pre-C11 `offsetof` idiom also
@@ -1648,8 +1649,14 @@ at boot.
 **Zig port.** Yes for the shared C. The Zig REPRs use `@alignOf`; `layout_probe.c` measures the same padding
 with `offsetof` and the unit tests compare the two (`test/p6int_test.zig`).
 
-**Fix sketch.** Define `HAVE_ALIGNOF` where the compiler has `__alignof__` (Configure.pl's and build.zig's
-probes), or use `_Alignof` under C11, or write the fallback with `offsetof`.
+**Fix sketch.** Use `_Alignof` under C11, or write the fallback with `offsetof`: both give the values the
+macro gives today. Defining `HAVE_ALIGNOF` (so `__alignof__`) does not on every platform: on 32-bit x86
+`__alignof__(int64_t)` and `__alignof__(double)` are 8, the preferred alignment, while the padding form,
+`offsetof`, `_Alignof` and Zig's `@alignOf` are 4, so the storage specs of 64-bit integers and nums, and with
+them the layout of P6opaque attributes, would change there. On x86-64 all of them agree. (Corrected
+2026-12-05, P6 family Task 4 Step 0: the first sketch offered `HAVE_ALIGNOF` as one of three equal fixes, and
+`p6-int.md` section 9 said it gives "the same values". The controller's ruling: the port does not define
+`HAVE_ALIGNOF`.)
 
 ## OB36. P6int's and P6num's `deserialize_repr_data` leak the REPR data when a read throws (added 2026-12-05)
 
