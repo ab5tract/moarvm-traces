@@ -1,0 +1,16 @@
+p6-c-lay1	control	-Dzig-reprs=VMArray	src/core/callsite.c:128:section src/spesh/worker.c:3232:function src/core/bytecode.c:3632:function src/core/compunit.c:1520:function
+p6-c-lay2	control	-Dzig-reprs=VMArray	src/core/callsite.c:880:section src/platform/sys.c:1168:function src/core/regionalloc.c:224:function src/6model/reprs/Semaphore.c:3296:function
+p6-c-lay3	control	-Dzig-reprs=VMArray	src/core/callsite.c:3584:section src/spesh/threshold.c:1888:function src/spesh/stats.c:2800:function src/disp/program.c:800:function
+p6-c-lay4	control	-Dzig-reprs=VMArray	src/core/callsite.c:368:section src/6model/reprs/HashAttrStore.c:1568:function src/6model/reprs/NativeRef.c:3136:function src/disp/registry.c:752:function
+p6-c-lay5	control	-Dzig-reprs=VMArray	src/core/callsite.c:3952:section src/spesh/pea.c:2672:function src/io/syncfile.c:3728:function src/core/interp.c:2000:function
+p6-c-lay6	control	-Dzig-reprs=VMArray	src/core/callsite.c:576:section src/core/hll.c:3344:function src/spesh/codegen.c:480:function src/strings/gb18030.c:1616:function
+p6-c-lay7	control	-Dzig-reprs=VMArray	src/core/callsite.c:1104:section src/io/filewatchers.c:3056:function src/instrument/crossthreadwrite.c:1696:function src/io/syncsocket.c:1552:function
+p6-c-lay8	control	-Dzig-reprs=VMArray	src/core/callsite.c:3584:section src/6model/reprs/MVMNull.c:1952:function src/strings/ascii.c:3824:function src/6model/reprs/MVMContinuation.c:1104:function
+p6-n-lay1	head		src/core/callsite.c:3872:section src/6model/reprs/HashAttrStore.c:1808:function src/io/fileops.c:2752:function src/6model/reprs/KnowHOWREPR.c:3344:function
+p6-n-lay2	head		src/core/callsite.c:1696:section src/core/threadcontext.c:2608:function src/core/args.c:2608:function src/6model/reprs/NativeRef.c:2352:function
+p6-n-lay3	head		src/core/callsite.c:704:section src/core/validation.c:1888:function src/profiler/heapsnapshot.c:1344:function src/io/eventloop.c:1360:function
+p6-n-lay4	head		src/core/callsite.c:3424:section src/spesh/osr.c:1984:function src/6model/reprs/MVMStat.c:3520:function src/6model/reprs/CUnion.c:3792:function
+p6-n-lay5	head		src/core/callsite.c:80:section src/core/bytecodedump.c:1792:function src/io/syncsocket.c:3840:function src/6model/reprs/MVMCode.c:2352:function
+p6-n-lay6	head		src/core/callsite.c:1328:section src/6model/reprs/MVMNull.c:3456:function src/6model/reprs/CStruct.c:2480:function src/spesh/dead_bb_elimination.c:2576:function
+p6-n-lay7	head		src/core/callsite.c:736:section src/6model/reprs/MultiDimArray.c:3216:function src/6model/reprs/CArray.c:1184:function src/spesh/frame_walker.c:16:function
+p6-n-lay8	head		src/core/callsite.c:272:section src/6model/reprs/CPointer.c:4048:function src/core/ext.c:800:function src/io/filewatchers.c:4016:function
