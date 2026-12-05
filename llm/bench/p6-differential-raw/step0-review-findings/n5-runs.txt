@@ -1,0 +1,26 @@
+== N5 a: the head is a copy of the base's library under another name (same sha256)
+c14143a5a383c49c0b0483ffa8741189bcc76d02bb6edc737f0a6de8e388e223  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+c14143a5a383c49c0b0483ffa8741189bcc76d02bb6edc737f0a6de8e388e223  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-y-base/lib/libmoar.so
+diff.sh: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so and /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-y-base/lib/libmoar.so have the same sha256: the head is the base's library, not another build; set P6_ALLOW_SAME_SIDE=1 for a control run against itself (see --help)
+exit 64
+ls: cannot access '<scratch>/n5-copy': No such file or directory
+== N5 b: the head is the base's library with the prefix name in it changed (what the same options built into p6-y-base give: p6-prefixes.md, p6-c-base against p6-x-base)
+occurrences of the prefix path: 5
+c14143a5a383c49c0b0483ffa8741189bcc76d02bb6edc737f0a6de8e388e223  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+c570c419dc86cc61572d8102a3562efe8335f6f1e09c6362cb9ee46b7bb468e2  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-y-base/lib/libmoar.so
+5
+diff.sh: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so and /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-y-base/lib/libmoar.so have the same sha256 once the two prefix paths are blanked (the same build under two names): the head is the base's library, not another build; set P6_ALLOW_SAME_SIDE=1 for a control run against itself (see --help)
+exit 64
+ls: cannot access '<scratch>/n5-renamed': No such file or directory
+== N5 c: with --programs=vmarray and all
+diff.sh: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so and /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-y-base/lib/libmoar.so have the same sha256 once the two prefix paths are blanked (the same build under two names): the head is the base's library, not another build; set P6_ALLOW_SAME_SIDE=1 for a control run against itself (see --help)
+exit 64
+diff.sh: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so and /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-y-base/lib/libmoar.so have the same sha256 once the two prefix paths are blanked (the same build under two names): the head is the base's library, not another build; set P6_ALLOW_SAME_SIDE=1 for a control run against itself (see --help)
+exit 64
+== N5 d: two different builds are not called the same (the comparison alone, b-zz-base against p6-c-base)
+plain equal: False blanked equal: False
+== N4 c: --compare-only with an empty census
+diff.sh: identical (3 runs a side; lines: p6int/spesh 2529 p6int/nospesh 2529 p6num/spesh 528 p6num/nospesh 528 p6str/spesh 195 p6str/nospesh 195 p6-raku/spesh 956 p6-raku/nospesh 956 p6-serial/spesh 
+exit of the untouched copy: see the line above
+diff.sh: the census of head p6num run 2 is empty (<scratch>/compare-copy/head-p6num-spesh-2.census)
+exit 4

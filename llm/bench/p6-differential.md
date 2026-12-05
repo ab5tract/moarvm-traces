@@ -2,7 +2,9 @@
 
 ```
 Date:      2026-12-04; re-recorded 2026-12-05 after the fix round of the task's review (the programs, the
-           runner and every number below are that day's; section 10 lists what the round changed)
+           runner and every number below are that day's; section 10 lists what the round changed); the
+           P6int program, its output and census, the p6 control run and the planted checks re-recorded
+           later on 2026-12-05 for the five minor findings of the second review (section 11)
 Campaign:  P6 family in Zig, Task 2 Steps 1-5 and 7 (plan traces/llm/plans/2026-12-04-zig-p6-family-reprs.md;
            spec traces/llm/specs/2026-12-04-zig-p6-family-reprs-design.md, sections 5.3 and 7)
 Programs:  tools/bench/repr/p6int-diff.nqp, p6num-diff.nqp, p6str-diff.nqp, p6-diff.raku, p6-serial.nqp;
@@ -59,14 +61,14 @@ printed varies from run to run. With the specialiser and without it each program
 
 | Program | Output | Lines | Lines with `DIED` | What it drives |
 |---|---|---|---|---|
-| `p6int-diff.nqp` | `p6int.out` | 2,529 | 131 | `compose.*` 308, `spec.*` 38, `value.*` 1,404 (37 values boxed with `box_i` and `box_u` into 18 types, read four ways, and the four reads of each type object), `kind.*` 18, `intcache.*` 44, `isint.*` 12, `clone.*` 36, `opaque.*` 638, `loop.*` 30 |
+| `p6int-diff.nqp` | `p6int.out` | 2,541 | 131 | `compose.*` 308, `spec.*` 38, `value.*` 1,404 (37 values boxed with `box_i` and `box_u` into 18 types, read four ways, and the four reads of each type object), `kind.*` 18, `intcache.*` 55, `isint.*` 12, `clone.*` 36, `opaque.*` 638, `loop.*` 31 |
 | `p6num-diff.nqp` | `p6num.out` | 528 | 58 | `compose.*` 141, `spec.*` 13, `value.*` 192 (30 values into 6 types), `kind.*` 15, `isnum.*` 12, `clone.*` 12, `opaque.*` 131, `loop.*` 11 |
 | `p6str-diff.nqp` | `p6str.out` | 195 | 26 | `compose.*` 8, `spec.*` 9, `value.*` 64 (13 strings into 4 types), `kind.*` 14, `isstr.*` 12, `clone.*` 12, `opaque.*` 48, `gc.*` 19, `loop.*` 8 |
 | `p6-diff.raku` | `p6-raku.out` | 956 | 44 | `type.*` 54, `cstruct.*` 391, `ref.*` 414, `atomic.*` 17, `box.*` 29, `native.*` 23, `loop.*` 27 |
 | `p6-serial.nqp` | `p6-serial.out` | 106 | 6 | 35 cases, three lines each (`.blob`, `.strings`, `.roundtrip`), and `done: 35` |
 | `p6-serial.nqp --read=FILE` | `p6-serial-read.out` | 36 | 6 | the same 35 cases read from another run's blobs (`.read`), after every object was asked for and the collector has run twice with the nursery written over in between, and `done: 35` |
 
-The spesh census of the four differential programs (section 7): `p6int.census` 1,462 lines, `p6num.census`
+The spesh census of the four differential programs (section 7): `p6int.census` 1,519 lines, `p6num.census`
 178, `p6str.census` 133, `p6-raku.census` 490.
 
 The Review Focus of the plan, by item:
@@ -92,23 +94,26 @@ All on 2026-12-05, 1-minute load under 2.0 before every run (logged per run), ev
 
 | Command | Exit | Result line | Wall | Load before the runs |
 |---|---|---|---|---|
-| `P6_ALLOW_SAME_SIDE=1 diff.sh --programs=p6 --base=p6-c-base --head=p6-c-base --out=<scratch>/fix-diff-p6-2` | 0 | `identical (3 runs a side; lines: p6int/spesh 2529 p6int/nospesh 2529 p6num/spesh 528 p6num/nospesh 528 p6str/spesh 195 p6str/nospesh 195 p6-raku/spesh 956 p6-raku/nospesh 956 p6-serial/spesh 106 p6-serial/nospesh 106; cross-read identical; spesh census identical, lines: p6int 1462 p6num 178 p6str 133 p6-raku 490; the two settings print the same lines)` | 3:51 | 0.33 to 1.27 (64 entries) |
-| `P6_ALLOW_SAME_SIDE=1 diff.sh --programs=vmarray --base=p6-c-base --head=p6-c-base --out=<scratch>/fix-diff-vmarray` | 0 | `identical (3 runs a side; lines: diff-nqp/spesh 11106 diff-nqp/nospesh 11106 diff-raku/spesh 2497 diff-raku/nospesh 2497 serial/spesh 196 serial/nospesh 196 devirt/spesh 10 devirt/nospesh 10; cross-read identical)` | 3:11 | 0.70 to 1.27 (52 entries) |
+| `P6_ALLOW_SAME_SIDE=1 diff.sh --programs=p6 --base=p6-c-base --head=p6-c-base --out=.superpowers/p6/step0-diff-p6` (the run of section 11, with the changed `p6int-diff.nqp` and `diff.sh`; it replaces the run of the fix round, whose line was `p6int/spesh 2529`, census `p6int 1462`, 3:51) | 0 | `identical (3 runs a side; lines: p6int/spesh 2541 p6int/nospesh 2541 p6num/spesh 528 p6num/nospesh 528 p6str/spesh 195 p6str/nospesh 195 p6-raku/spesh 956 p6-raku/nospesh 956 p6-serial/spesh 106 p6-serial/nospesh 106; cross-read identical; spesh census identical, lines: p6int 1519 p6num 178 p6str 133 p6-raku 490; the two settings print the same lines)` | 3:52 | 0.85 to 1.40 (64 entries) |
+| `P6_ALLOW_SAME_SIDE=1 diff.sh --programs=vmarray --base=p6-c-base --head=p6-c-base --out=<scratch>/fix-diff-vmarray` (the fix round's run; not repeated for section 11, which changes no VMArray program) | 0 | `identical (3 runs a side; lines: diff-nqp/spesh 11106 diff-nqp/nospesh 11106 diff-raku/spesh 2497 diff-raku/nospesh 2497 serial/spesh 196 serial/nospesh 196 devirt/spesh 10 devirt/nospesh 10; cross-read identical)` | 3:11 | 0.70 to 1.27 (52 entries) |
 
 `diff-p6-sha256.txt` has the checksum of every file of the p6 run (92 files): for each of the four
 differential programs twelve output files with one checksum (2 sides, 2 settings, 3 runs) and six census
 files with one checksum (2 sides, 3 specialised runs); for `p6-serial` twelve run files with one checksum
 and eight files (four cross-read outputs and their four expectations) with another. The run needed no
-change for repeatability: this was the first run of the final programs and it exited 0, the censuses
-included (the Raku program's too, whose specialiser log is about 990 MB a run; the log is deleted once
-reduced).
+change for repeatability: it was the first full run of the changed P6int program and it exited 0, the
+censuses included (the Raku program's too, whose specialiser log is about 990 MB a run; the log is deleted
+once reduced). Against the fix round's run only the P6int files differ: the outputs and censuses of the
+other four programs and the cross-read have the checksums they had (`cmp` of each against the files kept
+here before).
 
 The p6 run takes longer than on 2026-12-04 (2:11) because the specialised runs of four programs now write
 the specialiser's log.
 
 `diff.sh`'s new exits were checked on copies of that run directory with planted differences
-(`planted-checks.sh fix-diff-p6-2`, output `planted-checks.txt`; the copies are not kept), all with
-`--compare-only --programs=p6`:
+(`planted-checks.sh step0-diff-p6 step0-planted`, output `planted-checks.txt`; the copies are not kept; first
+run on the fix round's directory, repeated on this one with the same exits and the same named lines), all
+with `--compare-only --programs=p6`:
 
 | Planted | Exit | What it names |
 |---|---|---|
@@ -118,7 +123,10 @@ the specialiser's log.
 | one instruction changed in run 2 of the base's p6num census | 2 | "base not repeatable (the spesh census of p6num): run 1 against run 2", line 75 |
 | a word added to `loop.n64` in all six nospesh outputs of p6num (so base and head agree and each repeats) | 1 | "base prints different lines with the specialiser and without it (p6num)", line 518 |
 | one census file moved away | 64 | the missing file |
+| one census file made empty (section 11, N4; `step0-review-findings/n5-runs.txt`, its last block) | 4 | "the census of head p6num run 2 is empty" |
 | `--base` and `--head` the same directory, without `P6_ALLOW_SAME_SIDE=1` (`--programs=p6`, `vmarray`, `all`; not `--compare-only`) | 64 | "--base and --head are both ...; set P6_ALLOW_SAME_SIDE=1 for a control run against itself", before anything runs |
+| the head's `libmoar.so` a copy of the base's in another directory, without the opt-in (section 11, N5) | 64 | "... have the same sha256: the head is the base's library, not another build", before anything runs |
+| the head's `libmoar.so` the base's with the prefix name inside it changed to the head's (section 11, N5; `--programs=p6`, `vmarray`, `all`) | 64 | "... have the same sha256 once the two prefix paths are blanked (the same build under two names)", before anything runs |
 
 The checks of 2026-12-04 (a changed line exits 1, a changed cross-read exits 1, a change in one run of three
 exits 2, an unknown set and a set the directory was not made with exit 64) were not repeated; that part of
@@ -173,7 +181,7 @@ are of the three C files at 5d2d09091.
 | `get_uint` (69) | four arms | the `unbox_u=` and `decont_u=` fields of the same lines; `getattr_u` in `opaque.*` |
 | `MVMP6int_set_int` (79) | four arms | `value.<type>.*.box_i`; `opaque.<attribute>.*.bindattr_i`; the serializer's reader for a boot box `boot.list` (serialization.c 1934) |
 | `MVMP6int_get_int` (89) | four arms | the `unbox_i=` and `decont_i=` fields; `getattr_i` |
-| `MVMP6int_is_unsigned` (99) | | called, its answer not visible: `native.variadic.*` in p6-raku.out give boxes of two own 8-bit types (one unsigned, one signed; not `Int`s, so Rakudo does not unbox them) to the C library's `snprintf` as variadic arguments, the one path to its one caller (`determine_type_from_arg`, nativecall.c 122-141; that the objects arrive there is `native-variadic/gdb-output.txt`). An unsigned long and a long are read with the same signed getter and passed the same way (OB34), so both types print the same (`native.variadic.unsigned8.255.ld: length=2 text=-1`, `.signed8.255.ld` the same): a function that cannot be called would show, one that answers wrongly would not. **Gap** for the answer: the unit tests have to hold it (Task 3) |
+| `MVMP6int_is_unsigned` (99) | | called, its answer not visible: `native.variadic.*` in p6-raku.out give boxes of two own 8-bit types (one unsigned, one signed; not `Int`s, so Rakudo does not unbox them) to the C library's `snprintf` as variadic arguments, the one path to its one caller (`determine_type_from_arg`, nativecall.c 122-141; that the objects arrive there is `native-variadic/gdb-output.txt`). An unsigned long and a long are read with the same signed getter and passed the same way (OB34), so both types print the same (`native.variadic.unsigned8.255.ld: length=2 text=-1`, `.signed8.255.ld` the same): a function that cannot be called would show, one that answers wrongly would not. The answer is held by a unit test since section 11 (N1): "MVMP6int_is_unsigned answers with the 16 bits the REPR data holds" in `src/zig/6model/test/p6int_test.zig`, which composes types with `unsigned` 0, 1, 2, 255, 256, 257, 32767, 32768, -1, 65536 and 65537 at four widths and expects the 16-bit value from the function and the 8-bit one in the storage spec; it passes on the C function |
 | `gc_free_repr_data` (104) | | **gap** (no output): called when a type is collected. The programs drop many types, and a full collection frees them, but nothing printed depends on it |
 | `get_storage_spec` (119) | REPR data and `bits` non-zero | `spec.*` |
 | | `bits` 0: the static default | `spec.failed0.type`, `compose.rejected.after16u.0.spec` |
@@ -194,10 +202,10 @@ are of the three C files at 5d2d09091.
 | | the throw (193) with the free (192) | `int.failed3.roundtrip`, `int.failed0`, `int.failed128`; a later case in the same process still works (`int.after.failures`) |
 | `deserialize` (201) | | the boxes of `int.*.roundtrip`; inside a P6opaque object `opaque.natives` |
 | `serialize` (205) | | the same cases' `.blob` |
-| `spesh` (209) | `box_i`: 64 bits and no finalizer, an int cache type | census: `census_bootint_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt` (the last operand is the cache slot); values: `loop.bootint`, `loop.bootint.cached` (`same.signed=83478`: two boxes of one value in -1..14 are one object) |
-| | `box_i`: 64 bits and no finalizer, not a cache type | census: `census_i64_box_i`, `census_u64_box_i`, `census_nqpint_box_i`, `census_own64_cached_box_i`: `sp_fastbox_i ... # box_i into a <type>`; values: `loop.nqpint.cached`, `loop.own64.cached` (`same.signed=0`) |
+| `spesh` (209) | `box_i`: 64 bits and no finalizer, an int cache type | census: `census_bootint_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt` (the last operand is the cache slot), and for the program's own cached type, which is in the cache's second slot, `census_own64_cached_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(1) # box_i into a own64_cached`; values: `loop.bootint`, `loop.bootint.cached`, `loop.own64.cached` (`same.signed=83478`: two boxes of one value in -1..14 are one object; `types=720000`: every box has the type asked for, which a box handed out from BOOTInt's slot would not), `intcache.<value>.own64.cached` |
+| | `box_i`: 64 bits and no finalizer, not a cache type | census: `census_i64_box_i`, `census_u64_box_i`, `census_nqpint_box_i`, `census_own64_uncached_box_i`: `sp_fastbox_i ... # box_i into a <type>`; values: `loop.nqpint.cached`, `loop.own64.uncached` (`same.signed=0`) |
 | | `box_i`: not rewritten (narrower than 64 bits; a finalizer) | census: `census_<type>_box_i #1: box_i ... # not rewritten, type <type>` for `i1` to `u32`, `failed3`, `failed0`, `finalized64`; values: `loop.i8`, `loop.finalized64` |
-| | `box_u`: the same three arms | census: `sp_fastbox_u_ic` (`bootint`), `sp_fastbox_u` (`i64`, `u64`, `nqpint`, `own64_cached`), `box_u ... # not rewritten` (the others); values: the same loops |
+| | `box_u`: the same three arms | census: `sp_fastbox_u_ic` (`bootint` with slot `liti16(0)`, `own64_cached` with slot `liti16(1)`), `sp_fastbox_u` (`i64`, `u64`, `nqpint`, `own64_uncached`), `box_u ... # not rewritten` (the others); values: the same loops |
 | | `unbox_i`, `decont_i`: 64, 32, 16, 8 | census: `sp_get_i64`, `sp_get_i32`, `sp_get_i16`, `sp_get_i8` in `census_<type>_unbox_i` and `_decont_i` of the types of that width, either signedness |
 | | `unbox_i`, `decont_i`: no rewrite (1, 2, 4, 3, 0) | census: `unbox_i ... # not rewritten, type <type>` and `decont_i ...` for `i1`, `u1`, `i2`, `u2`, `i4`, `u4`, `failed3`, `failed0` |
 | | `unbox_u`, `decont_u`: the same | census: `sp_get_u64` to `sp_get_u8`, and the `not rewritten` lines of the same eight types |
@@ -266,8 +274,8 @@ are of the three C files at 5d2d09091.
 | Native references to P6opaque attributes | `ref.*`, `loop.ref.*` |
 | Atomic operations on an integer attribute | `atomic.*` (only the `atomicint` attribute is accepted) |
 
-Gaps, in one list: the answer of `MVMP6int_is_unsigned` (the call is driven, the answer changes nothing
-visible: OB34); the narrowing in the two `deserialize_repr_data` (needs a hand-made blob); `gc_free_repr_data`
+Gaps, in one list (the answer of `MVMP6int_is_unsigned`, which changes nothing visible, OB34, left this list
+when the unit test of section 11 took it): the narrowing in the two `deserialize_repr_data` (needs a hand-made blob); `gc_free_repr_data`
 of P6int and P6num (reached without output); `get_storage_spec` with REPR data NULL (unreachable as far as
 read); the second branch of the `MVM_BOOL` `#ifdef` (not compiled here); P6str's missing `describe_refs`
 (heap snapshot not run); the debug server's read of a `MVMP6strBody` (not driven); `copy_to`'s barrier for an
@@ -348,7 +356,7 @@ one checksum):
 
 | Program | Lines | Routines | Of them `census_*` | Lines by instruction |
 |---|---:|---:|---:|---|
-| `p6int-diff.nqp` | 1,462 | 255 | 238 | `sp_fastbox_i` 20, `sp_fastbox_i_ic` 8, `sp_fastbox_u` 20, `sp_fastbox_u_ic` 8, `sp_get_i64` 480, `sp_get_i32` 16, `sp_get_i16` 16, `sp_get_i8` 16, `sp_get_u64` 48, `sp_get_u32` 12, `sp_get_u16` 12, `sp_get_u8` 12, `box_i` 447, `box_u` 62, `unbox_i` 43, `unbox_u` 27, `decont_i` 27, `decont_u` 27, `sp_p6oget_i` 6, `sp_p6oget_i32` 6, `sp_p6oget_u` 6, `sp_p6oget_u32` 6, `sp_p6obind_i` 4, `sp_p6obind_i32` 4, `getattr_i` 12, `getattr_u` 12, `bindattr_i` 8, `bindattr_u` 16, and 33 lines of other kinds; `(none)` 48 |
+| `p6int-diff.nqp` | 1,519 | 264 | 247 | `sp_fastbox_i` 20, `sp_fastbox_i_ic` 12, `sp_fastbox_u` 20, `sp_fastbox_u_ic` 12, `sp_get_i64` 505, `sp_get_i32` 16, `sp_get_i16` 16, `sp_get_i8` 16, `sp_get_u64` 54, `sp_get_u32` 12, `sp_get_u16` 12, `sp_get_u8` 12, `box_i` 463, `box_u` 62, `unbox_i` 43, `unbox_u` 27, `decont_i` 27, `decont_u` 27, `sp_p6oget_i` 6, `sp_p6oget_i32` 6, `sp_p6oget_u` 6, `sp_p6oget_u32` 6, `sp_p6obind_i` 4, `sp_p6obind_i32` 4, `getattr_i` 12, `getattr_u` 12, `bindattr_i` 8, `bindattr_u` 16, and 33 lines of other kinds; `(none)` 50 |
 | `p6num-diff.nqp` | 178 | 49 | 40 | `sp_fastcreate` 26, `sp_bind_n` 6, `sp_get_n` 38, `box_n` 28, `unbox_n` 6, `decont_n` 6, `sp_p6oget_n` 4, `sp_p6obind_n` 4, `getattr_n` 4, `bindattr_n` 4, and 49 lines of other kinds; `(none)` 3 |
 | `p6str-diff.nqp` | 133 | 42 | 29 | `sp_fastcreate` 23, `sp_bind_s_nowb` 15, `sp_get_s` 40, `box_s` 21, `sp_p6oget_s` 6, `sp_p6obind_s` 7, `getattr_s` 1, `bindattr_s` 2, `bindattr_o` 1, `sp_get_i64` 16; `(none)` 1 |
 | `p6-diff.raku` | 490 | 23 | 0 | `sp_fastbox_bi_ic` 52, `sp_fastbox_i_ic` 3, `box_u` 32, `decont_i` 29, `decont_u` 30, `sp_p6oget_bi` 21, `sp_p6oget_n` 27, `sp_p6oget_s` 81, `sp_p6oget_o` 38, `sp_bind_n` 20, `sp_bind_s_nowb` 28, `sp_fastcreate` 65, and 64 lines of other kinds |
@@ -362,8 +370,9 @@ operation, specialised once):
 | `i8`, `u8` | not rewritten | not rewritten | `sp_get_i8` | `sp_get_u8` |
 | `i16`, `u16` | not rewritten | not rewritten | `sp_get_i16` | `sp_get_u16` |
 | `i32`, `u32` | not rewritten | not rewritten | `sp_get_i32` | `sp_get_u32` |
-| `i64`, `u64`, `nqpint` (nqp's `int`), `own64_cached` | `sp_fastbox_i` | `sp_fastbox_u` | `sp_get_i64` | `sp_get_u64` |
+| `i64`, `u64`, `nqpint` (nqp's `int`), `own64_uncached` | `sp_fastbox_i` | `sp_fastbox_u` | `sp_get_i64` | `sp_get_u64` |
 | `bootint`, `bootint_cached` (BOOTInt) | `sp_fastbox_i_ic`, slot `liti16(0)` | `sp_fastbox_u_ic`, slot `liti16(0)` | `sp_get_i64` | `sp_get_u64` |
+| `own64_cached` (an own type made the `int_box` of an HLL configuration, so in the int cache's second slot) | `sp_fastbox_i_ic`, slot `liti16(1)` | `sp_fastbox_u_ic`, slot `liti16(1)` | `sp_get_i64` | `sp_get_u64` |
 | `finalized64` | not rewritten | not rewritten | `sp_get_i64` | `sp_get_u64` |
 
 | Type of the loop | `box_n` | `unbox_n`, `decont_n` |
@@ -513,3 +522,28 @@ The review of Task 2 found ways a wrong port could pass. Each, and what closes i
 Beyond the findings: `gc.barrier.copy_to.other.type` (the refusal of a box of another type),
 `opaque.tracked.i64.value`, the extra compose variants, and the checks that the small-nursery control
 equals the default one.
+
+## 11. What Step 0 of Task 3 changed (the five minor findings of the second review, 2026-12-05)
+
+Raw: `p6-differential-raw/step0-review-findings/` and the re-recorded files named in the header. Nothing here
+changes library code; `p6-c-base` (built at 5d2d09091) is still the control.
+
+| Finding | Change | Shown by |
+|---|---|---|
+| N1: the records said the unit tests hold `MVMP6int_is_unsigned`'s answer, and no unit test called it | `src/zig/6model/test/p6int_test.zig` (new; `repr_test.zig` imports it): types composed on a booted VM with `unsigned` 0, 1, 2, 255, 256, 257, 32767, 32768, -1, 65536, 65537 at 8, 16, 32 and 64 bits, a type never composed, one composed without the key, and the stickiness across composes; for each the function's answer (16 bits), the spec's `is_unsigned` (8 bits) and `boxed_primitive` | `zig build unit-test --summary all`: exit 0, `Build Summary: 93/93 steps succeeded; 78/78 tests passed`, `run test repr-test 78 pass (78 total)` (`unit-n1.log`; the 78 of the summary are the tests that ran, the other three linked roots being cached; load before 0.10). The linked P6int is the C file, so this is the C function's answer. With the expectation for 256 changed to 0 the test fails, `expected 0, found 256`, `unsigned => 256, bits => 8`, `repr-test 77 pass, 1 fail` (`unit-n1-planted.log`; the plant was taken out again, the file compared with its copy) |
+| N2: the census example lines of `tools/bench/repr/README.md` were not what the census prints | five lines copied from `p6int.census` (the 64-bit box, BOOTInt's box with slot 0, the own cached type's with slot 1, an 8-bit box left alone, an 8-bit unbox) | `grep -F` of each README line in `p6int.census` |
+| N3: `loop.own64.cached` ran on a type the int cache does not hold, and no P6int type had a cache slot other than 0 | `p6int-diff.nqp` makes an own 64-bit type the `int_box` of an HLL configuration of its own (`nqp::sethllconfig('p6int-diff-int-cache', ...)`; `MVM_hll_set_config` calls `MVM_intcache_for`), which puts it in the cache's second slot. `loop.own64.cached` now runs on that type, the old case is `loop.own64.uncached`, and `intcache.<value>.own64.cached` (11 lines) prints for each value whether two `box_i` boxes are one object, the value read and whether the box has the type | `loop.own64.cached: low=1030820951520000 high=1030792150800000 xor=0 types=720000 same.signed=83478 small=1679874` and `loop.own64.uncached: ... same.signed=0 ...`, the same with both settings; `intcache.m1.own64.cached: 1 value -1 type 1` to `intcache.14.own64.cached: 1 value 14 type 1`, `intcache.m2.own64.cached: 0 value -2 type 1`, `intcache.15.own64.cached: 0 value 15 type 1`; census `census_own64_cached_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(1) # box_i into a own64_cached`, the `box_u` line with `sp_fastbox_u_ic ... liti16(1)`, and six more lines with slot 1 in the specialised loop. It repeats: three runs a side, one checksum for the twelve outputs and one for the six censuses. Every line of the old output that does not name `own64` is unchanged (`diff` of the two outputs without those lines: empty) |
+| N4: a failed run left the specialiser's log (up to about 1 GB) in `--out`; `--compare-only` did not check that a census is not empty | `diff.sh` removes the log of a run that was not reduced when it exits for any reason, unless `P6_KEEP_SPESH_LOG=1`; `--compare-only` exits 4 on an empty census, as the run does | `n4-runs.txt`: with a stand-in for `nqp-m` that writes a log and fails (`failing-nqp.sh`), exit 4, "removed the specialiser's log of the failed run", and the directory holds no `.spesh.log`; with `P6_KEEP_SPESH_LOG=1`, exit 4 and the log is there. `n5-runs.txt`, last block: a copy of a run directory passes `--compare-only`, and with one census truncated exits 4 naming it |
+| N5: the same-side refusal went by path only | `diff.sh` also refuses (exit 64, same opt-in) two `lib/libmoar.so` with the same sha256, and two that have the same sha256 once both prefix paths are blanked in both files | `n5-runs.txt`: a copy of the control's library in `.superpowers/p6/p6-y-base` is refused as "the same sha256"; the same file with the five occurrences of `/.superpowers/p6/p6-c-base` changed to `p6-y-base` (five differing bytes, another sha256: what `p6-prefixes.md` records for the same options built under another name) is refused as "the same sha256 once the two prefix paths are blanked", for all three program sets; the comparison alone on `b-zz-base` and `p6-c-base` (two commits) says neither. The scratch prefix is removed |
+
+On N5: the plain sha256 named in the finding catches only a copied library, because a build writes its
+prefix path into `libmoar.so`, so the same options built under another name differ in those bytes. The
+second comparison is what catches a head built without its Zig REPR selected. It rests on builds of one
+commit and one option set being equal but for the path, which is recorded for one pair
+(`p6-c-base`/`p6-x-base` in `p6-prefixes.md`), not shown in general: a build that came out different for
+another reason would not be refused, and would then have to pass the comparison on its merits.
+
+Not done for section 11: the VMArray set was not re-run (no VMArray program changed; `diff.sh`'s new code
+runs before the program set is looked at). The refusals of N5 were not tried on a real second build of the
+control's options. `sh -n tools/bench/repr/diff.sh` is clean and `zig fmt --check src/zig build.zig
+build/zig tools/zig` is clean.

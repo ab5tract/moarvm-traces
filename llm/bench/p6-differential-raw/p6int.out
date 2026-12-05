@@ -1770,46 +1770,57 @@ intcache.m3.bootint: 0 value -3
 intcache.m3.bootint.box_u: 0
 intcache.m3.nqpint: 0
 intcache.m3.own64: 0
+intcache.m3.own64.cached: 0 value -3 type 1
 intcache.m2.bootint: 0 value -2
 intcache.m2.bootint.box_u: 0
 intcache.m2.nqpint: 0
 intcache.m2.own64: 0
+intcache.m2.own64.cached: 0 value -2 type 1
 intcache.m1.bootint: 1 value -1
 intcache.m1.bootint.box_u: 0
 intcache.m1.nqpint: 0
 intcache.m1.own64: 0
+intcache.m1.own64.cached: 1 value -1 type 1
 intcache.0.bootint: 1 value 0
 intcache.0.bootint.box_u: 0
 intcache.0.nqpint: 0
 intcache.0.own64: 0
+intcache.0.own64.cached: 1 value 0 type 1
 intcache.1.bootint: 1 value 1
 intcache.1.bootint.box_u: 0
 intcache.1.nqpint: 0
 intcache.1.own64: 0
+intcache.1.own64.cached: 1 value 1 type 1
 intcache.7.bootint: 1 value 7
 intcache.7.bootint.box_u: 0
 intcache.7.nqpint: 0
 intcache.7.own64: 0
+intcache.7.own64.cached: 1 value 7 type 1
 intcache.13.bootint: 1 value 13
 intcache.13.bootint.box_u: 0
 intcache.13.nqpint: 0
 intcache.13.own64: 0
+intcache.13.own64.cached: 1 value 13 type 1
 intcache.14.bootint: 1 value 14
 intcache.14.bootint.box_u: 0
 intcache.14.nqpint: 0
 intcache.14.own64: 0
+intcache.14.own64.cached: 1 value 14 type 1
 intcache.15.bootint: 0 value 15
 intcache.15.bootint.box_u: 0
 intcache.15.nqpint: 0
 intcache.15.own64: 0
+intcache.15.own64.cached: 0 value 15 type 1
 intcache.16.bootint: 0 value 16
 intcache.16.bootint.box_u: 0
 intcache.16.nqpint: 0
 intcache.16.own64: 0
+intcache.16.own64.cached: 0 value 16 type 1
 intcache.100.bootint: 0 value 100
 intcache.100.bootint.box_u: 0
 intcache.100.nqpint: 0
 intcache.100.own64: 0
+intcache.100.own64.cached: 0 value 100 type 1
 isint.box: 1
 isint.typeobject: 1
 isint.bootint.box: 1
@@ -2516,7 +2527,8 @@ loop.failed3: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 s
 loop.failed0: low=1030878111344080 high=1030878050145900 xor=1666 types=720000 same.signed=0 small=1679874
 loop.bootint.cached: low=34359738752 high=34359738360 xor=80 types=96 same.signed=13 small=112 low=1030820951520000 high=1030792150800000 xor=0 types=720000 same.signed=83478 small=1679874
 loop.nqpint.cached: low=1030820951520000 high=1030792150800000 xor=0 types=720000 same.signed=0 small=1679874
-loop.own64.cached: low=1030820951520000 high=1030792150800000 xor=0 types=720000 same.signed=0 small=1679874
+loop.own64.cached: low=1030820951520000 high=1030792150800000 xor=0 types=720000 same.signed=83478 small=1679874
+loop.own64.uncached: low=1030820951520000 high=1030792150800000 xor=0 types=720000 same.signed=0 small=1679874
 loop.finalized64: low=1560118218936784 high=1504389604523976 xor=-9223371993904444798 types=720000 same.signed=0 small=1679874
 loop.opaque.i8: low=515439055672968 high=515439025072950 xor=1666 then head=head i8=-19/237 u8=0/0 i16=0/0 u16=0/0 i32=0/0 u32=0/0 i64=0/0 u64=0/0 middle=2.5 tail=tail
 loop.opaque.u8: low=515439055672968 high=515439025072950 xor=1666 then head=head i8=-19/237 u8=-19/237 i16=0/0 u16=0/0 i32=0/0 u32=0/0 i64=0/0 u64=0/0 middle=2.5 tail=tail

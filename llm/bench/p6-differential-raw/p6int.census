@@ -42,18 +42,18 @@ box_unsigned@87 #1: box_u r7(1), r2(1), r1(2) # not rewritten, type not known
 <block>@381 #1: (none)
 <block>@377 #1: sp_get_s r4(1), r2(5), liti16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
 <block>@377 #1: sp_get_i64 r6(2), r0(7), liti16(24) # specialized from elems on VMArray
-attributes_of@494 #1: sp_fastcreate r3(2), liti16(56), sslot(1)
-attributes_of@494 #1: getattrs_i r8(3), r0(4), r5(6), r7(3) # JIT: not devirtualized (type unknown)
-attributes_of@494 #1: getattrs_u r10(3), r0(4), r5(7), r7(3) # JIT: not devirtualized (type unknown)
-all_attributes_of@507 #1: sp_get_o r4(11), r0(2), liti16(32) # getattr_o of '$!head' in Attributes
-all_attributes_of@507 #1: sp_p6oget_s r2(1), r0(2), liti16(56) # getattr_s of '$!tail' in Attributes
-all_attributes_of@507 #1: sp_get_s r7(3), r4(7), liti16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
-all_attributes_of@507 #1: sp_get_s r7(6), r9(4), liti16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
-all_attributes_of@507 #1: sp_p6oget_n r10(1), r0(2), liti16(32) # getattr_n of '$!middle' in Attributes
-<block>@546 #1: bindattrs_u r4(2), r5(2), r6(1), r0(1) # JIT: devirtualized
-<block>@542 #1: bindattrs_i r1(2), r2(2), r3(1), r0(1) # JIT: devirtualized
-<block>@539 #1: (none)
-<block>@536 #1: sp_get_i64 r4(2), r0(4), liti16(24) # specialized from elems on VMArray
+attributes_of@505 #1: sp_fastcreate r3(2), liti16(56), sslot(1)
+attributes_of@505 #1: getattrs_i r8(3), r0(4), r5(6), r7(3) # JIT: not devirtualized (type unknown)
+attributes_of@505 #1: getattrs_u r10(3), r0(4), r5(7), r7(3) # JIT: not devirtualized (type unknown)
+all_attributes_of@518 #1: sp_get_o r4(11), r0(2), liti16(32) # getattr_o of '$!head' in Attributes
+all_attributes_of@518 #1: sp_p6oget_s r2(1), r0(2), liti16(56) # getattr_s of '$!tail' in Attributes
+all_attributes_of@518 #1: sp_get_s r7(3), r4(7), liti16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+all_attributes_of@518 #1: sp_get_s r7(6), r9(4), liti16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+all_attributes_of@518 #1: sp_p6oget_n r10(1), r0(2), liti16(32) # getattr_n of '$!middle' in Attributes
+<block>@553 #1: bindattrs_i r1(2), r2(2), r3(1), r0(1) # JIT: devirtualized
+<block>@557 #1: bindattrs_u r4(2), r5(2), r6(1), r0(1) # JIT: devirtualized
+<block>@550 #1: (none)
+<block>@547 #1: sp_get_i64 r4(2), r0(4), liti16(24) # specialized from elems on VMArray
 census_i1_hide #1: (none)
 census_i1_is_type #1: (none)
 census_i1_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type i1
@@ -1196,15 +1196,15 @@ census_nqpint_cached_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, 
 census_nqpint_cached_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
 census_own64_cached_hide #1: (none)
 census_own64_cached_is_type #1: (none)
-census_own64_cached_box_i #1: sp_fastbox_i r2(2), liti16(32), sslot(0), liti16(24), r1(1) # box_i into a i64
-census_own64_cached_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a i64
-census_own64_cached_box_u #1: sp_fastbox_u r4(2), liti16(32), sslot(0), liti16(24), r2(1) # box_u into a i64
-census_own64_cached_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a i64
-census_own64_cached_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a i64
-census_own64_cached_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a i64
+census_own64_cached_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(1) # box_i into a own64_cached
+census_own64_cached_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a own64_cached
+census_own64_cached_box_u #1: sp_fastbox_u_ic r4(2), liti16(32), sslot(0), liti16(24), r2(1), liti16(1) # box_u into a own64_cached
+census_own64_cached_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a own64_cached
+census_own64_cached_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a own64_cached
+census_own64_cached_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a own64_cached
 census_own64_cached_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
-census_own64_cached_loop #1: sp_fastbox_i r30(129), liti16(32), sslot(4), liti16(24), r12(3)
-census_own64_cached_loop #1: sp_fastbox_u r30(130), liti16(32), sslot(6), liti16(24), r12(3)
+census_own64_cached_loop #1: sp_fastbox_i_ic r30(129), liti16(32), sslot(4), liti16(24), r12(3), liti16(1)
+census_own64_cached_loop #1: sp_fastbox_u_ic r30(130), liti16(32), sslot(6), liti16(24), r12(3), liti16(1)
 census_own64_cached_loop #1: sp_get_i64 r47(1), r13(4), liti16(24)
 census_own64_cached_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
 census_own64_cached_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
@@ -1229,10 +1229,10 @@ census_own64_cached_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i fr
 census_own64_cached_loop #1: sp_get_u64 r79(1), r14(4), liti16(24)
 census_own64_cached_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
 census_own64_cached_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
-census_own64_cached_loop #1: sp_fastbox_i r30(139), liti16(32), sslot(15), liti16(24), r23(3)
-census_own64_cached_loop #1: sp_fastbox_i r30(140), liti16(32), sslot(16), liti16(24), r23(3)
-census_own64_cached_loop #1: sp_fastbox_u r30(141), liti16(32), sslot(17), liti16(24), r23(3)
-census_own64_cached_loop #1: sp_fastbox_u r30(142), liti16(32), sslot(18), liti16(24), r23(3)
+census_own64_cached_loop #1: sp_fastbox_i_ic r30(139), liti16(32), sslot(15), liti16(24), r23(3), liti16(1)
+census_own64_cached_loop #1: sp_fastbox_i_ic r30(140), liti16(32), sslot(16), liti16(24), r23(3), liti16(1)
+census_own64_cached_loop #1: sp_fastbox_u_ic r30(141), liti16(32), sslot(17), liti16(24), r23(3), liti16(1)
+census_own64_cached_loop #1: sp_fastbox_u_ic r30(142), liti16(32), sslot(18), liti16(24), r23(3), liti16(1)
 census_own64_cached_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
 census_own64_cached_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
 census_own64_cached_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
@@ -1251,6 +1251,63 @@ census_own64_cached_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i fr
 census_own64_cached_loop #1: sp_get_i64 r175(1), r30(82), liti16(24)
 census_own64_cached_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
 census_own64_cached_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_hide #1: (none)
+census_own64_uncached_is_type #1: (none)
+census_own64_uncached_box_i #1: sp_fastbox_i r2(2), liti16(32), sslot(0), liti16(24), r1(1) # box_i into a i64
+census_own64_uncached_unbox_i #1: sp_get_i64 r2(1), r1(2), liti16(24) # unbox_i from a i64
+census_own64_uncached_box_u #1: sp_fastbox_u r4(2), liti16(32), sslot(0), liti16(24), r2(1) # box_u into a i64
+census_own64_uncached_decont_u #1: sp_get_u64 r3(1), r0(2), liti16(24) # decont_u from a i64
+census_own64_uncached_unbox_u #1: sp_get_u64 r2(1), r3(2), liti16(24) # unbox_u from a i64
+census_own64_uncached_decont_i #1: sp_get_i64 r1(1), r0(2), liti16(24) # decont_i from a i64
+census_own64_uncached_loop #1: sp_get_i64 r3(1), r1(2), liti16(24) # specialized from elems on VMArray
+census_own64_uncached_loop #1: sp_fastbox_i r30(129), liti16(32), sslot(4), liti16(24), r12(3)
+census_own64_uncached_loop #1: sp_fastbox_u r30(130), liti16(32), sslot(6), liti16(24), r12(3)
+census_own64_uncached_loop #1: sp_get_i64 r47(1), r13(4), liti16(24)
+census_own64_uncached_loop #1: box_i r30(131), r47(1), r48(0) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r15(3), r30(12), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: sp_get_u64 r51(1), r13(4), liti16(24)
+census_own64_uncached_loop #1: box_i r30(132), r51(1), r48(1) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r16(3), r30(16), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: sp_get_i64 r56(1), r13(4), liti16(24)
+census_own64_uncached_loop #1: box_i r30(133), r56(1), r48(2) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r17(3), r30(20), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: sp_get_u64 r61(1), r13(4), liti16(24)
+census_own64_uncached_loop #1: box_i r30(134), r61(1), r48(3) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r18(3), r30(24), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: sp_get_i64 r66(1), r14(4), liti16(24)
+census_own64_uncached_loop #1: box_i r30(135), r66(1), r48(4) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r19(3), r30(28), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: sp_get_u64 r69(1), r14(4), liti16(24)
+census_own64_uncached_loop #1: box_i r30(136), r69(1), r48(5) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r20(3), r30(32), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: sp_get_i64 r74(1), r14(4), liti16(24)
+census_own64_uncached_loop #1: box_i r30(137), r74(1), r48(6) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r21(3), r30(36), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: sp_get_u64 r79(1), r14(4), liti16(24)
+census_own64_uncached_loop #1: box_i r30(138), r79(1), r48(7) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r22(3), r30(40), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: sp_fastbox_i r30(139), liti16(32), sslot(15), liti16(24), r23(3)
+census_own64_uncached_loop #1: sp_fastbox_i r30(140), liti16(32), sslot(16), liti16(24), r23(3)
+census_own64_uncached_loop #1: sp_fastbox_u r30(141), liti16(32), sslot(17), liti16(24), r23(3)
+census_own64_uncached_loop #1: sp_fastbox_u r30(142), liti16(32), sslot(18), liti16(24), r23(3)
+census_own64_uncached_loop #1: box_i r30(143), r107(1), r48(8) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r32(21), r30(56), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: box_i r30(144), r117(1), r48(9) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r31(36), r30(60), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: box_i r30(145), r127(1), r48(10) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r32(23), r30(64), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: box_i r30(146), r137(1), r48(11) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r31(38), r30(68), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: box_i r30(147), r147(1), r48(12) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r32(25), r30(72), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: box_i r30(148), r157(1), r48(13) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r31(40), r30(76), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: sp_get_i64 r168(1), r33(6), liti16(24)
+census_own64_uncached_loop #1: box_i r33(16), r168(1), r48(14) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r31(44), r33(7), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_own64_uncached_loop #1: sp_get_i64 r175(1), r30(82), liti16(24)
+census_own64_uncached_loop #1: box_i r30(150), r175(1), r48(15) # not rewritten, type not known
+census_own64_uncached_loop #1: sp_get_i64 r32(27), r30(83), liti16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
 census_finalized64_hide #1: (none)
 census_finalized64_is_type #1: (none)
 census_finalized64_box_i #1: box_i r2(2), r1(1), r0(2) # not rewritten, type finalized64

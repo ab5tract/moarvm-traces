@@ -2,7 +2,8 @@
 
 ```
 Date:      2026-12-04; D10 reworded, D12 extended, D13 to D15 and OB30 to OB34 added 2026-12-05 (fix round of
-           Task 2; the outputs named below are the control's of that day)
+           Task 2; the outputs named below are the control's of that day); D9 and D12 extended later that day
+           (Task 3 Step 0: an own type in the int cache, the unit test of MVMP6int_is_unsigned)
 Campaign:  P6 family in Zig, Task 2 Step 6 (plan traces/llm/plans/2026-12-04-zig-p6-family-reprs.md;
            spec traces/llm/specs/2026-12-04-zig-p6-family-reprs-design.md, sections 5.3 and 5.5)
 C read:    src/6model/reprs/P6int.c, P6num.c, P6str.c and their headers at MoarVM 5d2d09091 (unchanged since)
@@ -238,8 +239,12 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
 - Run, interpreter and specialised alike in these cases: `intcache.m1.bootint: 1 value -1` to
   `intcache.14.bootint: 1 value 14` (two boxes of the same value are one object), `intcache.m2.bootint: 0`,
   `intcache.15.bootint: 0`; `box_u` of the same values, nqp's own `int` and an own 64-bit type never share
-  (`intcache.*.bootint.box_u: 0`, `.nqpint: 0`, `.own64: 0`). The serializer's reader goes through the cache
-  too (`boot.list` in p6-serial.out; serialization.c 1927-1936).
+  (`intcache.*.bootint.box_u: 0`, `.nqpint: 0`, `.own64: 0`). An own 64-bit type that is in the cache (made
+  the `int_box` of an HLL configuration, which puts it in the cache's second slot) shares like BOOTInt:
+  `intcache.m1.own64.cached: 1 value -1 type 1` to `intcache.14.own64.cached: 1 value 14 type 1`, and
+  `intcache.m2.own64.cached: 0 ...`, `intcache.15.own64.cached: 0 ...`; its census lines carry the slot
+  (`sp_fastbox_i_ic ... liti16(1) # box_i into a own64_cached`; added 2026-12-05, Task 3 Step 0). The
+  serializer's reader goes through the cache too (`boot.list` in p6-serial.out; serialization.c 1927-1936).
 - Read, and counted but not printed by a case: specialised code with a `box_u` into BOOTInt takes
   `sp_fastbox_u_ic` (`census_bootint_box_u #1: sp_fastbox_u_ic r4(2), liti16(32), sslot(0), liti16(24),
   r2(1), liti16(0) # box_u into a BOOTInt` in p6int.census), which returns the cache's object for a value under 15 (interp.c 6392-6397); the
@@ -318,8 +323,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   checked under gdb (`p6-differential-raw/native-variadic/`). The function's answer does not change what is
   printed: an unsigned long and a long are read by the same signed getter and passed the same way (OB34), so
   `native.variadic.unsigned8.255.ld: length=2 text=-1` and `native.variadic.signed8.255.ld: length=2 text=-1`.
-  A port whose function answered wrongly would pass the differential; the answer is held by the unit tests
-  of `src/zig/6model` (plan, Task 3), not here.
+  A port whose function answered wrongly would pass the differential; the answer is held by the unit test
+  "MVMP6int_is_unsigned answers with the 16 bits the REPR data holds" (`src/zig/6model/test/p6int_test.zig`,
+  added in Task 3 Step 0), not here.
 - P6opaque.c 1706, 1733, 1831, 1859 (P6int), 1759, 1887 (P6num, `bits == 64`), 1781, 1910 (P6str) and
   CStruct.c 1000, 1039: these REPRs' own spesh hooks treat an attribute by the REPR ID and width of its type.
   Further tests of the three REPR IDs in P6opaque.c at 1997, 2029, 2186, 2215, 2345-2351, 2447 and 2461:

@@ -1,31 +1,31 @@
 == unchanged: exit 0 (expected 0)
-diff.sh: identical (3 runs a side; lines: p6int/spesh 2529 p6int/nospesh 2529 p6num/spesh 528 p6num/nospesh 528 p6str/spesh 195 p6str/nospesh 195 p6-raku/spesh 956 p6-raku/nospesh 956 p6-serial/spesh 106 p6-serial/nospesh 106; cross-read identical; spesh census identical, lines: p6int 1462 p6num 178 p6str 133 p6-raku 490; the tw
+diff.sh: identical (3 runs a side; lines: p6int/spesh 2541 p6int/nospesh 2541 p6num/spesh 528 p6num/nospesh 528 p6str/spesh 195 p6str/nospesh 195 p6-raku/spesh 956 p6-raku/nospesh 956 p6-serial/spesh 106 p6-serial/nospesh 106; cross-read identical; spesh census identical, lines: p6int 1519 p6num 178 p6str 133 p6-raku 490; the tw
 == census-differs: exit 1 (expected 1)
 diff.sh: the spesh census of base and head differ (p6int): the specialiser left or produced other instructions; first difference at
 line 857:
-  .superpowers/p6/planted-2/census-differs/base-p6int-spesh-1.census: census_bootint_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt
-  .superpowers/p6/planted-2/census-differs/head-p6int-spesh-1.census: census_bootint_box_i #1: sp_fastbox_i r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/step0-planted/census-differs/base-p6int-spesh-1.census: census_bootint_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/step0-planted/census-differs/head-p6int-spesh-1.census: census_bootint_box_i #1: sp_fastbox_i r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt
 == census-slot-differs: exit 1 (expected 1)
 diff.sh: the spesh census of base and head differ (p6int): the specialiser left or produced other instructions; first difference at
 line 857:
-  .superpowers/p6/planted-2/census-slot-differs/base-p6int-spesh-1.census: census_bootint_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt
-  .superpowers/p6/planted-2/census-slot-differs/head-p6int-spesh-1.census: census_bootint_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(1) # box_i into a BOOTInt
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/step0-planted/census-slot-differs/base-p6int-spesh-1.census: census_bootint_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(0) # box_i into a BOOTInt
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/step0-planted/census-slot-differs/head-p6int-spesh-1.census: census_bootint_box_i #1: sp_fastbox_i_ic r2(2), liti16(32), sslot(0), liti16(24), r1(1), liti16(1) # box_i into a BOOTInt
 == census-not-repeatable: exit 2 (expected 2)
 diff.sh: base not repeatable (the spesh census of p6num): run 1 against run 2, first difference at
 line 75:
-  .superpowers/p6/planted-2/census-not-repeatable/base-p6num-spesh-1.census: census_n32_loop #1: sp_get_n r17(7), r20(9), liti16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
-  .superpowers/p6/planted-2/census-not-repeatable/base-p6num-spesh-2.census: census_n32_loop #1: sp_get_x r17(7), r20(9), liti16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/step0-planted/census-not-repeatable/base-p6num-spesh-1.census: census_n32_loop #1: sp_get_n r17(7), r20(9), liti16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/step0-planted/census-not-repeatable/base-p6num-spesh-2.census: census_n32_loop #1: sp_get_x r17(7), r20(9), liti16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
 == settings-differ: exit 1 (expected 1)
 diff.sh: base prints different lines with the specialiser and without it (p6num), first difference at
 line 518:
-  .superpowers/p6/planted-2/settings-differ/base-p6num-spesh-1.out: loop.n64: low=381696599793348 high=345565638912270 xor=-4559192568752293174
-  .superpowers/p6/planted-2/settings-differ/base-p6num-nospesh-1.out: loop.n64: low=381696599793348 high=345565638912270 xor=-4559192568752293174 planted
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/step0-planted/settings-differ/base-p6num-spesh-1.out: loop.n64: low=381696599793348 high=345565638912270 xor=-4559192568752293174
+  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/step0-planted/settings-differ/base-p6num-nospesh-1.out: loop.n64: low=381696599793348 high=345565638912270 xor=-4559192568752293174 planted
 == census-missing: exit 64 (expected 64)
-diff.sh: .superpowers/p6/planted-2/census-missing/head-p6str-spesh-3.census missing (see --help)
+diff.sh: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/step0-planted/census-missing/head-p6str-spesh-3.census missing (see --help)
 == same side without the opt-in
 p6: exit 64
-diff.sh: --base and --head are both .superpowers/p6/p6-c-base; set P6_ALLOW_SAME_SIDE=1 for a control run against itself (see --help)
+diff.sh: --base and --head are both /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base; set P6_ALLOW_SAME_SIDE=1 for a control run against itself (see --help)
 vmarray: exit 64
-diff.sh: --base and --head are both .superpowers/p6/p6-c-base; set P6_ALLOW_SAME_SIDE=1 for a control run against itself (see --help)
+diff.sh: --base and --head are both /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base; set P6_ALLOW_SAME_SIDE=1 for a control run against itself (see --help)
 all: exit 64
-diff.sh: --base and --head are both .superpowers/p6/p6-c-base; set P6_ALLOW_SAME_SIDE=1 for a control run against itself (see --help)
+diff.sh: --base and --head are both /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base; set P6_ALLOW_SAME_SIDE=1 for a control run against itself (see --help)

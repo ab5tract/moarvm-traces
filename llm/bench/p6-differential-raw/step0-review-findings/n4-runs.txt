@@ -1,0 +1,24 @@
+== N4 a: a failed spesh run, default: the log is removed
+0.08 0.28 0.64 1/1992 2740974
+diff.sh: base through nqp loads /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+diff.sh: base through rakudo loads /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+diff.sh: base p6int spesh run 1 (load 0.08)
+diff.sh: base-p6int-spesh-1 failed with exit 3; see <scratch>/n4-default/base-p6int-spesh-1.out and <scratch>/n4-default/base-p6int-spesh-1.err
+diff.sh: removed the specialiser's log of the failed run (<scratch>/n4-default/base-p6int-spesh-1.spesh.log); set P6_KEEP_SPESH_LOG=1 to keep it
+exit 4
+base-p6int-spesh-1.err
+base-p6int-spesh-1.out
+libmoar.log
+load.log
+== N4 b: the same with P6_KEEP_SPESH_LOG=1: the log is kept
+diff.sh: base through nqp loads /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+diff.sh: base through rakudo loads /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib/libmoar.so
+diff.sh: base p6int spesh run 1 (load 0.08)
+diff.sh: base-p6int-spesh-1 failed with exit 3; see <scratch>/n4-keep/base-p6int-spesh-1.out and <scratch>/n4-keep/base-p6int-spesh-1.err
+diff.sh: P6_KEEP_SPESH_LOG=1: the specialiser's log of the failed run is kept, <scratch>/n4-keep/base-p6int-spesh-1.spesh.log
+exit 4
+base-p6int-spesh-1.err
+base-p6int-spesh-1.out
+base-p6int-spesh-1.spesh.log
+libmoar.log
+load.log
