@@ -1,0 +1,11 @@
+== size <prefix>/lib/libmoar.so
+10211196	1145724	 289920	11646840	 b1b778	.superpowers/p6/p6-i-base/lib/libmoar.so
+10628822	1148916	 291144	12068882	 b82812	.superpowers/p6/p6-j-base/lib/libmoar.so
+== symbols whose name contains 'panic' (nm | grep -c -i panic)
+nm: .superpowers/p6/p6-i-base/lib/libmoar.so: no symbols
+p6-i-base 0
+p6-j-base 38
+== exports of p6-j-base against p6-c-base's
+cmp exit 0
+== non-empty .err files in the safe head's differential output (of 64)
+0

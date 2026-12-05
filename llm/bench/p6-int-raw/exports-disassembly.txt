@@ -1,0 +1,84 @@
+== p6-c-base
+-- MVMP6int_set_int (size 0x0000000000000027)
+mov    0x18(%rsi),%rax
+movzwl (%rax),%eax
+cmp    $0x10,%eax
+je     <MVMP6int_set_int+0x1e>
+cmp    $0x20,%eax
+je     <MVMP6int_set_int+0x1a>
+cmp    $0x40,%eax
+jne    <MVMP6int_set_int+0x23>
+mov    %r8,(%rcx)
+ret
+mov    %r8d,(%rcx)
+ret
+mov    %r8w,(%rcx)
+ret
+mov    %r8b,(%rcx)
+ret
+-- MVMP6int_get_int (size 0x0000000000000028)
+mov    0x18(%rsi),%rax
+movzwl (%rax),%eax
+cmp    $0x10,%eax
+je     <MVMP6int_get_int+0x1e>
+cmp    $0x20,%eax
+je     <MVMP6int_get_int+0x1a>
+cmp    $0x40,%eax
+jne    <MVMP6int_get_int+0x23>
+mov    (%rcx),%rax
+ret
+movslq (%rcx),%rax
+ret
+movswq (%rcx),%rax
+ret
+movsbq (%rcx),%rax
+ret
+-- MVMP6int_is_unsigned (size 0x0000000000000009)
+mov    0x18(%rdi),%rax
+movzwl 0x2(%rax),%eax
+ret
+-- MVMP6int_initialize (size 0x0000000000000008)
+lea    0x1718d9(%rip),%rax        # <mp_s_rmap+0xdf80>
+ret
+== p6-i-base
+-- MVMP6int_set_int (size 0x0000000000000027)
+mov    0x18(%rsi),%rax
+movzwl (%rax),%eax
+cmp    $0x10,%eax
+je     <MVMP6int_set_int+0x1e>
+cmp    $0x20,%eax
+je     <MVMP6int_set_int+0x1a>
+cmp    $0x40,%eax
+jne    <MVMP6int_set_int+0x23>
+mov    %r8,(%rcx)
+ret
+mov    %r8d,(%rcx)
+ret
+mov    %r8w,(%rcx)
+ret
+mov    %r8b,(%rcx)
+ret
+-- MVMP6int_get_int (size 0x0000000000000028)
+mov    0x18(%rsi),%rax
+movzwl (%rax),%eax
+cmp    $0x10,%eax
+je     <MVMP6int_get_int+0x1e>
+cmp    $0x20,%eax
+je     <MVMP6int_get_int+0x1a>
+cmp    $0x40,%eax
+jne    <MVMP6int_get_int+0x23>
+mov    (%rcx),%rax
+ret
+movslq (%rcx),%rax
+ret
+movswq (%rcx),%rax
+ret
+movsbq (%rcx),%rax
+ret
+-- MVMP6int_is_unsigned (size 0x0000000000000009)
+mov    0x18(%rdi),%rax
+movzwl 0x2(%rax),%eax
+ret
+-- MVMP6int_initialize (size 0x0000000000000008)
+lea    0x21a371(%rip),%rax        # <mp_s_rmap+0x8>
+ret

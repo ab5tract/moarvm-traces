@@ -1,0 +1,54 @@
+== the control of the records (p6-c-base, built at 5d2d09091) and the control's options built at 91c0858e4 (p6-k-base)
+== git diff --stat 5d2d09091 91c0858e4 -- src build build.zig build.zig.zon (what a -Dzig-reprs=VMArray library could take from it: one line of src/zig/root.zig, which names P6int.zig only when P6int is selected; the rest is the Zig P6int, tests and their data)
+ build/sources.list                     |   1 +
+ src/zig/6model/repr_test.zig           |   8 +-
+ src/zig/6model/reprs/P6int.zig         | 113 ++++
+ src/zig/6model/reprs/p6/int.zig        | 540 +++++++++++++++++++
+ src/zig/6model/reprs/p6/shared.zig     | 354 +++++++++++++
+ src/zig/6model/test/p6int_test.zig     | 910 +++++++++++++++++++++++++++++++++
+ src/zig/6model/test/p6int_vtable_c.tsv |  60 +++
+ src/zig/6model/test/p6num_vtable_c.tsv |  60 +++
+ src/zig/6model/test/p6str_vtable_c.tsv |  60 +++
+ src/zig/6model/test/repr_ops_test.zig  |  61 ++-
+ src/zig/root.zig                       |   1 +
+ src/zig/test/layout_probe.c            |  27 +
+ 12 files changed, 2181 insertions(+), 14 deletions(-)
+== size -A p6-c-base/lib/libmoar.so (sections with a size)
+27
+== size -A p6-k-base/lib/libmoar.so (sections with a size)
+27
+== diff of the two section-size lists (empty: every section has the same size)
+exit 0
+== ls -l
+11359256 .superpowers/p6/p6-c-base/lib/libmoar.so
+11359256 .superpowers/p6/p6-k-base/lib/libmoar.so
+== diff of strings -n 6 (the prefix path five times, the version string once, moved in the string table)
+6710c6710
+< /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/bin
+---
+> /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-k-base/bin
+8859c8859
+< /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base
+---
+> /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-k-base
+10258c10258
+< /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib
+---
+> /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-k-base/lib
+14555c14555
+< /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/share/nqp/lib/MAST
+---
+> /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-k-base/share/nqp/lib/MAST
+61213a61214
+> 2026.11-429-g91c0858e4
+64414d64414
+< 2026.11-423-g5d2d09091
+66953c66953
+< -O3 -DNDEBUG -Wl,-rpath,"/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-c-base/lib"
+---
+> -O3 -DNDEBUG -Wl,-rpath,"/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/p6-k-base/lib"
+exit 1
+== cmp of the export lists
+exit 0 (3037 names)
+== cmp -l of the two files, differing bytes
+182427

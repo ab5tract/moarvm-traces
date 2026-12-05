@@ -1,0 +1,225 @@
+unit-test
++- run test repr-test 86 pass, 6 fail (92 total)
+error: 'test.p6int_test.test.set and get of every width and signedness, on a box and inside another object's body' failed:
+       slices differ. first difference occurs at index 9 (0x9)
+       
+       ============ expected this output: =============  len: 24 (0x18)
+       
+       A5 A5 A5 A5 A5 A5 A5 A5  00 00 A5 A5 A5 A5 A5 A5  ................
+       A5 A5 A5 A5 A5 A5 A5 A5                           ........
+       
+       ============= instead found this: ==============  len: 24 (0x18)
+       
+       A5 A5 A5 A5 A5 A5 A5 A5  00 A5 A5 A5 A5 A5 A5 A5  ................
+       A5 A5 A5 A5 A5 A5 A5 A5                           ........
+       
+       ================================================
+       
+       window at 8
+       set_int
+       bits => 16, unsigned => false, value 0x0
+error: 'test.p6int_test.test.copy_to copies the width's bytes and no other' failed:
+       slices differ. first difference occurs at index 1 (0x1)
+       
+       ============ expected this output: =============  len: 8 (0x8)
+       
+       11 22 00 00 00 00 00 00                           ."......
+       
+       ============= instead found this: ==============  len: 8 (0x8)
+       
+       11 00 00 00 00 00 00 00                           ........
+       
+       ================================================
+       
+       bits => 16
+error: 'test.p6int_test.test.compose leaves the REPR data the library's compose leaves' failed:
+       expected 2, found 1
+       sequence 1, step 0
+error: 'test.p6int_test.test.type_object_for makes a 64-bit signed type that the VM boxes, composes and reads through the table' failed:
+       expected 65534, found 254
+error: 'test.p6int_test.test.a box is serialized as the library serializes it and read back into the width' failed:
+       slices differ. first difference occurs at index 8 (0x8)
+       
+       ============ expected this output: =============  len: 24 (0x18)
+       
+       A5 A5 A5 A5 A5 A5 A5 00  00 A5 A5 A5 A5 A5 A5 A5  ................
+       A5 A5 A5 A5 A5 A5 A5 A5                           ........
+       
+       ============= instead found this: ==============  len: 24 (0x18)
+       
+       A5 A5 A5 A5 A5 A5 A5 00  A5 A5 A5 A5 A5 A5 A5 A5  ................
+       A5 A5 A5 A5 A5 A5 A5 A5                           ........
+       
+       ================================================
+       
+       bits => 16, unsigned => false, value 0x0
+error: 'test.p6int_test.test.REPR data is serialized as the library serializes it and deserialized into the same data' failed:
+       expected 2, found 1
+       bits => 16, unsigned => null
+failed command: ./.zig-cache/o/ca4de8474d72ac4362529a2866f4261b/repr-test --cache-dir=./.zig-cache --seed=0xf018a5a2 --listen=-
+
+Build Summary: 91/93 steps succeeded (1 failed); 263/281 tests passed (12 skipped, 6 failed)
+unit-test transitive failure
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options cached
++- run test cached
+|  +- compile test debug native cached 7ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 7ms MaxRSS:36M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 7ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 7ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 8ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 7ms MaxRSS:37M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:39M
+|     +- options (reused)
++- run test shim-test 12 pass (12 total) 47ms MaxRSS:55M
+|  +- compile test shim-test fast native-native success 12s MaxRSS:505M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h cached
+|     +- WriteFile moar cached
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- compile lib moar fast native-native success 33s MaxRSS:771M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile jit/core_templates.h cached
+|     |  |  +- run exe expr_template_compiler (core_templates.h) cached
+|     |  |  |  +- compile exe expr_template_compiler safe native cached 6ms MaxRSS:38M
+|     |  |  +- run exe tiler_table_generator (tile_pattern.h) cached
+|     |  |     +- compile exe tiler_table_generator safe native cached 6ms MaxRSS:41M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile obj moar_zig fast native-native success 2s MaxRSS:205M
+|     |  |  +- options cached
+|     |  |  +- translate-c moar_c cached
+|     |  |  |  +- compile exe translate-c debug native cached 8ms MaxRSS:40M
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- run exe generate-def (aarch64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native cached 6ms MaxRSS:41M
+|     |  |  |  |  +- run exe generate-def (amdgcn.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (arm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (bpf.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (common.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (hexagon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (loongarch.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (mips.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (neon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (nvptx.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (powerpc.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (riscv.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (s390x.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (ve.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (wasm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86_64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (xcore.zig) cached
+|     |  |  |  |     +- compile exe generate-def debug native (reused)
+|     |  |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile lib uv fast native-native cached 14ms MaxRSS:35M
+|     |  +- WriteFile cached
+|     |  +- compile lib tommath fast native-native cached 16ms MaxRSS:39M
+|     |  +- WriteFile cached
+|     |  +- compile lib dyncall fast native-native cached 14ms MaxRSS:36M
+|     |  +- WriteFile cached
+|     |  +- compile lib sha1 fast native-native cached 12ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib cmp fast native-native cached 14ms MaxRSS:35M
+|     |  +- run exe minilua (emit.c) cached
+|     |  |  +- compile exe minilua fast native cached 15ms MaxRSS:36M
+|     |  +- run exe fill_prefix (config.c) cached
+|     |  |  +- compile exe fill_prefix debug native cached 7ms MaxRSS:36M
+|     |  |  +- WriteFile config.c.in cached
+|     |  +- compile obj moar_zig fast native-native (+3 more reused dependencies)
+|     |  +- compile lib uv fast native-native (reused)
+|     |  +- compile lib tommath fast native-native (reused)
+|     |  +- compile lib dyncall fast native-native (reused)
+|     |  +- compile lib sha1 fast native-native (reused)
+|     |  +- compile lib cmp fast native-native (reused)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
++- run test hash-str-test 103 pass, 7 skip (110 total) 804ms MaxRSS:58M
+|  +- compile test hash-str-test fast native-native success 22s MaxRSS:769M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options cached
+|     +- options (reused)
++- run test gc-test 62 pass, 5 skip (67 total) 371ms MaxRSS:64M
+|  +- compile test gc-test fast native-native success 14s MaxRSS:545M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options (reused)
++- run test repr-test 86 pass, 6 fail (92 total)
+   +- compile test repr-test fast native-native success 24s MaxRSS:824M
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- WriteFile moar (+2 more reused dependencies)
+      +- compile lib moar fast native-native (+24 more reused dependencies)
+      +- compile lib moar fast native-native (+24 more reused dependencies)
+      +- translate-c moar_c (+2 more reused dependencies)
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- options (reused)
+
+exit 1

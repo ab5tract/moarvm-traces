@@ -1,0 +1,8 @@
+default	(none)	exit 0	59s	load 1.16	Build Summary: 93/93 steps succeeded; 269/281 tests passed (12 skipped)	run test repr-test 92 pass (92 total) 796ms MaxRSS:58M
+vmarray-p6int	-Dzig-reprs=VMArray,P6int	exit 0	0s	load 0.73	Build Summary: 93/93 steps succeeded	run test repr-test cached
+vmarray	-Dzig-reprs=VMArray	exit 0	60s	load 0.73	Build Summary: 93/93 steps succeeded; 269/281 tests passed (12 skipped)	run test repr-test 92 pass (92 total) 796ms MaxRSS:58M
+none	-Dzig-reprs=false	exit 0	61s	load 1.60	Build Summary: 93/93 steps succeeded; 269/281 tests passed (12 skipped)	run test repr-test 92 pass (92 total) 796ms MaxRSS:58M
+safe-default	-Doptimize=safe -Dstrip=false	exit 0	90s	load 1.97	Build Summary: 93/93 steps succeeded; 269/281 tests passed (12 skipped)	run test repr-test 92 pass (92 total) 889ms MaxRSS:58M
+safe-vmarray-p6int	-Doptimize=safe -Dstrip=false -Dzig-reprs=VMArray,P6int	exit 0	0s	load 1.11	Build Summary: 93/93 steps succeeded	run test repr-test cached
+safe-vmarray	-Doptimize=safe -Dstrip=false -Dzig-reprs=VMArray	exit 0	81s	load 1.11	Build Summary: 93/93 steps succeeded; 269/281 tests passed (12 skipped)	run test repr-test 92 pass (92 total) 805ms MaxRSS:60M
+safe-none	-Doptimize=safe -Dstrip=false -Dzig-reprs=false	exit 0	81s	load 1.63	Build Summary: 93/93 steps succeeded; 269/281 tests passed (12 skipped)	run test repr-test 92 pass (92 total) 820ms MaxRSS:60M

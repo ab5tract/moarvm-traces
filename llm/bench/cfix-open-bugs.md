@@ -73,12 +73,15 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB32 | a dispatch whose outcome is an unsigned integer value ends the process: "Unknown result kind in dispatch value outcome" | disp/program.c 2985-3000 and 3137-3152 (no `MVM_reg_uint64` case; 1886 and 1906 set it) | reproduced 2026-12-05 (ob-repro/OB32-uint-value-outcome.nqp) | VM abort (`MVM_oops`) | a dispatcher that delegates to boot-value with a uint argument (a tracked attribute of an unsigned P6int type); none in nqp or Rakudo found | yes: shared C |
 | OB33 | `captureposarg_u` refuses a uint argument and accepts an int one | 6model/reprs/MVMCapture.c:MVM_capture_arg_pos_u 249-250 (`& MVM_CALLSITE_ARG_INT`) | reproduced 2026-12-05 (ob-repro/OB33-captureposarg-u-refuses-uint.nqp) | spurious throw | nqp (a dispatcher reading a uint argument) | yes: shared C |
 | OB34 | a native call reads an `unsigned long` / `unsigned long long` argument with the signed getter, so a narrow unsigned box with its top bit set is passed sign-extended; `MVMP6int_is_unsigned`'s answer changes nothing passed where long has 64 bits | core/nativecall.c:MVM_nativecall_unmarshal_ulong 386-388, _ulonglong 390-392; determine_type_from_arg 134-141 | reproduced 2026-12-05 (ob-repro/OB34-variadic-unsigned-read-signed.raku) | wrong result (255 arrives as 18446744073709551615) | Raku: a variadic native argument whose type has the P6int REPR, is unsigned and narrower than 64 bits, and is not an Int | yes: shared C |
+| OB35 | `ALIGNOF` is arithmetic on a null pointer on every compiler but MSVC: `HAVE_ALIGNOF`, which selects `__alignof__`, is defined nowhere | moar.h 107-117 (39 uses in 14 files of src/, among them `mk_storage_spec` of P6int.c and P6num.c) | read; trapped once by the sanitizer of a safe test build, in test-only C (2026-12-05) | undefined behaviour by the letter; compilers fold it to the alignment, so nothing observed in a build without a sanitizer | every build; visible only where the C is compiled with `-fsanitize=undefined` | yes: shared C (the Zig REPRs use `@alignOf`) |
+| OB36 | `deserialize_repr_data` of P6int and P6num allocates the REPR data before it reads, and a read that throws leaves the block unreferenced | P6int.c:deserialize_repr_data 183-187; P6num.c:deserialize_repr_data 127-130 | read | leak (16 or 14 bytes rounded up, once per failed deserialization) | a serialized blob whose STable data ends short | yes: reprs/p6/int.zig `deserializeReprData` keeps the order |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
 under its heading (traces/llm/bench/ob-fixes.md has the details and the commits). Items 28 and 29 were added on
 2026-12-04 by the P6 family campaign (Task 2, traces/llm/bench/p6-differences.md section 4), items 30 to 34
-on 2026-12-05 by the fix round of that task (the same section).
+on 2026-12-05 by the fix round of that task (the same section), items 35 and 36 on 2026-12-05 by Task 3 of
+that campaign (the P6int port, traces/llm/bench/p6-int.md).
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -1605,6 +1608,80 @@ type. Small.
 
 **Fix sketch.** `MVM_repr_get_uint` in the five unsigned unmarshal functions.
 
+## OB35. `ALIGNOF` is arithmetic on a null pointer (added 2026-12-05)
+
+**Where found.** P6 family campaign, Task 3 (the P6int port). A probe added to the test-only
+`src/zig/test/layout_probe.c` returned `ALIGNOF(MVMint64)`; the unit tests of a safe build
+(`zig build unit-test -Doptimize=safe -Dstrip=false`), whose C is compiled with the undefined-behaviour
+sanitizer, ended there: "Undefined Behavior Sanitizer: Alignment, null, or object-size error"
+(`p6-int-raw/unit-safe-probe-trap.log`).
+
+**Location** [checked 2026-12-05: `git show origin/main:src/moar.h | sed -n 107,117p`, origin/main fcbdd7ab7]:
+
+```c
+/* Alignment. */
+#if HAVE_ALIGNOF
+/* A GCC extension. */
+#define ALIGNOF(t) __alignof__(t)
+#elif defined _MSC_VER
+/* MSVC extension. */
+#define ALIGNOF(t) __alignof(t)
+#else
+/* Alignment by measuring structure padding. */
+#define ALIGNOF(t) ((char *)(&((struct { char c; t _h; } *)0)->_h) - (char *)0)
+#endif
+```
+
+`git grep -n HAVE_ALIGNOF origin/main` finds this one line: nothing defines it, in the Perl build or the Zig
+one, so GCC and Clang take the third branch. `git grep -n "ALIGNOF(" origin/main -- src` finds 39 uses in 14
+files.
+
+**What goes wrong.** The third definition takes the address of a member through a null pointer and subtracts
+a null pointer: undefined behaviour by the letter of the standard, which the pre-C11 `offsetof` idiom also
+was. GCC and Clang fold it to the constant, so no build without a sanitizer shows anything. A build whose C is
+compiled with `-fsanitize=undefined` traps at each use that runs. The port's library C is compiled with the
+sanitizer off (build/zig/thirdparty.zig, `sanitize_c = .off`), so only C added to a Zig test module meets it.
+
+**Reach.** Every build, unobservable; a sanitizer build of the C would stop in the first `mk_storage_spec`
+at boot.
+
+**Zig port.** Yes for the shared C. The Zig REPRs use `@alignOf`; `layout_probe.c` measures the same padding
+with `offsetof` and the unit tests compare the two (`test/p6int_test.zig`).
+
+**Fix sketch.** Define `HAVE_ALIGNOF` where the compiler has `__alignof__` (Configure.pl's and build.zig's
+probes), or use `_Alignof` under C11, or write the fallback with `offsetof`.
+
+## OB36. P6int's and P6num's `deserialize_repr_data` leak the REPR data when a read throws (added 2026-12-05)
+
+**Where found.** P6 family campaign, Task 3, porting `deserialize_repr_data`. Read only; not run.
+
+**Location** [checked 2026-12-05 at 91c0858e4, `sed -n 182,199p src/6model/reprs/P6int.c`; the same text at
+origin/main fcbdd7ab7]:
+
+```c
+static void deserialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerializationReader *reader) {
+    MVMP6intREPRData *repr_data = (MVMP6intREPRData *)MVM_malloc(sizeof(MVMP6intREPRData));
+
+
+    repr_data->bits        = MVM_serialization_read_int(tc, reader);
+    repr_data->is_unsigned = MVM_serialization_read_int(tc, reader);
+```
+
+P6num.c 126-130 has the same shape with one read.
+
+**What goes wrong.** `MVM_serialization_read_int` throws when the buffer ends short (serialization.c
+`assert_can_read` 1557-1565, `fail_deserialize` 1502-1518: "Read past end of serialization data buffer"). The
+block is then referenced by nothing: `st->REPR_data` is stored only at the end. The width check four lines
+below frees the block before its own throw, so the function means to not leak.
+
+**Reach.** A serialized blob whose STable data segment is truncated. `fail_deserialize` abandons the whole
+deserialization, so the leak is one block per failed load. Small.
+
+**Zig port.** Yes: `reprs/p6/int.zig` `deserializeReprData` allocates before the reads, as the C (the unit
+tests run the function under the testing allocator only on complete input).
+
+**Fix sketch.** Read into locals, check, then allocate; or allocate after the reads.
+
 ## Not verified in this pass
 
 - Nothing was run on the port: the pass did not find the builds vf-c-base and vf-n-base (they exist under
@@ -1640,6 +1717,9 @@ type. Small.
 - OB19: the element path of copy_elements (at_pos then bind_pos storing VMNull) and the serialize difference
   (`REFVAR_NULL` vs `REFVAR_VM_NULL`) are from the record; I read lines 259-265, 663 and 940-947 only.
 - Line numbers in Zig files are at the port tip 0d4149a90; line numbers in the port's C files are at the same tip.
+- OB35: no sanitizer build of the library's C was made; that it would stop at boot is by reading. OB36: not
+  run (a truncated blob was not made); VMArray.c's `deserialize_repr_data` (1551) also allocates before its
+  read and was not looked at for the same leak.
 - Considered and not listed as a bug: unshift making front room before rejecting a wrong register kind when
   `start == 0` (cfix-ledger.md Task 3, "not caller-visible"); G2 (cfix-baseline.md, ruled not a bug); the
   `MVM_realloc(p, 0)` allocator difference (an environment fact, used in OB20).

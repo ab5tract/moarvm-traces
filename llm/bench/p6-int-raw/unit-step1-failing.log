@@ -1,0 +1,179 @@
+unit-test
++- run test repr-test
+   +- compile test repr-test fast native-native 2 errors
+src/zig/6model/reprs/p6/int.zig:1:1: error: unable to load "int.zig": FileNotFound
+src/zig/6model/test/p6int_test.zig:27:21: note: file imported here
+const int = @import("../reprs/p6/int.zig");
+                    ^~~~~~~~~~~~~~~~~~~~~
+src/zig/6model/reprs/p6/shared.zig:1:1: error: unable to load "shared.zig": FileNotFound
+src/zig/6model/test/p6int_test.zig:26:24: note: file imported here
+const shared = @import("../reprs/p6/shared.zig");
+                       ^~~~~~~~~~~~~~~~~~~~~~~~
+error: 2 compilation errors
+failed command: /usr/bin/zig test -cflags -fwrapv -std=gnu99 -Wextra -Wall -Wno-unused-parameter -Wno-unused-function -Wno-missing-braces -Werror=pointer-arith -D_REENTRANT -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DMVM_TRACING=0 -DMVM_CGOTO=1 -DMVM_HEAPSNAPSHOT_FORMAT=3 -DMVM_GC_DEBUG=0 -DMVM_NURSERY_SIZE=16777216 -DNDEBUG -O3 -- src/zig/test/layout_probe.c .zig-cache/o/a8e11052a56f156461a0f24450cd7681/libmoar.so -rpath .zig-cache/o/a8e11052a56f156461a0f24450cd7681 -Ofast -target x86_64-native -mcpu x86_64_v3 -I src -I 3rdparty/libuv/include -I 3rdparty/libuv/src -I 3rdparty/libtommath -I 3rdparty/dyncall/dynload -I 3rdparty/dyncall/dyncall -I 3rdparty/dyncall/dyncallback -I 3rdparty/mimalloc/include -I 3rdparty/mimalloc/src -I 3rdparty/sha1 -isystem 3rdparty/mimalloc -isystem 3rdparty/zmij -isystem 3rdparty/ffc.h -isystem 3rdparty/dynasm -isystem 3rdparty/cmp -isystem 3rdparty -I .zig-cache/o/a527aed10d9754c67741d5edb7067c7b -I .zig-cache/o/0422db80e6840f427ef9237a35acc4bc --dep c --dep moar --dep zig_options --dep uni_bench_keys -Mroot=src/zig/6model/repr_test.zig -Ofast -target x86_64-native -mcpu x86_64_v3 -I .zig-cache/o/a527aed10d9754c67741d5edb7067c7b -I src -I 3rdparty/libuv/include -I 3rdparty/libuv/src -I 3rdparty/libtommath -I 3rdparty/dyncall/dynload -I 3rdparty/dyncall/dyncall -I 3rdparty/dyncall/dyncallback -I 3rdparty/mimalloc/include -I 3rdparty/mimalloc/src -I 3rdparty/sha1 -isystem 3rdparty/mimalloc -isystem 3rdparty/zmij -isystem 3rdparty/ffc.h -isystem 3rdparty/dynasm -isystem 3rdparty/cmp -isystem 3rdparty -D_REENTRANT=1 -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE=1 -DMVM_TRACING=0 -DMVM_CGOTO=1 -DMVM_HEAPSNAPSHOT_FORMAT=3 -DMVM_GC_DEBUG=0 -DMVM_NURSERY_SIZE=16777216 -DMVM_BUILD_SHARED=1 -DNDEBUG=1 --dep c_builtins --dep helpers -Mc=.zig-cache/o/2d1fbfba32e541eb25c80910217cabe0/moar_c.zig -Ofast -target x86_64-native -mcpu x86_64_v3 --dep c -Mmoar=src/zig/moar.zig -Mzig_options=.zig-cache/o/37a31b33bc882d33f0d46c24c04d38be/options.zig -Muni_bench_keys=tools/bench/uni-bench-keys.tsv -Mc_builtins=zig-pkg/translate_c-2.0.2-Q_BUWvBNBwDnyehSiuAJmdFcMYHYGA-Jc3KiYdrV2Dqx/lib/c_builtins.zig -Mhelpers=zig-pkg/translate_c-2.0.2-Q_BUWvBNBwDnyehSiuAJmdFcMYHYGA-Jc3KiYdrV2Dqx/lib/helpers.zig -lc --cache-dir .zig-cache --global-cache-dir /home/longwalker/.cache/zig --build-root . --name repr-test --zig-lib-dir /usr/lib/zig/ --listen=-
+
+Build Summary: 90/93 steps succeeded (1 failed); 177/189 tests passed (12 skipped)
+unit-test transitive failure
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:40M
+|     +- options cached
++- run test cached
+|  +- compile test debug native cached 8ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 7ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 8ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 3ms MaxRSS:36M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 8ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:37M
+|     +- options (reused)
++- run test shim-test 12 pass (12 total) 45ms MaxRSS:55M
+|  +- compile test shim-test fast native-native success 11s MaxRSS:505M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h success
+|     +- WriteFile moar success
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- compile lib moar fast native-native success 40s MaxRSS:796M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile jit/core_templates.h cached
+|     |  |  +- run exe expr_template_compiler (core_templates.h) cached
+|     |  |  |  +- compile exe expr_template_compiler safe native cached 6ms MaxRSS:39M
+|     |  |  +- run exe tiler_table_generator (tile_pattern.h) cached
+|     |  |     +- compile exe tiler_table_generator safe native cached 7ms MaxRSS:41M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile obj moar_zig fast native-native success 2s MaxRSS:203M
+|     |  |  +- options cached
+|     |  |  +- translate-c moar_c success 1s
+|     |  |  |  +- compile exe translate-c debug native cached 7ms MaxRSS:41M
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- run exe generate-def (aarch64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native cached 5ms MaxRSS:40M
+|     |  |  |  |  +- run exe generate-def (amdgcn.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (arm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (bpf.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (common.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (hexagon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (loongarch.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (mips.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (neon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (nvptx.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (powerpc.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (riscv.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (s390x.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (ve.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (wasm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86_64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (xcore.zig) cached
+|     |  |  |  |     +- compile exe generate-def debug native (reused)
+|     |  |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile lib uv fast native-native cached 14ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib tommath fast native-native cached 16ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib dyncall fast native-native cached 12ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib sha1 fast native-native cached 11ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib cmp fast native-native cached 12ms MaxRSS:40M
+|     |  +- run exe minilua (emit.c) cached
+|     |  |  +- compile exe minilua fast native cached 14ms MaxRSS:40M
+|     |  +- run exe fill_prefix (config.c) success 7ms
+|     |  |  +- compile exe fill_prefix debug native cached 5ms MaxRSS:36M
+|     |  |  +- WriteFile config.c.in success
+|     |  +- compile obj moar_zig fast native-native (+3 more reused dependencies)
+|     |  +- compile lib uv fast native-native (reused)
+|     |  +- compile lib tommath fast native-native (reused)
+|     |  +- compile lib dyncall fast native-native (reused)
+|     |  +- compile lib sha1 fast native-native (reused)
+|     |  +- compile lib cmp fast native-native (reused)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
++- run test hash-str-test 103 pass, 7 skip (110 total) 770ms MaxRSS:58M
+|  +- compile test hash-str-test fast native-native success 21s MaxRSS:743M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options cached
+|     +- options (reused)
++- run test gc-test 62 pass, 5 skip (67 total) 329ms MaxRSS:64M
+|  +- compile test gc-test fast native-native success 13s MaxRSS:532M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options (reused)
++- run test repr-test transitive failure
+   +- compile test repr-test fast native-native 2 errors
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- WriteFile moar (+2 more reused dependencies)
+      +- compile lib moar fast native-native (+24 more reused dependencies)
+      +- compile lib moar fast native-native (+24 more reused dependencies)
+      +- translate-c moar_c (+2 more reused dependencies)
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- options (reused)
+
+exit 1
