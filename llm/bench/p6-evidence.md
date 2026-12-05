@@ -148,7 +148,7 @@ After the task, on the controller's rulings:
 | What | When | Record | Raw |
 |---|---|---|---|
 | the hunt for the benchmark's miss (R16): the two builds of record under counters and a profiler, three layout-only builds | 13:50-18:54 | `p6-bench-hunt.md` (corrected after its review, its section 9) | `p6-bench-hunt-raw/` |
-| the many-layouts experiment (R18): eight random layouts of each code, eight kinds, both settings | 19:14-21:14 | `p6-bench-layouts.md` | `p6-bench-layouts-raw/` |
+| the many-layouts experiment (R19): eight random layouts of each code, eight kinds, both settings | 19:14-21:14 | `p6-bench-layouts.md` | `p6-bench-layouts-raw/` |
 | the fix wave (R18 to R20): comments, tests, docs; unit tests, the sections of a scratch build, its differential | 21:15-21:28 | section 6 below | `p6-fixwave-raw/` |
 
 Written without a run of their own: `p6-cost.md` (raw `p6-cost-raw/`), the spec's section 14 "Errata", the
@@ -297,3 +297,25 @@ documentation and records only: eed2b308b to 8f9d8db3d is documentation and the 
 or a test (two named constants and one `pub`), and the comparison above shows that the library built from it
 is the library built without it.
 
+## 7. After the scoped re-review (ruling R22)
+
+2026-12-05. An Opus reviewer re-read the fix wave (MoarVM 8f9d8db3d..6b2324fce), the many-layouts record and
+the hunt record's corrections; its report is the fourth part of `p6-final-review.md`. It confirmed that
+913927693 changes comment lines only, that the two message constants are the C's bytes, that DF1 to DF12 are
+correct against the code, that the experiment's method and scripts were committed before the first build,
+and it reproduced every number of the experiment's sections 3 and 4 with its own script. What followed, by
+the controller:
+
+| what | where |
+|---|---|
+| the bound of the experiment is given by a wider interval, post hoc (a t interval on log layout values; an exact permutation test beside it); four more corrections to that record | `p6-bench-layouts.md` 4 and 5, `p6-bench-layouts-raw/posthoc.py`, `posthoc.tsv` |
+| four wordings of the hunt record | `p6-bench-hunt.md` 1, 4.4, 9 |
+| comment lines in two of the family's files and five test files | MoarVM b4ba68e09 |
+| two corrections to the `-Dzig-reprs` section of the docs | MoarVM 90dbf8897 |
+
+Checks: the diff of b4ba68e09 under `src/zig` has no line that is not a comment line; `zig fmt --check src/zig
+build.zig build/zig` exit 0; `zig build unit-test --summary all` exit 0, 93 of 93 steps. The docs' new claim
+was run on Zig 0.17.1 with two scratch files: an unused local constant in a file imported under a false
+comptime condition stops the build, a type error there does not. That the build's messages are printed after
+`error: ` rests on reading (`std.process.fatal` in `build.zig`, `build/zig/options.zig`, `sources.zig`,
+`zigimpl.zig`). No build of the library was made: the builds of record stay the seven at eed2b308b.

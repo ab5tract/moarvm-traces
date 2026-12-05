@@ -23,13 +23,15 @@ its times, loads and the lowest value of perf's coverage field.
 **Established, by runs:**
 
 1. **Layout alone reproduces a miss of this size on these four kinds, and a layout of the head exists that
-   misses on nothing. So the miss is no evidence against the three REPRs.** A build of the control's own
+   misses on nothing.** (The inference from that, not a finding: the miss does not by itself count against
+   the three REPRs.) A build of the control's own
    code, C REPRs and all, with its C code from `MVM_intcache_get` on at the head's addresses (`p6-q-base`)
    is above the bar on the same four kinds (1.033, 1.036, 1.055, 1.046; above the control in 7 rounds of 7)
    and on five more. The head itself, not one instruction of the REPRs changed, with 0x30 bytes of padding
    in two places so that the same C code is back on the control's place within its 64-byte lines
    (`p6-r-base`), is above the bar on no kind; the four read 0.969, 0.961, 0.968, 0.993 (section 4).
-   That is what these builds show, and it is less than "the REPRs cost nothing": with one build a side, a
+   That is what these builds show, and it is less than "the REPRs cost nothing": with two builds of the head's code (`p6-n-base`, `p6-r-base`) and three of the
+   control's (`p6-c-base`, `p6-p-base`, `p6-q-base`), a
    cost of the REPRs below about 5 percent per kind is neither shown nor excluded here (the last item of
    "Not established"). The bound is in `p6-bench-layouts.md`: over eight layouts a side the head's code
    over the control's reads 0.995 on the four kinds together without the specialiser, with a 95 percent
@@ -74,8 +76,8 @@ the four kinds together read 0.990 (0.953 to 1.026).
   (4.2). `p6-r-base` shows it is not a floor of the head's code. The gap is the driver's: with `attr_s_read`
   alone in a process the two builds are equally slow (4.5).
 - Whether, at equal layout, the Zig REPRs are faster or slower than the C ones by less than a layout moves
-  a kind. This benchmark cannot say at that size with one build a side (measured since with eight a side:
-  `p6-bench-layouts.md`). The instruction counts of
+  a kind. This benchmark cannot say at that size with two builds of the head's code and three of the control's (bounded since, not
+  measured below a layout's size, with eight a side: `p6-bench-layouts.md`). The instruction counts of
   `p6-bench.md` are the layout-free measure there is (equal, bar one instruction per `set_str` of P6str),
   and one counter goes with the REPRs and not the layout: 2 to 3.5 more switches between the
   decoded-operation cache and the decoder per iteration of `attr_n32_bind` in both builds with the Zig
@@ -489,13 +491,15 @@ libuv; only the place within the 4 KiB page changes. It is above the bar on four
 So, for the four kinds:
 
 - A miss of this size appears when the C REPRs are given the head's code layout, and none appears when the
-  head, unchanged, is given another layout. So the head's miss is no evidence that the REPRs are slower.
-  It is no evidence that they are not, either, below what a layout moves a kind: two builds of each code
-  do not bound that (`p6-bench-layouts.md` does, with eight of each).
+  head, unchanged, is given another layout. The inference: the head's miss does not by itself count
+  against the REPRs. It does not count for them either, below what a layout moves a kind: two builds of
+  the head's code and three of the control's do not bound that (`p6-bench-layouts.md` does, with eight
+  of each).
 - `attr_n32_bind` is above the bar in both builds of the control's code (1.033 in each) as it is in the head
   (1.050, 1.047), and below it in `p6-r-base` (0.969). For this kind the control file sits at a fast place
   among the layouts of its own code, and the head's code has layouts on both sides of it.
-- The two string kinds go with the 16 bytes: inside the bar when the functions keep their place in the line
+- In these three builds the two string kinds go with the 16 bytes (a reading from three builds, not a
+  rule): inside the bar when the functions keep their place in the line
   (`p6-p-base`), above it when the C code is 16 bytes further in (`p6-q-base`, the head), back inside when
   the head's C code is put back (`p6-r-base`). The head reads higher on them than `p6-q-base` does (1.10 and
   1.07 to 1.10 against 1.055 and 1.046); the two differ in the Zig object, and no build separates how much of
@@ -666,3 +670,9 @@ this record (the new runs are `p6-bench-layouts.md`'s):
   first row of each table is the kind's own timer, not the whole process. 4.4: `p6-q-base`'s two number
   kinds are "about what the head read", with the figures. 4.5: with `attr_s_read` alone in a process
   `p6-q-base` is as slow as the head, so the driver's gap between the two does not reproduce there.
+
+**After the scoped re-review (ruling R22),** four wordings more: the inference "does not by itself count
+against the REPRs" is taken out of the bold "established" line of section 1 and marked as an inference
+there and in 4.4; the count of builds is given as it is in both places (two of the head's code, three of
+the control's); "measured since" is "bounded since"; the string kinds' 16 bytes are marked as a reading
+from three builds.

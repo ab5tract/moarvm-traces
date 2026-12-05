@@ -1,4 +1,4 @@
-# The boxing benchmark over many layouts (ruling R18, Part A)
+# The boxing benchmark over many layouts (ruling R19)
 
 2026-12-05. Diagnostic only: no committed code change; every working-tree change made for a build is put back
 by the build script. Raw files and scripts: `p6-bench-layouts-raw/`.
@@ -188,6 +188,12 @@ million more per process, one per iteration), `box_s` 1.0029 without the special
 per box, two boxes per iteration) and 1.0004 with it. That is the one instruction more per `set_str` that
 `p6-bench.md` found. Within a side the layouts are at most 0.005 percent apart: a pad executes nothing.
 
+**The spread columns mix two things** (noted after the re-review): the "lowest to highest" columns above
+are over per-layout medians of 10 processes, and a build's processes differ among themselves by 2 to 5
+percent (standard deviation over the median, `posthoc.tsv`), about as much as the layouts differ. For a
+kind such as `box_i` on the head without the specialiser, the spread between layouts is no more than that
+run noise predicts. The columns are an upper limit on what layout does, not a measure of it.
+
 **The per-layout values**, the median of the kind's timer over a build's 10 processes, in seconds
 (`per-build-nospesh.tsv`, `per-build-spesh.tsv`, which also have each build's lowest and highest process).
 Without the specialiser:
@@ -251,9 +257,12 @@ and not shown to be faster. What is not excluded is as large as the intervals ar
 code slower by up to 2.2 to 5.6 percent without the specialiser (the upper ends: 1.056, 1.046, 1.027, 1.022)
 and by up to 1.9 to 5.8 percent with it, or faster by up to 3 to 6.5 percent; for the four together, slower
 by up to 3.1 percent or faster by up to 4.2 without the specialiser, and slower by up to 2.6 or faster by up
-to 4.7 with it. The bound this experiment gives on a cost of the REPRs on these kinds is therefore about 3
-percent for the four together and 2 to 6 percent for a single kind, depending on the kind. It is not zero
-and it is not smaller than that. The estimate itself is on the fast side of 1 for the four together in both settings, by half a
+to 4.7 with it. By the interval fixed in section 1, the bound this experiment gives on a cost of the REPRs on
+these kinds is therefore about 3 percent for the four together and 2 to 6 percent for a single kind,
+depending on the kind. **That interval is the narrow one** (section 1 says so before the data); the interval
+of section 5, computed after the re-review, gives about 4 percent for the four together and 3 to 7 percent
+for a single kind, and is the bound to quote. It is not zero and it is not smaller than that. The estimate
+itself is on the fast side of 1 for the four together in both settings, by half a
 percent and by one percent, which is well inside the interval and says nothing.
 
 **The other four kinds.** `attr_i8_bind` and `attr_u64_bind` include 1 in both settings (the widest interval
@@ -268,11 +277,16 @@ result:
 - the percentile bootstrap with eight layouts a side is too narrow (section 1), and these two clear 1 by
   0.8 and 0.6 of a percent;
 - 18 intervals were computed; one or two that exclude 1 are within what chance gives;
-- the box kinds spend their time in the allocator and the REPR's functions, which are in the Zig object, and
-  the layouts move the Zig object as one block (section 1). The Zig object is not the same on the two sides
-  (the head's holds the three REPRs), and how it is arranged inside is not varied. A difference between the
-  sides that is fixed over the layouts can be the REPRs' code or that arrangement; the experiment does not
-  tell them apart.
+- the box kinds spend their time in the allocator and the REPR's functions. The allocator is in the Zig
+  object on both sides; the REPR's functions are in the Zig object only on the head (on the control
+  `P6int.c` and `P6str.c` are C files, which the function pads move against the rest). The layouts move
+  the Zig object as one block (section 1), it is not the same object on the two sides (the head's holds
+  the three REPRs), and how it is arranged inside is not varied. A difference between the sides that is
+  fixed over the layouts can be the REPRs' code or that arrangement; the experiment does not tell them
+  apart. (Corrected after the re-review: this bullet said the REPR's functions are in the Zig object on
+  both sides.)
+- over the 16 per-kind tests an exact permutation test gives 0.019 and 0.027 for these two, 0.31 and 0.40
+  after Holm's adjustment (section 5).
 
 No interval excludes 1 on the slow side, in either setting.
 
@@ -299,16 +313,70 @@ no pad, and libuv at another place: item 2 of section 2), so "the fastest of nin
 **What this does not say.**
 
 - Nothing about layouts the pads do not make: another order of the functions, another arrangement inside
-  the Zig object, another place of libuv and `memcmp`.
+  the Zig object, another place of libuv and `memcmp`. The string kinds are measured at one place of
+  `memcmp` within its 64-byte line, the same on both sides (item 2 of section 2).
+- The place of the Zig object within a 64-byte line is sampled unevenly (found by the re-review from
+  `deltas/`; the controller did not recompute it). Its functions are aligned to 16, so there are four
+  places; the control's eight layouts sit at 0x00 four times, 0x30 three times, 0x10 once and never at
+  0x20; the head's at 0x20 four times, 0x10 twice, 0x00 once, 0x30 once. The section pads were drawn
+  independently per layout; drawing them in pairs or by class would have removed this. The re-review's
+  check by class did not find it behind the box kinds' reading.
 - Nothing below the width of the intervals. Sixteen layouts a side would narrow them by about 30 percent; the
   instruction counts, which no layout moves, stay the measure for anything finer, and they are equal bar
   the one instruction per `set_str`.
 - Nothing about the gate. The benchmark row of the plan's Outcome stays MISS: the bar is per kind on the
   builds of record, and those read as they read. What this adds for the ruling is that the same comparison
-  made over eight layouts a side shows no miss on the four kinds, in either setting.
+  made over eight layouts a side finds no difference between the sides on the four kinds, in either setting.
 
 **What it rests on.** Every number in sections 2 and 3 is from a run made for this record and is in a raw
 file named beside it. On reading and not on a run: that the Zig object's inner arrangement is not varied by
 the pads (the address maps in `deltas/` show it moving as a block; that this matters for the box kinds is a
 possibility, not a finding), and the "about 30 percent" for sixteen layouts (one over the square root of
 two; not run).
+
+## 5. After the scoped re-review: a wider interval and a test, both post hoc
+
+Not part of the method of section 1. The re-review of this record (Opus, 2026-12-05, in
+`p6-final-review.md`) recomputed every number of sections 3 and 4 with its own script and confirmed that
+the method and the scripts were committed before the first build. Its one important finding: the bound of
+section 4 rests on the percentile bootstrap, which section 1 itself calls too narrow with eight layouts a
+side. `posthoc.py` (written by the controller after that finding; `posthoc.tsv`) computes on the same
+per-layout medians:
+
+- a t interval on the logarithm of the layout values (two samples, pooled variance, 14 degrees of freedom);
+  its centre is a ratio of geometric means, within 0.001 of the ratio of section 3;
+- an exact permutation test over the layout labels (all 12,870 splits of the 16 values into eight and
+  eight, two-sided).
+
+| setting | kind | ratio | t interval, 95 % | permutation p |
+|---|---|---:|---|---:|
+| nospesh | `attr_n32_bind` | 1.0106 | 0.9625 to 1.0611 | 0.648 |
+| nospesh | `attr_n64_bind` | 1.0020 | 0.9533 to 1.0531 | 0.916 |
+| nospesh | `attr_s_bind` | 0.9813 | 0.9281 to 1.0377 | 0.502 |
+| nospesh | `attr_s_read` | 0.9829 | 0.9398 to 1.0281 | 0.464 |
+| nospesh | `attr_i8_bind` | 1.0057 | 0.9758 to 1.0365 | 0.679 |
+| nospesh | `attr_u64_bind` | 0.9866 | 0.9533 to 1.0210 | 0.416 |
+| nospesh | `box_s` | 0.9755 | 0.9564 to 0.9951 | 0.019 |
+| nospesh | `box_i` | 0.9769 | 0.9576 to 0.9967 | 0.027 |
+| nospesh | four missed together | 0.9941 | 0.9520 to 1.0381 | 0.806 |
+| spesh | `attr_n32_bind` | 0.9880 | 0.9342 to 1.0450 | 0.644 |
+| spesh | `attr_n64_bind` | 0.9827 | 0.9275 to 1.0412 | 0.528 |
+| spesh | `attr_s_bind` | 1.0097 | 0.9559 to 1.0666 | 0.674 |
+| spesh | `attr_s_read` | 0.9775 | 0.9309 to 1.0264 | 0.326 |
+| spesh | `attr_i8_bind` | 0.9991 | 0.9857 to 1.0128 | 0.890 |
+| spesh | `attr_u64_bind` | 0.9827 | 0.9189 to 1.0509 | 0.573 |
+| spesh | `box_s` | 1.0014 | 0.9889 to 1.0141 | 0.812 |
+| spesh | `box_i` | 0.9995 | 0.9791 to 1.0203 | 0.952 |
+| spesh | four missed together | 0.9894 | 0.9471 to 1.0336 | 0.609 |
+
+What changes and what does not:
+
+- **The bound to quote is this one.** For the four kinds together a cost of the head's code above 3.8
+  percent without the specialiser and 3.4 percent with it is excluded; per kind above 6.1, 5.3, 3.8 and 2.8
+  percent without it and 4.5, 4.1, 6.7 and 2.6 percent with it. Section 4's "about 3 percent, and 2 to 6
+  per kind" is the narrower interval's.
+- **No interval excludes 1 on the slow side** here either, and no permutation p of the four kinds is below
+  0.32.
+- **The two box kinds** still exclude 1 on the fast side without the specialiser, with p 0.019 and 0.027;
+  over the 16 per-kind tests Holm's adjustment makes that 0.31 and 0.40. "A reading, not a result" stands.
+- The re-review's and the controller's figures agree to the digits given.

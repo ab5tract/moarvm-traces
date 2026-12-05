@@ -232,7 +232,7 @@ does; `perf record` on unstripped builds to see which instructions the cycles ar
 **Looked at since (ruling R16, the same day): `p6-bench-hunt.md`.** Builds answer the three questions above
 as far as this: a change of layout alone, with the C REPRs, produces a miss of this size on the same four
 kinds, and a layout of the head exists that misses on no kind; so the miss is no evidence against the
-REPRs. **And `p6-bench-layouts.md` (ruling R18):** the same comparison over eight layouts of each code. The
+REPRs. **And `p6-bench-layouts.md` (ruling R19):** the same comparison over eight layouts of each code. The
 head's code over the control's on the four kinds together reads 0.995 without the specialiser (95 percent
 interval 0.958 to 1.031) and 0.990 with it (0.953 to 1.026); every kind's interval includes 1, 0.075 to
 0.098 wide, so a difference of a few percent per kind in either direction is not excluded. The verdict of

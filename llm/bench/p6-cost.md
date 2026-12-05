@@ -36,6 +36,8 @@ How each figure was taken:
 | The hunt for the benchmark's miss (ruling R16): no code | 1 (Task 5's agent, resumed) | 1, of Task 5's records and of the hunt together (records approved, minors; the hunt supported with qualifications) | 0 | 0 | 0 | 0 | 13:50 to 18:54 for the runs (`p6-bench-hunt.md`) |
 | The many-layouts experiment and the fix wave (rulings R18 to R20) | 1 (the same agent, resumed again) | 2 before it: the whole-branch review (ready, minors) and the comprehension check | 125 / 67: comments, one `pub`, two named constants (`repr.zig` 23 / 15 of it, comments only) | 98 / 115 | 0 | 0; `docs/zig-build.md` 15 / 4 | 19:12 to 21:25 (commit 6b2324fce); the experiment's runs 19:14 to 21:14 (`p6-bench-layouts.md`) |
 | whole branch to 6b2324fce | 8 | 8 | 2,031 / 87 | 2,980 / 155 | 4,049 / 43 | 439 / 63 | |
+| The scoped re-review of the fix wave and of the experiment's record (ruling R22), and the controller's corrections after it: comment lines only | 0 (the controller) | 1 (code and docs approved with minors; the experiment's record approved with one important finding, the bound, and minors; the hunt's corrections approved with minors) | 7 / 6 (comments) | 11 / 9 (comments) | 0 | 0; `docs/zig-build.md` 7 / 6 | 21:29 to 21:43 (commits b4ba68e09, 90dbf8897) |
+| whole branch to 90dbf8897 | 8 | 9 | 2,038 / 93 | 2,991 / 164 | 4,049 / 43 | 439 / 63 | |
 
 "Other" files: 52 lines added to `src/zig/moar.zig` in Task 4's Step 0 (the mirror of `MVMOpInfo`'s head moved
 there from the test), counted in the branch total of `categories.tsv` (9,328 added, 166 removed in all, to

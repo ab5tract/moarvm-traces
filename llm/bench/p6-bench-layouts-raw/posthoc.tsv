@@ -1,0 +1,24 @@
+setting	kind	geomean_ratio	t_low	t_high	perm_p	run_sd_over_median	control_layout_sd	head_layout_sd
+nospesh	attr_n32_bind	1.0106	0.9625	1.0611	0.6479	0.0271	0.0410	0.0500
+nospesh	attr_n64_bind	1.0020	0.9533	1.0531	0.9159	0.0272	0.0419	0.0502
+nospesh	attr_s_bind	0.9813	0.9281	1.0377	0.5016	0.0264	0.0438	0.0581
+nospesh	attr_s_read	0.9829	0.9398	1.0281	0.4640	0.0421	0.0192	0.0561
+nospesh	attr_i8_bind	1.0057	0.9758	1.0365	0.6788	0.0253	0.0227	0.0331
+nospesh	attr_u64_bind	0.9866	0.9533	1.0210	0.4163	0.0247	0.0302	0.0333
+nospesh	box_s	0.9755	0.9564	0.9951	0.0194	0.0273	0.0153	0.0212
+nospesh	box_i	0.9769	0.9576	0.9967	0.0267	0.0309	0.0243	0.0100
+nospesh	four_missed	0.9941	0.9520	1.0381	0.8056		0.0280	0.0492
+spesh	attr_n32_bind	0.9880	0.9342	1.0450	0.6444	0.0420	0.0524	0.0515
+spesh	attr_n64_bind	0.9827	0.9275	1.0412	0.5282	0.0419	0.0526	0.0555
+spesh	attr_s_bind	1.0097	0.9559	1.0666	0.6743	0.0244	0.0344	0.0634
+spesh	attr_s_read	0.9775	0.9309	1.0264	0.3262	0.0194	0.0488	0.0420
+spesh	attr_i8_bind	0.9991	0.9857	1.0128	0.8895	0.0325	0.0155	0.0091
+spesh	attr_u64_bind	0.9827	0.9189	1.0509	0.5726	0.0458	0.0656	0.0594
+spesh	box_s	1.0014	0.9889	1.0141	0.8124	0.0178	0.0032	0.0163
+spesh	box_i	0.9995	0.9791	1.0203	0.9524	0.0407	0.0210	0.0174
+spesh	four_missed	0.9894	0.9471	1.0336	0.6085		0.0365	0.0442
+# Holm over the 16 per-kind tests (smallest four):
+# nospesh box_s p 0.0194 adjusted 0.311
+# nospesh box_i p 0.0267 adjusted 0.401
+# spesh attr_s_read p 0.3262 adjusted 1.000
+# nospesh attr_u64_bind p 0.4163 adjusted 1.000
