@@ -59,7 +59,8 @@ from the working tree and one `diff.sh --programs=p6` (identical) were run as a 
 and are not evidence; the runs above repeat them at the commit.
 
 Read, not run: the C against the Zig, function by function; the two C box rewrites side by side (section 4);
-the two callers of P6str's `gc_mark` and how P6opaque aligns a flattened attribute (section 9); the symbol
+the callers of P6str's `gc_mark` and how P6opaque aligns a flattened attribute (section 9; the list of
+callers was two then and is four since the correction of 2026-12-05); the symbol
 table of the unstripped safe head (`zig-symbols-in-safe-head.txt`: the functions of `p6/num.zig` and
 `p6/str.zig` are in it and no `P6*_this_repr` of the C files is).
 
@@ -560,10 +561,18 @@ reinterprets it, where the C's parameter is `MVMuint16`.
 
 One place is stricter than the C's types, and is recorded for a ruling (section 10): `gcMark` casts `data` to
 an aligned body pointer, because the collector's worklist holds aligned slot addresses. The C has the same
-requirement in effect (the collector reads and writes the slot through an `MVMCollectable **`). Its two
-callers pass aligned addresses: `collect.c` 412 an object's body, and `P6opaque.c` 126 a flattened attribute
-at an offset its compose and its deserializer align to the spec's alignment, 8. Every other function of
-P6str reads and writes the slot unaligned.
+requirement in effect (the collector reads and writes the slot through an `MVMCollectable **`). Its four
+callers pass aligned addresses. Three pass an object's body: the Zig collector, `src/zig/gc/collect.zig`
+632-633, which is the caller in the default build; the C collector, `src/gc/collect.c` 411-412, the caller
+with `-Dzig-gc=false`; and the heap snapshot, `src/profiler/heapsnapshot.c` 476-477, which goes by `gc_mark`
+because P6str has no `describe_refs`. The fourth, `src/6model/reprs/P6opaque.c` 126, passes a flattened
+attribute at an offset its compose and its deserializer align to the spec's alignment, 8. Every other
+function of P6str reads and writes the slot unaligned. (Corrected 2026-12-05, P6 family Task 5 Step 0, a
+finding of this task's review: the list named `collect.c` 412 and `P6opaque.c` 126 only, and so left out
+the caller the default build has. The four are every call through a `gc_mark` slot that can reach a P6str:
+`grep -rnE '(->|\.)gc_mark\b' src` finds besides them the two that only test the slot in `P6opaque.c` (873,
+1275), the `ops->gc_mark` of `MVMAsyncTask.c` and `MVMOSHandle.c`, which is another table, and one line in
+each of two unit-test files that reads or sets the slot.)
 ## 10. Departures from the plan, and what wants a ruling
 
 Departures:
@@ -597,10 +606,15 @@ For a ruling:
   P6int's files and nothing P6int does; the alternative was three copies of each. If the controller wants
   P6int's files as Task 3 left them, the three pieces go back and P6num.zig and P6str.zig carry their own
   export loops.
-- **`gcMark`'s aligned cast** (section 9). It is the one place where the Zig asserts an alignment in a safe
-  build. The collector cannot take an unaligned slot, in C or in Zig, and no caller passes one. Whether to
-  keep the cast in the REPR or to give `moar.worklistAdd` a form that takes the address as it comes is a
-  question about the collector's interface, not about P6str.
+- **`gcMark`'s aligned cast** (section 9). The collector cannot take an unaligned slot, in C or in Zig, and
+  no caller passes one. Whether to keep the cast in the REPR or to give `moar.worklistAdd` a form that takes
+  the address as it comes is a question about the collector's interface, not about P6str. (Corrected
+  2026-12-05, Task 5 Step 0: a sentence here called the cast "the one place where the Zig asserts an
+  alignment in a safe build". It is not: `moar.worklistAdd` (`src/zig/moar.zig` 176-177) casts the slot's
+  address with `@alignCast` itself, so the assertion is made there whatever `gcMark` does, and
+  `shared.reprDataOf` (`p6/shared.zig` 69-70), `gcFreeReprData` (182) and `storageSpecGetter` (202) assert
+  the alignment of `st->REPR_data`. The cast in `gcMark` is the one place where a P6 function asserts the
+  alignment of its `data` pointer.)
 - **The dead test in P6num's deserializer** (section 9): the Zig makes the storage spec without the C's `if
   (repr_data->bits)`, which no accepted width can fail. Said in a comment; if the controller wants the C's
   form kept as written, it is one line.

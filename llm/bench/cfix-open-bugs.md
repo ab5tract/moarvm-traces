@@ -1658,6 +1658,23 @@ them the layout of P6opaque attributes, would change there. On x86-64 all of the
 `p6-int.md` section 9 said it gives "the same values". The controller's ruling: the port does not define
 `HAVE_ALIGNOF`.)
 
+`_Alignof` is not safe on every compiler either, so **`offsetof` is the form that holds on every compiler**
+(added 2026-12-05, P6 family Task 5 Step 0, a finding of Task 4's review). On 32-bit x86 older GCC gave the
+preferred alignment, 8, for C's `_Alignof (double)`, where the padding form gives 4. That is GCC PR c/52023;
+its fix is in GCC's `gcc/c/ChangeLog` under 2013-12-04 (Joseph Myers, "PR c/52023 ... c_parser_alignof_expression
+... with min_alignof parameter depending on alignof spelling used"), between the releases 4.8.0 (2013-03-22)
+and 4.9.0 (2014-04-22), so GCC 4.9.0 is the first major release with it. For C++ the same change to `alignof`
+came in GCC 8: its release notes say the operator "has been corrected to match C `_Alignof` (minimum
+alignment) rather than GNU `__alignof__` (preferred alignment); on ia32 targets this means that
+`alignof(double)` is now 4 rather than 8". How this was checked: the ChangeLog entry and the two pages
+(gcc.gnu.org/gcc-8/changes.html, gcc.gnu.org/releases.html) were read on 2026-12-05; the bug's own page could
+not be fetched (the tracker refused the request), and no old GCC was run. Not confirmed by any source read:
+that `long long` behaved as `double` did (the sources name `double`; the two types have the same 4-and-8
+pair in the i386 ABI, so it is expected, and the review of Task 4 said so from memory), and whether a 4.8
+point release carries the fix. So the version to write for C is 4.9, not 8: the review's "before version 8"
+is the C++ operator's date. `offsetof (struct { char c; t _h; }, _h)` is defined behaviour and is the
+alignment the struct layout uses, on every compiler and version, which is what the macro measures today.
+
 ## OB36. P6int's and P6num's `deserialize_repr_data` leak the REPR data when a read throws (added 2026-12-05)
 
 **Where found.** P6 family campaign, Task 3, porting `deserialize_repr_data`. Read only; not run.

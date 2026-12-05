@@ -347,7 +347,13 @@ For a ruling:
   gives "the same values". On x86-64 it does; on 32-bit x86 it does not: `__alignof__(int64_t)` and
   `__alignof__(double)` are 8 there (the preferred alignment), while the padding the macro measures today,
   `offsetof` and Zig's `@alignOf` are 4. **Ruled by the controller: the port does not define it;** an
-  upstream fix should use `_Alignof` or `offsetof`, which keep today's values.
+  upstream fix should use `_Alignof` or `offsetof`, which keep today's values. Added 2026-12-05 (Task 5
+  Step 0, a finding of Task 4's review): of those two, **`offsetof` is the form that holds on every
+  compiler**. On 32-bit x86, GCC before the fix of PR c/52023 (in GCC's `gcc/c/ChangeLog` under 2013-12-04,
+  so first released in GCC 4.9.0) gave 8 for C's `_Alignof (double)`; GCC 8's release notes record the same
+  correction for C++'s `alignof`. That `long long` behaved as `double` did there is expected from the ABI
+  and was not confirmed by a source read; the bug's own page could not be fetched. The sources and what
+  was not checked are in OB35 (`cfix-open-bugs.md`).
 - OB36 (the REPR data leaks when a read throws in `deserialize_repr_data`; kept in the port): read only.
 - The two mirrors of `MVMOpInfo`'s head: one shared home (in `moar.zig`, say) would mean touching the array's
   hook.
