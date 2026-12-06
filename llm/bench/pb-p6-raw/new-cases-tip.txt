@@ -1,0 +1,11 @@
+A p6int compose.unsigned.<v>.stores (12 values): 12 lines checked, 0 not as the rule
+A p6num compose.rejected.after64: 6 lines checked, 0 not as the rule
+D p6int compose.second.same: 30 lines checked, 0 not as the rule
+D p6int compose.instance.first: 8 lines checked, 0 not as the rule
+D p6num compose.second.same, compose.instance.first: 7 lines checked, 0 not as the rule
+A B D p6-serial roundtrip: 19 lines checked, 0 not as the rule
+A B D p6-serial cross-read: 19 lines checked, 0 not as the rule
+p6int: 50 lines added (50 checked above, 0 blob and string-heap lines), 0 unnamed
+p6num: 13 lines added (13 checked above, 0 blob and string-heap lines), 0 unnamed
+p6-serial: 57 lines added (19 checked above, 38 blob and string-heap lines), 0 unnamed
+problems: 0

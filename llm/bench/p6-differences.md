@@ -16,6 +16,11 @@ Every place found where the widths of one REPR, or two of the three REPRs, do di
 writes one body per operation over the width (spec 5.3); each entry below is something that body has to
 keep. The decision for every entry is **kept**: the port does what the C does, accidents included.
 
+**2026-12-07.** The ported-bugs interlude (spec `traces/llm/specs/2026-12-06-ported-bugs-interlude-design.md`)
+fixed, in the C and in the Zig alike, what the entries C1, C3, C4, C6, C8, D4, D5, D7, D11, D13, D14 and D15
+describe, and changed what D3's cases print. Each of those entries has a dated line under its decision with
+the commits; the text above that line is the C as it was until then, and the line numbers in it are of that C.
+
 How to read an entry: the file and line of the C; what happens; the case of the differential programs that
 shows it, with the line it prints on the control (`p6int.out` for `p6int-diff.nqp`, and so on); "run" when
 the case was run, "read" when the behaviour is only read in the C and no program shows it.
@@ -46,6 +51,10 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   unsigned=0`, `compose.rejected.after32.16.stores: unbox_n=3fb999999999999a` (0.1 unrounded: 64 bits
   stored). A later legal compose repairs both (`*.then32.*`).
 - The candidate did not say that the spec goes stale. Decision: kept.
+- 2026-12-07, fixed (ported-bugs interlude, area A; MoarVM `06da51ea0` (C), `0f59bb09c` (Zig)): compose reads
+  `bits` into a 64-bit local, checks it there and stores the width, the signedness and the spec together after
+  every check passed. 65544 is refused with its own value in the message; a compose that throws leaves the
+  type as it was, so the spec cannot go stale. Record: `pb-p6.md`.
 
 ### C2. `integer` without `bits` resets P6int to 64 bits; `float` without `bits` leaves P6num alone: confirmed
 
@@ -67,6 +76,10 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   The serialized REPR data carries the 16-bit value: `int.unsigned256.roundtrip` reads back `prim=10 bits=16
   unsigned=0`, `int.unsigned2.roundtrip` `unsigned=2` (p6-serial.out).
 - Decision: kept.
+- 2026-12-07, fixed (area A; MoarVM `06da51ea0` (C), `0f59bb09c` (Zig)): `unsigned` is stored as 0 or 1
+  (compose: any non-zero value is 1; the deserializer reads any non-zero value as 1), so the REPR data, the
+  spec and `MVMP6int_is_unsigned` agree. `compose.unsigned.256.spec` is now `prim=10 bits=16 unsigned=1`.
+  Record: `pb-p6.md`.
 
 ### C4. P6num's `deserialize_repr_data` accepts the integer widths and says "int size": confirmed
 
@@ -76,6 +89,10 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   likewise `num.failed8`, `num.failed1`. Widths outside the list throw: `num.failed3.roundtrip: DIED
   MVMP6num: Unsupported int size (3bit)`, `num.failed0` (0bit), `num.failed128` (128bit).
 - Decision: kept.
+- 2026-12-07, fixed (area B; MoarVM `d9d291a3b` (C), `3a918559c` (Zig)): P6num's deserializer accepts 32 and
+  64 only, by the function compose uses, and says `MVMP6num: Unsupported num size (%dbit)`. Since area A no
+  compose writes another width; a crafted blob reaches the check (`num.crafted.*` of `p6-serial.nqp`). Record:
+  `pb-p6.md`.
 
 ### C5. The long double code composes to 128 bits and throws: confirmed
 
@@ -95,6 +112,10 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
 - Read, REPR data NULL: no program reaches it. `type_object_for` always allocates the data; a deserializer
   that throws leaves the STable without data, and the objects of that context are never handed out.
 - Decision: kept.
+- 2026-12-07, changed (area A; MoarVM `06da51ea0` (C), `0f59bb09c` (Zig)): the test for a width of 0 is
+  removed from `get_storage_spec` of P6int and P6num, in the C and in the Zig. No path stores a width of 0 any
+  more (compose and the deserializer check before they store; `type_object_for` stores 64). The test for a
+  NULL REPR data stays: a stub STable has none. Record: `pb-p6.md`.
 
 ### C7. `serialize` calls the getter with a NULL root: confirmed (read; run without a visible effect)
 
@@ -115,6 +136,8 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   ... # not rewritten, type failed0` and the same for `unbox_u`, `decont_i`, `decont_u`. `loop.failed0`
   prints the same line with and without the specialiser in both programs.
 - Decision: kept.
+- 2026-12-07, fixed (area A; MoarVM `06da51ea0` (C), `0f59bb09c` (Zig)): no type has a width of 0 any more,
+  and P6num's unbox rewrite tests `bits == 64` alone. Record: `pb-p6.md`.
 
 ### C9. P6str has a reference in its body and no `describe_refs`: confirmed (the table; the effect is read only)
 
@@ -159,6 +182,12 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   `compose.nobits.unsigned.only.spec: prim=10 bits=64 unsigned=1`.
 - P6num and P6str have nothing like it.
 - Decision: kept.
+- 2026-12-07 (areas A and D): the rule stays (a compose without `unsigned` keeps the type's signedness; the
+  owner's ruling of 2026-12-06 makes that "the same result" for a second compose), but a later compose can no
+  longer change the width or the signedness of a composed type: `compose.unsigned.sticky.spec` and
+  `compose.unsigned.cleared.spec` now print the refusal of area D (MoarVM `58f1ce770` (C), `57d6ee2d9` (Zig),
+  on the bytes of `43a7c6fa0` (C), `1bbb6e31e` (Zig)). `compose.second.same.unsigned.omitted` is the accepted
+  case. Record: `pb-p6.md`.
 
 ### D4. What a throw in the middle of compose leaves
 
@@ -175,6 +204,10 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
 - P6num has one key: a throw at P6num.c 98 leaves the type as it was (`compose.badinfo.bits.str.*` in
   p6num.out).
 - Decision: kept.
+- 2026-12-07, fixed (area A; MoarVM `06da51ea0` (C), `0f59bb09c` (Zig)): a compose that throws, at either read
+  or at the check, leaves the type as it was: the width, the signedness and the spec are stored after the last
+  place that can throw. Unit tests "a compose that throws leaves the type as it was" (P6int, P6num); the
+  `*.failed*` and `compose.rejected.*` lines of the differential (pb-expected/A.tsv). Record: `pb-p6.md`.
 
 ### D5. Compose can be repeated, and the boxes that exist are read through the new width
 
@@ -189,6 +222,12 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   `opaque.retyped.narrow`, `.wide` (p6num).
 - Not driven: an attribute type recomposed wider than its slot (a write past the slot).
 - Decision: kept.
+- 2026-12-07, fixed (area D; MoarVM `58f1ce770` (C), `57d6ee2d9` (Zig), on the bytes of `43a7c6fa0` (C),
+  `1bbb6e31e` (Zig)): a compose that would give a type another width or signedness is refused once the type is
+  composed or has been used (an object allocated, a fast box emitted by the specialiser, a slot laid out from
+  it by P6opaque, or the type read from a serialized blob): `MVMP6int: Type %s is already composed with
+  another width or signedness`, `MVMP6num: Type %s is already composed with another width`. A compose to what
+  the type is stays accepted. Not airtight between threads: `cfix-open-bugs.md` OB37. Record: `pb-p6.md`.
 
 ### D6. The C type codes
 
@@ -216,6 +255,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   the writer's spec), and its reader prints `prim=2 bits=16`.
 - P6str has no REPR data: `serialize_repr_data` and `deserialize_repr_data` are NULL (P6str.c 150-151).
 - Decision: kept.
+- 2026-12-07, fixed (areas A and B; MoarVM `06da51ea0` (C), `0f59bb09c` (Zig); MoarVM `d9d291a3b` (C),
+  `3a918559c` (Zig)): compose and the deserializer of each REPR ask one function whether a width is legal
+  (`width_is_supported`; Zig: `isOneOf` over one list), on the 64-bit value. Record: `pb-p6.md`.
 
 ### D8. The spesh hooks: which widths are rewritten
 
@@ -300,6 +342,8 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   (`(-32768bit)`, `(-9bit)`, `(128bit)`).
 - Run: C1, C4, D6, D7.
 - Decision: kept, byte for byte.
+- 2026-12-07, fixed (area A; MoarVM `06da51ea0` (C), `0f59bb09c` (Zig)): both messages of each REPR print the
+  64-bit value that was given or read, with `PRId64`. Record: `pb-p6.md`.
 
 ### D12. Readers of the REPR data outside the three files (read only)
 
@@ -356,6 +400,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   from compose as well as from `deserialize_repr_data`, with any 16-bit value.
 - P6int with an `integer` key that has no `bits` does not do this: it resets the width to 64 first (C2).
 - Decision: kept.
+- 2026-12-07, fixed (area A; MoarVM `06da51ea0` (C), `0f59bb09c` (Zig)): no rejected width is left in the
+  type, and a compose without the key does nothing at all (it made the spec again from the REPR data before).
+  Record: `pb-p6.md`.
 
 ### D14. `deserialize_repr_data` narrows the width to 16 bits before it checks it
 
@@ -367,6 +414,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   edited by hand. Not done.
 - The same narrowing as compose's (C1), at the other entrance.
 - Decision: kept (the port reads into a 16-bit field before the check).
+- 2026-12-07, fixed (area A; MoarVM `06da51ea0` (C), `0f59bb09c` (Zig)): the deserializers read into 64-bit
+  locals and check them before anything is allocated or stored (which also closes OB36, area C).
+  `int.crafted.65544.read` prints `DIED MVMP6int: Unsupported int size (65544bit)`. Record: `pb-p6.md`.
 
 ### D15. P6opaque's spesh hook goes by the spec's width, P6int's functions by the REPR data's
 
@@ -385,6 +435,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   switch on the REPR data's `bits`. Both are covered where the two agree (`opaque.*`, `loop.opaque.*`), and
   for a box, where only the functions matter, also where they disagree (`compose.rejected.*.stores`).
 - Decision: kept.
+- 2026-12-07, fixed (area A; MoarVM `06da51ea0` (C), `0f59bb09c` (Zig)): the spec and the REPR data are stored
+  together or not at all, so P6opaque's spesh hook and P6int's functions cannot go by different widths (OB30;
+  `ob-repro/OB30-attribute-width-spec-against-repr-data.nqp` prints `same`). Record: `pb-p6.md`.
 
 ## 3. The search of spec 5.5
 

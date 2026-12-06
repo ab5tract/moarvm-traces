@@ -1,0 +1,17 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pbt-c3/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pbt-c3/lib MVM_SPESH_DISABLE=1 /tmp/claude-1000/tune-zig-prefix/bin/nqp-m /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-G-vmarray-compose.nqp (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+1a. an array of a never-composed type made with nqp::create, the type then composed with an 8-bit integer type: composed; the array: elems=3 first element read as an object: DIED MVMArray: atpos I8 expected int register [fixed: refused; the array: elems=3 first element read as an object: a] BUG
+1b. a clone of such an array, the type then composed with a 64-bit num type: composed; the clone: elems=1 first element read as an object: DIED MVMArray: atpos expected num register [fixed: refused; the clone: elems=1 first element read as an object: a] BUG
+1c. an array holding an object, the type then composed with str: composed; the array: elems=1 first element read as an object: DIED MVMArray: atpos expected string register [fixed: refused; the array: elems=1 first element read as an object: an object] BUG
+1d. an empty array, the type then composed with an 8-bit integer type; then push of an object: composed; DIED MVMArray: push expected int register [fixed: refused; pushed, elems=1] BUG
+1e. arrays made in a hot loop, the type then composed with a 32-bit unsigned integer type: composed; the last array: elems=1 first element read as an object: DIED MVMArray: atpos U32 expected int register [fixed: refused; the last array: elems=1 first element read as an object: a] BUG
+2a. an array of a never-composed type, the type then composed with an object type: composed; the array: elems=1 first element read as an object: a [fixed: composed; the array: elems=1 first element read as an object: a] as fixed
+2b. a type with no instance composed with an 8-bit integer type, then used: composed; elems=1 first=44 [fixed: composed; elems=1 first=44] as fixed
+3a. an 8-bit integer array type with an array, the type then composed with an object type: refused; the array: elems=1 first=-2; a new array of the type: push_i accepted, first=5 [fixed: refused; the array: elems=1 first=-2; a new array of the type: push_i accepted, first=5] as fixed
+3a. message: MVMArray: Type native_then_object is already composed with another element kind
+3b. a 32-bit num array type with no instance, the type then composed with an object type: refused [fixed: refused] as fixed
+3b. message: MVMArray: Type native_then_object_no_instance is already composed with another element kind
+verdict: BUG in 5 of 9 checks
+----
+exit: 0

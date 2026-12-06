@@ -1,0 +1,541 @@
+compose.bits.32.spec: prim=2 bits=32 unsigned=0
+compose.bits.32.stores: unbox_n=3fb99999a0000000
+compose.bits.64.spec: prim=2 bits=64 unsigned=0
+compose.bits.64.stores: unbox_n=3fb999999999999a
+compose.ctype.m1.compose: composed
+compose.ctype.m1.spec: prim=2 bits=32 unsigned=0
+compose.ctype.m1.stores: unbox_n=3fb99999a0000000
+compose.ctype.m2.compose: composed
+compose.ctype.m2.spec: prim=2 bits=64 unsigned=0
+compose.ctype.m2.stores: unbox_n=3fb999999999999a
+compose.ctype.m3.compose: DIED MVMP6num: Unsupported num size (128bit)
+compose.ctype.m3.spec: prim=2 bits=64 unsigned=0
+compose.ctype.m3.stores: unbox_n=3fb999999999999a
+compose.rejected.0.compose: DIED MVMP6num: Unsupported num size (0bit)
+compose.rejected.0.spec: prim=2 bits=64 unsigned=0
+compose.rejected.0.stores: unbox_n=3fb999999999999a
+compose.rejected.1.compose: DIED MVMP6num: Unsupported num size (1bit)
+compose.rejected.1.spec: prim=2 bits=64 unsigned=0
+compose.rejected.1.stores: unbox_n=3fb999999999999a
+compose.rejected.2.compose: DIED MVMP6num: Unsupported num size (2bit)
+compose.rejected.2.spec: prim=2 bits=64 unsigned=0
+compose.rejected.2.stores: unbox_n=3fb999999999999a
+compose.rejected.4.compose: DIED MVMP6num: Unsupported num size (4bit)
+compose.rejected.4.spec: prim=2 bits=64 unsigned=0
+compose.rejected.4.stores: unbox_n=3fb999999999999a
+compose.rejected.8.compose: DIED MVMP6num: Unsupported num size (8bit)
+compose.rejected.8.spec: prim=2 bits=64 unsigned=0
+compose.rejected.8.stores: unbox_n=3fb999999999999a
+compose.rejected.16.compose: DIED MVMP6num: Unsupported num size (16bit)
+compose.rejected.16.spec: prim=2 bits=64 unsigned=0
+compose.rejected.16.stores: unbox_n=3fb999999999999a
+compose.rejected.31.compose: DIED MVMP6num: Unsupported num size (31bit)
+compose.rejected.31.spec: prim=2 bits=64 unsigned=0
+compose.rejected.31.stores: unbox_n=3fb999999999999a
+compose.rejected.33.compose: DIED MVMP6num: Unsupported num size (33bit)
+compose.rejected.33.spec: prim=2 bits=64 unsigned=0
+compose.rejected.33.stores: unbox_n=3fb999999999999a
+compose.rejected.63.compose: DIED MVMP6num: Unsupported num size (63bit)
+compose.rejected.63.spec: prim=2 bits=64 unsigned=0
+compose.rejected.63.stores: unbox_n=3fb999999999999a
+compose.rejected.65.compose: DIED MVMP6num: Unsupported num size (65bit)
+compose.rejected.65.spec: prim=2 bits=64 unsigned=0
+compose.rejected.65.stores: unbox_n=3fb999999999999a
+compose.rejected.80.compose: DIED MVMP6num: Unsupported num size (80bit)
+compose.rejected.80.spec: prim=2 bits=64 unsigned=0
+compose.rejected.80.stores: unbox_n=3fb999999999999a
+compose.rejected.128.compose: DIED MVMP6num: Unsupported num size (128bit)
+compose.rejected.128.spec: prim=2 bits=64 unsigned=0
+compose.rejected.128.stores: unbox_n=3fb999999999999a
+compose.rejected.m4.compose: DIED MVMP6num: Unsupported num size (-4bit)
+compose.rejected.m4.spec: prim=2 bits=64 unsigned=0
+compose.rejected.m4.stores: unbox_n=3fb999999999999a
+compose.rejected.m100.compose: DIED MVMP6num: Unsupported num size (-100bit)
+compose.rejected.m100.spec: prim=2 bits=64 unsigned=0
+compose.rejected.m100.stores: unbox_n=3fb999999999999a
+compose.rejected.after32.0.compose: DIED MVMP6num: Unsupported num size (0bit)
+compose.rejected.after32.0.spec: prim=2 bits=32 unsigned=0
+compose.rejected.after32.0.stores: unbox_n=3fb99999a0000000
+compose.rejected.after32.0.then32.spec: prim=2 bits=32 unsigned=0
+compose.rejected.after32.0.then32.stores: unbox_n=3fb99999a0000000
+compose.rejected.after32.16.compose: DIED MVMP6num: Unsupported num size (16bit)
+compose.rejected.after32.16.spec: prim=2 bits=32 unsigned=0
+compose.rejected.after32.16.stores: unbox_n=3fb99999a0000000
+compose.rejected.after32.16.then32.spec: prim=2 bits=32 unsigned=0
+compose.rejected.after32.16.then32.stores: unbox_n=3fb99999a0000000
+compose.rejected.after32.128.compose: DIED MVMP6num: Unsupported num size (128bit)
+compose.rejected.after32.128.spec: prim=2 bits=32 unsigned=0
+compose.rejected.after32.128.stores: unbox_n=3fb99999a0000000
+compose.rejected.after32.128.then32.spec: prim=2 bits=32 unsigned=0
+compose.rejected.after32.128.then32.stores: unbox_n=3fb99999a0000000
+compose.rejected.after32.m3.compose: DIED MVMP6num: Unsupported num size (128bit)
+compose.rejected.after32.m3.spec: prim=2 bits=32 unsigned=0
+compose.rejected.after32.m3.stores: unbox_n=3fb99999a0000000
+compose.rejected.after32.m3.then32.spec: prim=2 bits=32 unsigned=0
+compose.rejected.after32.m3.then32.stores: unbox_n=3fb99999a0000000
+compose.narrowed.65568.compose: DIED MVMP6num: Unsupported num size (65568bit)
+compose.narrowed.65568.spec: prim=2 bits=64 unsigned=0
+compose.narrowed.65568.stores: unbox_n=3fb999999999999a
+compose.narrowed.65600.compose: DIED MVMP6num: Unsupported num size (65600bit)
+compose.narrowed.65600.spec: prim=2 bits=64 unsigned=0
+compose.narrowed.65600.stores: unbox_n=3fb999999999999a
+compose.narrowed.65533.compose: DIED MVMP6num: Unsupported num size (65533bit)
+compose.narrowed.65533.spec: prim=2 bits=64 unsigned=0
+compose.narrowed.65533.stores: unbox_n=3fb999999999999a
+compose.narrowed.65534.compose: DIED MVMP6num: Unsupported num size (65534bit)
+compose.narrowed.65534.spec: prim=2 bits=64 unsigned=0
+compose.narrowed.65534.stores: unbox_n=3fb999999999999a
+compose.narrowed.65535.compose: DIED MVMP6num: Unsupported num size (65535bit)
+compose.narrowed.65535.spec: prim=2 bits=64 unsigned=0
+compose.narrowed.65535.stores: unbox_n=3fb999999999999a
+compose.narrowed.65536.compose: DIED MVMP6num: Unsupported num size (65536bit)
+compose.narrowed.65536.spec: prim=2 bits=64 unsigned=0
+compose.narrowed.65536.stores: unbox_n=3fb999999999999a
+compose.narrowed.32768.compose: DIED MVMP6num: Unsupported num size (32768bit)
+compose.narrowed.32768.spec: prim=2 bits=64 unsigned=0
+compose.narrowed.32768.stores: unbox_n=3fb999999999999a
+compose.narrowed.m65504.compose: DIED MVMP6num: Unsupported num size (-65504bit)
+compose.narrowed.m65504.spec: prim=2 bits=64 unsigned=0
+compose.narrowed.m65504.stores: unbox_n=3fb999999999999a
+compose.narrowed.4294967360.compose: DIED MVMP6num: Unsupported num size (4294967360bit)
+compose.narrowed.4294967360.spec: prim=2 bits=64 unsigned=0
+compose.narrowed.4294967360.stores: unbox_n=3fb999999999999a
+compose.narrowed.9223372036854775807.compose: DIED MVMP6num: Unsupported num size (9223372036854775807bit)
+compose.narrowed.9223372036854775807.spec: prim=2 bits=64 unsigned=0
+compose.narrowed.9223372036854775807.stores: unbox_n=3fb999999999999a
+compose.nobits.fresh.spec: prim=2 bits=64 unsigned=0
+compose.nobits.after32.spec: prim=2 bits=32 unsigned=0
+compose.nobits.after32.stores: unbox_n=3fb99999a0000000
+compose.nobits.bits.null.after32.spec: prim=2 bits=32 unsigned=0
+compose.nofloat.empty.fresh.spec: prim=2 bits=64 unsigned=0
+compose.nofloat.empty.after32.spec: prim=2 bits=32 unsigned=0
+compose.nofloat.integer.after32.spec: prim=2 bits=32 unsigned=0
+compose.nofloat.null.after32.spec: prim=2 bits=32 unsigned=0
+compose.nofloat.float.null.after32.spec: prim=2 bits=32 unsigned=0
+compose.nofloat.after0.spec: prim=2 bits=32 unsigned=0 unbox_n=3fb99999a0000000
+compose.nofloat.after16.spec: after the failure prim=2 bits=32 unsigned=0 then prim=2 bits=32 unsigned=0 unbox_n=3fb99999a0000000
+compose.nofloat.after128.spec: after the failure prim=2 bits=32 unsigned=0 then prim=2 bits=32 unsigned=0 unbox_n=3fb99999a0000000
+compose.nobits.after16.spec: prim=2 bits=32 unsigned=0 unbox_n=3fb99999a0000000
+compose.nofloat.float.null.after16.spec: prim=2 bits=32 unsigned=0 unbox_n=3fb99999a0000000
+compose.badinfo.float.int.compose: DIED This representation (P6int) does not support associative access (for type BOOTInt)
+compose.badinfo.float.int.spec: prim=2 bits=32 unsigned=0
+compose.badinfo.float.int.stores: unbox_n=3fb99999a0000000
+compose.badinfo.float.str.compose: DIED This representation (P6str) does not support associative access (for type BOOTStr)
+compose.badinfo.float.str.spec: prim=2 bits=32 unsigned=0
+compose.badinfo.float.str.stores: unbox_n=3fb99999a0000000
+compose.badinfo.float.list.compose: DIED This representation (VMArray) does not support associative access (for type NQPArray)
+compose.badinfo.float.list.spec: prim=2 bits=32 unsigned=0
+compose.badinfo.float.list.stores: unbox_n=3fb99999a0000000
+compose.badinfo.bits.str.compose: DIED This representation (P6str) cannot unbox to a native int (for type BOOTStr)
+compose.badinfo.bits.str.spec: prim=2 bits=32 unsigned=0
+compose.badinfo.bits.str.stores: unbox_n=3fb99999a0000000
+compose.badinfo.bits.num.compose: DIED This representation (P6num) cannot unbox to a native int (for type BOOTNum)
+compose.badinfo.bits.num.spec: prim=2 bits=32 unsigned=0
+compose.badinfo.bits.num.stores: unbox_n=3fb99999a0000000
+compose.badinfo.bits.typeobject.compose: DIED Cannot unbox a type object (BOOTInt) to int.
+compose.badinfo.bits.typeobject.spec: prim=2 bits=32 unsigned=0
+compose.badinfo.bits.typeobject.stores: unbox_n=3fb99999a0000000
+compose.badinfo.hash.int: DIED This representation (P6int) does not support associative access (for type BOOTInt)
+compose.second.32.then.64.then.32: DIED MVMP6num: Type n32 is already composed with another width
+compose.live.64.read.at.32: DIED MVMP6num: Type n64 is already composed with another width
+compose.live.32.read.at.64: DIED MVMP6num: Type n32 is already composed with another width
+spec.n32.type: prim=2 bits=32 unsigned=0
+spec.n32.box: prim=2 bits=32 unsigned=0
+spec.n64.type: prim=2 bits=64 unsigned=0
+spec.n64.box: prim=2 bits=64 unsigned=0
+spec.bootnum.type: prim=2 bits=64 unsigned=0
+spec.bootnum.box: prim=2 bits=64 unsigned=0
+spec.nqpnum.type: prim=2 bits=64 unsigned=0
+spec.nqpnum.box: prim=2 bits=64 unsigned=0
+spec.failed16.type: prim=2 bits=32 unsigned=0
+spec.failed16.box: prim=2 bits=32 unsigned=0
+spec.failed0.type: prim=2 bits=32 unsigned=0
+spec.failed0.box: prim=2 bits=32 unsigned=0
+spec.literal: prim=2 bits=64 unsigned=0
+value.n32.zero: boxed=0000000000000000 unbox_n=0000000000000000 decont_n=0000000000000000
+value.n32.minus.zero: boxed=8000000000000000 unbox_n=8000000000000000 decont_n=8000000000000000
+value.n32.one: boxed=3ff0000000000000 unbox_n=3ff0000000000000 decont_n=3ff0000000000000
+value.n32.minus.one: boxed=bff0000000000000 unbox_n=bff0000000000000 decont_n=bff0000000000000
+value.n32.tenth: boxed=3fb999999999999a unbox_n=3fb99999a0000000 decont_n=3fb99999a0000000
+value.n32.third: boxed=3fd5555555555555 unbox_n=3fd5555560000000 decont_n=3fd5555560000000
+value.n32.pi: boxed=400921fb54442d18 unbox_n=400921fb60000000 decont_n=400921fb60000000
+value.n32.n32max: boxed=47efffffe0000000 unbox_n=47efffffe0000000 decont_n=47efffffe0000000
+value.n32.n32max.rounds.down: boxed=47efffffefffffff unbox_n=47efffffe0000000 decont_n=47efffffe0000000
+value.n32.n32max.rounds.to.inf: boxed=47effffff0000000 unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.n32.n32max.negative.rounds.to.inf: boxed=c7effffff0000000 unbox_n=fff0000000000000 decont_n=fff0000000000000
+value.n32.ten.to.39: boxed=48078287f49c4a1d unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.n32.n32min: boxed=36a0000000000000 unbox_n=36a0000000000000 decont_n=36a0000000000000
+value.n32.n32min.half.rounds.to.zero: boxed=3690000000000000 unbox_n=0000000000000000 decont_n=0000000000000000
+value.n32.n32min.above.half: boxed=3690000000000001 unbox_n=36a0000000000000 decont_n=36a0000000000000
+value.n32.n32min.negative.half: boxed=b690000000000000 unbox_n=8000000000000000 decont_n=8000000000000000
+value.n32.two.to.24.plus.1: boxed=4170000010000000 unbox_n=4170000000000000 decont_n=4170000000000000
+value.n32.two.to.24.plus.3: boxed=4170000030000000 unbox_n=4170000040000000 decont_n=4170000040000000
+value.n32.n64max: boxed=7fefffffffffffff unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.n32.n64min: boxed=0000000000000001 unbox_n=0000000000000000 decont_n=0000000000000000
+value.n32.inf: boxed=7ff0000000000000 unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.n32.minus.inf: boxed=fff0000000000000 unbox_n=fff0000000000000 decont_n=fff0000000000000
+value.n32.nan: boxed=7ff8000000000000 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.n32.nan.negative: boxed=fff8000000000000 unbox_n=fff8000000000000 decont_n=fff8000000000000
+value.n32.nan.payload: boxed=7ff8000000000123 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.n32.nan.payload.high: boxed=7ffabcde00000000 unbox_n=7ffabcde00000000 decont_n=7ffabcde00000000
+value.n32.nan.signalling: boxed=7ff4000000000001 unbox_n=7ffc000000000000 decont_n=7ffc000000000000
+value.n32.nan.signalling.low: boxed=7ff0000000000001 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.n32.nan.signalling.negative: boxed=fff0000020000000 unbox_n=fff8000020000000 decont_n=fff8000020000000
+value.n32.pattern: boxed=0123456789abcdef unbox_n=0000000000000000 decont_n=0000000000000000
+value.n32.typeobject.unbox_n: DIED Cannot unbox a type object (n32) to a num.
+value.n32.typeobject.decont_n: DIED Cannot unbox a type object (n32) to a num.
+value.n64.zero: boxed=0000000000000000 unbox_n=0000000000000000 decont_n=0000000000000000
+value.n64.minus.zero: boxed=8000000000000000 unbox_n=8000000000000000 decont_n=8000000000000000
+value.n64.one: boxed=3ff0000000000000 unbox_n=3ff0000000000000 decont_n=3ff0000000000000
+value.n64.minus.one: boxed=bff0000000000000 unbox_n=bff0000000000000 decont_n=bff0000000000000
+value.n64.tenth: boxed=3fb999999999999a unbox_n=3fb999999999999a decont_n=3fb999999999999a
+value.n64.third: boxed=3fd5555555555555 unbox_n=3fd5555555555555 decont_n=3fd5555555555555
+value.n64.pi: boxed=400921fb54442d18 unbox_n=400921fb54442d18 decont_n=400921fb54442d18
+value.n64.n32max: boxed=47efffffe0000000 unbox_n=47efffffe0000000 decont_n=47efffffe0000000
+value.n64.n32max.rounds.down: boxed=47efffffefffffff unbox_n=47efffffefffffff decont_n=47efffffefffffff
+value.n64.n32max.rounds.to.inf: boxed=47effffff0000000 unbox_n=47effffff0000000 decont_n=47effffff0000000
+value.n64.n32max.negative.rounds.to.inf: boxed=c7effffff0000000 unbox_n=c7effffff0000000 decont_n=c7effffff0000000
+value.n64.ten.to.39: boxed=48078287f49c4a1d unbox_n=48078287f49c4a1d decont_n=48078287f49c4a1d
+value.n64.n32min: boxed=36a0000000000000 unbox_n=36a0000000000000 decont_n=36a0000000000000
+value.n64.n32min.half.rounds.to.zero: boxed=3690000000000000 unbox_n=3690000000000000 decont_n=3690000000000000
+value.n64.n32min.above.half: boxed=3690000000000001 unbox_n=3690000000000001 decont_n=3690000000000001
+value.n64.n32min.negative.half: boxed=b690000000000000 unbox_n=b690000000000000 decont_n=b690000000000000
+value.n64.two.to.24.plus.1: boxed=4170000010000000 unbox_n=4170000010000000 decont_n=4170000010000000
+value.n64.two.to.24.plus.3: boxed=4170000030000000 unbox_n=4170000030000000 decont_n=4170000030000000
+value.n64.n64max: boxed=7fefffffffffffff unbox_n=7fefffffffffffff decont_n=7fefffffffffffff
+value.n64.n64min: boxed=0000000000000001 unbox_n=0000000000000001 decont_n=0000000000000001
+value.n64.inf: boxed=7ff0000000000000 unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.n64.minus.inf: boxed=fff0000000000000 unbox_n=fff0000000000000 decont_n=fff0000000000000
+value.n64.nan: boxed=7ff8000000000000 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.n64.nan.negative: boxed=fff8000000000000 unbox_n=fff8000000000000 decont_n=fff8000000000000
+value.n64.nan.payload: boxed=7ff8000000000123 unbox_n=7ff8000000000123 decont_n=7ff8000000000123
+value.n64.nan.payload.high: boxed=7ffabcde00000000 unbox_n=7ffabcde00000000 decont_n=7ffabcde00000000
+value.n64.nan.signalling: boxed=7ff4000000000001 unbox_n=7ff4000000000001 decont_n=7ff4000000000001
+value.n64.nan.signalling.low: boxed=7ff0000000000001 unbox_n=7ff0000000000001 decont_n=7ff0000000000001
+value.n64.nan.signalling.negative: boxed=fff0000020000000 unbox_n=fff0000020000000 decont_n=fff0000020000000
+value.n64.pattern: boxed=0123456789abcdef unbox_n=0123456789abcdef decont_n=0123456789abcdef
+value.n64.typeobject.unbox_n: DIED Cannot unbox a type object (n64) to a num.
+value.n64.typeobject.decont_n: DIED Cannot unbox a type object (n64) to a num.
+value.bootnum.zero: boxed=0000000000000000 unbox_n=0000000000000000 decont_n=0000000000000000
+value.bootnum.minus.zero: boxed=8000000000000000 unbox_n=8000000000000000 decont_n=8000000000000000
+value.bootnum.one: boxed=3ff0000000000000 unbox_n=3ff0000000000000 decont_n=3ff0000000000000
+value.bootnum.minus.one: boxed=bff0000000000000 unbox_n=bff0000000000000 decont_n=bff0000000000000
+value.bootnum.tenth: boxed=3fb999999999999a unbox_n=3fb999999999999a decont_n=3fb999999999999a
+value.bootnum.third: boxed=3fd5555555555555 unbox_n=3fd5555555555555 decont_n=3fd5555555555555
+value.bootnum.pi: boxed=400921fb54442d18 unbox_n=400921fb54442d18 decont_n=400921fb54442d18
+value.bootnum.n32max: boxed=47efffffe0000000 unbox_n=47efffffe0000000 decont_n=47efffffe0000000
+value.bootnum.n32max.rounds.down: boxed=47efffffefffffff unbox_n=47efffffefffffff decont_n=47efffffefffffff
+value.bootnum.n32max.rounds.to.inf: boxed=47effffff0000000 unbox_n=47effffff0000000 decont_n=47effffff0000000
+value.bootnum.n32max.negative.rounds.to.inf: boxed=c7effffff0000000 unbox_n=c7effffff0000000 decont_n=c7effffff0000000
+value.bootnum.ten.to.39: boxed=48078287f49c4a1d unbox_n=48078287f49c4a1d decont_n=48078287f49c4a1d
+value.bootnum.n32min: boxed=36a0000000000000 unbox_n=36a0000000000000 decont_n=36a0000000000000
+value.bootnum.n32min.half.rounds.to.zero: boxed=3690000000000000 unbox_n=3690000000000000 decont_n=3690000000000000
+value.bootnum.n32min.above.half: boxed=3690000000000001 unbox_n=3690000000000001 decont_n=3690000000000001
+value.bootnum.n32min.negative.half: boxed=b690000000000000 unbox_n=b690000000000000 decont_n=b690000000000000
+value.bootnum.two.to.24.plus.1: boxed=4170000010000000 unbox_n=4170000010000000 decont_n=4170000010000000
+value.bootnum.two.to.24.plus.3: boxed=4170000030000000 unbox_n=4170000030000000 decont_n=4170000030000000
+value.bootnum.n64max: boxed=7fefffffffffffff unbox_n=7fefffffffffffff decont_n=7fefffffffffffff
+value.bootnum.n64min: boxed=0000000000000001 unbox_n=0000000000000001 decont_n=0000000000000001
+value.bootnum.inf: boxed=7ff0000000000000 unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.bootnum.minus.inf: boxed=fff0000000000000 unbox_n=fff0000000000000 decont_n=fff0000000000000
+value.bootnum.nan: boxed=7ff8000000000000 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.bootnum.nan.negative: boxed=fff8000000000000 unbox_n=fff8000000000000 decont_n=fff8000000000000
+value.bootnum.nan.payload: boxed=7ff8000000000123 unbox_n=7ff8000000000123 decont_n=7ff8000000000123
+value.bootnum.nan.payload.high: boxed=7ffabcde00000000 unbox_n=7ffabcde00000000 decont_n=7ffabcde00000000
+value.bootnum.nan.signalling: boxed=7ff4000000000001 unbox_n=7ff4000000000001 decont_n=7ff4000000000001
+value.bootnum.nan.signalling.low: boxed=7ff0000000000001 unbox_n=7ff0000000000001 decont_n=7ff0000000000001
+value.bootnum.nan.signalling.negative: boxed=fff0000020000000 unbox_n=fff0000020000000 decont_n=fff0000020000000
+value.bootnum.pattern: boxed=0123456789abcdef unbox_n=0123456789abcdef decont_n=0123456789abcdef
+value.bootnum.typeobject.unbox_n: DIED Cannot unbox a type object (BOOTNum) to a num.
+value.bootnum.typeobject.decont_n: DIED Cannot unbox a type object (BOOTNum) to a num.
+value.nqpnum.zero: boxed=0000000000000000 unbox_n=0000000000000000 decont_n=0000000000000000
+value.nqpnum.minus.zero: boxed=8000000000000000 unbox_n=8000000000000000 decont_n=8000000000000000
+value.nqpnum.one: boxed=3ff0000000000000 unbox_n=3ff0000000000000 decont_n=3ff0000000000000
+value.nqpnum.minus.one: boxed=bff0000000000000 unbox_n=bff0000000000000 decont_n=bff0000000000000
+value.nqpnum.tenth: boxed=3fb999999999999a unbox_n=3fb999999999999a decont_n=3fb999999999999a
+value.nqpnum.third: boxed=3fd5555555555555 unbox_n=3fd5555555555555 decont_n=3fd5555555555555
+value.nqpnum.pi: boxed=400921fb54442d18 unbox_n=400921fb54442d18 decont_n=400921fb54442d18
+value.nqpnum.n32max: boxed=47efffffe0000000 unbox_n=47efffffe0000000 decont_n=47efffffe0000000
+value.nqpnum.n32max.rounds.down: boxed=47efffffefffffff unbox_n=47efffffefffffff decont_n=47efffffefffffff
+value.nqpnum.n32max.rounds.to.inf: boxed=47effffff0000000 unbox_n=47effffff0000000 decont_n=47effffff0000000
+value.nqpnum.n32max.negative.rounds.to.inf: boxed=c7effffff0000000 unbox_n=c7effffff0000000 decont_n=c7effffff0000000
+value.nqpnum.ten.to.39: boxed=48078287f49c4a1d unbox_n=48078287f49c4a1d decont_n=48078287f49c4a1d
+value.nqpnum.n32min: boxed=36a0000000000000 unbox_n=36a0000000000000 decont_n=36a0000000000000
+value.nqpnum.n32min.half.rounds.to.zero: boxed=3690000000000000 unbox_n=3690000000000000 decont_n=3690000000000000
+value.nqpnum.n32min.above.half: boxed=3690000000000001 unbox_n=3690000000000001 decont_n=3690000000000001
+value.nqpnum.n32min.negative.half: boxed=b690000000000000 unbox_n=b690000000000000 decont_n=b690000000000000
+value.nqpnum.two.to.24.plus.1: boxed=4170000010000000 unbox_n=4170000010000000 decont_n=4170000010000000
+value.nqpnum.two.to.24.plus.3: boxed=4170000030000000 unbox_n=4170000030000000 decont_n=4170000030000000
+value.nqpnum.n64max: boxed=7fefffffffffffff unbox_n=7fefffffffffffff decont_n=7fefffffffffffff
+value.nqpnum.n64min: boxed=0000000000000001 unbox_n=0000000000000001 decont_n=0000000000000001
+value.nqpnum.inf: boxed=7ff0000000000000 unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.nqpnum.minus.inf: boxed=fff0000000000000 unbox_n=fff0000000000000 decont_n=fff0000000000000
+value.nqpnum.nan: boxed=7ff8000000000000 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.nqpnum.nan.negative: boxed=fff8000000000000 unbox_n=fff8000000000000 decont_n=fff8000000000000
+value.nqpnum.nan.payload: boxed=7ff8000000000123 unbox_n=7ff8000000000123 decont_n=7ff8000000000123
+value.nqpnum.nan.payload.high: boxed=7ffabcde00000000 unbox_n=7ffabcde00000000 decont_n=7ffabcde00000000
+value.nqpnum.nan.signalling: boxed=7ff4000000000001 unbox_n=7ff4000000000001 decont_n=7ff4000000000001
+value.nqpnum.nan.signalling.low: boxed=7ff0000000000001 unbox_n=7ff0000000000001 decont_n=7ff0000000000001
+value.nqpnum.nan.signalling.negative: boxed=fff0000020000000 unbox_n=fff0000020000000 decont_n=fff0000020000000
+value.nqpnum.pattern: boxed=0123456789abcdef unbox_n=0123456789abcdef decont_n=0123456789abcdef
+value.nqpnum.typeobject.unbox_n: DIED Cannot unbox a type object (num) to a num.
+value.nqpnum.typeobject.decont_n: DIED Cannot unbox a type object (num) to a num.
+value.failed16.zero: boxed=0000000000000000 unbox_n=0000000000000000 decont_n=0000000000000000
+value.failed16.minus.zero: boxed=8000000000000000 unbox_n=8000000000000000 decont_n=8000000000000000
+value.failed16.one: boxed=3ff0000000000000 unbox_n=3ff0000000000000 decont_n=3ff0000000000000
+value.failed16.minus.one: boxed=bff0000000000000 unbox_n=bff0000000000000 decont_n=bff0000000000000
+value.failed16.tenth: boxed=3fb999999999999a unbox_n=3fb99999a0000000 decont_n=3fb99999a0000000
+value.failed16.third: boxed=3fd5555555555555 unbox_n=3fd5555560000000 decont_n=3fd5555560000000
+value.failed16.pi: boxed=400921fb54442d18 unbox_n=400921fb60000000 decont_n=400921fb60000000
+value.failed16.n32max: boxed=47efffffe0000000 unbox_n=47efffffe0000000 decont_n=47efffffe0000000
+value.failed16.n32max.rounds.down: boxed=47efffffefffffff unbox_n=47efffffe0000000 decont_n=47efffffe0000000
+value.failed16.n32max.rounds.to.inf: boxed=47effffff0000000 unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.failed16.n32max.negative.rounds.to.inf: boxed=c7effffff0000000 unbox_n=fff0000000000000 decont_n=fff0000000000000
+value.failed16.ten.to.39: boxed=48078287f49c4a1d unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.failed16.n32min: boxed=36a0000000000000 unbox_n=36a0000000000000 decont_n=36a0000000000000
+value.failed16.n32min.half.rounds.to.zero: boxed=3690000000000000 unbox_n=0000000000000000 decont_n=0000000000000000
+value.failed16.n32min.above.half: boxed=3690000000000001 unbox_n=36a0000000000000 decont_n=36a0000000000000
+value.failed16.n32min.negative.half: boxed=b690000000000000 unbox_n=8000000000000000 decont_n=8000000000000000
+value.failed16.two.to.24.plus.1: boxed=4170000010000000 unbox_n=4170000000000000 decont_n=4170000000000000
+value.failed16.two.to.24.plus.3: boxed=4170000030000000 unbox_n=4170000040000000 decont_n=4170000040000000
+value.failed16.n64max: boxed=7fefffffffffffff unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.failed16.n64min: boxed=0000000000000001 unbox_n=0000000000000000 decont_n=0000000000000000
+value.failed16.inf: boxed=7ff0000000000000 unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.failed16.minus.inf: boxed=fff0000000000000 unbox_n=fff0000000000000 decont_n=fff0000000000000
+value.failed16.nan: boxed=7ff8000000000000 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.failed16.nan.negative: boxed=fff8000000000000 unbox_n=fff8000000000000 decont_n=fff8000000000000
+value.failed16.nan.payload: boxed=7ff8000000000123 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.failed16.nan.payload.high: boxed=7ffabcde00000000 unbox_n=7ffabcde00000000 decont_n=7ffabcde00000000
+value.failed16.nan.signalling: boxed=7ff4000000000001 unbox_n=7ffc000000000000 decont_n=7ffc000000000000
+value.failed16.nan.signalling.low: boxed=7ff0000000000001 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.failed16.nan.signalling.negative: boxed=fff0000020000000 unbox_n=fff8000020000000 decont_n=fff8000020000000
+value.failed16.pattern: boxed=0123456789abcdef unbox_n=0000000000000000 decont_n=0000000000000000
+value.failed16.typeobject.unbox_n: DIED Cannot unbox a type object (failed16) to a num.
+value.failed16.typeobject.decont_n: DIED Cannot unbox a type object (failed16) to a num.
+value.failed0.zero: boxed=0000000000000000 unbox_n=0000000000000000 decont_n=0000000000000000
+value.failed0.minus.zero: boxed=8000000000000000 unbox_n=8000000000000000 decont_n=8000000000000000
+value.failed0.one: boxed=3ff0000000000000 unbox_n=3ff0000000000000 decont_n=3ff0000000000000
+value.failed0.minus.one: boxed=bff0000000000000 unbox_n=bff0000000000000 decont_n=bff0000000000000
+value.failed0.tenth: boxed=3fb999999999999a unbox_n=3fb99999a0000000 decont_n=3fb99999a0000000
+value.failed0.third: boxed=3fd5555555555555 unbox_n=3fd5555560000000 decont_n=3fd5555560000000
+value.failed0.pi: boxed=400921fb54442d18 unbox_n=400921fb60000000 decont_n=400921fb60000000
+value.failed0.n32max: boxed=47efffffe0000000 unbox_n=47efffffe0000000 decont_n=47efffffe0000000
+value.failed0.n32max.rounds.down: boxed=47efffffefffffff unbox_n=47efffffe0000000 decont_n=47efffffe0000000
+value.failed0.n32max.rounds.to.inf: boxed=47effffff0000000 unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.failed0.n32max.negative.rounds.to.inf: boxed=c7effffff0000000 unbox_n=fff0000000000000 decont_n=fff0000000000000
+value.failed0.ten.to.39: boxed=48078287f49c4a1d unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.failed0.n32min: boxed=36a0000000000000 unbox_n=36a0000000000000 decont_n=36a0000000000000
+value.failed0.n32min.half.rounds.to.zero: boxed=3690000000000000 unbox_n=0000000000000000 decont_n=0000000000000000
+value.failed0.n32min.above.half: boxed=3690000000000001 unbox_n=36a0000000000000 decont_n=36a0000000000000
+value.failed0.n32min.negative.half: boxed=b690000000000000 unbox_n=8000000000000000 decont_n=8000000000000000
+value.failed0.two.to.24.plus.1: boxed=4170000010000000 unbox_n=4170000000000000 decont_n=4170000000000000
+value.failed0.two.to.24.plus.3: boxed=4170000030000000 unbox_n=4170000040000000 decont_n=4170000040000000
+value.failed0.n64max: boxed=7fefffffffffffff unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.failed0.n64min: boxed=0000000000000001 unbox_n=0000000000000000 decont_n=0000000000000000
+value.failed0.inf: boxed=7ff0000000000000 unbox_n=7ff0000000000000 decont_n=7ff0000000000000
+value.failed0.minus.inf: boxed=fff0000000000000 unbox_n=fff0000000000000 decont_n=fff0000000000000
+value.failed0.nan: boxed=7ff8000000000000 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.failed0.nan.negative: boxed=fff8000000000000 unbox_n=fff8000000000000 decont_n=fff8000000000000
+value.failed0.nan.payload: boxed=7ff8000000000123 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.failed0.nan.payload.high: boxed=7ffabcde00000000 unbox_n=7ffabcde00000000 decont_n=7ffabcde00000000
+value.failed0.nan.signalling: boxed=7ff4000000000001 unbox_n=7ffc000000000000 decont_n=7ffc000000000000
+value.failed0.nan.signalling.low: boxed=7ff0000000000001 unbox_n=7ff8000000000000 decont_n=7ff8000000000000
+value.failed0.nan.signalling.negative: boxed=fff0000020000000 unbox_n=fff8000020000000 decont_n=fff8000020000000
+value.failed0.pattern: boxed=0123456789abcdef unbox_n=0000000000000000 decont_n=0000000000000000
+value.failed0.typeobject.unbox_n: DIED Cannot unbox a type object (failed0) to a num.
+value.failed0.typeobject.decont_n: DIED Cannot unbox a type object (failed0) to a num.
+kind.box_i: DIED This representation (P6num) cannot box a native int (for type kind32)
+kind.box_u: DIED This representation (P6num) cannot box an unsigned native int (for type kind32)
+kind.box_s: DIED This representation (P6num) cannot box a native string (for type kind32)
+kind.unbox_i: DIED This representation (P6num) cannot unbox to a native int (for type kind32)
+kind.unbox_u: DIED This representation (P6num) cannot unbox to an unsigned native int (for type kind32)
+kind.unbox_s: DIED This representation (P6num) cannot unbox to a native string (for type kind32)
+kind.decont_i: DIED This representation (P6num) cannot unbox to a native int (for type kind32)
+kind.decont_u: DIED This representation (P6num) cannot unbox to an unsigned native int (for type kind32)
+kind.decont_s: DIED This representation (P6num) cannot unbox to a native string (for type kind32)
+kind.getattr: DIED This representation (P6num) does not support attribute storage (for type kind32)
+kind.atpos: DIED This representation (P6num) does not support positional access (for type kind32)
+kind.atkey: DIED This representation (P6num) does not support associative access (for type kind32)
+kind.elems: DIED This representation (P6num) does not support elems (for type kind32)
+kind.reprname: P6num P6num
+kind.create: unbox_n=0000000000000000 decont_n=0000000000000000
+isnum.box: 1
+isnum.typeobject: 1
+isnum.bootnum.box: 1
+isnum.bootnum.typeobject: 1
+isnum.literal: 1
+isnum.failed0.box: 1
+isnum.intbox: 0
+isnum.intliteral: 0
+isnum.str: 0
+isnum.list: 0
+isnum.null: 0
+isnum.isint.isstr.box: 0 0
+clone.n32: same=0 sametype=1 unbox_n=0000000000000000 decont_n=0000000000000000 original unbox_n=0000000000000000 decont_n=0000000000000000
+clone.n32.typeobject: 1
+clone.n64: same=0 sametype=1 unbox_n=0123456789abcdef decont_n=0123456789abcdef original unbox_n=0123456789abcdef decont_n=0123456789abcdef
+clone.n64.typeobject: 1
+clone.bootnum: same=0 sametype=1 unbox_n=0123456789abcdef decont_n=0123456789abcdef original unbox_n=0123456789abcdef decont_n=0123456789abcdef
+clone.bootnum.typeobject: 1
+clone.nqpnum: same=0 sametype=1 unbox_n=0123456789abcdef decont_n=0123456789abcdef original unbox_n=0123456789abcdef decont_n=0123456789abcdef
+clone.nqpnum.typeobject: 1
+clone.failed16: same=0 sametype=1 unbox_n=0000000000000000 decont_n=0000000000000000 original unbox_n=0000000000000000 decont_n=0000000000000000
+clone.failed16.typeobject: 1
+clone.failed0: same=0 sametype=1 unbox_n=0000000000000000 decont_n=0000000000000000 original unbox_n=0000000000000000 decont_n=0000000000000000
+clone.failed0.typeobject: 1
+opaque.fresh: head=<null> n32=0000000000000000 byte=0 n64=0000000000000000 n32b=0000000000000000 n64b=0000000000000000 tail=<null>
+opaque.others.bound: head=head n32=3ff8000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.zero: head=head n32=0000000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.minus.zero: head=head n32=8000000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.one: head=head n32=3ff0000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.minus.one: head=head n32=bff0000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.tenth: head=head n32=3fb99999a0000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.third: head=head n32=3fd5555560000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.pi: head=head n32=400921fb60000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.n32max: head=head n32=47efffffe0000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.n32max.rounds.down: head=head n32=47efffffe0000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.n32max.rounds.to.inf: head=head n32=7ff0000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.n32max.negative.rounds.to.inf: head=head n32=fff0000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.ten.to.39: head=head n32=7ff0000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.n32min: head=head n32=36a0000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.n32min.half.rounds.to.zero: head=head n32=0000000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.n32min.above.half: head=head n32=36a0000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.n32min.negative.half: head=head n32=8000000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.two.to.24.plus.1: head=head n32=4170000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.two.to.24.plus.3: head=head n32=4170000040000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.n64max: head=head n32=7ff0000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.n64min: head=head n32=0000000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.inf: head=head n32=7ff0000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.minus.inf: head=head n32=fff0000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.nan: head=head n32=7ff8000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.nan.negative: head=head n32=fff8000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.nan.payload: head=head n32=7ff8000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.nan.payload.high: head=head n32=7ffabcde00000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.nan.signalling: head=head n32=7ffc000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.nan.signalling.low: head=head n32=7ff8000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.nan.signalling.negative: head=head n32=fff8000020000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32.pattern: head=head n32=0000000000000000 byte=-86 n64=4004000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.zero: head=head n32=0000000000000000 byte=-86 n64=0000000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.minus.zero: head=head n32=0000000000000000 byte=-86 n64=8000000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.one: head=head n32=0000000000000000 byte=-86 n64=3ff0000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.minus.one: head=head n32=0000000000000000 byte=-86 n64=bff0000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.tenth: head=head n32=0000000000000000 byte=-86 n64=3fb999999999999a n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.third: head=head n32=0000000000000000 byte=-86 n64=3fd5555555555555 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.pi: head=head n32=0000000000000000 byte=-86 n64=400921fb54442d18 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.n32max: head=head n32=0000000000000000 byte=-86 n64=47efffffe0000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.n32max.rounds.down: head=head n32=0000000000000000 byte=-86 n64=47efffffefffffff n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.n32max.rounds.to.inf: head=head n32=0000000000000000 byte=-86 n64=47effffff0000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.n32max.negative.rounds.to.inf: head=head n32=0000000000000000 byte=-86 n64=c7effffff0000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.ten.to.39: head=head n32=0000000000000000 byte=-86 n64=48078287f49c4a1d n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.n32min: head=head n32=0000000000000000 byte=-86 n64=36a0000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.n32min.half.rounds.to.zero: head=head n32=0000000000000000 byte=-86 n64=3690000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.n32min.above.half: head=head n32=0000000000000000 byte=-86 n64=3690000000000001 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.n32min.negative.half: head=head n32=0000000000000000 byte=-86 n64=b690000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.two.to.24.plus.1: head=head n32=0000000000000000 byte=-86 n64=4170000010000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.two.to.24.plus.3: head=head n32=0000000000000000 byte=-86 n64=4170000030000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.n64max: head=head n32=0000000000000000 byte=-86 n64=7fefffffffffffff n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.n64min: head=head n32=0000000000000000 byte=-86 n64=0000000000000001 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.inf: head=head n32=0000000000000000 byte=-86 n64=7ff0000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.minus.inf: head=head n32=0000000000000000 byte=-86 n64=fff0000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.nan: head=head n32=0000000000000000 byte=-86 n64=7ff8000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.nan.negative: head=head n32=0000000000000000 byte=-86 n64=fff8000000000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.nan.payload: head=head n32=0000000000000000 byte=-86 n64=7ff8000000000123 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.nan.payload.high: head=head n32=0000000000000000 byte=-86 n64=7ffabcde00000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.nan.signalling: head=head n32=0000000000000000 byte=-86 n64=7ff4000000000001 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.nan.signalling.low: head=head n32=0000000000000000 byte=-86 n64=7ff0000000000001 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.nan.signalling.negative: head=head n32=0000000000000000 byte=-86 n64=fff0000020000000 n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n64.pattern: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=400c000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.zero: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.minus.zero: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=8000000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.one: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=3ff0000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.minus.one: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=bff0000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.tenth: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=3fb99999a0000000 n64b=4012000000000000 tail=tail
+opaque.n32b.third: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=3fd5555560000000 n64b=4012000000000000 tail=tail
+opaque.n32b.pi: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=400921fb60000000 n64b=4012000000000000 tail=tail
+opaque.n32b.n32max: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=47efffffe0000000 n64b=4012000000000000 tail=tail
+opaque.n32b.n32max.rounds.down: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=47efffffe0000000 n64b=4012000000000000 tail=tail
+opaque.n32b.n32max.rounds.to.inf: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=7ff0000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.n32max.negative.rounds.to.inf: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=fff0000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.ten.to.39: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=7ff0000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.n32min: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=36a0000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.n32min.half.rounds.to.zero: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.n32min.above.half: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=36a0000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.n32min.negative.half: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=8000000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.two.to.24.plus.1: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=4170000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.two.to.24.plus.3: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=4170000040000000 n64b=4012000000000000 tail=tail
+opaque.n32b.n64max: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=7ff0000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.n64min: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.inf: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=7ff0000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.minus.inf: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=fff0000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.nan: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=7ff8000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.nan.negative: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=fff8000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.nan.payload: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=7ff8000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.nan.payload.high: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=7ffabcde00000000 n64b=4012000000000000 tail=tail
+opaque.n32b.nan.signalling: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=7ffc000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.nan.signalling.low: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=7ff8000000000000 n64b=4012000000000000 tail=tail
+opaque.n32b.nan.signalling.negative: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=fff8000020000000 n64b=4012000000000000 tail=tail
+opaque.n32b.pattern: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=4012000000000000 tail=tail
+opaque.n64b.zero: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=0000000000000000 tail=tail
+opaque.n64b.minus.zero: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=8000000000000000 tail=tail
+opaque.n64b.one: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=3ff0000000000000 tail=tail
+opaque.n64b.minus.one: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=bff0000000000000 tail=tail
+opaque.n64b.tenth: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=3fb999999999999a tail=tail
+opaque.n64b.third: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=3fd5555555555555 tail=tail
+opaque.n64b.pi: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=400921fb54442d18 tail=tail
+opaque.n64b.n32max: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=47efffffe0000000 tail=tail
+opaque.n64b.n32max.rounds.down: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=47efffffefffffff tail=tail
+opaque.n64b.n32max.rounds.to.inf: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=47effffff0000000 tail=tail
+opaque.n64b.n32max.negative.rounds.to.inf: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=c7effffff0000000 tail=tail
+opaque.n64b.ten.to.39: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=48078287f49c4a1d tail=tail
+opaque.n64b.n32min: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=36a0000000000000 tail=tail
+opaque.n64b.n32min.half.rounds.to.zero: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=3690000000000000 tail=tail
+opaque.n64b.n32min.above.half: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=3690000000000001 tail=tail
+opaque.n64b.n32min.negative.half: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=b690000000000000 tail=tail
+opaque.n64b.two.to.24.plus.1: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=4170000010000000 tail=tail
+opaque.n64b.two.to.24.plus.3: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=4170000030000000 tail=tail
+opaque.n64b.n64max: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=7fefffffffffffff tail=tail
+opaque.n64b.n64min: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=0000000000000001 tail=tail
+opaque.n64b.inf: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=7ff0000000000000 tail=tail
+opaque.n64b.minus.inf: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=fff0000000000000 tail=tail
+opaque.n64b.nan: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=7ff8000000000000 tail=tail
+opaque.n64b.nan.negative: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=fff8000000000000 tail=tail
+opaque.n64b.nan.payload: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=7ff8000000000123 tail=tail
+opaque.n64b.nan.payload.high: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=7ffabcde00000000 tail=tail
+opaque.n64b.nan.signalling: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=7ff4000000000001 tail=tail
+opaque.n64b.nan.signalling.low: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=7ff0000000000001 tail=tail
+opaque.n64b.nan.signalling.negative: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=fff0000020000000 tail=tail
+opaque.n64b.pattern: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=0123456789abcdef tail=tail
+opaque.clone: head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=0123456789abcdef tail=tail
+opaque.kind.getattr_i: DIED This representation (P6num) cannot unbox to a native int (for type n32)
+opaque.kind.getattr_s: DIED This representation (P6num) cannot unbox to a native string (for type n32)
+opaque.kind.bindattr_i: DIED This representation (P6num) cannot box a native int (for type n32)
+opaque.kind.bindattr_s: DIED This representation (P6num) cannot box a native string (for type n32)
+opaque.kind.getattr: 1 unbox_n=3fb99999a0000000 decont_n=3fb99999a0000000
+opaque.retyped.fresh: before=ffffffffffffffff retyped=0123456789abcdef after=ffffffffffffffff
+opaque.retyped.narrow: DIED MVMP6num: Type n64 is already composed with another width
+opaque.retyped.wide: before=ffffffffffffffff retyped=0123456789abcdef after=ffffffffffffffff
+compose.rejected.after64.0.spec: prim=2 bits=64 unsigned=0
+compose.rejected.after64.0.stores: unbox_n=3fb999999999999a
+compose.rejected.after64.16.spec: prim=2 bits=64 unsigned=0
+compose.rejected.after64.16.stores: unbox_n=3fb999999999999a
+compose.rejected.after64.128.spec: prim=2 bits=64 unsigned=0
+compose.rejected.after64.128.stores: unbox_n=3fb999999999999a
+compose.second.same.32.spec: prim=2 bits=32 unsigned=0
+compose.second.same.32.stores: unbox_n=3fb99999a0000000
+compose.second.same.64.spec: prim=2 bits=64 unsigned=0
+compose.second.same.64.stores: unbox_n=3fb999999999999a
+compose.instance.first.box.32: DIED MVMP6num: Type instantiated is already composed with another width
+compose.instance.first.clone.32: DIED MVMP6num: Type instantiated is already composed with another width
+compose.instance.first.same: composed; prim=2 bits=64 unsigned=0
+loop.n32: low=286919921500160 high=349444641113064 xor=-4559192579706454016
+loop.n64: low=381696599793348 high=345565638912270 xor=-4559192568752293174
+loop.bootnum: low=381696599793348 high=345565638912270 xor=-4559192568752293174
+loop.nqpnum: low=381696599793348 high=345565638912270 xor=-4559192568752293174
+loop.failed16: low=286919921500160 high=349444641113064 xor=-4559192579706454016
+loop.failed0: low=286919921500160 high=349444641113064 xor=-4559192579706454016
+loop.finalized64: low=381696599793348 high=345565638912270 xor=-4559192568752293174
+loop.opaque.n32: low=143459960750080 high=174722320556532 xor=4641475640472633344 then head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=0123456789abcdef tail=tail
+loop.opaque.n64: low=190848299896674 high=172782819456135 xor=4641475642693064262 then head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=0123456789abcdef tail=tail
+loop.opaque.n32b: low=143459960750080 high=174722320556532 xor=4641475640472633344 then head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=0123456789abcdef tail=tail
+loop.opaque.n64b: low=190848299896674 high=172782819456135 xor=4641475642693064262 then head=head n32=0000000000000000 byte=-86 n64=0123456789abcdef n32b=0000000000000000 n64b=0123456789abcdef tail=tail
+done: p6num
