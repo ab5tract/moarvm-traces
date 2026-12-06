@@ -48,7 +48,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB10 | nqp::encode leaks its buffer when the resize throws | strings/ops.c:MVM_string_encode_to_buf_config 1909-1911 | read | leak | nqp, only near the size limit | yes: the same C (port ops.c 1912-1919) |
 | OB11 | first compose of a VMArray type that already has instances changes their kind (PR #2081 refuses only a second compose) | VMArray.c:compose 1320-1333 (port: 1377-1405) | reproduced | type confusion (str: an object read as a string; native: pointers read as integers); memory unsafety for storage-less kinds without #2079/#2080 | nqp (`nqp::newtype` + `nqp::create` before `nqp::composetype`) | yes: vmarray/serial.zig:compose 271-291 |
 | OB12 | #2081's message has a double space for a type without a debug name | port VMArray.c:compose 1397-1399 (not in origin/main) | reproduced | cosmetic | nqp | yes: serial.zig:287 |
-| OB13 | `blocked.nqp --stress` runs segfault in `--full-cleanup`: ~2 % on 2026-11-17, 1 in 600 on 2026-12-04 | unknown; a thread still running while global destruction frees (the wait in MVM_gc_global_destruction gives up after ~2 s, silently) | observed, undiagnosed; the Zig collector is not needed for it (stage C) | crash at exit | moar --full-cleanup, stress prefixes | seen with the Zig collector and with the port's C collector; upstream's 300 clean runs with the same C cannot exclude this rate |
+| OB13 | `blocked.nqp --stress` runs segfault in `--full-cleanup`: ~2 % on 2026-11-17, 1 in 600 on 2026-12-04; reproduced on upstream #2074 built by gcc, no Zig, 3 in 6,752 on 2026-12-06 | unknown; a thread still running while global destruction frees (the wait in MVM_gc_global_destruction gives up after ~2 s, silently) | observed, undiagnosed; the Zig collector is not needed for it (stage C) | crash at exit | moar --full-cleanup, stress prefixes | seen with the Zig collector and with the port's C collector; upstream's 300 clean runs with the same C cannot exclude this rate |
 | OB14 | under `-Doptimize=ReleaseSafe` (and Debug) every VM-booting unit test aborts ("cast causes pointer to be null") | src/zig/gc/allocation.zig:167, `allocateStableExport`: a NULL `how` from bootstrap.c into a non-null parameter | fixed 2026-12-04 on branch zig-safe-build (5c4630829), not merged | build (safety-checked builds unusable) | port build | port only (Zig code) |
 | OB15a | t/04-nativecall/02-simple-args.t 17-18 fail on the port's stack, pass on upstream | the known clang + dyncall failure (rakudo#2124); the test's skip looks for "clang" in `cc`, the port reports `zig cc` | explained 2026-12-04 (control on upstream clang) | test failure | Raku | any clang build with dyncall; shows on the port because the skip misses it |
 | OB15b | the Perl (Configure.pl) build path of the port's change was never exercised | Configure.pl | observed (not run) | build | build | port only |
@@ -735,6 +735,29 @@ with this entry's signature and the main thread in `MVM_gc_collect_free_gen2_unm
 `MVM_gc_global_destruction`. So the Zig collector is not needed for the crash, the rate is now about 1 in
 600 and not 2 %, and upstream's clean 300 runs cannot exclude that rate: "port only" is not established.
 The stage ended by its stop rule; the entry stays open.
+
+Status 2026-12-06 (`ob13-raw/pure-gcc-2026-12-06/`): **reproduced on upstream C with no Zig involved.** The
+tree is `gcx-2074` of `prt-record.md`: upstream PR #2074 (MoarVM 52682bc4e) built by `Configure.pl --cc=gcc
+--debug=3` (gcc 16.2.1) with the stress headers (512 KiB nursery, `MVM_GC_DEBUG 1`); the program is
+`blocked.nqp` with the stress loops, the same file as the port's `cleanup.sh --stress` makes (compared with
+`cmp`); runs are serial, one process at a time, load 0.1 to 0.2.
+
+- Count run, core dumps off: 3,000 runs, 2 SIGSEGV (runs 1226 and 1714), each after `main returning`.
+- Core run, core dumps on, stopping at the first failure: SIGSEGV at run 3,752, after `main returning`.
+- Together 3 in 6,752, about 1 in 2,250. With the 600 clean stress runs of 2026-12-01 on this tree and on
+  #2073's: 3 in 7,352.
+- The core (`core-backtrace.txt`) has this entry's signature: the crashing thread is not the main one, at an
+  unmapped address called from `MVM_interp_run` under `start_thread`; the main thread is in
+  `MVM_gc_collect_free_gen2_unmarked` under `MVM_gc_global_destruction`, called from
+  `MVM_vm_destroy_instance` (at that moment inside `MVM_free`, in mimalloc).
+
+So OB13 is not specific to the port, to Zig as the compiler, or to the Zig collector: it is a defect of
+upstream's global destruction that #2073 and #2074 make rare and do not close. The rates seen (the port's C
+collector 2 in 400, its Zig collector 0 in 400 since 2026-12-04, upstream 3 in 7,352) are too small to be
+told apart; nothing here says the port's rate is higher or lower. `prt-record.md` reports #2074 clean in
+2,100 runs over nine cells; that count stands, and it could not exclude a rate of 1 in 2,000. Not done:
+finding which of the two ways out of the wait in `MVM_gc_global_destruction` the failing runs take
+(stage-c-2026-12-04.md, "Where it points"), and any change to the PR's description.
 
 **Location.** Unknown. Crash during `--full-cleanup` global destruction, in a background thread.
 

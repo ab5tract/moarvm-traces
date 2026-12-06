@@ -1,0 +1,23 @@
+        Signal: 11 (SEGV)
+     Timestamp: Sun 2026-12-06 14:50:22 CET
+                Stack trace of thread 36750:
+                #0  0x00007f5baa93c093 n/a (n/a + 0x0)
+                #1  0x00007f5bac469872 MVM_interp_run (libmoar.so + 0x269872)
+                #2  0x00007f5bac48741c start_thread (libmoar.so + 0x28741c)
+                #3  0x00007f5babe98042 n/a (libc.so.6 + 0x98042)
+                #4  0x00007f5babf2072c n/a (libc.so.6 + 0x12072c)
+                
+                Stack trace of thread 36748:
+                #0  0x00007f5bac5cadd4 mi_page_flags_set (libmoar.so + 0x3cadd4)
+                #1  0x00007f5bac5d59db _mi_theap_page_reclaim (libmoar.so + 0x3d59db)
+                #2  0x00007f5bac5d5b2a mi_abandoned_page_try_reclaim (libmoar.so + 0x3d5b2a)
+                #3  0x00007f5bac5d6a7d mi_free_try_collect_mt (libmoar.so + 0x3d6a7d)
+                #4  0x00007f5bac4e35c4 MVM_free (libmoar.so + 0x2e35c4)
+                #5  0x00007f5bac4b19e3 MVM_gc_collect_free_gen2_unmarked (libmoar.so + 0x2b19e3)
+                #6  0x00007f5bac4abbbf MVM_gc_global_destruction (libmoar.so + 0x2abbbf)
+                #7  0x00007f5bac5e96f1 MVM_vm_destroy_instance (libmoar.so + 0x3e96f1)
+                #8  0x000055900938264f main (moar + 0x164f)
+                #9  0x00007f5babe27781 n/a (libc.so.6 + 0x27781)
+                #10 0x00007f5babe278b9 __libc_start_main (libc.so.6 + 0x278b9)
+                #11 0x0000559009382795 _start (moar + 0x1795)
+                ELF object binary architecture: AMD x86-64

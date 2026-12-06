@@ -1,0 +1,4 @@
+count run: 2026-12-06 14:23:15 to 2026-12-06 14:35:09; load before 0.18 0.12 0.10, after 0.10 0.18 0.16
+core run: 2026-12-06 14:35:42 to 2026-12-06 14:50:23
+libmoar .comment: GCC: (GNU) 16.2.1 20260810
+tree gcx-2074: MoarVM 52682bc4e (upstream PR #2074), stress headers (512 KiB nursery, MVM_GC_DEBUG 1), Configure.pl --cc=gcc --debug=3, built 2026-12-01 (prt-record.md)
