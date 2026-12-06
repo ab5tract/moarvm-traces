@@ -224,3 +224,11 @@ R22 (2026-12-05, controller): scoped opus re-review of the fix wave, the many-la
    together, 3 to 7 percent for a single kind. The benchmark gate stays MISS; the ruling is the user's:
    accept the miss as a property of the two builds of record, change how the bar is taken (across layouts)
    for the next campaign, or ask for more.
+R23 (2026-12-06, USER): put to the user with the Outcome table, the cost record and the bound: (1) the
+   benchmark gate, (2) merge zig-p6-family into zig-hash-engine, (3) push the MoarVM branch and traces.
+   The user's answer, verbatim: "1. accept the miss; 2. merge; 3. push". So: the boxing benchmark's miss
+   on the builds of record is ACCEPTED (the Outcome row reads "MISS, accepted by the user 2026-12-06");
+   zig-p6-family is fast-forwarded into zig-hash-engine; zig-hash-engine, zig-p6-family and traces main
+   are pushed to the fork (plain pushes, HTTPS). Not ruled by the user, the controller's recommendation
+   only: to take a per-kind benchmark bar across layouts or on instruction counts in the next campaign;
+   it goes into that campaign's spec as a proposal. CAMPAIGN CLOSED.

@@ -213,7 +213,9 @@ check (no wrong answer; twelve documentation findings), the review of the record
 wave, and its scoped re-review (approved with minors; one important finding on the layouts record's bound,
 corrected). The reviews are in `p6-final-review.md`, the rulings in `p6-ledger.md`. Code tip of the branch
 after it: MoarVM 90dbf8897, with comments, tests and docs changed since eed2b308b, one `pub` and two named
-constants.)
+constants. **The user's ruling, 2026-12-06: "1. accept the miss; 2. merge; 3. push"** (ledger R23): the
+benchmark's miss is accepted, `zig-p6-family` is merged into `zig-hash-engine` and both repositories are
+pushed.)
 
 | gate | result | pass | record |
 |---|---|---|---|
@@ -228,7 +230,7 @@ constants.)
 | spectest wall / RSS, head/control | wall **0.978** (head 334.06 s, below the control's range 337.93-341.61: outside it on the low side, not above 1 %); RSS **0.996** (792,096 kB, inside 787,724-797,540); 1,365 files and 138,712 tests in each of six runs, no failure, the six per-file lists equal | pass | `p6-spectest.txt` |
 | crc-getter plain, wall / RSS | wall **1.004** (7.24 s inside the control's 7.20-7.31), RSS **1.001** (inside); no re-run needed | pass | `p6-crc-ab.md` |
 | crc-getter `--bad-packages`, wall / RSS | wall **1.007** (7.63 s inside 7.54-7.66), RSS **1.005** (inside); no re-run needed | pass | `p6-crc-ab.md` |
-| boxing benchmark without the specialiser, per kind, head/control against the larger of the control's spread and 2 % | **four kinds above the bar in the run and in the one re-run:** `attr_n32_bind` 1.050 and 1.047 (bar 2.00 %), `attr_n64_bind` 1.024 and 1.045 (2.03 %), `attr_s_bind` 1.100 and 1.106 (5.22 %), `attr_s_read` 1.074 and 1.097 (3.99 %); for each the head's round median is above the control's in 14 rounds of 14. `attr_u64_bind` above in the re-run only (1.013, 1.027; 2.54 %); `attr_i8_bind` below both times (0.958, 0.961: the head faster); 24 kinds within both times | **MISS** | `p6-bench.md` 3; what the miss is: `p6-bench-hunt.md` (ruling R16); the same comparison over eight layouts a side, where the four kinds together read 0.995 (0.958 to 1.031) without the specialiser and 0.990 (0.953 to 1.026) with it: `p6-bench-layouts.md` (ruling R19; with the wider interval computed after the re-review, 0.952 to 1.038 and 0.947 to 1.034). Neither changes this row |
+| boxing benchmark without the specialiser, per kind, head/control against the larger of the control's spread and 2 % | **four kinds above the bar in the run and in the one re-run:** `attr_n32_bind` 1.050 and 1.047 (bar 2.00 %), `attr_n64_bind` 1.024 and 1.045 (2.03 %), `attr_s_bind` 1.100 and 1.106 (5.22 %), `attr_s_read` 1.074 and 1.097 (3.99 %); for each the head's round median is above the control's in 14 rounds of 14. `attr_u64_bind` above in the re-run only (1.013, 1.027; 2.54 %); `attr_i8_bind` below both times (0.958, 0.961: the head faster); 24 kinds within both times | **MISS, accepted by the user 2026-12-06** | `p6-bench.md` 3; what the miss is: `p6-bench-hunt.md` (ruling R16); the same comparison over eight layouts a side, where the four kinds together read 0.995 (0.958 to 1.031) without the specialiser and 0.990 (0.953 to 1.026) with it: `p6-bench-layouts.md` (ruling R19; with the wider interval computed after the re-review, 0.952 to 1.038 and 0.947 to 1.034). Neither changes this row |
 | cleanup, plain | 60 of 60 on control and on head | pass | `p6-cleanup.md` |
 | cleanup, `--stress`, 100 runs a program | control 299 of 300, head 300 of 300; the one failure (`blocked.nqp`, run 86, on the control) has OB13's signature and is counted, not chased | classified | `p6-cleanup.md` |
 
