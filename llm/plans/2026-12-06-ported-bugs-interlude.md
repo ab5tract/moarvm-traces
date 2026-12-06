@@ -4,7 +4,7 @@
 
 **Goal:** Take out of the port, in the C and in the Zig alike, every bug the owner ruled a bug among the behaviours the P6 family and VMArray ports reproduce; show each fix by itself; keep the C-REPR build and the Zig-REPR build identical in behaviour.
 
-**Spec:** `traces/llm/specs/2026-12-06-ported-bugs-interlude-design.md` (areas A to H and the five rulings). Executors read it in full before their task, with `traces/llm/bench/p6-differences.md`, the entries OB11, OB28, OB30 and OB36 of `cfix-open-bugs.md`, and rows 22c and 31b of `va-kind-differences.md`.
+**Spec:** `traces/llm/specs/2026-12-06-ported-bugs-interlude-design.md` (areas A to G, the five rulings, and the section "Amendments after task 1", which overrides the rest where they differ: the flag is a byte of `MVMSTable`, a type read from a file counts as composed and used, area H is dropped, area G is OB11 alone). Executors read it in full before their task, with `traces/llm/bench/p6-differences.md`, the entries OB11, OB28, OB30 and OB36 of `cfix-open-bugs.md`, and rows 22c and 31b of `va-kind-differences.md`.
 
 **Tech stack:** Zig 0.17.1; nqp and rakudo in the checkouts above MoarVM; `tools/bench/repr/diff.sh`; the P6 family's drivers and records in `traces/llm/bench/p6-*` as templates (`p6-prefixes.md` for the build recipe and the runner, `p6-suites.md`, `p6-spectest.txt`, `p6-cleanup.md`).
 
@@ -14,8 +14,8 @@
 - **Models (the owner, 2026-12-06):** implementers Fable, every reviewer Opus.
 - **The owner's rule:** "no detected bug should ever by ported to Zig intentionally." A defect met on the way that is not in the spec's areas is entered in `cfix-open-bugs.md`, is not reproduced in new Zig code, and is reported; it is fixed here only if it lies in the lines an area rewrites. Whether something is a bug or behaviour callers rely on is not the implementer's call when it is unclear: report it.
 - **C first, then Zig.** One C commit per root cause, self-contained, with a message that says what was wrong, what the code does now, and what text or behaviour changes; then the Zig commit. The C files changed are the ones an area names. `src/zig/6model/repr.zig` is not expected to change.
-- **What may change in C headers:** the two REPR data structs of P6int and P6num and VMArray's, for the markers of areas D and G (by the mechanism the controller confirms after Task 1). Every other layout is unchanged. The serialization format is unchanged; a fix that seems to need a format change stops the task.
-- **Outside the REPR files** only what the spec names: `P6opaque.c` for area E, and the specialiser's allocation rewrite for the flag of ruling 1.
+- **What may change in C headers:** `MVMSTable` in `src/6model/6model.h` gains one byte in its tail padding (the "in use" flag; the struct's size does not change, and a comptime assert pins that), and the REPR data structs of P6int and P6num gain the "composed" marker. Every other layout is unchanged. The serialization format is unchanged; a fix that seems to need a format change stops the task.
+- **Outside the REPR files** only what the spec names: `src/6model/6model.h` (the flag), `P6opaque.c` (area E, and setting the flag where a slot is laid out from a type), `src/spesh/args.c` (the flag where the slurpy array's fast allocation is emitted).
 - **Evidence before code.** For each area the reproduction program and the expected-differences list exist (Task 1) before the fix is written. A line of a differential program that changes and is not on a list is a finding, reported, not added to the list silently.
 - **Names:** explicit variable names in snake_case in new and touched code.
 - **Builds:** `rm -f src/gen/config.h src/gen/config.c src/gen/config.o` before every `zig build`; 1-minute load under 2.0 before every build, test run or benchmark round; everything that can grow under `systemd-run --user --scope -q -p MemoryMax=10G <cmd>` (the spectest under 24G); one job at a time; kill by PID only, never `pkill -f`/`pgrep -f`; no foreground `sleep`.
@@ -64,11 +64,11 @@
 
 ### Task 2: P6int and P6num (areas A, B, C, D)
 
-**Files:** `src/6model/reprs/P6int.c`, `P6int.h`, `P6num.c`, `P6num.h`; `src/zig/6model/reprs/p6/int.zig`, `num.zig`, `shared.zig`, `P6int.zig`, `P6num.zig`; the specialiser file the mechanism note names (P6int's and P6num's flag); `src/zig/6model/test/p6int_test.zig`, `p6num_test.zig`, `layout_probe.c`; `tools/bench/repr/p6int-diff.nqp`, `p6num-diff.nqp`, `p6-serial.nqp`, `p6-diff.raku`.
+**Files:** `src/6model/6model.h` (the flag); `src/6model/reprs/P6int.c`, `P6int.h`, `P6num.c`, `P6num.h`; `src/6model/reprs/P6opaque.c` (only the lines that set the flag where a slot is laid out); `src/zig/6model/reprs/p6/int.zig`, `num.zig`, `shared.zig`, `P6int.zig`, `P6num.zig`; `src/zig/6model/test/p6int_test.zig`, `p6num_test.zig`, `repr_ops_test.zig`, `layout_probe.c`; `traces/llm/bench/cfix-open-bugs.md` (the entry for the race); `tools/bench/repr/p6int-diff.nqp`, `p6num-diff.nqp`, `p6-serial.nqp`, `p6-diff.raku`.
 
-- [ ] **Step 0:** the minors of Task 1's review.
+- [ ] **Step 0:** the minors of Task 1's review, and the records brought in line with the amendments: `pb-survey.md` (the native-call rows are CStruct and its kin, not boxes; test code does compare the `allocate` slot; U3's label), `pb-mechanism.md` (a dated note: the flag is in `MVMSTable`), `pb-expected/` (H's list emptied with the reason; `generate.py`'s unlisted assumption; the verdicts of PB-A 6f/6g and PB-H restated).
 - [ ] **Step 1: Tests first.** Unit tests for the fixed behaviour of each area (a throwing compose leaves the type untouched, for each place it can throw; widths outside 16 bits refused with the value in the message; `unsigned` normalised; the deserializer's accepted widths and its order of read, check, allocate; the refusals of area D, including a first compose after an instance made by each path of the survey). Tests that pinned a bug are changed and listed in the record. They fail before the fix.
-- [ ] **Step 2: Area A,** C commit then Zig commit. **Step 3: Area B.** **Step 4: Area C** (may share area A's deserializer commit; say so). **Step 5: Area D** with the marker and the flag as ruled.
+- [ ] **Step 2: Area A,** C commit then Zig commit. **Step 3: Area B.** **Step 4: Area C** (may share area A's deserializer commit; say so). **Step 5: Area D** with the marker and the flag as amended: the flag's commit first (the field, the three setters that concern P6int and P6num: their `allocate`, their emission sites, their `deserialize_repr_data`; and P6opaque's layout), then the refusal. The race is entered in the register.
 - [ ] **Step 6: Differential programs.** Change the cases the lists name; add the new cases; remove nothing else.
 - [ ] **Step 7: Verify** on a scratch pair (`-Dzig-reprs=VMArray` and default): each reproduction prints the fixed behaviour on both; `diff.sh --programs=p6` exits 0; the comparison with `pb0-zz` differs in the listed lines and no others; unit tests in three selections; exports; nqp's suite and Rakudo's `make test` with the verdict lists equal to the base's. Dead arms (area A's last bullet): removed only with the argument written down.
 - [ ] **Step 8: Records and commit.** `pb-p6.md`; `p6-differences.md` gains a dated line per entry (fixed, with the commit); `cfix-open-bugs.md` OB30 and OB36. Report.
@@ -85,17 +85,17 @@
 - [ ] **Step 3: Verify** as Task 2 Step 7, with the sizes of Review Focus 5 printed by a differential case (a class with 1-, 2- and 4-bit attributes beside 8-bit neighbours: the neighbours keep their values; the object's size before and after), and a round trip through a precompiled file.
 - [ ] **Step 4: Records and commit.** `pb-layout.md`; OB28's entry; the `CStruct.c` and `nativecall.c` divisions entered as open for the next campaign. Report.
 
-### Task 4: VMArray (areas G, H)
+### Task 4: VMArray (area G: OB11)
 
-**Files:** `src/6model/reprs/VMArray.c`, `VMArray.h`; `src/zig/6model/reprs/vmarray/serial.zig`, `elements.zig`, `storage.zig`, `VMArray.zig`; the specialiser file of the mechanism note (the array's flag); `src/zig/6model/test/vmarray_*_test.zig`; `tools/bench/repr/vmarray-diff.nqp`, `vmarray-diff.raku`, `vmarray-serial.nqp`.
+**Files:** `src/6model/reprs/VMArray.c`, `VMArray.h`; `src/zig/6model/reprs/vmarray/serial.zig`, `elements.zig`, `storage.zig`, `VMArray.zig`; `src/spesh/args.c` (the array's flag); `src/zig/6model/test/vmarray_*_test.zig`; `tools/bench/repr/vmarray-diff.nqp`, `vmarray-diff.raku`, `vmarray-serial.nqp`.
 
 - [ ] **Step 0:** the minors of Task 3's review.
-- [ ] **Step 1: Tests first** for row 31b, OB11 (a first compose after an instance made by each path), and row 22c (a source that is not a VMArray; each pair of classes throws; pairs within a class copy as before).
-- [ ] **Step 2: Area G,** C then Zig. **Step 3: Area H,** C then Zig. The message of a refused copy names both kinds.
+- [ ] **Step 1: Tests first** for OB11: a first compose after an instance made by each path (the slot, a stub STable's allocation, the REPR's fast allocation, the slurpy array's, a type read from a file); a first compose of an unused type still passes; a compose to an object array passes.
+- [ ] **Step 2: Area G,** C then Zig: the array's `allocate`, its emission site, `src/spesh/args.c`, its `deserialize_repr_data`, then the refusal with the spec's message, after the sub-byte refusal. **Step 3:** rows 22c and 31b get reproductions kept as tests that they stay fixed (the existing PB-G and PB-H cases), nothing else.
 - [ ] **Step 4: Verify** with the control `-Dzig-reprs=false`: reproductions, `diff.sh --programs=vmarray` exit 0 with an empty undefined-lines list, the comparison with `pb0-zz` against the lists, unit tests, exports, both suites.
-- [ ] **Step 5: Records and commit.** `pb-vmarray.md`; `va-kind-differences.md` gets a dated note for rows 22c and 31b; OB11's entry; `docs/zig-build.md`, "Fidelity to the C array". Report.
+- [ ] **Step 5: Records and commit.** `pb-vmarray.md`; `va-kind-differences.md` gets a dated note for rows 22c and 31b (fixed before this branch, with the commits); OB11's entry; `docs/zig-build.md`, "Fidelity to the C array". Report.
 
-**Stop and report:** a refusal met in a build or a suite; a caller of a cross-class copy found in nqp or Rakudo.
+**Stop and report:** a refusal met in a build or a suite.
 
 ### Task 5: Evidence at the tip, records, docs
 

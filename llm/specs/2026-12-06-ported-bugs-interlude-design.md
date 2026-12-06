@@ -1,6 +1,6 @@
 # Fixing the bugs the Zig REPRs reproduce (P6 family and VMArray): design
 
-Date: 2026-12-06. Status: approved by the owner 2026-12-06 with the five decisions ruled (last section). Port branch: `zig-hash-engine` at d5d1e811f.
+Date: 2026-12-06. Status: approved by the owner 2026-12-06 with the five decisions ruled, and amended the same day after task 1 (section "Amendments after task 1", which overrides the text above it where they differ). Port branch: `zig-hash-engine` at d5d1e811f.
 Source of the list and of every ruling: `traces/llm/egm/p6opaque-port/concepts_brief.md`, section "Author's
 decisions after the review (2026-12-06)". Records it rests on: `bench/p6-differences.md` (C1 to C9, D1 to
 D15), `bench/va-kind-differences.md`, `bench/cfix-open-bugs.md`.
@@ -145,7 +145,9 @@ campaign: the same division in `CStruct.c` 353-355 and in `nativecall.c` 874 (D1
 P6str gets a `describe_refs` that reports the string its body holds, so a heap snapshot shows it. The table
 dump the tests pin changes by that one slot.
 
-### Area G. VMArray: compose (OB11, row 31b)
+### Area G. VMArray: compose (OB11)
+
+*Amended after task 1: row 31b was already fixed at the branch's start; only OB11 remains.*
 
 - Row 31b: an element type with no box primitive means an object array. A recompose of a native array with
   such a type is a change of kind and is refused by #2081's rule; today it leaves the array native and
@@ -153,7 +155,10 @@ dump the tests pin changes by that one slot.
 - OB11: a first compose of a type that already has instances, to anything but an object array, is refused.
   The type knows it has been instantiated by decision 1's flag.
 
-### Area H. VMArray: copying elements between arrays (row 22c)
+### Area H. VMArray: copying elements between arrays (row 22c): dropped
+
+*Dropped by the owner after task 1: the bug was already fixed at the branch's start. The text below is
+kept as what the draft said.*
 
 - A source that is not a VMArray no longer dereferences a null: its elements are asked for with the target's
   register kind, so the source's own REPR converts or refuses as it does for any read.
@@ -218,6 +223,56 @@ Put to the owner with the draft; the answers are quoted.
 3. **`unsigned` as 0 or 1 (C3), any non-zero value meaning unsigned: "approved".**
 4. **The width message prints the given value (D11): "approved".**
 5. **One spectest run a side, with repeats only for a file that differs: "approved".**
+
+## Amendments after task 1 (2026-12-06)
+
+Task 1's surveys and their review (`traces/llm/bench/pb-survey.md`, `pb-mechanism.md`) showed three things
+the flag of decision 1 could not see where the draft put it, and two areas that described bugs the branch
+no longer has. Put to the owner; the answers are quoted.
+
+1. **The flag is a byte of `MVMSTable`, not of the REPR data: "put the flag in MVMSTable as mentioned".**
+   It takes one of the six bytes of padding at the struct's end, so the size does not change. It means
+   "this type has been used": set
+   - by the `allocate` of P6int, P6num and VMArray (each gets a function of its own; today the slot is
+     `MVM_gc_allocate_object` itself), which also covers an object allocated while its STable is still a
+     stub read from a precompiled file;
+   - where a fast allocation of the type is emitted: the REPRs' own `spesh` functions, and
+     `src/spesh/args.c` for the slurpy array;
+   - by P6opaque when it lays an attribute slot out from the type (compose and `deserialize_repr_data`),
+     so a class that holds the type inline counts as a use although no object of the type exists;
+   - when the type's REPR data is read from a precompiled file (amendment 2).
+   The byte is tested before it is stored, so a type in use is not written on every allocation. The
+   "composed" marker of area D stays in the REPR data of P6int and P6num; VMArray's is `elem_type` being
+   set, as #2081's rule has it. The files touched outside the REPRs are therefore `src/6model/6model.h`,
+   `src/spesh/args.c` and `src/6model/reprs/P6opaque.c`.
+2. **A type read from a precompiled file counts as composed and as used: "yes".** The file may hold
+   objects of it that the process has not asked for, and the marker is not in the file (the format does
+   not change). What this refuses that passes today: a type written without a compose and composed for the
+   first time in the reader, to something other than what it is. No caller in task 1's run does it.
+3. **Area H is dropped: "drop the area".** At the branch's start a source that is not a VMArray is
+   refused before anything is copied (`MVMArray: Can only splice from a VMArray, got a %s`, from #2079),
+   and every pair of element classes throws except string into object, which stays allowed: a string is
+   an object, nothing is reinterpreted. Decision 2 of the first rulings has nothing left to apply to.
+4. **Area G is OB11 alone ("sounds great"):** row 31b was already fixed.
+5. **The refusals are not airtight between threads: "record in the bug register as a known limit".** A
+   compose can read the byte as clear while another thread allocates the type's first object, and the
+   specialiser can emit a fast box while a compose changes the width. Closing that needs a lock or an
+   atomic state on every allocation. It is entered in `cfix-open-bugs.md` with the windows named, and not
+   closed here.
+
+Settled by the controller, stated to the owner with the questions and not overruled:
+
+- OB11's message is `MVMArray: Type %s already has instances and cannot be composed with another element
+  kind`; the existing refusal of a sub-byte element type runs first.
+- Area D: a second compose that leaves `unsigned` out keeps the type's signedness, so with the same width
+  it is the same result and accepted.
+- Area A: the deserializer reads any non-zero `unsigned` as 1, as compose does by decision 3.
+- Area A's dead arms: `get_storage_spec`'s test for missing REPR data is reached through stub STables and
+  stays; the half for a width of 0 goes once no path can store 0.
+- The unit tests that require the `allocate` slot to be `MVM_gc_allocate_object` itself
+  (`repr_ops_test.zig`, `p6int_test.zig`, `p6num_test.zig`) change on purpose, with the reason in the
+  record: the deserializer's direct allocations of boot types stay right because those types are in use
+  from VM start.
 
 ## Left to the builder
 
