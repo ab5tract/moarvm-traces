@@ -6,6 +6,12 @@ Plan `traces/llm/plans/2026-12-06-ported-bugs-interlude.md`, spec
 reading, except where a run is named; section 2.2 is a run. The mechanism that follows from both is in
 `pb-mechanism.md`.
 
+Corrected 2026-12-06 (Task 2 Step 0, after the review of Task 1): the native-call rows of 1.1 (the lines
+first listed are not boxes), the sentence about the `allocate` slot's pointer in section 1 (test code does
+compare it), and U3's label for `P6opaque.c:1064` (it is `deserialize_stable_size`, not compose). Each
+corrected place says so. The amendments of the spec (section "Amendments after task 1") closed U1, U2 and
+U3 by moving the flag into `MVMSTable`; the text of 1.3 is kept as what Task 1 found.
+
 ## Summary
 
 - **Step 3.** The flag "in `allocate`, plus where the specialiser emits the fast form" covers every
@@ -27,8 +33,11 @@ reading, except where a run is named; section 2.2 is a run. The mechanism that f
 ## 1. Step 3: every way an object of the three REPRs comes to exist
 
 "Slot" is the REPR's `allocate` entry. Today it is `MVM_gc_allocate_object` itself in all three REPRs, C and
-Zig: `P6int.c` (REPR table, "serialization.c relies on this and the next line": a comment, no code compares
-the pointer), `P6num.c`, `VMArray.c`; `src/zig/6model/reprs/p6/int.zig:495`, `p6/num.zig:441`,
+Zig: `P6int.c` (REPR table, "serialization.c relies on this and the next line": a comment; no code of the
+library compares the pointer, but **six unit tests do** and require the slot to be that function:
+`src/zig/6model/test/repr_ops_test.zig` 391-399 (for P6int, P6num and P6str) and 503, `p6int_test.zig` 198,
+`p6num_test.zig` 222; corrected 2026-12-06, the first text said "no code compares the pointer"), `P6num.c`,
+`VMArray.c`; `src/zig/6model/reprs/p6/int.zig:495`, `p6/num.zig:441`,
 `VMArray.zig:77`. A flag set "in `allocate`" therefore needs an own function in each of the six places.
 
 ### 1.1 Through the slot (covered by a flag set in `allocate`)
@@ -43,7 +52,8 @@ the pointer), `P6num.c`, `VMArray.c`; `src/zig/6model/reprs/p6/int.zig:495`, `p6
 | `src/core/args.c:426`, `:443`, `:463`, `:1023`, `:1040`, `:1118`, `:1134` | boxing of native arguments | P6int, P6num |
 | `src/core/args.c:1061`, `:1156` | the slurpy positional array | VMArray |
 | `src/core/frame.c:1577`, `:1589`, `:1601`, `:1613` | boxing of a native return value | P6int, P6num |
-| `src/core/nativecall.c:289`, `:305`, `:320`, `:335`, `:348` | boxing of a native call's result | P6int, P6num |
+| `src/core/nativecall.c:240`, `:244`, `:248` (`MVM_nativecall_make_int`, `_make_uint`, `_make_num`, through `MVM_repr_box_int` and `MVM_repr_box_num`, so through `reprconv.c`'s `MVM_repr_alloc`) | boxing of a native call's result | P6int, P6num |
+| `src/core/nativecall.c:289`, `:305`, `:320`, `:335`, `:348` | the CStruct, CUnion, CPPStruct, CPointer and CArray object a native call returns (each after a test of the type's REPR ID). Corrected 2026-12-06: the first text listed these five lines as the boxing of a native call's result | none of the three |
 | `src/core/intcache.c:20` (`MVM_repr_alloc_init`) | the int cache, from `bootstrap.c:750` (BOOTInt, at VM start) and `hll.c:193` (an HLL's `int_box`) | P6int |
 | `src/6model/reprs/P6opaque.c:274`, `:324` | auto-vivified and cloned attribute values | all three |
 | `src/6model/bootstrap.c:183`, `:187`, `:195`, `:221` | BOOTArray objects at VM start | VMArray |
@@ -85,7 +95,8 @@ it is first asked for. Before that it exists in the file and in no flag.
 
 **U3. Attribute slots.** The spec's area D says "boxes and attribute slots that exist would be read through
 the new width. The type knows it has instances by decision 1's flag." A slot is laid out by P6opaque from
-the type's storage spec (`P6opaque.c` compose 1021 and 1064, `deserialize_repr_data` 1290); no P6int or
+the type's storage spec (`P6opaque.c` compose 1021, `deserialize_stable_size` 1064, `deserialize_repr_data`
+1290; corrected 2026-12-06: the first text called 1064 compose); no P6int or
 P6num object is allocated and the flag never hears of it. For a type that was composed before, the
 "composed" marker refuses the change (the differential's `opaque.retyped.*`). For a type that was **never
 composed**, used as an attribute type and then composed for the first time to another width, nothing does:

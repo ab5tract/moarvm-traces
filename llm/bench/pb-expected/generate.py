@@ -27,7 +27,14 @@
 # (vmarray-diff.raku), serial (vmarray-serial.nqp), devirt, p6str, p6-raku
 # (p6-diff.raku); nor is any line listed for areas B, C, F and G, whose
 # fixed behaviour the programs do not reach today (new-cases.tsv has the
-# cases they should gain).
+# cases they should gain), nor for area H, which is dropped (see below).
+#
+# Brought in line with the spec's "Amendments after task 1" on 2026-12-06
+# (Task 2 Step 0), before any fix: area H's list is empty (the code that
+# wrote its rows is taken out, see the end of this file), and each
+# assumption below says how it was settled. The rows of A, D and E are the
+# ones Task 1 wrote: this change does not touch them (checked by running
+# the file again: A.tsv, D.tsv and E.tsv byte-identical).
 #
 # What the lists assume where the spec leaves a text or an order open:
 #  1. Area D, a second compose that names the type's width and leaves
@@ -35,6 +42,7 @@
 #     taken as "the result is the same" (the signedness the type has is
 #     kept), so accepted; the six lines do not change. If a compose without
 #     `unsigned` means signed, they become the refusal for u64.
+#     SETTLED as assumed (amendments, "Settled by the controller").
 #  2. Area D on top of C2 (kept): `integer` without `bits` means 64 bits, so
 #     on a composed type of another width it is refused
 #     (compose.nobits.after8.*, .after16u.*, .bits.null.spec).
@@ -48,6 +56,9 @@
 #     existing width refusal still comes first (it is part of working out
 #     the kind), so those lines do not change. If OB11's check comes first
 #     all 706 take its text.
+#     SETTLED as assumed: the existing refusal of a sub-byte element type
+#     runs first; OB11's message is "MVMArray: Type %s already has instances
+#     and cannot be composed with another element kind".
 #  5. Area H, a source that is not a VMArray: the spec's definition (the
 #     source is asked for its elements) is applied, so a hash with an
 #     element is refused by VMHash's own positional-access message, before
@@ -55,15 +66,33 @@
 #     with "MVMArray: Can only splice from a VMArray, got a VMHash"; if that
 #     refusal is kept instead, the twelve cfix.*.splice.fromhash.full lines
 #     do not change.
+#     VOID: area H is dropped, the refusal of the start builds is kept, the
+#     twelve lines do not change. The rows this assumption wrote rested on
+#     one more assumption that this list did not state (found by the review
+#     of Task 1): the text after " / " in each line, the dump of the target
+#     array, was copied from the old line, that is, the new refusal was
+#     assumed to come before the target is changed for every one of the
+#     twelve kinds, and VMHash's message was assumed to name the boot type
+#     ("for type BOOTHash"). It was said only in the rule column of the
+#     rows.
 #  6. Area H, string into object: decision 2 is applied as written (every
 #     pair across classes throws); the start builds allow this one pair on
 #     purpose ("a string is an object"). The text is the one the other pairs
 #     have today.
+#     VOID: area H is dropped; string into object stays allowed
+#     (cfix.cross.obj.from.str does not change).
 #  7. Area A, the message for a C type code whose width is refused (P6num's
 #     long double, code -3): "prints the value that was given" is taken to
 #     mean the width the code maps to, as today ("(128bit)"), not the code
 #     ("(-3bit)"): compose.ctype.m3.compose and
 #     compose.rejected.after32.m3.compose of p6num do not change.
+#     Not ruled on; Task 2 keeps it (the message prints the width a C type
+#     code stands for, and the value given when it is no code).
+#  8. (Added 2026-12-06.) Area A, the deserializer and `unsigned`: no line of
+#     the unchanged programs depends on it (after area A no compose writes
+#     an `unsigned` other than 0 or 1); the new cases
+#     int.crafted.unsigned.<2|256>.read do. SETTLED: the deserializer reads
+#     any non-zero `unsigned` as 1, as compose does by decision 3.
 import os, sys
 
 diff_dir, out_dir = sys.argv[1], sys.argv[2]
@@ -279,16 +308,13 @@ for case, reference_case in (('num.failed16', 'num.n32'), ('num.failed8', 'num.n
     same_as(case, reference_case, FAILED_LEAVES + ', so the type written is the one composed before')
 
 # --------------------------------------------------------------- diff-nqp
-array = lines_of('diff-nqp')
-change('H', 'diff-nqp', array, 'cfix.cross.obj.from.str',
-       'DIED MVMArray: Cannot splice from an array of strings into an array of objects' + array['cfix.cross.obj.from.i64'][array['cfix.cross.obj.from.i64'].index(' / '):],
-       'H (decision 2): a copy across classes (string into object) throws; the text is today\'s for the other pairs')
-for case in sorted(array):
-    if case.startswith('cfix.') and case.endswith('.splice.fromhash.full'):
-        old = array[case]
-        dump = old[old.index(' / '):]
-        change('H', 'diff-nqp', array, case, 'DIED This representation (VMHash) does not support positional access (for type BOOTHash)' + dump,
-               'H: a source that is not a VMArray is asked for its elements, so its own REPR refuses as it does for any read (assumed: before the target is changed)')
+# Area H is dropped (the owner, 2026-12-06, spec "Amendments after task 1",
+# 3): at the branch's start a source that is not a VMArray is refused before
+# anything is copied and every pair of element classes throws except string
+# into object, which stays allowed. No line of diff-nqp changes for it, so
+# H.tsv has its header and no row. Until 2026-12-06 this part wrote thirteen
+# rows (cfix.cross.obj.from.str and the twelve
+# cfix.<kind>.splice.fromhash.full lines) from assumptions 5 and 6.
 
 header = 'program\tcase\told\tnew\trule\n'
 os.makedirs(out_dir, exist_ok=True)

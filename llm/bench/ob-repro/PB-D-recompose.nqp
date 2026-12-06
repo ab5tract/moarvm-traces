@@ -5,13 +5,20 @@
 # than a composed type has throws
 #     MVMP6int: Type <name> is already composed with another width or signedness
 #     MVMP6num: Type <name> is already composed with another width
-# and so does a first compose of a type that already has instances (decision
-# 1's flag); a compose that changes nothing is accepted.
+# and so does a first compose of a type that has been used (decision 1's
+# flag, a byte of the STable since the spec's amendments of 2026-12-06: an
+# object of the type was allocated, a class laid an attribute slot out from
+# it, or it was read from a serialized blob); a compose that changes nothing
+# is accepted.
 #
 # Each check prints what the build does and, in brackets, what the fix
 # defines. Last line: "verdict: BUG in N of M checks" or "verdict: fixed (M
-# checks)". The lines marked "open" are not counted: they show a case the
-# flag as proposed does not cover (pb-survey.md, pb-mechanism.md).
+# checks)". Checks 6 and 7 were added on 2026-12-06 (Task 2 Step 0), before
+# any fix: 6 was the line "open" of the first version, which the amendments
+# settled (P6opaque marks the type it lays a slot out from); 7 is the
+# amendments' second point (a type read from a file counts as composed and
+# as used). The fast allocations specialised code makes are in
+# PB-D-fast-emission.nqp (they need the specialiser).
 #
 # Run: nqp-m PB-D-recompose.nqp   (any spesh setting)
 
@@ -154,15 +161,57 @@ check('5d. a box of a never-composed P6int type, the type then composed to what 
     outcome({ compose_integer($instantiated_same, nqp::hash('bits', 64)) }) ~ '; the box reads ' ~ int_read($instantiated_same_box),
     'composed; the box reads unbox_i=81985529216486895');
 
-# ---- Open: an attribute slot of a type that was never composed and has no
-# instance. No object of the P6int type is ever allocated for it, so a flag
-# set by the type's `allocate` does not see the slot.
+# ---- 6. An attribute slot of a type that was never composed and has no
+# instance. No object of the P6int type is ever allocated for it; P6opaque
+# marks the type as used when it lays the slot out.
 my $flat_first := new_int_type('flat_first');
 my $flat_class := class_of(nqp::list(nqp::hash('name', '$!value', 'type', $flat_first)));
 my $flat_object := nqp::create($flat_class);
 nqp::bindattr_i($flat_object, $flat_class, '$!value', $pattern);
-say('open. an attribute of a never-composed P6int type holding the pattern, the type then composed to 8 bits: '
-    ~ outcome({ compose_integer($flat_first, nqp::hash('bits', 8)) }) ~ '; the attribute reads ' ~ nqp::getattr_i($flat_object, $flat_class, '$!value')
-    ~ ' [refused, and the attribute reads 81985529216486895, only if the mechanism counts a type whose storage spec a class has used as instantiated]');
+check('6a. an attribute of a never-composed P6int type holding the pattern, the type then composed to 8 bits',
+    outcome({ compose_integer($flat_first, nqp::hash('bits', 8)) }) ~ '; the attribute reads ' ~ nqp::getattr_i($flat_object, $flat_class, '$!value'),
+    int_refusal('flat_first') ~ '; the attribute reads 81985529216486895');
+my $flat_unused := new_int_type('flat_unused');
+my $flat_unused_class := class_of(nqp::list(nqp::hash('name', '$!value', 'type', $flat_unused)));
+check('6b. a class with an attribute of a never-composed P6int type and no object of the class, the type then composed to 16 bits',
+    outcome({ compose_integer($flat_unused, nqp::hash('bits', 16)) }) ~ '; ' ~ spec_of($flat_unused),
+    int_refusal('flat_unused') ~ '; prim=1 bits=64 unsigned=0');
+my $flat_num := new_num_type('flat_num');
+my $flat_num_class := class_of(nqp::list(nqp::hash('name', '$!value', 'type', $flat_num)));
+check('6c. a class with an attribute of a never-composed P6num type, the type then composed to 32 bits',
+    outcome({ compose_float($flat_num, nqp::hash('bits', 32)) }) ~ '; ' ~ spec_of($flat_num),
+    num_refusal('flat_num') ~ '; prim=2 bits=64 unsigned=0');
+my $flat_same := new_int_type('flat_same');
+my $flat_same_class := class_of(nqp::list(nqp::hash('name', '$!value', 'type', $flat_same)));
+check('6d. a class with an attribute of a never-composed P6int type, the type then composed to what it is',
+    outcome({ compose_integer($flat_same, nqp::hash('bits', 64, 'unsigned', 0)) }) ~ '; ' ~ spec_of($flat_same),
+    'composed; prim=1 bits=64 unsigned=0');
+
+# ---- 7. A type read from a serialized blob counts as composed and as used:
+# the blob may hold objects of it that this process has not asked for, and
+# the writer's compose is not in the blob. The writer's type here was never
+# composed and has no instance.
+sub read_back(str $handle, $type) {
+    my @string_heap := nqp::list_s();
+    my $context := nqp::createsc($handle ~ '_IN');
+    nqp::scsetobj($context, 0, $type);
+    nqp::setobjsc($type, $context);
+    my str $blob := nqp::serialize($context, @string_heap);
+    my $read_context := nqp::createsc($handle ~ '_OUT');
+    nqp::deserialize($blob, $read_context, @string_heap, nqp::list(), nqp::null());
+    nqp::scgetobj($read_context, 0)
+}
+my $read_int := read_back('PB_D_READ_INT', new_int_type('read_int'));
+check('7a. a never-composed P6int type read from a blob, then composed to 8 bits',
+    outcome({ compose_integer($read_int, nqp::hash('bits', 8)) }) ~ '; ' ~ spec_of($read_int),
+    int_refusal('read_int') ~ '; prim=1 bits=64 unsigned=0');
+my $read_num := read_back('PB_D_READ_NUM', new_num_type('read_num'));
+check('7b. a never-composed P6num type read from a blob, then composed to 32 bits',
+    outcome({ compose_float($read_num, nqp::hash('bits', 32)) }) ~ '; ' ~ spec_of($read_num),
+    num_refusal('read_num') ~ '; prim=2 bits=64 unsigned=0');
+my $read_same := read_back('PB_D_READ_SAME', new_int_type('read_same'));
+check('7c. a never-composed P6int type read from a blob, then composed to what it is',
+    outcome({ compose_integer($read_same, nqp::hash('bits', 64)) }) ~ '; ' ~ spec_of($read_same),
+    'composed; prim=1 bits=64 unsigned=0');
 
 say($bugs ?? "verdict: BUG in $bugs of $checks checks" !! "verdict: fixed ($checks checks)");

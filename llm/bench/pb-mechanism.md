@@ -4,6 +4,20 @@ A proposal for the controller's ruling, no code. It rests on `pb-survey.md` (the
 composes of a run through the nqp build, nqp's tests, the Rakudo build, Rakudo's tests and a spectest).
 Line numbers are of MoarVM `ba905bb5a`.
 
+**Note of 2026-12-06 (Task 2 Step 0): where this proposal is overruled.** The owner ruled after Task 1
+(spec, "Amendments after task 1"): **the flag is a byte of `MVMSTable`**, alternative Q of section 3, not
+a field of the REPR data as 1.1 and 1.2 propose. It means "this type has been used" and is set by the
+`allocate` of P6int, P6num and VMArray (with no test for REPR data: the byte is in the STable, so a stub
+has it), where a fast allocation of the type is emitted, by P6opaque where it lays an attribute slot out
+from the type (U3, way (b)), and when the type's REPR data is read from a precompiled file. It is tested
+before it is stored. The "composed" marker stays in the REPR data of P6int and P6num as 1.1 has it; a type
+read from a precompiled file counts as composed and as used (1.3, confirmed). Section 4's questions are
+settled: 1 by the above; 2: the message is `MVMArray: Type %s already has instances and cannot be composed
+with another element kind`, after the refusal of a sub-byte element type; 3: a second compose that leaves
+`unsigned` out keeps the type's signedness and is the same result; 4: area H is dropped; 5: the
+deserializer reads any non-zero `unsigned` as 1. The refusals are not airtight between threads; that is
+entered in `cfix-open-bugs.md` as a known limit. What follows is the proposal as Task 1 wrote it.
+
 ## 1. The proposal
 
 ### 1.1 Fields

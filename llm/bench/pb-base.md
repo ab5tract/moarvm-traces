@@ -137,6 +137,32 @@ settings (the older OB30 probe prints its known difference between the settings)
 | H | `PB-H-vmarray-copy.nqp` (11 checks) | BUG in 3 of 11: a hash and a one-dimensional MultiDimArray as the source (refused with `Can only splice from a VMArray, got a ...`, where the spec's definition asks the source for its elements) and string into object (spliced). **No null is dereferenced, and the five other cross-class pairs already throw** |
 | E, A | the first probes `OB28-subbyte-attribute.nqp`, `OB30-attribute-width-spec-against-repr-data.nqp` | as in their register entries |
 
+### 3.1 Restated on 2026-12-06 (Task 2 Step 0, after the spec's amendments)
+
+The table above is Task 1's and is kept. What the amendments change in its reading:
+
+- **PB-A, checks 6f and 6g** (`unsigned` 2 and 256 in crafted REPR data) took their "fixed" text from
+  decision 3 applied to the deserializer, which the spec said of compose only. That is settled now: the
+  deserializer reads any non-zero `unsigned` as 1. The two checks stand as written, and PB-A's verdict
+  (BUG in 20 of 24) with them.
+- **PB-D** had a line "open" outside its count (an attribute of a never-composed type). The amendments
+  settle it: P6opaque marks a type as used when it lays a slot out from it, and a type read from a file
+  counts as composed and as used. The line became check 6a, with 6b to 6d beside it, and checks 7a to 7c
+  (a type read from a blob) were added; `PB-D-fast-emission.nqp` is new (the mark at the specialiser's
+  emission sites: a box in a branch never taken, so that nothing but the emission uses the type). Run
+  again on the three start builds on 2026-12-06 (23:37, load 0.29 to 0.85), before any fix:
+  **PB-D: BUG in 16 of 22** (the 11 of before, 6a to 6c, 7a and 7b; six controls), both settings, the three
+  builds alike; **PB-D-fast-emission: BUG in 3 of 3 with the specialiser** (the first compose is accepted
+  although specialised code holds a fast box of the type) and "fixed (3 checks)" without it (three
+  controls: nothing has used the type). The other programs' outputs of this run are byte-identical to
+  Task 1's (`git diff` of `pb-out/` shows the PB-D files, `load.log` and `verdicts.tsv` only).
+- **PB-H** (BUG in 3 of 11) measured the start builds against the draft's definition of area H, which the
+  owner dropped: the refusal of a source that is not a VMArray and the copy of a string array into an
+  object array are the ruled behaviour. So PB-H shows **no bug** by the amended spec; its three marks are
+  the draft's. The program's expectations are Task 4's to bring in line (the plan keeps its cases as tests
+  that the behaviour stays).
+- **PB-G**: row 31b's two checks were already "as fixed"; area G is OB11 alone (the five BUG marks).
+
 ## 4. What rests on what
 
 Everything in this file is a run. The comparison "identical" is `diff.sh`'s own verdict (exit 0), not a

@@ -16,7 +16,13 @@ run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarV
 5b. an object of a never-composed P6int type made with nqp::create, the type then composed unsigned: composed; prim=10 bits=64 unsigned=1 [fixed: DIED MVMP6int: Type created_first is already composed with another width or signedness; prim=1 bits=64 unsigned=0] BUG
 5c. a clone of a box of a never-composed P6num type, the type then composed to 32 bits: composed; the clone reads unbox_n=bb33333340000000 [fixed: DIED MVMP6num: Type cloned_first is already composed with another width; the clone reads unbox_n=3fb999999999999a] BUG
 5d. a box of a never-composed P6int type, the type then composed to what it is (64 bits, signed): composed; the box reads unbox_i=81985529216486895 [fixed: composed; the box reads unbox_i=81985529216486895] as fixed
-open. an attribute of a never-composed P6int type holding the pattern, the type then composed to 8 bits: composed; the attribute reads -17 [refused, and the attribute reads 81985529216486895, only if the mechanism counts a type whose storage spec a class has used as instantiated]
-verdict: BUG in 11 of 15 checks
+6a. an attribute of a never-composed P6int type holding the pattern, the type then composed to 8 bits: composed; the attribute reads -17 [fixed: DIED MVMP6int: Type flat_first is already composed with another width or signedness; the attribute reads 81985529216486895] BUG
+6b. a class with an attribute of a never-composed P6int type and no object of the class, the type then composed to 16 bits: composed; prim=1 bits=16 unsigned=0 [fixed: DIED MVMP6int: Type flat_unused is already composed with another width or signedness; prim=1 bits=64 unsigned=0] BUG
+6c. a class with an attribute of a never-composed P6num type, the type then composed to 32 bits: composed; prim=2 bits=32 unsigned=0 [fixed: DIED MVMP6num: Type flat_num is already composed with another width; prim=2 bits=64 unsigned=0] BUG
+6d. a class with an attribute of a never-composed P6int type, the type then composed to what it is: composed; prim=1 bits=64 unsigned=0 [fixed: composed; prim=1 bits=64 unsigned=0] as fixed
+7a. a never-composed P6int type read from a blob, then composed to 8 bits: composed; prim=1 bits=8 unsigned=0 [fixed: DIED MVMP6int: Type read_int is already composed with another width or signedness; prim=1 bits=64 unsigned=0] BUG
+7b. a never-composed P6num type read from a blob, then composed to 32 bits: composed; prim=2 bits=32 unsigned=0 [fixed: DIED MVMP6num: Type read_num is already composed with another width; prim=2 bits=64 unsigned=0] BUG
+7c. a never-composed P6int type read from a blob, then composed to what it is: composed; prim=1 bits=64 unsigned=0 [fixed: composed; prim=1 bits=64 unsigned=0] as fixed
+verdict: BUG in 16 of 22 checks
 ----
 exit: 0
