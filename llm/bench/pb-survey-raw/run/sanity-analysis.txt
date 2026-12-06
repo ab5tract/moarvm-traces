@@ -1,0 +1,88 @@
+# analyse-compose-log.py on the log of PB-G-vmarray-compose.nqp, PB-D-recompose.nqp and PB-H-vmarray-copy.nqp run on pbt-in (2026-12-06): the check that the instrumentation sees what it is meant to see
+== SCRATCH/sanity.tsv: 146 lines, 65 composes
+-- P6int: composes 28, first 20, first, of a type nothing had touched 16, second or later 7, without the key 1
+         10  bits=64 unsigned=0 -> bits=8 unsigned=0
+          3  bits=64 unsigned=0 -> bits=16 unsigned=1
+          3  bits=64 unsigned=0 -> bits=64 unsigned=0
+          1  bits=64 unsigned=0 -> bits=32 unsigned=1
+          1  bits=64 unsigned=0 -> bits=8 unsigned=1
+          1  bits=8 unsigned=0 -> bits=32 unsigned=0
+          1  bits=64 unsigned=0 -> bits=16 unsigned=0
+          1  bits=16 unsigned=0 -> bits=16 unsigned=1
+          1  bits=16 unsigned=1 -> bits=32 unsigned=1
+          1  bits=8 unsigned=0 -> bits=64 unsigned=0
+          1  bits=16 unsigned=1 -> bits=16 unsigned=1
+          1  bits=64 unsigned=0 -> bits=32 unsigned=0
+   second, changing: 6
+          6  at traces/llm/bench/ob-repro/PB-D-recompose.nqp:59  (<ephemeral file>:compose_integer)
+             second_width (bits=8 unsigned=0 -> bits=32 unsigned=0, flags 1)
+             second_sign (bits=16 unsigned=0 -> bits=16 unsigned=1, flags 1)
+             sticky (bits=16 unsigned=1 -> bits=32 unsigned=1, flags 1)
+             frames: at traces/llm/bench/ob-repro/PB-D-recompose.nqp:59  (<ephemeral file>:compose_integer) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:68  (<ephemeral file>:) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:28  (<ephemeral file>:outcome) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:67  (<ephemeral file>:<mainline>) <- from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   second, same result: 1
+          1  at traces/llm/bench/ob-repro/PB-D-recompose.nqp:59  (<ephemeral file>:compose_integer)
+             same_again (bits=16 unsigned=1 -> bits=16 unsigned=1, flags 1)
+   first after instance, changing: 2
+          2  at traces/llm/bench/ob-repro/PB-D-recompose.nqp:59  (<ephemeral file>:compose_integer)
+             boxed_first (bits=64 unsigned=0 -> bits=8 unsigned=0, flags 2)
+             created_first (bits=64 unsigned=0 -> bits=64 unsigned=1, flags 2)
+             frames: at traces/llm/bench/ob-repro/PB-D-recompose.nqp:59  (<ephemeral file>:compose_integer) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:139  (<ephemeral file>:) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:28  (<ephemeral file>:outcome) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:138  (<ephemeral file>:<mainline>) <- from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   first after instance, same result: 1
+          1  at traces/llm/bench/ob-repro/PB-D-recompose.nqp:59  (<ephemeral file>:compose_integer)
+             instantiated_same (bits=64 unsigned=0 -> bits=64 unsigned=0, flags 2)
+   first after flatten, changing: 1
+          1  at traces/llm/bench/ob-repro/PB-D-recompose.nqp:59  (<ephemeral file>:compose_integer)
+             flat_first (bits=64 unsigned=0 -> bits=8 unsigned=0, flags 72)
+             frames: at traces/llm/bench/ob-repro/PB-D-recompose.nqp:59  (<ephemeral file>:compose_integer) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:165  (<ephemeral file>:) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:28  (<ephemeral file>:outcome) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:164  (<ephemeral file>:<mainline>) <- from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+-- P6num: composes 10, first 7, first, of a type nothing had touched 6, second or later 3
+          6  bits=64 -> bits=32
+          3  bits=64 -> bits=64
+          1  bits=32 -> bits=32
+   second, changing: 2
+          2  at traces/llm/bench/ob-repro/PB-D-recompose.nqp:60  (<ephemeral file>:compose_float)
+             second_num (bits=64 -> bits=32, flags 1)
+             live_num (bits=64 -> bits=32, flags 3)
+             frames: at traces/llm/bench/ob-repro/PB-D-recompose.nqp:60  (<ephemeral file>:compose_float) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:88  (<ephemeral file>:) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:28  (<ephemeral file>:outcome) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:87  (<ephemeral file>:<mainline>) <- from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   second, same result: 1
+          1  at traces/llm/bench/ob-repro/PB-D-recompose.nqp:60  (<ephemeral file>:compose_float)
+             same_num (bits=32 -> bits=32, flags 1)
+   first after instance, changing: 1
+          1  at traces/llm/bench/ob-repro/PB-D-recompose.nqp:60  (<ephemeral file>:compose_float)
+             cloned_first (bits=64 -> bits=32, flags 2)
+             frames: at traces/llm/bench/ob-repro/PB-D-recompose.nqp:60  (<ephemeral file>:compose_float) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:149  (<ephemeral file>:) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:28  (<ephemeral file>:outcome) <- from traces/llm/bench/ob-repro/PB-D-recompose.nqp:148  (<ephemeral file>:<mainline>) <- from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+-- VMArray: composes 27, first 25, first, of a type nothing had touched 19, threw (no end) 2
+          5  slot_type=0 elem_size=8 -> slot_type=5 elem_size=1
+          4  slot_type=0 elem_size=8 -> slot_type=6 elem_size=8
+          4  slot_type=0 elem_size=8 -> slot_type=1 elem_size=8
+          4  slot_type=0 elem_size=8 -> slot_type=11 elem_size=1
+          3  slot_type=0 elem_size=8 -> slot_type=2 elem_size=8
+          2  slot_type=0 elem_size=8 -> slot_type=7 elem_size=4
+          1  slot_type=0 elem_size=8 -> slot_type=9 elem_size=4
+          1  slot_type=0 elem_size=8 -> slot_type=0 elem_size=8
+          1  slot_type=0 elem_size=8 -> slot_type=10 elem_size=2
+   first after instance, changing: 5
+          5  at traces/llm/bench/ob-repro/PB-G-vmarray-compose.nqp:42  (<ephemeral file>:compose_array)
+             created_first (slot_type=0 elem_size=8 elem_type=null -> slot_type=5 elem_size=1 elem_type=set, flags 2)
+             cloned_first (slot_type=0 elem_size=8 elem_type=null -> slot_type=6 elem_size=8 elem_type=set, flags 2)
+             string_first (slot_type=0 elem_size=8 elem_type=null -> slot_type=1 elem_size=8 elem_type=set, flags 2)
+             frames: at traces/llm/bench/ob-repro/PB-G-vmarray-compose.nqp:42  (<ephemeral file>:compose_array) <- from traces/llm/bench/ob-repro/PB-G-vmarray-compose.nqp:67  (<ephemeral file>:<mainline>) <- from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval) <- from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles) <- from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   first after instance, same result: 1
+          1  at traces/llm/bench/ob-repro/PB-G-vmarray-compose.nqp:42  (<ephemeral file>:compose_array)
+             object_first (slot_type=0 elem_size=8 elem_type=null -> slot_type=0 elem_size=8 elem_type=set, flags 2)
+   threw: 2
+          2  at traces/llm/bench/ob-repro/PB-G-vmarray-compose.nqp:42  (<ephemeral file>:compose_array)
+             native_then_object (slot_type=5 elem_size=1 elem_type=set -> None, flags 3)
+             native_then_object_no_instance (slot_type=7 elem_size=4 elem_type=set -> None, flags 1)
+             frames: at traces/llm/bench/ob-repro/PB-G-vmarray-compose.nqp:42  (<ephemeral file>:compose_array) <- from traces/llm/bench/ob-repro/PB-G-vmarray-compose.nqp:125  (<ephemeral file>:<mainline>) <- from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval) <- from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles) <- from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+-- allocate-stub: 9 lines
+          3  VMArray <anon>  at NQP::src/vm/moar/QAST/QASTOperationsMAST.nqp:3349  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QAST.moarvm:<mainline>)
+          3  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:ws)
+          3  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:integer)
+-- flatten-stub: 6 lines
+          3  P6int <anon> deserialize_stable_size 
+          3  P6int <anon> deserialize_repr_data 
+-- splice-non-vmarray: 2 lines
+          1  VMArray BOOTIntArray VMHash at traces/llm/bench/ob-repro/PB-H-vmarray-copy.nqp:73  (<ephemeral file>:)
+          1  VMArray BOOTIntArray MultiDimArray at traces/llm/bench/ob-repro/PB-H-vmarray-copy.nqp:83  (<ephemeral file>:)
+-- splice-str-to-obj: 1 lines
+          1  VMArray NQPArray frames at traces/llm/bench/ob-repro/PB-H-vmarray-copy.nqp:90  (<ephemeral file>:)

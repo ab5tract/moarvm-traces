@@ -1,0 +1,7 @@
+# ast-native.raku on pbt-in with MVM_PB_COMPOSE_LOG (2026-12-06): output, then the composes of myint8 (event, flags before, key, state)
+AST: 44
+Str: 44
+compose-begin	8	key	bits=64 unsigned=0
+compose-end	8	key	bits=8 unsigned=0
+compose-begin	0	key	bits=64 unsigned=0
+compose-end	0	key	bits=8 unsigned=0

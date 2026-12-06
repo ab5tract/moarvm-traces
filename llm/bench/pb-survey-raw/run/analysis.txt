@@ -1,0 +1,175 @@
+== WORK/log/nqp-build.tsv: 458 lines, 146 composes
+-- P6int: composes 18, first 18, first, of a type nothing had touched 18
+          4  bits=64 unsigned=0 -> bits=64 unsigned=1
+          2  bits=64 unsigned=0 -> bits=64 unsigned=0
+          2  bits=64 unsigned=0 -> bits=32 unsigned=0
+          2  bits=64 unsigned=0 -> bits=16 unsigned=0
+          2  bits=64 unsigned=0 -> bits=8 unsigned=0
+          2  bits=64 unsigned=0 -> bits=32 unsigned=1
+          2  bits=64 unsigned=0 -> bits=16 unsigned=1
+          2  bits=64 unsigned=0 -> bits=8 unsigned=1
+-- P6num: composes 4, first 4, first, of a type nothing had touched 4
+          2  bits=64 -> bits=64
+          2  bits=64 -> bits=32
+-- VMArray: composes 124, first 122, first, of a type nothing had touched 122, without the key 2
+         45  slot_type=0 elem_size=8 -> slot_type=11 elem_size=1
+         27  slot_type=0 elem_size=8 -> slot_type=6 elem_size=8
+         25  slot_type=0 elem_size=8 -> slot_type=2 elem_size=8
+         25  slot_type=0 elem_size=8 -> slot_type=1 elem_size=8
+-- allocate-stub: 84 lines
+         13  VMArray <anon>  at NQP::src/vm/moar/QAST/QASTOperationsMAST.nqp:3328  (src/vm/moar/stage0/QAST.moarvm:<mainline>)
+         13  VMArray <anon>  at NQP::src/vm/moar/QAST/QASTOperationsMAST.nqp:3349  (gen/moar/stage1/QAST.moarvm:<mainline>)
+         11  VMArray <anon>  at <unknown>:1  (src/vm/moar/stage0/nqp.moarvm:ws)
+         11  VMArray <anon>  at <unknown>:1  (gen/moar/stage1/nqp.moarvm:ws)
+          7  VMArray <anon>  at <unknown>:1  (src/vm/moar/stage0/NQPHLL.moarvm:postfixish)
+          7  VMArray <anon>  at <unknown>:1  (gen/moar/stage1/NQPHLL.moarvm:postfixish)
+          4  VMArray <anon>  at <unknown>:1  (src/vm/moar/stage0/NQPP6QRegex.moarvm:ws)
+          4  VMArray <anon>  at <unknown>:1  (gen/moar/stage1/NQPP6QRegex.moarvm:ws)
+          2  VMArray <anon>  at <unknown>:1  (src/vm/moar/stage0/NQPHLL.moarvm:quote_atom)
+          2  VMArray <anon>  at <unknown>:1  (src/vm/moar/stage0/NQPHLL.moarvm:integer)
+          2  VMArray <anon>  at <unknown>:1  (gen/moar/stage1/NQPHLL.moarvm:quote_atom)
+          2  VMArray <anon>  at <unknown>:1  (gen/moar/stage1/NQPHLL.moarvm:integer)
+          2  VMArray <anon>  at NQP::src/vm/moar/QAST/QASTOperationsMAST.nqp:3349  (gen/moar/stage2/QAST.moarvm:<mainline>)
+          1  VMArray <anon>  at NQP::src/vm/moar/QAST/QASTOperationsMAST.nqp:3349  (WORK/nqp/QAST.moarvm:<mainline>)
+          1  VMArray <anon>  at <unknown>:1  (nqp.moarvm:ws)
+-- flatten-stub: 82 lines
+         41  P6int <anon> deserialize_stable_size 
+         41  P6int <anon> deserialize_repr_data 
+== WORK/log/nqp-test.tsv: 2076 lines, 646 composes
+-- P6int: composes 8, without the key 8
+-- P6num: composes 5, without the key 5
+-- VMArray: composes 633, first 632, first, of a type nothing had touched 632, without the key 1
+        167  slot_type=0 elem_size=8 -> slot_type=11 elem_size=1
+        152  slot_type=0 elem_size=8 -> slot_type=2 elem_size=8
+        152  slot_type=0 elem_size=8 -> slot_type=6 elem_size=8
+        152  slot_type=0 elem_size=8 -> slot_type=1 elem_size=8
+          6  slot_type=0 elem_size=8 -> slot_type=9 elem_size=4
+          2  slot_type=0 elem_size=8 -> slot_type=5 elem_size=1
+          1  slot_type=0 elem_size=8 -> slot_type=10 elem_size=2
+-- allocate-stub: 480 lines
+        152  VMArray <anon>  at NQP::src/vm/moar/QAST/QASTOperationsMAST.nqp:3349  (WORK/nqp/QAST.moarvm:<mainline>)
+        152  VMArray <anon>  at <unknown>:1  (nqp.moarvm:ws)
+        131  VMArray <anon>  at <unknown>:1  (WORK/nqp/NQPHLL.moarvm:integer)
+         22  VMArray <anon>  at <unknown>:1  (WORK/nqp/NQPP6QRegex.moarvm:ws)
+         17  VMArray <anon>  at <unknown>:1  (WORK/nqp/NQPHLL.moarvm:quote_atom)
+          3  VMArray <anon>  at <unknown>:1  (WORK/nqp/NQPHLL.moarvm:postfixish)
+          1  VMArray <anon>  at <unknown>:1  (WORK/nqp/QAST.moarvm:)
+          1  VMArray <anon>  at NQP::src/QRegex/P5Regex/Grammar.nqp:191  (WORK/nqp/NQPP5QRegex.moarvm:ws)
+          1  VMArray <anon>  at t/serialization/01-basic.t:599  (<ephemeral file>:)
+-- flatten-stub: 304 lines
+        152  P6int <anon> deserialize_stable_size 
+        152  P6int <anon> deserialize_repr_data 
+== WORK/log/rakudo-build.tsv: 907 lines, 295 composes
+-- P6int: composes 11, first 11, first, of a type nothing had touched 11
+          2  bits=64 unsigned=0 -> bits=64 unsigned=0
+          2  bits=64 unsigned=0 -> bits=64 unsigned=1
+          2  bits=64 unsigned=0 -> bits=8 unsigned=1
+          1  bits=64 unsigned=0 -> bits=8 unsigned=0
+          1  bits=64 unsigned=0 -> bits=16 unsigned=0
+          1  bits=64 unsigned=0 -> bits=32 unsigned=0
+          1  bits=64 unsigned=0 -> bits=16 unsigned=1
+          1  bits=64 unsigned=0 -> bits=32 unsigned=1
+-- P6num: composes 2, first 2, first, of a type nothing had touched 2
+          1  bits=64 -> bits=32
+          1  bits=64 -> bits=64
+-- VMArray: composes 282, first 280, first, of a type nothing had touched 280, without the key 2
+         68  slot_type=0 elem_size=8 -> slot_type=11 elem_size=1
+         67  slot_type=0 elem_size=8 -> slot_type=2 elem_size=8
+         67  slot_type=0 elem_size=8 -> slot_type=6 elem_size=8
+         67  slot_type=0 elem_size=8 -> slot_type=1 elem_size=8
+          7  slot_type=0 elem_size=8 -> slot_type=9 elem_size=4
+          2  slot_type=0 elem_size=8 -> slot_type=10 elem_size=2
+          1  slot_type=0 elem_size=8 -> slot_type=8 elem_size=8
+          1  slot_type=0 elem_size=8 -> slot_type=3 elem_size=4
+-- allocate-stub: 177 lines
+         66  VMArray <anon>  at NQP::src/vm/moar/QAST/QASTOperationsMAST.nqp:3349  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QAST.moarvm:<mainline>)
+         38  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:ws)
+         21  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPP6QRegex.moarvm:ws)
+         14  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:postfixish)
+         14  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:statement)
+         13  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:quote_atom)
+          3  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/Raku/Grammar.moarvm:mark-whitespace)
+          2  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QAST.moarvm:)
+          2  VMArray <anon>  at src/Raku/ast/simple-declaration.rakumod:1847  (WORK/rakudo/blib/Raku/BOOTSTRAP/v6c.moarvm:)
+          2  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/CORE.c.setting.moarvm:<dependencies+deserialize>)
+          2  VMArray <anon>  at SETTING::src/core.c/native_array.rakumod:7  (WORK/rakudo/blib/CORE.c.setting.moarvm:)
+-- flatten-stub: 140 lines
+         70  P6int <anon> deserialize_stable_size 
+         70  P6int <anon> deserialize_repr_data 
+== WORK/log/rakudo-test.tsv: 28889 lines, 6509 composes
+-- P6int: composes 32, first 31, first, of a type nothing had touched 29, threw (no end) 1
+         12  bits=64 unsigned=0 -> bits=64 unsigned=0
+          9  bits=64 unsigned=0 -> bits=64 unsigned=1
+          3  bits=64 unsigned=0 -> bits=8 unsigned=0
+          2  bits=64 unsigned=0 -> bits=1 unsigned=1
+          1  bits=64 unsigned=0 -> bits=1 unsigned=0
+          1  bits=64 unsigned=0 -> bits=2 unsigned=0
+          1  bits=64 unsigned=0 -> bits=4 unsigned=0
+          1  bits=64 unsigned=0 -> bits=2 unsigned=1
+          1  bits=64 unsigned=0 -> bits=4 unsigned=1
+   first after spec query, same result: 2
+          2  at src/Raku/Metamodel/NativeHOW.nqp:52  (WORK/rakudo/blib/Raku/Metamodel.moarvm:compose)
+             myint (bits=64 unsigned=0 -> bits=64 unsigned=0, flags 8)
+   threw: 1
+          1  at src/Raku/Metamodel/NativeHOW.nqp:52  (WORK/rakudo/blib/Raku/Metamodel.moarvm:compose)
+             DocumentedNative (bits=64 unsigned=0 -> None, flags 0)
+             frames: at src/Raku/Metamodel/NativeHOW.nqp:52  (WORK/rakudo/blib/Raku/Metamodel.moarvm:compose) <- from src/Raku/ast/package.rakumod:638  (WORK/rakudo/blib/Raku/BOOTSTRAP/v6c.moarvm:IMPL-COMPOSE-TYPE) <- from src/Raku/ast/package.rakumod:622  (WORK/rakudo/blib/Raku/BOOTSTRAP/v6c.moarvm:PRODUCE-META-OBJECT) <- from src/Raku/ast/meta.rakumod:22  (WORK/rakudo/blib/Raku/BOOTSTRAP/v6c.moarvm:meta-object) <- from src/Raku/ast/package.rakumod:698  (WORK/rakudo/blib/Raku/BOOTSTRAP/v6c.moarvm:IMPL-COMPOSE)
+-- P6num: no compose
+-- VMArray: composes 6477, first 6453, first, of a type nothing had touched 6453, without the key 24
+       2164  slot_type=0 elem_size=8 -> slot_type=11 elem_size=1
+       1431  slot_type=0 elem_size=8 -> slot_type=2 elem_size=8
+       1428  slot_type=0 elem_size=8 -> slot_type=6 elem_size=8
+       1428  slot_type=0 elem_size=8 -> slot_type=1 elem_size=8
+          2  slot_type=0 elem_size=8 -> slot_type=5 elem_size=1
+-- allocate-stub: 7322 lines
+       1425  VMArray <anon>  at NQP::src/vm/moar/QAST/QASTOperationsMAST.nqp:3349  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QAST.moarvm:<mainline>)
+       1425  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/CORE.c.setting.moarvm:<dependencies+deserialize>)
+       1425  VMArray <anon>  at SETTING::src/core.c/native_array.rakumod:7  (WORK/rakudo/blib/CORE.c.setting.moarvm:)
+       1425  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/Raku/Grammar.moarvm:mark-whitespace)
+        643  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/Raku/BOOTSTRAP/v6c.moarvm:)
+        442  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/Raku/Compiler.moarvm:)
+        241  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPP6QRegex.moarvm:ws)
+         90  VMArray <anon>  at src/Raku/ast/simple-declaration.rakumod:1847  (WORK/rakudo/blib/Raku/BOOTSTRAP/v6c.moarvm:)
+         79  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:statement)
+         57  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/CORE.c.setting.moarvm:)
+         29  VMArray <anon>  at <unknown>:1  (WORK/rakudo/lib/.precomp/E6E442062C7FD2F2056529E8FDCBD1DE1EEB9680/72/72E55ACC62273BE7134C3E0B15A0D48B3281B888:)
+         12  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:hexint)
+          9  VMArray <anon>  at SETTING::src/core.e/Formatter/Grammar.rakumod:8  (WORK/rakudo/blib/CORE.e.setting.moarvm:statement)
+          4  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:integer)
+          4  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:)
+-- flatten-stub: 8550 lines
+       4275  P6int <anon> deserialize_stable_size 
+       4275  P6int <anon> deserialize_repr_data 
+== WORK/log/spectest.tsv: 53732 lines, 12233 composes
+-- P6int: no compose
+-- P6num: no compose
+-- VMArray: composes 12233, first 12203, first, of a type nothing had touched 12203, without the key 30
+       4311  slot_type=0 elem_size=8 -> slot_type=11 elem_size=1
+       2624  slot_type=0 elem_size=8 -> slot_type=2 elem_size=8
+       2622  slot_type=0 elem_size=8 -> slot_type=6 elem_size=8
+       2618  slot_type=0 elem_size=8 -> slot_type=1 elem_size=8
+          6  slot_type=0 elem_size=8 -> slot_type=8 elem_size=8
+          6  slot_type=0 elem_size=8 -> slot_type=5 elem_size=1
+          5  slot_type=0 elem_size=8 -> slot_type=7 elem_size=4
+          5  slot_type=0 elem_size=8 -> slot_type=4 elem_size=2
+          4  slot_type=0 elem_size=8 -> slot_type=10 elem_size=2
+          2  slot_type=0 elem_size=8 -> slot_type=9 elem_size=4
+-- allocate-stub: 13594 lines
+       2618  VMArray <anon>  at NQP::src/vm/moar/QAST/QASTOperationsMAST.nqp:3349  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/QAST.moarvm:<mainline>)
+       2609  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/CORE.c.setting.moarvm:<dependencies+deserialize>)
+       2609  VMArray <anon>  at SETTING::src/core.c/native_array.rakumod:7  (WORK/rakudo/blib/CORE.c.setting.moarvm:)
+       2609  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/Raku/Grammar.moarvm:mark-whitespace)
+       1499  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/Raku/BOOTSTRAP/v6c.moarvm:)
+        832  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/Raku/Compiler.moarvm:)
+        372  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPP6QRegex.moarvm:ws)
+        179  VMArray <anon>  at <unknown>:1  (WORK/rakudo/blib/CORE.c.setting.moarvm:)
+         56  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:hexint)
+         54  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:statement)
+         39  VMArray <anon>  at src/Raku/ast/simple-declaration.rakumod:1847  (WORK/rakudo/blib/Raku/BOOTSTRAP/v6c.moarvm:)
+         28  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:charspec)
+         20  VMArray <anon>  at <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:integer)
+         16  VMArray <anon>  at <unknown>:1  (WORK/rakudo/t/spec/packages/Test-Helpers/.precomp/E6E442062C7FD2F2056529E8FDCBD1DE1EEB9680/87/87B62DC5C4BA3E008AC8D9056ED24F6285BE735C:)
+         14  VMArray <anon>  at SETTING::src/core.c/Dateish.rakumod:23  (WORK/rakudo/blib/CORE.c.setting.moarvm:DAYS-IN-MONTH)
+-- flatten-stub: 15672 lines
+       7836  P6int <anon> deserialize_stable_size 
+       7836  P6int <anon> deserialize_repr_data 

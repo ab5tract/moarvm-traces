@@ -1,0 +1,30 @@
+# boot-flags.nqp on the scratch build pbt-in (2026-12-06): event, REPR, type, flags before, key, state
+# flags: 1 composed, 2 allocated through the slot, 4 fast form emitted, 8 spec asked, 16 REPR data read from a file, 32 allocated by serialization.c, 64 used by a P6opaque layout
+compose-begin	VMArray	BOOTIntArray	0	key	slot_type=0 elem_size=8 elem_type=null
+compose-end	VMArray	BOOTIntArray	0	key	slot_type=2 elem_size=8 elem_type=set
+compose-begin	VMArray	BOOTNumArray	0	key	slot_type=0 elem_size=8 elem_type=null
+compose-end	VMArray	BOOTNumArray	0	key	slot_type=6 elem_size=8 elem_type=set
+compose-begin	VMArray	BOOTStrArray	0	key	slot_type=0 elem_size=8 elem_type=null
+compose-end	VMArray	BOOTStrArray	0	key	slot_type=1 elem_size=8 elem_type=set
+compose-begin	VMArray	NQPBuf	0	key	slot_type=0 elem_size=8 elem_type=null
+compose-end	VMArray	NQPBuf	0	key	slot_type=11 elem_size=1 elem_type=set
+compose-begin	P6int		0	key	bits=64 unsigned=0
+compose-end	P6int		0	key	bits=64 unsigned=0
+compose-begin	P6int	BOOTInt	46	key	bits=64 unsigned=0
+compose-end	P6int	BOOTInt	46	key	bits=64 unsigned=0
+compose-begin	P6num	BOOTNum	8	key	bits=64
+compose-end	P6num	BOOTNum	8	key	bits=64
+compose-begin	VMArray	BOOTArray	34	key	slot_type=0 elem_size=8 elem_type=null
+compose-end	VMArray	BOOTArray	34	key	slot_type=0 elem_size=8 elem_type=set
+compose-begin	VMArray	BOOTIntArray	39	key	slot_type=2 elem_size=8 elem_type=set
+compose-end	VMArray	BOOTIntArray	39	key	slot_type=2 elem_size=8 elem_type=set
+compose-begin	VMArray	BOOTNumArray	1	key	slot_type=6 elem_size=8 elem_type=set
+compose-end	VMArray	BOOTNumArray	1	key	slot_type=6 elem_size=8 elem_type=set
+compose-begin	VMArray	BOOTStrArray	35	key	slot_type=1 elem_size=8 elem_type=set
+compose-end	VMArray	BOOTStrArray	35	key	slot_type=1 elem_size=8 elem_type=set
+compose-begin	VMArray	NQPArray	22	key	slot_type=0 elem_size=8 elem_type=null
+compose-end	VMArray	NQPArray	22	key	slot_type=0 elem_size=8 elem_type=set
+compose-begin	P6int	int	88	key	bits=64 unsigned=0
+compose-end	P6int	int	88	key	bits=64 unsigned=0
+compose-begin	P6num	num	88	key	bits=64
+compose-end	P6num	num	88	key	bits=64

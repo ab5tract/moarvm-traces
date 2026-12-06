@@ -1,0 +1,416 @@
+diff --git a/src/6model/6model.h b/src/6model/6model.h
+index f581b1cd2..27a3d346e 100644
+--- a/src/6model/6model.h
++++ b/src/6model/6model.h
+@@ -358,6 +358,9 @@ struct MVMSTable {
+     /* If this STable represents a type that can be the target of a
+      * change_type - that is to say, it's been mixed in to. */
+     MVMuint8 is_mixin_type;
++
++    /* PB survey (scratch instrumentation). */
++    MVMuint8 pb_flags;
+ };
+ 
+ /* The representation operations table. Note that representations are not
+diff --git a/src/6model/reprconv.c b/src/6model/reprconv.c
+index d9a6d4cd2..96c335ac5 100644
+--- a/src/6model/reprconv.c
++++ b/src/6model/reprconv.c
+@@ -39,6 +39,63 @@ MVMObject * MVM_repr_clone(MVMThreadContext *tc, MVMObject *obj) {
+     return res;
+ }
+ 
++/* PB survey (scratch instrumentation): one line per event, appended to the
++ * file MVM_PB_COMPOSE_LOG names. The STable and the object are rooted while
++ * the frames are described. */
++#include <fcntl.h>
++#include <unistd.h>
++static int pb_log_fd = -2;
++void MVM_pb_log(MVMThreadContext *tc, MVMSTable **st_address, MVMObject **object_address,
++        const char *event, const char *detail, const char *state, MVMuint32 frame_count) {
++    MVMSTable *st     = *st_address;
++    MVMObject *object = object_address ? *object_address : NULL;
++    char       line[3500];
++    size_t     used;
++    if (pb_log_fd == -2) {
++        const char *path = getenv("MVM_PB_COMPOSE_LOG");
++        pb_log_fd = path && *path ? open(path, O_WRONLY | O_CREAT | O_APPEND, 0644) : -1;
++    }
++    if (pb_log_fd < 0)
++        return;
++    used = snprintf(line, sizeof(line), "%d\t%s\t%s\t%s\t%p\t%d\t%s\t%s\t",
++        (int)getpid(), event, st->REPR->name, st->debug_name ? st->debug_name : "",
++        (void *)st, (int)st->pb_flags, detail, state);
++    MVMROOT2(tc, st, object) {
++        MVMFrame *frame = frame_count ? tc->cur_frame : NULL;
++        MVMuint32 described = 0;
++        MVMROOT(tc, frame) {
++            while (frame != NULL && described < frame_count && used < sizeof(line) - 400) {
++                char *frame_line = MVM_exception_backtrace_line(tc, frame, described,
++                    tc->interp_cur_op ? *(tc->interp_cur_op) : NULL);
++                char *text = frame_line;
++                while (*text == ' ')
++                    text++;
++                used += snprintf(line + used, sizeof(line) - used, "%s%.380s",
++                    described ? " <- " : "", text);
++                MVM_free(frame_line);
++                described++;
++                frame = frame->caller;
++            }
++        }
++    }
++    if (used > sizeof(line) - 2)
++        used = sizeof(line) - 2;
++    line[used++] = '\n';
++    if (write(pb_log_fd, line, used) < 0)
++        pb_log_fd = -1;
++    *st_address = st;
++    if (object_address)
++        *object_address = object;
++}
++/* The `allocate` of P6int, P6num and VMArray in the scratch build. */
++MVMObject * MVM_pb_allocate(MVMThreadContext *tc, MVMSTable *st) {
++    static MVMuint32 stub_allocations = 0;
++    if (!st->REPR_data && stub_allocations++ < 50)
++        MVM_pb_log(tc, &st, NULL, "allocate-stub", "", "", 3);
++    st->pb_flags |= MVM_PB_ALLOCATED;
++    return MVM_gc_allocate_object(tc, st);
++}
++
+ void MVM_repr_compose(MVMThreadContext *tc, MVMObject *type, MVMObject *obj) {
+     REPR(type)->compose(tc, STABLE(type), obj);
+ }
+diff --git a/src/6model/reprconv.h b/src/6model/reprconv.h
+index 6e922ffd7..ee9e1fc4a 100644
+--- a/src/6model/reprconv.h
++++ b/src/6model/reprconv.h
+@@ -3,6 +3,17 @@ MVM_PUBLIC MVMObject * MVM_repr_alloc(MVMThreadContext *tc, MVMObject *type);
+ MVM_PUBLIC MVMObject * MVM_repr_alloc_init(MVMThreadContext *tc, MVMObject *type);
+ MVM_PUBLIC MVMObject * MVM_repr_clone(MVMThreadContext *tc, MVMObject *obj);
+ void MVM_repr_compose(MVMThreadContext *tc, MVMObject *type, MVMObject *obj);
++/* PB survey (scratch instrumentation). */
++#define MVM_PB_COMPOSED      1
++#define MVM_PB_ALLOCATED     2
++#define MVM_PB_FAST_EMITTED  4
++#define MVM_PB_SPEC_ASKED    8
++#define MVM_PB_DESERIALIZED 16
++#define MVM_PB_DIRECT_ALLOC 32
++#define MVM_PB_FLATTENED    64
++void MVM_pb_log(MVMThreadContext *tc, MVMSTable **st_address, MVMObject **object_address,
++    const char *event, const char *detail, const char *state, MVMuint32 frame_count);
++MVMObject * MVM_pb_allocate(MVMThreadContext *tc, MVMSTable *st);
+ 
+ MVM_PUBLIC void MVM_repr_pos_set_elems(MVMThreadContext *tc, MVMObject *obj, MVMint64 elems);
+ void MVM_repr_populate_indices_array(MVMThreadContext *tc, MVMObject *arr, MVMint64 *elems);
+diff --git a/src/6model/reprs/P6int.c b/src/6model/reprs/P6int.c
+index c806f4e45..fbc8290f5 100644
+--- a/src/6model/reprs/P6int.c
++++ b/src/6model/reprs/P6int.c
+@@ -118,13 +118,35 @@ static const MVMStorageSpec default_storage_spec = {
+ /* Gets the storage specification for this representation. */
+ static const MVMStorageSpec * get_storage_spec(MVMThreadContext *tc, MVMSTable *st) {
+     MVMP6intREPRData *repr_data = (MVMP6intREPRData *)st->REPR_data;
++    st->pb_flags |= MVM_PB_SPEC_ASKED;
+     if (repr_data && repr_data->bits)
+         return &repr_data->storage_spec;
+     return &default_storage_spec;
+ }
+ 
+ /* Compose the representation. */
++static void compose_inner(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash);
++static void pb_state(MVMSTable *st, char *state, size_t size) {
++    MVMP6intREPRData *repr_data = (MVMP6intREPRData *)st->REPR_data;
++    if (repr_data)
++        snprintf(state, size, "bits=%d unsigned=%d", (int)repr_data->bits, (int)repr_data->is_unsigned);
++    else
++        snprintf(state, size, "no-repr-data");
++}
+ static void compose(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash) {
++    char     state[64];
++    MVMuint8 key_present = !MVM_is_null(tc, MVM_repr_at_key_o(tc, info_hash, tc->instance->str_consts.integer));
++    pb_state(st, state, sizeof(state));
++    MVM_pb_log(tc, &st, &info_hash, "compose-begin", key_present ? "key" : "no-key", state, 5);
++    MVMROOT(tc, st) {
++        compose_inner(tc, st, info_hash);
++    }
++    pb_state(st, state, sizeof(state));
++    MVM_pb_log(tc, &st, NULL, "compose-end", key_present ? "key" : "no-key", state, 0);
++    if (key_present)
++        st->pb_flags |= MVM_PB_COMPOSED;
++}
++static void compose_inner(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash) {
+     MVMP6intREPRData *repr_data = (MVMP6intREPRData *)st->REPR_data;
+     MVMStringConsts  str_consts = tc->instance->str_consts;
+ 
+@@ -180,6 +202,7 @@ static void serialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerializ
+ 
+ /* Deserializes representation data. */
+ static void deserialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerializationReader *reader) {
++    st->pb_flags |= MVM_PB_DESERIALIZED;
+     MVMP6intREPRData *repr_data = (MVMP6intREPRData *)MVM_malloc(sizeof(MVMP6intREPRData));
+ 
+ 
+@@ -212,6 +235,7 @@ static void spesh(MVMThreadContext *tc, MVMSTable *st, MVMSpeshGraph *g, MVMSpes
+         case MVM_OP_box_i: {
+             if (repr_data->bits == 64 && !(st->mode_flags & MVM_FINALIZE_TYPE)) {
+                 /* Turn into a sp_fastbox_i[_ic] instruction. */
++                st->pb_flags |= MVM_PB_FAST_EMITTED;
+                 MVMint32 int_cache_type_idx = MVM_intcache_type_index(tc, st->WHAT);
+                 MVMSpeshFacts *tgt_facts = MVM_spesh_get_facts(tc, g, ins->operands[0]);
+                 MVMSpeshOperand *orig_operands = ins->operands;
+@@ -238,6 +262,7 @@ static void spesh(MVMThreadContext *tc, MVMSTable *st, MVMSpeshGraph *g, MVMSpes
+         case MVM_OP_box_u: {
+             if (repr_data->bits == 64 && !(st->mode_flags & MVM_FINALIZE_TYPE)) {
+                 /* Turn into a sp_fastbox_u[_ic] instruction. */
++                st->pb_flags |= MVM_PB_FAST_EMITTED;
+                 MVMint32 int_cache_type_idx = MVM_intcache_type_index(tc, st->WHAT);
+                 MVMSpeshFacts *tgt_facts = MVM_spesh_get_facts(tc, g, ins->operands[0]);
+                 MVMSpeshOperand *orig_operands = ins->operands;
+@@ -316,7 +341,7 @@ const MVMREPROps * MVMP6int_initialize(MVMThreadContext *tc) {
+ 
+ static const MVMREPROps P6int_this_repr = {
+     type_object_for,
+-    MVM_gc_allocate_object, /* serialization.c relies on this and the next line */
++    MVM_pb_allocate, /* serialization.c relies on this and the next line */
+     NULL, /* initialize */
+     copy_to,
+     MVM_REPR_DEFAULT_ATTR_FUNCS,
+diff --git a/src/6model/reprs/P6num.c b/src/6model/reprs/P6num.c
+index ce069b05f..009c1048d 100644
+--- a/src/6model/reprs/P6num.c
++++ b/src/6model/reprs/P6num.c
+@@ -80,13 +80,35 @@ static const MVMStorageSpec default_storage_spec = {
+ /* Gets the storage specification for this representation. */
+ static const MVMStorageSpec * get_storage_spec(MVMThreadContext *tc, MVMSTable *st) {
+     MVMP6numREPRData *repr_data = (MVMP6numREPRData *)st->REPR_data;
++    st->pb_flags |= MVM_PB_SPEC_ASKED;
+     if (repr_data && repr_data->bits)
+         return &repr_data->storage_spec;
+     return &default_storage_spec;
+ }
+ 
+ /* Compose the representation. */
++static void compose_inner(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash);
++static void pb_state(MVMSTable *st, char *state, size_t size) {
++    MVMP6numREPRData *repr_data = (MVMP6numREPRData *)st->REPR_data;
++    if (repr_data)
++        snprintf(state, size, "bits=%d", (int)repr_data->bits);
++    else
++        snprintf(state, size, "no-repr-data");
++}
+ static void compose(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash) {
++    char     state[64];
++    MVMuint8 key_present = !MVM_is_null(tc, MVM_repr_at_key_o(tc, info_hash, tc->instance->str_consts.float_str));
++    pb_state(st, state, sizeof(state));
++    MVM_pb_log(tc, &st, &info_hash, "compose-begin", key_present ? "key" : "no-key", state, 5);
++    MVMROOT(tc, st) {
++        compose_inner(tc, st, info_hash);
++    }
++    pb_state(st, state, sizeof(state));
++    MVM_pb_log(tc, &st, NULL, "compose-end", key_present ? "key" : "no-key", state, 0);
++    if (key_present)
++        st->pb_flags |= MVM_PB_COMPOSED;
++}
++static void compose_inner(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash) {
+     MVMP6numREPRData *repr_data = (MVMP6numREPRData *)st->REPR_data;
+     MVMStringConsts  str_consts = tc->instance->str_consts;
+ 
+@@ -124,6 +146,7 @@ static void serialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerializ
+ 
+ /* Deserializes representation data. */
+ static void deserialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerializationReader *reader) {
++    st->pb_flags |= MVM_PB_DESERIALIZED;
+     MVMP6numREPRData *repr_data = (MVMP6numREPRData *)MVM_malloc(sizeof(MVMP6numREPRData));
+ 
+ 
+@@ -156,6 +179,7 @@ static void spesh(MVMThreadContext *tc, MVMSTable *st, MVMSpeshGraph *g, MVMSpes
+         case MVM_OP_box_n: {
+             if (repr_data->bits == 64 && !(st->mode_flags & MVM_FINALIZE_TYPE)) {
+                 /* Prepend a fastcreate instruction. */
++                st->pb_flags |= MVM_PB_FAST_EMITTED;
+                 MVMSpeshIns *fastcreate = MVM_spesh_alloc(tc, g, sizeof(MVMSpeshIns));
+                 MVMSpeshFacts *tgt_facts = MVM_spesh_get_facts(tc, g, ins->operands[0]);
+                 fastcreate->info = MVM_op_get_op(MVM_OP_sp_fastcreate);
+@@ -209,7 +233,7 @@ const MVMREPROps * MVMP6num_initialize(MVMThreadContext *tc) {
+ 
+ static const MVMREPROps P6num_this_repr = {
+     type_object_for,
+-    MVM_gc_allocate_object,
++    MVM_pb_allocate,
+     NULL, /* initialize */
+     copy_to,
+     MVM_REPR_DEFAULT_ATTR_FUNCS,
+diff --git a/src/6model/reprs/P6opaque.c b/src/6model/reprs/P6opaque.c
+index dca78e854..f98fa8243 100644
+--- a/src/6model/reprs/P6opaque.c
++++ b/src/6model/reprs/P6opaque.c
+@@ -861,6 +861,7 @@ static void compose(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash) {
+                     bits = spec->bits;
+                     align = spec->align;
+                     MVM_ASSIGN_REF(tc, &(st->header), repr_data->flattened_stables[cur_slot], STABLE(type));
++                    STABLE(type)->pb_flags |= MVM_PB_FLATTENED;
+                     inlined = 1;
+ 
+                     /* Does it need special initialization? */
+@@ -1058,6 +1059,12 @@ static void deserialize_stable_size(MVMThreadContext *tc, MVMSTable *st, MVMSeri
+         if (MVM_serialization_read_int(tc, reader)) {
+             MVMSTable *st = MVM_serialization_read_stable_ref(tc, reader);
+             const MVMStorageSpec *ss = st->REPR->get_storage_spec(tc, st);
++            st->pb_flags |= MVM_PB_FLATTENED;
++            if (!st->REPR_data && (st->REPR->ID == MVM_REPR_ID_P6int || st->REPR->ID == MVM_REPR_ID_P6num)) {
++                static MVMuint32 stubs_logged = 0;
++                if (stubs_logged++ < 20)
++                    MVM_pb_log(tc, &st, NULL, "flatten-stub", "deserialize_stable_size", "", 0);
++            }
+             if (ss->inlineable) {
+                 /* TODO: Review if/when we get sub-byte things. */
+                 align_to(&cur_offset, (MVMuint32)ss->align);
+@@ -1269,6 +1276,12 @@ static void deserialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerial
+             /* Store position. */
+             MVMSTable *cur_st = repr_data->flattened_stables[i];
+             const MVMStorageSpec *spec = cur_st->REPR->get_storage_spec(tc, cur_st);
++            cur_st->pb_flags |= MVM_PB_FLATTENED;
++            if (!cur_st->REPR_data && (cur_st->REPR->ID == MVM_REPR_ID_P6int || cur_st->REPR->ID == MVM_REPR_ID_P6num)) {
++                static MVMuint32 stubs_logged = 0;
++                if (stubs_logged++ < 20)
++                    MVM_pb_log(tc, &cur_st, NULL, "flatten-stub", "deserialize_repr_data", "", 0);
++            }
+             /* Set up flags for initialization and GC. */
+             if (cur_st->REPR->initialize)
+                 repr_data->initialize_slots[cur_initialize_slot++] = i;
+diff --git a/src/6model/reprs/VMArray.c b/src/6model/reprs/VMArray.c
+index 590b0754e..503b3d5be 100644
+--- a/src/6model/reprs/VMArray.c
++++ b/src/6model/reprs/VMArray.c
+@@ -1213,6 +1213,8 @@ static void asplice(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void *
+     if (elems1 > 0) {
+         MVMArrayREPRData *s_repr_data;
+         MVMuint16 s_kind, d_kind;
++        if (REPR(from)->ID != MVM_REPR_ID_VMArray)
++            MVM_pb_log(tc, &st, &from, "splice-non-vmarray", REPR(from)->name, "", 5);
+         if (REPR(from)->ID != MVM_REPR_ID_VMArray)
+             MVM_exception_throw_adhoc(tc,
+                 "MVMArray: Can only splice from a VMArray, got a %s", REPR(from)->name);
+@@ -1224,6 +1226,17 @@ static void asplice(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void *
+          * the target's kind (a string is an object, int and uint convert). */
+         s_kind = slot_type_to_kind(s_repr_data->slot_type);
+         d_kind = slot_type_to_kind(repr_data->slot_type);
++        if (s_kind == MVM_reg_str && d_kind == MVM_reg_obj) {
++            static MVMuint32 string_to_object_splices = 0;
++            MVMuint32 seen = string_to_object_splices++;
++            if (seen < 50 || seen % 1000 == 0) {
++                MVMROOT(tc, root) {
++                    MVM_pb_log(tc, &st, &from, "splice-str-to-obj", seen < 50 ? "frames" : "every-1000th", "", seen < 50 ? 5 : 0);
++                }
++                /* The array may have moved. */
++                body = (MVMArrayBody *)OBJECT_BODY(root);
++            }
++        }
+         if (s_kind != d_kind
+                 && !(s_kind == MVM_reg_str && d_kind == MVM_reg_obj)
+                 && !((s_kind == MVM_reg_int64 || s_kind == MVM_reg_uint64)
+@@ -1504,7 +1517,31 @@ static void spec_to_repr_data(MVMThreadContext *tc, MVMArrayREPRData *repr_data,
+             break;
+     }
+ }
++static void compose_inner(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash);
++static void pb_state(MVMSTable *st, char *state, size_t size) {
++    MVMArrayREPRData *repr_data = (MVMArrayREPRData *)st->REPR_data;
++    if (repr_data)
++        snprintf(state, size, "slot_type=%d elem_size=%d elem_type=%s", (int)repr_data->slot_type,
++            (int)repr_data->elem_size, repr_data->elem_type ? "set" : "null");
++    else
++        snprintf(state, size, "no-repr-data");
++}
+ static void compose(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash) {
++    char       state[96];
++    MVMObject *array_info  = MVM_repr_at_key_o(tc, info_hash, tc->instance->str_consts.array);
++    MVMuint8   key_present = !MVM_is_null(tc, array_info)
++        && !MVM_is_null(tc, MVM_repr_at_key_o(tc, array_info, tc->instance->str_consts.type));
++    pb_state(st, state, sizeof(state));
++    MVM_pb_log(tc, &st, &info_hash, "compose-begin", key_present ? "key" : "no-key", state, 5);
++    MVMROOT(tc, st) {
++        compose_inner(tc, st, info_hash);
++    }
++    pb_state(st, state, sizeof(state));
++    MVM_pb_log(tc, &st, NULL, "compose-end", key_present ? "key" : "no-key", state, 0);
++    if (key_present)
++        st->pb_flags |= MVM_PB_COMPOSED;
++}
++static void compose_inner(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash) {
+     MVMStringConsts         str_consts = tc->instance->str_consts;
+     MVMArrayREPRData * const repr_data = (MVMArrayREPRData *)st->REPR_data;
+ 
+@@ -1549,6 +1586,7 @@ static void serialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerializ
+ 
+ /* Deserializes representation data. */
+ static void deserialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerializationReader *reader) {
++    st->pb_flags |= MVM_PB_DESERIALIZED;
+     MVMArrayREPRData *repr_data = (MVMArrayREPRData *)MVM_malloc(sizeof(MVMArrayREPRData));
+ 
+     MVMObject *type = MVM_serialization_read_ref(tc, reader);
+@@ -1698,6 +1736,7 @@ static void spesh(MVMThreadContext *tc, MVMSTable *st, MVMSpeshGraph *g, MVMSpes
+             MVMSpeshOperand type     = ins->operands[1];
+             MVMSpeshFacts *tgt_facts = MVM_spesh_get_facts(tc, g, target);
+ 
++            st->pb_flags |= MVM_PB_FAST_EMITTED;
+             ins->info                = MVM_op_get_op(MVM_OP_sp_fastcreate);
+             ins->operands            = MVM_spesh_alloc(tc, g, 3 * sizeof(MVMSpeshOperand));
+             ins->operands[0]         = target;
+@@ -1860,7 +1899,7 @@ void *MVM_VMArray_find_fast_impl_for_jit(MVMThreadContext *tc, MVMSTable *st, MV
+ 
+ static const MVMREPROps VMArray_this_repr = {
+     type_object_for,
+-    MVM_gc_allocate_object, /* serialization.c relies on this and the next line */
++    MVM_pb_allocate, /* serialization.c relies on this and the next line */
+     NULL, /* initialize */
+     copy_to,
+     MVM_REPR_DEFAULT_ATTR_FUNCS,
+diff --git a/src/6model/serialization.c b/src/6model/serialization.c
+index 3d9710837..f2d51e50f 100644
+--- a/src/6model/serialization.c
++++ b/src/6model/serialization.c
+@@ -1804,6 +1804,7 @@ static MVMObject * read_obj_ref(MVMThreadContext *tc, MVMSerializationReader *re
+ /* Reads in an array of variant references. */
+ static MVMObject * read_array_var(MVMThreadContext *tc, MVMSerializationReader *reader) {
+     MVMObject *result = MVM_gc_allocate_object(tc, STABLE(tc->instance->boot_types.BOOTArray));
++    STABLE(tc->instance->boot_types.BOOTArray)->pb_flags |= MVM_PB_DIRECT_ALLOC;
+     MVMint32 elems, i;
+ 
+     /* Read the element count. */
+@@ -1858,6 +1859,7 @@ static MVMObject * read_hash_str_var(MVMThreadContext *tc, MVMSerializationReade
+ /* Reads in an array of integers. */
+ static MVMObject * read_array_int(MVMThreadContext *tc, MVMSerializationReader *reader) {
+     MVMObject *result = MVM_gc_allocate_object(tc, STABLE(tc->instance->boot_types.BOOTIntArray));
++    STABLE(tc->instance->boot_types.BOOTIntArray)->pb_flags |= MVM_PB_DIRECT_ALLOC;
+     MVMint64 elems, i;
+ 
+     /* Read the element count. */
+@@ -1877,6 +1879,7 @@ static MVMObject * read_array_int(MVMThreadContext *tc, MVMSerializationReader *
+ /* Reads in an array of strings. */
+ static MVMObject * read_array_str(MVMThreadContext *tc, MVMSerializationReader *reader) {
+     MVMObject *result = MVM_gc_allocate_object(tc, STABLE(tc->instance->boot_types.BOOTStrArray));
++    STABLE(tc->instance->boot_types.BOOTStrArray)->pb_flags |= MVM_PB_DIRECT_ALLOC;
+     MVMint32 elems, i;
+ 
+     /* Read the element count. */
+@@ -1931,6 +1934,7 @@ MVMObject * MVM_serialization_read_ref(MVMThreadContext *tc, MVMSerializationRea
+                 result = MVM_intcache_get(tc, tc->instance->boot_types.BOOTInt, value);
+             if (result == 0) {
+                 result = MVM_gc_allocate_object(tc, STABLE(tc->instance->boot_types.BOOTInt));
++                STABLE(tc->instance->boot_types.BOOTInt)->pb_flags |= MVM_PB_DIRECT_ALLOC;
+                 MVMP6int_set_int(tc, STABLE(result), result, OBJECT_BODY(result), value);
+             }
+             return result;
+diff --git a/src/spesh/args.c b/src/spesh/args.c
+index 154d10a2e..3e82954a8 100644
+--- a/src/spesh/args.c
++++ b/src/spesh/args.c
+@@ -1126,6 +1126,7 @@ void MVM_spesh_args(MVMThreadContext *tc, MVMSpeshGraph *g, MVMCallsite *cs,
+             MVMObject *array_type = g->sf->body.cu->body.hll_config->slurpy_array_type;
+             if (REPR(array_type)->ID == MVM_REPR_ID_VMArray && !REPR(array_type)->initialize) {
+                 MVMSpeshOperand target    = param_sp_ins->operands[0];
++                STABLE(array_type)->pb_flags |= MVM_PB_FAST_EMITTED;
+                 param_sp_ins->info        = MVM_op_get_op(MVM_OP_sp_fastcreate);
+                 param_sp_ins->operands    = MVM_spesh_alloc(tc, g, 3 * sizeof(MVMSpeshOperand));
+                 param_sp_ins->operands[0] = target;

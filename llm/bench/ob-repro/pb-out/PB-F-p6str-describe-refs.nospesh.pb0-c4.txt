@@ -1,0 +1,9 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib MVM_SPESH_DISABLE=1 sh -c "/tmp/claude-1000/tune-zig-prefix/bin/nqp-m" "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-F-p6str-describe-refs.nqp" "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/pb-out/PB-F.nospesh.pb0-c4.snapshot" && python3 "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-F-heap-snapshot-refs.py" "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/pb-out/PB-F.nospesh.pb0-c4.snapshot" pb_f_str_box (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+wrote a heap snapshot with 40 live boxes of pb_f_str_box
+40 objects of type pb_f_str_box in the last snapshot
+40 with the references: string "<STable>", unknown
+verdict: BUG (40 references of kind unknown: the REPR does not describe them)
+----
+exit: 0
