@@ -58,6 +58,13 @@
 # checks" or "verdict: fixed (M checks)". Under nospesh checks 1 and 2 are
 # controls: accepted before and after the fix.
 #
+# Note 2026-12-07 (Task 7; the spec's "Amendment after the hand-back"): the
+# refusal's text is "MVMArray: Type <name> is already in use and cannot be
+# composed with another element kind" since then (it was "... already has
+# instances and cannot be composed ..."), and the checks expect it. On a
+# build before Task 7 the refused checks therefore say BUG for the text
+# alone.
+#
 # Run: MVM_SPESH_BLOCKING=1 nqp-m PB-G-fast-emission.nqp spesh
 #      MVM_SPESH_DISABLE=1 nqp-m PB-G-fast-emission.nqp nospesh
 use QAST;
@@ -89,7 +96,7 @@ sub compose_to_int8($array_type) {
     $kind := outcome({ my $array := nqp::create($array_type); nqp::push_i($array, 5); 'a new array takes an integer' }) if nqp::eqat($kind, 'DIED', 0);
     "$composed; $kind"
 }
-sub refused(str $name) { "DIED MVMArray: Type $name already has instances and cannot be composed with another element kind; a new array takes an object" }
+sub refused(str $name) { "DIED MVMArray: Type $name is already in use and cannot be composed with another element kind; a new array takes an object" }
 my str $accepted := 'composed; a new array takes an integer';
 
 sub maybe_create($type, int $really_create) {

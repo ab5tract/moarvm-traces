@@ -27,6 +27,11 @@
 # branch, with #2081's rule). The marks of the two places that emit a fast
 # allocation of an array are in PB-G-fast-emission.nqp.
 #
+# Note 2026-12-07 (Task 7; the spec's "Amendment after the hand-back"): that
+# text is now "MVMArray: Type <name> is already in use and cannot be
+# composed with another element kind". This program does not go by the
+# text and is unchanged again.
+#
 # Run: nqp-m PB-G-vmarray-compose.nqp   (any spesh setting)
 
 my int $checks := 0;

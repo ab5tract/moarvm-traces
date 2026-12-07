@@ -11,6 +11,17 @@
 # it, or it was read from a serialized blob); a compose that changes nothing
 # is accepted.
 #
+# Note 2026-12-07 (Task 7; the spec's "Amendment after the hand-back"): a
+# type that was never composed and is in use is refused with a text of its
+# own,
+#     MVMP6int: Type <name> is already in use and cannot be composed with another width or signedness
+#     MVMP6num: Type <name> is already in use and cannot be composed with another width
+# Checks 5a to 5c and 6a to 6c (a type nothing composed, with an object or
+# with a slot laid out from it) expect that text since then; checks 1, 3, 4
+# and 7 (a composed type, and a type read from a blob, which counts as
+# composed whatever the writer did) keep the first. On a build before Task
+# 7 the six checks therefore say BUG for the text alone.
+#
 # Each check prints what the build does and, in brackets, what the fix
 # defines. Last line: "verdict: BUG in N of M checks" or "verdict: fixed (M
 # checks)". Checks 6 and 7 were added on 2026-12-06 (Task 2 Step 0), before
@@ -67,6 +78,8 @@ sub compose_integer($type, $integer_info) { nqp::composetype($type, nqp::hash('i
 sub compose_float($type, $float_info) { nqp::composetype($type, nqp::hash('float', $float_info)); 'composed' }
 sub int_refusal(str $name) { "DIED MVMP6int: Type $name is already composed with another width or signedness" }
 sub num_refusal(str $name) { "DIED MVMP6num: Type $name is already composed with another width" }
+sub int_in_use_refusal(str $name) { "DIED MVMP6int: Type $name is already in use and cannot be composed with another width or signedness" }
+sub num_in_use_refusal(str $name) { "DIED MVMP6num: Type $name is already in use and cannot be composed with another width" }
 
 # ---- 1. A second compose to another width or signedness.
 my $second_width := new_int_type('second_width');
@@ -144,17 +157,17 @@ my $boxed_first := new_int_type('boxed_first');
 my $boxed_first_box := nqp::box_i($pattern, $boxed_first);
 check('5a. a box of a P6int type that was never composed, the type then composed to 8 bits',
     outcome({ compose_integer($boxed_first, nqp::hash('bits', 8)) }) ~ '; the box reads ' ~ int_read($boxed_first_box),
-    int_refusal('boxed_first') ~ '; the box reads unbox_i=81985529216486895');
+    int_in_use_refusal('boxed_first') ~ '; the box reads unbox_i=81985529216486895');
 my $created_first := new_int_type('created_first');
 my $created_first_object := nqp::create($created_first);
 check('5b. an object of a never-composed P6int type made with nqp::create, the type then composed unsigned',
     outcome({ compose_integer($created_first, nqp::hash('bits', 64, 'unsigned', 1)) }) ~ '; ' ~ spec_of($created_first),
-    int_refusal('created_first') ~ '; prim=1 bits=64 unsigned=0');
+    int_in_use_refusal('created_first') ~ '; prim=1 bits=64 unsigned=0');
 my $cloned_first := new_num_type('cloned_first');
 my $cloned_first_box := nqp::clone(nqp::box_n(0.1e0, $cloned_first));
 check('5c. a clone of a box of a never-composed P6num type, the type then composed to 32 bits',
     outcome({ compose_float($cloned_first, nqp::hash('bits', 32)) }) ~ '; the clone reads ' ~ num_read($cloned_first_box),
-    num_refusal('cloned_first') ~ '; the clone reads unbox_n=3fb999999999999a');
+    num_in_use_refusal('cloned_first') ~ '; the clone reads unbox_n=3fb999999999999a');
 my $instantiated_same := new_int_type('instantiated_same');
 my $instantiated_same_box := nqp::box_i($pattern, $instantiated_same);
 check('5d. a box of a never-composed P6int type, the type then composed to what it is (64 bits, signed)',
@@ -170,17 +183,17 @@ my $flat_object := nqp::create($flat_class);
 nqp::bindattr_i($flat_object, $flat_class, '$!value', $pattern);
 check('6a. an attribute of a never-composed P6int type holding the pattern, the type then composed to 8 bits',
     outcome({ compose_integer($flat_first, nqp::hash('bits', 8)) }) ~ '; the attribute reads ' ~ nqp::getattr_i($flat_object, $flat_class, '$!value'),
-    int_refusal('flat_first') ~ '; the attribute reads 81985529216486895');
+    int_in_use_refusal('flat_first') ~ '; the attribute reads 81985529216486895');
 my $flat_unused := new_int_type('flat_unused');
 my $flat_unused_class := class_of(nqp::list(nqp::hash('name', '$!value', 'type', $flat_unused)));
 check('6b. a class with an attribute of a never-composed P6int type and no object of the class, the type then composed to 16 bits',
     outcome({ compose_integer($flat_unused, nqp::hash('bits', 16)) }) ~ '; ' ~ spec_of($flat_unused),
-    int_refusal('flat_unused') ~ '; prim=1 bits=64 unsigned=0');
+    int_in_use_refusal('flat_unused') ~ '; prim=1 bits=64 unsigned=0');
 my $flat_num := new_num_type('flat_num');
 my $flat_num_class := class_of(nqp::list(nqp::hash('name', '$!value', 'type', $flat_num)));
 check('6c. a class with an attribute of a never-composed P6num type, the type then composed to 32 bits',
     outcome({ compose_float($flat_num, nqp::hash('bits', 32)) }) ~ '; ' ~ spec_of($flat_num),
-    num_refusal('flat_num') ~ '; prim=2 bits=64 unsigned=0');
+    num_in_use_refusal('flat_num') ~ '; prim=2 bits=64 unsigned=0');
 my $flat_same := new_int_type('flat_same');
 my $flat_same_class := class_of(nqp::list(nqp::hash('name', '$!value', 'type', $flat_same)));
 check('6d. a class with an attribute of a never-composed P6int type, the type then composed to what it is',

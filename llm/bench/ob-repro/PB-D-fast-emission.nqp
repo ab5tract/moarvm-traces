@@ -21,6 +21,12 @@
 # checks" or "verdict: fixed (M checks)". Under nospesh the three checks are
 # controls: accepted before and after the fix.
 #
+# Note 2026-12-07 (Task 7; the spec's "Amendment after the hand-back"): the
+# three types here were never composed, so their refusal has the text for a
+# type in use ("is already in use and cannot be composed with ..."), which
+# the checks expect since then. On a build before Task 7 the three checks
+# with the specialiser therefore say BUG for the text alone.
+#
 # Run: MVM_SPESH_BLOCKING=1 nqp-m PB-D-fast-emission.nqp spesh
 #      MVM_SPESH_DISABLE=1 nqp-m PB-D-fast-emission.nqp nospesh
 
@@ -65,7 +71,7 @@ sub MAIN(*@ARGS) {
     check("1. $setting: box_i into a never-composed P6int type in a branch never taken, the type then composed to 8 bits",
         outcome({ nqp::composetype($signed_type, nqp::hash('integer', nqp::hash('bits', 8))); 'composed' }) ~ '; ' ~ spec_of($signed_type),
         $specialised
-            ?? 'DIED MVMP6int: Type fast_signed is already composed with another width or signedness; prim=1 bits=64 unsigned=0'
+            ?? 'DIED MVMP6int: Type fast_signed is already in use and cannot be composed with another width or signedness; prim=1 bits=64 unsigned=0'
             !! 'composed; prim=1 bits=8 unsigned=0');
 
     my $unsigned_type := nqp::newtype(nqp::null(), 'P6int');
@@ -74,7 +80,7 @@ sub MAIN(*@ARGS) {
     check("2. $setting: box_u into a never-composed P6int type in a branch never taken, the type then composed unsigned",
         outcome({ nqp::composetype($unsigned_type, nqp::hash('integer', nqp::hash('bits', 64, 'unsigned', 1))); 'composed' }) ~ '; ' ~ spec_of($unsigned_type),
         $specialised
-            ?? 'DIED MVMP6int: Type fast_unsigned is already composed with another width or signedness; prim=1 bits=64 unsigned=0'
+            ?? 'DIED MVMP6int: Type fast_unsigned is already in use and cannot be composed with another width or signedness; prim=1 bits=64 unsigned=0'
             !! 'composed; prim=10 bits=64 unsigned=1');
 
     my $num_type := nqp::newtype(nqp::null(), 'P6num');
@@ -83,7 +89,7 @@ sub MAIN(*@ARGS) {
     check("3. $setting: box_n into a never-composed P6num type in a branch never taken, the type then composed to 32 bits",
         outcome({ nqp::composetype($num_type, nqp::hash('float', nqp::hash('bits', 32))); 'composed' }) ~ '; ' ~ spec_of($num_type),
         $specialised
-            ?? 'DIED MVMP6num: Type fast_num is already composed with another width; prim=2 bits=64 unsigned=0'
+            ?? 'DIED MVMP6num: Type fast_num is already in use and cannot be composed with another width; prim=2 bits=64 unsigned=0'
             !! 'composed; prim=2 bits=32 unsigned=0');
 
     say($bugs ?? "verdict: BUG in $bugs of $checks checks" !! "verdict: fixed ($checks checks)");
