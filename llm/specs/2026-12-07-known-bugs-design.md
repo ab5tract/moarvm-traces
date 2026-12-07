@@ -1,8 +1,9 @@
 # The other known bugs: design
 
-Date: 2026-12-07. Status: **proposed**. The owner started the campaign on 2026-12-07 with "let's look at
-OB44 first, then tackle the rest of the known bugs"; OB44 (Task 1) is under way on that word. The list below
-and the three questions in "Rulings asked of the owner" are the controller's proposal and are not yet ruled.
+Date: 2026-12-07. Status: **the scope is ruled**. The owner started the campaign on 2026-12-07 with "let's
+look at OB44 first, then tackle the rest of the known bugs", and answered the three questions of "Rulings
+asked of the owner" the same day: "1. yes; 2. all are in; 3. add the layout check". OB13, the three
+port-only build items and the check in `change_type` are therefore in. OB44 (Task 1) is done and reviewed.
 Port branch: `zig-known-bugs`, from `zig-hash-engine` at 8ca3f7528.
 
 Source of the list: the owner's order of work of 2026-12-06 (`traces/llm/egm/p6opaque-port/concepts_brief.md`,
@@ -70,8 +71,12 @@ Every task has the same shape.
    tests, the nqp suite and Rakudo's `make test` against the start builds' verdict lists.
 4. **Review** by an Opus reviewer per task; a whole-branch review at the end.
 
-The spectest (latest roast), the full-cleanup stress runs against the control and, if question 2 below is
-ruled in, an AddressSanitizer run of the suites are the final gate, not run per task.
+The spectest (latest roast), the full-cleanup stress runs against the control and an AddressSanitizer run
+of the suites are the final gate, not run per task. Once the AddressSanitizer build exists (Task 7, first
+item), each later task also runs its own reproductions on it.
+
+Order of work: Task 1 (done); the AddressSanitizer build of Task 7; Tasks 2 to 6; Task 9 (OB13); the other
+two items of Task 7; Task 8.
 
 ## The list, by task
 
@@ -129,10 +134,12 @@ stands).
 Rows 3, 5, 6, 9 and 10 are inferred in the brief and are confirmed or struck first. Row 2's fix is on the
 reader's side or behind the writer's version, so that files already written stay readable.
 
-Proposed addition (question 3 below): `change_type` compares the layouts of the classes the two types
+Addition (ruled in by the owner, 2026-12-07: "add the layout check"): `change_type` compares the layouts of the classes the two types
 share, and `allocate_replaced_body` never copies more than the new block holds. After Task 1 and Task 2 no
 known path gives two layouts to one class, except the thread race the owner ruled a known limit (OB37); the
-check would turn that case, and any path not yet known, from a write past a heap block into an exception.
+check turns that case, and any path not yet known, from a write past a heap block into an exception. No
+test program can reach it once Tasks 1 and 2 are done, so it is covered by a unit test on hand-made types.
+The exception's text is proposed to the owner before code, as every new message is.
 
 ### Task 4. The native-call REPRs and `nativecall.c`: OB39, OB41, D12, OB34, row 8 of the B3 table
 
@@ -172,10 +179,10 @@ These are the hot paths of the list: each fix reports instruction counts.
   Read only; the first step settles whether the object can move there (deserialization allocates in the old
   generation) and the entry is fixed or struck.
 
-### Task 7. The port's own build and tests: OB15c, OB27, OB15b (question 2 below)
+### Task 7. The port's own build and tests: OB15c, OB27, OB15b (all in: "2. all are in")
 
-- OB15c: the port has no AddressSanitizer build. If ruled in it moves to second place, because Tasks 2 to 5
-  fix memory unsafety and such a build is the instrument that shows it.
+- OB15c: the port has no AddressSanitizer build. It is done second, before the fix of Task 2, because Tasks
+  2 to 5 fix memory unsafety and such a build is the instrument that shows it.
 - OB27: in a Debug build two unit tests that start a thread segfault on the C thread-local.
 - OB15b: the Perl (`Configure.pl`) build path of the port's changes was never exercised.
 
@@ -185,13 +192,25 @@ As Tasks 5 and 6 of the interlude: the three builds at the tip plus the safe and
 reproductions of every entry; the differential; the suites; the spectest on the latest roast against the
 start; the full-cleanup runs against the control; the register's state table; the candidates list.
 
+### Task 9. OB13: the segfault in `--full-cleanup` global destruction (in: "1. yes")
+
+About 1 in 600 to 1 in 2,000 stress runs, reproduced on upstream C without Zig, cause unknown. It is the
+only entry of the list with no known cause, so its task is a diagnosis first: collect a core or a sanitizer
+report of the failure (the AddressSanitizer build of Task 7, a ThreadSanitizer build if the first shows
+nothing, `rr` or core files of the plain build), name the cause, then fix as the other tasks do. It runs
+after Tasks 2 to 6 because several of those fix lifetime errors in the same phase of the process, and the
+rate is measured again at that point. If the cause is not found, the task hands back what was ruled out and
+what a next attempt would need; the entry is then the owner's to keep or to pursue.
+
 ### Not in the list
 
 - OB37: kept as a known limit by the owner's ruling of 2026-12-06.
 - OB15a: explained (the known clang and dyncall failure; not the port's code).
-- OB13 unless question 1 below rules it in.
 
 ## Rulings asked of the owner
+
+Answered by the owner on 2026-12-07: "1. yes; 2. all are in; 3. add the layout check". The questions as
+they were asked:
 
 1. **OB13** (a segfault in `--full-cleanup` global destruction, about 1 in 600 to 1 in 2,000 stress runs,
    reproduced on upstream C without Zig, undiagnosed). In this campaign, or left as it is now: counted
