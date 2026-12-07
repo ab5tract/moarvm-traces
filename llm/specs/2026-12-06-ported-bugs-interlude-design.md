@@ -274,6 +274,37 @@ Settled by the controller, stated to the owner with the questions and not overru
   record: the deserializer's direct allocations of boot types stay right because those types are in use
   from VM start.
 
+## Amendment after the hand-back (2026-12-07)
+
+The final review found that area D's refusal says "already composed" of a type that was never composed and
+has only been used. Put to the owner with the hand-back; the owner, 2026-12-07: "reword the exception (or
+if possible, add a separate exception for the never composed case)". A separate text is possible, so:
+
+- A type that **has been composed** with its key (in this process, or read from a precompiled file, which
+  counts as composed) keeps area D's text: `MVMP6int: Type %s is already composed with another width or
+  signedness`, `MVMP6num: Type %s is already composed with another width`. A type that is both composed
+  and used gets this text.
+- A type that **was never composed and is in use** (an object of it was allocated, a fast allocation of it
+  was emitted, an attribute slot or an array was laid out from it) gets a text of its own:
+  `MVMP6int: Type %s is already in use and cannot be composed with another width or signedness`,
+  `MVMP6num: Type %s is already in use and cannot be composed with another width`. `<anon>` for a type
+  without a name, as before.
+- Nothing else changes: when a compose is refused, what it leaves, and the order of the checks are as
+  they were. The array's two texts stay as they are.
+
+**The array's text for a type in use, the same day.** The owner, 2026-12-07, after seeing the new wording
+of P6int and P6num: "align the array's texts too". The controller's reading, which is the definition (and
+which overrides the last sentence of the bullet above for one of the array's two texts):
+
+- `MVMArray: Type %s already has instances and cannot be composed with another element kind` becomes
+  `MVMArray: Type %s is already in use and cannot be composed with another element kind` (C: `compose` in
+  `src/6model/reprs/VMArray.c`; Zig: `src/zig/6model/reprs/vmarray/serial.zig`).
+- `MVMArray: Type %s is already composed with another element kind` is not touched: it is already parallel
+  to the "already composed" text of P6int and P6num, and it is the text of the owner's open upstream PR
+  #2081.
+- Nothing else about the array changes: when it refuses, the order of its checks (the refusal of an element
+  type narrower than 8 bits first, then #2081's rule, then this one), and what a refused compose leaves.
+
 ## Left to the builder
 
 The marker of area D; the name and place of area E's function; the text of the reproduction programs; the

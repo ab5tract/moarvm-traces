@@ -1,0 +1,75 @@
+A p6int compose.unsigned.<v>.stores (12 values): 12 lines checked, 0 not as the rule
+A p6num compose.rejected.after64: 6 lines checked, 0 not as the rule
+D p6int compose.second.same: 30 lines checked, 0 not as the rule
+  NOT AS THE RULE compose.instance.first.box.8
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+    printed:  DIED MVMP6int: Type instantiated is already composed with another width or signedness
+  NOT AS THE RULE compose.instance.first.box.16u
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+    printed:  DIED MVMP6int: Type instantiated is already composed with another width or signedness
+  NOT AS THE RULE compose.instance.first.create.8
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+    printed:  DIED MVMP6int: Type instantiated is already composed with another width or signedness
+  NOT AS THE RULE compose.instance.first.create.16u
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+    printed:  DIED MVMP6int: Type instantiated is already composed with another width or signedness
+  NOT AS THE RULE compose.instance.first.clone.8
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+    printed:  DIED MVMP6int: Type instantiated is already composed with another width or signedness
+  NOT AS THE RULE compose.instance.first.clone.16u
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+    printed:  DIED MVMP6int: Type instantiated is already composed with another width or signedness
+  NOT AS THE RULE compose.instance.first.attribute
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+    printed:  DIED MVMP6int: Type instantiated is already composed with another width or signedness
+D p6int compose.instance.first: 8 lines checked, 7 not as the rule
+  NOT AS THE RULE compose.instance.first.box.32
+    expected: DIED MVMP6num: Type instantiated is already in use and cannot be composed with another width
+    printed:  DIED MVMP6num: Type instantiated is already composed with another width
+  NOT AS THE RULE compose.instance.first.clone.32
+    expected: DIED MVMP6num: Type instantiated is already in use and cannot be composed with another width
+    printed:  DIED MVMP6num: Type instantiated is already composed with another width
+D p6num compose.second.same, compose.instance.first: 7 lines checked, 2 not as the rule
+A B D p6-serial roundtrip: 19 lines checked, 0 not as the rule
+A B D p6-serial cross-read: 19 lines checked, 0 not as the rule
+E p6int opaque.subbyte.last.*, loop.opaque.subbyte.* (E-new-lines.tsv): 49 lines checked, 0 not as the rule
+  NOT AS THE RULE opaque.slot.type.unused.roundtrip
+    expected: DIED MVMP6int: Type slot_type is already in use and cannot be composed with another width or signedness
+    printed:  DIED MVMP6int: Type slot_type is already composed with another width or signedness
+E D p6-serial opaque.subbyte.*, opaque.slot.type.unused roundtrip (E-new-lines.tsv): 4 lines checked, 1 not as the rule
+  NOT AS THE RULE opaque.slot.type.unused.read
+    expected: DIED MVMP6int: Type slot_type is already in use and cannot be composed with another width or signedness
+    printed:  DIED MVMP6int: Type slot_type is already composed with another width or signedness
+E D p6-serial cross-read (E-new-lines.tsv): 4 lines checked, 1 not as the rule
+  NOT AS THE LIST compose.instance.first.anon.8
+    expected: DIED MVMP6int: Type <anon> is already in use and cannot be composed with another width or signedness
+    printed:  None
+  NOT AS THE LIST compose.instance.first.then
+    expected: DIED MVMP6int: Type instantiated_then is already in use and cannot be composed with another width or signedness / DIED MVMP6int: Type instantiated_then is already in use and cannot be composed with another width or signedness / composed / DIED MVMP6int: Type instantiated_then is already composed wit
+    printed:  None
+on top, p6int: 2 new cases checked, 2 not as the list
+on top, p6int: 9 rows, 0 that no rule above names
+  NOT AS THE LIST compose.instance.first.anon.32
+    expected: DIED MVMP6num: Type <anon> is already in use and cannot be composed with another width
+    printed:  None
+  NOT AS THE LIST compose.instance.first.then
+    expected: DIED MVMP6num: Type instantiated_then is already in use and cannot be composed with another width / DIED MVMP6num: Type instantiated_then is already in use and cannot be composed with another width / composed / DIED MVMP6num: Type instantiated_then is already composed with another width / prim=2 bit
+    printed:  None
+on top, p6num: 2 new cases checked, 2 not as the list
+on top, p6num: 4 rows, 0 that no rule above names
+  NOT AS THE LIST num.recomposed.after.read.roundtrip
+    expected: DIED MVMP6num: Type recomposed_num is already composed with another width
+    printed:  None
+on top, p6-serial: 1 new cases checked, 1 not as the list
+on top, p6-serial: 2 rows, 0 that no rule above names
+  NOT AS THE LIST num.recomposed.after.read.read
+    expected: DIED MVMP6num: Type recomposed_num is already composed with another width
+    printed:  None
+on top, p6-serial-read: 1 new cases checked, 1 not as the list
+on top, p6-serial-read: 2 rows, 0 that no rule above names
+E p6int census, object sizes (E-new-lines.tsv): 13 routines checked, 0 not as the rule
+p6int: 99 lines added (99 checked above, 0 blob and string-heap lines), 0 unnamed
+p6num: 13 lines added (13 checked above, 0 blob and string-heap lines), 0 unnamed
+p6-serial: 69 lines added (23 checked above, 46 blob and string-heap lines), 0 unnamed
+problems: 17
+exit 1

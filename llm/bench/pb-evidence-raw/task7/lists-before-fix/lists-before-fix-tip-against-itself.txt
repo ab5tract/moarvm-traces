@@ -1,0 +1,165 @@
+diff-nqp spesh: 11128 lines before, 11128 now; 0 changed, 0 added, 0 removed; 16 rows apply (0 of them new cases)
+  UNCHANGED elemtype.int.late (D2.tsv)
+    expected: DIED MVMP6int: Type late_elem_int is already in use and cannot be composed with another width or signedness / bits=64 / new: [300]
+  UNCHANGED elemtype.num.late (D2.tsv)
+    expected: DIED MVMP6num: Type late_elem_num is already in use and cannot be composed with another width / bits=64 / new: [0.1]
+  UNCHANGED elemtype.int.second (D2.tsv)
+    expected: composed / DIED MVMP6int: Type late_elem_second is already in use and cannot be composed with another width or signedness / bits=64
+  UNCHANGED i8.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_i8 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED u16.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_u16 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED i64.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_i64 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED n64.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_n64 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED n32.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_n32 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED str.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_str is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED i8.late.refused.anon (G2.tsv)
+    expected: DIED MVMArray: Type <anon> is already in use and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+  UNCHANGED i8.late.refused.empty (G2.tsv)
+    expected: DIED MVMArray: Type late_empty is already in use and cannot be composed with another element kind / live: elems=0 [] / new: [x]
+  UNCHANGED i8.late.refused.collected (G2.tsv)
+    expected: DIED MVMArray: Type late_collected is already in use and cannot be composed with another element kind / new: [x]
+  UNCHANGED i8.late.refused.hot (G2.tsv)
+    expected: DIED MVMArray: Type late_hot is already in use and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+  UNCHANGED i8.late.emitted (G2.tsv)
+    expected: DIED MVMArray: Type late_emitted is already in use and cannot be composed with another element kind / new: [x]
+  UNCHANGED i8.late.refused.then (G2.tsv)
+    expected: DIED MVMArray: Type late_then is already in use and cannot be composed with another element kind / composed / DIED MVMArray: Type late_then is already composed with another element kind / live: elems=1 [a] / new: [x]
+  UNCHANGED elemtype.refused.unmarked (G2.tsv)
+    expected: DIED MVMArray: Type late_refuser is already in use and cannot be composed with another element kind / composed / bits=8
+diff-nqp nospesh: 11128 lines before, 11128 now; 0 changed, 0 added, 0 removed; 15 rows apply (0 of them new cases)
+  UNCHANGED elemtype.int.late (D2.tsv)
+    expected: DIED MVMP6int: Type late_elem_int is already in use and cannot be composed with another width or signedness / bits=64 / new: [300]
+  UNCHANGED elemtype.num.late (D2.tsv)
+    expected: DIED MVMP6num: Type late_elem_num is already in use and cannot be composed with another width / bits=64 / new: [0.1]
+  UNCHANGED elemtype.int.second (D2.tsv)
+    expected: composed / DIED MVMP6int: Type late_elem_second is already in use and cannot be composed with another width or signedness / bits=64
+  UNCHANGED i8.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_i8 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED u16.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_u16 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED i64.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_i64 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED n64.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_n64 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED n32.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_n32 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED str.late.refused (G2.tsv)
+    expected: DIED MVMArray: Type late_str is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  UNCHANGED i8.late.refused.anon (G2.tsv)
+    expected: DIED MVMArray: Type <anon> is already in use and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+  UNCHANGED i8.late.refused.empty (G2.tsv)
+    expected: DIED MVMArray: Type late_empty is already in use and cannot be composed with another element kind / live: elems=0 [] / new: [x]
+  UNCHANGED i8.late.refused.collected (G2.tsv)
+    expected: DIED MVMArray: Type late_collected is already in use and cannot be composed with another element kind / new: [x]
+  UNCHANGED i8.late.refused.hot (G2.tsv)
+    expected: DIED MVMArray: Type late_hot is already in use and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+  UNCHANGED i8.late.refused.then (G2.tsv)
+    expected: DIED MVMArray: Type late_then is already in use and cannot be composed with another element kind / composed / DIED MVMArray: Type late_then is already composed with another element kind / live: elems=1 [a] / new: [x]
+  UNCHANGED elemtype.refused.unmarked (G2.tsv)
+    expected: DIED MVMArray: Type late_refuser is already in use and cannot be composed with another element kind / composed / bits=8
+diff-raku spesh: 2497 lines before, 2497 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+diff-raku nospesh: 2497 lines before, 2497 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+serial spesh: 205 lines before, 205 now; 0 changed, 0 added, 0 removed; 3 rows apply (0 of them new cases)
+  UNCHANGED late.elemtype.roundtrip (D2.tsv)
+    expected: objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already in use and cannot be composed with another width or signedness / bits=64
+  UNCHANGED late.type.roundtrip (G2.tsv)
+    expected: objects=1 DIED MVMArray: Type serial_late_type is already in use and cannot be composed with another element kind / new: [x]
+  UNCHANGED late.array.roundtrip (G2.tsv)
+    expected: objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array is already in use and cannot be composed with another element kind / new: [x]
+serial nospesh: 205 lines before, 205 now; 0 changed, 0 added, 0 removed; 3 rows apply (0 of them new cases)
+  UNCHANGED late.elemtype.roundtrip (D2.tsv)
+    expected: objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already in use and cannot be composed with another width or signedness / bits=64
+  UNCHANGED late.type.roundtrip (G2.tsv)
+    expected: objects=1 DIED MVMArray: Type serial_late_type is already in use and cannot be composed with another element kind / new: [x]
+  UNCHANGED late.array.roundtrip (G2.tsv)
+    expected: objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array is already in use and cannot be composed with another element kind / new: [x]
+serial-read spesh: 69 lines before, 69 now; 0 changed, 0 added, 0 removed; 3 rows apply (0 of them new cases)
+  UNCHANGED late.elemtype.read (D2.tsv)
+    expected: objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already in use and cannot be composed with another width or signedness / bits=64
+  UNCHANGED late.type.read (G2.tsv)
+    expected: objects=1 DIED MVMArray: Type serial_late_type is already in use and cannot be composed with another element kind / new: [x]
+  UNCHANGED late.array.read (G2.tsv)
+    expected: objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array is already in use and cannot be composed with another element kind / new: [x]
+serial-read nospesh: 69 lines before, 69 now; 0 changed, 0 added, 0 removed; 3 rows apply (0 of them new cases)
+  UNCHANGED late.elemtype.read (D2.tsv)
+    expected: objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already in use and cannot be composed with another width or signedness / bits=64
+  UNCHANGED late.type.read (G2.tsv)
+    expected: objects=1 DIED MVMArray: Type serial_late_type is already in use and cannot be composed with another element kind / new: [x]
+  UNCHANGED late.array.read (G2.tsv)
+    expected: objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array is already in use and cannot be composed with another element kind / new: [x]
+devirt spesh: 10 lines before, 10 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+devirt nospesh: 10 lines before, 10 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6int spesh: 2640 lines before, 2640 now; 0 changed, 0 added, 0 removed; 9 rows apply (2 of them new cases)
+  UNCHANGED compose.instance.first.box.8 (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.box.16u (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.create.8 (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.create.16u (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.clone.8 (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.clone.16u (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.attribute (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  ABSENT compose.instance.first.anon.8 (D2.tsv): the new case is not printed
+  ABSENT compose.instance.first.then (D2.tsv): the new case is not printed
+p6int nospesh: 2640 lines before, 2640 now; 0 changed, 0 added, 0 removed; 9 rows apply (2 of them new cases)
+  UNCHANGED compose.instance.first.box.8 (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.box.16u (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.create.8 (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.create.16u (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.clone.8 (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.clone.16u (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  UNCHANGED compose.instance.first.attribute (D2.tsv)
+    expected: DIED MVMP6int: Type instantiated is already in use and cannot be composed with another width or signedness
+  ABSENT compose.instance.first.anon.8 (D2.tsv): the new case is not printed
+  ABSENT compose.instance.first.then (D2.tsv): the new case is not printed
+p6num spesh: 541 lines before, 541 now; 0 changed, 0 added, 0 removed; 4 rows apply (2 of them new cases)
+  UNCHANGED compose.instance.first.box.32 (D2.tsv)
+    expected: DIED MVMP6num: Type instantiated is already in use and cannot be composed with another width
+  UNCHANGED compose.instance.first.clone.32 (D2.tsv)
+    expected: DIED MVMP6num: Type instantiated is already in use and cannot be composed with another width
+  ABSENT compose.instance.first.anon.32 (D2.tsv): the new case is not printed
+  ABSENT compose.instance.first.then (D2.tsv): the new case is not printed
+p6num nospesh: 541 lines before, 541 now; 0 changed, 0 added, 0 removed; 4 rows apply (2 of them new cases)
+  UNCHANGED compose.instance.first.box.32 (D2.tsv)
+    expected: DIED MVMP6num: Type instantiated is already in use and cannot be composed with another width
+  UNCHANGED compose.instance.first.clone.32 (D2.tsv)
+    expected: DIED MVMP6num: Type instantiated is already in use and cannot be composed with another width
+  ABSENT compose.instance.first.anon.32 (D2.tsv): the new case is not printed
+  ABSENT compose.instance.first.then (D2.tsv): the new case is not printed
+p6str spesh: 195 lines before, 195 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6str nospesh: 195 lines before, 195 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6-raku spesh: 956 lines before, 956 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6-raku nospesh: 956 lines before, 956 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6-serial spesh: 175 lines before, 175 now; 0 changed, 0 added, 0 removed; 2 rows apply (1 of them new cases)
+  UNCHANGED opaque.slot.type.unused.roundtrip (D2.tsv)
+    expected: DIED MVMP6int: Type slot_type is already in use and cannot be composed with another width or signedness
+  ABSENT num.recomposed.after.read.roundtrip (D2.tsv): the new case is not printed
+p6-serial nospesh: 175 lines before, 175 now; 0 changed, 0 added, 0 removed; 2 rows apply (1 of them new cases)
+  UNCHANGED opaque.slot.type.unused.roundtrip (D2.tsv)
+    expected: DIED MVMP6int: Type slot_type is already in use and cannot be composed with another width or signedness
+  ABSENT num.recomposed.after.read.roundtrip (D2.tsv): the new case is not printed
+p6-serial-read spesh: 59 lines before, 59 now; 0 changed, 0 added, 0 removed; 2 rows apply (1 of them new cases)
+  UNCHANGED opaque.slot.type.unused.read (D2.tsv)
+    expected: DIED MVMP6int: Type slot_type is already in use and cannot be composed with another width or signedness
+  ABSENT num.recomposed.after.read.read (D2.tsv): the new case is not printed
+p6-serial-read nospesh: 59 lines before, 59 now; 0 changed, 0 added, 0 removed; 2 rows apply (1 of them new cases)
+  UNCHANGED opaque.slot.type.unused.read (D2.tsv)
+    expected: DIED MVMP6int: Type slot_type is already in use and cannot be composed with another width or signedness
+  ABSENT num.recomposed.after.read.read (D2.tsv): the new case is not printed
+rows read: 39; findings: 77

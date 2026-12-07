@@ -13,7 +13,31 @@
 # at the end: the whole lines of pb-expected/E-new-lines.tsv (area E's
 # cases and the case of P6opaque's mark in deserialize_repr_data), and the
 # object sizes in the spesh census.
+#
+# Task 7 (2026-12-07) added the arguments --on-top=LIST.tsv, any number,
+# anywhere on the command line: lists in the form of pb-expected/D2.tsv,
+# which say how a later commit changed lines of the tip the rules describe
+# (program, case as printed, old, new, rule; generate-D2-G2.py). A row's
+# `old` must be what the rule above expects for that line, and the line is
+# then held to the row's `new`; a row whose `old` is "(new case)" is a line
+# of its own, held to its `new`. Rows of other outputs than the four read
+# here are left to the other checkers. Without the argument nothing differs
+# from Task 3's file.
 import os, re, sys
+
+# output -> case as printed -> (old, new, list name)
+on_top = {}
+NEW_CASE = '(new case)'
+for argument in [argument for argument in sys.argv[1:] if argument.startswith('--on-top=')]:
+    sys.argv.remove(argument)
+    list_path = argument[len('--on-top='):]
+    for row_number, row in enumerate(open(list_path)):
+        if row_number:
+            row_program, case, old, new, rule = row.rstrip('\n').split('\t')
+            if row_program.endswith('-spesh') or row_program.endswith('-nospesh'):
+                row_program = row_program.rsplit('-', 1)[0]
+            on_top.setdefault(row_program, {})[case] = (old, new, os.path.basename(list_path))
+on_top_applied = set()
 
 def lines_of(path):
     lines = {}
@@ -31,12 +55,23 @@ census_path = sys.argv[5] if len(sys.argv) > 5 else None
 problems = 0
 named = {'p6int': set(), 'p6num': set(), 'p6-serial': set()}
 
-def check(rule, program_name, lines, expectations):
+def check(rule, program_name, lines, expectations, output_name=None):
+    # program_name is the output whose added lines the cases are counted
+    # with at the end; output_name is the output the lines were read from,
+    # where that is another (the cross-read).
     global problems
     wrong = 0
+    output_name = output_name or program_name
     for case, expected in expectations:
         named[program_name].add(case)
         printed = lines.get(case)
+        if case in on_top.get(output_name, {}):
+            old, new, list_name = on_top[output_name][case]
+            on_top_applied.add((output_name, case))
+            if expected != old:
+                wrong += 1
+                print('  NOT THE OLD TEXT OF %s %s\n    the rule: %s\n    the list: %s' % (list_name, case, str(expected)[:300], old[:300]))
+            expected = new
         if printed != expected:
             wrong += 1
             print('  NOT AS THE RULE %s\n    expected: %s\n    printed:  %s' % (case, str(expected)[:300], str(printed)[:300]))
@@ -92,7 +127,7 @@ def serial_expectations(part, source):
     return expectations
 check('A B D p6-serial roundtrip', 'p6-serial', serial, serial_expectations('roundtrip', serial))
 if serial_read is not None:
-    check('A B D p6-serial cross-read', 'p6-serial', serial_read, serial_expectations('read', serial_read))
+    check('A B D p6-serial cross-read', 'p6-serial', serial_read, serial_expectations('read', serial_read), 'p6-serial-read')
 # Task 3: the whole lines of E-new-lines.tsv.
 expected_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pb-expected')
 new_lines = {'p6int': [], 'p6-serial': [], 'p6-serial-read': [], 'p6int-census': []}
@@ -105,6 +140,26 @@ check('E D p6-serial opaque.subbyte.*, opaque.slot.type.unused roundtrip (E-new-
 named['p6-serial-read'] = set()
 if serial_read is not None:
     check('E D p6-serial cross-read (E-new-lines.tsv)', 'p6-serial-read', serial_read, new_lines['p6-serial-read'])
+# Task 7: the new cases of the lists given with --on-top, and then every row
+# of those lists for these outputs must have been met by a rule above.
+if on_top:
+    for output_name, lines in (('p6int', p6int), ('p6num', p6num), ('p6-serial', serial), ('p6-serial-read', serial_read)):
+        if lines is None:
+            continue
+        new_cases = [(case, new) for case, (old, new, list_name) in on_top.get(output_name, {}).items() if old == NEW_CASE]
+        wrong = 0
+        for case, new in new_cases:
+            named[output_name].add(case)
+            on_top_applied.add((output_name, case))
+            if lines.get(case) != new:
+                wrong += 1
+                print('  NOT AS THE LIST %s\n    expected: %s\n    printed:  %s' % (case, new[:300], str(lines.get(case))[:300]))
+        problems += wrong
+        print('on top, %s: %d new cases checked, %d not as the list' % (output_name, len(new_cases), wrong))
+        unmet = [case for case in on_top.get(output_name, {}) if (output_name, case) not in on_top_applied]
+        problems += len(unmet)
+        print('on top, %s: %d rows, %d that no rule above names%s'
+              % (output_name, len(on_top.get(output_name, {})), len(unmet), ''.join('\n  NO RULE FOR ' + case for case in unmet)))
 # The object sizes: the sp_fastcreate line of each routine
 # census_<name>_create, reduced to its size literal and the type it names.
 if census_path is not None:

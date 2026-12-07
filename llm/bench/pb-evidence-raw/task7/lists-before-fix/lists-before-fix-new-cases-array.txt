@@ -1,0 +1,144 @@
+  NOT AS THE LIST diff-nqp spesh i8.late.refused
+    expected: DIED MVMArray: Type late_i8 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_i8 already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp spesh u16.late.refused
+    expected: DIED MVMArray: Type late_u16 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_u16 already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp spesh i64.late.refused
+    expected: DIED MVMArray: Type late_i64 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_i64 already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp spesh n64.late.refused
+    expected: DIED MVMArray: Type late_n64 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_n64 already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp spesh n32.late.refused
+    expected: DIED MVMArray: Type late_n32 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_n32 already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp spesh str.late.refused
+    expected: DIED MVMArray: Type late_str is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_str already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp spesh i8.late.refused.anon
+    expected: DIED MVMArray: Type <anon> is already in use and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+    printed:  DIED MVMArray: Type <anon> already has instances and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+  NOT AS THE LIST diff-nqp spesh i8.late.refused.empty
+    expected: DIED MVMArray: Type late_empty is already in use and cannot be composed with another element kind / live: elems=0 [] / new: [x]
+    printed:  DIED MVMArray: Type late_empty already has instances and cannot be composed with another element kind / live: elems=0 [] / new: [x]
+  NOT AS THE LIST diff-nqp spesh i8.late.refused.collected
+    expected: DIED MVMArray: Type late_collected is already in use and cannot be composed with another element kind / new: [x]
+    printed:  DIED MVMArray: Type late_collected already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST diff-nqp spesh i8.late.refused.hot
+    expected: DIED MVMArray: Type late_hot is already in use and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_hot already has instances and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+  NOT AS THE LIST diff-nqp spesh i8.late.emitted
+    expected: DIED MVMArray: Type late_emitted is already in use and cannot be composed with another element kind / new: [x]
+    printed:  DIED MVMArray: Type late_emitted already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST diff-nqp spesh i8.late.refused.then
+    expected: DIED MVMArray: Type late_then is already in use and cannot be composed with another element kind / composed / DIED MVMArray: Type late_then is already composed with another element kind / live: elems=1 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_then already has instances and cannot be composed with another element kind / composed / DIED MVMArray: Type late_then is already composed with another element kind / live: elems=1 [a] / new: [x]
+  NOT AS THE LIST diff-nqp spesh elemtype.int.late
+    expected: DIED MVMP6int: Type late_elem_int is already in use and cannot be composed with another width or signedness / bits=64 / new: [300]
+    printed:  DIED MVMP6int: Type late_elem_int is already composed with another width or signedness / bits=64 / new: [300]
+  NOT AS THE LIST diff-nqp spesh elemtype.num.late
+    expected: DIED MVMP6num: Type late_elem_num is already in use and cannot be composed with another width / bits=64 / new: [0.1]
+    printed:  DIED MVMP6num: Type late_elem_num is already composed with another width / bits=64 / new: [0.1]
+  NOT AS THE LIST diff-nqp spesh elemtype.int.second
+    expected: composed / DIED MVMP6int: Type late_elem_second is already in use and cannot be composed with another width or signedness / bits=64
+    printed:  composed / DIED MVMP6int: Type late_elem_second is already composed with another width or signedness / bits=64
+  NOT AS THE LIST diff-nqp spesh elemtype.refused.unmarked
+    expected: DIED MVMArray: Type late_refuser is already in use and cannot be composed with another element kind / composed / bits=8
+    printed:  DIED MVMArray: Type late_refuser already has instances and cannot be composed with another element kind / composed / bits=8
+diff-nqp spesh: 22 lines checked against G-new-lines.tsv, 16 not as the list
+  NOT AS THE LIST serial spesh late.type.roundtrip
+    expected: objects=1 DIED MVMArray: Type serial_late_type is already in use and cannot be composed with another element kind / new: [x]
+    printed:  objects=1 DIED MVMArray: Type serial_late_type already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST serial spesh late.array.roundtrip
+    expected: objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array is already in use and cannot be composed with another element kind / new: [x]
+    printed:  objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST serial spesh late.elemtype.roundtrip
+    expected: objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already in use and cannot be composed with another width or signedness / bits=64
+    printed:  objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already composed with another width or signedness / bits=64
+serial spesh: 3 lines checked against G-new-lines.tsv, 3 not as the list
+  NOT AS THE LIST serial-read spesh late.type.read
+    expected: objects=1 DIED MVMArray: Type serial_late_type is already in use and cannot be composed with another element kind / new: [x]
+    printed:  objects=1 DIED MVMArray: Type serial_late_type already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST serial-read spesh late.array.read
+    expected: objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array is already in use and cannot be composed with another element kind / new: [x]
+    printed:  objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST serial-read spesh late.elemtype.read
+    expected: objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already in use and cannot be composed with another width or signedness / bits=64
+    printed:  objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already composed with another width or signedness / bits=64
+serial-read spesh: 3 lines checked against G-new-lines.tsv, 3 not as the list
+  NOT AS THE LIST diff-nqp nospesh i8.late.refused
+    expected: DIED MVMArray: Type late_i8 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_i8 already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp nospesh u16.late.refused
+    expected: DIED MVMArray: Type late_u16 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_u16 already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp nospesh i64.late.refused
+    expected: DIED MVMArray: Type late_i64 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_i64 already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp nospesh n64.late.refused
+    expected: DIED MVMArray: Type late_n64 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_n64 already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp nospesh n32.late.refused
+    expected: DIED MVMArray: Type late_n32 is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_n32 already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp nospesh str.late.refused
+    expected: DIED MVMArray: Type late_str is already in use and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_str already has instances and cannot be composed with another element kind / live: elems=3 [a] / new: [x]
+  NOT AS THE LIST diff-nqp nospesh i8.late.refused.anon
+    expected: DIED MVMArray: Type <anon> is already in use and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+    printed:  DIED MVMArray: Type <anon> already has instances and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+  NOT AS THE LIST diff-nqp nospesh i8.late.refused.empty
+    expected: DIED MVMArray: Type late_empty is already in use and cannot be composed with another element kind / live: elems=0 [] / new: [x]
+    printed:  DIED MVMArray: Type late_empty already has instances and cannot be composed with another element kind / live: elems=0 [] / new: [x]
+  NOT AS THE LIST diff-nqp nospesh i8.late.refused.collected
+    expected: DIED MVMArray: Type late_collected is already in use and cannot be composed with another element kind / new: [x]
+    printed:  DIED MVMArray: Type late_collected already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST diff-nqp nospesh i8.late.refused.hot
+    expected: DIED MVMArray: Type late_hot is already in use and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_hot already has instances and cannot be composed with another element kind / live: elems=1 [a] / new: [x]
+  NOT AS THE LIST diff-nqp nospesh i8.late.refused.then
+    expected: DIED MVMArray: Type late_then is already in use and cannot be composed with another element kind / composed / DIED MVMArray: Type late_then is already composed with another element kind / live: elems=1 [a] / new: [x]
+    printed:  DIED MVMArray: Type late_then already has instances and cannot be composed with another element kind / composed / DIED MVMArray: Type late_then is already composed with another element kind / live: elems=1 [a] / new: [x]
+  NOT AS THE LIST diff-nqp nospesh elemtype.int.late
+    expected: DIED MVMP6int: Type late_elem_int is already in use and cannot be composed with another width or signedness / bits=64 / new: [300]
+    printed:  DIED MVMP6int: Type late_elem_int is already composed with another width or signedness / bits=64 / new: [300]
+  NOT AS THE LIST diff-nqp nospesh elemtype.num.late
+    expected: DIED MVMP6num: Type late_elem_num is already in use and cannot be composed with another width / bits=64 / new: [0.1]
+    printed:  DIED MVMP6num: Type late_elem_num is already composed with another width / bits=64 / new: [0.1]
+  NOT AS THE LIST diff-nqp nospesh elemtype.int.second
+    expected: composed / DIED MVMP6int: Type late_elem_second is already in use and cannot be composed with another width or signedness / bits=64
+    printed:  composed / DIED MVMP6int: Type late_elem_second is already composed with another width or signedness / bits=64
+  NOT AS THE LIST diff-nqp nospesh elemtype.refused.unmarked
+    expected: DIED MVMArray: Type late_refuser is already in use and cannot be composed with another element kind / composed / bits=8
+    printed:  DIED MVMArray: Type late_refuser already has instances and cannot be composed with another element kind / composed / bits=8
+diff-nqp nospesh: 22 lines checked against G-new-lines.tsv, 15 not as the list
+  NOT AS THE LIST serial nospesh late.type.roundtrip
+    expected: objects=1 DIED MVMArray: Type serial_late_type is already in use and cannot be composed with another element kind / new: [x]
+    printed:  objects=1 DIED MVMArray: Type serial_late_type already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST serial nospesh late.array.roundtrip
+    expected: objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array is already in use and cannot be composed with another element kind / new: [x]
+    printed:  objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST serial nospesh late.elemtype.roundtrip
+    expected: objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already in use and cannot be composed with another width or signedness / bits=64
+    printed:  objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already composed with another width or signedness / bits=64
+serial nospesh: 3 lines checked against G-new-lines.tsv, 3 not as the list
+  NOT AS THE LIST serial-read nospesh late.type.read
+    expected: objects=1 DIED MVMArray: Type serial_late_type is already in use and cannot be composed with another element kind / new: [x]
+    printed:  objects=1 DIED MVMArray: Type serial_late_type already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST serial-read nospesh late.array.read
+    expected: objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array is already in use and cannot be composed with another element kind / new: [x]
+    printed:  objects=3 VMArray elems=3 [first <null> (0.5)] +u,p elems=5 / DIED MVMArray: Type serial_late_array already has instances and cannot be composed with another element kind / new: [x]
+  NOT AS THE LIST serial-read nospesh late.elemtype.read
+    expected: objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already in use and cannot be composed with another width or signedness / bits=64
+    printed:  objects=2 VMArray elems=3 [-1 1311768467463790320 -9223372036854775808] +8,7 elems=5 / DIED MVMP6int: Type serial_late_elem is already composed with another width or signedness / bits=64
+serial-read nospesh: 3 lines checked against G-new-lines.tsv, 3 not as the list
+diff-nqp spesh: 22 lines added (22 named by the list, 0 blob and string-heap lines), 0 unnamed
+serial spesh: 9 lines added (3 named by the list, 6 blob and string-heap lines), 0 unnamed
+serial-read spesh: 3 lines added (3 named by the list, 0 blob and string-heap lines), 0 unnamed
+diff-nqp nospesh: 22 lines added (22 named by the list, 0 blob and string-heap lines), 0 unnamed
+serial nospesh: 9 lines added (3 named by the list, 6 blob and string-heap lines), 0 unnamed
+serial-read nospesh: 3 lines added (3 named by the list, 0 blob and string-heap lines), 0 unnamed
+on top: 43 rows (counted per setting), 0 that G-new-lines.tsv does not name
+problems: 43
+exit 1
