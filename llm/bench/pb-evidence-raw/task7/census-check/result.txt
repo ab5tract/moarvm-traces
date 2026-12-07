@@ -1,0 +1,7 @@
+MoarVM e866e80ad; the old program is 2b8dab957:tools/bench/repr/p6int-diff.nqp
+old-library-new-program: exit 0, 2642 lines, 0 bytes on stderr, census 1813 lines
+new-library-old-program: exit 0, 2640 lines, 0 bytes on stderr, census 1816 lines
+old library, new program against Task 7's census of pb2-zz: cmp exit 0
+new library, old program against Task 5's census of pb1-zz: cmp exit 0
+old library, new program: the output against Task 7's of pb2-zz: cmp exit 1 (9 lines differ)
+new library, old program: the output against Task 5's of pb1-zz: cmp exit 1 (7 lines differ)

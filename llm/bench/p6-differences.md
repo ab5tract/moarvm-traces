@@ -285,6 +285,7 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   it by P6opaque, or the type read from a serialized blob): `MVMP6int: Type %s is already composed with
   another width or signedness`, `MVMP6num: Type %s is already composed with another width`. A compose to what
   the type is stays accepted. Not airtight between threads: `cfix-open-bugs.md` OB37. Record: `pb-p6.md`.
+- 2026-12-07 (Task 7, after the hand-back): a type that was never composed and is in use is refused with a text of its own, `... is already in use and cannot be composed with another width or signedness` (P6num: `... another width`); the text above stays for a composed type (MoarVM `cb2293623` (C), `0d5e680cc` (Zig); `pb-evidence.md` section 16).
 
 ### D6. The C type codes
 

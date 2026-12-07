@@ -1,0 +1,9 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-zz/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-zz/lib MVM_SPESH_BLOCKING=1 /tmp/claude-1000/tune-zig-prefix/bin/nqp-m /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-D-fast-emission.nqp spesh (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+1. spesh: box_i into a never-composed P6int type in a branch never taken, the type then composed to 8 bits: DIED MVMP6int: Type fast_signed is already composed with another width or signedness; prim=1 bits=64 unsigned=0 [fixed: DIED MVMP6int: Type fast_signed is already in use and cannot be composed with another width or signedness; prim=1 bits=64 unsigned=0] BUG
+2. spesh: box_u into a never-composed P6int type in a branch never taken, the type then composed unsigned: DIED MVMP6int: Type fast_unsigned is already composed with another width or signedness; prim=1 bits=64 unsigned=0 [fixed: DIED MVMP6int: Type fast_unsigned is already in use and cannot be composed with another width or signedness; prim=1 bits=64 unsigned=0] BUG
+3. spesh: box_n into a never-composed P6num type in a branch never taken, the type then composed to 32 bits: DIED MVMP6num: Type fast_num is already composed with another width; prim=2 bits=64 unsigned=0 [fixed: DIED MVMP6num: Type fast_num is already in use and cannot be composed with another width; prim=2 bits=64 unsigned=0] BUG
+verdict: BUG in 3 of 3 checks
+----
+exit: 0

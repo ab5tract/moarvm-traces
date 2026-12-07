@@ -29,6 +29,18 @@ ba905bb5a..2b8dab957` over `src/6model`, `src/spesh`), and one comments-only com
 Every other commit of the branch is the port's (Zig, the port's unit tests, the differential programs,
 records, docs).
 
+**Added 2026-12-07 (Task 7, after the hand-back; the spec's "Amendment after the hand-back").** Two more C
+commits, each only the text of a refusal:
+
+| commit | subject | C files | belongs to |
+|---|---|---|---|
+| `cb2293623` | P6int, P6num: say "already in use" when a refused compose meets a type that was never composed | `P6int.c`, `P6num.c` | PR 4 |
+| `ef863ae07` | VMArray: say "is already in use" when a first compose is refused for a type in use | `VMArray.c` | PR 5 |
+
+Both apply to `origin/main` `fcbdd7ab7` on top of their stacks, and neither without the refusal it rewords
+(`pb-evidence-raw/task7/apply-check.sh`, `apply-check.txt`; a temporary index, nothing fetched). For
+offering they could as well be folded into `58f1ce770` and `d437a4618`.
+
 **How far the port's C is from upstream's in these files.** At the branch's start (`ba905bb5a`) `P6int.c`,
 `P6int.h`, `P6num.c`, `P6num.h`, `P6str.c`, `P6opaque.c`, `src/spesh/args.c` and `6model.h` are
 byte-identical to `origin/main` `fcbdd7ab7` (`git diff --stat origin/main ba905bb5a -- <those files>` is
@@ -116,7 +128,8 @@ offer any of it, and in which shape.
 ### PR 4. A type records that it has been used; P6int and P6num refuse a compose that would change a type in use
 
 - **Commits:** `43a7c6fa0` (the C part), then `58f1ce770`; with the part of `2b8dab957`'s comment in
-  `6model.h` that names the setters this PR has (the lines about the array belong to PR 5).
+  `6model.h` that names the setters this PR has (the lines about the array belong to PR 5); then
+  `cb2293623` (added 2026-12-07, Task 7: the second text).
 - **Fixes:** D5 and what D3 made visible. A P6int or P6num type could be composed again to another width or
   signedness, and the boxes, attribute slots and specialised code made for the old width were then read and
   written through the new one.
@@ -127,6 +140,10 @@ offer any of it, and in which shape.
   byte `composed` in `MVMP6intREPRData` and `MVMP6numREPRData` (18 and 16 bytes, from 16 and 14). Then the
   refusal: `MVMP6int: Type %s is already composed with another width or signedness`, `MVMP6num: Type %s is
   already composed with another width`; a compose that says what the type already is is accepted.
+  Since `cb2293623` (2026-12-07) those texts are for a type that is composed; a type that was never
+  composed and is in use is refused with `MVMP6int: Type %s is already in use and cannot be composed with
+  another width or signedness`, `MVMP6num: Type %s is already in use and cannot be composed with another
+  width`.
 - **What a maintainer has to rule on:** this is new behaviour, not only a repair. It refuses something that
   is accepted today; a type read from a precompiled file counts as composed and as used (the marker is not
   in the file; the format does not change); the refusal is not airtight between threads (OB37: no lock and
@@ -145,7 +162,8 @@ offer any of it, and in which shape.
 
 ### PR 5. VMArray: a first compose of a type in use is refused
 
-- **Commits:** `74d00ce0b`, `d437a4618`, `de0fa8faa`, and the array's lines of `2b8dab957`'s comment.
+- **Commits:** `74d00ce0b`, `d437a4618`, `de0fa8faa`, and the array's lines of `2b8dab957`'s comment;
+  then `ef863ae07` (added 2026-12-07, Task 7: the refusal's text, one string).
   `de0fa8faa` could also be a pull request of its own after this one: it is another root cause (OB39's row
   for the array), and it has an effect only with PR 4's refusal in place.
 - **Fixes:** OB11. #2081 refuses a second compose of an array type to another element kind; a type that was
@@ -157,7 +175,9 @@ offer any of it, and in which shape.
 - **What it adds:** the array's `allocate` becomes a function of its own that sets the byte; the `create`
   arm of its `spesh` and `src/spesh/args.c` (the slurpy positional array) set it where they emit
   `sp_fastcreate`; `deserialize_repr_data` sets it; then the refusal `MVMArray: Type %s already has
-  instances and cannot be composed with another element kind`, after #2081's.
+  instances and cannot be composed with another element kind`, after #2081's. Since `ef863ae07`
+  (2026-12-07, Task 7, by the owner's word) the text is `MVMArray: Type %s is already in use and cannot be
+  composed with another element kind`; #2081's own text is not touched.
 - **Depends on:** PR 4's first commit (the byte and `MVM_6model_note_type_used`); **and upstream #2081**
   (`d437a4618` and `de0fa8faa` change the `compose` #2081 writes and do not apply without it).
 - **Open upstream PRs it touches or follows:**
@@ -225,6 +245,11 @@ files a branch changes and the functions its hunks are in), the state of the pul
   used (boxed, or taken as an array's element type); the array has a text of its own for that case
   ("already has instances and cannot be composed with another element kind"). The text is the one the
   interlude's spec gives, and the C and the Zig print the same.
+  **Answered 2026-12-07 (Task 7).** The owner amended the spec ("Amendment after the hand-back"): a type
+  that was never composed and is in use now has a text of its own in P6int and P6num (`cb2293623`, PR 4),
+  and the array's text for the same case was aligned with it, "is already in use and cannot be composed
+  with another element kind" (`ef863ae07`, PR 5). Zig twins `0d5e680cc`, `c0110e231`; evidence
+  `pb-evidence.md` section 16.
 - **PR 4's description** should not say that code specialised for a type is protected: fast allocations
   are, a folded `objprimspec` is not (`cfix-open-bugs.md` OB46).
 - The review also applied the whole stack to `origin/main` textually: PR 2, PR 3, PR 1, PR 4, #2081's two

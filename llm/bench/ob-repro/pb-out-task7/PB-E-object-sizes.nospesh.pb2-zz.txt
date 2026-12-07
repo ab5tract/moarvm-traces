@@ -1,0 +1,31 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb2-zz/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb2-zz/lib MVM_SPESH_DISABLE=1 sh -c "/tmp/claude-1000/tune-zig-prefix/bin/nqp-m" "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-E-object-sizes.nqp" "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/pb-out-task7/PB-E-sizes.nospesh.pb2-zz.snapshot" && python3 "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-E-heap-snapshot-sizes.py" "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/pb-out-task7/PB-E-sizes.nospesh.pb2-zz.snapshot" (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+wrote a heap snapshot with ten objects of each of 12 classes and of each class read back
+pb_e_i1_alone: 10 objects of 40 bytes [fixed: 10 objects of 40 bytes] as fixed
+pb_e_i1_alone_read: 10 objects of 40 bytes [fixed: 10 objects of 40 bytes] as fixed
+pb_e_i2_alone: 10 objects of 40 bytes [fixed: 10 objects of 40 bytes] as fixed
+pb_e_i2_alone_read: 10 objects of 40 bytes [fixed: 10 objects of 40 bytes] as fixed
+pb_e_i4_alone: 10 objects of 40 bytes [fixed: 10 objects of 40 bytes] as fixed
+pb_e_i4_alone_read: 10 objects of 40 bytes [fixed: 10 objects of 40 bytes] as fixed
+pb_e_i4_i8: 10 objects of 40 bytes [fixed: 10 objects of 40 bytes] as fixed
+pb_e_i4_i8_read: 10 objects of 40 bytes [fixed: 10 objects of 40 bytes] as fixed
+pb_e_i64_i1: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_i64_i1_read: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_i64_i2: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_i64_i2_read: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_i64_i4: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_i64_i4_read: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_i64_i8: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_i64_i8_read: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_i8_i16_i32_i64: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_i8_i16_i32_i64_read: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_nine_i4: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_nine_i4_read: 10 objects of 48 bytes [fixed: 10 objects of 48 bytes] as fixed
+pb_e_obj_i8_obj: 10 objects of 56 bytes [fixed: 10 objects of 56 bytes] as fixed
+pb_e_obj_i8_obj_read: 10 objects of 56 bytes [fixed: 10 objects of 56 bytes] as fixed
+pb_e_subbyte: 10 objects of 64 bytes [fixed: 10 objects of 64 bytes] as fixed
+pb_e_subbyte_read: 10 objects of 64 bytes [fixed: 10 objects of 64 bytes] as fixed
+verdict: fixed (24 checks)
+----
+exit: 0

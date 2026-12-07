@@ -1,0 +1,27 @@
+== test-default: Build Summary: 104/107 steps succeeded (1 failed); 303/320 tests passed (12 skipped, 5 failed)
+  failed: vmarray_elements_test.test.a first compose of an array type in use to another element kind is refused
+  failed: p6int_test.test.a compose to another width or signedness is refused once the type is composed or used
+  failed: p6int_test.test.the Zig table's allocate slot marks the type: its first compose to another width is refused
+  failed: p6num_test.test.a compose to another width is refused once the type is composed or used
+  failed: p6num_test.test.the Zig table's allocate slot marks the type: its first compose to another width is refused
+  rows of p6int_test.test.a compose to another width or signedness is refused once the type is composed or used: 8 failed: 13z 13L 14z 14L 15z 15L 16z 16L
+  rows of p6num_test.test.a compose to another width is refused once the type is composed or used: 8 failed: 9z 9L 10z 10L 11z 11L 12z 12L
+  rows of vmarray_elements_test.test.a first compose of an array type in use to another element kind is refused: 10 failed: 5z 5L 6z 6L 7z 7L 8z 8L 12z 12L
+== test-vmarray: Build Summary: 104/107 steps succeeded (1 failed); 303/320 tests passed (12 skipped, 5 failed)
+  failed: vmarray_elements_test.test.a first compose of an array type in use to another element kind is refused
+  failed: p6int_test.test.a compose to another width or signedness is refused once the type is composed or used
+  failed: p6int_test.test.the Zig table's allocate slot marks the type: its first compose to another width is refused
+  failed: p6num_test.test.a compose to another width is refused once the type is composed or used
+  failed: p6num_test.test.the Zig table's allocate slot marks the type: its first compose to another width is refused
+  rows of p6int_test.test.a compose to another width or signedness is refused once the type is composed or used: 8 failed: 13z 13L 14z 14L 15z 15L 16z 16L
+  rows of p6num_test.test.a compose to another width is refused once the type is composed or used: 8 failed: 9z 9L 10z 10L 11z 11L 12z 12L
+  rows of vmarray_elements_test.test.a first compose of an array type in use to another element kind is refused: 10 failed: 5z 5L 6z 6L 7z 7L 8z 8L 12z 12L
+== test-none: Build Summary: 104/107 steps succeeded (1 failed); 303/320 tests passed (12 skipped, 5 failed)
+  failed: vmarray_elements_test.test.a first compose of an array type in use to another element kind is refused
+  failed: p6int_test.test.a compose to another width or signedness is refused once the type is composed or used
+  failed: p6int_test.test.the Zig table's allocate slot marks the type: its first compose to another width is refused
+  failed: p6num_test.test.a compose to another width is refused once the type is composed or used
+  failed: p6num_test.test.the Zig table's allocate slot marks the type: its first compose to another width is refused
+  rows of p6int_test.test.a compose to another width or signedness is refused once the type is composed or used: 8 failed: 13z 13L 14z 14L 15z 15L 16z 16L
+  rows of p6num_test.test.a compose to another width is refused once the type is composed or used: 8 failed: 9z 9L 10z 10L 11z 11L 12z 12L
+  rows of vmarray_elements_test.test.a first compose of an array type in use to another element kind is refused: 10 failed: 5z 5L 6z 6L 7z 7L 8z 8L 12z 12L

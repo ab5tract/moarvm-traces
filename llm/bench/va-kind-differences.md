@@ -62,7 +62,7 @@ fixes and their Zig mirror. The rows are not rewritten; this is what they say no
   `ob-repro/PB-G-vmarray-compose.nqp`, and the cases `recomposed.refused.*` of `vmarray-diff.nqp`.
 - New in Task 4, on top of row 32 (compose): a **first** compose of a type that has been used (an array
   allocated, a fast allocation emitted, the type read from a file) to a kind other than object is refused
-  (`MVMArray: Type <name> already has instances and cannot be composed with another element kind`;
+  (`MVMArray: Type <name> already has instances and cannot be composed with another element kind`; note 2026-12-07, Task 7: now `... is already in use and cannot be composed with another element kind`, C `ef863ae07`, Zig `c0110e231`;
   `cfix-open-bugs.md` OB11; C `d437a4618`, Zig `ad11f6d74`, the flag `74d00ce0b` / `012df1b62`), and an
   array type that takes its kind from an element type marks that type as used (OB39's array row; C
   `de0fa8faa`, Zig `784eddebf`). The rows this touches: 32 (compose), 33 (`deserialize_repr_data` sets

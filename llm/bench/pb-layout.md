@@ -457,7 +457,7 @@ Records only, one traces commit (`f529e98`) before any code.
    `opaque.slot.type.unused` of `p6-serial.nqp`. A class's blob names its attribute type by a context's
    handle and an index; the reader of the cross-read makes that context itself, with a P6int type nothing
    has composed or used, reads the class, and composes the type to 8 bits. With the mark the compose is
-   refused ("Type slot_type is already composed with another width or signedness"). In the writer's own round
+   refused ("Type slot_type is already composed with another width or signedness"; note 2026-12-07, Task 7: since MoarVM `cb2293623` and `0d5e680cc` the text for this type, which was never composed, is "Type slot_type is already in use and cannot be composed with another width or signedness"). In the writer's own round
    trip the class's compose has marked the type already, so only the cross-read isolates the call; `diff.sh`
    runs it both ways. **The mutation:** a scratch build without the mark
    (`pb-layout-raw/mutation-no-mark-in-deserialize.patch`, `pbt-mu`) prints, in the cross-read, `objects=1

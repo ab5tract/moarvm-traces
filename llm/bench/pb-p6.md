@@ -129,7 +129,20 @@ has is refused when the type is **composed** or **has been used**:
 - `MVMP6int: Type %s is already composed with another width or signedness`
 - `MVMP6num: Type %s is already composed with another width`
 
-(`%s` is the type's debug name, `<anon>` when it has none.) A compose whose result is what the type is stays
+(`%s` is the type's debug name, `<anon>` when it has none.)
+
+**Note 2026-12-07 (Task 7, after the hand-back; the spec's "Amendment after the hand-back").** Those two
+texts are now the refusal of a type that is **composed** (by a compose with its key, or read from a file),
+whether or not it has also been used. A type that was **never composed and is in use** is refused with a
+text of its own: `MVMP6int: Type %s is already in use and cannot be composed with another width or
+signedness`, `MVMP6num: Type %s is already in use and cannot be composed with another width`. Which
+composes are refused, the order inside compose and what a refused compose leaves are unchanged (C
+`cb2293623`, Zig `0d5e680cc`; lists `pb-expected/D2.tsv`; `pb-evidence.md` section 16). Wherever this record
+and the lists of Tasks 1 to 5 print the first text for a type that was only used (`compose.instance.first.*`,
+`opaque.slot.type.unused`, the element types of the array's `elemtype.*` and `late.elemtype` cases, checks 5
+and 6 of PB-D-recompose and PB-D-fast-emission), the builds from Task 7 on print the second.
+
+A compose whose result is what the type is stays
 accepted and changes nothing; so does the first compose of a type that is neither composed nor used. A
 second compose that leaves `unsigned` out keeps the type's signedness, which with the same width is the same
 result (settled by the controller). The order inside compose: read `bits`, map a type code, check the width,

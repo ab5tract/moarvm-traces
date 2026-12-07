@@ -157,3 +157,24 @@ corrections (rows A4 and A8 above among them), a new register entry OB46 for a g
 and MoarVM `ed7e354f4`, which renames short variables in new and touched code and changes no generated
 code and no output (`pb-evidence.md` section 15). The ledger is `traces/llm/bench/pb-ledger.md`. Nothing is
 merged and nothing is pushed.
+
+**Task 7, 2026-12-07 (after the hand-back).** By the owner's amendment of the spec ("Amendment after the
+hand-back (2026-12-07)") the refused composes have new texts for a type that is in use and was never
+composed: P6int and P6num say `... is already in use and cannot be composed with another width or
+signedness` (P6num: `... another width`) and keep `... is already composed with ...` for a composed type;
+the array's first-compose refusal says `... is already in use and cannot be composed with another element
+kind` where it said "already has instances" (the owner the same day: "align the array's texts too");
+#2081's text is not touched. Nothing else changes: which composes are refused, the order inside compose,
+what a refused compose leaves. In the task's order: the lists `pb-expected/D2.tsv` (22 rows) and `G2.tsv`
+(17) before any library change (traces `2da5426`); tests first (`97f2bdb75`, `f9ea970d2`: 5 of 320 unit
+tests fail in each selection, by the rows the lists name); C `cb2293623` (P6int, P6num) and `ef863ae07`
+(the array), then Zig `0d5e680cc` and `c0110e231`; docs `e866e80ad`. Verified on three builds at
+`e866e80ad` (`pb2-c4`, `pb2-c3`, `pb2-zz`; `pb-evidence.md` section 16): both `diff.sh --programs=all`
+exit 0, identical; the campaign's tip against the new tip differs in exactly the two lists (39 rows, 0
+findings); the branch's start against the new tip holds with Task 5's checkers (0 findings, 0 problems);
+every reproduction "fixed" on the three builds; unit tests 308 of 320 passed, 12 skipped, in the three
+selections; exports 3037 and equal; nqp's suite and Rakudo's `make test` with verdict lists equal to the
+base's; none of the old or new texts in a build or suite log. One thing outside the lists was looked at
+and explained: the specialiser's census of `p6int-diff.nqp` differs between the two tips because the
+program gained two cases, not because of the library (section 16.6). Not asked for and not run: spectest,
+full cleanup, stress builds, the safe build, instruction counts. Nothing is merged and nothing is pushed.

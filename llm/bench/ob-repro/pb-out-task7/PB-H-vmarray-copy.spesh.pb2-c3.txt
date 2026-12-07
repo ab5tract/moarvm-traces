@@ -1,0 +1,17 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb2-c3/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb2-c3/lib  /tmp/claude-1000/tune-zig-prefix/bin/nqp-m /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-H-vmarray-copy.nqp (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+1a. a hash with one key spliced into an integer array (a read of the hash by index says: DIED This representation (VMHash) does not support positional access (for type BOOTHash)): DIED MVMArray: Can only splice from a VMArray, got a VMHash; the target: elems=3 [1 2 3] [fixed: DIED MVMArray: Can only splice from a VMArray, got a VMHash; the target: elems=3 [1 2 3]] as fixed
+1b. a one-dimensional MultiDimArray of two 64-bit integers (10, 20) spliced into an integer array at 1, replacing 1: DIED MVMArray: Can only splice from a VMArray, got a MultiDimArray; the target: elems=3 [1 2 3] [fixed: DIED MVMArray: Can only splice from a VMArray, got a MultiDimArray; the target: elems=3 [1 2 3]] as fixed
+2a. a string array spliced into an object array: spliced; the target: elems=4 [fixed: spliced; the target: elems=4] as fixed
+2b. an integer array spliced into a num array: DIED MVMArray: Cannot splice from an array of integers into an array of numbers; the target: elems=3 [1.5 2.5 3.5] [fixed: DIED MVMArray: Cannot splice from an array of integers into an array of numbers; the target: elems=3 [1.5 2.5 3.5]] as fixed
+2c. a num array spliced into an integer array: DIED MVMArray: Cannot splice from an array of numbers into an array of integers; the target: elems=3 [1 2 3] [fixed: DIED MVMArray: Cannot splice from an array of numbers into an array of integers; the target: elems=3 [1 2 3]] as fixed
+2d. an object array spliced into a string array: DIED MVMArray: Cannot splice from an array of objects into an array of strings; the target: elems=3 [x y z] [fixed: DIED MVMArray: Cannot splice from an array of objects into an array of strings; the target: elems=3 [x y z]] as fixed
+2e. an object array spliced into an integer array: DIED MVMArray: Cannot splice from an array of objects into an array of integers; the target: elems=3 [1 2 3] [fixed: DIED MVMArray: Cannot splice from an array of objects into an array of integers; the target: elems=3 [1 2 3]] as fixed
+2f. an integer array spliced into an object array: DIED MVMArray: Cannot splice from an array of integers into an array of objects; the target: elems=3 [fixed: DIED MVMArray: Cannot splice from an array of integers into an array of objects; the target: elems=3] as fixed
+3a. a 64-bit integer array (300, -1) spliced into an 8-bit integer array: spliced; the target: elems=4 [1 44 -1 2] [fixed: spliced; the target: elems=4 [1 44 -1 2]] as fixed
+3b. a 64-bit integer array (-1, 70000) spliced into a 16-bit unsigned integer array: spliced; the target: elems=3 [1 65535 4464] [fixed: spliced; the target: elems=3 [1 65535 4464]] as fixed
+3c. a 64-bit num array (0.1, 1.5) spliced into a 32-bit num array: spliced; the target: elems=3 [0.25 0.10000000149011612 1.5] [fixed: spliced; the target: elems=3 [0.25 0.10000000149011612 1.5]] as fixed
+verdict: fixed (11 checks)
+----
+exit: 0

@@ -1,0 +1,5 @@
+lines: 1816 and 1813
+only in the first:  <mainline>@1 #1: sp_bind_s_nowb r, liti16(24), r
+only in the first:  <mainline>@1 #1: sp_fastcreate r, liti16(32), sslot
+only in the first:  <mainline>@1 #1: sp_fastcreate r, liti16(32), sslot # box_s into a BOOTStr
+lines only in the first: 3; only in the second: 0

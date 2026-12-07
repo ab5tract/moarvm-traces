@@ -70,6 +70,7 @@ FINDINGS
    The array has a separate text for its case ("already has instances and cannot be composed ..."). The
    spec defined the P6 text, so the code is not wrong. For upstream PR 4 the wording is worth a second
    look. All three builds print identical output, so C and Zig agree.
+   Note 2026-12-07 (Task 7, after this review): answered by the owner's amendment of the spec; a type that was never composed and is in use now has its own text in P6int and P6num, and the array's was aligned with it (`pb-evidence.md` section 16).
 
 3. Minor, READ (from the raw file). One instruction-count summary is too broad.
    - Where: pb-evidence.md §0, and plan Outcome A8.

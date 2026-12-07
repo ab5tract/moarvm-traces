@@ -700,6 +700,8 @@ with the exception-handler mechanism MoarVM uses elsewhere for temporary C buffe
 
 ## OB11. Recompose gap: a first compose of a type that already has instances
 
+Note 2026-12-07 (Task 7 of the ported-bugs interlude, after the hand-back): the refusal's text below is now `MVMArray: Type <name> is already in use and cannot be composed with another element kind`, by the owner's word (C `ef863ae07`, Zig `c0110e231`; `pb-evidence.md` section 16); nothing else about the fix changed.
+
 Status 2026-12-07: **fixed in the port** by area G of the ported-bugs interlude, in C and Zig (record
 `pb-vmarray.md`). The owner's ruling settled the design question below (spec
 `2026-12-06-ported-bugs-interlude-design.md`, decision 1 and "Amendments after task 1", 1 and 2): the type
@@ -1863,6 +1865,8 @@ tests run the function under the testing allocator only on complete input).
 
 ## OB37. The refusal to recompose a type in use is not airtight between threads (added 2026-12-07)
 
+Note 2026-12-07 (Task 7, after the hand-back): the refusals this entry is about have new texts for a type that is in use and was never composed (P6int, P6num: `... is already in use and cannot be composed with another width ...`; the array: `... is already in use and cannot be composed with another element kind`); the windows are unchanged, and a race on P6int's or P6num's `composed` byte can now also choose the other of the two texts (`pb-evidence.md` section 16).
+
 **Status.** A known limit, entered by the owner's ruling of 2026-12-06 (spec
 `traces/llm/specs/2026-12-06-ported-bugs-interlude-design.md`, "Amendments after task 1", 5): recorded with its
 windows, not closed. It is a limit of the fix of area D (MoarVM `43a7c6fa0`, `58f1ce770` and their Zig twins
@@ -1997,6 +2001,8 @@ allocating) does not change it, in the C or in the Zig: the pointer that dangles
 `get_storage_spec` already answer for an STable without REPR data).
 
 ## OB39. Only P6opaque marks a type as used when a slot is laid out from it (added 2026-12-07)
+
+Note 2026-12-07 (Task 7, after the hand-back): a type that such a mark makes "used" was never composed, so the refusal it then meets has the text `... is already in use and cannot be composed with another width ...` since MoarVM `cb2293623` and `0d5e680cc`, not the "already composed" text (`pb-evidence.md` section 16).
 
 Corrected 2026-12-07 (Task 3 Step 0, after the review of Task 2): the first text left CArray out, said "past
 it" of every REPR alike, and did not say which direction a first compose can take. Every statement below was

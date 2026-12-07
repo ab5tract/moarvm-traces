@@ -8,6 +8,10 @@ are in `pb-evidence-raw/` (copies of what the runs left in `.superpowers/pb/task
 `ob-repro/OB44-mixin-stub-layout/out-tip-task5/`. The driver is `pb-evidence-raw/master.sh`; its stages,
 with start, end and exit status, are in `master.log`.
 
+Note 2026-12-07: section 16 is Task 7's, made after the hand-back (the texts of the refused composes; its
+own builds `pb2-*`, its raw files in `pb-evidence-raw/task7/`). The refusal texts quoted in sections 0 to
+15 are those of the campaign's tip, `2b8dab957`.
+
 This file is the index: one section per gate, with its result and its raw file. What each fix is and why is
 in the task records `pb-p6.md` (areas A to D), `pb-layout.md` (areas F and E) and `pb-vmarray.md` (area G).
 
@@ -548,3 +552,191 @@ changed in this record and after it:
   version string and the prefix's path, which sort differently in the read-only data, move what the code
   points at); `diff.sh --programs=vmarray --runs=1` with `pb1-c4` as base and that build as head: exit 0,
   identical, and its eight first outputs byte-identical to section 2's. The scratch build is removed.
+
+## 16. Task 7: the texts of the refused composes (2026-12-07, after the hand-back)
+
+The spec's "Amendment after the hand-back (2026-12-07)", both paragraphs. P6int and P6num now have two
+refusal texts: a type that is composed (by a compose with its key, or read from a file) keeps `... is
+already composed with another width or signedness` (P6num: `... another width`), whether or not it has
+also been used; a type that was never composed and is in use prints `... is already in use and cannot be
+composed with another width or signedness` (P6num: `... another width`). By the owner's word of the same
+day the array's text for a first compose of a type in use follows: `MVMArray: Type %s is already in use and
+cannot be composed with another element kind`, where it said "already has instances"; #2081's text for a
+second compose is not touched. Which composes are refused, the order inside each compose and what a refused
+compose leaves are unchanged, in C and in Zig.
+
+Everything here was run on 2026-12-07 between 11:15 and 12:10 CET. Raw files: `pb-evidence-raw/task7/`
+(copies of `.superpowers/pb/task7/`, with `<home>` for the home directory) and `ob-repro/pb-out-task7/`.
+The driver is `pb-evidence-raw/task7/master.sh` (stages and exit statuses in `master.log`); the unit tests
+were run by `unit.sh`.
+
+### 16.1 The commits
+
+| MoarVM | what |
+|---|---|
+| `97f2bdb75` | tests first, P6int and P6num: unit-test rows and differential cases; no library change |
+| `f9ea970d2` | test first, the array: the unit test expects the new text |
+| `cb2293623` | **C**, `P6int.c` and `P6num.c`: the second text (candidate for PR 4 of `pb-upstream-candidates.md`) |
+| `ef863ae07` | **C**, `VMArray.c`: the array's text, one string (candidate for PR 5) |
+| `0d5e680cc` | Zig, `p6/int.zig` and `p6/num.zig` |
+| `c0110e231` | Zig, `vmarray/serial.zig` |
+| `e866e80ad` | `docs/zig-build.md`: the texts in the P6 section and in the array's |
+
+Traces: `2da5426` (the spec's second paragraph, the lists `pb-expected/D2.tsv` and `G2.tsv` with their
+generator, `compare-tips.py`, the `--on-top` argument of the two new-cases checkers) is older than every
+library commit above; `3a11993` (the reproductions expect the new texts) is older than the C commits.
+
+### 16.2 The lists, written before the fix
+
+`pb-expected/generate-D2-G2.py` writes both lists from the definition; its header gives the decision for
+each of the 55 lines of the campaign's tip that print a P6int or P6num refusal (39 keep their text: every
+type made by `int_type()` or `num_type()`, which compose, and `int.recomposed.after.read`; 16 change) and
+for the 17 that print the array's (all change). No case was unclear.
+
+| list | rows | by output |
+|---|---|---|
+| `D2.tsv` | 22: 16 changed lines, 6 lines of new cases | p6int 9 (7 + 2), p6num 4 (2 + 2), p6-serial 2 (1 + 1), p6-serial-read 2 (1 + 1), diff-nqp 3, serial 1, serial-read 1 |
+| `G2.tsv` | 17, all changed lines | diff-nqp 12 in both settings and 1 with the specialiser only (`i8.late.emitted`), serial 2, serial-read 2 |
+
+The rows of `D2.tsv` in the array's programs are element types: a P6int or P6num type an array type took
+its kind from, never composed, then composed to another width. The new cases: a type without a debug name
+(`compose.instance.first.anon.8`, `.anon.32`); one type through both texts
+(`compose.instance.first.then`, P6int and P6num: refused twice as "in use", then composed to what it is,
+then refused as "composed"); and P6num's twin of `int.recomposed.after.read` (`num.recomposed.after.read`:
+a type read from a blob counts as composed and keeps the old text).
+
+Before any library change the lists were held against the campaign's tip
+(`pb-evidence-raw/task7/lists-before-fix/`): every `old` text is what the tip prints (0 `OLD` findings),
+and every row is reported as not yet met.
+
+### 16.3 The tests first
+
+Unit tests, `zig build test` in the three selections, three times (`unit-1-tests-only/`, `unit-2-after-c/`,
+`unit-3-tip/`: `unit.tsv`, the three logs, `failing-rows.txt`, `commit.txt`). A row has two sides: `z`, the
+Zig function called directly, and `L`, the linked library (the C REPR where the selection links it).
+
+| run | result in each selection | rows that fail |
+|---|---|---|
+| tests alone, library unchanged (`506960d3c` and the tests in the working tree) | 303 of 320 passed, 12 skipped, 5 failed | P6int rows 13 to 16, P6num rows 9 to 12, array rows 5 to 8 and 12, both sides, in every selection; and the two tests "the Zig table's allocate slot marks the type" |
+| after the two C commits (`ef863ae07`) | 303 of 320, 5 failed | default: as above, both sides. `-Dzig-reprs=VMArray`: P6int 13z to 16z and P6num 9z to 12z (the library side passes), the array's rows on both sides. `-Dzig-reprs=false`: the Zig sides only (P6int 13z to 16z, P6num 9z to 12z, array 5z to 8z and 12z) |
+| at the tip (`e866e80ad`) | **308 of 320 passed, 12 skipped**, 107 of 107 steps, in each selection | none |
+
+The rows: P6int 13 to 16 and P6num 9 to 12 are a first compose of a type that has a box (without and with
+a debug name), an allocated object, a clone. P6int 20 to 23 and P6num 16 to 19 are new and expect the old
+text: a type that is composed and used, in either order, without and with a debug name; they pass in all
+three runs. The array's rows 5 to 8 and 12 are the refused first composes of the test (four kinds, and the
+type without a debug name). The count stays 308 because rows were added to existing tests. `zig fmt
+--check src/zig build.zig build/zig tools/zig`: exit 0 in each run (`fmt.txt`).
+
+The differential cases added by `97f2bdb75` were run once on `pb1-zz` before the fix
+(`pre-fix-new-cases.txt`): every refusal in them has the old text there, so the four lines whose text the
+lists expect to be new (`compose.instance.first.anon.*` and `.then`, P6int and P6num) are not yet as their
+rows, and `num.recomposed.after.read` already is.
+
+### 16.4 The builds and the exports
+
+`pb2-c4` (`-Dzig-reprs=false`), `pb2-c3` (`-Dzig-reprs=VMArray`), `pb2-zz` (default), built one at a time
+with `pb-base-raw/build.sh` at `e866e80ad` (`2026.11-502-ge866e80ad`), exit 0, 36 s each (`builds.tsv`).
+No MoarVM commit was made between the builds and the end of the runs. Exports: 3037 symbols in each;
+`pb2-zz`'s list is byte-identical to `pb2-c4`'s, `pb2-c3`'s and `pb1-zz`'s (`exports/exports-cmp.txt`,
+four `cmp` exit 0; `exports/prefixes.tsv` has checksums and sizes). The kept builds `pb0-*` and `pb1-*`
+were not rebuilt.
+
+### 16.5 C against Zig
+
+| run | result | raw |
+|---|---|---|
+| `diff.sh --programs=all`, base `pb2-c4`, head `pb2-zz` | **exit 0, identical**, both settings, 3 runs a side, cross-read identical, spesh census identical, 454 s | `diff/diff-c4.log` |
+| `diff.sh --programs=all`, base `pb2-c3`, head `pb2-zz` | **exit 0, identical**, the same, 459 s | `diff/diff-c3.log` |
+
+Lines: diff-nqp 11,128, diff-raku 2,497, serial 205, devirt 10, p6int 2,642 (2,640 before), p6num 543
+(541), p6str 195, p6-raku 956, p6-serial 178 (175).
+
+### 16.6 The campaign's tip against Task 7's tip
+
+`pb-expected/compare-tips.py` with Task 5's kept outputs of `pb1-zz` (`.superpowers/pb/task5/diff-c4/`)
+as the old side, the head of each of the two comparisons above as the new side, and `D2.tsv` and `G2.tsv`:
+**39 rows read, 0 findings**, twice, the two outputs byte-identical (`compare-tips-diff-c4.txt`,
+`compare-tips-diff-c3.txt`). Per output, in both settings unless said:
+
+| output | changed | added | rows that apply |
+|---|---|---|---|
+| diff-nqp | 16 with the specialiser, 15 without | 0 | 16, 15 (3 of `D2.tsv`, 12 or 13 of `G2.tsv`) |
+| serial | 3 | 0 | 3 (1 + 2) |
+| serial-read | 3 | 0 | 3 (1 + 2) |
+| p6int | 7 | 2 | 9 |
+| p6num | 2 | 2 | 4 |
+| p6-serial | 1 | 3 (the new case's `.roundtrip`, `.blob`, `.strings`) | 2 |
+| p6-serial-read | 1, and the count `done: 58` to 59 | 1 | 2 |
+| diff-raku, devirt, p6str, p6-raku | 0 | 0 | 0 |
+
+No line was removed. So the two tips differ in exactly the two lists.
+
+**The specialiser's census** (not a line of a program's output; the lists do not cover it). The censuses
+of p6num, p6str and p6-raku are byte-identical between the tips (`census-cmp-diff-c4.txt`, `-c3.txt`: nine
+`cmp` exit 0 each). p6int's is not, which made the driver's stage `compare` exit 1: 1,816 lines at the
+campaign's tip, 1,813 now. The difference is the program's, not the library's (`census-check.sh`,
+`census-check/result.txt`): `pb1-zz` (the old library) running the program as it is now gives a census
+byte-identical to `pb2-zz`'s, and `pb2-zz` running the program as it was gives one byte-identical to Task
+5's of `pb1-zz`. What differs (`census-difference.py`, `census-difference.txt`): the order of some lines;
+the id the log prints after an inlined routine's name, higher by six for the thirteen
+`census_subbyte_*` loops, which follow the two new cases in the program; and three lines of the program's
+mainline that are no longer there (`sp_fastcreate` twice, one of them a `box_s` into a `BOOTStr`, and an
+`sp_bind_s_nowb`): the mainline is one frame, the new cases are in it, and its one specialisation came out
+differently. Why exactly those three was not looked into further. Between C and Zig the census is identical
+(16.5), and all twelve census files of p6int of the two comparisons are one file.
+
+### 16.7 The branch's start against Task 7's tip
+
+Task 5's checkers on the head of each comparison, the two outputs of each byte-identical:
+`pb-vmarray-raw/compare.py` with the lists A to H: **0 findings**, 376 listed lines and 376 changed, as in
+section 3 (`compare-start-diff-c4.txt`, `-c3.txt`). The new-cases checkers with `--on-top=D2.tsv
+--on-top=G2.tsv`: the array's **0 problems** (43 rows counted per setting, each first equal to what
+`G-new-lines.tsv` expects in its `old` and then held to its `new`), P6's **0 problems** (17 rows, 6 of them
+new cases; the census rule of area E, 13 routines, still holds) (`new-cases-array-diff-c4.txt`,
+`new-cases-p6-diff-c4.txt`, and `-c3`). Without the argument both checkers print on Task 5's kept outputs
+what Task 5 kept (compared with `cmp` when the argument was added).
+
+### 16.8 The reproductions
+
+`ob-repro/PB-run.sh` on `pb1-c4`, `pb1-c3`, `pb1-zz` and on `pb2-c4`, `pb2-c3`, `pb2-zz` in one pass, 25
+program-and-setting rows a build (`repro.txt`; outputs in `ob-repro/pb-out-task7/`).
+
+- **`pb2-*`: every reproduction "fixed"**, in both settings, on all three builds (PB-D-recompose 22 checks,
+  PB-D-fast-emission 3, PB-G-vmarray-compose 9, PB-G-fast-emission 3, and the others as in section 4).
+- `pb1-*`, the campaign's tip, with the reproductions as they are now: the rows are section 4's except
+  those that go by the text: PB-D-recompose "BUG in 6 of 22" (checks 5a to 5c, 6a to 6c: the old text
+  where the new is expected), PB-D-fast-emission "BUG in 3 of 3" with the specialiser, PB-G-fast-emission
+  "BUG in 3 of 3" with it and "1 of 3" without. In each the compose is refused as before; only the text is
+  the old one.
+
+What was changed in the reproductions (traces `3a11993`): PB-D-recompose's checks 5 and 6 and
+PB-D-fast-emission's three expect the new P6 text; PB-G-fast-emission's `refused()` goes by the array's new
+text; PB-G-vmarray-compose does not go by the text and has a dated note only. Checks 7a and 7b of
+PB-D-recompose (a never-composed type read from a blob) keep the old text: a type read from a file counts
+as composed.
+
+### 16.9 The suites, the builds under the library, the refusal texts
+
+| run | result | raw |
+|---|---|---|
+| nqp's suite under `pb2-zz` | exit 0, 150 files, 13,746 tests, PASS; verdict list byte-identical to the base's (`pb0-zz`) | `suites/` (`summary.tsv`, `lists-cmp.txt`) |
+| Rakudo's `make test` under `pb2-zz` | exit 2, 600 files, 11,182 tests; verdict list byte-identical to the base's: the one known failing file, `t/04-nativecall/02-simple-args.t` | the same |
+| the nqp build and the Rakudo build with `pb2-zz`'s library | exit 0 and 0 | `builds-under-pb2-zz/` |
+| search of those six outputs for the texts | **0 files** for each of eight: the old and new P6 texts, the array's old and new, #2081's, "already in use and cannot be composed", "Unsupported int size", "Unsupported num size" | `refusals.txt` |
+
+### 16.10 The C commits against upstream's tree
+
+`apply-check.sh` (`apply-check.txt`), in a temporary index, nothing fetched: on `origin/main` `fcbdd7ab7`,
+`cb2293623` applies after PR 1 and PR 4 (`06da51ea0`, `d9d291a3b`, `43a7c6fa0`, `58f1ce770`), and
+`ef863ae07` after #2081's two commits and PR 5 (`74d00ce0b`, `d437a4618`, `de0fa8faa`). Neither applies
+without the refusal it rewords (`58f1ce770`, `d437a4618`).
+
+### 16.11 Not run, and what rests on what
+
+Not asked for and not run: the spectest, the full-cleanup runs, the stress builds, the safe build, the
+instruction counts. On runs: everything in 16.3 to 16.10. On reading: that the order of the reads and
+checks inside each compose and what a refused compose leaves are unchanged (the diffs change the throw's
+text only: in C an `if`/`else` on `repr_data->composed` inside the refusing branch, in Zig a constant
+chosen by the same byte; for the array one string); that a caught refusal would not show in 16.9's search
+(as section 15 says of the stop rule).

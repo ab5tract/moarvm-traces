@@ -1,0 +1,4 @@
+base nqp libmoar=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb2-c4/lib/libmoar.so env: MVM_SPESH_DISABLE=1 RAKUDO_NO_PRECOMPILATION=1 
+base rakudo libmoar=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb2-c4/lib/libmoar.so env: MVM_SPESH_DISABLE=1 NQP_HOME=/tmp/claude-1000/tune-zig-prefix/share/nqp RAKUDO_HOME=<home>/code/raku/x.core/zmoarz/rakudo/gen/build_rakudo_home RAKUDO_NO_PRECOMPILATION=1 
+head nqp libmoar=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb2-zz/lib/libmoar.so env: MVM_SPESH_DISABLE=1 RAKUDO_NO_PRECOMPILATION=1 
+head rakudo libmoar=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb2-zz/lib/libmoar.so env: MVM_SPESH_DISABLE=1 NQP_HOME=/tmp/claude-1000/tune-zig-prefix/share/nqp RAKUDO_HOME=<home>/code/raku/x.core/zmoarz/rakudo/gen/build_rakudo_home RAKUDO_NO_PRECOMPILATION=1 

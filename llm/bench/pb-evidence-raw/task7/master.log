@@ -1,0 +1,19 @@
+2026-12-07 11:38:09 build start; raku: 0 moar: 0; load 1.67 1.64 1.20
+2026-12-07 11:39:57 build end exit 0
+2026-12-07 11:39:57 exports start; raku: 0 moar: 0; load 1.35 1.53 1.20
+2026-12-07 11:39:57 exports end exit 0
+2026-12-07 11:39:57 diff-c4 start; raku: 0 moar: 0; load 1.35 1.53 1.20
+2026-12-07 11:47:31 diff-c4 end exit 0
+2026-12-07 11:47:31 diff-c3 start; raku: 0 moar: 0; load 1.53 1.35 1.22
+2026-12-07 11:55:10 diff-c3 end exit 0
+2026-12-07 11:55:10 compare start; raku: 0 moar: 0; load 1.29 1.28 1.24
+2026-12-07 11:55:11 compare end exit 1
+2026-12-07 11:55:11 repro start; raku: 0 moar: 0; load 1.29 1.28 1.24
+2026-12-07 11:55:52 repro end exit 0
+2026-12-07 11:55:52 suites start; raku: 0 moar: 0; load 1.84 1.41 1.29
+2026-12-07 11:58:46 suites end exit 0
+2026-12-07 12:00:47 builds-under start; raku: 0 moar: 0; load 1.15 2.94 2.16
+2026-12-07 12:04:47 builds-under end exit 0
+2026-12-07 12:04:47 refusals start; raku: 0 moar: 0; load 1.21 1.97 1.93
+2026-12-07 12:04:47 refusals end exit 0
+2026-12-07 12:04:47 stages that exited non-zero: compare

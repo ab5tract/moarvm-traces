@@ -13,7 +13,7 @@ from the type (U3, way (b)), and when the type's REPR data is read from a precom
 before it is stored. The "composed" marker stays in the REPR data of P6int and P6num as 1.1 has it; a type
 read from a precompiled file counts as composed and as used (1.3, confirmed). Section 4's questions are
 settled: 1 by the above; 2: the message is `MVMArray: Type %s already has instances and cannot be composed
-with another element kind`, after the refusal of a sub-byte element type; 3: a second compose that leaves
+with another element kind` (note 2026-12-07, Task 7: changed by the owner to `... is already in use and cannot be composed with another element kind`; the spec's "Amendment after the hand-back"), after the refusal of a sub-byte element type; 3: a second compose that leaves
 `unsigned` out keeps the type's signedness and is the same result; 4: area H is dropped; 5: the
 deserializer reads any non-zero `unsigned` as 1. The refusals are not airtight between threads; that is
 entered in `cfix-open-bugs.md` as a known limit. What follows is the proposal as Task 1 wrote it.

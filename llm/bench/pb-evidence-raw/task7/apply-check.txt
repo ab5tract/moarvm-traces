@@ -1,0 +1,24 @@
+base: origin/main fcbdd7ab7
+-- PR 1 and PR 4 with Task 7's commit last:
+on origin/main: 06da51ea0: applies (5 hunks in 2 files)
+on origin/main: d9d291a3b: applies (3 hunks in 1 files)
+on origin/main: 43a7c6fa0: applies (17 hunks in 6 files)
+on origin/main: 58f1ce770: applies (5 hunks in 2 files)
+on origin/main: cb2293623: applies (4 hunks in 2 files)
+-- on top of that, #2081's change (the port's 6745ffde3 and 607f68f2d) and PR 5 with Task 7's commit last:
+after #2081: 6745ffde3: applies (1 hunks in 1 files)
+after #2081: 607f68f2d: applies (1 hunks in 1 files)
+after #2081: 74d00ce0b: applies (5 hunks in 2 files)
+after #2081: d437a4618: applies (1 hunks in 1 files)
+after #2081: de0fa8faa: applies (2 hunks in 1 files)
+after #2081: 2b8dab957: applies (1 hunks in 1 files)
+after #2081: ef863ae07: applies (1 hunks in 1 files)
+-- Task 7's commits without the refusals they reword:
+without 58f1ce770: 06da51ea0: applies (5 hunks in 2 files)
+without 58f1ce770: d9d291a3b: applies (3 hunks in 1 files)
+without 58f1ce770: 43a7c6fa0: applies (17 hunks in 6 files)
+without 58f1ce770: cb2293623: DOES NOT APPLY: error: patch failed: src/6model/reprs/P6int.c:150 error: src/6model/reprs/P6int.c: patch does not apply error: patch failed: src/6model/reprs/P6num.c:110 
+without d437a4618: 6745ffde3: applies (1 hunks in 1 files)
+without d437a4618: 607f68f2d: applies (1 hunks in 1 files)
+without d437a4618: 74d00ce0b: applies (5 hunks in 2 files)
+without d437a4618: ef863ae07: DOES NOT APPLY: error: patch failed: src/6model/reprs/VMArray.c:1544 error: src/6model/reprs/VMArray.c: patch does not apply 

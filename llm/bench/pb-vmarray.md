@@ -95,6 +95,8 @@ The message says "already has instances" also where no array was ever allocated 
 emitted, a type read from a file): the text was settled on 2026-12-06 with decision 1's meaning of the
 byte, "this type has been used".
 
+Note 2026-12-07 (Task 7, after the hand-back): by the owner's word the text of rule 3 is now `MVMArray: Type <name> is already in use and cannot be composed with another element kind` (C `ef863ae07`, Zig `c0110e231`; list `pb-expected/G2.tsv`), and the element type's refusal of section 3 is P6int's and P6num's new text for a type that was never composed, `... is already in use and cannot be composed with another width ...` (list `pb-expected/D2.tsv`); rule 2's text and everything else in this record stand (`pb-evidence.md` section 16).
+
 ## 3. OB39, the array's row: the element type's mark
 
 An array type takes its slot kind and element size from its element type's storage spec, at compose and

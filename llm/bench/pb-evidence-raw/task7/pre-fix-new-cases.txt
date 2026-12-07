@@ -1,0 +1,7 @@
+The new cases of 97f2bdb75 run once on pb1-zz (the campaign's tip, before the fix), specialiser on; the lines of the new cases:
+compose.instance.first.anon.32: DIED MVMP6num: Type <anon> is already composed with another width
+compose.instance.first.then: DIED MVMP6num: Type instantiated_then is already composed with another width / DIED MVMP6num: Type instantiated_then is already composed with another width / composed / DIED MVMP6num: Type instantiated_then is already composed with another width / prim=2 bits=64 unsigned=0
+num.recomposed.after.read.roundtrip: DIED MVMP6num: Type recomposed_num is already composed with another width
+compose.instance.first.anon.8: DIED MVMP6int: Type <anon> is already composed with another width or signedness
+compose.instance.first.then: DIED MVMP6int: Type instantiated_then is already composed with another width or signedness / DIED MVMP6int: Type instantiated_then is already composed with another width or signedness / composed / DIED MVMP6int: Type instantiated_then is already composed with another width or signedness / prim=1 bits=64 unsigned=0
+lines: p6int 2642, p6num 543, p6-serial 178; bytes on stderr: 0
