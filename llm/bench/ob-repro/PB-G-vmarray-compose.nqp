@@ -18,6 +18,15 @@
 # line of its own, since the spec does not fix the text for OB11. Last line:
 # "verdict: BUG in N of M checks" or "verdict: fixed (M checks)".
 #
+# Note 2026-12-07 (Task 4): the text of OB11's refusal was settled on
+# 2026-12-06 (spec, "Amendments after task 1": "MVMArray: Type <name>
+# already has instances and cannot be composed with another element kind");
+# the differential programs and the unit tests hold the builds to it. This
+# program is unchanged, for the before and the after; its checks 3a and 3b
+# stay as the check that row 31b stays fixed (it was fixed before this
+# branch, with #2081's rule). The marks of the two places that emit a fast
+# allocation of an array are in PB-G-fast-emission.nqp.
+#
 # Run: nqp-m PB-G-vmarray-compose.nqp   (any spesh setting)
 
 my int $checks := 0;

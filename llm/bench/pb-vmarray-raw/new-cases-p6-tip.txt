@@ -1,0 +1,15 @@
+A p6int compose.unsigned.<v>.stores (12 values): 12 lines checked, 0 not as the rule
+A p6num compose.rejected.after64: 6 lines checked, 0 not as the rule
+D p6int compose.second.same: 30 lines checked, 0 not as the rule
+D p6int compose.instance.first: 8 lines checked, 0 not as the rule
+D p6num compose.second.same, compose.instance.first: 7 lines checked, 0 not as the rule
+A B D p6-serial roundtrip: 19 lines checked, 0 not as the rule
+A B D p6-serial cross-read: 19 lines checked, 0 not as the rule
+E p6int opaque.subbyte.last.*, loop.opaque.subbyte.* (E-new-lines.tsv): 49 lines checked, 0 not as the rule
+E D p6-serial opaque.subbyte.*, opaque.slot.type.unused roundtrip (E-new-lines.tsv): 4 lines checked, 0 not as the rule
+E D p6-serial cross-read (E-new-lines.tsv): 4 lines checked, 0 not as the rule
+E p6int census, object sizes (E-new-lines.tsv): 13 routines checked, 0 not as the rule
+p6int: 99 lines added (99 checked above, 0 blob and string-heap lines), 0 unnamed
+p6num: 13 lines added (13 checked above, 0 blob and string-heap lines), 0 unnamed
+p6-serial: 69 lines added (23 checked above, 46 blob and string-heap lines), 0 unnamed
+problems: 0

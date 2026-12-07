@@ -33,6 +33,42 @@ self-splice) are not listed here; see `cfix-mirror.md`.
   unchanged by ob-fixes, by reading VMArray.c unshift at the tip. The order of the check is cfix's (#2078).
 Rows not named here are unchanged by the ob-fixes campaign.
 
+Note 2026-12-07 (ported-bugs interlude, branch zig-ported-bugs, Task 4): rows 22c and 31b describe states
+that were fixed before this branch started (at its start `ba905bb5a` they are gone), by the cfix campaign's
+fixes and their Zig mirror. The rows are not rewritten; this is what they say now, and where it is checked.
+- **22c** (copy_elements across kinds). Fixed by `2041fa1b6` in C (upstream #2079, "Refuse VMArray splices
+  from sources it cannot copy from") and `f8615ed40` in Zig ("VMArray: refuse the splices the fixed C
+  refuses, with its messages"). A source that is not a VMArray and has elements is refused before anything
+  is changed (`MVMArray: Can only splice from a VMArray, got a <REPR name>`): `s_repr_data` is no longer
+  read through NULL. Two arrays of different classes (integer, num, string, object) throw (`MVMArray:
+  Cannot splice from an array of <class> into an array of <class>`) with the target as it was, so no
+  register is reinterpreted; a string array into an object array stays allowed (a string is an object).
+  Kinds of one class copy through the 64-bit register, narrowing as a bind does (row 15d), as before. The
+  six kinds without storage, and with them the `abort()`s and the no-effect `memcpy` of the row's last
+  sentence, were refused for a splice by the same two commits and cannot exist at all since area K
+  (`ce6393516` / `75e171c31`, the note above). The owner dropped the interlude's area H for this reason
+  (spec `2026-12-06-ported-bugs-interlude-design.md`, "Amendments after task 1", 3). Kept as a check that
+  it stays so: `ob-repro/PB-H-vmarray-copy.nqp` (11 checks, "fixed" on the start builds and on Task 4's
+  tip pair: `pb-vmarray.md`), and the cases `cross.splice.*` of `tools/bench/repr/vmarray-diff.nqp`.
+- **31b** (`spec_to_repr_data`: "any other box kind changes nothing"). Fixed by `6745ffde3` in C (upstream
+  #2081, "Refuse recomposing a VMArray type to another element kind"; the `<anon>` name by `607f68f2d`)
+  and `8a141e963` in Zig (`c5875a44f` for the name). `compose` works the new kind out before it stores
+  anything, an object element type meaning object slots, and refuses a type that already has an element
+  type when the slot type or the element size would change (`MVMArray: Type <name> is already composed
+  with another element kind`): a native array type recomposed with an object type is refused and stays
+  what it was. `spec_to_repr_data` itself still sets nothing for an object type; its caller no longer
+  relies on that. Kept as a check that it stays so: checks 3a and 3b of
+  `ob-repro/PB-G-vmarray-compose.nqp`, and the cases `recomposed.refused.*` of `vmarray-diff.nqp`.
+- New in Task 4, on top of row 32 (compose): a **first** compose of a type that has been used (an array
+  allocated, a fast allocation emitted, the type read from a file) to a kind other than object is refused
+  (`MVMArray: Type <name> already has instances and cannot be composed with another element kind`;
+  `cfix-open-bugs.md` OB11; C `d437a4618`, Zig `ad11f6d74`, the flag `74d00ce0b` / `012df1b62`), and an
+  array type that takes its kind from an element type marks that type as used (OB39's array row; C
+  `de0fa8faa`, Zig `784eddebf`). The rows this touches: 32 (compose), 33 (`deserialize_repr_data` sets
+  the byte and marks the element type), 36 (the `create` arm of `spesh` sets the byte) and 42 (the table's
+  `allocate` slot is the REPR's own function now, which sets the byte and calls
+  `MVM_gc_allocate_object`). Details: `pb-vmarray.md`.
+
 Campaign `2026-11-16-zig-vmarray-repr`, Task 3. Read from
 `src/6model/reprs/VMArray.c` at MoarVM `a92476665` (the file last changed in
 `c7ca550e8`); every line number below is that file's unless another file is

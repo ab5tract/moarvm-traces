@@ -1,19 +1,29 @@
-# PB-H (ported-bugs interlude, area H; va-kind-differences.md row 22c):
-# VMArray's copy of elements between arrays (splice).
+# PB-H (ported-bugs interlude; va-kind-differences.md row 22c): VMArray's
+# copy of elements between arrays (splice). Kept as a check that the row
+# stays fixed.
 #
-# The spec defines, for the fix:
-#   - a source that is not a VMArray has its elements asked for with the
-#     target's register kind, so the source's own REPR converts or refuses as
-#     it does for any read (the row has it as a read through a null pointer);
-#   - two arrays of different kinds: within one class (the integer kinds of
-#     any width and signedness; the two num kinds) the copy goes through the
-#     64-bit register, narrowing as a bind does; across classes (integer,
-#     num, string, object) it throws (decision 2; the row has it as bits
-#     reinterpreted).
+# Changed 2026-12-07 (Task 4): the expectations of checks 1a, 1b and 2a were
+# those of the draft's area H (a source that is not a VMArray asked for its
+# elements; every pair of classes refused), which the owner dropped after
+# Task 1 (spec, "Amendments after task 1", 3): the row was fixed before this
+# branch, by #2079, and what the builds did at the branch's start is the
+# ruled behaviour. With the draft's expectations the program said "BUG in 3
+# of 11 checks" on every build (pb-out/, pb-out-task2/, pb-out-task3/); the
+# three now expect what the ruling says, and nothing else changed:
+#   - a source that is not a VMArray and has elements is refused before
+#     anything is copied ("MVMArray: Can only splice from a VMArray, got a
+#     <REPR name>"); the row had it as a read through a null pointer;
+#   - two arrays of different classes (integer, num, string, object): the
+#     splice throws and the target is as it was (the row had it as bits
+#     reinterpreted), except a string array into an object array, which
+#     stays allowed: a string is an object, nothing is reinterpreted;
+#   - two arrays of different kinds of one class (the integer kinds of any
+#     width and signedness; the two num kinds) copy through the 64-bit
+#     register, narrowing as a bind does.
 #
-# Each check prints what the build does and, in brackets, what the spec's
-# definition gives. Last line: "verdict: BUG in N of M checks" or "verdict:
-# fixed (M checks)".
+# Each check prints what the build does and, in brackets, the ruled
+# behaviour. Last line: "verdict: BUG in N of M checks" or "verdict: fixed
+# (M checks)".
 #
 # Run: nqp-m PB-H-vmarray-copy.nqp   (any spesh setting)
 
@@ -65,13 +75,13 @@ sub strs_of($array) {
 }
 sub spliced(&code) { outcome({ code(); 'spliced' }) }
 
-# ---- 1. A source that is not a VMArray.
+# ---- 1. A source that is not a VMArray: refused, the target as it was.
 my $hash_source := nqp::hash('a', 1);
 my str $hash_read := outcome({ ~nqp::atpos_i($hash_source, 0) });
 my $hash_target := nqp::list_i(1, 2, 3);
 check('1a. a hash with one key spliced into an integer array (a read of the hash by index says: ' ~ $hash_read ~ ')',
     spliced({ nqp::splice($hash_target, $hash_source, 1, 1) }) ~ '; the target: ' ~ ints_of($hash_target),
-    $hash_read ~ '; the target: elems=3 [1 2 3]');
+    'DIED MVMArray: Can only splice from a VMArray, got a VMHash; the target: elems=3 [1 2 3]');
 my $grid_type := nqp::newtype(nqp::null(), 'MultiDimArray');
 nqp::composetype($grid_type, nqp::hash('array', nqp::hash('dimensions', 1, 'type', int_type(64, 0))));
 my $row_source := nqp::create($grid_type);
@@ -81,14 +91,15 @@ nqp::bindpos_i($row_source, 1, 20);
 my $row_target := nqp::list_i(1, 2, 3);
 check('1b. a one-dimensional MultiDimArray of two 64-bit integers (10, 20) spliced into an integer array at 1, replacing 1',
     spliced({ nqp::splice($row_target, $row_source, 1, 1) }) ~ '; the target: ' ~ ints_of($row_target),
-    'spliced; the target: elems=4 [1 10 20 3]');
+    'DIED MVMArray: Can only splice from a VMArray, got a MultiDimArray; the target: elems=3 [1 2 3]');
 
-# ---- 2. Two arrays of different classes.
+# ---- 2. Two arrays of different classes: refused, except strings into
+# objects (2a).
 sub refusal(str $source_elements, str $target_elements) { "DIED MVMArray: Cannot splice from an array of $source_elements into an array of $target_elements" }
 my $strings_into_objects := nqp::list('x', 'y', 'z');
 check('2a. a string array spliced into an object array',
     spliced({ nqp::splice($strings_into_objects, nqp::list_s('a', 'b'), 1, 1) }) ~ '; the target: elems=' ~ nqp::elems($strings_into_objects),
-    refusal('strings', 'objects') ~ '; the target: elems=3');
+    'spliced; the target: elems=4');
 my $integers_into_numbers := nqp::list_n(1.5e0, 2.5e0, 3.5e0);
 check('2b. an integer array spliced into a num array',
     spliced({ nqp::splice($integers_into_numbers, nqp::list_i(7, 8), 1, 1) }) ~ '; the target: ' ~ nums_of($integers_into_numbers),

@@ -1,0 +1,3 @@
+test-default	test	(none)	exit 0	63s	load 1.99	Build Summary: 107/107 steps succeeded; 308/320 tests passed (12 skipped)	run test repr-test 130 pass (130 total) 1s MaxRSS:58M	run test shim-test 13 pass (13 total) 44ms MaxRSS:55M
+test-vmarray	test	-Dzig-reprs=VMArray	exit 0	64s	load 0.79	Build Summary: 107/107 steps succeeded; 308/320 tests passed (12 skipped)	run test repr-test 130 pass (130 total) 1s MaxRSS:59M	run test shim-test 13 pass (13 total) 35ms MaxRSS:55M
+test-none	test	-Dzig-reprs=false	exit 0	62s	load 1.87	Build Summary: 107/107 steps succeeded; 308/320 tests passed (12 skipped)	run test repr-test 130 pass (130 total) 1s MaxRSS:58M	run test shim-test 13 pass (13 total) 42ms MaxRSS:55M

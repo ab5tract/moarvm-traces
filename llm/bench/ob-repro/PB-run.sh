@@ -14,6 +14,10 @@
 #                              the specialiser; it is told its setting and
 #                              expects another outcome under each; added
 #                              2026-12-06, Task 2 Step 0);
+#   PB-G-fast-emission.nqp     the same way, both settings (added
+#                              2026-12-07, Task 4: the marks of the two
+#                              places that emit a fast allocation of an
+#                              array);
 #   PB-C-run.py                once (it runs PB-C-deserialize-leak.nqp four
 #                              times, specialiser off);
 #   PB-F-p6str-describe-refs.nqp, then PB-F-heap-snapshot-refs.py on the
@@ -64,7 +68,9 @@ run_one() {
     library_dir=$prefix_root/$prefix_name/lib
     setting_environment=
     [ "$setting" = nospesh ] && setting_environment="MVM_SPESH_DISABLE=1"
-    [ "$setting" = spesh ] && [ "$program_name" = PB-D-fast-emission ] && setting_environment="MVM_SPESH_BLOCKING=1"
+    if [ "$setting" = spesh ]; then
+        case $program_name in PB-D-fast-emission|PB-G-fast-emission) setting_environment="MVM_SPESH_BLOCKING=1" ;; esac
+    fi
     output_file=$out_dir/$program_name.$setting.$prefix_name.txt
     # shellcheck disable=SC2086
     {
@@ -90,6 +96,7 @@ for prefix_name in "$@"; do
             run_one "$prefix_name" "$program_name" "$setting" "$nqp_bin" "$script_dir/$program_name.nqp"
         done
         run_one "$prefix_name" PB-D-fast-emission "$setting" "$nqp_bin" "$script_dir/PB-D-fast-emission.nqp" "$setting"
+        run_one "$prefix_name" PB-G-fast-emission "$setting" "$nqp_bin" "$script_dir/PB-G-fast-emission.nqp" "$setting"
         snapshot_file=$out_dir/PB-F.$setting.$prefix_name.snapshot
         rm -f "$snapshot_file"
         run_one "$prefix_name" PB-F-p6str-describe-refs "$setting" sh -c \
