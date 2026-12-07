@@ -1,0 +1,33 @@
+== rakudo-build.tsv
+processes that wrote a line: 41
+repossessed STables: 140
+  P6opaque            112   without REPR data before: 0   layout differs: 0   names differ: 0   other differs: 8
+  NativeRef            24   without REPR data before: 0   layout differs: 0   names differ: 0   other differs: 0
+  VMArray               4   without REPR data before: 0   layout differs: 0   names differ: 0   other differs: 0
+readers (compilation units) with a repossessed STable: 1
+     140  gen/moar/CORE.c.setting
+distinct cases in which the REPR data read differs: 4
+      2 x P6opaque TypeEnv [layout_differs=0 names_differ=0 other_differs=1]  | old other: mi=0 pos_del=-1 ass_del=0 unbox=-1,-1,-1,-1 auto_viv=0x..,0x..,0x.., | new other: mi=0 pos_del=-1 ass_del=0 unbox=-1,-1,-1,-1 auto_viv=0x..,0x..,0x..,
+      2 x P6opaque Stash [layout_differs=0 names_differ=0 other_differs=1]  | old other: mi=0 pos_del=-1 ass_del=0 unbox=-1,-1,-1,-1 auto_viv=0x..,0x..,(nil),0x.., | new other: mi=0 pos_del=-1 ass_del=0 unbox=-1,-1,-1,-1 auto_viv=0x..,0x..,(nil),0x..,
+      2 x P6opaque Hash [layout_differs=0 names_differ=0 other_differs=1]  | old other: mi=0 pos_del=-1 ass_del=0 unbox=-1,-1,-1,-1 auto_viv=0x..,0x.., | new other: mi=0 pos_del=-1 ass_del=0 unbox=-1,-1,-1,-1 auto_viv=0x..,0x..,
+      2 x P6opaque Map [layout_differs=0 names_differ=0 other_differs=1]  | old other: mi=0 pos_del=-1 ass_del=0 unbox=-1,-1,-1,-1 auto_viv=0x.., | new other: mi=0 pos_del=-1 ass_del=0 unbox=-1,-1,-1,-1 auto_viv=0x..,
+what else of the row changed (number of repossessions): {'who_changed': 22, 'type check cache length changed': 118, 'mode_flags changed': 2}
+the window, per counter: windows in which it is not zero, sum
+  stubbed_stables                          18       58
+  stubbed_objects                          22       72
+  read_stables                              0        0
+  read_objects                              0        0
+  refs_to_window_stable                     0        0
+  objects_stubbed_of_window_stable          0        0
+  objects_read_of_window_stable             0        0
+  demands                                 140      500
+  blocking_locks                            0        0
+repossessed objects: 271 {'P6opaque': 269, 'VMArray': 2}
+  of them change type: 14
+        6 x P6opaque Metamodel::ClassHOW -> updated_type=Metamodel::ClassHOW+{is-implementation-detail}
+        4 x P6opaque Metamodel::ClassHOW -> updated_type=Metamodel::ClassHOW+{<anon>}
+        2 x P6opaque Metamodel::ClassHOW -> updated_type=Metamodel::ClassHOW+{<anon>}+{<anon>}+{<anon>}
+        2 x P6opaque Metamodel::ClassHOW -> updated_type=Metamodel::ClassHOW+{<anon>}+{<anon>}
+calls of allocate_replaced_body: 32051
+  copies that read past the object's own body: 0
+  copies that write past the new block: 0

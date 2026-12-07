@@ -1,0 +1,37 @@
+case	kb1-c4	kb1-zz	kbt-c4	kbt-zz	kbt-g4	kbt-p4	kbt-pz	kbt-pg	kbt-ph	kbt-pi	kbt-pj
+width: process int 8 num 32, repossession int 8 num 32	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+width: process int 8 num 32, repossession int 16 num 64	139/139	139/139	139/139	139/139	139/139	1/1	1/1	1/1	1/1	1/1	1/1
+width: process int 8 num 32, repossession int 32 num 64	139/139	139/139	139/139	139/139	139/139	1/1	1/1	1/1	1/1	1/1	1/1
+width: process int 8 num 32, repossession int 64 num 64	139/139	139/139	139/139	139/139	139/139	1/1	1/1	1/1	1/1	1/1	1/1
+width: process int 64 num 64, repossession int 8 num 32	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process int8, repossession int8	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+kind: process int64, repossession int8	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process obj, repossession int8	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process str, repossession int8	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process int8, repossession int64	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process int8, repossession obj	139/139	139/139	139/139	139/139	139/139	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process num, repossession obj	139/139	139/139	139/139	139/139	139/139	1/1	1/1	1/1	1/1	1/1	1/1
+layout: process 2 attributes, repossession 2	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+layout: process 4 attributes, repossession 1	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1
+layout: process 1 attributes, repossession 4	139/139	139/139	139/139	139/139	139/139	1/1	1/1	1/1	1/1	1/1	1/1
+window: an object of the class is read in the window	139/139	139/139	139/139	139/139	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+window: control, the object is read before	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+window: a class stubbed in the window of a narrow type, then a mixin	0/0	0/0	0/0	0/0	134/134	0/0	0/0	0/0	0/0	0/0	0/0
+window: a class stubbed in the window of a narrow type, no mixin	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: control, the file undamaged, then attributes	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: control, the file undamaged, then typecheck	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: control, the file undamaged, then collect	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage who, then attributes	1/1	1/1	1/1	1/1	139/139	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage who, then typecheck	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage who, then collect	139/139	139/139	139/139	139/139	139/139	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage attributes, then attributes	1/1	1/1	1/1	1/1	139/139	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage attributes, then typecheck	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage attributes, then collect	139/139	139/139	139/139	139/139	139/139	0/0	0/0	0/0	0/0	0/0	0/0
+throw: control, the file undamaged, P6int, then width	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: control, the file undamaged, P6int, then collect	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: P6int, damage who, then width	139/139	139/139	139/139	139/139	139/139	0/0	0/0	0/0	0/0	0/0	0/0
+throw: P6int, damage who, then collect	139/139	139/139	139/139	139/139	139/139	0/0	0/0	0/0	0/0	0/0	0/0
+throw: P6int, damage repr-data, then width	139/139	139/139	139/139	139/139	139/139	0/0	0/0	0/0	0/0	0/0	0/0
+throw: P6int, damage repr-data, then collect	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+body: an object repossessed again as a mixin	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+window-gc: a collection from a second thread in the window	-	-	139/139	139/139	139/139	-	-	-	0/0	0/0	0/0

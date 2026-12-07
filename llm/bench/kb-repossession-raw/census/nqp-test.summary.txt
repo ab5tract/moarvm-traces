@@ -1,0 +1,22 @@
+== nqp-test.tsv
+processes that wrote a line: 151
+repossessed STables: 0
+readers (compilation units) with a repossessed STable: 0
+distinct cases in which the REPR data read differs: 0
+what else of the row changed (number of repossessions): {}
+the window, per counter: windows in which it is not zero, sum
+  stubbed_stables                           0        0
+  stubbed_objects                           0        0
+  read_stables                              0        0
+  read_objects                              0        0
+  refs_to_window_stable                     0        0
+  objects_stubbed_of_window_stable          0        0
+  objects_read_of_window_stable             0        0
+  demands                                   0        0
+  blocking_locks                            0        0
+repossessed objects: 3 {'P6opaque': 3}
+  of them change type: 1
+        1 x P6opaque Foo -> updated_type=Bar
+calls of allocate_replaced_body: 4519
+  copies that read past the object's own body: 0
+  copies that write past the new block: 0

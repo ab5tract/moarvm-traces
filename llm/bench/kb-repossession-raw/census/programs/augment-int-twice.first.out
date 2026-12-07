@@ -1,0 +1,6 @@
+===SORRY!=== Error while compiling augment-int-twice.raku
+STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+at augment-int-twice.raku:2
+------> <BOL><HERE>use KB2AugmentIntAgain;
+exit: 1
