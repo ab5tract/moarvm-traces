@@ -1,0 +1,209 @@
+# The other known bugs: design
+
+Date: 2026-12-07. Status: **proposed**. The owner started the campaign on 2026-12-07 with "let's look at
+OB44 first, then tackle the rest of the known bugs"; OB44 (Task 1) is under way on that word. The list below
+and the three questions in "Rulings asked of the owner" are the controller's proposal and are not yet ruled.
+Port branch: `zig-known-bugs`, from `zig-hash-engine` at 8ca3f7528.
+
+Source of the list: the owner's order of work of 2026-12-06 (`traces/llm/egm/p6opaque-port/concepts_brief.md`,
+"Author's decisions after the review", item 2): "finishing the other known bugs" is the rest of the register
+(`bench/cfix-open-bugs.md`), the defects of `P6opaque.c` in that brief's B3 table, and the two entries ruled
+"bug, but later" (D9, D12 of `bench/p6-differences.md`). The register's table "State of every entry at the
+end of the ported-bugs interlude" is the starting state.
+
+## Intent
+
+The ported-bugs interlude took out the bugs the Zig REPRs reproduced. What is left is in code the port
+shares with upstream as C (P6opaque, the native-call REPRs, serialization, the specialiser, the dispatcher,
+the interpreter, the JIT) plus a few items of the port's own build. The owner wants them fixed before
+P6opaque is ported, so that the port is written against C that has no known bug in it: "no detected bug
+should ever by ported to Zig intentionally."
+
+## Goals
+
+1. Every open entry of the list below is, at the end, one of: fixed in the port's tree (in the C, and in the
+   Zig where the code has a Zig twin); struck, because the task's first step showed by a run or by reading
+   that it is not a defect, with the reason recorded; or kept by a ruling of the owner, with the ruling
+   quoted.
+2. Each fix is shown by itself: a program or test that shows the defect before and its absence after, on a
+   build with the C REPRs and on the default build.
+3. The two builds still agree: `tools/bench/repr/diff.sh --programs=all` between a build with the C REPRs
+   and the default build exits 0 at the end, in both specialiser settings.
+4. Each C fix is one commit per root cause, written so that it can become an upstream PR with little work,
+   and listed in `bench/kb-upstream-candidates.md`. No PR is opened (the owner, 2026-12-07: "we will leave
+   them for now, there is still a huge backlog of MoarVM tickets and I don't want to flood them").
+5. The register says, per entry, which of the three outcomes of goal 1 it got and by which commit.
+
+## Non-goals
+
+- Porting anything to Zig. P6opaque stays C; that port is the next campaign.
+- Speed. No fix is expected to cost anything measurable; a fix on a hot path (the interpreter's `box_u`, the
+  dispatcher's attribute read, the specialiser) reports instruction counts before and after, and a rise is
+  reported, not hidden.
+- A serialization format change. A fix that seems to need one stops its task and comes to the owner.
+- New upstream PRs, and changes to the open ones.
+- Defects found on the way that are not on the list: they are entered in the register and reported; they are
+  fixed here only when they lie in the lines a listed fix rewrites, or by the owner's word.
+
+## Constraints
+
+The Global Constraints of `plans/2026-12-06-ported-bugs-interlude.md` hold, with the branch and the record
+names changed (`zig-known-bugs`; `bench/kb-*`): no worktrees; builds under a memory limit, one job at a
+time, load under 2.0; explicit snake_case names in new and touched code; latest upstream roast for every
+spectest comparison, the same commit on both sides; Fable implementers, Opus reviewers; nothing pushed or
+merged without the owner's word. The start builds are the interlude's `pb2-c4`, `pb2-c3`, `pb2-zz` (built at
+e866e80ad, the code of the branch's start).
+
+## Approach
+
+Every task has the same shape.
+
+1. **Confirm at the tip.** Many entries are "read" or "inferred" (the B3 table says so per row). The task's
+   first step reads the code at the tip, writes a reproduction where one can be written, and sorts each
+   entry: reproduced; confirmed by reading (no run possible, with the reason); or not a defect. A fix whose
+   definition is not obvious from the entry (what is refused, with what text; what a caller that relied on
+   the old behaviour now gets) is written down as a proposal and ruled before code: by the controller where
+   only one behaviour is defensible, by the owner where callers could depend on the old one or where the fix
+   changes a message, a layout or what a serialized file means.
+2. **Test first**, then the C commit, then the Zig commit where there is a twin.
+3. **Before and after** on a C-REPR build and the default build, the differential between them, the unit
+   tests, the nqp suite and Rakudo's `make test` against the start builds' verdict lists.
+4. **Review** by an Opus reviewer per task; a whole-branch review at the end.
+
+The spectest (latest roast), the full-cleanup stress runs against the control and, if question 2 below is
+ruled in, an AddressSanitizer run of the suites are the final gate, not run per task.
+
+## The list, by task
+
+Severity is the register's "consequence" column; "from Raku" means a Raku program can reach it without
+`nqp::` ops.
+
+### Task 1. OB44: a class read from a file with stub attribute types (in progress)
+
+Memory damage and a segfault, from Raku (a module that declares a narrow native type and a class with
+attributes of it; a caller that mixes a role into an instance).
+
+Fix as designed by the controller and shown by a prototype on a C-REPR build (all 36 rows of the entry's
+reproduction pass; the class read from the file has its real size): **P6int's and P6num's
+`deserialize_stable_size` read the type's REPR data**, so a type that is only stubbed answers its real
+storage spec. `stub_stable` already positions the reader at the REPR data before that call and restores it
+after. In C and in the Zig twins alike; P6opaque and `serialization.c` do not change; no format change.
+
+Not taken: forcing the attribute types' STables from P6opaque. It cannot be done cleanly from
+`deserialize_stable_size`, which runs while the class's own STable is half stubbed, and forcing only in
+`deserialize_repr_data` leaves the object size wrong.
+
+### Task 2. Repossession: OB38, OB40, OB45, and row 6 of the B3 table
+
+All in `serialization.c:deserialize_stable` and what it calls.
+
+- OB38: a repossessed STable's REPR data is freed before the replacement is read; a throw in between leaves
+  a pointer to freed memory.
+- OB40, OB45: a repossession stores another width or signedness in a P6int or P6num type, or another element
+  kind in a VMArray type, without comparing with what the type had, though boxes, slots and arrays of the
+  old shape exist.
+- B3 row 6 (inferred): P6opaque's `deserialize` after a repossession can copy past the original body.
+
+To define in the task's first step and bring for a ruling: what a repossession that would change a type in
+use does (the proposal will be a refusal on the model of the existing "STable conflict detected during
+deserialization", since area D and #2081's rule refuse the same change when a compose asks for it), and
+where the comparison lives (the register says it cannot be made inside the REPR's function as the interface
+stands).
+
+### Task 3. P6opaque.c: OB22, OB43, and rows 2 to 5, 7, 9 to 12 of the B3 table
+
+| Entry | What |
+|---|---|
+| OB43 (row 1) | the message for a second associative delegate prints the positional slot |
+| OB22 (row 13) | `oslice` hands its own P6opaque `dest` to the delegate's slice (type confusion; no known caller) |
+| row 2 | the unbox list is written padded with (0,0) pairs and read back as real entries; the bounds check lets `slot == num_attributes` through |
+| row 3 | `MVM_p6opaque_attr_offset` indexes with a not-found slot of -1 |
+| row 4 | `deserialize_repr_data` allocates before its reads (OB36's pattern) |
+| row 5 | compose frees the REPR data only on its own throw paths |
+| row 7 | `is_attribute_initialized` reads a flattened slot's bytes as a pointer |
+| row 9 | a string held only by REPR data not yet installed during compose (unmarked) |
+| row 10 | `attribute_offsets` is 16 bits; an offset past 64 KiB is cut short |
+| row 11 | the only check that the two layout computations of a deserialized class agree is an `assert` |
+| row 12 | `allocate_replaced_body` copies object pointers without the write barrier upstream's own comment asks about |
+
+Rows 3, 5, 6, 9 and 10 are inferred in the brief and are confirmed or struck first. Row 2's fix is on the
+reader's side or behind the writer's version, so that files already written stay readable.
+
+Proposed addition (question 3 below): `change_type` compares the layouts of the classes the two types
+share, and `allocate_replaced_body` never copies more than the new block holds. After Task 1 and Task 2 no
+known path gives two layouts to one class, except the thread race the owner ruled a known limit (OB37); the
+check would turn that case, and any path not yet known, from a write past a heap block into an exception.
+
+### Task 4. The native-call REPRs and `nativecall.c`: OB39, OB41, D12, OB34, row 8 of the B3 table
+
+- OB39: CStruct, CPPStruct, CUnion (members), CArray (elements) and MultiDimArray (element kind) lay storage
+  out from a type's storage spec and do not mark the type as used, so it can still be composed to another
+  width. Fix on the model of P6opaque's and VMArray's: mark it where the layout is taken.
+- OB41 and D12: an integer member of 1, 2 or 4 bits gets no room (`bits / 8` is 0) in the three struct
+  REPRs, and `nativesizeof` answers 0 for such a type and reads the width from the REPR data, not the spec.
+  Fix on the model of OB28: one byte.
+- OB34, from Raku: a variadic `unsigned long` / `unsigned long long` argument is read with the signed getter;
+  255 in a narrow unsigned box arrives as 18446744073709551615.
+- row 8: CStruct casts the REPR data of any `dimensions` object to P6opaque's.
+
+### Task 5. The specialiser, the dispatcher, the interpreter, the JIT: OB29, OB46, OB31, OB32, OB33, D9, OB23
+
+- OB29: the box/unbox pair elimination ignores the width of the box type (specialised and interpreted code
+  disagree for a box type narrower than 64 bits).
+- OB46: `objprimspec` of a known type is folded into a constant without marking the type as used
+  (`spesh/args.c:prim_spec` reads a parameter type's spec the same way; read, not run).
+- OB31: a dispatcher that tracks a native attribute reads 64 bits whatever the attribute's width.
+- OB32: a dispatch whose outcome is an unsigned integer value ends the process.
+- OB33: `captureposarg_u` refuses a uint argument and accepts an int one.
+- D9: the interpreter's `box_u` never uses the int cache and the specialised one does, so two unsigned boxes
+  of a small value are one object specialised and two interpreted.
+- OB23: the JIT's generic repr-op calls skip the interpreter's concreteness check (memory unsafety given a
+  type object; reproduced with AddressSanitizer).
+
+These are the hot paths of the list: each fix reports instruction counts.
+
+### Task 6. Separate small ones: OB25, OB35, OB42, OB24
+
+- OB25: `strtocodes` of an empty string calls `MVM_malloc(0)`, which panics where `malloc(0)` returns NULL.
+- OB35: `ALIGNOF` is arithmetic on a null pointer on every compiler but MSVC (`HAVE_ALIGNOF` is defined
+  nowhere).
+- OB42: MVMSpeshCandidate's `describe_refs` is not in its table.
+- OB24: deserialization holds the object being read in unrooted C locals across calls that can allocate.
+  Read only; the first step settles whether the object can move there (deserialization allocates in the old
+  generation) and the entry is fixed or struck.
+
+### Task 7. The port's own build and tests: OB15c, OB27, OB15b (question 2 below)
+
+- OB15c: the port has no AddressSanitizer build. If ruled in it moves to second place, because Tasks 2 to 5
+  fix memory unsafety and such a build is the instrument that shows it.
+- OB27: in a Debug build two unit tests that start a thread segfault on the C thread-local.
+- OB15b: the Perl (`Configure.pl`) build path of the port's changes was never exercised.
+
+### Task 8. Evidence at the tip, records, the whole-branch review, hand-back
+
+As Tasks 5 and 6 of the interlude: the three builds at the tip plus the safe and the stress builds; the
+reproductions of every entry; the differential; the suites; the spectest on the latest roast against the
+start; the full-cleanup runs against the control; the register's state table; the candidates list.
+
+### Not in the list
+
+- OB37: kept as a known limit by the owner's ruling of 2026-12-06.
+- OB15a: explained (the known clang and dyncall failure; not the port's code).
+- OB13 unless question 1 below rules it in.
+
+## Rulings asked of the owner
+
+1. **OB13** (a segfault in `--full-cleanup` global destruction, about 1 in 600 to 1 in 2,000 stress runs,
+   reproduced on upstream C without Zig, undiagnosed). In this campaign, or left as it is now: counted
+   against the control in the final gate and not chased? Proposed: left. It is the only entry with no known
+   cause, and finding one is open-ended work of another kind than the rest of the list.
+2. **The port-only build items** OB15b, OB15c, OB27. Proposed: OB15c in and early; OB27 in; OB15b only if the
+   Perl build path is meant to stay supported for the port, which is the owner's to say.
+3. **The check in `change_type`** (Task 3, "proposed addition"). Proposed: in. It cannot be reached by a test
+   program once Tasks 1 and 2 are done, so it would be covered by a unit test on hand-made types only.
+
+## Left to the builder
+
+The reproduction programs' form; the order of fixes inside a task; where a helper function lives; the test
+names. Not left to the builder: whether an unclear entry is a bug, what a refusal says, and anything that
+changes a layout, a message callers may match, or what a serialized file means.
