@@ -112,6 +112,41 @@ for name, size, type_name in [('subbyte', 64, 'Subbyte')] + [
     row('p6int-census', 'census_%s_create' % name, 'sp_fastcreate liti16(%d) of a %s' % (size, type_name),
         'E: the size P6opaque computed for the class (Review Focus 5); 40 for the subbyte_last classes before the fix')
 
+# ---- (Added 2026-12-07, Task 4 Step 0 of the interlude, after the fix: the
+# review of Task 3 found no test with a sub-byte attribute in a parent
+# class. Written from the model above before any build ran the cases.)
+# p6int-diff.nqp: a parent class of a 64-bit attribute `before` and a
+# `narrow` attribute of 1, 2 or 4 bits, and a child class with one 64-bit
+# attribute `own`. A child's objects hold the parent's attributes first, so
+# `own` follows `narrow`: it begins at the next 8-byte boundary after
+# narrow's byte (before the fix it began at narrow's own offset, and a bind
+# of either changed the other's low byte). One object: `before` bound to
+# -2, `own` to the pattern, then `narrow` to -1; then `own` to 3.
+INHERITED_RULE = 'E: a narrow attribute inherited from a parent class has one byte of its own in the child\'s objects; a bind of it leaves the child\'s attribute after it, and the other way round'
+def inherited(bits, before, narrow, own):
+    return 'before=%s narrow=%s own=%s' % (reads(64, before), reads(bits, narrow), reads(64, own))
+for bits in (1, 2, 4):
+    case = 'opaque.subbyte.inherited.%d.' % bits
+    row('p6int', case + 'fresh', inherited(bits, 0, 0, 0), INHERITED_RULE)
+    row('p6int', case + 'bound', inherited(bits, -2, -1, PATTERN), INHERITED_RULE)
+    row('p6int', case + 'rebound', inherited(bits, -2, -1, 3), INHERITED_RULE)
+    row('p6int', case + 'collected', inherited(bits, -2, -1, 3), INHERITED_RULE)
+    row('p6int', case + 'clone', inherited(bits, -2, -1, 3), INHERITED_RULE)
+    # The child and the parent written to one serialized context and read
+    # back in the same process (the attribute types in a context of their
+    # own, read whole): a new object of the child read, bound as `bound`
+    # binds, after a collection.
+    row('p6int', case + 'read.bound', inherited(bits, -2, -1, PATTERN),
+        'E: the same for a child class laid out by deserialize_stable_size and deserialize_repr_data')
+INHERITED_SIZE_RULE = 'E: the line is the number of objects made; the census line holds the object size: 56 for the child (a 24-byte header, the 8-byte body header, 8 bytes, one byte rounded up to 8, 8 bytes; 48 before the fix)'
+for bits in (1, 2, 4):
+    row('p6int', 'loop.opaque.subbyte.inherited.%d.create' % bits, 'created=120000', INHERITED_SIZE_RULE)
+    row('p6int', 'loop.opaque.subbyte.inherited.%d.read.create' % bits, 'created=120000', INHERITED_SIZE_RULE)
+for bits in (1, 2, 4):
+    for name, type_name in (('subbyte_inherited_%d', 'SubbyteChild%d'), ('subbyte_inherited_%d_read', 'SubbyteChild%dRead')):
+        row('p6int-census', 'census_%s_create' % (name % bits), 'sp_fastcreate liti16(56) of a %s' % (type_name % bits),
+            'E: the size P6opaque computed for the child class; 48 before the fix')
+
 print('program\tcase\texpected line at the tip\trule')
 for program, case, line, rule in rows:
     print('\t'.join((program, case, line, rule)))

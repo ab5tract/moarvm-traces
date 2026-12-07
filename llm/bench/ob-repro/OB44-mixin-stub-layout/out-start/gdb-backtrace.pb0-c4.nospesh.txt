@@ -1,0 +1,13 @@
+gdb -q -batch -ex run -ex bt --args nqp-m usemix.nqp, in same-file/ with MixOne.moarvm compiled by pb0-c4, LD_LIBRARY_PATH at pb0-c4/lib, MVM_SPESH_DISABLE=1 (the library is stripped: exported names only)
+before: a=1 b=2 c=3 d=4
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7bd439f in MVM_callsite_drop_positionals () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib/libmoar.so
+#0  0x00007ffff7bd439f in MVM_callsite_drop_positionals () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib/libmoar.so
+#1  0x00007ffff7c7f7b1 in MVM_capture_drop_args () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib/libmoar.so
+#2  0x00007ffff7c9fe62 in MVM_disp_program_record_capture_drop_args () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib/libmoar.so
+#3  0x00007ffff7cb23a8 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib/libmoar.so
+#4  0x00007ffff7cac2a6 in MVM_disp_program_run () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib/libmoar.so
+#5  0x00007ffff7c9a536 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib/libmoar.so
+#6  0x00007ffff7bf0756 in MVM_interp_run () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib/libmoar.so
+#7  0x00000000010022fd in main (argc=<optimized out>, argv=0x7fffffffd878) at src/vm/moar/runner/main.c:369

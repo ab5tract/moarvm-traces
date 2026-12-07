@@ -82,6 +82,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB41 | CStruct, CPPStruct and CUnion give an integer member of 1, 2 or 4 bits no room (`bits / 8` is 0) while P6int reads and writes one byte there; `nativecallsizeof` answers 0 for such a type | 6model/reprs/CStruct.c:compose 353, 355; CPPStruct.c:compose 344, 346; CUnion.c:compose 267-268; core/nativecall.c:MVM_nativecall_sizeof 874 (CArray refuses those widths: CArray.c 34-41) | read 2026-12-07; the P6opaque form of it is OB28, fixed | wrong result (the member shares its byte with the next one); memory unsafety (for the last member the byte after the struct's block) | nqp (`nqp::composetype` of a P6int with `bits` 1, 2 or 4 as a member type); Rakudo has no such native type | not in a port: shared C (the Zig P6int keeps the one-byte store) |
 | OB42 | MVMSpeshCandidate has a `describe_refs` function that its table does not name: the slot is NULL, the function is dead, and a heap snapshot takes a candidate's references from `gc_mark`, without the descriptions the function would give | 6model/reprs/MVMSpeshCandidate.c 25-37 (the function), 171 (`NULL /* describe_refs */`) | read | missing information in a heap snapshot (references of kind unknown); an unused static function | every heap snapshot of a process with specialised code | not in a port: shared C |
 | OB43 | P6opaque's compose names the positional slot in the message for a second associative delegate | 6model/reprs/P6opaque.c:compose 1014-1017 (`pos_del_slot` read and printed where `ass_del_slot` is meant) | read | wrong message only (prints -1 or the positional delegate's slot as the first of the two) | nqp, Rakudo: a class with two `associative_delegate` attributes | not in a port: shared C |
+| OB44 | a class read from a precompiled file while its native attribute types are still stubs of the same file is laid out with eight bytes per such attribute; a mixin type made from it in the process is laid out from the real widths; the rebless checks the classes only and copies the larger old body into the smaller new block, and the attributes are then read at other offsets | 6model/reprs/P6opaque.c: deserialize_stable_size 1067-1097 and deserialize_repr_data 1290-1310 (the layout from a stub's spec), change_type 1394-1442 (the check), allocate_replaced_body 1322-1344 (`memcpy(new, old, old_size)` into `new_size` bytes); P6int.c and P6num.c get_storage_spec (the 64-bit default for a stub) | reproduced 2026-12-07 on the start builds of the ported-bugs interlude, from nqp and from Rakudo (ob-repro/OB44-mixin-stub-layout/) | memory unsafety (a write past a heap block; an integer read as an object pointer); wrong attribute values; a segfault in the runs | nqp and Rakudo: a native type narrower than 64 bits and a class with attributes of it declared in one compilation unit, the unit precompiled, and a role mixed into an object of the class in a process that loaded it | not in a port: shared C (P6opaque); the Zig P6int and P6num answer a stub as the C ones do |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -92,7 +93,9 @@ that campaign (the P6int port, traces/llm/bench/p6-int.md). Items 37 to 39 were 
 of the ported-bugs interlude (traces/llm/bench/pb-p6.md), which also closed OB30 and OB36 in the port and in
 its C. Item 40 was added on 2026-12-07 by Step 0 of that interlude's Task 3, which also corrected items 38
 (a wider window) and 39 (CArray; what happens per REPR and direction). Items 41 to 43 were added on
-2026-12-07 by that Task 3 (traces/llm/bench/pb-layout.md), which also closed OB28.
+2026-12-07 by that Task 3 (traces/llm/bench/pb-layout.md), which also closed OB28. Item 44 was added on
+2026-12-07 by Step 0 of that interlude's Task 4, from a crash the reviewer of Task 3 ran; the same step
+sharpened window 3 of item 37 and item 39's pointer to it.
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -1794,9 +1797,18 @@ do the same.
    between its read of the width and its store of the byte a compose on another thread reads the byte clear
    and stores another width. The specialised code then allocates and writes 64-bit boxes of a type that is
    narrower.
-3. *Two composes at once.* Two threads compose one fresh type to different widths: both read `composed == 0`,
-   both store. The type ends with one of the two widths (or the width of one and the spec of the other, since
-   the fields are stored one after the other), and both calls returned.
+3. *Two first composes at once, on the `composed` byte.* The REPR data's `composed` byte is read and written
+   as plainly as the STable's byte: `compose` tests `repr_data->composed || st->type_has_been_used` (P6int.c
+   193; P6num.c 137) and stores `bits`, `is_unsigned`, the spec and `composed = 1` afterwards (P6int.c
+   201-204; P6num.c the same shape), with nothing between the test and the stores that excludes another
+   thread. Two threads that compose one fresh type to different widths both read `composed == 0`, both pass
+   the refusal and both store. The type ends with one of the two widths (or the width of one and the spec of
+   the other, since the fields are stored one after the other), and both calls returned. This is also a way
+   for a type to become **wider while it is in use**, which no single thread can bring about: thread A's
+   compose to 8 bits completes and the type is used at 8 bits (a CArray laid out from it, say), and thread
+   B, which read the byte clear before A's store, then stores 32. OB39's memory-damage direction points
+   here. (Added 2026-12-07, Task 4 Step 0 of the interlude: the first text named the two composes without
+   the byte and without the widening.)
 4. *The stores themselves.* The byte is written without synchronization from several threads; every writer
    writes 1, so the value cannot be wrong, but a reader on another thread is not guaranteed to see it at once.
 
@@ -1922,7 +1934,9 @@ does depends on the REPR and on the direction:
 compose after the type was used as a member or element type can only narrow it or change its signedness: the
 wrong-values cases. The memory-damage cases need the type to become wider after the layout, and since area D
 a second compose to another width is refused; what is left for widening is a repossession that brings another
-width (OB40) and the windows between threads (OB37).
+width (OB40) and the windows between threads (OB37: its window 3, two first composes racing on the REPR
+data's `composed` byte, is the one that stores a wider width after a narrower one was used; windows 1 and 2
+let a first compose through after a use, which can only narrow).
 
 **Reach.** Narrow: the type must be created, used as a member or element type and only then composed. A type
 that is composed first is covered (its `composed` byte), and so is one read from a precompiled file. nqp's
@@ -2049,6 +2063,119 @@ first of the two associative delegates. Nothing else.
 **Zig port.** Not in a port: shared C.
 
 **Fix sketch.** Save and print `repr_data->ass_del_slot`.
+
+## OB44. A mixin into an object of a class that was read from a file with stub attribute types writes past the new body (added 2026-12-07)
+
+**Where found.** Ported-bugs interlude, review of Task 3 (the reviewer ran `MixOne.nqp` and `usemix.nqp` on
+the start build while checking `pb-layout.md` 3.4, which said `change_type` needed no change). Entered by
+Task 4 Step 0, which ran the reviewer's programs again and added the ones that show the sizes, the values and
+the other widths. Every statement marked [ran] is from `ob-repro/OB44-mixin-stub-layout/` (`run.sh`,
+`run-rakudo.sh`; outputs in `out-start/` for the start builds `pb0-c4`, all REPRs in C, and `pb0-zz`, the
+default, both specialiser settings).
+
+**Location** [checked 2026-12-07 at MoarVM `46c3c9ebd`].
+
+- P6opaque lays a class that is read from a file out twice, each time from what the flattened attribute
+  types answer for their storage spec at that moment: the object's size in `deserialize_stable_size`
+  (P6opaque.c 1067-1097, called when the STable is stubbed) and the offsets in `deserialize_repr_data`
+  (1290-1310).
+- A type of the same file that has not been read yet is a stub STable without REPR data, and P6int's and
+  P6num's `get_storage_spec` answer a stub with their default: 64 bits (the Zig REPRs the same). So every
+  native attribute whose type is such a stub gets eight bytes, whatever its width (`pb-survey.md` 1.3,
+  `pb-layout.md` 3.6).
+- A mixin type is made in the running process (`NQPClassHOW.generate_mixin`, Rakudo's
+  `Metamodel::Mixins`): its compose asks the same attribute types, which are whole by then, and lays the
+  parent's attributes out at their real widths.
+- `change_type` (P6opaque.c 1394-1442) checks that the object is concrete, that both types are P6opaque,
+  that the new one is a mixin type, and that the two name maps list the same classes (`class_key`) in the
+  same order. It does not compare the offsets or the flattened types of the classes they share.
+- When the sizes differ it calls `allocate_replaced_body` (1322-1344): `new = MVM_calloc(1, new_size);
+  memcpy(new, old, old_size);`. With the old size the larger, the copy runs past the new block.
+
+**What goes wrong** [ran]. `same-file/MixOne.nqp` declares `native mix_byte is repr('P6int') is
+nativesize(8)` and a class with four attributes of it and one object attribute; it is compiled to
+`MixOne.moarvm`. `usemix.nqp` loads it, makes an object, binds 1, 2, 3, 4 and a string, and mixes a role with
+one attribute in.
+
+- The sizes a heap snapshot records (`sizes.nqp`, `heap-snapshot-sizes.py`): objects of the class read from
+  the file have **72 bytes** (a 24-byte header, the 8-byte body header, four attributes of 8 bytes, the
+  object attribute); objects of the mixin type have **56 bytes** (four attributes of 1 byte, padding, two
+  object attributes). The rebless therefore copies 48 bytes into a block of 32. With the native type in a
+  file of its own (`own-file/`) or everything in one process the class's objects have 48 bytes and the
+  rebless grows the body.
+- `usemix.nqp` prints `before: a=1 b=2 c=3 d=4` and ends with a segmentation fault (exit 139) before it
+  prints the line after the mixin, on `pb0-c4` and `pb0-zz`, with the specialiser and without. A backtrace of
+  one run on `pb0-c4` (gdb, specialiser off) has the fault in `MVM_callsite_drop_positionals`, called from a
+  dispatch program's recording: not in the copy but in what the copy overwrote or what was read through the
+  new layout afterwards.
+- `inproc.nqp` (the same declarations and the mixin in one process) and `own-file/usemix.nqp` (the native
+  type compiled to a file of its own, so that it is whole when the class is read) print `after:  a=1 b=2 c=3
+  d=4`, `obj: hello` and, for the second, `survived gc`: exit 0.
+- **Without a copy** (`values/`): a class of two 8-bit attributes and nothing else has 16 bytes of attributes
+  read from the file, and its mixin type has 16 too (two bytes, padding, the role's object attribute), so
+  nothing is copied and only the STable changes. The program prints `after:  a=1 b=0` (`$!b` is read at byte
+  1 of a body that has it at byte 8) and then segfaults in the collection it forces: the role's object
+  attribute lies on the eight bytes that hold `$!b`'s 2. In one process: `after:  a=1 b=2`, `survived gc`.
+- **The other widths** (`run.sh` changes the native type of `same-file/` with `sed`):
+
+  | attribute type | across the file | in one process |
+  |---|---|---|
+  | P6int 8 bits | segfault after `before:` | as bound |
+  | P6int 16 bits | segfault after `before:` | as bound |
+  | P6int 32 bits | `after:  a=1 b=0 c=2 d=0`, then segfault | as bound |
+  | P6num 32 bits | `after:  a=1 b=0 c=2 d=0`, then segfault | as bound |
+  | P6int 64 bits, P6num 64 bits (controls) | as bound, `obj: hello`, `survived gc` | as bound |
+
+  So it holds for every P6int width under 64 bits that an attribute of a real program has (8, 16, 32; the
+  widths of 1, 2 and 4 bits were not run: since OB28's fix they take one byte, as 8 bits does) and for P6num
+  at 32 bits. It is not a consequence of the interlude's fixes: the start builds are the branch before any
+  of them.
+
+All of the above is the same on `pb0-c4` and `pb0-zz` and with the specialiser on and off (72 lines of
+`out-start/summary.tsv`).
+
+**Rakudo** [ran: `run-rakudo.sh`, the checkout's `rakudo-m` at `96e42c25eb` with the prefix's library;
+`out-start/rakudo-summary.tsv`].
+
+- *A user module reaches it.* `rakudo/lib/OB44Narrow.rakumod` declares `my native narrow8 is repr('P6int')
+  is Int is nativesize(8)` and a class `Holder` with four attributes of it and an object attribute.
+  `use-narrow.raku` loads the module (precompiled by the run), makes an object and does `$o does Extra`: it
+  prints `before: a=1 b=2 c=3 d=4` and segfaults (exit 139), in the run that precompiles the module and in
+  the next one, on both builds and both settings. The same declarations in the program itself
+  (`inproc-narrow.raku`) print `after:  a=1 b=2 c=3 d=4`, `obj: hello`, `survived gc`. The snapshot
+  (`sizes.raku`): `Holder` 72 bytes, `Holder+{Extra}` 56.
+- *The setting's own case does not.* CORE declares `int8` (`natives.rakumod`) and `class Hyper` with three
+  `int8` attributes (`Hyper.rakumod`) in one compilation unit. `hyper.raku` mixes a role into a `Hyper`
+  object and reads the three attributes back unchanged, exit 0; the snapshot has `Hyper` at 48 bytes (the
+  real widths) and `Hyper+{Extra}` at 56. `int8` is whole when `Hyper` is read in these runs. Whether that
+  holds for every order in which a program can come to ask the setting for the two was not examined.
+
+So the reach in Rakudo is a module that declares a native type of its own (with `is nativesize`) and a class
+with attributes of it in one file, and a caller that mixes into an instance. A class that uses the setting's
+native types (`int8`, `int32`, `num32`, ...) from another compilation unit has them whole and is not
+affected, as `own-file/` shows for nqp.
+
+**Not run.** An upstream MoarVM build (the code of all five places is upstream's; the port did not change
+it); AddressSanitizer; the widths of 1, 2 and 4 bits; a role with no attribute (the mixin type then has the
+real widths and a smaller size still).
+
+**Zig port.** Not in a port: P6opaque is shared C. The Zig P6int and P6num answer a stub with the same
+default as the C ones (`reprs/p6/shared.zig`), which is what the C does and what `get_storage_spec` of a
+stub has always done.
+
+**Not fixed here.** P6opaque's layout is outside Task 4 of the interlude (VMArray), and the fix is a design
+question:
+
+- make the layout of a class read from a file the one its compose made: `deserialize_stable_size` and
+  `deserialize_repr_data` would have to see whole attribute types (force their STables, as VMArray's and
+  MultiDimArray's `deserialize_repr_data` do with `MVM_serialization_force_stable`; whether that can be done
+  from `deserialize_stable_size`, which runs while an STable is being stubbed, was not examined), or the
+  REPR data would have to carry the offsets (a format change);
+- or make `change_type` see the difference: compare the offsets and flattened types of the shared classes
+  and refuse, or copy attribute by attribute. That closes the memory damage and leaves the two layouts.
+
+Related: `pb-layout.md` 3.6 (the observation), 3.4 (the row for `change_type`, corrected), OB28 (the
+sub-byte room), OB31 (another reader that trusts an offset).
 
 ## Not verified in this pass
 

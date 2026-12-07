@@ -71,8 +71,11 @@ the table dump and the unit tests hold the two sides together (section 5).
 The function names its reference with `MVM_profile_heap_add_collectable_rel_const_cstr`, which finds the
 name in the snapshot's string heap by a linear search (`get_string_index`, heapsnapshot.c 104-126: "Add a
 lookup hash here if it gets to be a hotspot"), once per box. A variant with a one-entry cache exists
-(`..._const_cstr_cached`, used by MVMStaticFrame and MVMCompUnit with a `static` index per call site); it is
-not used here, to keep the C and the Zig one call with no state of their own.
+(`..._const_cstr_cached`, used by MVMStaticFrame with a `static` index per call site, MVMStaticFrame.c
+264-269, and by MVMCompUnit with indexes that are locals of its `describe_refs`, MVMCompUnit.c 172-175, so
+that they last for one compilation unit's references); it is not used here, to keep the C and the Zig one
+call with no state of their own. *Corrected 2026-12-07 (Task 4 Step 0): the first text said both REPRs keep
+a `static` index; only MVMStaticFrame's are static.*
 
 Measured (`pb-layout-raw/f-cost/`: `f-cost.nqp` holds N boxes of an own P6str type and times one heap
 snapshot; three rounds, load 1.08 before and 1.06 after, milliseconds):
@@ -183,7 +186,7 @@ and `deserialize_repr_data` (1278, 1306) write.
 | the accessors (`get_attribute`, `bind_attribute`, `is_attribute_initialized`, the box and delegate functions) | P6opaque.c 293-491, 551-682, 1454-1593 | hand `data + offset` from the table to the flattened type's own function, which reads or writes one byte | none: the byte is now the attribute's own |
 | `attribute_as_atomic` | P6opaque.c 524-526 (`ss->bits / 8 == sizeof(AO_t)`) | a test of the width, not a room: 0 is not 8 for 1, 2 and 4 bits (nor is 1 for 8 bits), so it throws "Can only do an atomic integer operation on an atomicint attribute", as for every integer attribute that is not 64 bits wide | none, and the division stays: rounding up would not change one answer |
 | `initialize`, `copy_to`, `gc_mark`, `gc_cleanup`, `deserialize`, `serialize` | P6opaque.c 93, 112, 138, 152, 1356, 1380 | go attribute by attribute by the table and call the flattened type's function at the offset | none |
-| `change_type` (mixins) | P6opaque.c 1394- | compares and copies by `st->size` of the two types, each laid out by the same function | none |
+| `change_type` (mixins) | P6opaque.c 1394-1442, `allocate_replaced_body` 1322-1344 | checks that the two types' classes match by key, and when their sizes differ copies `old_size` bytes of the old body into a new block of `new_size` bytes. *Corrected 2026-12-07 (Task 4 Step 0): the first text said "each laid out by the same function" and "none". The function is the same; what it is told is not.* A class read from a precompiled file is laid out from what its attribute types answer at that moment, and a type of the same file that is still a stub answers 64 bits (section 3.6, the last paragraph); the mixin type is composed in the process from the real widths. The two layouts then differ in every native attribute narrower than 64 bits, and the old body can be the larger: the copy writes past the new block, and attributes are read at other offsets. That is OB44 (`cfix-open-bugs.md`; reproduced on the start builds, from nqp and from Rakudo). It is not the sub-byte fix's: it holds for 8, 16 and 32 bits and for a 32-bit num, before the fix and after it | none here (OB44, open) |
 | the alignment | P6opaque.c 970 (`align_to(&cur_alloc_addr, align)`), 1080, 1304 | a narrow type's spec has the alignment of one byte (P6int.c `mk_storage_spec` 20), so it starts at the next byte; the attribute after it is aligned as before | none |
 | `deserialize_stable_size` | P6opaque.c 1067-1097 (the room at 1081) | the object's size for a class read from a file: one of the three callers of the function | changed with the fix |
 | the specialiser hook, attribute access | P6opaque.c 1663-1941 (`getattr_*`, `bindattr_*`) | rewrites an integer attribute only when the flattened type is 64 or 32 bits wide (`flat_ss->bits == 64 \|\| flat_ss->bits == 32`); a narrower one stays the general instruction, which goes through the accessors. Offsets come from the table | none |
@@ -282,6 +285,10 @@ default, so the size never comes out smaller than the offsets need), it costs ro
 a class in the same file as its type takes eight bytes in every object read from that file), and it means
 a class can have one size in the process that composed it and another in the process that loaded it. It is
 the existing mechanism, the same before and after the fix; whether it is a defect is the owner's call.
+*Added 2026-12-07 (Task 4 Step 0, from the review of this task): "safe" holds inside the one class only. A
+mixin type made in the loading process is laid out from the real widths, and reblessing an object of the
+loaded class to it copies the larger old body into the smaller new one: OB44 (`cfix-open-bugs.md`), a
+segfault from nqp and from Rakudo on the start builds. So it is a defect, entered and open.*
 
 ## 4. The differential programs
 
