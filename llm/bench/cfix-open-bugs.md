@@ -84,6 +84,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB43 | P6opaque's compose names the positional slot in the message for a second associative delegate | 6model/reprs/P6opaque.c:compose 1014-1017 (`pos_del_slot` read and printed where `ass_del_slot` is meant) | read | wrong message only (prints -1 or the positional delegate's slot as the first of the two) | nqp, Rakudo: a class with two `associative_delegate` attributes | not in a port: shared C |
 | OB44 | a class read from a precompiled file while its native attribute types are still stubs of the same file is laid out with eight bytes per such attribute; a mixin type made from it in the process is laid out from the real widths; the rebless checks the classes only and copies the larger old body into the smaller new block, and the attributes are then read at other offsets | 6model/reprs/P6opaque.c: deserialize_stable_size 1067-1097 and deserialize_repr_data 1290-1310 (the layout from a stub's spec), change_type 1394-1442 (the check), allocate_replaced_body 1322-1344 (`memcpy(new, old, old_size)` into `new_size` bytes); P6int.c and P6num.c get_storage_spec (the 64-bit default for a stub) | reproduced 2026-12-07 on the start builds of the ported-bugs interlude, from nqp and from Rakudo (ob-repro/OB44-mixin-stub-layout/) | memory unsafety (a write past a heap block; an integer read as an object pointer); wrong attribute values; a segfault in the runs | nqp and Rakudo: a native type narrower than 64 bits and a class with attributes of it declared in one compilation unit, the unit precompiled, and a role mixed into an object of the class in a process that loaded it | not in a port: shared C (P6opaque); the Zig P6int and P6num answer a stub as the C ones do |
 | OB45 | a repossession frees the REPR data of a VMArray type and stores the element type the blob names and the kind worked out from it, without comparing them with what the type had, though arrays of the old kind may exist (OB40 for the array) | 6model/serialization.c:deserialize_stable 2535-2537, 2665-2666; VMArray.c:deserialize_repr_data 1574-1595 | read | arrays laid out for one kind read and written as another: what #2081's rule and OB11's refuse of a compose | a crafted file, or one written by a build before the fixes, that repossesses an array type with an element type of another kind | yes: vmarray/serial.zig deserializeReprData does the same; the comparison cannot be made inside the REPR's function |
+| OB46 | the specialiser folds `objprimspec` of a type it knows into a constant and does not mark the type as used, so a first compose that changes the answer is still accepted and the specialised code keeps the old one | spesh/optimize.c:optimize_objprimspec 560-567; read only, not run: spesh/args.c:prim_spec 79-89 reads a parameter type's spec at specialisation time in the same way | run | a wrong introspection value only: the specialised `objprimspec` answers 1 (int) where the type now answers 10 (unsigned int); no memory is read or written at a wrong width | a P6int type created, asked for its primitive spec in a routine that runs hot, and only then composed for the first time as unsigned (none found in nqp or Rakudo: both native HOWs compose in the compilation that declares the type) | not in a port: shared C (the specialiser); the class of OB39 |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -162,6 +163,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB43 | open (shared C) | found by the interlude, 2026-12-07 |
 | OB44 | open (shared C: P6opaque; a segfault from nqp and from Rakudo, unchanged at the interlude's tip: `pb-evidence.md`) | found by the interlude, 2026-12-07 |
 | OB45 | open (shared C: OB40 for the array) | found by the interlude, 2026-12-07 |
+| OB46 | open (shared C: the specialiser; older than the interlude, the same at its start and its tip) | found by the interlude's final review, 2026-12-07 |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -2339,6 +2341,54 @@ the same hole was not examined).
 
 **Not fixed here.** As OB40: the comparison has to happen in `serialization.c` (keep the old REPR data until
 the new one is read), which is not a file of Task 4.
+
+## OB46. The specialiser folds `objprimspec` of a type that can still be composed (added 2026-12-07)
+
+**Where found.** Ported-bugs interlude, the final review of the whole branch (`pb-final-review.md`, finding
+1), looking for a reader of a type's storage spec that the "used" byte does not know. Run.
+
+**Location** [checked 2026-12-07 at MoarVM `fa97e6689`]: optimize.c, `optimize_objprimspec`, 560-567. When
+the type of the operand is known, the instruction becomes a constant:
+
+```c
+        ins->info                   = MVM_op_get_op(MVM_OP_const_i64_16);
+        result_facts->flags        |= MVM_SPESH_FACT_KNOWN_VALUE;
+        result_facts->value.i       = REPR(obj_facts->type)->get_storage_spec(tc, STABLE(obj_facts->type))->boxed_primitive;
+```
+
+Nothing on that path calls `MVM_6model_note_type_used`. The interlude marks a type where its `allocate`
+runs, where a fast allocation of it is emitted, where a slot or an array is laid out from it and where it is
+read from a file (`pb-mechanism.md`); a question about its spec that the specialiser answers once and keeps
+is none of these.
+
+**What goes wrong.** A P6int type that was never composed and has no object answers 1 (a signed integer).
+The constant 1 is compiled into the routine. The type's first compose, with `unsigned => 1`, is accepted
+(neither byte is set), and from then on the type answers 10 and the specialised routine still answers 1. A
+wrong introspection value; no memory is read or written at a wrong width, because `boxed_primitive` does
+not carry the width. P6num always answers 2, so only P6int's signedness can go stale this way. It
+contradicts the wording of commit `58f1ce770` and of the spec's area D, which say that code specialised for
+a type is protected: only fast allocations are.
+
+**Run.** `ob-repro/OB46-objprimspec-fold/primspec.nqp` (the reviewer's program): 200,000 calls of a routine
+that asks `nqp::objprimspec` of a new P6int type, then the compose. With `MVM_SPESH_BLOCKING=1`, on the
+start builds `pb0-c4` and `pb0-zz` and on the tip builds `pb1-c4`, `pb1-c3` and `pb1-zz` alike:
+`compose ok`, then `after compose, specialised ask: 1; direct: 10`. With `MVM_SPESH_DISABLE=1`, on the same
+five: `specialised ask: 10; direct: 10`. Outputs: `out-<build>-<setting>.txt` beside the program.
+
+**Not run.** args.c, `prim_spec` (79-89), reads the spec of a parameter's type when a call's arguments are
+specialised, for a type object as well as for an instance, and marks nothing either. What a compose after it
+would leave stale was not worked out. (`cmp_prim_spec`, 91-110, asks only about concrete objects, and a type
+with an object is marked.)
+
+**Reach.** A type created, asked for its primitive spec in hot code, and composed for the first time
+afterwards. None found in nqp or Rakudo: both native HOWs compose in the compilation that declares the type
+(`pb-survey.md` section 2; its two composes after a spec query both say what the type already is).
+
+**Zig port.** Not in a port: shared C (the specialiser). Older than the interlude.
+
+**Fix sketch.** Mark the type where the specialiser keeps an answer taken from its spec (one call of
+`MVM_6model_note_type_used` in `optimize_objprimspec`, and in `prim_spec` if the reading there confirms it),
+so that the refusal of area D covers it; with the other spec readers of OB39.
 
 ## Not verified in this pass
 

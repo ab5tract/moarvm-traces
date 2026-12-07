@@ -408,6 +408,11 @@ after using it, or composes a native type after an array type was laid out from 
 and `BOOTStr`, marked at the VM's start, are never composed again there. The spectest was not run (it is
 Task 5's).
 
+Note of 2026-12-07 (final review): a search for the texts cannot see a refusal a caller caught, so the
+sentence about native types rests on more than the search. Task 1's instrumented run set its flag 8 ("spec
+asked") whenever an array type was laid out from a type, and saw two composes after flag 8, both to what
+the type already was (`pb-survey.md` section 2; `pb-evidence.md` section 15).
+
 ### 7.3 The scratch builds and the exports
 
 Built one at a time by `pb-base-raw/build.sh` (`pb-vmarray-raw/builds.tsv`):

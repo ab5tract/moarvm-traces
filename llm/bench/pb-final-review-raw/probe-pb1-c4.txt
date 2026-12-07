@@ -1,0 +1,21 @@
+1 elem then compose 8: DIED MVMP6int: Type <anon> is already composed with another width or signedness / prim=1 bits=64 unsigned=0
+1b elem then compose 64 unsigned 0: ok / prim=1 bits=64 unsigned=0
+2a: ok
+2b no bits: DIED MVMP6int: Type <anon> is already composed with another width or signedness / prim=1 bits=8 unsigned=0
+2c unsigned 7: DIED MVMP6int: Type <anon> is already composed with another width or signedness / prim=1 bits=8 unsigned=0
+3 unsigned 256: ok / prim=10 bits=16 unsigned=1
+3b same again with unsigned 1: ok
+4 long code: ok / prim=1 bits=64 unsigned=0
+4b longdouble: DIED MVMP6num: Unsupported num size (128bit) / prim=2 bits=64 unsigned=0
+4c num then 64: ok
+5 unsigned str: DIED This representation (P6str) cannot unbox to a native int (for type BOOTStr) / prim=1 bits=64 unsigned=0
+5b then 32: ok / prim=1 bits=32 unsigned=0
+6a same: ok
+6b other: DIED MVMP6int: Type <anon> is already composed with another width or signedness
+7 no key: ok
+8a obj: ok
+8b int: DIED MVMArray: Type <anon> is already composed with another element kind
+8c used then int8: DIED MVMArray: Type <anon> already has instances and cannot be composed with another element kind
+8d used then int4: DIED MVMArray: Cannot compose an array of 4-bit integers, element types need at least 8 bits
+9 bits 2**40+8: DIED MVMP6int: Unsupported int size (1099511627784bit) / prim=1 bits=64 unsigned=0
+9b bits -1: ok / prim=1 bits=8 unsigned=0

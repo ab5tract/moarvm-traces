@@ -31,7 +31,7 @@ in the task records `pb-p6.md` (areas A to D), `pb-layout.md` (areas F and E) an
 | No refusal text in the builds, the suites or the spectest | **PASS**: no file has any of the five texts | 8 |
 | Spectest, latest roast, start against tip | **PASS**: the two verdict lists are byte-identical (1,365 files); both sides fail the one file the new roast commit changed | 9 |
 | Full cleanup | plain 120 of 120; `--stress` control 300 of 300, head 299 of 300: **one crash, with OB13's signature**, counted; a second round 300 and 300 | 10 |
-| Instruction counts, start against tip | recorded, no bar: `box_i`, `box_u`, `box_n` rise by 0.26 % to 0.36 % (one instruction per call of the new `allocate`); the other 27 kinds within 0.01 % | 11 |
+| Instruction counts, start against tip | recorded, no bar: `box_i`, `box_u`, `box_n` rise by 0.26 % to 0.36 % (one instruction per call of the new `allocate`); the other 26 benchmark kinds within 0.01 %; `startup`, the 27th, +0.068 % without the specialiser and -0.036 % with it, its ranges overlapping (corrected 2026-12-07 after the final review: this cell said "the other 27 kinds within 0.01 %") | 11 |
 
 ## 1. The builds, and the exports
 
@@ -517,3 +517,34 @@ On reading:
   `P6num.c`; the disassembly and the counts are runs, the 3.3 million iterations are arithmetic;
 - the notes of Step 0 item 2 (the array's two windows; the conditions of check 2's window), by reading
   `VMArray.c`, `args.c` and `src/spesh/log.h`; not run.
+
+## 15. After the final review (2026-12-07)
+
+The review of the whole branch (`pb-final-review.md`) found nothing Critical and nothing Important. What it
+changed in this record and after it:
+
+- **Section 0 and the plan's Outcome rows A4 and A8** were corrected: `startup` is outside the 0.01 %
+  (section 11's table had it right), and the two gc-debug builds export 3039 symbols, not 3037 (section 1
+  had it right).
+- **The lists and their dates (plan, Review Focus 6).** `pb-expected/A.tsv` to `G.tsv` were last changed in
+  traces `7ed5a92` (Task 1), before every fix; `H.tsv` was only emptied afterwards (`474e09d`). One set of
+  rows is younger than its fix: `opaque.subbyte.inherited.*` in `E-new-lines.tsv` (traces `301eb33`), added
+  after area E's fix `3431d45ce` for cases Task 3's review asked for. They are lines of new cases, written
+  from `generate-new-E.py`'s model before a build ran them, as their commit says; they are not lines of a
+  changed-line list.
+- **The stop rule and the array's mark on its element type (section 8; `pb-vmarray.md` 7.2).** A search for
+  the refusal texts cannot see a refusal that a caller caught. That no caller composes a native type after
+  an array type was laid out from it rests on Task 1's instrumented run instead: its flag 8 ("spec asked")
+  is set by every such layout, because an array's compose and its deserializer ask the element type's spec,
+  and the run saw two composes after flag 8 in 19,829, both to what the type already was
+  (`pb-survey.md` section 2).
+- **A gap older than the branch, now OB46:** the specialiser folds `objprimspec` of a type that can still
+  be composed. Run on the start and the tip builds (`ob-repro/OB46-objprimspec-fold/`).
+- **Names.** MoarVM `ed7e354f4` renames the short variables of area G's new cases in
+  `tools/bench/repr/vmarray-diff.nqp` and the local `t` of the Zig array's `deserializeReprData`. It is the
+  only commit after the builds of section 1 that touches `src/` or `tools/`. Checked: a default build at
+  `ed7e354f4` has the same 615,746 instructions as `pb1-zz` once the displacements of instruction-pointer
+  relative operands are blanked (`objdump -d` of `.text`; the bytes differ in 3,799 places because the
+  version string and the prefix's path, which sort differently in the read-only data, move what the code
+  points at); `diff.sh --programs=vmarray --runs=1` with `pb1-c4` as base and that build as head: exit 0,
+  identical, and its eight first outputs byte-identical to section 2's. The scratch build is removed.

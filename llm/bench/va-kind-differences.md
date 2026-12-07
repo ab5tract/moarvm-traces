@@ -46,7 +46,8 @@ fixes and their Zig mirror. The rows are not rewritten; this is what they say no
   Kinds of one class copy through the 64-bit register, narrowing as a bind does (row 15d), as before. The
   six kinds without storage, and with them the `abort()`s and the no-effect `memcpy` of the row's last
   sentence, were refused for a splice by the same two commits and cannot exist at all since area K
-  (`ce6393516` / `75e171c31`, the note above). The owner dropped the interlude's area H for this reason
+  (`6f175b834` / `bda26f0b3`; the note above has them as `ce6393516` / `75e171c31`, their ids before the
+  rebase of 2026-12-02). The owner dropped the interlude's area H for this reason
   (spec `2026-12-06-ported-bugs-interlude-design.md`, "Amendments after task 1", 3). Kept as a check that
   it stays so: `ob-repro/PB-H-vmarray-copy.nqp` (11 checks, "fixed" on the start builds and on Task 4's
   tip pair: `pb-vmarray.md`), and the cases `cross.splice.*` of `tools/bench/repr/vmarray-diff.nqp`.

@@ -44,7 +44,8 @@ touched). **It is a textual check: none of the resulting trees was compiled or r
 - `344b517a2` alone, `bacb2bd5e` + `3431d45ce` alone, and `06da51ea0` + `d9d291a3b` alone each apply to
   `origin/main`;
 - `43a7c6fa0` and `58f1ce770` do **not** apply without `06da51ea0` (they change the `compose` and the
-  deserializer that commit rewrote);
+  deserializer that commit rewrote); `58f1ce770` needs `d9d291a3b` as well (the final review tried it:
+  with `06da51ea0` and `43a7c6fa0` only it fails at `P6num.c:125`), so PR 4 needs the whole of PR 1;
 - `74d00ce0b` applies after `43a7c6fa0` to upstream's `VMArray.c` as it is (its five hunks do not meet the
   port's other array commits);
 - `d437a4618` and `de0fa8faa` do **not** apply without #2081's change, and do apply once it is there (tried
@@ -132,7 +133,8 @@ offer any of it, and in which shape.
   no atomic operation was added to `MVMSTable`). In the port no caller meets the refusal: the nqp build, the
   Rakudo build, nqp's suite, Rakudo's `make test` and the spectest print none of its texts
   (`pb-evidence.md`), and the survey of who composes a native type is `pb-survey.md` section 2.
-- **Depends on:** PR 1, textually (it does not apply without `06da51ea0`) and in substance (the refusal
+- **Depends on:** PR 1, both commits, textually (it does not apply without `06da51ea0`, and `58f1ce770`
+  not without `d9d291a3b`) and in substance (the refusal
   compares the 64-bit values PR 1's `compose` reads).
 - **`MVMSTable`'s byte is the prerequisite of PR 5** and of anything later that marks a type as used (the
   open rows of OB39: CStruct, CPPStruct, CUnion, CArray, MultiDimArray).
@@ -215,3 +217,15 @@ On a run: the applicability check of section 1. On reading: the relation to each
 files a branch changes and the functions its hunks are in), the state of the pull requests (the records of
 2026-12-03, not asked again), and the attribution of the fixes to the entries (from the task records
 `pb-p6.md`, `pb-layout.md`, `pb-vmarray.md`).
+
+## After the final review (2026-12-07)
+
+- **PR 4's message, worth a second look before it is offered.** P6int and P6num print "Type %s is already
+  composed with another width or signedness" also for a type that was never composed and has only been
+  used (boxed, or taken as an array's element type); the array has a text of its own for that case
+  ("already has instances and cannot be composed with another element kind"). The text is the one the
+  interlude's spec gives, and the C and the Zig print the same.
+- **PR 4's description** should not say that code specialised for a type is protected: fast allocations
+  are, a folded `objprimspec` is not (`cfix-open-bugs.md` OB46).
+- The review also applied the whole stack to `origin/main` textually: PR 2, PR 3, PR 1, PR 4, #2081's two
+  commits, PR 5; and PR 3 before or after PR 1 and PR 4.
