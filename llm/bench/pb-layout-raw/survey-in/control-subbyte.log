@@ -1,0 +1,14 @@
+compose	bits=4	class=nibble_then_byte	pid=535875
+compose	bits=1	class=bit_pair_nibble_byte	pid=535875
+compose	bits=2	class=bit_pair_nibble_byte	pid=535875
+compose	bits=4	class=bit_pair_nibble_byte	pid=535875
+compose	bits=4	class=nibble_alone	pid=535875
+compose	bits=1	class=bit_pair_nibble_byte_serialized	pid=535875
+compose	bits=2	class=bit_pair_nibble_byte_serialized	pid=535875
+compose	bits=4	class=bit_pair_nibble_byte_serialized	pid=535875
+deserialize_stable_size	bits=1	class=(not known yet)	pid=535875
+deserialize_stable_size	bits=2	class=(not known yet)	pid=535875
+deserialize_stable_size	bits=4	class=(not known yet)	pid=535875
+deserialize_repr_data	bits=1	class=bit_pair_nibble_byte_serialized	pid=535875
+deserialize_repr_data	bits=2	class=bit_pair_nibble_byte_serialized	pid=535875
+deserialize_repr_data	bits=4	class=bit_pair_nibble_byte_serialized	pid=535875

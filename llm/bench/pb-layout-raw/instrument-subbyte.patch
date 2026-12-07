@@ -1,0 +1,49 @@
+diff --git a/src/6model/reprs/P6opaque.c b/src/6model/reprs/P6opaque.c
+index 139881c15..762a34394 100644
+--- a/src/6model/reprs/P6opaque.c
++++ b/src/6model/reprs/P6opaque.c
+@@ -42,6 +42,20 @@ MVM_STATIC_INLINE MVMuint32 attribute_storage_bytes(MVMuint32 bits) {
+     return (bits + 7) / 8;
+ }
+ 
++/* SCRATCH INSTRUMENTATION (not committed): one line per attribute whose
++ * width is not a whole number of bytes, appended to $PB_SUBBYTE_LOG. */
++static void pb_log_subbyte(MVMThreadContext *tc, const char *where, MVMSTable *class_st, MVMuint32 bits) {
++    const char *log_path = getenv("PB_SUBBYTE_LOG");
++    if (bits % 8 && log_path) {
++        FILE *log_file = fopen(log_path, "a");
++        if (log_file) {
++            fprintf(log_file, "%s\tbits=%u\tclass=%s\tpid=%d\n", where, bits,
++                class_st ? MVM_6model_get_stable_debug_name(tc, class_st) : "(not known yet)", (int)getpid());
++            fclose(log_file);
++        }
++    }
++}
++
+ /* Helper for finding a slot number. */
+ static MVMint64 try_get_slot(MVMThreadContext *tc, MVMP6opaqueREPRData *repr_data, MVMObject *class_key, MVMString *name) {
+     if (repr_data->name_to_index_mapping) {
+@@ -1034,6 +1048,7 @@ static void compose(MVMThreadContext *tc, MVMSTable *st, MVMObject *info_hash) {
+              * Note: This is the only place in this function where cur_alloc_addr can
+              * become unaligned.
+              */
++            pb_log_subbyte(tc, "compose", st, bits);
+             cur_alloc_addr += attribute_storage_bytes(bits);
+ 
+             /* Increment slot count. */
+@@ -1078,6 +1093,7 @@ static void deserialize_stable_size(MVMThreadContext *tc, MVMSTable *st, MVMSeri
+                 /* A width below a byte takes one byte, here as in compose
+                  * and in deserialize_repr_data (attribute_storage_bytes). */
+                 align_to(&cur_offset, (MVMuint32)ss->align);
++                pb_log_subbyte(tc, "deserialize_stable_size", NULL, ss->bits);
+                 cur_offset += attribute_storage_bytes(ss->bits);
+             }
+             else {
+@@ -1306,6 +1322,7 @@ static void deserialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerial
+             repr_data->attribute_offsets[i] = cur_offset;
+ 
+             /* Increment by size reported by representation. */
++            pb_log_subbyte(tc, "deserialize_repr_data", st, spec->bits);
+             cur_offset += attribute_storage_bytes(spec->bits);
+         }
+     }

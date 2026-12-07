@@ -1,0 +1,13 @@
+opaque.subbyte.types.blob: 352 bytes from the start build, 352 from the tip; 0 bytes differ; string heaps equal
+opaque.subbyte.earlier.blob: 304 bytes from the start build, 304 from the tip; 16 bytes differ (at [282, 283, 284, 285, 286, 287, 288, 289, 291, 292, 293, 294, 295, 296, 297, 298]: start [31, 200, 31, 200, 132, 31, 3, 31, 79, 239, 205, 171, 137, 31, 128, 16], tip [136, 31, 200, 132, 31, 254, 130, 79, 205, 171, 137, 31, 128, 16, 0, 0]); string heaps equal
+opaque.subbyte.same.blob: 544 bytes from the start build, 544 from the tip; 24 bytes differ (at [436, 444, 452, 460, 468, 476, 484, 492, 522, 523, 524, 525, 526, 527, 528, 529, 531, 532, 533, 534, 535, 536, 537, 538]: start [44, 44, 44, 44, 44, 44, 44, 44, 31, 200, 31, 200, 132, 31, 3, 31, 79, 239, 205, 171, 137, 31, 128, 15], tip [42, 42, 42, 42, 42, 42, 42, 42, 136, 31, 200, 132, 31, 254, 130, 79, 205, 171, 137, 31, 128, 15, 0, 0]); string heaps equal
+opaque.natives.blob: 728 bytes from the start build, 728 from the tip; 0 bytes differ; string heaps equal
+opaque.subbyte.types: the tip reads the start build's file as the start build's own round trip printed it: True
+opaque.subbyte.types: the start build reads its own file as its round trip printed it: True
+opaque.subbyte.types: the start build reads the tip's file as the tip's round trip printed it: True
+opaque.subbyte.earlier: the tip reads the start build's file as the start build's own round trip printed it: True
+opaque.subbyte.earlier: the start build reads its own file as its round trip printed it: True
+opaque.subbyte.earlier: the start build reads the tip's file as the tip's round trip printed it: False
+opaque.subbyte.same: the tip reads the start build's file as the start build's own round trip printed it: True
+opaque.subbyte.same: the start build reads its own file as its round trip printed it: True
+opaque.subbyte.same: the start build reads the tip's file as the tip's round trip printed it: True

@@ -1,0 +1,93 @@
+prefix  program                                      setting  exit  verdict
+pb0-c4  PB-A-compose-width                           spesh    0     verdict: BUG in 20 of 24 checks
+pb0-c4  PB-B-p6num-deserialize-widths                spesh    0     verdict: BUG in 8 of 10 checks
+pb0-c4  PB-D-recompose                               spesh    0     verdict: BUG in 16 of 22 checks
+pb0-c4  PB-E-subbyte-layout                          spesh    0     verdict: BUG in 4 of 4 checks
+pb0-c4  PB-G-vmarray-compose                         spesh    0     verdict: BUG in 5 of 9 checks
+pb0-c4  PB-H-vmarray-copy                            spesh    0     verdict: BUG in 3 of 11 checks
+pb0-c4  OB28-subbyte-attribute                       spesh    0     -
+pb0-c4  OB30-attribute-width-spec-against-repr-data  spesh    0     -
+pb0-c4  PB-D-fast-emission                           spesh    0     verdict: BUG in 3 of 3 checks
+pb0-c4  PB-F-p6str-describe-refs                     spesh    0     verdict: BUG (40 references of kind unknown: the REPR does not describe them)
+pb0-c4  PB-E-object-sizes                            spesh    0     verdict: BUG in 14 of 24 checks
+pb0-c4  PB-A-compose-width                           nospesh  0     verdict: BUG in 20 of 24 checks
+pb0-c4  PB-B-p6num-deserialize-widths                nospesh  0     verdict: BUG in 8 of 10 checks
+pb0-c4  PB-D-recompose                               nospesh  0     verdict: BUG in 16 of 22 checks
+pb0-c4  PB-E-subbyte-layout                          nospesh  0     verdict: BUG in 4 of 4 checks
+pb0-c4  PB-G-vmarray-compose                         nospesh  0     verdict: BUG in 5 of 9 checks
+pb0-c4  PB-H-vmarray-copy                            nospesh  0     verdict: BUG in 3 of 11 checks
+pb0-c4  OB28-subbyte-attribute                       nospesh  0     -
+pb0-c4  OB30-attribute-width-spec-against-repr-data  nospesh  0     -
+pb0-c4  PB-D-fast-emission                           nospesh  0     verdict: fixed (3 checks)
+pb0-c4  PB-F-p6str-describe-refs                     nospesh  0     verdict: BUG (40 references of kind unknown: the REPR does not describe them)
+pb0-c4  PB-E-object-sizes                            nospesh  0     verdict: BUG in 14 of 24 checks
+pb0-c4  PB-C-deserialize-leak                        nospesh  0     verdict: BUG in 2 of 2 checks
+pb0-zz  PB-A-compose-width                           spesh    0     verdict: BUG in 20 of 24 checks
+pb0-zz  PB-B-p6num-deserialize-widths                spesh    0     verdict: BUG in 8 of 10 checks
+pb0-zz  PB-D-recompose                               spesh    0     verdict: BUG in 16 of 22 checks
+pb0-zz  PB-E-subbyte-layout                          spesh    0     verdict: BUG in 4 of 4 checks
+pb0-zz  PB-G-vmarray-compose                         spesh    0     verdict: BUG in 5 of 9 checks
+pb0-zz  PB-H-vmarray-copy                            spesh    0     verdict: BUG in 3 of 11 checks
+pb0-zz  OB28-subbyte-attribute                       spesh    0     -
+pb0-zz  OB30-attribute-width-spec-against-repr-data  spesh    0     -
+pb0-zz  PB-D-fast-emission                           spesh    0     verdict: BUG in 3 of 3 checks
+pb0-zz  PB-F-p6str-describe-refs                     spesh    0     verdict: BUG (40 references of kind unknown: the REPR does not describe them)
+pb0-zz  PB-E-object-sizes                            spesh    0     verdict: BUG in 14 of 24 checks
+pb0-zz  PB-A-compose-width                           nospesh  0     verdict: BUG in 20 of 24 checks
+pb0-zz  PB-B-p6num-deserialize-widths                nospesh  0     verdict: BUG in 8 of 10 checks
+pb0-zz  PB-D-recompose                               nospesh  0     verdict: BUG in 16 of 22 checks
+pb0-zz  PB-E-subbyte-layout                          nospesh  0     verdict: BUG in 4 of 4 checks
+pb0-zz  PB-G-vmarray-compose                         nospesh  0     verdict: BUG in 5 of 9 checks
+pb0-zz  PB-H-vmarray-copy                            nospesh  0     verdict: BUG in 3 of 11 checks
+pb0-zz  OB28-subbyte-attribute                       nospesh  0     -
+pb0-zz  OB30-attribute-width-spec-against-repr-data  nospesh  0     -
+pb0-zz  PB-D-fast-emission                           nospesh  0     verdict: fixed (3 checks)
+pb0-zz  PB-F-p6str-describe-refs                     nospesh  0     verdict: BUG (40 references of kind unknown: the REPR does not describe them)
+pb0-zz  PB-E-object-sizes                            nospesh  0     verdict: BUG in 14 of 24 checks
+pb0-zz  PB-C-deserialize-leak                        nospesh  0     verdict: BUG in 2 of 2 checks
+pbt-c3  PB-A-compose-width                           spesh    0     verdict: fixed (24 checks)
+pbt-c3  PB-B-p6num-deserialize-widths                spesh    0     verdict: fixed (10 checks)
+pbt-c3  PB-D-recompose                               spesh    0     verdict: fixed (22 checks)
+pbt-c3  PB-E-subbyte-layout                          spesh    0     verdict: fixed (4 checks)
+pbt-c3  PB-G-vmarray-compose                         spesh    0     verdict: BUG in 5 of 9 checks
+pbt-c3  PB-H-vmarray-copy                            spesh    0     verdict: BUG in 3 of 11 checks
+pbt-c3  OB28-subbyte-attribute                       spesh    0     -
+pbt-c3  OB30-attribute-width-spec-against-repr-data  spesh    0     -
+pbt-c3  PB-D-fast-emission                           spesh    0     verdict: fixed (3 checks)
+pbt-c3  PB-F-p6str-describe-refs                     spesh    0     verdict: fixed (every reference is described)
+pbt-c3  PB-E-object-sizes                            spesh    0     verdict: fixed (24 checks)
+pbt-c3  PB-A-compose-width                           nospesh  0     verdict: fixed (24 checks)
+pbt-c3  PB-B-p6num-deserialize-widths                nospesh  0     verdict: fixed (10 checks)
+pbt-c3  PB-D-recompose                               nospesh  0     verdict: fixed (22 checks)
+pbt-c3  PB-E-subbyte-layout                          nospesh  0     verdict: fixed (4 checks)
+pbt-c3  PB-G-vmarray-compose                         nospesh  0     verdict: BUG in 5 of 9 checks
+pbt-c3  PB-H-vmarray-copy                            nospesh  0     verdict: BUG in 3 of 11 checks
+pbt-c3  OB28-subbyte-attribute                       nospesh  0     -
+pbt-c3  OB30-attribute-width-spec-against-repr-data  nospesh  0     -
+pbt-c3  PB-D-fast-emission                           nospesh  0     verdict: fixed (3 checks)
+pbt-c3  PB-F-p6str-describe-refs                     nospesh  0     verdict: fixed (every reference is described)
+pbt-c3  PB-E-object-sizes                            nospesh  0     verdict: fixed (24 checks)
+pbt-c3  PB-C-deserialize-leak                        nospesh  0     verdict: fixed (2 checks)
+pbt-zz  PB-A-compose-width                           spesh    0     verdict: fixed (24 checks)
+pbt-zz  PB-B-p6num-deserialize-widths                spesh    0     verdict: fixed (10 checks)
+pbt-zz  PB-D-recompose                               spesh    0     verdict: fixed (22 checks)
+pbt-zz  PB-E-subbyte-layout                          spesh    0     verdict: fixed (4 checks)
+pbt-zz  PB-G-vmarray-compose                         spesh    0     verdict: BUG in 5 of 9 checks
+pbt-zz  PB-H-vmarray-copy                            spesh    0     verdict: BUG in 3 of 11 checks
+pbt-zz  OB28-subbyte-attribute                       spesh    0     -
+pbt-zz  OB30-attribute-width-spec-against-repr-data  spesh    0     -
+pbt-zz  PB-D-fast-emission                           spesh    0     verdict: fixed (3 checks)
+pbt-zz  PB-F-p6str-describe-refs                     spesh    0     verdict: fixed (every reference is described)
+pbt-zz  PB-E-object-sizes                            spesh    0     verdict: fixed (24 checks)
+pbt-zz  PB-A-compose-width                           nospesh  0     verdict: fixed (24 checks)
+pbt-zz  PB-B-p6num-deserialize-widths                nospesh  0     verdict: fixed (10 checks)
+pbt-zz  PB-D-recompose                               nospesh  0     verdict: fixed (22 checks)
+pbt-zz  PB-E-subbyte-layout                          nospesh  0     verdict: fixed (4 checks)
+pbt-zz  PB-G-vmarray-compose                         nospesh  0     verdict: BUG in 5 of 9 checks
+pbt-zz  PB-H-vmarray-copy                            nospesh  0     verdict: BUG in 3 of 11 checks
+pbt-zz  OB28-subbyte-attribute                       nospesh  0     -
+pbt-zz  OB30-attribute-width-spec-against-repr-data  nospesh  0     -
+pbt-zz  PB-D-fast-emission                           nospesh  0     verdict: fixed (3 checks)
+pbt-zz  PB-F-p6str-describe-refs                     nospesh  0     verdict: fixed (every reference is described)
+pbt-zz  PB-E-object-sizes                            nospesh  0     verdict: fixed (24 checks)
+pbt-zz  PB-C-deserialize-leak                        nospesh  0     verdict: fixed (2 checks)

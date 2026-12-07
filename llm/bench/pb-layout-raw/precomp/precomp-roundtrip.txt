@@ -1,0 +1,73 @@
+--- files written by the old build (pb0-zz), read by pb0-zz, spesh
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=7 two=3 after2=3 one=1 after1=1 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=7 two=3 after2=3 one=1 after1=1 wide=81985529216486895 end=103
+exit 0
+--- files written by the old build (pb0-zz), read by pb0-zz, nospesh
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=7 two=3 after2=3 one=1 after1=1 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=7 two=3 after2=3 one=1 after1=1 wide=81985529216486895 end=103
+exit 0
+--- files written by the old build (pb0-zz), read by pbt-c3, spesh, with the class whose last attribute is 4 bits
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyteLast: wide=-2 last=7 | wide=-2 last=7
+exit 0
+--- files written by the old build (pb0-zz), read by pbt-c3, nospesh, with the class whose last attribute is 4 bits
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyteLast: wide=-2 last=7 | wide=-2 last=7
+exit 0
+--- files written by the old build (pb0-zz), read by pbt-zz, spesh, with the class whose last attribute is 4 bits
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyteLast: wide=-2 last=7 | wide=-2 last=7
+exit 0
+--- files written by the old build (pb0-zz), read by pbt-zz, nospesh, with the class whose last attribute is 4 bits
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyteLast: wide=-2 last=7 | wide=-2 last=7
+exit 0
+--- files written by the new build (pbt-zz), read by pb0-zz, spesh
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=7 two=3 after2=3 one=1 after1=1 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=7 two=3 after2=3 one=1 after1=1 wide=81985529216486895 end=103
+exit 0
+--- files written by the new build (pbt-zz), read by pb0-zz, nospesh
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=7 two=3 after2=3 one=1 after1=1 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=7 two=3 after2=3 one=1 after1=1 wide=81985529216486895 end=103
+exit 0
+--- files written by the new build (pbt-zz), read by pbt-c3, spesh, with the class whose last attribute is 4 bits
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyteLast: wide=-2 last=7 | wide=-2 last=7
+exit 0
+--- files written by the new build (pbt-zz), read by pbt-c3, nospesh, with the class whose last attribute is 4 bits
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyteLast: wide=-2 last=7 | wide=-2 last=7
+exit 0
+--- files written by the new build (pbt-zz), read by pbt-zz, spesh, with the class whose last attribute is 4 bits
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyteLast: wide=-2 last=7 | wide=-2 last=7
+exit 0
+--- files written by the new build (pbt-zz), read by pbt-zz, nospesh, with the class whose last attribute is 4 bits
+the widths of the attribute types: nibble=4 pair=2 bit=1 byte=8
+PrecompSubbyte: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyte, a clone: before=17 four=7 after4=100 two=3 after2=101 one=1 after1=102 wide=81985529216486895 end=103
+PrecompSubbyteLast: wide=-2 last=7 | wide=-2 last=7
+exit 0
+--- sha256 of the files
+2ce05b5da443ea1eda5fbd0a6d34f2da6e13bb3f5128477229fc1593adf2d228  old/PrecompNatives.moarvm
+c3f257aa0e1ed91a4983abd6ffc1605f10a2a2556db2ddae3cc4ccd9754e451b  old/PrecompSubbyte.moarvm
+2ce05b5da443ea1eda5fbd0a6d34f2da6e13bb3f5128477229fc1593adf2d228  new/PrecompNatives.moarvm
+c3f257aa0e1ed91a4983abd6ffc1605f10a2a2556db2ddae3cc4ccd9754e451b  new/PrecompSubbyte.moarvm

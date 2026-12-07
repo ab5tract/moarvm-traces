@@ -146,6 +146,12 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
 - The dump `src/zig/6model/test/p6str_vtable_c.tsv` has `gc_mark own` and `describe_refs null`. What a heap
   snapshot then shows for a P6str box was not run.
 - Decision: kept.
+- 2026-12-07, fixed (ported-bugs interlude, area F; MoarVM `344b517a2` (C), `099c3fc96` (Zig), the tests
+  first in `46fc2304a`): P6str has a `describe_refs` that reports the box's string under the name "Boxed
+  string"; the dump has `describe_refs own`. What a snapshot showed before was run now
+  (`ob-repro/PB-F-p6str-describe-refs.nqp`): the string was in the snapshot all along, through the `gc_mark`
+  fallback, as a reference of kind unknown; it is now a reference of kind string with that name. Record:
+  `pb-layout.md` section 2.
 
 ## 2. Found beyond the candidates
 
@@ -161,6 +167,11 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
 - So the spec's `bits` and the bytes written differ for 1, 2 and 4 (spec: 1, 2, 4 bits; written: 8). What
   that does inside a P6opaque object is OB28 (section 4).
 - Decision: kept.
+- 2026-12-07 (ported-bugs interlude, area E; MoarVM `3431d45ce`, on the one function of `bacb2bd5e`): the
+  one-byte store stays, in the C and in the Zig, and P6opaque now gives an attribute of 1, 2 or 4 bits the
+  byte that store writes (`(bits + 7) / 8`), so OB28 is fixed without a change of P6int. The spec's `bits`
+  still says 1, 2 or 4. Still open where another REPR takes the room from `bits / 8`: CStruct, CPPStruct,
+  CUnion and `nativecallsizeof` (OB41). Record: `pb-layout.md` section 3.
 
 ### D2. `is_unsigned` changes the spec only; the signed functions sign-extend an unsigned type's value
 

@@ -66,7 +66,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB25 | strtocodes of an empty string calls MVM_malloc(0), which panics where malloc(0) returns NULL | strings/normalize.c:MVM_unicode_string_to_codepoints 162 | read | crash (panic) on such a C library | nqp (`nqp::strtocodes`); Rakudo callers not searched | yes: shared C |
 | OB26 | `zig build unit-test -Doptimize=debug` does not link gc-test: `undefined symbol: __assert_single_arg` | the gc-test root's link | fixed 2026-12-04 on branch zig-safe-build (c8132145a), not merged | build (the collector's tests cannot run in Debug) | port build | port only |
 | OB27 | in Debug two gc-test tests that spawn a thread segfault writing the C thread-local `MVM_running_threads_context` | translated `MVM_set_running_threads_context`, called at allocation_test.zig:182 and orchestrate_test.zig:192 | observed 2026-12-04, not investigated | test failure in Debug only (safe and default builds pass) | port build | port only (test binary) |
-| OB28 | P6opaque gives an integer attribute of 1, 2 or 4 bits no room, and P6int stores it as one byte: the byte is the next attribute's first byte, or the first byte after the object | P6opaque.c:compose 1021 (`cur_alloc_addr += bits / 8`); P6int.c `default:` arms 55, 65, 85 | reproduced 2026-12-04 (ob-repro/OB28-subbyte-attribute.nqp) | wrong result (attributes overlap); memory unsafety (a write of one byte past the object) | nqp (`nqp::composetype` with `bits` 1, 2 or 4); Rakudo not found to reach it | yes: shared C (P6opaque), and the Zig P6int keeps the one-byte store |
+| OB28 | P6opaque gives an integer attribute of 1, 2 or 4 bits no room, and P6int stores it as one byte: the byte is the next attribute's first byte, or the first byte after the object | P6opaque.c: the three layout computations (compose, deserialize_stable_size, deserialize_repr_data; `bits / 8`), since 2026-12-07 one function, attribute_storage_bytes; P6int.c `default:` arms 55, 65, 85 | reproduced 2026-12-04 (ob-repro/OB28-subbyte-attribute.nqp); fixed 2026-12-07 (ported-bugs interlude, area E: MoarVM 3431d45ce) | wrong result (attributes overlap); memory unsafety (a write of one byte past the object) | nqp (`nqp::composetype` with `bits` 1, 2 or 4); Rakudo not found to reach it | yes: shared C (P6opaque), and the Zig P6int keeps the one-byte store |
 | OB29 | the specialiser's box/unbox pair elimination replaces an unbox of a box made in the same graph by the value boxed, whatever the width of the box type | spesh/optimize.c:try_eliminate_one_box_unbox 2545-2559, callers 2573-2596 and 2651-2660 | reproduced 2026-12-04 (ob-repro/OB29-box-unbox-pair-width.nqp) | wrong result (specialised and interpreted code disagree for a box type narrower than 64 bits) | nqp; Rakudo not searched | yes: shared C |
 | OB30 | for a native int attribute P6opaque's spesh hook takes the width from the type's storage spec and P6int's functions take it from the REPR data; a compose that throws leaves the two apart, and the attribute is then read and written at one width interpreted and another specialised | P6opaque.c:spesh 1706-1707, 1733-1734, 1831-1832, 1859-1860 (`flat_ss->bits`); P6int.c set_int/get_int and the uint forms 59-97 (`repr_data->bits`); P6int.c:compose 137, 154-156, 165-166 | reproduced 2026-12-05 (ob-repro/OB30-attribute-width-spec-against-repr-data.nqp); fixed in the port 2026-12-07 | wrong result (specialised and interpreted code disagree) | nqp (`nqp::composetype` twice, the second rejected); Rakudo not found to reach it | yes: shared C (P6opaque), and the Zig P6int keeps the C's compose |
 | OB31 | a dispatcher that tracks a native attribute reads 64 bits at the attribute's offset whatever its width | disp/program.c 1076-1082, 3456-3462; P6opaque.h 121-130 | reproduced 2026-12-05 (ob-repro/OB31-track-attr-reads-64-bits.nqp) | wrong result (the neighbouring attributes' bytes in the value); a read past the object for a narrow last attribute | a dispatcher written to track a native attribute narrower than 64 bits; none in nqp or Rakudo does | yes: shared C |
@@ -79,6 +79,9 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB38 | when an STable is repossessed its REPR data is freed before anything else of it is read and the pointer is left in place; any throw between the free and the store at the end of `deserialize_repr_data` leaves the STable pointing at freed memory (window widened 2026-12-07) | 6model/serialization.c:deserialize_stable 2535-2537 (the free), 2545-2661 (the reads that can throw), 2665-2666 (the call) | read | use after free and a second free (`get_storage_spec`, the box functions, `gc_free_repr_data` at the STable's end) | a repossessed STable whose serialized data is refused or ends early anywhere in its row (P6int, P6num: also a width no type can have; any REPR whose deserializer throws) | not in a port: shared C (the Zig deserializers throw at the same places the C ones do) |
 | OB39 | only P6opaque marks a type as used when it lays storage out from the type's storage spec; CStruct, CPPStruct, CUnion (members) and CArray (elements) lay storage out from it too and then read and write through the type's box functions at its present width; VMArray and MultiDimArray take the element kind from it (corrected 2026-12-07: CArray added, the consequence said per REPR and direction) | 6model/reprs/CStruct.c:compose 182-197 (and its like in CUnion.c, CPPStruct.c); CArray.c:compose 27-64, at_pos 270-287, bind_pos 377-389; VMArray.c and MultiDimArray.c: spec_to_repr_data | read | a P6int or P6num type that was never composed and has no object, used as a member or element type, can still be composed to another width for the first time. Narrowed (all a first compose can do: the type starts at 64 bits): wrong values at the C side for the four native-call REPRs; for the two arrays wrong values after a serialization round trip of the array type. Widened (needs OB40 or OB37): a bind past the member's or element's room, past the block for the last one | a native type created, used as a member or element type and only then composed (none found in nqp or Rakudo: both native HOWs compose in the compilation that declares the type, and a composed type is covered) | VMArray is Zig (its case is for Task 4 of the interlude); the others are shared C, open for the next campaign |
 | OB40 | a repossession frees the REPR data of a P6int or P6num type and stores the width and signedness the blob holds, without comparing them with what the type had, though the type stays marked as used and boxes and slots of the old width exist | 6model/serialization.c:deserialize_stable 2535-2537, 2665-2666; P6int.c:deserialize_repr_data 223-244; P6num.c:deserialize_repr_data 164-182 | read | boxes and slots read and written through another width (past them for a wider one): what area D refuses of a compose | a crafted file, or one written by a build before the interlude's fixes, that repossesses a native type with another width | yes: the Zig deserializers do the same; the comparison cannot be made inside the REPR's function |
+| OB41 | CStruct, CPPStruct and CUnion give an integer member of 1, 2 or 4 bits no room (`bits / 8` is 0) while P6int reads and writes one byte there; `nativecallsizeof` answers 0 for such a type | 6model/reprs/CStruct.c:compose 353, 355; CPPStruct.c:compose 344, 346; CUnion.c:compose 267-268; core/nativecall.c:MVM_nativecall_sizeof 874 (CArray refuses those widths: CArray.c 34-41) | read 2026-12-07; the P6opaque form of it is OB28, fixed | wrong result (the member shares its byte with the next one); memory unsafety (for the last member the byte after the struct's block) | nqp (`nqp::composetype` of a P6int with `bits` 1, 2 or 4 as a member type); Rakudo has no such native type | not in a port: shared C (the Zig P6int keeps the one-byte store) |
+| OB42 | MVMSpeshCandidate has a `describe_refs` function that its table does not name: the slot is NULL, the function is dead, and a heap snapshot takes a candidate's references from `gc_mark`, without the descriptions the function would give | 6model/reprs/MVMSpeshCandidate.c 25-37 (the function), 171 (`NULL /* describe_refs */`) | read | missing information in a heap snapshot (references of kind unknown); an unused static function | every heap snapshot of a process with specialised code | not in a port: shared C |
+| OB43 | P6opaque's compose names the positional slot in the message for a second associative delegate | 6model/reprs/P6opaque.c:compose 1014-1017 (`pos_del_slot` read and printed where `ass_del_slot` is meant) | read | wrong message only (prints -1 or the positional delegate's slot as the first of the two) | nqp, Rakudo: a class with two `associative_delegate` attributes | not in a port: shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -88,7 +91,8 @@ on 2026-12-05 by the fix round of that task (the same section), items 35 and 36 
 that campaign (the P6int port, traces/llm/bench/p6-int.md). Items 37 to 39 were added on 2026-12-07 by Task 2
 of the ported-bugs interlude (traces/llm/bench/pb-p6.md), which also closed OB30 and OB36 in the port and in
 its C. Item 40 was added on 2026-12-07 by Step 0 of that interlude's Task 3, which also corrected items 38
-(a wider window) and 39 (CArray; what happens per REPR and direction).
+(a wider window) and 39 (CArray; what happens per REPR and direction). Items 41 to 43 were added on
+2026-12-07 by that Task 3 (traces/llm/bench/pb-layout.md), which also closed OB28.
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -1363,6 +1367,17 @@ such an attribute.
 1, 2 and 4 in P6int's compose, if nothing uses them (to be searched: nqp, Rakudo, the ecosystem's
 NativeCall bit fields).
 
+**Fixed 2026-12-07 (ported-bugs interlude, Task 3, area E; record `pb-layout.md`).** The first sketch, and
+in three places, not one: the same division was in `deserialize_stable_size` (the object's size when a class
+is read from a file) and in `deserialize_repr_data` (the offsets then), which this entry did not name.
+MoarVM `bacb2bd5e` puts the three into one function, `attribute_storage_bytes`, without changing what they
+compute; `3431d45ce` makes it `(bits + 7) / 8`; the unit test is `019a1e80a` (before the fix), the
+differential cases `43eb7e23e`. An attribute of 1, 2 or 4 bits has one byte of its own, at compose and when
+the class is read back. Both cases above are gone on the fixed builds (`ob-repro/OB28-subbyte-attribute.nqp`
+prints 85 and `0 0 0`; `ob-repro/PB-E-subbyte-layout.nqp` and `PB-E-object-sizes.nqp` say "fixed"). The
+serialization format is unchanged. P6int is unchanged (the one-byte store stays: p6-differences.md D1). The
+same division in the native-call REPRs is OB41, open.
+
 ## OB29. The box/unbox pair elimination ignores the width of the box type (added 2026-12-04)
 
 **Where found.** P6 family campaign, Task 2: the first draft of `p6int-diff.nqp` printed different lines
@@ -1951,6 +1966,89 @@ type already has. What can bring another: a crafted file, and a file written by 
 **Not fixed here.** The comparison has to happen in `serialization.c` (keep the old REPR data until the new
 one is read, or hand the old width to the REPR), or on a copy of the STable; `serialization.c` is not a file
 of the interlude. Related: OB38 (the same block of `deserialize_stable`).
+
+## OB41. CStruct, CPPStruct and CUnion give an integer member of 1, 2 or 4 bits no room (added 2026-12-07)
+
+**Where found.** Ported-bugs interlude, Task 3 (area E): the search for every other division of a width in
+bits by eight, after P6opaque's three were fixed (OB28). Read only; not run.
+
+**Location** [checked 2026-12-07 at MoarVM `43eb7e23e`, `grep -rn 'bits */ *8' src`]:
+
+- CStruct.c, `compose`: `bits = spec->bits` for a member whose type's spec is inlined and boxes an int, an
+  unsigned int or a num (193); then `repr_data->struct_offsets[i] = cur_size; cur_size += bits / 8;` (352-353)
+  and `struct_size = round_up_to_multi(struct_size, align) + bits/8;` (355).
+- CPPStruct.c, `compose`: the same two lines at 344 and 346.
+- CUnion.c, `compose`: `if (bits / 8 > total_size) total_size = bits / 8;` (267-268).
+- nativecall.c, `MVM_nativecall_sizeof`: `((MVMP6intREPRData *)STABLE(obj)->REPR_data)->bits / 8` (874).
+- Not CArray: its compose refuses an integer element type whose width is not 8, 16, 32 or 64 ("CArray
+  representation can only have 8, 16, 32 or 64 bit integer elements", CArray.c 34-41), so its three divisions
+  (35, 46, 57) only see whole bytes.
+
+**What goes wrong.** P6int accepts widths of 1, 2 and 4 bits and stores a value of each as one byte
+(p6-differences.md D1). A member of such a type gets an offset and no bytes: it shares its byte with the
+member after it; as the last member (or the only one of a union) its byte is the first byte after what the
+struct's size covers, which is the block `allocate` gets for the C struct. `nativecallsizeof` of such a type
+is 0.
+
+**Reach.** nqp, through `nqp::composetype` of a P6int type with `bits` 1, 2 or 4 that is then a member type
+of a CStruct, CPPStruct or CUnion. Rakudo has no native type of those widths (OB28, "Reach"), and NativeCall's
+own bit fields were not searched for.
+
+**Zig port.** Not in a port: the three REPRs and nativecall.c are shared C. The Zig P6int keeps the one-byte
+store, as the C.
+
+**Not fixed here.** The files are not the interlude's (plan, Task 3 Step 4: entered as open for the next
+campaign). A fix has to decide what a C struct member of 4 bits means (a byte, as P6opaque now gives it, or a
+refusal as CArray's): that is the native-call REPRs' question, not P6opaque's.
+
+## OB42. MVMSpeshCandidate's `describe_refs` is not in its table (added 2026-12-07)
+
+**Where found.** Ported-bugs interlude, Task 3 (area F): the search for REPRs that hold references and have
+no `describe_refs`, to see what P6str's absence had meant. Read only.
+
+**Location** [checked 2026-12-07 at MoarVM `43eb7e23e`]: MVMSpeshCandidate.c 25-37 defines
+`static void describe_refs(...)`, which reports the spesh slots as "Spesh slot entry" and the inlined static
+frames as "Spesh inlined static frame"; the table's last line (171) is `NULL /* describe_refs */`. Nothing
+else names the function. It has been so since the REPR was made (`c6d2d3552`, "Convert MVMSpeshCandidate to a
+REPR").
+
+**What goes wrong.** The function is dead. A heap snapshot takes a candidate's references from `gc_mark`
+(`process_object` in profiler/heapsnapshot.c falls back on it), so they are all in the snapshot, with kind
+unknown and no description. `gc_mark` also marks the type tuple's types, which the function does not
+describe: putting the function in the table as it is would drop those references from a snapshot (a REPR
+with `describe_refs` is not asked for its `gc_mark`).
+
+**Reach.** Every heap snapshot of a process that has specialised code. No memory is at risk.
+
+**Zig port.** Not in a port: shared C.
+
+**Fix sketch.** Add the type tuple's types to the function, then name it in the table.
+
+## OB43. P6opaque names the positional slot when it reports a second associative delegate (added 2026-12-07)
+
+**Where found.** Ported-bugs interlude, Task 3 (area E), reading `compose` for the layout. Read only.
+
+**Location** [checked 2026-12-07 at MoarVM `43eb7e23e`]: P6opaque.c, `compose`, 1009-1017. When a second
+attribute is an `associative_delegate` the code saves a slot for the message, frees the REPR data and throws:
+
+```c
+                    MVMint16 pos_del_slot = repr_data->pos_del_slot;
+                    free_repr_data(repr_data);
+                    MVM_exception_throw_adhoc(tc,
+                        "While composing %s: Duplicate associative delegate attributes: %d and %"PRId64, MVM_6model_get_stable_debug_name(tc, st), pos_del_slot, cur_slot);
+```
+
+It is the block for the positional delegate (986-994) repeated, with the message changed and the slot not:
+`repr_data->ass_del_slot` is meant.
+
+**What goes wrong.** The message names the positional delegate's slot (or -1 when the class has none) as the
+first of the two associative delegates. Nothing else.
+
+**Reach.** A class with two `associative_delegate` attributes, in nqp or Rakudo.
+
+**Zig port.** Not in a port: shared C.
+
+**Fix sketch.** Save and print `repr_data->ass_del_slot`.
 
 ## Not verified in this pass
 

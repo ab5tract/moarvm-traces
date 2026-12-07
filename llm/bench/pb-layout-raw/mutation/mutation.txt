@@ -1,0 +1,13 @@
+pbt-mu: the tip's library without the mark in P6opaque's deserialize_repr_data (mutation-no-mark-in-deserialize.patch), programs of 43eb7e23e
+--- diff: the cross-read of the tip (pbt-c3 reads pbt-zz's file) against pbt-mu reading the same file
+58c58
+< opaque.slot.type.unused.read: DIED MVMP6int: Type slot_type is already composed with another width or signedness
+---
+> opaque.slot.type.unused.read: objects=1 type(P6opaque prim=0 bits=0 unsigned=0 stores=nothing) then the slot type composed to 8 bits: prim=1 bits=8 unsigned=0
+diff exit 1
+--- cmp: pbt-zz's own output against pbt-mu's own output
+cmp exit 0
+--- pbt-mu's own round trip of the case:
+opaque.slot.type.unused.blob: 1800000048000000020000005800000001000000680000009000000001000000980000009800000000000000980000000000000098000000980000000000000098000000000000000200000000000000030000000000000001000000000000000c00000000000000301d001081010181000f818182823000002081820180808080818202818204
+opaque.slot.type.unused.strings: 5 <null>|P6opaque|P6_SERIAL_int.i1_IN|P6_SERIAL_opaque.slot.type.unused_TYPES|$!slot
+opaque.slot.type.unused.roundtrip: DIED MVMP6int: Type slot_type is already composed with another width or signedness

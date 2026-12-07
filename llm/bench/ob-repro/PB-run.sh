@@ -19,6 +19,10 @@
 #   PB-F-p6str-describe-refs.nqp, then PB-F-heap-snapshot-refs.py on the
 #                              snapshot it wrote (which is then deleted),
 #                              both settings;
+#   PB-E-object-sizes.nqp, then PB-E-heap-snapshot-sizes.py on the
+#                              snapshot it wrote (which is then deleted),
+#                              both settings (added 2026-12-07, Task 3: the
+#                              object sizes of Review Focus 5);
 #   OB28-subbyte-attribute.nqp and
 #   OB30-attribute-width-spec-against-repr-data.nqp (the first probes of
 #                              areas E and A), both settings.
@@ -90,6 +94,11 @@ for prefix_name in "$@"; do
         rm -f "$snapshot_file"
         run_one "$prefix_name" PB-F-p6str-describe-refs "$setting" sh -c \
             "\"$nqp_bin\" \"$script_dir/PB-F-p6str-describe-refs.nqp\" \"$snapshot_file\" && python3 \"$script_dir/PB-F-heap-snapshot-refs.py\" \"$snapshot_file\" pb_f_str_box"
+        rm -f "$snapshot_file"
+        snapshot_file=$out_dir/PB-E-sizes.$setting.$prefix_name.snapshot
+        rm -f "$snapshot_file"
+        run_one "$prefix_name" PB-E-object-sizes "$setting" sh -c \
+            "\"$nqp_bin\" \"$script_dir/PB-E-object-sizes.nqp\" \"$snapshot_file\" && python3 \"$script_dir/PB-E-heap-snapshot-sizes.py\" \"$snapshot_file\""
         rm -f "$snapshot_file"
     done
     run_one "$prefix_name" PB-C-deserialize-leak nospesh python3 "$script_dir/PB-C-run.py" "$nqp_bin" "$prefix_root/$prefix_name/lib"
