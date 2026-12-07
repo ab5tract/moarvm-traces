@@ -22,8 +22,14 @@
 #               nothing is copied and the attribute is only read elsewhere;
 #               and the same in one process.
 #   widths      same-file's two sources with the native type changed (sed)
-#               to P6int of 16, 32 and 64 bits and to P6num of 32 and 64
-#               bits; usemix.nqp across the file, and inproc.nqp.
+#               to P6int of 1, 2, 4, 16, 32 and 64 bits and to P6num of 32
+#               and 64 bits; usemix.nqp across the file, and inproc.nqp.
+#               (1, 2 and 4 bits were added 2026-12-07, with the fix: such
+#               an attribute has one byte, as one of 8 bits.)
+#   no-attribute  same-file's sources with the role changed (sed) to one that
+#               has a method and no attribute, so that the mixin type holds
+#               the class's attributes and nothing more: usemix.nqp across
+#               the file, inproc.nqp, and the sizes (added 2026-12-07).
 # Writes OUT_DIR/<PREFIX>.<setting>.txt (every command's output and exit
 # status) and OUT_DIR/summary.tsv: prefix, setting, case, exit status, and
 # the output's lines joined by " | ". The 1-minute load is written to
@@ -114,7 +120,7 @@ for prefix_name in "$@"; do
         one_process_form "$work_dir/values/inproc.nqp" "$script_dir/values/MixTwo.nqp" "$script_dir/values/usemixtwo.nqp"
         run_case values.inproc "$work_dir/values" "$nqp_bin" inproc.nqp
 
-        for width in P6int:16 P6int:32 P6int:64 P6num:32 P6num:64; do
+        for width in P6int:1 P6int:2 P6int:4 P6int:16 P6int:32 P6int:64 P6num:32 P6num:64; do
             repr_name=${width%%:*}; bits=${width#*:}
             width_dir=$work_dir/widths-$repr_name-$bits
             mkdir "$width_dir"
@@ -130,6 +136,22 @@ for prefix_name in "$@"; do
             run_case "widths.$repr_name.$bits.usemix" "$width_dir" "$nqp_bin" usemix.nqp
             run_case "widths.$repr_name.$bits.inproc" "$width_dir" "$nqp_bin" inproc.nqp
         done
+
+        no_attribute_dir=$work_dir/no-attribute
+        mkdir "$no_attribute_dir"
+        command cp "$script_dir/same-file/MixOne.nqp" "$no_attribute_dir/"
+        for source_name in usemix.nqp inproc.nqp sizes.nqp; do
+            source_path=$script_dir/same-file/$source_name
+            [ "$source_name" = sizes.nqp ] && source_path=$script_dir/sizes.nqp
+            sed 's/role Extra { has \$!extra; }/role Extra { method marker() { 1 } }/' "$source_path" > "$no_attribute_dir/$source_name"
+            grep -q 'role Extra { method marker() { 1 } }' "$no_attribute_dir/$source_name" \
+                || echo "no-attribute: the role of $source_name was not changed" >> "$report_file"
+        done
+        compile "$no_attribute_dir" MixOne
+        run_case no-attribute.usemix "$no_attribute_dir" "$nqp_bin" usemix.nqp
+        run_case no-attribute.inproc "$no_attribute_dir" "$nqp_bin" inproc.nqp
+        run_case sizes.no-attribute "$no_attribute_dir" sh -c \
+            "\"$nqp_bin\" sizes.nqp snapshot && python3 \"$script_dir/heap-snapshot-sizes.py\" snapshot MixBase 'MixBase+{Extra}'"
         rm -rf "$work_dir"
     done
 done

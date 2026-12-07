@@ -1,0 +1,133 @@
+probe: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb2-c4/lib/libmoar.so
+--- same-file.usemix: (in same-file) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+timeout: the monitored command dumped core
+exit: 139
+--- same-file.inproc: (in same-file) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+exit: 0
+--- own-file.usemix: (in own-file) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+survived gc
+exit: 0
+--- sizes.same-file: (in same-file) sh -c "/tmp/claude-1000/tune-zig-prefix/bin/nqp-m" sizes.nqp snapshot && python3 "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/heap-snapshot-sizes.py" snapshot MixBase 'MixBase+{Extra}'
+wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra}
+MixBase: 3 objects of 72 bytes
+MixBase+{Extra}: 3 objects of 56 bytes
+exit: 0
+--- sizes.own-file: (in own-file) sh -c "/tmp/claude-1000/tune-zig-prefix/bin/nqp-m" sizes.nqp snapshot && python3 "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/heap-snapshot-sizes.py" snapshot MixBase 'MixBase+{Extra}'
+wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra}
+MixBase: 3 objects of 48 bytes
+MixBase+{Extra}: 3 objects of 56 bytes
+exit: 0
+--- sizes.one-process: (in sizes-one-process) sh -c "/tmp/claude-1000/tune-zig-prefix/bin/nqp-m" sizes.nqp snapshot && python3 "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/heap-snapshot-sizes.py" snapshot MixBase 'MixBase+{Extra}'
+wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra}
+MixBase: 3 objects of 48 bytes
+MixBase+{Extra}: 3 objects of 56 bytes
+exit: 0
+--- values.usemixtwo: (in values) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemixtwo.nqp
+before: a=1 b=2
+after:  a=1 b=0
+timeout: the monitored command dumped core
+exit: 139
+--- values.inproc: (in values) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2
+after:  a=1 b=2
+survived gc
+exit: 0
+--- widths.P6int.1.usemix: (in widths-P6int-1) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+timeout: the monitored command dumped core
+exit: 139
+--- widths.P6int.1.inproc: (in widths-P6int-1) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+exit: 0
+--- widths.P6int.2.usemix: (in widths-P6int-2) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+timeout: the monitored command dumped core
+exit: 139
+--- widths.P6int.2.inproc: (in widths-P6int-2) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+exit: 0
+--- widths.P6int.4.usemix: (in widths-P6int-4) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+timeout: the monitored command dumped core
+exit: 139
+--- widths.P6int.4.inproc: (in widths-P6int-4) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+exit: 0
+--- widths.P6int.16.usemix: (in widths-P6int-16) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+timeout: the monitored command dumped core
+exit: 139
+--- widths.P6int.16.inproc: (in widths-P6int-16) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+exit: 0
+--- widths.P6int.32.usemix: (in widths-P6int-32) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=0 c=2 d=0
+timeout: the monitored command dumped core
+exit: 139
+--- widths.P6int.32.inproc: (in widths-P6int-32) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+exit: 0
+--- widths.P6int.64.usemix: (in widths-P6int-64) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+survived gc
+exit: 0
+--- widths.P6int.64.inproc: (in widths-P6int-64) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+exit: 0
+--- widths.P6num.32.usemix: (in widths-P6num-32) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=0 c=2 d=0
+timeout: the monitored command dumped core
+exit: 139
+--- widths.P6num.32.inproc: (in widths-P6num-32) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+exit: 0
+--- widths.P6num.64.usemix: (in widths-P6num-64) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+survived gc
+exit: 0
+--- widths.P6num.64.inproc: (in widths-P6num-64) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+exit: 0
+--- no-attribute.usemix: (in no-attribute) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m usemix.nqp
+before: a=1 b=2 c=3 d=4
+timeout: the monitored command dumped core
+exit: 139
+--- no-attribute.inproc: (in no-attribute) /tmp/claude-1000/tune-zig-prefix/bin/nqp-m inproc.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+exit: 0
+--- sizes.no-attribute: (in no-attribute) sh -c "/tmp/claude-1000/tune-zig-prefix/bin/nqp-m" sizes.nqp snapshot && python3 "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/heap-snapshot-sizes.py" snapshot MixBase 'MixBase+{Extra}'
+wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra}
+MixBase: 3 objects of 72 bytes
+MixBase+{Extra}: 3 objects of 48 bytes
+exit: 0

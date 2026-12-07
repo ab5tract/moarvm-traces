@@ -1,0 +1,8 @@
+opaque.stub.32.read.spec: prim=2 bits=32 unsigned=0
+opaque.stub.32.read.bound: a=c004000000000000 b=3fb99999a0000000
+opaque.stub.32.mixin: a=c004000000000000 b=0000000000000000 extra=1036831949
+opaque.stub.32.mixin.bound: a=c004000000000000 b=400c000000000000 extra=-86
+opaque.stub.64.read.spec: prim=2 bits=64 unsigned=0
+opaque.stub.64.read.bound: a=c004000000000000 b=3fb999999999999a
+opaque.stub.64.mixin: a=c004000000000000 b=3fb999999999999a extra=0
+opaque.stub.64.mixin.bound: a=c004000000000000 b=400c000000000000 extra=-86

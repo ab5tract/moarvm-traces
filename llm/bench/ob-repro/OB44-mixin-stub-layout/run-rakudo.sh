@@ -11,6 +11,8 @@
 #                  finds it): a role mixed into an object of a class that
 #                  was declared in one file with its 8-bit native type.
 #   inproc-narrow  the same declarations in the program itself.
+#   use-narrow.no-attribute  use-narrow.raku with the role changed (sed) to
+#                  one that has a method and no attribute (added 2026-12-07).
 #   hyper          a role mixed into an object of the setting's Hyper (three
 #                  int8 attributes; CORE declares int8 in the same unit).
 #   sizes          the sizes a heap snapshot records for objects of Hyper,
@@ -67,6 +69,10 @@ for prefix_name in "$@"; do
         run_case use-narrow.first "$rakudo_bin" use-narrow.raku
         run_case use-narrow.second "$rakudo_bin" use-narrow.raku
         run_case inproc-narrow "$rakudo_bin" inproc-narrow.raku
+        sed 's/role Extra { has \$.extra }/role Extra { method marker() { 1 } }/' "$work_dir/use-narrow.raku" > "$work_dir/use-narrow-no-attribute.raku"
+        grep -q 'role Extra { method marker() { 1 } }' "$work_dir/use-narrow-no-attribute.raku" \
+            || echo "use-narrow.no-attribute: the role was not changed" >> "$report_file"
+        run_case use-narrow.no-attribute "$rakudo_bin" use-narrow-no-attribute.raku
         run_case hyper "$rakudo_bin" hyper.raku
         run_case sizes sh -c "\"$rakudo_bin\" sizes.raku snapshot && python3 \"$script_dir/heap-snapshot-sizes.py\" snapshot Hyper 'Hyper+{Extra} mixin' Holder 'Holder+{Extra} mixin'"
         rm -rf "$work_dir"

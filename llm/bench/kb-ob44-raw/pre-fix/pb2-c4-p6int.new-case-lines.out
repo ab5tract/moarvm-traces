@@ -1,0 +1,42 @@
+opaque.stub.1.read.spec: prim=1 bits=1 unsigned=0
+opaque.stub.1.read.bound: a=-2/254 b=77/77
+opaque.stub.1.mixin: a=-2/254 b=0/0 extra=77/77
+opaque.stub.1.mixin.bound: a=-2/254 b=-3/253 extra=81985529216486895/81985529216486895
+opaque.stub.2.read.spec: prim=1 bits=2 unsigned=0
+opaque.stub.2.read.bound: a=-2/254 b=77/77
+opaque.stub.2.mixin: a=-2/254 b=0/0 extra=77/77
+opaque.stub.2.mixin.bound: a=-2/254 b=-3/253 extra=81985529216486895/81985529216486895
+opaque.stub.4.read.spec: prim=1 bits=4 unsigned=0
+opaque.stub.4.read.bound: a=-2/254 b=77/77
+opaque.stub.4.mixin: a=-2/254 b=0/0 extra=77/77
+opaque.stub.4.mixin.bound: a=-2/254 b=-3/253 extra=81985529216486895/81985529216486895
+opaque.stub.8.read.spec: prim=1 bits=8 unsigned=0
+opaque.stub.8.read.bound: a=-2/254 b=77/77
+opaque.stub.8.mixin: a=-2/254 b=0/0 extra=77/77
+opaque.stub.8.mixin.bound: a=-2/254 b=-3/253 extra=81985529216486895/81985529216486895
+opaque.stub.16.read.spec: prim=1 bits=16 unsigned=0
+opaque.stub.16.read.bound: a=-2/65534 b=77/77
+opaque.stub.16.mixin: a=-2/65534 b=0/0 extra=77/77
+opaque.stub.16.mixin.bound: a=-2/65534 b=-3/65533 extra=81985529216486895/81985529216486895
+opaque.stub.32.read.spec: prim=1 bits=32 unsigned=0
+opaque.stub.32.read.bound: a=-2/4294967294 b=77/77
+opaque.stub.32.mixin: a=-2/4294967294 b=0/0 extra=77/77
+opaque.stub.32.mixin.bound: a=-2/4294967294 b=-3/4294967293 extra=81985529216486895/81985529216486895
+opaque.stub.64.read.spec: prim=1 bits=64 unsigned=0
+opaque.stub.64.read.bound: a=-2/-2 b=77/77
+opaque.stub.64.mixin: a=-2/-2 b=77/77 extra=0/0
+opaque.stub.64.mixin.bound: a=-2/-2 b=-3/-3 extra=81985529216486895/81985529216486895
+loop.opaque.stub.1.create: created=120000
+loop.opaque.stub.1.read.create: created=120000
+loop.opaque.stub.2.create: created=120000
+loop.opaque.stub.2.read.create: created=120000
+loop.opaque.stub.4.create: created=120000
+loop.opaque.stub.4.read.create: created=120000
+loop.opaque.stub.8.create: created=120000
+loop.opaque.stub.8.read.create: created=120000
+loop.opaque.stub.16.create: created=120000
+loop.opaque.stub.16.read.create: created=120000
+loop.opaque.stub.32.create: created=120000
+loop.opaque.stub.32.read.create: created=120000
+loop.opaque.stub.64.create: created=120000
+loop.opaque.stub.64.read.create: created=120000

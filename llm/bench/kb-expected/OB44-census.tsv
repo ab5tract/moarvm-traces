@@ -1,0 +1,15 @@
+routine	without the fix	with the fix	rule
+census_stub_1_create	sp_fastcreate liti16(40) of a Stub1	sp_fastcreate liti16(40) of a Stub1	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_1_read_create	sp_fastcreate liti16(48) of a StubRead1	sp_fastcreate liti16(40) of a StubRead1	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_2_create	sp_fastcreate liti16(40) of a Stub2	sp_fastcreate liti16(40) of a Stub2	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_2_read_create	sp_fastcreate liti16(48) of a StubRead2	sp_fastcreate liti16(40) of a StubRead2	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_4_create	sp_fastcreate liti16(40) of a Stub4	sp_fastcreate liti16(40) of a Stub4	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_4_read_create	sp_fastcreate liti16(48) of a StubRead4	sp_fastcreate liti16(40) of a StubRead4	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_8_create	sp_fastcreate liti16(40) of a Stub8	sp_fastcreate liti16(40) of a Stub8	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_8_read_create	sp_fastcreate liti16(48) of a StubRead8	sp_fastcreate liti16(40) of a StubRead8	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_16_create	sp_fastcreate liti16(40) of a Stub16	sp_fastcreate liti16(40) of a Stub16	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_16_read_create	sp_fastcreate liti16(48) of a StubRead16	sp_fastcreate liti16(40) of a StubRead16	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_32_create	sp_fastcreate liti16(40) of a Stub32	sp_fastcreate liti16(40) of a Stub32	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_32_read_create	sp_fastcreate liti16(48) of a StubRead32	sp_fastcreate liti16(40) of a StubRead32	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_64_create	sp_fastcreate liti16(48) of a Stub64	sp_fastcreate liti16(48) of a Stub64	OB44: an object of the class read back has the size of an object of the class composed in the process
+census_stub_64_read_create	sp_fastcreate liti16(48) of a StubRead64	sp_fastcreate liti16(48) of a StubRead64	OB44: an object of the class read back has the size of an object of the class composed in the process

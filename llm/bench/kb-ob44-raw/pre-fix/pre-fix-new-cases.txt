@@ -1,0 +1,18 @@
+== pb2-c4, before the fix
+p6int (pb2-c4-p6int.out): 42 new cases held, 6 of them to the text of a build without the fix
+p6num (pb2-c4-p6num.out): 8 new cases held, 1 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== pb2-zz, before the fix
+p6int (pb2-zz-p6int.out): 42 new cases held, 6 of them to the text of a build without the fix
+p6num (pb2-zz-p6num.out): 8 new cases held, 1 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+
+The four whole outputs (nqp-m tools/bench/repr/<program>-diff.nqp with MVM_SPESH_BLOCKING=1 and the build's library, stderr empty, exit 0):
+  pb2-c4 p6int: 2684 lines, 42 of them new cases (kept in pb2-c4-p6int.new-case-lines.out)
+  pb2-c4 p6num: 551 lines, 8 of them new cases (kept in pb2-c4-p6num.new-case-lines.out)
+  pb2-zz p6int: 2684 lines, 42 of them new cases (kept in pb2-zz-p6int.new-case-lines.out)
+  pb2-zz p6num: 551 lines, 8 of them new cases (kept in pb2-zz-p6num.new-case-lines.out)
+pb2-c4's and pb2-zz's outputs are byte-identical (cmp exit 0), for both programs.
+Without the new cases' lines each output is byte-identical to the kept output of pb2-zz with the program as it was (.superpowers/pb/task7/diff-c4/head-<program>-spesh-1.out; diff exit 0): 2642 and 543 lines.
