@@ -2506,7 +2506,10 @@ native-call REPRs for the survey of `kb-ob44.md` section 7.3. Read only; not run
   `1 + count` entries, filled by a loop `for (i = 0; i < count; i++)` and closed with an end marker at
   index `i`.
 - None of the three counts is checked. With a count of -1 the array has no room and the end marker is
-  written at index 0, past the block (16 bytes for the name map, 4 for the slots); a smaller count
+  written at index 0, past the 0 bytes that were asked for (16 bytes for the name map, 4 for the slots;
+  the allocator returns a small block for a request of 0, so the write may land in that block's own slack:
+  undefined by the letter, not shown to damage anything, noted 2026-12-07 by the reviewer of the task that
+  found the entry); a smaller count
   asks `MVM_malloc` for a size near 2^64 and ends the process; a count larger than the data loops until a
   read throws.
 - Every read in the function can throw ("Read past end of serialization data buffer"); the blocks

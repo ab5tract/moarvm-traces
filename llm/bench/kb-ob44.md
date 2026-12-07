@@ -85,7 +85,13 @@ The stub's wrong answer is the root, and it is corrected where it is given.
   `deserialize_repr_data` has run (the end of it): section 8;
 - a stub whose stub-time read threw (a width no type can have, or data that ends early). It stays in its
   slot of the context with its size set and without REPR data, and is not put on the worklist. Before, the
-  same data threw from `deserialize_stable` in the work loop and left the same STable in the same state.
+  same data threw from the end of `deserialize_stable` in the work loop, with the STable's HOW, WHAT, WHO,
+  type check cache, mode flags and debug name already read; now the throw comes from inside `stub_stable`
+  and the STable has its REPR, its context and its size only (WHAT is NULL). When the stub is being made
+  for a P6opaque class that is itself being stubbed, that class's stub is left half-made too (size 0, the
+  reader's positions not restored), where before it was completed. Either way the load is broken, with the
+  context's mutex held and `working` raised, as after any throw under a demand: the effect is the same, the
+  state is not (corrected 2026-12-07 after the review of this task, finding M2).
 
 An STable made by `type_object_for` has its REPR data from the start, as before.
 
@@ -123,7 +129,7 @@ Nothing was pushed and nothing merged.
 | at | default | `-Dzig-reprs=VMArray` | `-Dzig-reprs=false` | raw |
 |---|---|---|---|---|
 | the branch's start (the interlude's last run, code of `e866e80ad`) | 308 of 320 passed, 12 skipped | the same | the same | `pb-evidence-raw/task7/unit-3-tip/` |
-| the tests alone (the tree of `4cc604094`, before it was committed) | 303 of 323 passed, 12 skipped, **8 failed** | the same | the same | `kb-ob44-raw/unit-1-tests-only/` |
+| the tests alone (`8ca3f7528` with the two test files of `4cc604094` not yet committed: `commit.txt` there; the differential programs' new cases were not in that tree, which the unit tests do not need) | 303 of 323 passed, 12 skipped, **8 failed** | the same | the same | `kb-ob44-raw/unit-1-tests-only/` |
 | after the C commit (`5284efcb0`) | 303 of 323, 12 skipped, 8 failed | the same | the same | `kb-ob44-raw/unit-2-after-c/` |
 | after the Zig commit (`8e0013c8c`) | **311 of 323 passed, 12 skipped, 0 failed** | the same | the same | `kb-ob44-raw/unit-3-zig-fix/` |
 
@@ -429,7 +435,13 @@ from the same place. What was run:
   builds exit 0 (nqp 18 s each, Rakudo 222 s and 219 s); each stage's line names the `kb1` library as the
   one mapped. A Rakudo build loads its own freshly written `CORE.c`, `CORE.d` and `CORE.e` settings to go
   on.
-- *Files written with the fix, read without it*: not run. Nothing in the files differs [read].
+- *Files written with the fix, read without it* [ran; corrected 2026-12-07 after the review, finding M1,
+  this line said "not run"]: `diff.sh` reads each side's serialization on the other side. In the pairs
+  (`pb2-c4`, `kb1-c4`) and (`pb2-zz`, `kb1-zz`) the base, without the fix, reads what the head, with it,
+  wrote, for `serial` and `p6-serial` in both settings (`master/diff-base-c4.log` 113-120, and the same in
+  `diff-base-zz.log`); those pairs are among the identical ones of section 6. Not run: a precompiled
+  `.moarvm` file written under the fix and loaded by a library without it. Nothing in the files differs
+  [read].
 
 ### 9.5 The stub-time read throws nowhere
 
@@ -513,7 +525,8 @@ gave only the nqp rows, and the five programs were run again on the two builds a
   valgrind: nothing of this task was run under them.
 - Nothing was run for OB47 or OB48, and nothing for the two-reader case of section 7.3; they are from
   reading.
-- Files written by a library with the fix read by one without it (section 9.4).
+- A precompiled `.moarvm` file written by a library with the fix and loaded by one without it; the
+  serialization cross-reads of `diff.sh` do cover that direction (section 9.4).
 - `diff.sh` for the pair (`pb2-c3`, `kb1-c3`): the task asked for three pairs and `c3` was not one. `kb1-c3`
   was built, its exports compared, and both reproduction scripts and `run-repossess.sh` run on it.
 - A stubbed type whose serialized width is refused, from a file: the unit tests cover the throw at stub
