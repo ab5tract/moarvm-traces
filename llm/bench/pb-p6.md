@@ -159,6 +159,14 @@ instruction is emitted. Neither byte is serialized: the format does not change.
 Every STable comes from `MVM_gc_allocate_stable`, which zeroes it: the REPRs' `type_object_for`,
 `bootstrap.c` and the deserializer's stub (`serialization.c`). The collector moves an STable whole, with the
 byte. A repossessed STable is the same STable (the byte stays, and `deserialize_repr_data` sets it again).
+*Corrected 2026-12-07 (Task 3 Step 0): that sentence is true of the byte and wrong as a verdict on
+repossession.* `deserialize_stable` frees the repossessed STable's REPR data (serialization.c 2535-2537) and
+the REPR's `deserialize_repr_data` then stores whatever width and signedness the blob holds, without
+comparing them with what the STable had, while `type_has_been_used` stays set and the boxes and slots laid
+out at the old width exist. A blob with another width for a type in use therefore does what area D refuses
+of a compose. A build with these fixes does not write such a blob (no compose changes the width of a type in
+use), so it takes a crafted file or one written by a build before the fixes. Not fixed here: the comparison
+has to be made in `serialization.c`, or on a copy of the STable. Entered as OB40 (section 8).
 No code copies an STable; `MVM_repr_clone` of a type object returns the object. The boot types the
 deserializer allocates directly, without the slot (`BOOTInt` for the int cache, `serialization.c`), are in
 use from VM start: the int cache is filled through the slot (`intcache.c`, `MVM_repr_alloc_init`), and
@@ -283,8 +291,19 @@ were added for the fixed behaviour and tests that pinned a bug were removed or r
 
 `75c55e65f` has the tests of areas A, B and C before any fix. On it the default selection ran 312 tests:
 286 passed, 12 skipped, 14 failed (`pb-p6-raw/unit/tests-first-default.log`). The 14 are the tests of the
-fixed behaviour; each passes from the commit of its area on. The tests of area D came with the commits of
-area D (`1bbb6e31e`, `57d6ee2d9`), not before them: they need the two bytes to exist to compile.
+fixed behaviour; each passes from the commit of its area on. ~~The tests of area D came with the commits of
+area D (`1bbb6e31e`, `57d6ee2d9`), not before them: they need the two bytes to exist to compile.~~
+
+*Corrected 2026-12-07 (Task 3 Step 0; `git show 75c55e65f`, and the names in `tests-first-default.log`):*
+`75c55e65f` already has the tests of area D that need no field: the refusal tests ("a compose to another
+width or signedness is refused once the type is composed or used" in `p6int_test.zig`, "a compose to another
+width is refused once the type is composed or used" in `p6num_test.zig`) and the allocate-slot tests ("the
+Zig table's allocate slot marks the type: its first compose to another width is refused", one in each file).
+These four are among the 14 failures of that commit, so the headline of section 1's row for `75c55e65f`
+("A, B, C") should read "A, B, C, D". Only the test that reads the two bytes ("the type's used byte and the
+REPR data's composed byte are set where the type is used and composed", one in each file) came later, with
+`1bbb6e31e`: it needs the bytes to exist to compile. `57d6ee2d9` added no test; it changed the ones that
+were there.
 
 A path that throws is run in a forked child (`childRun` in `p6int_test.zig`): the child calls the function,
 prints the type's state from an exit handler, and the parent reads "Unhandled exception: <message>" and the
@@ -418,11 +437,24 @@ Entered in `cfix-open-bugs.md`, not fixed here, not reproduced in new Zig code:
   of one fresh type at once; the unsynchronized byte itself.
 - **OB38**: `serialization.c` frees a repossessed STable's REPR data and leaves the pointer; a
   `deserialize_repr_data` that then throws leaves it dangling (a later read, and a second free). Shared C,
-  not a file of this task; by reading only.
+  not a file of this task; by reading only. *Corrected 2026-12-07 (Task 3 Step 0):* the window is wider. The
+  block is freed before anything else of the STable is read (serialization.c 2535-2537), so any throw between
+  there and the store at the end of `deserialize_repr_data` leaves the pointer dangling; the entry lists the
+  reads in between.
 - **OB39**: only P6opaque marks a type as used when it lays storage out from it. CStruct, CUnion and
   CPPStruct lay inlined members out from a type's spec and VMArray and MultiDimArray take an element's size
   from it; none marks the type. A type that is composed first, or read from a file, is covered; one that is
   used as a member or element type and only then composed for the first time is not. By reading only.
+  *Corrected 2026-12-07 (Task 3 Step 0):* CArray was missing (it fixes the element size at compose and reads
+  and writes through the element type's box functions at its present width), and the entry now says per REPR
+  and per direction what happens: a widened type damages memory in CStruct, CPPStruct, CUnion and CArray, a
+  narrowed one gives wrong values there; VMArray and MultiDimArray never read through the element type, so
+  the harm is wrong values after a serialization round trip of the array type. A first compose of a type that
+  was never composed can only narrow it (it starts at 64 bits, the widest), so the memory-damage direction
+  needs OB40 or a window of OB37. VMArray's case is for Task 4 of this interlude; the others are open for the
+  next campaign.
+- **OB40** (added 2026-12-07, Task 3 Step 0): a repossession stores the blob's width in a P6int or P6num type
+  that is in use, without comparing (section 2.4's correction). By reading only; not fixed here.
 
 Noted, no entry:
 
@@ -445,6 +477,14 @@ On reading only:
   `compose.instance.first.attribute` and `PB-D-recompose.nqp` run the compose path; the class read from a
   blob with an attribute type that is then composed for the first time is not run (such a type is itself
   read from the blob and so already counts as composed and used);
+  *2026-12-07 (Task 3 Step 0): the last half is not the whole truth, and the call gets a case.* The attribute
+  type need not come from a blob: a class's blob names it by its context's handle and its index there, and
+  the reader's process can hold, under that handle and index, a live type that it made itself and never
+  composed or used. Then P6opaque's call in `deserialize_repr_data` (P6opaque.c 1175) is the only thing that
+  marks the type, and a first compose of it to another width is refused with the call and accepted without
+  it. Task 3 adds that as the case `opaque.slot.type.unused` of `p6-serial.nqp` (the cross-read is the half
+  that isolates the call: in the writer's own process the class's compose has marked the type already);
+  `pb-layout.md` has the run, with the line the reader prints when the call is taken out;
 - that the JIT needs no change: it emits no fast box of its own, it compiles the instructions the `spesh`
   functions emitted;
 - the C deserializers' allocation count on a throw is shown by `PB-C-run.py`'s measurement, not by a unit

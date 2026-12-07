@@ -76,8 +76,9 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB35 | `ALIGNOF` is arithmetic on a null pointer on every compiler but MSVC: `HAVE_ALIGNOF`, which selects `__alignof__`, is defined nowhere | moar.h 107-117 (36 uses in 14 files of src/ beside the three definitions, among them `mk_storage_spec` of P6int.c and P6num.c) | read; trapped once by the sanitizer of a safe test build, in test-only C (2026-12-05) | undefined behaviour by the letter; compilers fold it to the alignment, so nothing observed in a build without a sanitizer | every build; visible only where the C is compiled with `-fsanitize=undefined` | yes: shared C (the Zig REPRs use `@alignOf`) |
 | OB36 | `deserialize_repr_data` of P6int and P6num allocates the REPR data before it reads, and a read that throws leaves the block unreferenced | P6int.c:deserialize_repr_data 183-187; P6num.c:deserialize_repr_data 127-130 | read; run and fixed in the port 2026-12-07 | leak (16 or 14 bytes rounded up, once per failed deserialization) | a serialized blob whose STable data ends short | yes: reprs/p6/int.zig `deserializeReprData` keeps the order |
 | OB37 | the refusal of a compose that would change a P6int or P6num type in use is not airtight between threads: the "used" byte of the STable and the compose that reads it are not synchronized (a known limit, by the owner's ruling of 2026-12-06; not a bug of the C before the interlude, which had no refusal at all) | 6model/6model.h:MVM_6model_note_type_used; P6int.c and P6num.c: allocate, spesh, compose (and the Zig twins) | read | a compose that should be refused is accepted, with the consequences the refusal exists to prevent (boxes, slots and specialised code read through another width) | a program that composes a native type on one thread while another thread makes the type's first object, or while the specialiser's thread rewrites its first box | yes: the Zig REPRs make the same unsynchronized store and read |
-| OB38 | when an STable is repossessed its REPR data is freed and the pointer is left in place; a `deserialize_repr_data` that then throws leaves the STable pointing at freed memory | 6model/serialization.c:deserialize_stable 2535-2538 (the free), 2665-2666 (the call) | read | use after free and a second free (`get_storage_spec`, the box functions, `gc_free_repr_data` at the STable's end) | a repossessed STable whose serialized REPR data is refused or ends early (P6int, P6num: a width no type can have; any REPR whose deserializer throws) | not in a port: shared C (the Zig deserializers throw at the same places the C ones do) |
-| OB39 | only P6opaque marks a type as used when it lays a slot out from the type's storage spec; CStruct, CUnion and CPPStruct lay inlined members out from it too and do not, and VMArray and MultiDimArray take an element's size from it | 6model/reprs/CStruct.c:compose 182-197 (and its like in CUnion.c, CPPStruct.c); VMArray.c and MultiDimArray.c: spec_to_repr_data | read | a P6int or P6num type that was never composed and has no object, used as a member or element type, can still be composed to another width for the first time: the member is then read through a width its slot was not laid out with | a native type created, used as a member or element type and only then composed (none found in nqp or Rakudo: both native HOWs compose in the compilation that declares the type, and a composed type is covered) | yes for VMArray (Task 4 of the interlude sets the byte for the array's own types, not for its element type) |
+| OB38 | when an STable is repossessed its REPR data is freed before anything else of it is read and the pointer is left in place; any throw between the free and the store at the end of `deserialize_repr_data` leaves the STable pointing at freed memory (window widened 2026-12-07) | 6model/serialization.c:deserialize_stable 2535-2537 (the free), 2545-2661 (the reads that can throw), 2665-2666 (the call) | read | use after free and a second free (`get_storage_spec`, the box functions, `gc_free_repr_data` at the STable's end) | a repossessed STable whose serialized data is refused or ends early anywhere in its row (P6int, P6num: also a width no type can have; any REPR whose deserializer throws) | not in a port: shared C (the Zig deserializers throw at the same places the C ones do) |
+| OB39 | only P6opaque marks a type as used when it lays storage out from the type's storage spec; CStruct, CPPStruct, CUnion (members) and CArray (elements) lay storage out from it too and then read and write through the type's box functions at its present width; VMArray and MultiDimArray take the element kind from it (corrected 2026-12-07: CArray added, the consequence said per REPR and direction) | 6model/reprs/CStruct.c:compose 182-197 (and its like in CUnion.c, CPPStruct.c); CArray.c:compose 27-64, at_pos 270-287, bind_pos 377-389; VMArray.c and MultiDimArray.c: spec_to_repr_data | read | a P6int or P6num type that was never composed and has no object, used as a member or element type, can still be composed to another width for the first time. Narrowed (all a first compose can do: the type starts at 64 bits): wrong values at the C side for the four native-call REPRs; for the two arrays wrong values after a serialization round trip of the array type. Widened (needs OB40 or OB37): a bind past the member's or element's room, past the block for the last one | a native type created, used as a member or element type and only then composed (none found in nqp or Rakudo: both native HOWs compose in the compilation that declares the type, and a composed type is covered) | VMArray is Zig (its case is for Task 4 of the interlude); the others are shared C, open for the next campaign |
+| OB40 | a repossession frees the REPR data of a P6int or P6num type and stores the width and signedness the blob holds, without comparing them with what the type had, though the type stays marked as used and boxes and slots of the old width exist | 6model/serialization.c:deserialize_stable 2535-2537, 2665-2666; P6int.c:deserialize_repr_data 223-244; P6num.c:deserialize_repr_data 164-182 | read | boxes and slots read and written through another width (past them for a wider one): what area D refuses of a compose | a crafted file, or one written by a build before the interlude's fixes, that repossesses a native type with another width | yes: the Zig deserializers do the same; the comparison cannot be made inside the REPR's function |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -86,7 +87,8 @@ under its heading (traces/llm/bench/ob-fixes.md has the details and the commits)
 on 2026-12-05 by the fix round of that task (the same section), items 35 and 36 on 2026-12-05 by Task 3 of
 that campaign (the P6int port, traces/llm/bench/p6-int.md). Items 37 to 39 were added on 2026-12-07 by Task 2
 of the ported-bugs interlude (traces/llm/bench/pb-p6.md), which also closed OB30 and OB36 in the port and in
-its C.
+its C. Item 40 was added on 2026-12-07 by Step 0 of that interlude's Task 3, which also corrected items 38
+(a wider window) and 39 (CArray; what happens per REPR and direction).
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -1824,6 +1826,19 @@ ends early; any REPR whose deserializer throws), the STable goes on with the poi
 `get_storage_spec` and the box functions read it, and `gc_free_repr_data` frees it a second time when the
 STable is collected.
 
+**The window is wider than that (corrected 2026-12-07, Task 3 Step 0; read at MoarVM `bd8308995`).** The block
+is freed at the top of `deserialize_stable` (serialization.c 2535-2537), before anything else of the STable
+is read, and the pointer is stored again only by the last statement of the REPR's `deserialize_repr_data`
+(called at 2665-2666). So every throw in between leaves it dangling, not only one inside
+`deserialize_repr_data`: the reads of the HOW, WHAT and WHO (2545-2547), the legacy method cache (2550), the
+type check cache (2553-2562), `assert_can_read` for the mode flags and the boolification byte (2567, 2575),
+the "both parametric and parameterized" failure (2571), the boolification method (2582), a container
+configuration that is not found (2592-2596) and the container spec's own `deserialize` (2600), the parametric
+and parameterized reads (2635-2645), the debug name (2661). Each of these reads can end in `fail_deserialize` ("Read past end of serialization
+data buffer" and the like) on truncated or damaged data. The type check cache, the boolification spec and the
+debug name are freed with `MVM_free_null` in the same block, so of the four only the REPR data is left
+dangling.
+
 **Reach.** A repossession (an STable of an earlier compilation unit written again by a later one) whose
 serialized REPR data is refused or truncated. Not reachable from data a correct build writes; a damaged or
 crafted precompiled file.
@@ -1836,29 +1851,106 @@ allocating) does not change it, in the C or in the Zig: the pointer that dangles
 
 ## OB39. Only P6opaque marks a type as used when a slot is laid out from it (added 2026-12-07)
 
+Corrected 2026-12-07 (Task 3 Step 0, after the review of Task 2): the first text left CArray out, said "past
+it" of every REPR alike, and did not say which direction a first compose can take. Every statement below was
+read again at MoarVM `bd8308995`.
+
 **Where found.** Ported-bugs interlude, Task 2, looking for every reader of a type's storage spec that lays
 storage out from it (the owner's ruling names P6opaque). Read only; not run.
 
-**Location** [checked 2026-12-07 at MoarVM `57d6ee2d9`]: `CStruct.c` compose 182-197 (`spec->bits`,
-`spec->align` and `flattened_stables[i] = STABLE(type)` for an inlined member), the same in `CUnion.c` and
-`CPPStruct.c`; `VMArray.c` and `MultiDimArray.c` take the element's size and kind from the element type's
-storage spec (`spec_to_repr_data`). None calls `MVM_6model_note_type_used` for the member's or the element's
-type; P6opaque does (compose and `deserialize_repr_data`, MoarVM `43a7c6fa0`).
+**Location** [checked 2026-12-07 at MoarVM `bd8308995`]. `MVM_6model_note_type_used` is called for a member's
+or an element's type by P6opaque alone (P6opaque.c 865 in compose, 1175 in `deserialize_repr_data`; `grep -rn
+note_type_used src`). These lay storage out from a type's storage spec and do not mark the type:
+
+| REPR | where the layout is taken from the type's spec | how the storage is then read and written |
+|---|---|---|
+| CStruct | compose, CStruct.c 182-197 (`bits = spec->bits; align = spec->align; flattened_stables[i] = STABLE(type)`), offsets and size at 352-360 | `get_attribute` 552-569 and `bind_attribute` 683-700 call the member type's box functions at `cstruct + struct_offsets[slot]`: at the width the type has **now** |
+| CPPStruct | compose, CPPStruct.c 177-190, 343-351 | the same (533-549, 652-668) |
+| CUnion | compose, CUnion.c 140-153, 266-273 (the union's size is the widest member's `bits / 8`) | the same (483-499, 590-606) |
+| CArray | compose, CArray.c 27-64: `elem_size = ss->bits / 8` (8, 16, 32 or 64 bits for an integer, 32 or 64 for a num; anything else is refused) | `at_pos` 270-287 and `bind_pos` 377-389 compute `storage + index * elem_size` with the size fixed at compose and call `REPR(elem_type)->box_funcs.get_int`/`set_int` (and the uint and num pairs) there: at the width the type has **now** |
+| VMArray | compose and `deserialize_repr_data` through `spec_to_repr_data` (VMArray.c 1403; 1521, 1564), which stores the slot kind and the element size in the array type's REPR data | every access switches on the stored slot kind; the element type's box functions are never called (`grep -n box_funcs src/6model/reprs/VMArray.c`: no line) |
+| MultiDimArray | the same (`spec_to_repr_data`, MultiDimArray.c 72; 229, 459) | the same (no `box_funcs` line) |
 
 **What goes wrong.** A P6int or P6num type that was never composed with its key and has no object, used as a
-member type of a C structure or as an array's element type, can still be composed for the first time to
-another width. The member or the elements are then read and written through a width the storage was not laid
-out with (for a narrower slot, past it).
+member type or as an element type, can still be composed for the first time to another width or signedness
+(the refusal of area D goes by the type's "composed" and "used" bytes, and nothing has set either). What that
+does depends on the REPR and on the direction:
+
+- *CStruct, CPPStruct, CUnion, the member type widened* (wider now than when the structure was laid out). A
+  bind writes the type's present width at the member's offset: past the member's room into the next member
+  or the padding, and for the last member past the structure (for a union: past the union, when the new width
+  is more than the widest member's). The block is `calloc(1, struct_size)` (CStruct.c 426, CPPStruct.c 417,
+  CUnion.c 363), or memory the C library owns when the structure came from a call. A read takes as many bytes
+  from there. Memory damage.
+- *The member type narrowed.* A bind writes the low bytes of the member's room and leaves the others; a read
+  takes the low bytes. Inside the process a value goes in and comes out through the same width, but the
+  structure no longer has the layout the C side was declared with: -1 bound to a member laid out for 64 bits
+  through a type that is now 8 bits wide is 255 for the C function, and what a C function stored is read
+  truncated. Wrong values, no memory damage.
+- *CArray, the element type widened.* `bind_pos` writes the present width at `index * elem_size`: into the
+  next element, and for the last element past the storage (`allocated * elem_size` bytes when the array
+  manages its memory, the C library's memory when it does not); `at_pos` reads past it the same way. Memory
+  damage. This is the case the first text did not have.
+- *CArray, the element type narrowed.* The low bytes of each element's room are written and read; the C side
+  sees elements of the laid-out size with the other bytes stale. Wrong values.
+- *VMArray, MultiDimArray.* Nothing goes wrong inside a process, whatever the direction: the array type keeps
+  the slot kind and element size it was composed with, and its arrays are read and written by that kind. The
+  harm comes with a serialization round trip of the array type: `serialize_repr_data` writes the element type
+  and nothing else (VMArray.c 1545-1548, MultiDimArray.c 432-441), and `deserialize_repr_data` works the kind
+  out again from the element type's spec as it is then (VMArray.c 1551-1566, MultiDimArray.c 444-468). The
+  type read back has another slot kind than the type that wrote its arrays, and their elements, written one
+  integer or num at a time, are stored at the reader's width. Wrong values (truncated or widened), no memory
+  damage: the reader allocates its storage by its own element size.
+
+**Which direction a first compose can take (by reading).** A type that was never composed is 64 bits wide
+(`type_object_for`, P6int.c 34 and P6num.c 28) and 64 is the widest width either REPR has. So a *first*
+compose after the type was used as a member or element type can only narrow it or change its signedness: the
+wrong-values cases. The memory-damage cases need the type to become wider after the layout, and since area D
+a second compose to another width is refused; what is left for widening is a repossession that brings another
+width (OB40) and the windows between threads (OB37).
 
 **Reach.** Narrow: the type must be created, used as a member or element type and only then composed. A type
 that is composed first is covered (its `composed` byte), and so is one read from a precompiled file. nqp's
 and Rakudo's native HOWs compose in the compilation that declares the type (`pb-survey.md`).
 
-**Zig port.** VMArray is Zig in the default build; Task 4 of the interlude sets the byte for the array type
-itself (OB11), not for its element type.
+**Status.** Open. VMArray's case is to be closed in this interlude's Task 4 (area G works on the array's
+compose and `deserialize_repr_data`); CStruct, CPPStruct, CUnion, CArray and MultiDimArray are open for the
+next campaign.
+
+**Zig port.** VMArray is Zig in the default build; the others are shared C.
 
 **Fix sketch.** `MVM_6model_note_type_used(STABLE(type))` where each of these lays storage out from a type,
 as P6opaque does.
+
+## OB40. A repossession stores another width in a P6int or P6num type that is in use (added 2026-12-07)
+
+**Where found.** Ported-bugs interlude, review of Task 2 (`pb-p6.md` section 2.4 presented repossession as
+harmless: "the byte stays, and `deserialize_repr_data` sets it again"). Read only; not run.
+
+**Location** [checked 2026-12-07 at MoarVM `bd8308995`]: serialization.c, `deserialize_stable` 2535-2537: for
+an STable that is being repossessed `st->REPR->gc_free_repr_data(tc, st)` frees the REPR data it has; then,
+at 2665-2666, the REPR's `deserialize_repr_data` runs. P6int's (P6int.c 223-244) reads `bits` and `unsigned`,
+checks that the width is one a type can have, and stores a new REPR data with them; P6num's (P6num.c 164-182)
+the same with `bits`. Neither compares what it read with what the STable held before: the old REPR data is
+already freed when they run, and the STable is all they get. `st->type_has_been_used` is not touched by the
+repossession, so it stays set, and the boxes and attribute slots that were made at the old width go on
+existing. The Zig deserializers (`reprs/p6/int.zig`, `num.zig` `deserializeReprData`) do the same.
+
+**What goes wrong.** After a repossession whose blob holds another width or signedness for the type than the
+type had, every box of the type and every slot laid out from it is read and written through the new width:
+what area D refuses of a compose (p6-differences.md D5). For a wider width a write goes past the box or the
+slot.
+
+**Reach.** A repossession writes the STable as the writer's process had it, and no compose can change the
+width of a type in use any more (area D), so a blob written by a build with these fixes holds the width the
+type already has. What can bring another: a crafted file, and a file written by a build before the fixes
+(where a later compilation unit could compose a type of an earlier one again and repossess it).
+
+**Zig port.** Yes, as the C: the comparison cannot be made inside the REPR's function.
+
+**Not fixed here.** The comparison has to happen in `serialization.c` (keep the old REPR data until the new
+one is read, or hand the old width to the REPR), or on a copy of the STable; `serialization.c` is not a file
+of the interlude. Related: OB38 (the same block of `deserialize_stable`).
 
 ## Not verified in this pass
 
