@@ -46,16 +46,25 @@ for bits in (1, 2, 4):
     row('p6int', 'opaque.subbyte.last.%d.rebound' % bits, three(state), LAST_RULE)
     row('p6int', 'opaque.subbyte.last.%d.collected' % bits, three(state), LAST_RULE)
     row('p6int', 'opaque.subbyte.last.%d.clone' % bits, three(state), LAST_RULE)
+    # (Added 2026-12-07, before the fix's commit.) The class written to a
+    # serialized context and read back in the same process, its attribute
+    # types in a context serialized before it: the reader lays the class out
+    # from the serialized REPR data. Three new objects of the class read,
+    # bound as `bound` binds them, after a collection.
+    state = [(PATTERN, -1, bits), (-2, 90, bits), (3, 5, bits)]
+    row('p6int', 'opaque.subbyte.last.%d.read.bound' % bits, three(state),
+        'E: the same for a class laid out by deserialize_stable_size and deserialize_repr_data')
 # The loops that make objects of the classes in a routine the census reads:
 # the output line is the count; the object's size is the literal of the
 # sp_fastcreate line in the census (48 for the three classes above: a
 # 24-byte header, the 8-byte body header, 8 bytes, one byte, rounded up to
 # 8; 40 before the fix. 64 for the class of opaque.subbyte.*, before and
 # after: its three sub-byte attributes take bytes that were padding).
-SIZE_RULE = 'E: the line is the number of objects made; the census line of census_<name>_create holds the object size (sp_fastcreate liti16): 64 for subbyte, 48 for subbyte_last_<bits>'
+SIZE_RULE = 'E: the line is the number of objects made; the census line of census_<name>_create holds the object size (sp_fastcreate liti16): 64 for subbyte, 48 for subbyte_last_<bits> and for subbyte_last_<bits>_read (the class read from a serialized context)'
 row('p6int', 'loop.opaque.subbyte.create', 'created=120000', SIZE_RULE)
 for bits in (1, 2, 4):
     row('p6int', 'loop.opaque.subbyte.last.%d.create' % bits, 'created=120000', SIZE_RULE)
+    row('p6int', 'loop.opaque.subbyte.last.%d.read.create' % bits, 'created=120000', SIZE_RULE)
 
 # ---- p6-serial.nqp: the class of opaque.subbyte.* written and read, its
 # attribute types in an earlier context (read whole before the class is laid
@@ -92,6 +101,16 @@ for part in ('roundtrip', 'read'):
     row('p6-serial' if part == 'roundtrip' else 'p6-serial-read', 'opaque.slot.type.unused.' + part,
         'DIED MVMP6int: Type slot_type is already composed with another width or signedness',
         'D (amendment 1): P6opaque marks a type as used when it lays a slot out from it in deserialize_repr_data')
+
+# The census lines that hold the sizes (program "p6int-census": the lines of
+# head-p6int-spesh-1.census whose routine is census_<name>_create; the case
+# is the routine, the expected text is what the line holds between the
+# target register and the comment).
+for name, size, type_name in [('subbyte', 64, 'Subbyte')] + [
+        (name % bits, 48, type_name % bits) for bits in (1, 2, 4)
+        for name, type_name in (('subbyte_last_%d', 'SubbyteLast%d'), ('subbyte_last_%d_read', 'SubbyteLast%dRead'))]:
+    row('p6int-census', 'census_%s_create' % name, 'sp_fastcreate liti16(%d) of a %s' % (size, type_name),
+        'E: the size P6opaque computed for the class (Review Focus 5); 40 for the subbyte_last classes before the fix')
 
 print('program\tcase\texpected line at the tip\trule')
 for program, case, line, rule in rows:
