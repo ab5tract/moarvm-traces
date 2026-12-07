@@ -178,3 +178,9 @@ base's; none of the old or new texts in a build or suite log. One thing outside 
 and explained: the specialiser's census of `p6int-diff.nqp` differs between the two tips because the
 program gained two cases, not because of the library (section 16.6). Not asked for and not run: spectest,
 full cleanup, stress builds, the safe build, instruction counts. Nothing is merged and nothing is pushed.
+
+**Task 7's review, 2026-12-07** (Opus; `pb-final-review.md`, report 2): ready to merge; no Critical, no
+Important, four Minor, dealt with as that report's table says. It settled the census difference of
+`p6int-diff.nqp` by a run: one helper call of the program's mainline is no longer inlined, and its body
+allocates no P6int or P6num (`pb-evidence.md` 16.6). Then merged into `zig-hash-engine` and pushed, on the
+owner's word of the same day.

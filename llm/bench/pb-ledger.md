@@ -19,6 +19,7 @@ Attribution lines for every commit:
 | 4 VMArray (G: OB11; OB39 VMArray row) | complete 2026-12-07 (review: no Critical, no Important) | 33d67f380..e8c2ee59d, traces 4453455 | |
 | 5 Evidence at the tip, records, docs | complete 2026-12-07 (reviewed in the final review: every recomputed number holds) | 2b8dab957, 2cdb8d1f5, fa97e6689, traces 3865ec9 | builds pb1-* at 2b8dab957 |
 | 6 Final review and hand-back | complete 2026-12-07 (review: no Critical, no Important, nine Minor) | ed7e354f4 and the pointer after it; traces: the corrections, this ledger and the review | handed back to the owner; not merged, not pushed |
+| 7 Reword of the refusals for a type in use: P6int, P6num (R15) and VMArray (R16) | complete 2026-12-07 (review: no Critical, no Important, four Minor); merged and pushed | 506960d3c..a0ed99d8e and the pointer after it, traces 2da5426..39d699e and the review's commit | builds pb2-c4, pb2-c3, pb2-zz at e866e80ad |
 
 ## Rulings
 
@@ -152,3 +153,49 @@ R14 (2026-12-07, controller): Final whole-branch review (opus) of ba905bb5a..fa9
    diff.sh and the safe-build unit tests were not re-run; nothing was built against upstream.
    Open with the owner (defaults in force): OB44 and the unmarked REPRs of OB39 stay for the next campaign;
    merge of zig-ported-bugs into zig-hash-engine and any push wait for the owner's word.
+R15 (2026-12-07, USER, verbatim, on the hand-back's four decisions): "1. merge it; 2. push it; 3. reword the
+   exception (or if possible, add a separate exception for the never composed case); 4. we will leave them
+   for now, there is still a huge backlog of MoarVM tickets and I don't want to flood them". Done at once:
+   zig-ported-bugs fast-forwarded into zig-hash-engine (both 35c5f57a5) and both pushed to the fork
+   (d5d1e811f..35c5f57a5; zig-ported-bugs new there); traces main pushed (646ba9b..112cc69). 4: no upstream
+   PR is opened; pb-upstream-candidates.md stays a list. 3: a separate text is possible; controller's
+   wording (spec, "Amendment after the hand-back"): composed keeps "is already composed with another ...";
+   never composed and in use gets "is already in use and cannot be composed with another width or
+   signedness" (P6int) / "... another width" (P6num). Task 7 (the reword) dispatched to a fable implementer
+   on zig-ported-bugs; scratch builds pb2-c4, pb2-c3, pb2-zz; opus review after; then merge and push again.
+R16 (2026-12-07, USER, verbatim, on the controller's note that the array's texts were left as they are):
+   "align the array's texts too". Controller's reading: the array's refusal for a type in use, "already has
+   instances and cannot be composed with another element kind", becomes "is already in use and cannot be
+   composed with another element kind"; "is already composed with another element kind" stays (already
+   parallel; it is the text of the open upstream PR #2081). Sent to Task 7's implementer as an extension of
+   the same task: own list (G2.tsv), own C commit (PR 5's candidate), own Zig commit, the spec amendment
+   paragraph written by the implementer.
+R17 (2026-12-07, controller): Task 7 handed back at a0ed99d8e (traces 39d699e): lists first (D2.tsv 22 rows,
+   G2.tsv 17 rows; traces 2da5426), tests first (97f2bdb75, f9ea970d2: 303/320 with 5 failing in every
+   selection before the fix, 308/320 at the tip), C cb2293623 (P6int, P6num) and ef863ae07 (VMArray), Zig
+   0d5e680cc and c0110e231, docs e866e80ad (pb2-* built there). Reported: diff.sh all exit 0 both pairs;
+   campaign's tip against new tip 39 rows, 0 findings; start against new tip 0 findings; reproductions
+   fixed on pb2-*; exports 3037 equal; nqp suite and Rakudo make test lists equal to base; none of eight
+   texts in six logs. Judgement call left to the controller: p6int's spesh census differs between pb1-zz
+   and pb2-zz (1,816 to 1,813 lines: order, inline ids, three mainline lines gone); a cross-run (old
+   library with the new program, new library with the old program) puts it on the program's two new cases,
+   not the library; the three missing lines are not explained. Controller checked the trees (clean) and
+   the C commit's diff (an if/else on repr_data->composed inside the refusing branch). Scoped opus review
+   dispatched with the census as its first question.
+R18 (2026-12-07, controller): Task 7 review (opus): ready to merge; no Critical, no Important; four Minor.
+   The census question, by a run: the three lines gone from p6int's census are the inlined body of one
+   call of the program's helper attribute() (the Subbyte class's '$!tail', str), which was the mainline's
+   last inline and now stays a call; it makes a BOOTHash and a BOOTStr, no P6int or P6num, so no case
+   stopped testing a fast allocation; the cross-run reproduces (old library with the new program gives the
+   new census, new library with the old program the old). Likely cause the inliner's limit on locals; not
+   proven. Code: only the text selection, on the same byte in C and Zig; #2081's text untouched; composed
+   is set only by an accepted compose with the key and by deserialize_repr_data. Lists: the reviewer's own
+   diff of pb1-zz's against pb2-zz's outputs gives exactly D2's 16 and G2's 17 changed lines. Re-run:
+   diff.sh all pb2-c4 against pb2-zz exit 0; PB-run.sh on pb2-zz, pb2-c3 fixed, on pb0-zz the bug for the
+   original reason; zig build test -Dzig-reprs=VMArray 308/320. Dispositions: 1 (16.6's explanation)
+   written in; 2 (old array text without a note) notes added in pb-vmarray.md, OB11's entry has its note
+   already; 3 (compare-tips.py keeps one line per case) and 4 (blob rows cover <anon> only) left, as the
+   review's own reading has them covered. Not re-run by the review: the pb2-c3 pair, the other two unit
+   selections, the suites. Then, by R15's 1 and 2: zig-ported-bugs fast-forwarded into zig-hash-engine
+   and both pushed with traces (see the hand-back for the commits).
+

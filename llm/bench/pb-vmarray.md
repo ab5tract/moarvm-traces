@@ -161,7 +161,8 @@ same):
 | 1e arrays made in a hot loop, then a 32-bit unsigned integer type | composed; `DIED MVMArray: atpos U32 expected int register` | refused; `elems=1`, `a` |
 
 At the tip each refusal prints `MVMArray: Type <the type's name> already has instances and cannot be composed
-with another element kind`. Checks 2a and 2b (a compose to an object array of a type in use; a first
+with another element kind` (since Task 7, 2026-12-07: `... is already in use and cannot be composed with
+another element kind`; the note in section 2). Checks 2a and 2b (a compose to an object array of a type in use; a first
 compose of an unused type to int8) are "as fixed" before and after, and so are 3a and 3b, which are row
 31b's (section 5).
 
@@ -320,6 +321,9 @@ cross-read by the other build). Their whole lines were written from the spec bef
 (`pb-vmarray-raw/before/new-cases-before.tsv`): 22 of the 29 lines differ from the list and 7 are the
 list's (the accepted cases, which the fix must not change, and the one line for the setting without the
 specialiser). Examples of the 22:
+
+(Since Task 7, 2026-12-07, the refused lines of the table below read "is already in use and cannot be
+composed with another element kind" where they have "already has instances and ...": `pb-expected/G2.tsv`.)
 
 | case | before the fix | the list, and the tip |
 |---|---|---|

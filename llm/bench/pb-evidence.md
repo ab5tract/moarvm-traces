@@ -683,7 +683,15 @@ the id the log prints after an inlined routine's name, higher by six for the thi
 `census_subbyte_*` loops, which follow the two new cases in the program; and three lines of the program's
 mainline that are no longer there (`sp_fastcreate` twice, one of them a `box_s` into a `BOOTStr`, and an
 `sp_bind_s_nowb`): the mainline is one frame, the new cases are in it, and its one specialisation came out
-differently. Why exactly those three was not looked into further. Between C and Zig the census is identical
+differently. Why exactly those three was not looked into further by the task. Its review did (2026-12-07,
+`pb-final-review.md`, report 2; run): the three lines are the inlined body of one call of the program's
+helper `attribute()` (p6int-diff.nqp 497-498), the call `attribute('$!tail', str)` of the Subbyte class
+(line 663), which was the mainline's last inline (the 63rd, 98 bytes) and now stays a call. That body makes
+a `BOOTHash` and boxes a string into a `BOOTStr`; it allocates no P6int and no P6num, so no case stopped
+testing a fast allocation and the REPRs' hooks emit what they did. The likely reason the inline is no
+longer made is the inliner's limit on a frame's locals (`src/spesh/inline.c` 92-99), which the new cases'
+own locals bring closer; that is a reading, the log gives no reason for an inline that was not tried.
+Between C and Zig the census is identical
 (16.5), and all twelve census files of p6int of the two comparisons are one file.
 
 ### 16.7 The branch's start against Task 7's tip

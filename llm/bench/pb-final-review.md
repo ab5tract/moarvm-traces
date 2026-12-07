@@ -270,3 +270,221 @@ WHAT I DID NOT CHECK
   re-run reproductions and the kept outputs.
 - I did not look for a newer upstream Rakudo commit that fixes issue 6972 (no network).
 ```
+
+---
+
+## Report 2: the review of Task 7 (the texts of the refused composes), 2026-12-07
+
+One report by an Opus reviewer, verbatim but for the two replacements named at the top. It read MoarVM
+`35c5f57a5..a0ed99d8e` and traces `112cc69..39d699e` against the spec's "Amendment after the hand-back".
+Its census script is kept as `pb-final-review-raw/task7-census-run.sh`.
+
+**Verdict:** ready to merge; no Critical, no Important, four Minor.
+
+**What the controller did with the four** (`pb-ledger.md`, R18):
+
+| # | finding | disposition |
+|---|---|---|
+| 1 | the evidence says the census's three missing lines were not looked into, the plan says the difference was explained | the review's explanation written into `pb-evidence.md` 16.6 |
+| 2 | two places of `pb-vmarray.md` and OB11's entry give the array's old text as current | `pb-vmarray.md`: notes added at both places; OB11's entry has its dated note eight lines above the sentence, left |
+| 3 | `compare-tips.py` keeps one line per case and reads run 1 only | left: no output prints a case twice (the review checked), and `diff.sh` holds the runs of a side equal |
+| 4 | the unit rows for a type read from a blob cover `<anon>` only | left: the named case is covered by the differential and PB-D-recompose 7a/7b |
+
+```text
+Review of Task 7 of the ported-bugs interlude (texts of the refused composes)
+MoarVM 35c5f57a5..a0ed99d8e, traces 112cc69..39d699e. Reviewed 2026-12-07.
+
+VERDICT: ready to merge. No Critical or Important findings. The code changes only which text is
+thrown. C and Zig choose the text on the same byte. The lists match every changed line, and the census
+difference is harmless (explained below). There are four Minor record findings, which can be fixed
+before or after the merge.
+
+======================================================================
+THE CENSUS QUESTION (point 1), settled
+======================================================================
+
+Answer: harmless. The three lost lines are the inlined body of ONE call to the program's helper
+`attribute()` (p6int-diff.nqp:497). The specialiser no longer inlines it into the mainline. That body
+makes a BOOTHash (sp_fastcreate liti16(32)) and boxes a str into a BOOTStr (sp_fastcreate "box_s into
+a BOOTStr" + sp_bind_s_nowb). No P6int or P6num type is allocated there. No test case lost a fast
+allocation it relies on, and no REPR spesh hook emits anything different.
+
+What I ran (RUN), scratch .../pbr-task7/census/run.sh:
+- I used diff.sh's environment: scrubbed env, LD_LIBRARY_PATH to the prefix, MVM_SPESH_BLOCKING=1,
+  MVM_SPESH_LOG, and spesh-census.py.
+- pb2-zz, new program: census 1813 lines, cmp == task7/diff-c4/head-p6int-spesh-1.census.
+- pb2-zz, old program (35c5f57a5's file; `git diff --quiet 2b8dab957 35c5f57a5 -- p6int-diff.nqp`
+  shows it equal to 2b8dab957's): 1816 lines, cmp == task5/diff-c4/head-p6int-spesh-1.census.
+- pb1-zz, new program: 1813 lines, cmp == Task 7's census. Its output prints "Type instantiated is
+  already composed" 7 times, so the old library really was loaded.
+- So the cross-run is sound and reproduces. census-check.sh has no libmoar probe, unlike diff.sh.
+  That gap is covered: nqp-m has a RUNPATH, not an RPATH (readelf), so LD_LIBRARY_PATH wins, and the
+  output texts confirm which library ran.
+
+Why exactly those three lines (RUN, on the kept spesh logs of the two pb2-zz runs):
+- I took the "After" graph of the one '<mainline>' specialisation in each log.
+  * Old: 63 inlines, 4164 bytes from inlined frames.
+  * New: 62 inlines, 4066 bytes. The 98 bytes are one attribute() body.
+- I matched sp_fastcreate and sp_bind_s_nowb by source line (difflib mapping of old lines to new).
+  The only differences are at line 498: old has 9 bind_s_nowb, 10 hash fastcreates and 9 box_s; new
+  has one fewer of each.
+- The lost call is `attribute('$!tail', str)` of the Subbyte class (p6int-diff.nqp:663).
+  * Old graph: `sp_getspeshslot ... '&attribute'`, then "Inline Start (62)" (the last inline):
+    sp_fastcreate sslot(138) = STable (BOOTHash), then sp_fastcreate sslot(139) = STable (BOOTStr)
+    with the box_s comment.
+  * New graph: the same call stays an sp_runbytecode_o.
+- Likely cause: the inliner's size limits (src/spesh/inline.c:92-99).
+  * The 128-inline limit is not reached (63).
+  * The new mainline has 3 more locals before inlining (highest register 273 against 270), because
+    the new cases are mainline code. That puts it past the 512-local limit one inline earlier.
+  * I did not pin which limit refused: the log does not print the reason for an inline it never
+    attempted. That one inline is lost is certain; which limit is the likely reading only.
+- The shift of the census_subbyte_* inline ids by six fits too: the new cases compile more code
+  objects ahead of those loops.
+- Between C and Zig the census is identical (my own diff.sh rerun below: "spesh census identical,
+  p6int 1813").
+
+======================================================================
+FINDINGS
+======================================================================
+
+1. Minor, RUN. Section 16.6 leaves the three census lines unexplained, and the plan overstates it.
+   - pb-evidence.md 16.6 says "Why exactly those three was not looked into further".
+   - The plan's Task 7 paragraph (plans/2026-12-06-ported-bugs-interlude.md, the last lines) says "One
+     thing outside the lists was looked at and explained".
+   - The cause is now known (see above). Suggest adding it to 16.6: one attribute() call (line 663) is
+     no longer inlined in the mainline; its body is a BOOTHash and a BOOTStr box; no P6 allocation.
+     Then the plan's wording is true.
+
+2. Minor, READ. Records still give the array's old text as current, with no note nearby.
+   - pb-vmarray.md:163 says "At the tip each refusal prints `MVMArray: Type <the type's name> already
+     has instances ...`", and the table row at :326 gives the same text.
+   - The dated note at pb-vmarray.md:98 says "everything else in this record stands", which reads as
+     confirming line 163.
+   - cfix-open-bugs.md:711-712 (the OB11 entry of the register) gives the old text as what `compose`
+     refuses with, with no 2026-12-07 note. pb-upstream-candidates.md, pb-mechanism.md,
+     va-kind-differences.md, pb-layout.md, pb-p6.md and pb-final-review.md all carry notes.
+   - Not a problem: the spec's own older lines (:265, :121, :155) are overridden by its amendment in
+     the same document, and the egm brief and older cfix records are historical.
+
+3. Minor, READ+RUN. compare-tips.py can fail, but it reads each output as a dict keyed by case.
+   - lines_of() (pb-expected/compare-tips.py:43-51) keys every line by its case, so a case printed
+     twice would collapse into one entry and a duplicated or dropped duplicate would go unseen. It
+     reads run 1 of the head side only.
+   - RUN: no output of either tip has a duplicate case key (uniq -d over every head-*-1.out and
+     *read*.out of task5/diff-c4 and task7/diff-c4: empty), so nothing is hidden now.
+   - Mutation test on a copy of task7's outputs, exit 1 with 4 findings. It reported OTHER (a listed
+     line changed to another text), UNCHANGED (a listed row back to its old text), UNNAMED (an added
+     line) and REMOVED (a deleted p6str line). A separate edit to an unlisted line gave UNLISTED.
+
+4. Minor, READ. The unit-test row for a type read from a blob is only `<anon>`.
+   - The deserialize tests (p6int_test.zig:1636/1638, p6num_test.zig:1078ff) assert the old text for
+     `<anon>` only.
+   - A named type read from a blob is covered only by the differential (`int/num.recomposed.after.read`,
+     names `recomposed`, `recomposed_num`) and by PB-D-recompose 7a/7b.
+   - Every other combination the brief lists has unit rows on both sides, `<anon>` and named.
+   - Acceptable as is; noted for completeness.
+
+Not a finding, for the controller: traces/llm/bench/pb-ledger.md has no Task 7 entry yet (its last
+entry is the final review).
+
+======================================================================
+POINTS 1-7
+======================================================================
+
+1. Census: settled above. The cross-run is sound and reproduced (3 runs, 3 byte-identical cmp). The
+   three lines are one attribute() inline (BOOTHash + BOOTStr), dropped by the specialiser's inline
+   limits in the grown mainline. No P6 fast allocation is lost and no case stopped testing what it
+   claims.
+
+2. Code (READ): no finding.
+   - C (P6int.c:195-206, P6num.c:140-150): an if/else on `repr_data->composed` inside the unchanged
+     refusing branch. Zig (int.zig:378-383, num.zig:294-297): a format chosen on `composed != 0`
+     inside the unchanged `isSettled` branch. Same condition on both sides; nothing else moved.
+   - VMArray.c:1547 and serial.zig:360 change one string each. #2081's text (serial.zig:358) is
+     untouched. The doc comments are true.
+   - The `composed` byte, path by path:
+     * Set only by an accepted compose with the key: after every throw (P6int.c:211, P6num.c:154,
+       int.zig:388, num.zig:301).
+     * Set by deserialize_repr_data (P6int.c:247, P6num.c:186, int.zig:462, num.zig:367).
+     * Cleared only by initialize.
+     * A compose without the key does nothing; a refused compose throws before storing.
+     * Repossession re-runs deserialize_repr_data (serialization.c:2533-2541, 2665), so the byte
+       is 1 again.
+     * A type read and then composed stays 1.
+   - A never-composed type read from a blob prints "already composed". That matches the amendment's
+     words: "has been composed with its key (in this process, or read from a precompiled file, which
+     counts as composed)".
+
+3. Lists before the fix: rows right; no change is missing.
+   - I diffed task5/diff-c4 (pb1-zz, confirmed by its libmoar.log) against task7/diff-c4 (pb2-zz)
+     myself, every head output and both settings. The changed lines are exactly the 16 D2 lines and
+     the 17 G2 lines (diff-nqp 16 with spesh, 15 without; `i8.late.emitted` is spesh-only). The added
+     lines are the 6 new cases plus .blob/.strings and `done: 59`. Nothing was removed.
+   - Counted myself: 55 P6 refusal lines per setting at the old tip, 39 unchanged, matching the
+     generator's header.
+   - I checked the classification against the program for the cases that could be doubtful:
+     * elemtype.int.second: the "composed" is the array type; the element type was never composed.
+     * opaque.retyped.*: $retyped_type is int_type(64, 0), composed.
+     * opaque.slot.type.unused and late.elemtype: the types are made by context, not read from the
+       blob.
+   - compare-tips.py: see finding 3 (it can fail).
+
+4. Tests first: yes.
+   - Both REPRs, both sides, cover: used then composed to another width, new text, `<anon>` and named
+     (P6int rows 13-16, P6num 9-12); composed then composed again, old text, `<anon>` and named;
+     composed and used, in either order, old text, `<anon>` and named (new rows); the Zig table's
+     allocate slot, new text; the array's anon and named rows, new text, plus #2081's row with its
+     text.
+   - The blob case is `<anon>` only (finding 4).
+   - The continue-past-failure loops: each row's error is caught and counted, then
+     `try expectEqual(0, failed_row_count)` fails the test, so no failing row is lost. The
+     evidence's failing-rows files show the rows listed by number.
+   - RUN: `zig build test -Dzig-reprs=VMArray` at a0ed99d8e: exit 0, 107/107 steps, 308/320 passed
+     (12 skipped), repr-test 130/130.
+
+5. Evidence (RUN): what I re-ran agrees with the evidence.
+   - `diff.sh --programs=all --runs=1 --base=pb2-c4 --head=pb2-zz`: exit 0, "identical". Line counts
+     as in 16.5; cross-read identical; spesh census identical (p6int 1813).
+   - PB-run.sh on pb2-zz and pb2-c3: every program "fixed", both settings (PB-D-recompose 22,
+     PB-D-fast-emission 3, PB-G-vmarray-compose 9, PB-G-fast-emission 3, the rest as in 16.8).
+   - PB-run.sh on pb0-zz: PB-D-recompose BUG 16/22; PB-D-fast-emission BUG 3/3 with spesh and fixed
+     without; PB-G-fast-emission BUG 3/3 with spesh and 1/3 without; PB-G-vmarray-compose BUG 5/9.
+   - The reworded checks still show the original bug on pb0-zz: "composed; the box reads
+     unbox_i=-17", "composed; prim=10 bits=64 unsigned=1", the fast-emission checks "composed;
+     prim=1 bits=8". The compose is accepted, not merely printed with another text. 7a still fails
+     for the original reason ("composed; prim=1 bits=8").
+   - Recomputed from raw files: unit.tsv and the failing-rows files for the three runs,
+     apply-check.txt, census-difference.txt, result.txt.
+
+6. Records (READ): section 16, the plan paragraph, docs/zig-build.md (both places, with a dated
+   "until 2026-12-07" note), pb-upstream-candidates.md, pb-p6.md, pb-layout.md, pb-mechanism.md,
+   va-kind-differences.md and pb-final-review.md say what the code does.
+   - PR 4 gains cb2293623 and PR 5 gains ef863ae07. Folding them is worded as a suggestion ("could
+     as well be folded").
+   - Exceptions: findings 1 and 2.
+
+7. Scope and names (READ): no finding.
+   - Nothing beyond the amendment: the added differential cases and `--on-top` are test and checker
+     material.
+   - New and touched names are explicit snake_case: refusal_format, already_in_use_format,
+     in_use_refusal_of_*, failed_row_count, refusal_text, failure, $unnamed_type, compose_outcome,
+     $outcome, int_in_use_refusal. Zig functions are camelCase as the file already has them. The
+     Python and shell scripts have no short names.
+
+======================================================================
+NOT CHECKED
+======================================================================
+- The pb2-c3 diff.sh pair (I ran only the pb2-c4 pair) and the other two zig build test selections.
+- The nqp suite and Rakudo's make test, the builds under pb2-zz, and the refusal-text search: not
+  re-run.
+- The spectest, cleanup runs, stress and safe builds, instruction counts: not run (as instructed).
+- Which inliner limit dropped the inline: I give the likely one above, not a proven one.
+- That unit-1 (run on the working tree at 506960d3c) had exactly the content of commits
+  97f2bdb75/f9ea970d2: not checkable from the raw files.
+- apply-check.sh: I read its output only and did not re-run it.
+
+Housekeeping: everything I made is in the scratchpad (pbr-task7/: census/, diff-c4-r1/, repro/,
+ct/, test-vmarray.log). The spesh logs are deleted. No prefix was built or removed. Both MoarVM and
+traces `git status` are as found. src/gen/config.* did not exist before or after the zig test run.
+```
