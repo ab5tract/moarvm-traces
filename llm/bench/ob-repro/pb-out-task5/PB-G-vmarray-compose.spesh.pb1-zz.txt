@@ -1,0 +1,22 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-zz/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-zz/lib  /tmp/claude-1000/tune-zig-prefix/bin/nqp-m /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-G-vmarray-compose.nqp (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+1a. an array of a never-composed type made with nqp::create, the type then composed with an 8-bit integer type: refused; the array: elems=3 first element read as an object: a [fixed: refused; the array: elems=3 first element read as an object: a] as fixed
+1a. message: MVMArray: Type created_first already has instances and cannot be composed with another element kind
+1b. a clone of such an array, the type then composed with a 64-bit num type: refused; the clone: elems=1 first element read as an object: a [fixed: refused; the clone: elems=1 first element read as an object: a] as fixed
+1b. message: MVMArray: Type cloned_first already has instances and cannot be composed with another element kind
+1c. an array holding an object, the type then composed with str: refused; the array: elems=1 first element read as an object: an object [fixed: refused; the array: elems=1 first element read as an object: an object] as fixed
+1c. message: MVMArray: Type string_first already has instances and cannot be composed with another element kind
+1d. an empty array, the type then composed with an 8-bit integer type; then push of an object: refused; pushed, elems=1 [fixed: refused; pushed, elems=1] as fixed
+1d. message: MVMArray: Type empty_first already has instances and cannot be composed with another element kind
+1e. arrays made in a hot loop, the type then composed with a 32-bit unsigned integer type: refused; the last array: elems=1 first element read as an object: a [fixed: refused; the last array: elems=1 first element read as an object: a] as fixed
+1e. message: MVMArray: Type hot_first already has instances and cannot be composed with another element kind
+2a. an array of a never-composed type, the type then composed with an object type: composed; the array: elems=1 first element read as an object: a [fixed: composed; the array: elems=1 first element read as an object: a] as fixed
+2b. a type with no instance composed with an 8-bit integer type, then used: composed; elems=1 first=44 [fixed: composed; elems=1 first=44] as fixed
+3a. an 8-bit integer array type with an array, the type then composed with an object type: refused; the array: elems=1 first=-2; a new array of the type: push_i accepted, first=5 [fixed: refused; the array: elems=1 first=-2; a new array of the type: push_i accepted, first=5] as fixed
+3a. message: MVMArray: Type native_then_object is already composed with another element kind
+3b. a 32-bit num array type with no instance, the type then composed with an object type: refused [fixed: refused] as fixed
+3b. message: MVMArray: Type native_then_object_no_instance is already composed with another element kind
+verdict: fixed (9 checks)
+----
+exit: 0

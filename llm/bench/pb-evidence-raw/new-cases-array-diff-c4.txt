@@ -1,0 +1,14 @@
+diff-nqp spesh: 22 lines checked against G-new-lines.tsv, 0 not as the list
+serial spesh: 3 lines checked against G-new-lines.tsv, 0 not as the list
+serial-read spesh: 3 lines checked against G-new-lines.tsv, 0 not as the list
+diff-nqp nospesh: 22 lines checked against G-new-lines.tsv, 0 not as the list
+serial nospesh: 3 lines checked against G-new-lines.tsv, 0 not as the list
+serial-read nospesh: 3 lines checked against G-new-lines.tsv, 0 not as the list
+diff-nqp spesh: 22 lines added (22 named by the list, 0 blob and string-heap lines), 0 unnamed
+serial spesh: 9 lines added (3 named by the list, 6 blob and string-heap lines), 0 unnamed
+serial-read spesh: 3 lines added (3 named by the list, 0 blob and string-heap lines), 0 unnamed
+diff-nqp nospesh: 22 lines added (22 named by the list, 0 blob and string-heap lines), 0 unnamed
+serial nospesh: 9 lines added (3 named by the list, 6 blob and string-heap lines), 0 unnamed
+serial-read nospesh: 3 lines added (3 named by the list, 0 blob and string-heap lines), 0 unnamed
+problems: 0
+exit 0

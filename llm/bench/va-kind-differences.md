@@ -68,6 +68,22 @@ fixes and their Zig mirror. The rows are not rewritten; this is what they say no
   the byte and marks the element type), 36 (the `create` arm of `spesh` sets the byte) and 42 (the table's
   `allocate` slot is the REPR's own function now, which sets the byte and calls
   `MVM_gc_allocate_object`). Details: `pb-vmarray.md`.
+- **State of this file's entries at the interlude's end (2026-12-07, Task 5; evidence indexed in
+  `pb-evidence.md`).** The review of 2026-12-06 put three behaviours of the array to the owner as kept
+  bugs, and the owner ruled all three bugs (`traces/llm/egm/p6opaque-port/concepts_brief.md`, "Rulings on
+  VMArray"):
+
+  | entry | state | by |
+  |---|---|---|
+  | row 32 with `cfix-open-bugs.md` OB11 (a first compose of a type that has arrays) | fixed | this interlude, area G: `d437a4618` (C), `ad11f6d74` (Zig), on the byte set by `74d00ce0b` (C), `012df1b62` (Zig) |
+  | row 22c (copies across kinds) | fixed before this branch | `2041fa1b6` (C, upstream #2079, merged), `f8615ed40` (Zig) |
+  | row 31b (a native array recomposed with an object type) | fixed before this branch | `6745ffde3` and `607f68f2d` (C, upstream #2081, open), `8a141e963` and `c5875a44f` (Zig) |
+
+  No other row was put to the owner as a bug. A row whose last column says "kept" or "uniform" is a
+  difference (or the absence of one) between the slot kinds that the Zig array's kind table carries on
+  purpose; none has a ruling of its own, and none is open for the next campaign from this file. What the
+  ob-fixes campaign changed is in the note of 2026-11-24 above. The array's entries that are open are in
+  the register: OB45 (a repossession stores another element kind) and the MultiDimArray row of OB39.
 
 Campaign `2026-11-16-zig-vmarray-repr`, Task 3. Read from
 `src/6model/reprs/VMArray.c` at MoarVM `a92476665` (the file last changed in

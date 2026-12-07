@@ -1,0 +1,2 @@
+tools/bench/gc/cleanup.sh: line 62: 782651 Segmentation fault         LD_LIBRARY_PATH="$prefix/lib" systemd-run --user --scope -q -p MemoryMax=8G timeout 60 "$prefix/bin/moar" --full-cleanup --libpath="$nqp_lib" "$nqp_lib/nqp.moarvm" "$work/$p.nqp" > "$log" 2>&1
+cleanup.sh: failing runs' output kept in <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/task5/cleanup/tmp/cleanup.4vvoOL

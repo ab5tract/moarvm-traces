@@ -32,6 +32,21 @@
 #    of the type. The thread sets the first type again before anything else
 #    runs.
 #
+#    This check depends on when the specialiser runs (note of 2026-12-07,
+#    Task 5): it shows the mark of args.c only if the routine is specialised
+#    after the language got the second type and before it gets the first
+#    back. That needs the 300 calls not to fill the thread's spesh log (so
+#    that nothing is specialised for the first type), the filler loop to
+#    fill it and send it, and the thread to wait for the specialiser
+#    (MVM_SPESH_BLOCKING=1). If the log's size, the specialiser's thresholds
+#    or its scheduling change so that the routine is specialised earlier or
+#    not in that window, the instruction is emitted for the first type or
+#    not at all, the second type stays unused, and this check prints
+#    "composed; a new array takes an integer": BUG, on a build that has the
+#    mark. So "fixed" here shows the mark; a BUG on a build that has the
+#    line means the window was missed before it means the mark is gone
+#    (pb-vmarray.md 4.2 has the mutation that ties the check to the line).
+#
 # 3. The same language-of-its-own routine, simply run hot with a type that
 #    was never composed: its arrays are made through the slot first and by
 #    the specialised code afterwards. Refused with and without the

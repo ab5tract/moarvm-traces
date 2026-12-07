@@ -46,7 +46,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB8 | write_buf grows to `offset + count` elements with count in bytes | VMArray.c:write_buf 1006-1007 | reproduced | wrong result (elems too large) and over-allocation | Raku (`buf16.write-uint64`), nqp | yes: elements.zig:writeBuf 844-845 |
 | OB9 | normalizecodes of empty input leaves the output untouched | strings/normalize.c:MVM_unicode_normalize_codepoints 52-53 | reproduced | wrong result | nqp (Rakudo passes fresh outputs) | yes: the same C (port normalize.c 52-53) |
 | OB10 | nqp::encode leaks its buffer when the resize throws | strings/ops.c:MVM_string_encode_to_buf_config 1909-1911 | read | leak | nqp, only near the size limit | yes: the same C (port ops.c 1912-1919) |
-| OB11 | first compose of a VMArray type that already has instances changes their kind (PR #2081 refuses only a second compose) | VMArray.c:compose 1320-1333 (port: 1377-1405) | reproduced | type confusion (str: an object read as a string; native: pointers read as integers); memory unsafety for storage-less kinds without #2079/#2080 | nqp (`nqp::newtype` + `nqp::create` before `nqp::composetype`) | yes: vmarray/serial.zig:compose 271-291 |
+| OB11 | first compose of a VMArray type that already has instances changes their kind (PR #2081 refuses only a second compose) | VMArray.c:compose 1320-1333 (port: 1377-1405) | reproduced; fixed in the port 2026-12-07 (ported-bugs interlude, area G: MoarVM d437a4618 (C), ad11f6d74 (Zig), on the "used" byte set by 74d00ce0b (C), 012df1b62 (Zig)) | type confusion (str: an object read as a string; native: pointers read as integers); memory unsafety for storage-less kinds without #2079/#2080 | nqp (`nqp::newtype` + `nqp::create` before `nqp::composetype`) | it was (vmarray/serial.zig:compose); fixed in C and Zig alike 2026-12-07 |
 | OB12 | #2081's message has a double space for a type without a debug name | port VMArray.c:compose 1397-1399 (not in origin/main) | reproduced | cosmetic | nqp | yes: serial.zig:287 |
 | OB13 | `blocked.nqp --stress` runs segfault in `--full-cleanup`: ~2 % on 2026-11-17, 1 in 600 on 2026-12-04; reproduced on upstream #2074 built by gcc, no Zig, 3 in 6,752 on 2026-12-06 | unknown; a thread still running while global destruction frees (the wait in MVM_gc_global_destruction gives up after ~2 s, silently) | observed, undiagnosed; the Zig collector is not needed for it (stage C) | crash at exit | moar --full-cleanup, stress prefixes | seen with the Zig collector and with the port's C collector; upstream's 300 clean runs with the same C cannot exclude this rate |
 | OB14 | under `-Doptimize=ReleaseSafe` (and Debug) every VM-booting unit test aborts ("cast causes pointer to be null") | src/zig/gc/allocation.zig:167, `allocateStableExport`: a NULL `how` from bootstrap.c into a non-null parameter | fixed 2026-12-04 on branch zig-safe-build (5c4630829), not merged | build (safety-checked builds unusable) | port build | port only (Zig code) |
@@ -66,18 +66,18 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB25 | strtocodes of an empty string calls MVM_malloc(0), which panics where malloc(0) returns NULL | strings/normalize.c:MVM_unicode_string_to_codepoints 162 | read | crash (panic) on such a C library | nqp (`nqp::strtocodes`); Rakudo callers not searched | yes: shared C |
 | OB26 | `zig build unit-test -Doptimize=debug` does not link gc-test: `undefined symbol: __assert_single_arg` | the gc-test root's link | fixed 2026-12-04 on branch zig-safe-build (c8132145a), not merged | build (the collector's tests cannot run in Debug) | port build | port only |
 | OB27 | in Debug two gc-test tests that spawn a thread segfault writing the C thread-local `MVM_running_threads_context` | translated `MVM_set_running_threads_context`, called at allocation_test.zig:182 and orchestrate_test.zig:192 | observed 2026-12-04, not investigated | test failure in Debug only (safe and default builds pass) | port build | port only (test binary) |
-| OB28 | P6opaque gives an integer attribute of 1, 2 or 4 bits no room, and P6int stores it as one byte: the byte is the next attribute's first byte, or the first byte after the object | P6opaque.c: the three layout computations (compose, deserialize_stable_size, deserialize_repr_data; `bits / 8`), since 2026-12-07 one function, attribute_storage_bytes; P6int.c `default:` arms 55, 65, 85 | reproduced 2026-12-04 (ob-repro/OB28-subbyte-attribute.nqp); fixed 2026-12-07 (ported-bugs interlude, area E: MoarVM 3431d45ce) | wrong result (attributes overlap); memory unsafety (a write of one byte past the object) | nqp (`nqp::composetype` with `bits` 1, 2 or 4); Rakudo not found to reach it | yes: shared C (P6opaque), and the Zig P6int keeps the one-byte store |
+| OB28 | P6opaque gives an integer attribute of 1, 2 or 4 bits no room, and P6int stores it as one byte: the byte is the next attribute's first byte, or the first byte after the object | P6opaque.c: the three layout computations (compose, deserialize_stable_size, deserialize_repr_data; `bits / 8`), since 2026-12-07 one function, attribute_storage_bytes; P6int.c `default:` arms 55, 65, 85 | reproduced 2026-12-04 (ob-repro/OB28-subbyte-attribute.nqp); fixed 2026-12-07 (ported-bugs interlude, area E: MoarVM 3431d45ce) | wrong result (attributes overlap); memory unsafety (a write of one byte past the object) | nqp (`nqp::composetype` with `bits` 1, 2 or 4); Rakudo not found to reach it | it was (shared C: P6opaque); fixed 2026-12-07 in P6opaque.c, which every build compiles; the Zig P6int keeps the one-byte store, as the C P6int does |
 | OB29 | the specialiser's box/unbox pair elimination replaces an unbox of a box made in the same graph by the value boxed, whatever the width of the box type | spesh/optimize.c:try_eliminate_one_box_unbox 2545-2559, callers 2573-2596 and 2651-2660 | reproduced 2026-12-04 (ob-repro/OB29-box-unbox-pair-width.nqp) | wrong result (specialised and interpreted code disagree for a box type narrower than 64 bits) | nqp; Rakudo not searched | yes: shared C |
-| OB30 | for a native int attribute P6opaque's spesh hook takes the width from the type's storage spec and P6int's functions take it from the REPR data; a compose that throws leaves the two apart, and the attribute is then read and written at one width interpreted and another specialised | P6opaque.c:spesh 1706-1707, 1733-1734, 1831-1832, 1859-1860 (`flat_ss->bits`); P6int.c set_int/get_int and the uint forms 59-97 (`repr_data->bits`); P6int.c:compose 137, 154-156, 165-166 | reproduced 2026-12-05 (ob-repro/OB30-attribute-width-spec-against-repr-data.nqp); fixed in the port 2026-12-07 | wrong result (specialised and interpreted code disagree) | nqp (`nqp::composetype` twice, the second rejected); Rakudo not found to reach it | yes: shared C (P6opaque), and the Zig P6int keeps the C's compose |
+| OB30 | for a native int attribute P6opaque's spesh hook takes the width from the type's storage spec and P6int's functions take it from the REPR data; a compose that throws leaves the two apart, and the attribute is then read and written at one width interpreted and another specialised | P6opaque.c:spesh 1706-1707, 1733-1734, 1831-1832, 1859-1860 (`flat_ss->bits`); P6int.c set_int/get_int and the uint forms 59-97 (`repr_data->bits`); P6int.c:compose 137, 154-156, 165-166 | reproduced 2026-12-05 (ob-repro/OB30-attribute-width-spec-against-repr-data.nqp); fixed in the port 2026-12-07 (ported-bugs interlude, area A: MoarVM 06da51ea0 (C), 0f59bb09c (Zig)) | wrong result (specialised and interpreted code disagree) | nqp (`nqp::composetype` twice, the second rejected); Rakudo not found to reach it | it was (shared C, and the Zig P6int kept the C's compose); fixed in C and Zig alike 2026-12-07 |
 | OB31 | a dispatcher that tracks a native attribute reads 64 bits at the attribute's offset whatever its width | disp/program.c 1076-1082, 3456-3462; P6opaque.h 121-130 | reproduced 2026-12-05 (ob-repro/OB31-track-attr-reads-64-bits.nqp) | wrong result (the neighbouring attributes' bytes in the value); a read past the object for a narrow last attribute | a dispatcher written to track a native attribute narrower than 64 bits; none in nqp or Rakudo does | yes: shared C |
 | OB32 | a dispatch whose outcome is an unsigned integer value ends the process: "Unknown result kind in dispatch value outcome" | disp/program.c 2985-3000 and 3137-3152 (no `MVM_reg_uint64` case; 1886 and 1906 set it) | reproduced 2026-12-05 (ob-repro/OB32-uint-value-outcome.nqp) | VM abort (`MVM_oops`) | a dispatcher that delegates to boot-value with a uint argument (a tracked attribute of an unsigned P6int type); none in nqp or Rakudo found | yes: shared C |
 | OB33 | `captureposarg_u` refuses a uint argument and accepts an int one | 6model/reprs/MVMCapture.c:MVM_capture_arg_pos_u 249-250 (`& MVM_CALLSITE_ARG_INT`) | reproduced 2026-12-05 (ob-repro/OB33-captureposarg-u-refuses-uint.nqp) | spurious throw | nqp (a dispatcher reading a uint argument) | yes: shared C |
 | OB34 | a native call reads an `unsigned long` / `unsigned long long` argument with the signed getter, so a narrow unsigned box with its top bit set is passed sign-extended; `MVMP6int_is_unsigned`'s answer changes nothing passed where long has 64 bits | core/nativecall.c:MVM_nativecall_unmarshal_ulong 386-388, _ulonglong 390-392; determine_type_from_arg 134-141 | reproduced 2026-12-05 (ob-repro/OB34-variadic-unsigned-read-signed.raku) | wrong result (255 arrives as 18446744073709551615) | Raku: a variadic native argument whose type has the P6int REPR, is unsigned and narrower than 64 bits, and is not an Int | yes: shared C |
 | OB35 | `ALIGNOF` is arithmetic on a null pointer on every compiler but MSVC: `HAVE_ALIGNOF`, which selects `__alignof__`, is defined nowhere | moar.h 107-117 (36 uses in 14 files of src/ beside the three definitions, among them `mk_storage_spec` of P6int.c and P6num.c) | read; trapped once by the sanitizer of a safe test build, in test-only C (2026-12-05) | undefined behaviour by the letter; compilers fold it to the alignment, so nothing observed in a build without a sanitizer | every build; visible only where the C is compiled with `-fsanitize=undefined` | yes: shared C (the Zig REPRs use `@alignOf`) |
-| OB36 | `deserialize_repr_data` of P6int and P6num allocates the REPR data before it reads, and a read that throws leaves the block unreferenced | P6int.c:deserialize_repr_data 183-187; P6num.c:deserialize_repr_data 127-130 | read; run and fixed in the port 2026-12-07 | leak (16 or 14 bytes rounded up, once per failed deserialization) | a serialized blob whose STable data ends short | yes: reprs/p6/int.zig `deserializeReprData` keeps the order |
+| OB36 | `deserialize_repr_data` of P6int and P6num allocates the REPR data before it reads, and a read that throws leaves the block unreferenced | P6int.c:deserialize_repr_data 183-187; P6num.c:deserialize_repr_data 127-130 | read; run and fixed in the port 2026-12-07 (ported-bugs interlude, area C in the commits of area A: MoarVM 06da51ea0 (C), 0f59bb09c (Zig)) | leak (16 or 14 bytes rounded up, once per failed deserialization) | a serialized blob whose STable data ends short | it was (reprs/p6/int.zig and num.zig kept the order); fixed in C and Zig alike 2026-12-07 |
 | OB37 | the refusal of a compose that would change a P6int or P6num type in use is not airtight between threads: the "used" byte of the STable and the compose that reads it are not synchronized (a known limit, by the owner's ruling of 2026-12-06; not a bug of the C before the interlude, which had no refusal at all) | 6model/6model.h:MVM_6model_note_type_used; P6int.c and P6num.c: allocate, spesh, compose (and the Zig twins) | read | a compose that should be refused is accepted, with the consequences the refusal exists to prevent (boxes, slots and specialised code read through another width) | a program that composes a native type on one thread while another thread makes the type's first object, or while the specialiser's thread rewrites its first box | yes: the Zig REPRs make the same unsynchronized store and read |
 | OB38 | when an STable is repossessed its REPR data is freed before anything else of it is read and the pointer is left in place; any throw between the free and the store at the end of `deserialize_repr_data` leaves the STable pointing at freed memory (window widened 2026-12-07) | 6model/serialization.c:deserialize_stable 2535-2537 (the free), 2545-2661 (the reads that can throw), 2665-2666 (the call) | read | use after free and a second free (`get_storage_spec`, the box functions, `gc_free_repr_data` at the STable's end) | a repossessed STable whose serialized data is refused or ends early anywhere in its row (P6int, P6num: also a width no type can have; any REPR whose deserializer throws) | not in a port: shared C (the Zig deserializers throw at the same places the C ones do) |
-| OB39 | only P6opaque marks a type as used when it lays storage out from the type's storage spec; CStruct, CPPStruct, CUnion (members) and CArray (elements) lay storage out from it too and then read and write through the type's box functions at its present width; VMArray and MultiDimArray take the element kind from it (corrected 2026-12-07: CArray added, the consequence said per REPR and direction) | 6model/reprs/CStruct.c:compose 182-197 (and its like in CUnion.c, CPPStruct.c); CArray.c:compose 27-64, at_pos 270-287, bind_pos 377-389; VMArray.c and MultiDimArray.c: spec_to_repr_data | read | a P6int or P6num type that was never composed and has no object, used as a member or element type, can still be composed to another width for the first time. Narrowed (all a first compose can do: the type starts at 64 bits): wrong values at the C side for the four native-call REPRs; for the two arrays wrong values after a serialization round trip of the array type. Widened (needs OB40 or OB37): a bind past the member's or element's room, past the block for the last one | a native type created, used as a member or element type and only then composed (none found in nqp or Rakudo: both native HOWs compose in the compilation that declares the type, and a composed type is covered) | VMArray is Zig; its row is closed since 2026-12-07 (Task 4 of the interlude, C and Zig); the others are shared C, open for the next campaign |
+| OB39 | only P6opaque marks a type as used when it lays storage out from the type's storage spec; CStruct, CPPStruct, CUnion (members) and CArray (elements) lay storage out from it too and then read and write through the type's box functions at its present width; VMArray and MultiDimArray take the element kind from it (corrected 2026-12-07: CArray added, the consequence said per REPR and direction) | 6model/reprs/CStruct.c:compose 182-197 (and its like in CUnion.c, CPPStruct.c); CArray.c:compose 27-64, at_pos 270-287, bind_pos 377-389; VMArray.c and MultiDimArray.c: spec_to_repr_data | read | a P6int or P6num type that was never composed and has no object, used as a member or element type, can still be composed to another width for the first time. Narrowed (all a first compose can do: the type starts at 64 bits): wrong values at the C side for the four native-call REPRs; for the two arrays wrong values after a serialization round trip of the array type. Widened (needs OB40 or OB37): a bind past the member's or element's room, past the block for the last one | a native type created, used as a member or element type and only then composed (none found in nqp or Rakudo: both native HOWs compose in the compilation that declares the type, and a composed type is covered) | VMArray is Zig; its row is closed since 2026-12-07 (Task 4 of the interlude: MoarVM de0fa8faa (C), 784eddebf (Zig)); the others are shared C, open for the next campaign |
 | OB40 | a repossession frees the REPR data of a P6int or P6num type and stores the width and signedness the blob holds, without comparing them with what the type had, though the type stays marked as used and boxes and slots of the old width exist | 6model/serialization.c:deserialize_stable 2535-2537, 2665-2666; P6int.c:deserialize_repr_data 223-244; P6num.c:deserialize_repr_data 164-182 | read | boxes and slots read and written through another width (past them for a wider one): what area D refuses of a compose | a crafted file, or one written by a build before the interlude's fixes, that repossesses a native type with another width | yes: the Zig deserializers do the same; the comparison cannot be made inside the REPR's function |
 | OB41 | CStruct, CPPStruct and CUnion give an integer member of 1, 2 or 4 bits no room (`bits / 8` is 0) while P6int reads and writes one byte there; `nativecallsizeof` answers 0 for such a type | 6model/reprs/CStruct.c:compose 353, 355; CPPStruct.c:compose 344, 346; CUnion.c:compose 267-268; core/nativecall.c:MVM_nativecall_sizeof 874 (CArray refuses those widths: CArray.c 34-41) | read 2026-12-07; the P6opaque form of it is OB28, fixed | wrong result (the member shares its byte with the next one); memory unsafety (for the last member the byte after the struct's block) | nqp (`nqp::composetype` of a P6int with `bits` 1, 2 or 4 as a member type); Rakudo has no such native type | not in a port: shared C (the Zig P6int keeps the one-byte store) |
 | OB42 | MVMSpeshCandidate has a `describe_refs` function that its table does not name: the slot is NULL, the function is dead, and a heap snapshot takes a candidate's references from `gc_mark`, without the descriptions the function would give | 6model/reprs/MVMSpeshCandidate.c 25-37 (the function), 171 (`NULL /* describe_refs */`) | read | missing information in a heap snapshot (references of kind unknown); an unused static function | every heap snapshot of a process with specialised code | not in a port: shared C |
@@ -99,6 +99,69 @@ its C. Item 40 was added on 2026-12-07 by Step 0 of that interlude's Task 3, whi
 sharpened window 3 of item 37 and item 39's pointer to it. Item 45 was added on 2026-12-07 by that Task 4
 (traces/llm/bench/pb-vmarray.md), which also closed OB11 and the VMArray row of OB39 in the port and in its
 C, and added the tip's run to item 44.
+Task 5 of that interlude (2026-12-07) added no item; it added the table of states below, the commits to the
+summary rows of items 11, 28, 30, 36 and 39, and a second note to item 37 (the array's two windows).
+
+### State of every entry at the end of the ported-bugs interlude (2026-12-07)
+
+Added by Task 5 of the ported-bugs interlude (`pb-evidence.md`). The table above describes each defect as
+it was found, and its last column was not rewritten when an entry was fixed; this table is the state now.
+"Fixed in the port" means in the port's tree, in the C and (where the code is ported) in the Zig alike; no
+entry of this file is fixed upstream by that. The commits of the entries fixed before 2026-12-06 are in
+each entry's status line (several are hashes from before the rebase of 2026-12-02; the map is
+`traces/llm/hash-map-2026-12-02-rebase.tsv`). "Open" means for the next campaign ("the other known bugs", the
+owner's order of work of 2026-12-06), unless the row says otherwise.
+
+| id | state | by |
+|---|---|---|
+| OB1 | fixed in the port (C; the Zig never had it) | ob-fixes, 2026-11-24 |
+| OB2 | fixed in the port | ob-fixes, 2026-11-24 |
+| OB3 | fixed in the port (shared C) | ob-fixes, 2026-11-24 |
+| OB4 | fixed in the port (area Z: growth zeroes what it exposes) | ob-fixes, 2026-11-24 |
+| OB5 | fixed in the port (shared C), by reading only; the rest is OB24 | ob-fixes, 2026-11-24 |
+| OB6 | gone: no array of a kind without storage can exist | ob-fixes area K, 2026-11-24 |
+| OB7 | fixed in the port | ob-fixes, 2026-11-24 |
+| OB8 | fixed in the port | ob-fixes, 2026-11-24 |
+| OB9 | fixed in the port (shared C) | ob-fixes, 2026-11-24 |
+| OB10 | fixed in the port (shared C), by reading only | ob-fixes, 2026-11-24 |
+| OB11 | **fixed in the port** | ported-bugs interlude, area G, 2026-12-07: `d437a4618` (C), `ad11f6d74` (Zig), on the byte set by `74d00ce0b` (C), `012df1b62` (Zig); not airtight between threads (OB37) |
+| OB12 | fixed in the port | ob-fixes, 2026-11-24 |
+| OB13 | open; upstream's (reproduced on upstream C without Zig, 2026-12-06); counted in the full-cleanup gate against the control, not chased | - |
+| OB14 | fixed in the port (branch `zig-safe-build`, merged into `zig-hash-engine` 2026-12-04) | stage B, 2026-12-04 |
+| OB15a | explained: the known clang and dyncall failure, not a defect of the port's code; it is the one failing file of Rakudo's `make test` on every prefix | 2026-12-04 |
+| OB15b | open (the Perl build path of the port's change was never exercised) | - |
+| OB15c | open (no AddressSanitizer build of the port) | - |
+| OB15d | gone with area K | ob-fixes, 2026-11-24 |
+| OB16 | fixed in the port (the message) | ob-fixes, 2026-11-24 |
+| OB17 | gone with area K | ob-fixes, 2026-11-24 |
+| OB18 | first half fixed in the port, second half gone with area K; the limit itself is as its status line says | ob-fixes, 2026-11-24 |
+| OB19 | fixed in the port for pop and shift | ob-fixes, 2026-11-24 |
+| OB20 | gone with area K | ob-fixes, 2026-11-24 |
+| OB21 | fixed in the port | ob-fixes, 2026-11-24 |
+| OB22 | open | - |
+| OB23 | open (the read_buf/write_buf pair is fixed under OB3) | - |
+| OB24 | open | - |
+| OB25 | open | - |
+| OB26 | fixed in the port (branch `zig-safe-build`) | stage B, 2026-12-04 |
+| OB27 | open (Debug only; not investigated) | - |
+| OB28 | **fixed in the port** (shared C: P6opaque.c) | ported-bugs interlude, area E, 2026-12-07: `bacb2bd5e` (one function, no change), `3431d45ce` (the fix); the same division in the native-call REPRs is OB41 |
+| OB29 | open | - |
+| OB30 | **fixed in the port** | ported-bugs interlude, area A, 2026-12-07: `06da51ea0` (C), `0f59bb09c` (Zig) |
+| OB31 | open | - |
+| OB32 | open | - |
+| OB33 | open | - |
+| OB34 | open | - |
+| OB35 | open | - |
+| OB36 | **fixed in the port** | ported-bugs interlude, area C in area A's commits, 2026-12-07: `06da51ea0` (C), `0f59bb09c` (Zig) |
+| OB37 | **kept as a known limit by the owner's ruling of 2026-12-06** (spec of the interlude, amendment 5): the refusals of areas D and G are not airtight between threads; recorded with its windows, not closed | - |
+| OB38 | open (shared C: `serialization.c`) | found by the interlude, 2026-12-07 |
+| OB39 | VMArray's row **fixed in the port**; CStruct, CPPStruct, CUnion, CArray and MultiDimArray open (shared C) | ported-bugs interlude, Task 4, 2026-12-07: `de0fa8faa` (C), `784eddebf` (Zig) |
+| OB40 | open (shared C: the comparison belongs in `serialization.c`) | found by the interlude, 2026-12-07 |
+| OB41 | open (shared C: CStruct, CPPStruct, CUnion, `nativecallsizeof`; with D12 of `p6-differences.md`) | found by the interlude, 2026-12-07 |
+| OB42 | open (shared C) | found by the interlude, 2026-12-07 |
+| OB43 | open (shared C) | found by the interlude, 2026-12-07 |
+| OB44 | open (shared C: P6opaque; a segfault from nqp and from Rakudo, unchanged at the interlude's tip: `pb-evidence.md`) | found by the interlude, 2026-12-07 |
+| OB45 | open (shared C: OB40 for the array) | found by the interlude, 2026-12-07 |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -794,6 +857,12 @@ told apart; nothing here says the port's rate is higher or lower. `prt-record.md
 2,100 runs over nine cells; that count stands, and it could not exclude a rate of 1 in 2,000. Not done:
 finding which of the two ways out of the wait in `MVM_gc_global_destruction` the failing runs take
 (stage-c-2026-12-04.md, "Where it points"), and any change to the PR's description.
+
+**Count of 2026-12-07** [record: pb-evidence.md section 10]: at the tip of the ported-bugs interlude
+(`2b8dab957`), `blocked.nqp --stress`: the default build 1 in 200 (run 93 of the first hundred), the build
+with the C REPRs 0 in 200; over the three programs 1 in 600 and 0 in 600. The core has this entry's
+signature, with the main thread in `MVM_jit_code_destroy` (`munmap`) under `MVM_gc_global_destruction` and
+the other thread at an address in no module, called from `MVM_interp_run`. Counted, not chased.
 
 **Location.** Unknown. Crash during `--full-cleanup` global destruction, in a background thread.
 
@@ -1807,6 +1876,25 @@ window 2 (the specialiser emits `sp_fastcreate` for the type, in the REPR's `spe
 slurpy array, while a compose runs). The array has no `composed` byte, so window 3 has no twin of that
 form: its marker is `elem_type`, stored after the kind, and two first composes racing on one array type
 both pass rule 2 and store in turn. By reading; not run.
+
+Note 2026-12-07, later (Task 5 Step 0, from Task 4's review): for the array the two windows are not of one
+weight, and the note above reads as if they were.
+- *Window 2 lays nothing out wrongly.* A compose that runs between the emission of `sp_fastcreate` and the
+  store of the byte (in VMArray.c's `spesh` and in `args.c` the store comes after the instruction is
+  written; in P6int's and P6num's box rewrite it comes before) is accepted, and nothing follows from it:
+  the instruction carries the size of the object (`sizeof(MVMArray)`, the same for every kind) and the
+  STable, and nothing about the element kind. An array it allocates has no slots yet, and every later
+  operation on it reads the slot type and the element size from the REPR data at that moment, so the arrays
+  the specialised code makes are arrays of the composed kind. That is unlike P6int's `sp_fastbox_i`, which
+  has the 64-bit width and the value's offset built in. What is lost in the window is only the refusal's
+  promise "a type with a fast allocation emitted is not composed to another kind", for a type that still
+  has no array.
+- *Window 1 is the memory-safety window.* A first `allocate` on another thread between the compose's read
+  of the byte and its stores gives an object array whose slots, once filled, are read and marked by the new
+  kind: pointers read as integers or nums, or, composed to `str`, objects read as strings, and the
+  collector no longer marks the slots of a kind that is not object or string. That is OB11's damage, by
+  the race instead of by the order of the calls.
+By reading (`VMArray.c` `spesh` 1722-1741, `args.c` 1127-1137, `interp.c`'s `sp_fastcreate`); not run.
 
 **Location** [at MoarVM `57d6ee2d9`]: `MVM_6model_note_type_used` (6model.h) is `if (!st->type_has_been_used)
 st->type_has_been_used = 1;`, a plain byte. It is called by `allocate` of P6int.c and P6num.c (any thread that

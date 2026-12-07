@@ -1,0 +1,9 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-c4/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-c4/lib MVM_SPESH_DISABLE=1 /tmp/claude-1000/tune-zig-prefix/bin/nqp-m /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-D-fast-emission.nqp nospesh (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+1. nospesh: box_i into a never-composed P6int type in a branch never taken, the type then composed to 8 bits: composed; prim=1 bits=8 unsigned=0 [fixed: composed; prim=1 bits=8 unsigned=0] as fixed
+2. nospesh: box_u into a never-composed P6int type in a branch never taken, the type then composed unsigned: composed; prim=10 bits=64 unsigned=1 [fixed: composed; prim=10 bits=64 unsigned=1] as fixed
+3. nospesh: box_n into a never-composed P6num type in a branch never taken, the type then composed to 32 bits: composed; prim=2 bits=32 unsigned=0 [fixed: composed; prim=2 bits=32 unsigned=0] as fixed
+verdict: fixed (3 checks)
+----
+exit: 0

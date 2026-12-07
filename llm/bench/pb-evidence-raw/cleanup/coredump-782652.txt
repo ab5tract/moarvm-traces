@@ -1,0 +1,30 @@
+           PID: 782652 (moar)
+           TID: 782654 (moar)
+        Signal: 11 (SEGV)
+     Timestamp: Mon 2026-12-07 04:58:56 CET (38s ago)
+  Command Line: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-zs/bin/moar --full-cleanup --libpath=/tmp/claude-1000/tune-zig-prefix/share/nqp/lib /tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/task5/cleanup/tmp/cleanup.4vvoOL/blocked.nqp
+    Executable: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-zs/bin/moar
+  Size on Disk: 1.7M
+       Message: Process 782652 (moar) of user 1000 dumped core.
+                
+                Module libmoar.so without build-id.
+                Module moar without build-id.
+                Stack trace of thread 782654:
+                #0  0x00007f2836643093 n/a (n/a + 0x0)
+                #1  0x00007f28387fdc90 MVM_interp_run (libmoar.so + 0x7fdc90)
+                #2  0x00007f28388127bc n/a (libmoar.so + 0x8127bc)
+                #3  0x00007f2837c98042 n/a (libc.so.6 + 0x98042)
+                #4  0x00007f2837d2072c n/a (libc.so.6 + 0x12072c)
+                
+                Stack trace of thread 782652:
+                #0  0x00007f2837d1cd6b __munmap (libc.so.6 + 0x11cd6b)
+                #1  0x00007f283897193c MVM_jit_code_destroy (libmoar.so + 0x97193c)
+                #2  0x00007f28388fccf7 n/a (libmoar.so + 0x8fccf7)
+                #3  0x00007f28387a884e n/a (libmoar.so + 0x7a884e)
+                #4  0x00007f28387b3e5d MVM_gc_global_destruction (libmoar.so + 0x7b3e5d)
+                #5  0x00007f2838964fb7 MVM_vm_destroy_instance (libmoar.so + 0x964fb7)
+                #6  0x0000000001002ce2 n/a (moar + 0x2ce2)
+                #7  0x00007f2837c27781 n/a (libc.so.6 + 0x27781)
+                #8  0x00007f2837c278b9 __libc_start_main (libc.so.6 + 0x278b9)
+                #9  0x00000000010028a5 n/a (moar + 0x28a5)
+                ELF object binary architecture: AMD x86-64

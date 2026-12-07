@@ -21,6 +21,40 @@ fixed, in the C and in the Zig alike, what the entries C1, C3, C4, C6, C8, D4, D
 describe, and changed what D3's cases print. Each of those entries has a dated line under its decision with
 the commits; the text above that line is the C as it was until then, and the line numbers in it are of that C.
 
+**State of every entry at the interlude's end (2026-12-07, Task 5).** "The decision for every entry is kept"
+above was the P6 family campaign's and no longer holds: the owner's rule since 2026-12-06 is that no detected
+bug is ported. Each entry has a dated line that says the same as its row here.
+
+| entry | state | by |
+|---|---|---|
+| C1 | fixed | area A: `06da51ea0` (C), `0f59bb09c` (Zig) |
+| C2 | kept | the owner's ruling, 2026-12-06 |
+| C3 | fixed | area A: `06da51ea0`, `0f59bb09c` |
+| C4 | fixed | area B: `d9d291a3b` (C), `3a918559c` (Zig) |
+| C5 | kept | the owner's ruling, 2026-12-06 |
+| C6 | fixed for a width of 0 (the arm is gone); the answer for missing REPR data stays, it is reached through stub STables | area A: `06da51ea0`, `0f59bb09c` |
+| C7 | kept | the owner's ruling, 2026-12-06 |
+| C8 | fixed (no type has a width of 0; the arm is gone) | area A: `06da51ea0`, `0f59bb09c` |
+| C9 | fixed | area F: `344b517a2` (C), `099c3fc96` (Zig) |
+| D1 | the one-byte store is kept; what it did inside a P6opaque object (OB28) is fixed there; the same in CStruct, CPPStruct, CUnion and `nativecallsizeof` is open (OB41, next campaign) | area E: `bacb2bd5e`, `3431d45ce` (C, P6opaque.c; no Zig side) |
+| D2 | kept | the owner's ruling, 2026-12-06 |
+| D3 | the rule stays (a compose without `unsigned` keeps the signedness); a composed type can no longer be changed, so nothing is sticky that a caller can see | areas A and D: `58f1ce770` (C), `57d6ee2d9` (Zig) |
+| D4 | fixed | area A: `06da51ea0`, `0f59bb09c` |
+| D5 | fixed | area D: `43a7c6fa0`, `58f1ce770` (C), `1bbb6e31e`, `57d6ee2d9` (Zig); not airtight between threads (OB37, a known limit by the owner's ruling) |
+| D6 | kept | the owner's ruling, 2026-12-06 |
+| D7 | fixed | areas A and B: `06da51ea0`, `0f59bb09c`, `d9d291a3b`, `3a918559c` |
+| D8 | kept | the owner's ruling, 2026-12-06 |
+| D9 | open, for the next campaign | the owner's ruling "bug, but later", 2026-12-06 (`interp.c`) |
+| D10 | kept | the owner's ruling, 2026-12-06 |
+| D11 | fixed | area A: `06da51ea0`, `0f59bb09c` |
+| D12 | open, for the next campaign | the owner's ruling "bug, but later", 2026-12-06 (`nativecall.c`) |
+| D13 | fixed | area A: `06da51ea0`, `0f59bb09c` |
+| D14 | fixed | area A: `06da51ea0`, `0f59bb09c` |
+| D15 | fixed (OB30) | area A: `06da51ea0`, `0f59bb09c` |
+
+The evidence that the fixed entries print the fixed behaviour on the C build and on the Zig build alike, and
+that nothing else changed, is indexed in `pb-evidence.md`.
+
 How to read an entry: the file and line of the C; what happens; the case of the differential programs that
 shows it, with the line it prints on the control (`p6int.out` for `p6int-diff.nqp`, and so on); "run" when
 the case was run, "read" when the behaviour is only read in the C and no program shows it.
@@ -65,6 +99,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   bits=32 unsigned=0`). Without the `integer` key nothing changes (`compose.nointeger.empty.after8u.spec:
   prim=10 bits=8 unsigned=1`).
 - Decision: kept.
+- 2026-12-06, kept by the owner's ruling ("Keep": `traces/llm/egm/p6opaque-port/concepts_brief.md`, "Author's
+  decisions after the review (2026-12-06)"; spec `2026-12-06-ported-bugs-interlude-design.md`, "Kept, by the
+  owner's ruling"). Not changed by the ported-bugs interlude; the C and the Zig do this alike at its tip.
 
 ### C3. `is_unsigned` is 16 bits in the REPR data and 8 in the storage spec: confirmed
 
@@ -100,6 +137,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
 - Run. `compose.ctype.m3.compose: DIED MVMP6num: Unsupported num size (128bit)`; the type is left at 128 bits
   with the old spec (`compose.ctype.m3.spec: prim=2 bits=64 unsigned=0`, a new type) and stores 64 bits.
 - Decision: kept (the number is the platform's; the port takes it from the C compiler's `long double`).
+- 2026-12-06, kept by the owner's ruling ("Keep": `traces/llm/egm/p6opaque-port/concepts_brief.md`, "Author's
+  decisions after the review (2026-12-06)"; spec `2026-12-06-ported-bugs-interlude-design.md`, "Kept, by the
+  owner's ruling"). Not changed by the ported-bugs interlude; the C and the Zig do this alike at its tip.
 
 ### C6. `get_storage_spec` returns a static default when the REPR data is NULL or `bits` is 0: confirmed for `bits` 0; NULL is read only
 
@@ -126,6 +166,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   the NULL.
 - P6str.c 68-70 does not call its getter: it reads the body itself.
 - Decision: kept (the port's getter takes a root it may not touch).
+- 2026-12-06, kept by the owner's ruling ("Keep": `traces/llm/egm/p6opaque-port/concepts_brief.md`, "Author's
+  decisions after the review (2026-12-06)"; spec `2026-12-06-ported-bugs-interlude-design.md`, "Kept, by the
+  owner's ruling"). Not changed by the ported-bugs interlude; the C and the Zig do this alike at its tip.
 
 ### C8. P6num's unbox rewrite also fires for `bits` 0, P6int's does not: confirmed
 
@@ -184,6 +227,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   `serialize` writes through the signed getter (P6int.c 206), so an unsigned 8-bit 255 is written as -1 and
   read back through `MVMP6int_set_int` to the same byte (`int.u8.roundtrip`).
 - Decision: kept.
+- 2026-12-06, kept by the owner's ruling ("Keep": `traces/llm/egm/p6opaque-port/concepts_brief.md`, "Author's
+  decisions after the review (2026-12-06)"; spec `2026-12-06-ported-bugs-interlude-design.md`, "Kept, by the
+  owner's ruling"). Not changed by the ported-bugs interlude; the C and the Zig do this alike at its tip.
 
 ### D3. `unsigned` is sticky: a compose without the key keeps the old value
 
@@ -250,6 +296,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   `m2`, `m3` (C5). In the Raku half `type.long.spec`, `type.bool.spec` and the others, with their
   `nativesizeof`.
 - Decision: kept (sizes from the C compiler's types).
+- 2026-12-06, kept by the owner's ruling ("Keep": `traces/llm/egm/p6opaque-port/concepts_brief.md`, "Author's
+  decisions after the review (2026-12-06)"; spec `2026-12-06-ported-bugs-interlude-design.md`, "Kept, by the
+  owner's ruling"). Not changed by the ported-bugs interlude; the C and the Zig do this alike at its tip.
 
 ### D7. The deserializers and compose disagree about what is legal
 
@@ -285,6 +334,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   `n32` or `failed16`. `p6str`: `box_s into a` every type but `finalized`.
 - An unbox of a 1, 2 or 4-bit box is therefore always the function call, and reads one byte (D1).
 - Decision: kept. P6int's box rewrite and its four unbox rewrites differ only in the instruction chosen.
+- 2026-12-06, kept by the owner's ruling ("Keep": `traces/llm/egm/p6opaque-port/concepts_brief.md`, "Author's
+  decisions after the review (2026-12-06)"; spec `2026-12-06-ported-bugs-interlude-design.md`, "Kept, by the
+  owner's ruling"). Not changed by the ported-bugs interlude; the C and the Zig do this alike at its tip.
 
 ### D9. The int cache is P6int's box rewrite's business, and only `box_i` in the interpreter uses it
 
@@ -308,6 +360,10 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   settings) and leave the `box_u` pairs' identity out of what they print, for this reason; the type of
   every box is counted (`types=720000`).
 - Decision: kept.
+- 2026-12-06, ruled "bug, but later" by the owner (`traces/llm/egm/p6opaque-port/concepts_brief.md`, "Author's decisions
+  after the review (2026-12-06)"): it is in `interp.c`'s
+  `box_u`, outside the REPR files. **Open, for the next campaign** ("the other known bugs"). Not changed by the
+  ported-bugs interlude (its spec, "Non-goals").
 
 ### D10. What the three do with a null and with the collector
 
@@ -345,6 +401,9 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
   object: `gc.barrier.clones`, `gc.clones.of.old.boxes` run it without needing the barrier); a second
   thread; a collection in the middle of one of the three functions (none of them allocates).
 - Decision: kept.
+- 2026-12-06, kept by the owner's ruling ("Keep": `traces/llm/egm/p6opaque-port/concepts_brief.md`, "Author's
+  decisions after the review (2026-12-06)"; spec `2026-12-06-ported-bugs-interlude-design.md`, "Kept, by the
+  owner's ruling"). Not changed by the ported-bugs interlude; the C and the Zig do this alike at its tip.
 
 ### D11. The two messages of the width check differ in the C format's argument
 
@@ -388,6 +447,11 @@ of shared C that the programs ran into or that reading for them found (OB28 to O
 - These fix the layout of `MVMP6intREPRData` and `MVMP6numREPRData` (spec 5.5's comptime asserts) and the
   three exported functions.
 - Decision: kept.
+- 2026-12-06, ruled "bug, but later" by the owner (`traces/llm/egm/p6opaque-port/concepts_brief.md`, "Author's decisions
+  after the review (2026-12-06)"): `nativesizeof` in
+  `nativecall.c` (the `bits / 8` of line 874), with OB31, OB32 and OB34. **Open, for the next campaign.** Not
+  changed by the ported-bugs interlude (its spec, "Non-goals"); the same division in CStruct, CPPStruct and
+  CUnion is OB41.
 
 ### D13. A compose without the key, after a failed one, makes the spec from the rejected width
 
@@ -469,6 +533,13 @@ files (`grep -rn` for the five names over `src/`). debugserver.c 2756 reads a `M
 
 None is in the three files. Each is in `traces/llm/bench/cfix-open-bugs.md` with a reproduction under
 `traces/llm/bench/ob-repro/`, and each is kept out of the compared output.
+
+State 2026-12-07 (ported-bugs interlude, Task 5): **OB28 is fixed** (area E, `3431d45ce`: the cases
+`opaque.subbyte.*` now print each attribute's own value, and the differential has classes that end in a
+narrow attribute) and **OB30 is fixed** (area A, `06da51ea0` / `0f59bb09c`: the spec's width and the REPR
+data's cannot differ any more). **OB29, OB31, OB32, OB33 and OB34 are open**, for the next campaign with D9
+and D12; the differential still keeps them out of its output as described below. The bullets are the state
+of 2026-12-05 and are not rewritten.
 
 - **OB28.** P6opaque gives an attribute of 1, 2 or 4 bits no room (`cur_alloc_addr += bits / 8`,
   P6opaque.c 1021) and P6int writes one byte for it (D1). The byte is shared with the next attribute

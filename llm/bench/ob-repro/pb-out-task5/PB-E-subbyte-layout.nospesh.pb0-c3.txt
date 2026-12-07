@@ -1,0 +1,10 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c3/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c3/lib MVM_SPESH_DISABLE=1 /tmp/claude-1000/tune-zig-prefix/bin/nqp-m /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-E-subbyte-layout.nqp (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+1. a 4-bit attribute before an 8-bit one: byte bound to 85, then nibble to 7: byte reads 7 [fixed: byte reads 85] BUG
+2. attributes of 1, 2, 4 and 8 bits: byte bound to 85, then nibble 7, pair 3, bit 1: bit=1 pair=1 nibble=1 byte=1 [fixed: bit=1 pair=3 nibble=7 byte=85] BUG
+3. a class with one 4-bit attribute: the next object is in a serialization context before the bind, after it, after binding 0: 0 1 0 [fixed: 0 0 0] BUG
+4. the class of check 2 after a round trip through a serialized context: bit=1 pair=1 nibble=1 byte=1 [fixed: bit=1 pair=3 nibble=7 byte=85] BUG
+verdict: BUG in 4 of 4 checks
+----
+exit: 0

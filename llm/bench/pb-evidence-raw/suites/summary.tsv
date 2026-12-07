@@ -1,0 +1,5 @@
+nqp	pb1-c4	exit 0	17s	load 1.79	2026-12-07 04:26:03	Files=150, Tests=13746, 17 wallclock secs ( 0.39 usr  0.14 sys + 13.63 cusr  1.46 csys = 15.62 CPU)	Result: PASS
+nqp	pb1-zz	exit 0	17s	load 1.69	2026-12-07 04:26:20	Files=150, Tests=13746, 17 wallclock secs ( 0.36 usr  0.17 sys + 13.87 cusr  1.47 csys = 15.87 CPU)	Result: PASS
+nqp	pb1-sf	exit 0	17s	load 1.59	2026-12-07 04:26:37	Files=150, Tests=13746, 17 wallclock secs ( 0.42 usr  0.11 sys + 13.79 cusr  1.50 csys = 15.82 CPU)	Result: PASS
+rakudo	pb1-c4	exit 2	161s	load 1.40	2026-12-07 04:29:18	Files=600, Tests=11182, 161 wallclock secs ( 3.42 usr  1.04 sys + 816.76 cusr 423.87 csys = 1245.09 CPU)	Result: FAIL
+rakudo	pb1-zz	exit 2	162s	load 1.27	2026-12-07 04:34:00	Files=600, Tests=11182, 162 wallclock secs ( 3.43 usr  1.12 sys + 822.36 cusr 432.70 csys = 1259.61 CPU)	Result: FAIL

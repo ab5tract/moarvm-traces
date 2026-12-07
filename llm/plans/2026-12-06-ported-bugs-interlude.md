@@ -119,4 +119,32 @@
 
 ## Outcome
 
-(Filled in at Task 5 Step 8.)
+(Filled in at Task 5 Step 8, 2026-12-07, before the final review of Task 6. Six prefixes `pb1-*` built at
+MoarVM `2b8dab957`, the tip of `zig-ported-bugs` for code; start builds `pb0-*` at the branch's start.
+Control is the build with the C REPRs (`-c4`, and `-c3` with only the box REPRs in C), head the default
+build (`-zz`). Roast `9d4a9873ce59181809ab05b9b60995bbcb9d1430` (origin/master when fetched on 2026-12-07;
+it had moved by one commit since the base, so both sides of the spectest were run again). The index of
+every gate, with its raw files and the task's departures, is `traces/llm/bench/pb-evidence.md`; the section
+numbers below are its sections. **No gate misses.** One full-cleanup run crashed, on the head, with OB13's
+signature: counted, as the acceptance line has it.)
+
+| # | goal or acceptance line | result | the numbers | record |
+|---|---|---|---|---|
+| G1 | Every entry ruled a bug is fixed in C and in Zig | **PASS** | areas A, B, C, D, E, F, G fixed in ten C commits; the eight in P6int, P6num, P6str and VMArray each have a Zig twin, the two in P6opaque (area E) are in C alone, which both builds share; area H dropped by the owner's ruling (amendment 3); every reproduction says "fixed" on the C builds and on the Zig build | `pb-p6.md`, `pb-layout.md`, `pb-vmarray.md`; section 4 |
+| G2 | The two builds still agree | **PASS** | `diff.sh --programs=all` exit 0, both settings, for both pairs | section 2 |
+| G3 | Each fix shown by itself; the start and the end differ in exactly the lists' lines | **PASS** | 376 listed lines, 376 changed, 0 findings; new cases 0 problems; 25 reproduction rows a build | sections 3, 4 |
+| G4 | Each C fix one commit per root cause, fit for an upstream PR | **PASS** (by reading, and a textual apply check on upstream's tree; nothing was built against upstream) | ten C commits in five proposed PRs; two of the five depend on another (the refusals on the width checks; the array's on the STable byte and on #2081) | `pb-upstream-candidates.md`, `pb-evidence-raw/upstream/` |
+| G5 | The register and the two difference records say, per entry: fixed, kept by ruling, or open for the next campaign | **PASS** | OB1 to OB45 one row each; C1 to C9 and D1 to D15; the three rows of the array's record | `cfix-open-bugs.md` ("State of every entry..."), `p6-differences.md`, `va-kind-differences.md` |
+| A1 | `diff.sh --programs=all`, C REPRs against default, and `-Dzig-reprs=VMArray` against default: exit 0, both settings | **PASS** | exit 0 after 444 s and 446 s; "identical", cross-read and census included; no line undefined in C | section 2 |
+| A2 | Start's default build against the tip's: exactly the expected-differences lists | **PASS** | p6int 256, p6num 77, p6-serial 29, p6-serial-read 14 lines changed, all listed and to the listed text; 0 removed; added lines all named | section 3 |
+| A3 | Every reproduction: the bug at the start, fixed at the tip | **PASS** | PB-A to PB-G with both PB-D and both PB-G, PB-E-object-sizes, OB28, OB30: the bug on `pb0-c4`, `pb0-c3`, `pb0-zz`, fixed on `pb1-c4`, `pb1-c3`, `pb1-zz`; PB-H (dropped area) fixed on all six; OB44 (open) rows as at the start | sections 4, 5 |
+| A4 | Unit tests in the three selections and in the safety-checked build; exports equal | **PASS** | 308 of 320 passed, 12 skipped, four times; repr-test 130 of 130; no panic; 3037 exports in each build, the list unchanged against the start (nothing a fix adds is exported) | sections 6, 1 |
+| A5 | nqp's suite and Rakudo's `make test`: names and verdicts as at the start | **PASS** | nqp 150 files, 13,746 tests, PASS under `pb1-c4`, `pb1-zz`, `pb1-sf`; Rakudo 600 files, the base's one failing file (OB15a) under `pb1-c4`, `pb1-zz`; five lists `cmp` equal to the base's | section 7 |
+| A6 | Spectest, latest roast, one run a side: the same files and verdicts | **PASS** | 1,365 files, the two verdict lists byte-identical; both sides fail `S03-sequence/misc.t`, whose new test (the one roast commit since the base) needs a newer Rakudo; wall 1.009, RSS 0.995 | section 9 |
+| A7 | Full cleanup as in the P6 family; OB13's signature counted against the control | **PASS** | plain 60 of 60 a side; `--stress` control 300 of 300, head 299 of 300: `blocked.nqp` run 93, OB13's signature (both thread traces in the record); a second round 300 and 300; no other crash | section 10 |
+| A8 | Instruction counts per kind, start against tip, recorded; no bar | **recorded** | `box_i`, `box_u`, `box_n` +0.26 % to +0.36 % in both settings: one instruction per call of the box REPRs' new `allocate`; the other 27 kinds within 0.01 % | section 11 |
+| - | The stop rule of areas D and G: no caller is refused | **PASS** | no refusal text in the full logs of the nqp build, the Rakudo build, the suites and the spectest | section 8 |
+| - | Step 0, the minors of Task 4's review | done | comments commit `2b8dab957`, output unchanged (70 files `cmp` equal); three record notes; the builds' logs kept in full | section 12 |
+
+Not run: nothing the plan asks for. Not done here: Task 6 (the whole-branch review); any push, merge or
+upstream PR.

@@ -1,0 +1,29 @@
+2026-12-07 04:03:29 exports start; raku: 0 moar: 0; load 0.58 1.03 1.04
+2026-12-07 04:03:30 exports end exit 0
+2026-12-07 04:03:30 diff-c4 start; raku: 0 moar: 0; load 0.58 1.03 1.04
+2026-12-07 04:10:54 diff-c4 end exit 0
+2026-12-07 04:10:54 diff-c3 start; raku: 0 moar: 0; load 1.11 1.13 1.09
+2026-12-07 04:18:20 diff-c3 end exit 0
+2026-12-07 04:18:20 compare start; raku: 0 moar: 0; load 1.46 1.33 1.18
+2026-12-07 04:18:21 compare end exit 0
+2026-12-07 04:18:21 repro start; raku: 0 moar: 0; load 1.42 1.33 1.18
+2026-12-07 04:19:01 repro end exit 0
+2026-12-07 04:19:01 ob44 start; raku: 0 moar: 0; load 1.69 1.41 1.22
+2026-12-07 04:19:24 ob44 end exit 0
+2026-12-07 04:19:24 unit start; raku: 0 moar: 0; load 1.75 1.45 1.23
+2026-12-07 04:25:46 unit end exit 0
+2026-12-07 04:25:46 suites start; raku: 0 moar: 0; load 1.79 1.45 1.29
+2026-12-07 04:34:00 suites end exit 0
+2026-12-07 04:36:00 builds-under start; raku: 0 moar: 0; load 1.24 3.79 2.91
+2026-12-07 04:40:04 builds-under end exit 0
+2026-12-07 04:40:04 refusals start; raku: 0 moar: 0; load 1.13 2.30 2.49
+2026-12-07 04:40:04 refusals end exit 0
+2026-12-07 04:40:04 all stages exited 0
+2026-12-07 04:56:01 refusals start; raku: 0 moar: 0; load 1.55 13.34 12.41
+2026-12-07 04:56:01 refusals end exit 0
+2026-12-07 04:56:01 cleanup start; raku: 0 moar: 0; load 1.55 13.34 12.41
+2026-12-07 04:59:29 cleanup end exit 1
+2026-12-07 04:59:29 stages that exited non-zero: cleanup
+2026-12-07 05:02:52 instructions start; raku: 0 moar: 0; load 1.38 4.19 8.32
+2026-12-07 05:14:57 instructions end exit 0
+2026-12-07 05:14:57 all stages exited 0

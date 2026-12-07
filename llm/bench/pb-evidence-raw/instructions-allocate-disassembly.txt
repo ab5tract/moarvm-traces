@@ -1,0 +1,28 @@
+Where the one added instruction per call of the box REPRs' allocate comes from: objdump -d --no-show-raw-insn of the two stripped libraries the counts were taken on.
+
+pb0-zz (start): the allocate slot of P6int and P6num is the exported MVM_gc_allocate_object (00000000007a4fa0 T MVM_gc_allocate_object):
+  7a4fa0:	jmp    7a5650 <MVMP6str_get_str@@Base+0x5f0>
+  7a4fa5:	int3
+  the byte's offset 0xa2 with a store of 1: 0 sites; cmpb $0x0,0xa2(%rsi): 0 sites
+
+pb1-zz (tip): MVM_gc_allocate_object (00000000007a50b0 T MVM_gc_allocate_object) is still
+  7a50b0:	jmp    7a5770 <MVMP6str_get_str@@Base+0x600>
+  7a50b5:	int3
+and the one function that tests the byte and goes on to the same target (6model.reprs.p6.shared.allocate, the slot of P6int and P6num):
+  7ac040:	cmpb   $0x0,0xa2(%rsi)
+  7ac047:	jne    7a5770 <MVMP6str_get_str@@Base+0x600>
+  7ac04d:	movb   $0x1,0xa2(%rsi)
+  7ac054:	jmp    7a5770 <MVMP6str_get_str@@Base+0x600>
+  7ac059:	int3
+  cmpb $0x0,0xa2(%rsi): 2 sites (the other is inside a spesh function, at 7d696e: emission time, not per box); stores of 1 to the byte: 13 sites
+
+So a call through the slot runs cmpb, jne (2 instructions) before gc.allocation.allocateObject where it ran jmp (1): +1 per call once the byte is set.
+
+The names are from a scratch build of the same commit with -Dstrip=false (its code is not byte-identical to pb1-zz's: .text 2,626,853 against 2,361,669 bytes), where the same shapes carry their names:
+00000000007b22d0 <6model.reprs.p6.shared.allocate>:
+  7b22d0:	cmpb   $0x0,0xa2(%rsi)
+  7b22d7:	jne    7aba00 <gc.allocation.allocateObject>
+  7b22dd:	movb   $0x1,0xa2(%rsi)
+  7b22e4:	jmp    7aba00 <gc.allocation.allocateObject>
+00000000007ab340 <MVM_gc_allocate_object>:
+  7ab340:	jmp    7aba00 <gc.allocation.allocateObject>

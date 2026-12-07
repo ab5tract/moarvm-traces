@@ -1,0 +1,28 @@
+base: origin/main fcbdd7ab7
+on origin/main: 06da51ea0: applies (5 hunks in 2 files)
+on origin/main: d9d291a3b: applies (3 hunks in 1 files)
+on origin/main: 43a7c6fa0: applies (17 hunks in 6 files)
+on origin/main: 58f1ce770: applies (5 hunks in 2 files)
+on origin/main: 344b517a2: applies (2 hunks in 1 files)
+on origin/main: bacb2bd5e: applies (4 hunks in 1 files)
+on origin/main: 3431d45ce: applies (2 hunks in 1 files)
+-- the array's commits directly after those (without #2081):
+without #2081: 74d00ce0b: applies (5 hunks in 2 files)
+without #2081: d437a4618: DOES NOT APPLY: error: patch failed: src/6model/reprs/VMArray.c:1537 error: src/6model/reprs/VMArray.c: patch does not apply 
+without #2081: de0fa8faa: DOES NOT APPLY: error: patch failed: src/6model/reprs/VMArray.c:1550 error: src/6model/reprs/VMArray.c: patch does not apply 
+-- with #2081's change first (the port's 6745ffde3 and 607f68f2d, VMArray.c):
+after #2081: 6745ffde3: applies (1 hunks in 1 files)
+after #2081: 607f68f2d: applies (1 hunks in 1 files)
+after #2081: 74d00ce0b: applies (5 hunks in 2 files)
+after #2081: d437a4618: applies (1 hunks in 1 files)
+after #2081: de0fa8faa: applies (2 hunks in 1 files)
+after #2081: 2b8dab957: applies (1 hunks in 1 files)
+-- each independent group alone on origin/main:
+alone: 344b517a2: applies (2 hunks in 1 files)
+alone: bacb2bd5e: applies (4 hunks in 1 files)
+alone: 3431d45ce: applies (2 hunks in 1 files)
+alone: 06da51ea0: applies (5 hunks in 2 files)
+alone: d9d291a3b: applies (3 hunks in 1 files)
+-- the refusal of P6int and P6num without the width fix (43a7c6fa0, 58f1ce770 on origin/main):
+without 06da51ea0: 43a7c6fa0: DOES NOT APPLY: error: patch failed: src/6model/reprs/P6int.c:210 error: src/6model/reprs/P6int.c: patch does not apply error: patch failed: src/6model/reprs/P6num.c:148 
+without 06da51ea0: 58f1ce770: DOES NOT APPLY: error: patch failed: src/6model/reprs/P6int.c:143 error: src/6model/reprs/P6int.c: patch does not apply error: patch failed: src/6model/reprs/P6num.c:104 

@@ -1,0 +1,10 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-c4/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-c4/lib  /tmp/claude-1000/tune-zig-prefix/bin/nqp-m /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/OB30-attribute-width-spec-against-repr-data.nqp (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+spec of the 32-bit type after the failed compose: bits=32; of the 64-bit type: bits=64
+spec 32, REPR data 3: bind and read 0x12345678:         first call 305419896, after 200000 calls 305419896
+spec 64, REPR data 3: bind and read 0x0123456789ABCDEF: first call 81985529216486895, after 200000 calls 81985529216486895
+the attributes around them: before=0 between=0 after=0
+same
+----
+exit: 0

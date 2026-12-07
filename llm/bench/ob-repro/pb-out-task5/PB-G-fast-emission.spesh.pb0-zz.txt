@@ -1,0 +1,9 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-zz/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-zz/lib MVM_SPESH_BLOCKING=1 /tmp/claude-1000/tune-zig-prefix/bin/nqp-m /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-G-fast-emission.nqp spesh (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+1. spesh: create of a never-composed array type in a branch never taken, the type then composed with an 8-bit integer type: composed; a new array takes an integer [fixed: DIED MVMArray: Type fast_created already has instances and cannot be composed with another element kind; a new array takes an object] BUG
+2. spesh: a slurpy routine specialised while its language's slurpy array type is a type no array was made of, that type then composed with an 8-bit integer type: the arrays made are of the first type; composed; a new array takes an integer [fixed: the arrays made are of the first type; DIED MVMArray: Type slurpy_emitted already has instances and cannot be composed with another element kind; a new array takes an object] BUG
+3. spesh: arrays made by a slurpy routine that runs hot, of a never-composed type, the type then composed with an 8-bit integer type: the arrays are of the type; composed; a new array takes an integer; the last array: elems=2 [fixed: the arrays are of the type; DIED MVMArray: Type slurpy_hot already has instances and cannot be composed with another element kind; a new array takes an object; the last array: elems=2] BUG
+verdict: BUG in 3 of 3 checks
+----
+exit: 0

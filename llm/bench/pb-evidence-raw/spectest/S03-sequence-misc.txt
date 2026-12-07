@@ -1,0 +1,29 @@
+t/spec/S03-sequence/misc.t alone, roast 9d4a9873c, rakudo checkout 96e42c25eb; 2026-12-07 04:55:52 load 1.68 13.57 12.48
+== pb0-zz
+    ok 2 - right exception type (X::Sequence::Deduction)
+    ok 3 - .from matches 1,2,6
+ok 29 - non-deducible sequence ending in * throws X::Sequence::Deduction (2)
+ok 30 - code endpoint protects item
+ok 31 - … op does not prematurely cause consumtion of Seqs
+ok 32 - A sequence with a block and an end value does not iterate the whole sequence to recognize it as non-lazy
+The iterator of this Seq is already in use/consumed by another Seq (you
+might solve this by adding .cache on usages of the Seq, or by assigning
+the Seq into an array)
+  in block <unit> at t/spec/S03-sequence/misc.t line 140
+
+# You planned 33 tests, but ran 32
+exit of the pipeline's tail aside; lines above are the file's last 12
+== pb1-zz
+    ok 2 - right exception type (X::Sequence::Deduction)
+    ok 3 - .from matches 1,2,6
+ok 29 - non-deducible sequence ending in * throws X::Sequence::Deduction (2)
+ok 30 - code endpoint protects item
+ok 31 - … op does not prematurely cause consumtion of Seqs
+ok 32 - A sequence with a block and an end value does not iterate the whole sequence to recognize it as non-lazy
+The iterator of this Seq is already in use/consumed by another Seq (you
+might solve this by adding .cache on usages of the Seq, or by assigning
+the Seq into an array)
+  in block <unit> at t/spec/S03-sequence/misc.t line 140
+
+# You planned 33 tests, but ran 32
+exit of the pipeline's tail aside; lines above are the file's last 12

@@ -192,6 +192,24 @@ integer` ("BUG in 1 of 3 checks") and checks 1 and 3 as the fixed build does; wi
 three as the fixed build. So check 2 fails without the line and for no other reason. The file was restored
 from a copy; `git diff --stat -- src` was empty afterwards.
 
+**Check 2 depends on when the specialiser runs** (added 2026-12-07, Task 5 Step 0, from Task 4's review).
+It shows the mark of `args.c` only if the routine is specialised in one window: after the thread has set
+the language's slurpy type to the second type and before it sets the first type back. That holds when (a)
+the thread's 300 calls do not fill its spesh log, so that nothing is specialised while the language still
+has the first type (the log holds `MVM_SPESH_LOG_DEFAULT_ENTRIES`, 16,384 entries; the count of 300 is
+chosen against that and against the specialiser's thresholds, and neither is pinned by the program); (b)
+the filler loop that follows fills the log and sends it before the first type is set back; and (c) the
+thread waits for the specialiser when it sends the log (`MVM_SPESH_BLOCKING=1`, which `PB-run.sh` sets for
+this program). If the routine were specialised earlier, the instruction would be emitted for the first
+type, of which arrays exist, the second type would stay unused, and the check would print `composed; a new
+array takes an integer`: "BUG" on a build that has the line. If it were not specialised in the window at
+all, the same. So a "fixed" of check 2 shows the mark; a "BUG" of check 2 on a build that has the line
+would show first that the window was missed (a change of the log's size, of the thresholds or of the
+specialiser's scheduling), and is not by itself a regression of the fix. The mutation above is what ties
+the check to the line today, on this tree. Checks 1 and 3 do not depend on that timing beyond
+`MVM_SPESH_BLOCKING=1`: check 1 only needs the routine specialised at some time before the compose, and
+check 3 passes by the slot's mark alone.
+
 ## 5. Rows 22c and 31b: fixed before this branch, kept as checks
 
 Both rows of `va-kind-differences.md` describe states the cfix campaign fixed; the owner dropped area H and
@@ -252,6 +270,21 @@ How the tests fail and pass along the commits (`zig build test`, the default sel
 | + the byte (`74d00ce0b`, `012df1b62`) | 128 pass, 2 fail of 130 | the two new tests (a type in use still composes; no element type is marked) |
 | + the refusal (`d437a4618`, `ad11f6d74`) | 128 pass, 2 fail of 130 | the two new tests, on the rows of the element type's mark only |
 | + the mark (`de0fa8faa`, `784eddebf`) | 130 pass of 130 | none |
+
+**Correction 2026-12-07 (Task 5 Step 0, from Task 4's review).** The table says less than "the refusal's
+rows failed before the fix", and the logs do not show that either. In every log kept of a source without
+the mark (`unit-steps/unit-g-before-default.log`, `unit-g-before-none.log`, `unit-g-flag-default.log`,
+`unit-g-refusal-default.log`: the three states before `de0fa8faa`) the test "a first compose of an array
+type in use to another element kind is refused" fails at **row 0** (`row 0, zig`). Row 0 is an unused type
+composed to int8, which is accepted in every state; what its child's output lacks is the element type's
+mark (`element_used=0` where the row expects `element_used=1`). The test stops at its first failing row, so
+its refusal rows (a type with an array composed to int8, to num32, to a string type, to a never-composed
+integer type; a type whose REPR data was read) never ran against a build without the refusal: **no unit-test
+log shows the refusal rows failing.** What stands for "fails before the fix" for the refusal itself is the
+differential's before list (`before/new-cases-before.tsv`, the default build at `33d67f380`:
+`i8.late.refused`, `i8.late.refused.collected`, `i8.late.emitted`, `late.type` and the others of section
+6.4's table print `composed` there) and `PB-G-vmarray-compose.nqp`'s five checks of OB11 on the start
+builds (section 4.1). The unit test's refusal rows are shown passing only (130 of 130 at the tip).
 
 ### 6.2 Unit tests at the tip
 

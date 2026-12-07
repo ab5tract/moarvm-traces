@@ -1,0 +1,73 @@
+prefix	setting	case	exit	output
+pb1-c4	spesh	same-file.usemix	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb1-c4	spesh	same-file.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	spesh	own-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-c4	spesh	sizes.same-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-c4	spesh	sizes.own-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-c4	spesh	sizes.one-process	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-c4	spesh	values.usemixtwo	139	before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+pb1-c4	spesh	values.inproc	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+pb1-c4	spesh	widths.P6int.16.usemix	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb1-c4	spesh	widths.P6int.16.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	spesh	widths.P6int.32.usemix	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb1-c4	spesh	widths.P6int.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	spesh	widths.P6int.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-c4	spesh	widths.P6int.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	spesh	widths.P6num.32.usemix	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb1-c4	spesh	widths.P6num.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	spesh	widths.P6num.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-c4	spesh	widths.P6num.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	nospesh	same-file.usemix	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb1-c4	nospesh	same-file.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	nospesh	own-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-c4	nospesh	sizes.same-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-c4	nospesh	sizes.own-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-c4	nospesh	sizes.one-process	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-c4	nospesh	values.usemixtwo	139	before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+pb1-c4	nospesh	values.inproc	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+pb1-c4	nospesh	widths.P6int.16.usemix	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb1-c4	nospesh	widths.P6int.16.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	nospesh	widths.P6int.32.usemix	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb1-c4	nospesh	widths.P6int.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	nospesh	widths.P6int.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-c4	nospesh	widths.P6int.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	nospesh	widths.P6num.32.usemix	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb1-c4	nospesh	widths.P6num.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-c4	nospesh	widths.P6num.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-c4	nospesh	widths.P6num.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	spesh	same-file.usemix	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb1-zz	spesh	same-file.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	spesh	own-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-zz	spesh	sizes.same-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-zz	spesh	sizes.own-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-zz	spesh	sizes.one-process	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-zz	spesh	values.usemixtwo	139	before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+pb1-zz	spesh	values.inproc	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+pb1-zz	spesh	widths.P6int.16.usemix	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb1-zz	spesh	widths.P6int.16.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	spesh	widths.P6int.32.usemix	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb1-zz	spesh	widths.P6int.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	spesh	widths.P6int.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-zz	spesh	widths.P6int.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	spesh	widths.P6num.32.usemix	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb1-zz	spesh	widths.P6num.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	spesh	widths.P6num.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-zz	spesh	widths.P6num.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	nospesh	same-file.usemix	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb1-zz	nospesh	same-file.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	nospesh	own-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-zz	nospesh	sizes.same-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-zz	nospesh	sizes.own-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-zz	nospesh	sizes.one-process	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb1-zz	nospesh	values.usemixtwo	139	before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+pb1-zz	nospesh	values.inproc	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+pb1-zz	nospesh	widths.P6int.16.usemix	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb1-zz	nospesh	widths.P6int.16.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	nospesh	widths.P6int.32.usemix	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb1-zz	nospesh	widths.P6int.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	nospesh	widths.P6int.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-zz	nospesh	widths.P6int.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	nospesh	widths.P6num.32.usemix	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb1-zz	nospesh	widths.P6num.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb1-zz	nospesh	widths.P6num.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb1-zz	nospesh	widths.P6num.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello

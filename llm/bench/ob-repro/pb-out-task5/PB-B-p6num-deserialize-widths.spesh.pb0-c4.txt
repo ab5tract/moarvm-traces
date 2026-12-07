@@ -1,0 +1,16 @@
+probe: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib/libmoar.so
+run:   LD_LIBRARY_PATH=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-c4/lib  /tmp/claude-1000/tune-zig-prefix/bin/nqp-m /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/PB-B-p6num-deserialize-widths.nqp (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+P6num REPR data with a width of 64 (accepted before and after): read; prim=2 bits=64 unsigned=0 [fixed: read; prim=2 bits=64 unsigned=0] as fixed
+P6num REPR data with a width of 32 (accepted before and after): read; prim=2 bits=32 unsigned=0 [fixed: read; prim=2 bits=32 unsigned=0] as fixed
+P6num REPR data with a width of 16: read; prim=2 bits=16 unsigned=0 [fixed: DIED MVMP6num: Unsupported num size (16bit)] BUG
+P6num REPR data with a width of 8: read; prim=2 bits=8 unsigned=0 [fixed: DIED MVMP6num: Unsupported num size (8bit)] BUG
+P6num REPR data with a width of 4: read; prim=2 bits=4 unsigned=0 [fixed: DIED MVMP6num: Unsupported num size (4bit)] BUG
+P6num REPR data with a width of 2: read; prim=2 bits=2 unsigned=0 [fixed: DIED MVMP6num: Unsupported num size (2bit)] BUG
+P6num REPR data with a width of 1: read; prim=2 bits=1 unsigned=0 [fixed: DIED MVMP6num: Unsupported num size (1bit)] BUG
+P6num REPR data with a width of 3 (refused before and after; the text): DIED MVMP6num: Unsupported int size (3bit) [fixed: DIED MVMP6num: Unsupported num size (3bit)] BUG
+P6num REPR data with a width of 0 (refused before and after; the text): DIED MVMP6num: Unsupported int size (0bit) [fixed: DIED MVMP6num: Unsupported num size (0bit)] BUG
+P6num REPR data with a width of 128 (refused before and after; the text): DIED MVMP6num: Unsupported int size (128bit) [fixed: DIED MVMP6num: Unsupported num size (128bit)] BUG
+verdict: BUG in 8 of 10 checks
+----
+exit: 0

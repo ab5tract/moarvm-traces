@@ -1,0 +1,4 @@
+pb0-zz start 2026-12-07 04:40:20 load 1.23 2.27 2.48 roast 9d4a9873c moar-procs-before 0 raku-procs-before 0 lib <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-zz/lib maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb0-zz/lib/libmoar.so
+pb0-zz end 2026-12-07 04:46:03 exit 2; Files=1365, Tests=138712, 336 wallclock secs (34.84 usr 10.41 sys + 3877.52 cusr 2372.31 csys = 6295.08 CPU); Result: FAIL; list 1365 files, 1 notok
+pb1-zz start 2026-12-07 04:48:03 load 1.99 11.84 8.74 roast 9d4a9873c moar-procs-before 0 raku-procs-before 0 lib <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-zz/lib maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/pb1-zz/lib/libmoar.so
+pb1-zz end 2026-12-07 04:53:48 exit 2; Files=1365, Tests=138712, 338 wallclock secs (34.92 usr 10.16 sys + 3931.96 cusr 2421.44 csys = 6398.48 CPU); Result: FAIL; list 1365 files, 1 notok
