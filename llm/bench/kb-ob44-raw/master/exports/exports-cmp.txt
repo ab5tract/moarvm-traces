@@ -1,0 +1,5 @@
+exports-kb1-c4.txt against exports-pb2-c4.txt: cmp exit 0
+exports-kb1-c3.txt against exports-pb2-c3.txt: cmp exit 0
+exports-kb1-zz.txt against exports-pb2-zz.txt: cmp exit 0
+exports-kb1-zz.txt against exports-kb1-c4.txt: cmp exit 0
+exports-kb1-zz.txt against exports-kb1-c3.txt: cmp exit 0

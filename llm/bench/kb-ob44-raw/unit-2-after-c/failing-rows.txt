@@ -1,0 +1,27 @@
+== test-default: Build Summary: 104/107 steps succeeded (1 failed); 303/323 tests passed (12 skipped, 8 failed)
+  failed: p6int_test.test.REPR data is allocated and freed through the REPR's allocator' failed without output
+  failed: p6int_test.test.deserialize_stable_size reads the type's REPR data, and deserialize_repr_data then fills the same block
+  failed: p6int_test.test.deserialize_stable_size checks what it reads as deserialize_repr_data does, and the two make one block
+  failed: p6int_test.test.the table's three deserialize slots hold the functions of their names
+  failed: p6num_test.test.REPR data is allocated and freed through the REPR's allocator' failed without output
+  failed: p6num_test.test.deserialize_stable_size reads the type's REPR data, and deserialize_repr_data then fills the same block
+  failed: p6num_test.test.deserialize_stable_size checks what it reads as deserialize_repr_data does, and the two make one block
+  failed: p6num_test.test.the table's three deserialize slots hold the functions of their names
+== test-vmarray: Build Summary: 104/107 steps succeeded (1 failed); 303/323 tests passed (12 skipped, 8 failed)
+  failed: p6int_test.test.REPR data is allocated and freed through the REPR's allocator' failed without output
+  failed: p6int_test.test.deserialize_stable_size reads the type's REPR data, and deserialize_repr_data then fills the same block
+  failed: p6int_test.test.deserialize_stable_size checks what it reads as deserialize_repr_data does, and the two make one block
+  failed: p6int_test.test.the table's three deserialize slots hold the functions of their names
+  failed: p6num_test.test.REPR data is allocated and freed through the REPR's allocator' failed without output
+  failed: p6num_test.test.deserialize_stable_size reads the type's REPR data, and deserialize_repr_data then fills the same block
+  failed: p6num_test.test.deserialize_stable_size checks what it reads as deserialize_repr_data does, and the two make one block
+  failed: p6num_test.test.the table's three deserialize slots hold the functions of their names
+== test-none: Build Summary: 104/107 steps succeeded (1 failed); 303/323 tests passed (12 skipped, 8 failed)
+  failed: p6int_test.test.REPR data is allocated and freed through the REPR's allocator' failed without output
+  failed: p6int_test.test.deserialize_stable_size reads the type's REPR data, and deserialize_repr_data then fills the same block
+  failed: p6int_test.test.deserialize_stable_size checks what it reads as deserialize_repr_data does, and the two make one block
+  failed: p6int_test.test.the table's three deserialize slots hold the functions of their names
+  failed: p6num_test.test.REPR data is allocated and freed through the REPR's allocator' failed without output
+  failed: p6num_test.test.deserialize_stable_size reads the type's REPR data, and deserialize_repr_data then fills the same block
+  failed: p6num_test.test.deserialize_stable_size checks what it reads as deserialize_repr_data does, and the two make one block
+  failed: p6num_test.test.the table's three deserialize slots hold the functions of their names

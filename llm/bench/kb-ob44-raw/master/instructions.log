@@ -1,0 +1,25 @@
+setting	kind	prefix	median	min	max	runs
+nospesh	nqp	pb2-c4	116263733	116234928	116422660	5
+nospesh	nqp	kb1-c4	116333288	116228314	116478118	5
+nospesh	nqp	pb2-zz	116341497	116294950	116497999	5
+nospesh	nqp	kb1-zz	116330167	116308746	116421136	5
+nospesh	nqp	kb1-c4 / pb2-c4	ratio of medians 1.00060	spread of the first 0.161 %	spread of the second 0.215 %	
+nospesh	nqp	kb1-zz / pb2-zz	ratio of medians 0.99990	spread of the first 0.175 %	spread of the second 0.097 %	
+nospesh	rakudo	pb2-c4	779833679	779256442	779862719	5
+nospesh	rakudo	kb1-c4	779764639	779475577	780323582	5
+nospesh	rakudo	pb2-zz	780546471	780494154	781043390	5
+nospesh	rakudo	kb1-zz	780385797	780073156	780596992	5
+nospesh	rakudo	kb1-c4 / pb2-c4	ratio of medians 0.99991	spread of the first 0.078 %	spread of the second 0.109 %	
+nospesh	rakudo	kb1-zz / pb2-zz	ratio of medians 0.99979	spread of the first 0.070 %	spread of the second 0.067 %	
+spesh	nqp	pb2-c4	155082006	155025420	155126585	5
+spesh	nqp	kb1-c4	155103029	155031436	155131485	5
+spesh	nqp	pb2-zz	155145981	155084173	155283155	5
+spesh	nqp	kb1-zz	155230217	155127600	155270731	5
+spesh	nqp	kb1-c4 / pb2-c4	ratio of medians 1.00014	spread of the first 0.065 %	spread of the second 0.065 %	
+spesh	nqp	kb1-zz / pb2-zz	ratio of medians 1.00054	spread of the first 0.128 %	spread of the second 0.092 %	
+spesh	rakudo	pb2-c4	811552712	811418255	811870007	5
+spesh	rakudo	kb1-c4	811604289	811399064	812103579	5
+spesh	rakudo	pb2-zz	812097131	811784862	812278651	5
+spesh	rakudo	kb1-zz	811934429	811793771	812362357	5
+spesh	rakudo	kb1-c4 / pb2-c4	ratio of medians 1.00006	spread of the first 0.056 %	spread of the second 0.087 %	
+spesh	rakudo	kb1-zz / pb2-zz	ratio of medians 0.99980	spread of the first 0.061 %	spread of the second 0.070 %	

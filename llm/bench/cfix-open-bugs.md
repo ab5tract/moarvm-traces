@@ -82,9 +82,11 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB41 | CStruct, CPPStruct and CUnion give an integer member of 1, 2 or 4 bits no room (`bits / 8` is 0) while P6int reads and writes one byte there; `nativecallsizeof` answers 0 for such a type | 6model/reprs/CStruct.c:compose 353, 355; CPPStruct.c:compose 344, 346; CUnion.c:compose 267-268; core/nativecall.c:MVM_nativecall_sizeof 874 (CArray refuses those widths: CArray.c 34-41) | read 2026-12-07; the P6opaque form of it is OB28, fixed | wrong result (the member shares its byte with the next one); memory unsafety (for the last member the byte after the struct's block) | nqp (`nqp::composetype` of a P6int with `bits` 1, 2 or 4 as a member type); Rakudo has no such native type | not in a port: shared C (the Zig P6int keeps the one-byte store) |
 | OB42 | MVMSpeshCandidate has a `describe_refs` function that its table does not name: the slot is NULL, the function is dead, and a heap snapshot takes a candidate's references from `gc_mark`, without the descriptions the function would give | 6model/reprs/MVMSpeshCandidate.c 25-37 (the function), 171 (`NULL /* describe_refs */`) | read | missing information in a heap snapshot (references of kind unknown); an unused static function | every heap snapshot of a process with specialised code | not in a port: shared C |
 | OB43 | P6opaque's compose names the positional slot in the message for a second associative delegate | 6model/reprs/P6opaque.c:compose 1014-1017 (`pos_del_slot` read and printed where `ass_del_slot` is meant) | read | wrong message only (prints -1 or the positional delegate's slot as the first of the two) | nqp, Rakudo: a class with two `associative_delegate` attributes | not in a port: shared C |
-| OB44 | a class read from a precompiled file while its native attribute types are still stubs of the same file is laid out with eight bytes per such attribute; a mixin type made from it in the process is laid out from the real widths; the rebless checks the classes only and copies the larger old body into the smaller new block, and the attributes are then read at other offsets | 6model/reprs/P6opaque.c: deserialize_stable_size 1067-1097 and deserialize_repr_data 1290-1310 (the layout from a stub's spec), change_type 1394-1442 (the check), allocate_replaced_body 1322-1344 (`memcpy(new, old, old_size)` into `new_size` bytes); P6int.c and P6num.c get_storage_spec (the 64-bit default for a stub) | reproduced 2026-12-07 on the start builds of the ported-bugs interlude, from nqp and from Rakudo (ob-repro/OB44-mixin-stub-layout/) | memory unsafety (a write past a heap block; an integer read as an object pointer); wrong attribute values; a segfault in the runs | nqp and Rakudo: a native type narrower than 64 bits and a class with attributes of it declared in one compilation unit, the unit precompiled, and a role mixed into an object of the class in a process that loaded it | not in a port: shared C (P6opaque); the Zig P6int and P6num answer a stub as the C ones do |
+| OB44 | a class read from a precompiled file while its native attribute types are still stubs of the same file is laid out with eight bytes per such attribute; a mixin type made from it in the process is laid out from the real widths; the rebless checks the classes only and copies the larger old body into the smaller new block, and the attributes are then read at other offsets | 6model/reprs/P6opaque.c: deserialize_stable_size 1067-1097 and deserialize_repr_data 1290-1310 (the layout from a stub's spec), change_type 1394-1442 (the check), allocate_replaced_body 1322-1344 (`memcpy(new, old, old_size)` into `new_size` bytes); P6int.c and P6num.c get_storage_spec (the 64-bit default for a stub) | reproduced 2026-12-07 on the start builds of the ported-bugs interlude, from nqp and from Rakudo (ob-repro/OB44-mixin-stub-layout/); a second form, by a repossession of the class and without a mixin, reproduced 2026-12-07 (`run-repossess.sh`); fixed in the port 2026-12-07 ("the other known bugs", Task 1: MoarVM 5284efcb0 (C), 8e0013c8c (Zig): a stubbed P6int or P6num type answers its own width; kb-ob44.md) | memory unsafety (a write past a heap block; an integer read as an object pointer); wrong attribute values; a segfault in the runs | nqp and Rakudo: a native type narrower than 64 bits and a class with attributes of it declared in one compilation unit, the unit precompiled, and a role mixed into an object of the class in a process that loaded it | not in a port: shared C (P6opaque); the Zig P6int and P6num answered a stub as the C ones did; fixed in the stub's answer, in C and Zig alike, 2026-12-07 |
 | OB45 | a repossession frees the REPR data of a VMArray type and stores the element type the blob names and the kind worked out from it, without comparing them with what the type had, though arrays of the old kind may exist (OB40 for the array) | 6model/serialization.c:deserialize_stable 2535-2537, 2665-2666; VMArray.c:deserialize_repr_data 1574-1595 | read | arrays laid out for one kind read and written as another: what #2081's rule and OB11's refuse of a compose | a crafted file, or one written by a build before the fixes, that repossesses an array type with an element type of another kind | yes: vmarray/serial.zig deserializeReprData does the same; the comparison cannot be made inside the REPR's function |
 | OB46 | the specialiser folds `objprimspec` of a type it knows into a constant and does not mark the type as used, so a first compose that changes the answer is still accepted and the specialised code keeps the old one | spesh/optimize.c:optimize_objprimspec 560-567; read only, not run: spesh/args.c:prim_spec 79-89 reads a parameter type's spec at specialisation time in the same way | run | a wrong introspection value only: the specialised `objprimspec` answers 1 (int) where the type now answers 10 (unsigned int); no memory is read or written at a wrong width | a P6int type created, asked for its primitive spec in a routine that runs hot, and only then composed for the first time as unsigned (none found in nqp or Rakudo: both native HOWs compose in the compilation that declares the type) | not in a port: shared C (the specialiser); the class of OB39 |
+| OB47 | a repossessed STable is reachable and in use between the free of its REPR data at the top of `deserialize_stable` and the store of the new one at its end, with no throw involved: a collection that runs in between marks through the freed block, and an STable stubbed in between is sized from the repossessed type's storage spec | 6model/serialization.c:deserialize_stable 2535-2537 (the free), 2545-2661 (the reads, which demand objects and can let a collection run), 2665-2666 (the call); P6opaque.c gc_mark_repr_data and gc_mark 125-135, 164-197 (readers of the block) | read | use after free in the collector (the freed block's content taken for pointers and offsets); for a class stubbed in the window with an inline attribute of a repossessed P6int or P6num type, the two layouts of OB44 (the type answers the 64-bit default there since OB44's fix; it read the freed block before) | 1: more than one thread, one reading a repossessed STable while another starts a collection that traces it; not observed. 2: a crafted file; no file nqp or Rakudo writes is known to have the shape | not in a port: shared C (`serialization.c`); the Zig P6int and P6num clear the pointer as the C ones do |
+| OB48 | `deserialize_repr_data` of CStruct, CPPStruct and CUnion sizes its arrays from three counts of the blob without a check (a count of -1 leaves no room and the end marker is written past the block) and leaves its blocks unreferenced when a later read throws | 6model/reprs/CStruct.c 881-926, CPPStruct.c 833-878, CUnion.c 771-816 | read | memory unsafety (a write past a heap block); a huge allocation; a leak | a damaged or crafted precompiled file with a type of one of these REPRs | not in a port: shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -102,6 +104,9 @@ sharpened window 3 of item 37 and item 39's pointer to it. Item 45 was added on 
 C, and added the tip's run to item 44.
 Task 5 of that interlude (2026-12-07) added no item; it added the table of states below, the commits to the
 summary rows of items 11, 28, 30, 36 and 39, and a second note to item 37 (the array's two windows).
+Items 47 and 48 were added on 2026-12-07 by Task 1 of "the other known bugs" campaign
+(traces/llm/bench/kb-ob44.md), which also closed item 44 in the port and in its C, added the form by
+repossession to it, and added a note to item 38 (what the cleared pointer changes in its window).
 
 ### State of every entry at the end of the ported-bugs interlude (2026-12-07)
 
@@ -161,9 +166,11 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB41 | open (shared C: CStruct, CPPStruct, CUnion, `nativecallsizeof`; with D12 of `p6-differences.md`) | found by the interlude, 2026-12-07 |
 | OB42 | open (shared C) | found by the interlude, 2026-12-07 |
 | OB43 | open (shared C) | found by the interlude, 2026-12-07 |
-| OB44 | open (shared C: P6opaque; a segfault from nqp and from Rakudo, unchanged at the interlude's tip: `pb-evidence.md`) | found by the interlude, 2026-12-07 |
+| OB44 | **fixed in the port** (state after the interlude; in P6int and P6num, where the stub's answer is given, not in P6opaque) | "the other known bugs", Task 1, 2026-12-07: `5284efcb0` (C), `8e0013c8c` (Zig); `kb-ob44.md`. Open at the interlude's end (a segfault from nqp and from Rakudo: `pb-evidence.md`) |
 | OB45 | open (shared C: OB40 for the array) | found by the interlude, 2026-12-07 |
 | OB46 | open (shared C: the specialiser; older than the interlude, the same at its start and its tip) | found by the interlude's final review, 2026-12-07 |
+| OB47 | open (shared C: `serialization.c`, with OB38; read only) | found by "the other known bugs", Task 1, 2026-12-07, after the interlude |
+| OB48 | open (shared C: CStruct, CPPStruct, CUnion; read only) | found by "the other known bugs", Task 1, 2026-12-07, after the interlude |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -2000,6 +2007,16 @@ allocating) does not change it, in the C or in the Zig: the pointer that dangles
 **Fix sketch.** Clear `st->REPR_data` after `gc_free_repr_data` in `deserialize_stable` (the REPRs' own
 `get_storage_spec` already answer for an STable without REPR data).
 
+**Note 2026-12-07 ("the other known bugs", Task 1; `kb-ob44.md` section 8; read, not run).** Not fixed: the
+free and the reads are as above. For P6int and P6num the window is different since OB44's fix (MoarVM
+`5284efcb0` C, `8e0013c8c` Zig): their `gc_free_repr_data` now frees the block and clears the pointer,
+because their `deserialize_repr_data` fills the block an STable has. So after a throw in the window a
+repossessed P6int or P6num STable has no REPR data instead of a pointer to a freed block: `get_storage_spec`
+answers the default (64 bits, signed), nothing is freed twice when the STable is collected, and the
+functions that take the block for granted (the box functions, `copy_to`, `spesh`, `compose`,
+`MVMP6int_is_unsigned`) meet a null pointer where they read freed memory. The statement above that the
+pointer is not cleared holds for every other REPR. The window without a throw is OB47.
+
 ## OB39. Only P6opaque marks a type as used when a slot is laid out from it (added 2026-12-07)
 
 Note 2026-12-07 (Task 7, after the hand-back): a type that such a mark makes "used" was never composed, so the refusal it then meets has the text `... is already in use and cannot be composed with another width ...` since MoarVM `cb2293623` and `0d5e680cc`, not the "already composed" text (`pb-evidence.md` section 16).
@@ -2200,6 +2217,30 @@ first of the two associative delegates. Nothing else.
 
 ## OB44. A mixin into an object of a class that was read from a file with stub attribute types writes past the new body (added 2026-12-07)
 
+Status 2026-12-07: fixed in the port by Task 1 of "the other known bugs" campaign (MoarVM `5284efcb0` C,
+`8e0013c8c` Zig; tests `4cc604094`; record `kb-ob44.md`). The fix is in P6int and P6num, not in P6opaque: a
+stubbed type reads its REPR data when it is stubbed (`deserialize_stable_size`) and answers its own width,
+so the class read from the file has the layout its compose made. The serialization format, `serialization.c`,
+`P6opaque.c` and `change_type` are unchanged; `change_type` still compares classes only. Run on the three
+builds of the fix (`kb1-c4`, `kb1-c3`, `kb1-zz`), both settings: `run.sh` 162 rows, all exit 0 (54 of the
+162 exit 139 on the branch's start, `out-base-kb/`); `run-rakudo.sh` 36 rows, all exit 0 (18 exit 139
+before); `MixBase` and the Rakudo module's `Holder` read from the file are 48 bytes (72 before); outputs in
+`out-fixed/`. The two things listed below as not run were run: the widths of 1, 2 and 4 bits and a role
+with no attribute fail on the start as the others do and pass with the fix. Not fixed upstream.
+
+**A second form, by repossession (added 2026-12-07 by the same task; run).** No mixin and no `change_type`
+is needed. A later compilation unit that changes the class's STable (here: its type check cache, in a
+`BEGIN` block) repossesses it; `deserialize_stable` frees the REPR data and P6opaque's
+`deserialize_repr_data` works the offsets out again, from attribute types that are whole by then, while
+the STable keeps the size it has (the only check of the two is an `assert`, P6opaque.c 1312). The offsets
+move under the objects that exist. `ob-repro/OB44-mixin-stub-layout/run-repossess.sh` (`repossess/`,
+`out-repossess/repossess-summary.tsv`): on `pb2-c4`, `pb2-c3`, `pb2-zz`, both settings, an object bound to
+`a=1 b=2 c=3 d=4` reads `a=1 b=0 c=0 d=0` after the second unit is loaded and the process ends in a
+segmentation fault (6 rows, exit 139); on the three builds of the fix it reads as bound, a new object too,
+and a collection is survived (6 rows, exit 0). Closed by the same fix, since the first layout is now the
+real one. A repossession after which an attribute type answers another width than at the first layout is
+OB40; the window inside the repossession is OB47.
+
 **Where found.** Ported-bugs interlude, review of Task 3 (the reviewer ran `MixOne.nqp` and `usemix.nqp` on
 the start build while checking `pb-layout.md` 3.4, which said `change_type` needed no change). Entered by
 Task 4 Step 0, which ran the reviewer's programs again and added the ones that show the sizes, the values and
@@ -2395,6 +2436,93 @@ afterwards. None found in nqp or Rakudo: both native HOWs compose in the compila
 **Fix sketch.** Mark the type where the specialiser keeps an answer taken from its spec (one call of
 `MVM_6model_note_type_used` in `optimize_objprimspec`, and in `prim_spec` if the reading there confirms it),
 so that the refusal of area D covers it; with the other spec readers of OB39.
+
+## OB47. A repossessed STable is in use between the free of its REPR data and the store of the new one (added 2026-12-07)
+
+**Where found.** "The other known bugs" campaign, Task 1 (OB44; `kb-ob44.md` section 7), while working out
+what a cleared pointer in P6int's and P6num's `gc_free_repr_data` changes for OB38's window, and which places
+read an STable that is not whole during deserialization. Read only; not run. No program shows it.
+
+**Location** [checked 2026-12-07 at MoarVM `7e465eaca`; the text of `serialization.c` is upstream's]:
+
+- `deserialize_stable` frees the REPR data of a repossessed STable first (2535-2537), then reads the HOW,
+  WHAT, WHO, the type check cache and the rest of the row (2545-2661), and only then calls
+  `deserialize_repr_data` (2665-2666), whose last statement stores the new pointer. OB38 is what a throw in
+  between leaves behind. This entry is what happens in between without any throw.
+- The reads in between demand objects and STables (`MVM_serialization_read_ref`, `read_obj_ref`). A demand
+  on another serialization context takes that context's mutex (2821, 2913), and `MVM_reentrantmutex_lock`
+  marks the thread blocked for the collector while it takes a mutex it does not hold (ReentrantMutex.c
+  144-148): a collection that another thread starts can run then. Upstream's comment at the type check
+  cache (2558-2560) says the same of this function: "deserializing an object may trigger GC, so make sure a
+  gc_mark of the half-deserialized stable only sees the already deserialized objects".
+- A demand on the same context stubs what it needs (`stub_object`, `stub_stable`), which calls the REPR's
+  `deserialize_stable_size` of the STable it stubs.
+
+**What goes wrong.**
+
+1. *The collector.* A collection in the window that traces the STable calls its `gc_mark_repr_data`, and one
+   that traces an object of the type calls `gc_mark`; both read the REPR data. For every REPR whose
+   `gc_free_repr_data` leaves the pointer (all of them but, since OB44's fix, P6int and P6num) that is the
+   freed block: P6opaque reads `flattened_stables`, `auto_viv_values`, the name maps and
+   `gc_obj_mark_offsets` out of it (P6opaque.c 125-135, 164-197), VMArray and MultiDimArray the element
+   type. Use after free, and whatever the freed block holds is taken for pointers and offsets.
+2. *A layout.* An STable that is stubbed in the window and is sized from the repossessed type's storage spec
+   (P6opaque's `deserialize_stable_size`, for a class with an inline attribute of that type) reads the spec
+   in the window. P6int and P6num answered from the freed block until OB44's fix. Since it they clear the
+   pointer and answer the default there, 64 bits: defined, and still not the type's width when the type is
+   narrower. The class then has eight bytes for the attribute and its `deserialize_repr_data`, which runs
+   after the window, the real width: the two layouts of OB44 again, for that class.
+
+**Reach.** 1: a process with more than one thread, in which one thread reads a repossessed STable while
+another starts a collection that traces that STable or an object of its type (a full collection, or one for
+which the STable is among the roots of the old generation). P6opaque STables are repossessed in ordinary
+programs (a later compilation unit changes a class of an earlier one). Not observed, and no program was
+written. 2: an object that the repossessed native type's row names directly (its WHO, an entry of its type
+check cache, a parameter of a parameterization) and whose class is in the same context, has an inline
+attribute of that type and is not stubbed yet. No file that nqp or Rakudo writes is known to have that
+shape; a crafted one can.
+
+**Zig port.** Not in a port: `serialization.c` is shared C. The Zig P6int and P6num clear the pointer as the
+C ones do (OB44's fix), so form 2 reads the default in both.
+
+**Fix sketch.** With OB38's: the old REPR data has to stay whole, or be gone from the STable, for as long as
+anything can reach the STable. Clearing the pointer in `deserialize_stable` (OB38's sketch) turns form 1
+into a null pointer for the REPRs that do not test it (P6opaque's `gc_mark` reads `repr_data` unchecked) and
+leaves form 2 as it is now. Reading the new REPR data before the old is freed (the REPR's
+`deserialize_repr_data` stores into the STable, so the free would have to take the old block, not the
+STable) closes both; that is a change to the REPR interface or to every `deserialize_repr_data`, and the
+owner's design question.
+
+## OB48. CStruct, CPPStruct and CUnion read their REPR data's counts unchecked and leak when a read throws (added 2026-12-07)
+
+**Where found.** "The other known bugs" campaign, Task 1 (OB44), reading the `deserialize_repr_data` of the
+native-call REPRs for the survey of `kb-ob44.md` section 7.3. Read only; not run.
+
+**Location** [checked 2026-12-07 at MoarVM `7e465eaca`; upstream's text]: CStruct.c 881-926, CPPStruct.c
+833-878, CUnion.c 771-816 (the three functions are the same text).
+
+- The REPR data and four arrays are allocated from `num_attributes` as it comes from the blob, before the
+  loop that reads the attributes; `num_classes` and `num_slots` are read later and each sizes an array of
+  `1 + count` entries, filled by a loop `for (i = 0; i < count; i++)` and closed with an end marker at
+  index `i`.
+- None of the three counts is checked. With a count of -1 the array has no room and the end marker is
+  written at index 0, past the block (16 bytes for the name map, 4 for the slots); a smaller count
+  asks `MVM_malloc` for a size near 2^64 and ends the process; a count larger than the data loops until a
+  read throws.
+- Every read in the function can throw ("Read past end of serialization data buffer"); the blocks
+  allocated before it are then unreferenced, as OB36's were for P6int and P6num.
+
+**What goes wrong.** A write past a heap block, or a leak, from a blob whose counts are wrong.
+
+**Reach.** A damaged or crafted precompiled file with a type of one of these REPRs. Not reachable from data
+a correct build writes.
+
+**Zig port.** Not in a port: shared C.
+
+**Not looked at.** The same two questions for P6opaque's, MultiDimArray's and the other REPRs'
+`deserialize_repr_data` (VMArray's order of allocation and read is noted under OB36).
+
+**Fix sketch.** Read and check before allocating, as OB36's fix does; refuse a negative count.
 
 ## Not verified in this pass
 

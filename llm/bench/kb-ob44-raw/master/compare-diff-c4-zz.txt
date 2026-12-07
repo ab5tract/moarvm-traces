@@ -1,0 +1,103 @@
+== diff-c4-zz: the head against the tip before this task (the program without the new cases)
+diff-nqp spesh: 11128 lines before, 11128 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+diff-nqp nospesh: 11128 lines before, 11128 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+diff-raku spesh: 2497 lines before, 2497 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+diff-raku nospesh: 2497 lines before, 2497 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+serial spesh: 205 lines before, 205 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+serial nospesh: 205 lines before, 205 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+serial-read spesh: 69 lines before, 69 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+serial-read nospesh: 69 lines before, 69 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+devirt spesh: 10 lines before, 10 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+devirt nospesh: 10 lines before, 10 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6int spesh: 2642 lines before, 2684 now; 0 changed, 42 added, 0 removed; 42 rows apply (42 of them new cases)
+p6int nospesh: 2642 lines before, 2684 now; 0 changed, 42 added, 0 removed; 42 rows apply (42 of them new cases)
+p6num spesh: 543 lines before, 551 now; 0 changed, 8 added, 0 removed; 8 rows apply (8 of them new cases)
+p6num nospesh: 543 lines before, 551 now; 0 changed, 8 added, 0 removed; 8 rows apply (8 of them new cases)
+p6str spesh: 195 lines before, 195 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6str nospesh: 195 lines before, 195 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6-raku spesh: 956 lines before, 956 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6-raku nospesh: 956 lines before, 956 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6-serial spesh: 178 lines before, 178 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6-serial nospesh: 178 lines before, 178 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6-serial-read spesh: 60 lines before, 60 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+p6-serial-read nospesh: 60 lines before, 60 now; 0 changed, 0 added, 0 removed; 0 rows apply (0 of them new cases)
+rows read: 50; findings: 0
+exit 0
+== diff-c4-zz: the new cases of the base (with the fix), spesh, run 1
+p6int (base-p6int-spesh-1.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (base-p6num-spesh-1.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the new cases of the base (with the fix), spesh, run 2
+p6int (base-p6int-spesh-2.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (base-p6num-spesh-2.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the new cases of the base (with the fix), spesh, run 3
+p6int (base-p6int-spesh-3.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (base-p6num-spesh-3.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the new cases of the base (with the fix), nospesh, run 1
+p6int (base-p6int-nospesh-1.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (base-p6num-nospesh-1.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the new cases of the base (with the fix), nospesh, run 2
+p6int (base-p6int-nospesh-2.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (base-p6num-nospesh-2.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the new cases of the base (with the fix), nospesh, run 3
+p6int (base-p6int-nospesh-3.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (base-p6num-nospesh-3.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the census of the base (with the fix), run 1
+base-p6int-spesh-1.census: 28 routines of the list held to the column "with the fix", 0 not as the list
+exit 0
+== diff-c4-zz: the census of the base (with the fix), run 2
+base-p6int-spesh-2.census: 28 routines of the list held to the column "with the fix", 0 not as the list
+exit 0
+== diff-c4-zz: the census of the base (with the fix), run 3
+base-p6int-spesh-3.census: 28 routines of the list held to the column "with the fix", 0 not as the list
+exit 0
+== diff-c4-zz: the new cases of the head (with the fix), spesh, run 1
+p6int (head-p6int-spesh-1.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (head-p6num-spesh-1.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the new cases of the head (with the fix), spesh, run 2
+p6int (head-p6int-spesh-2.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (head-p6num-spesh-2.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the new cases of the head (with the fix), spesh, run 3
+p6int (head-p6int-spesh-3.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (head-p6num-spesh-3.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the new cases of the head (with the fix), nospesh, run 1
+p6int (head-p6int-nospesh-1.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (head-p6num-nospesh-1.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the new cases of the head (with the fix), nospesh, run 2
+p6int (head-p6int-nospesh-2.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (head-p6num-nospesh-2.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the new cases of the head (with the fix), nospesh, run 3
+p6int (head-p6int-nospesh-3.out): 42 new cases held, 0 of them to the text of a build without the fix
+p6num (head-p6num-nospesh-3.out): 8 new cases held, 0 of them to the text of a build without the fix
+not as the lists: 0
+exit 0
+== diff-c4-zz: the census of the head (with the fix), run 1
+head-p6int-spesh-1.census: 28 routines of the list held to the column "with the fix", 0 not as the list
+exit 0
+== diff-c4-zz: the census of the head (with the fix), run 2
+head-p6int-spesh-2.census: 28 routines of the list held to the column "with the fix", 0 not as the list
+exit 0
+== diff-c4-zz: the census of the head (with the fix), run 3
+head-p6int-spesh-3.census: 28 routines of the list held to the column "with the fix", 0 not as the list
+exit 0

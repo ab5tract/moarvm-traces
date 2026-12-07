@@ -45,7 +45,15 @@
 #                             with the base's outputs as the old side).
 #   OB44-census.tsv           the census lines that hold the objects' sizes:
 #                             routine, without the fix, with the fix
-#                             (census-check.py).
+#                             (census-check.py). Two routines a class: the
+#                             one that creates an object, and the loop that
+#                             calls it, into which the specialiser inlines
+#                             it with the same size. (The loops' rows were
+#                             added after the first commit of the lists,
+#                             when the census of the base build showed their
+#                             lines, and before any build had the fix: the
+#                             loop's line repeats the size of the routine it
+#                             inlines.)
 # A num is printed by p6num-diff.nqp as the sixteen hex digits of its 64
 # bits; an unsigned read by p6int-diff.nqp as the signed integer with the
 # same bits.
@@ -160,6 +168,11 @@ for program, repr_name, kind, primitive, widths, first_values in (
                                'sp_fastcreate liti16(%d) of a %s' % (size_without_fix, type_name),
                                'sp_fastcreate liti16(%d) of a %s' % (fixed[3], type_name),
                                'OB44: an object of the class read back has the size of an object of the class composed in the process'))
+                loop_routine = routine[:-len('create')] + 'loop'
+                census.append((loop_routine,
+                               "sp_fastcreate liti16(%d) inline of '%s'" % (size_without_fix, routine),
+                               "sp_fastcreate liti16(%d) inline of '%s'" % (fixed[3], routine),
+                               'OB44: the loop inlines the routine that creates the object, with the same size'))
 
 os.makedirs(out_dir, exist_ok=True)
 def write(name, header, rows):

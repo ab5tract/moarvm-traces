@@ -1,0 +1,37 @@
+probe: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb1-c4/lib/libmoar.so
+--- use-narrow.first
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+survived gc
+exit: 0
+--- use-narrow.second
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+survived gc
+exit: 0
+--- inproc-narrow
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+survived gc
+exit: 0
+--- use-narrow.no-attribute
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+survived gc
+exit: 0
+--- hyper
+before: dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+>
+after:  dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+>
+survived gc
+exit: 0
+--- sizes
+wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra}
+Hyper: 3 objects of 48 bytes
+Hyper+{Extra} mixin: 3 objects of 56 bytes
+Holder: 3 objects of 48 bytes
+Holder+{Extra} mixin: 3 objects of 56 bytes
+exit: 0

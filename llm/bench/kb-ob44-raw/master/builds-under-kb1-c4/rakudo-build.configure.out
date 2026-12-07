@@ -1,0 +1,12 @@
+Using /tmp/claude-1000/tune-zig-prefix/bin/nqp (version 2026.11-19-g0a9a097f8 / MoarVM 2026.11-508-g7e465eaca).
+Cleaning up ...
+
+You can now use 'make' to build Rakudo.
+After that, 'make test' will run some tests and
+'make install' will install Rakudo.
++++ Cleaning up MOAR
+rm -f -- perl6
+rm -f -- rakudo
+rm -f -- gen/rakudo
+rm -rf -- gen/build_rakudo_home
+'/usr/bin/perl' -I'/tmp/claude-1000/-<home>-code-raku-x-core-zmoarz-rakudo-nqp-MoarVM/ccc41388-9180-4332-8e23-9975f88d4e6c/scratchpad/kb1/work/kb1-c4/rakudo/tools/lib' -I'/tmp/claude-1000/-<home>-code-raku-x-core-zmoarz-rakudo-nqp-MoarVM/ccc41388-9180-4332-8e23-9975f88d4e6c/scratchpad/kb1/work/kb1-c4/rakudo/3rdparty/nqp-configure/lib' '/tmp/claude-1000/-<home>-code-raku-x-core-zmoarz-rakudo-nqp-MoarVM/ccc41388-9180-4332-8e23-9975f88d4e6c/scratchpad/kb1/work/kb1-c4/rakudo/tools/build/clean-precomps.pl' '/tmp/claude-1000/-<home>-code-raku-x-core-zmoarz-rakudo-nqp-MoarVM/ccc41388-9180-4332-8e23-9975f88d4e6c/scratchpad/kb1/work/kb1-c4/rakudo'

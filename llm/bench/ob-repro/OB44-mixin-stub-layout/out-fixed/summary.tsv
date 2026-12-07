@@ -1,0 +1,163 @@
+prefix	setting	case	exit	output
+kb1-c4	spesh	same-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	same-file.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	spesh	own-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	sizes.same-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c4	spesh	sizes.own-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c4	spesh	sizes.one-process	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c4	spesh	values.usemixtwo	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-c4	spesh	values.inproc	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-c4	spesh	widths.P6int.1.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	widths.P6int.1.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	spesh	widths.P6int.2.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	widths.P6int.2.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	spesh	widths.P6int.4.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	widths.P6int.4.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	spesh	widths.P6int.16.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	widths.P6int.16.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	spesh	widths.P6int.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	widths.P6int.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	spesh	widths.P6int.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	widths.P6int.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	spesh	widths.P6num.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	widths.P6num.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	spesh	widths.P6num.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	widths.P6num.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	spesh	no-attribute.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	spesh	no-attribute.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	spesh	sizes.no-attribute	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+kb1-c4	nospesh	same-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	same-file.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	nospesh	own-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	sizes.same-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c4	nospesh	sizes.own-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c4	nospesh	sizes.one-process	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c4	nospesh	values.usemixtwo	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-c4	nospesh	values.inproc	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-c4	nospesh	widths.P6int.1.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	widths.P6int.1.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	nospesh	widths.P6int.2.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	widths.P6int.2.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	nospesh	widths.P6int.4.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	widths.P6int.4.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	nospesh	widths.P6int.16.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	widths.P6int.16.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	nospesh	widths.P6int.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	widths.P6int.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	nospesh	widths.P6int.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	widths.P6int.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	nospesh	widths.P6num.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	widths.P6num.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	nospesh	widths.P6num.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	widths.P6num.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	nospesh	no-attribute.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c4	nospesh	no-attribute.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c4	nospesh	sizes.no-attribute	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+kb1-c3	spesh	same-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	same-file.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	spesh	own-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	sizes.same-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c3	spesh	sizes.own-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c3	spesh	sizes.one-process	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c3	spesh	values.usemixtwo	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-c3	spesh	values.inproc	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-c3	spesh	widths.P6int.1.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	widths.P6int.1.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	spesh	widths.P6int.2.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	widths.P6int.2.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	spesh	widths.P6int.4.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	widths.P6int.4.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	spesh	widths.P6int.16.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	widths.P6int.16.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	spesh	widths.P6int.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	widths.P6int.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	spesh	widths.P6int.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	widths.P6int.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	spesh	widths.P6num.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	widths.P6num.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	spesh	widths.P6num.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	widths.P6num.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	spesh	no-attribute.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	spesh	no-attribute.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	spesh	sizes.no-attribute	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+kb1-c3	nospesh	same-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	same-file.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	nospesh	own-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	sizes.same-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c3	nospesh	sizes.own-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c3	nospesh	sizes.one-process	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-c3	nospesh	values.usemixtwo	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-c3	nospesh	values.inproc	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-c3	nospesh	widths.P6int.1.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	widths.P6int.1.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	nospesh	widths.P6int.2.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	widths.P6int.2.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	nospesh	widths.P6int.4.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	widths.P6int.4.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	nospesh	widths.P6int.16.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	widths.P6int.16.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	nospesh	widths.P6int.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	widths.P6int.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	nospesh	widths.P6int.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	widths.P6int.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	nospesh	widths.P6num.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	widths.P6num.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	nospesh	widths.P6num.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	widths.P6num.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	nospesh	no-attribute.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-c3	nospesh	no-attribute.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-c3	nospesh	sizes.no-attribute	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+kb1-zz	spesh	same-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	same-file.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	spesh	own-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	sizes.same-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-zz	spesh	sizes.own-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-zz	spesh	sizes.one-process	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-zz	spesh	values.usemixtwo	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-zz	spesh	values.inproc	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-zz	spesh	widths.P6int.1.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	widths.P6int.1.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	spesh	widths.P6int.2.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	widths.P6int.2.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	spesh	widths.P6int.4.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	widths.P6int.4.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	spesh	widths.P6int.16.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	widths.P6int.16.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	spesh	widths.P6int.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	widths.P6int.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	spesh	widths.P6int.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	widths.P6int.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	spesh	widths.P6num.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	widths.P6num.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	spesh	widths.P6num.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	widths.P6num.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	spesh	no-attribute.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	spesh	no-attribute.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	spesh	sizes.no-attribute	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+kb1-zz	nospesh	same-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	same-file.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	nospesh	own-file.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	sizes.same-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-zz	nospesh	sizes.own-file	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-zz	nospesh	sizes.one-process	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+kb1-zz	nospesh	values.usemixtwo	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-zz	nospesh	values.inproc	0	before: a=1 b=2 | after:  a=1 b=2 | survived gc
+kb1-zz	nospesh	widths.P6int.1.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	widths.P6int.1.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	nospesh	widths.P6int.2.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	widths.P6int.2.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	nospesh	widths.P6int.4.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	widths.P6int.4.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	nospesh	widths.P6int.16.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	widths.P6int.16.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	nospesh	widths.P6int.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	widths.P6int.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	nospesh	widths.P6int.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	widths.P6int.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	nospesh	widths.P6num.32.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	widths.P6num.32.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	nospesh	widths.P6num.64.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	widths.P6num.64.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	nospesh	no-attribute.usemix	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+kb1-zz	nospesh	no-attribute.inproc	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+kb1-zz	nospesh	sizes.no-attribute	0	wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes

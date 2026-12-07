@@ -1,0 +1,4 @@
+nqp	kb1-c4	exit 0	18s	load 1.20	2026-12-07 19:24:02	Files=150, Tests=13746, 18 wallclock secs ( 0.36 usr  0.17 sys + 13.85 cusr  1.49 csys = 15.87 CPU)	Result: PASS
+rakudo	kb1-c4	exit 2	151s	load 1.21	2026-12-07 19:26:33	Files=600, Tests=11182, 151 wallclock secs ( 3.47 usr  1.12 sys + 818.32 cusr 360.89 csys = 1183.80 CPU)	Result: FAIL
+nqp	kb1-zz	exit 0	17s	load 1.04	2026-12-07 19:28:50	Files=150, Tests=13746, 17 wallclock secs ( 0.39 usr  0.14 sys + 14.00 cusr  1.46 csys = 15.99 CPU)	Result: PASS
+rakudo	kb1-zz	exit 2	154s	load 1.03	2026-12-07 19:31:25	Files=600, Tests=11182, 154 wallclock secs ( 3.55 usr  1.05 sys + 827.39 cusr 378.93 csys = 1210.92 CPU)	Result: FAIL

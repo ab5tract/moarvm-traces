@@ -1,0 +1,26 @@
+2026-12-07 18:58:25 build start; raku: 0 moar: 0; load 0.56 1.37 1.22
+2026-12-07 19:00:27 build end exit 0
+2026-12-07 19:00:27 exports start; raku: 0 moar: 0; load 1.22 1.45 1.28
+2026-12-07 19:00:27 exports end exit 0
+2026-12-07 19:00:27 repro start; raku: 0 moar: 0; load 1.22 1.45 1.28
+2026-12-07 19:01:07 repro end exit 0
+2026-12-07 19:01:08 diff-base-c4 start; raku: 0 moar: 0; load 1.62 1.53 1.31
+2026-12-07 19:08:41 diff-base-c4 end exit 0
+2026-12-07 19:08:41 diff-base-zz start; raku: 0 moar: 0; load 1.27 1.28 1.26
+2026-12-07 19:16:11 diff-base-zz end exit 0
+2026-12-07 19:16:11 diff-c4-zz start; raku: 0 moar: 0; load 1.18 1.28 1.29
+2026-12-07 19:23:43 diff-c4-zz end exit 0
+2026-12-07 19:23:43 compare start; raku: 0 moar: 0; load 1.20 1.17 1.21
+2026-12-07 19:23:44 compare end exit 0
+2026-12-07 19:23:44 suites start; raku: 0 moar: 0; load 1.20 1.17 1.21
+2026-12-07 19:31:26 suites end exit 0
+2026-12-07 19:33:26 builds-under start; raku: 0 moar: 0; load 1.28 3.50 2.68
+2026-12-07 19:41:25 builds-under end exit 0
+2026-12-07 19:41:25 throws start; raku: 0 moar: 0; load 1.16 1.61 2.05
+2026-12-07 19:41:25 throws end exit 0
+2026-12-07 19:41:25 instructions start; raku: 0 moar: 0; load 1.16 1.61 2.05
+2026-12-07 19:41:27 instructions end exit 1
+2026-12-07 19:41:27 stages that exited non-zero: instructions
+2026-12-07 19:42:05 instructions start; raku: 0 moar: 0; load 0.87 1.49 1.99
+2026-12-07 19:42:13 instructions end exit 0
+2026-12-07 19:42:13 all stages exited 0

@@ -1,0 +1,10 @@
+use MixOne;
+my $o := MixBase.new.fill;
+say('before: ' ~ $o.show);
+nqp::loadbytecode('MixLater.moarvm');
+say('after:  ' ~ $o.show);
+say('obj: ' ~ nqp::getattr($o, MixBase, '$!obj'));
+my $p := MixBase.new.fill;
+say('new:    ' ~ $p.show);
+nqp::force_gc();
+say('survived gc');
