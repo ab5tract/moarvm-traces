@@ -5,7 +5,9 @@
 # <name> is a directory under <MoarVM>/.superpowers/pb/, or an absolute path.
 # Without arguments: the three prefixes of the branch's start (plan, Global
 # Constraints, "Prefixes").
-# Before each build: the 1-minute load must be under 2.0 (polled every 60 s,
+# Before each build: the 1-minute load must be under 2.0, or under
+# PB_BUILD_MAX_LOAD when that is set (for a development build beside an
+# evidence job; never for a build whose timing is measured) (polled every 60 s,
 # the waits go to builds.log) and src/gen/config.* is removed. Each build
 # runs under MemoryMax=10G. One row per build is appended to builds.tsv:
 #   completion time, name, exit status, seconds, load before, options, moar --version
@@ -24,7 +26,7 @@ LIST
 }
 list "$@" | while read -r name build_options; do
   case $name in /*) prefix=$name; name=$(basename "$name") ;; *) prefix=$prefix_root/$name ;; esac
-  until awk '{ exit !($1 < 2.0) }' /proc/loadavg; do echo "$name: load $(cut -d' ' -f1 /proc/loadavg), waiting" >> "$log_dir/builds.log"; timeout 60 tail -f /dev/null; done
+  until awk -v max_load="${PB_BUILD_MAX_LOAD:-2.0}" '{ exit !($1 < max_load) }' /proc/loadavg; do echo "$name: load $(cut -d' ' -f1 /proc/loadavg), waiting" >> "$log_dir/builds.log"; timeout 60 tail -f /dev/null; done
   load_before=$(cut -d' ' -f1 /proc/loadavg)
   rm -f src/gen/config.h src/gen/config.c src/gen/config.o
   start_seconds=$(date +%s)
