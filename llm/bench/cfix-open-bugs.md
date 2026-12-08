@@ -107,6 +107,9 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB66 | the four "Duplicate box_target" messages name the second attribute by its index within its class where the first number is a slot | 6model/reprs/P6opaque.c:compose 910-950 | read only | a misleading message | a hand-made type with two box targets of one kind | shared C |
 | OB67 | a `value_desc_cont` container is read at its own body even when the body was replaced (`(char *)cont + data->value_offset`, without `MVM_p6opaque_real_data`) | 6model/containers.c 208-216, 366 | read only, not run | a stale value read, or a write the object's real body does not see | a type with that container spec whose objects got a replaced body; Rakudo's mixin of a `Scalar` has no container spec | shared C |
 | OB68 | a load that throws leaves the reader's work lists behind: one or two blocks of 512 bytes per failed load | 6model/serialization.c:worklist_add_index 3013, from `MVM_serialization_demand_object` and `MVM_serialization_demand_stable` | reproduced: LeakSanitizer in the `leak throw` rows | a small leak per failed load | a file whose load throws | shared C |
+| OB69 | `change_type` to a mixin type that adds a flattened attribute never initializes the new slot: the zeroed bytes of a P6bigint attribute read as a big integer with a NULL pointer (a fresh object of the mixin type reads 0) | 6model/reprs/P6opaque.c:change_type, allocate_replaced_body (no `initialize` of the flattened slots beyond the copied bytes) | reproduced by the review's probe: exit 139 on `kb3-c4`, `kb3-zz`; AddressSanitizer: SEGV in `mp_count_bits` from P6bigint `get_int` from `get_attribute` 299. The probe is not kept | a crash at the first read of the added attribute | from nqp: a role with a flattened big-integer attribute mixed into an object; from Raku not established (two attempts did not build the role) | shared C |
+| OB70 | `change_type` to a type that was never composed dereferences its NULL REPR data | 6model/reprs/P6opaque.c:change_type 1425 | reproduced by the review's probe: exit 139 on `kb3-c4`, `kb3-zz`; SEGV in `change_type` on `kb3-a4`. The probe is not kept | a crash | `Metamodel::Primitives.create_type(:mixin)` without `compose_type`, then `rebless`: from Raku without `nqp::` ops by reading, not run from Raku | shared C |
+| OB71 | `compose` accepts a flattened attribute as a positional or associative delegate: it tests the attribute type's boxed primitive where it means "not flattened", so a flattened NativeCall attribute passes and its bytes are used as an object pointer | 6model/reprs/P6opaque.c:compose 1003-1005, 1026-1028 | reproduced by the review's probe: `nqp::elems` exits 139 on `kb3-c4`, `kb3-zz`. The probe is not kept | a crash at the first delegated operation | a hand-made type; not from Raku without `nqp::` | shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -219,6 +222,9 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB66 | open; fix proposed with P4 (question 7) | the same; read only |
 | OB67 | open; not in Task 3 | the same; read only |
 | OB68 | open; not in Task 3 (the family of OB53) | the same |
+| OB69 | open; proposed for P8 of Task 3 (review finding I1) | found by the review of the P6opaque proposal, 2026-12-08; `kb-reviews.md` |
+| OB70 | open; proposed for P8 of Task 3 (review finding I2) | the same |
+| OB71 | open; proposed for P3 of Task 3 (review finding m4) | the same |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -3134,6 +3140,17 @@ with another layout of a shared class is reachable from Raku through `Metamodel:
 had said no test program reaches it). Rows 3, 5 and 10 of the P6opaque table of the brief
 (`egm/p6opaque-port/concepts_brief.md`, B3), which were inferred, are now reproduced by runs; rows 9 and
 12 are proposed to be struck (not defects by reading), which is the owner's ruling to make.
+
+## OB69 to OB71, and what the review of the P6opaque proposal adds to OB63 to OB65 (added 2026-12-08)
+
+From `kb-reviews.md`, "Task 3, the proposal before the owner's rulings". The rows above are the entries.
+Added to earlier entries, all by reading: **OB63** also covers the expression JIT's `sp_fastcreate`
+template, whose size operand is read as signed (`core_templates.expr` 2931, `jit/expr.c` 234); **OB65**
+has a fifth limit, the number of classes in the name map, which `serialize_repr_data` counts in 16 bits (a
+type of 65,536 or more classes makes the writer loop without end; the reader cuts the count to 16 bits);
+**OB64**: the reader narrows each number to 16 bits before any comparison could run, so a damaged value
+of 65,536 + k reads as k. The review's m6 (a plain throw inside the reader leaves the reader's
+bookkeeping raised) is OB53.
 
 ## Not verified in this pass
 
