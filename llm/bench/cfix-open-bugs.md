@@ -98,6 +98,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB57 | with LeakSanitizer on, two of nqp's test files end with blocks reported lost: a MultiDimArray's storage and dimensions; the argument arrays and a symbol name of `MVM_nativecall_build` | reprs/MultiDimArray.c 62, 700; core/nativecall.c 571, 621-622 | reproduced on the AddressSanitizer build (one run); not triaged | a leak, if the reports are true | nqp (`t/nqp/102-multidim.t`, `t/nativecall/01-basic.t`) | not in a port: shared C |
 | OB58 | CArray, MultiDimArray, NativeRef, CStruct, CPPStruct and CUnion accept a second compose with another layout while objects of the type exist, and store the new REPR data over the old without freeing it | reprs/CArray.c compose 25-31; MultiDimArray.c compose 235; NativeRef.c compose 125-129; CStruct.c compose 413-417 (CPPStruct.c, CUnion.c alike) | run for the first four (`ob-repro/OB58-recompose/`); CPPStruct, CUnion and the leak read | objects laid out for one layout read by another; the old REPR data leaks | `nqp::composetype` twice on one type; nqp's and Rakudo's meta-objects compose a REPR once | not in a port: shared C (the port refuses it for P6int, P6num and VMArray) |
 | OB59 | CStruct's, CPPStruct's and CUnion's `deserialize_repr_data` store the member types and the name map's class keys and maps without the write barrier | reprs/CStruct.c 906, 912-913; CPPStruct.c 858, 864-865; CUnion.c 796, 802-803 | read | a second-generation STable referring to a nursery object the collector was not told of | a struct type read while one of those objects is in the nursery; deserialization allocates in the second generation, so the objects it makes are not | not in a port: shared C |
+| OB60 | the specialiser's `merge_graph` grows the inliner's `local_types` and `lexical_types` with a `realloc` of 0 bytes when neither frame has locals (lexicals) | spesh/inline.c 996, 1007 | reproduced (valgrind, 71 of 72 specialiser-on rows of `KB2-repossession`) | none with glibc or mimalloc (the pointer alternates between a 0-byte block and NULL; nothing reads while the count is 0); implementation-defined in C17, undefined in C23 | any program the specialiser inlines in | not in a port: shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -155,7 +156,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB14 | fixed in the port (branch `zig-safe-build`, merged into `zig-hash-engine` 2026-12-04) | stage B, 2026-12-04 |
 | OB15a | explained: the known clang and dyncall failure, not a defect of the port's code; it is the one failing file of Rakudo's `make test` on every prefix | 2026-12-04 |
 | OB15b | open (the Perl build path of the port's change was never exercised) | - |
-| OB15c | **the C side closed in the port** (`-Dasan`, prefixes `kba-c4` and `kba-zz`); open for the Zig code and the collector's heap: AddressSanitizer does not watch them and valgrind does not start on the development machine | "the other known bugs", Task 7 first item, 2026-12-08: `69e71d642`; `kb-asan.md` |
+| OB15c | **the C side closed in the port** (`-Dasan`, prefixes `kba-c4` and `kba-zz`); **the Zig side has an instrument** (valgrind 3.22 in a podman container, `kb-valgrind.md`, prefixes `kbv-zz` and `kbv-c4`); open for memory inside the collector's own blocks, which neither instrument watches | "the other known bugs", Task 7 first item, 2026-12-08: `69e71d642`, `d38ddd6d8`; `kb-asan.md`, `kb-valgrind.md` |
 | OB15d | gone with area K | ob-fixes, 2026-11-24 |
 | OB16 | fixed in the port (the message) | ob-fixes, 2026-11-24 |
 | OB17 | gone with area K | ob-fixes, 2026-11-24 |
@@ -192,7 +193,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB48 | open (shared C: CStruct, CPPStruct, CUnion; read only) | found by "the other known bugs", Task 1, 2026-12-07, after the interlude |
 | OB49 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P1 `44e05a5fb`: the cache and its length are read aside and exchanged together; `kb-repossession.md`. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB50 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P2 `1bb6296c7`: a row with another layout is refused, for P6opaque and the six other REPRs; one limit for the struct REPRs in the entry's status line; `kb-repossession.md`. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
-| OB51 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P3 `bfdd27f90`: the slot and the row's REPR are checked where the entry is read; `kb-repossession.md`. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
+| OB51 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P3 `bfdd27f90`, completed after the review by `8a5bb530d` (a row whose REPR name is no REPR's, or missing, is refused as a conflict too, without a lookup that throws): the slot and the row's REPR are checked where the entry is read; `kb-repossession.md` sections 5 and 12.1. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB52 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P4 `3bd9ddd23`: the copy takes what the source holds and the new block takes; `kb-repossession.md`. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB53 | open (shared C: `serialization.c`; read only) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB54 | open (shared C: `serialization.c`, `containers.c`; read only) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
@@ -201,6 +202,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB57 | open (shared C: MultiDimArray, `nativecall.c`; run once with leak detection on, not triaged, not fixed) | found by "the other known bugs", the AddressSanitizer build's leak trial, 2026-12-08; `kb-asan.md` section 8.2 |
 | OB58 | open (shared C: CArray, MultiDimArray, NativeRef, CStruct, CPPStruct, CUnion; run for four, not fixed) | found by "the other known bugs", Task 2's fix, 2026-12-08; `kb-repossession.md` section 11 |
 | OB59 | open (shared C: CStruct, CPPStruct, CUnion; read only) | found by "the other known bugs", Task 2's fix, 2026-12-08; `kb-repossession.md` section 11 |
+| OB60 | open (shared C: the specialiser; no effect known; kept out of valgrind's reports by `kb-valgrind-raw/kbv.supp`) | found by "the other known bugs", the valgrind container runs, 2026-12-08; `kb-valgrind.md` sections 8 and 14 |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -1042,6 +1044,30 @@ installed in it, built against it, so its runners start under the runtime).
   build). Valgrind, the instrument for that, does not start on the development machine: the installed
   glibc's dynamic linker is stripped and the configured debuginfod server answers 404 for its build id
   (`kb-asan.md` section 10; installing the matching `glibc-debug` package is the owner's).
+
+Status 2026-12-08, later: **the Zig side has an instrument** (the owner: "Use docker for valgrind, as
+before"). Valgrind 3.22 runs the port in a container (podman, Ubuntu 24.04 with glibc's debug symbols):
+record `kb-valgrind.md`, scripts `kb-valgrind-raw/` (`kbv-build.sh` builds a commit in the container from a
+`git archive` export, `kbv-nqp.sh` builds nqp and Rakudo there, `kbv-run.sh` runs a command under
+valgrind). The build is the default one with `-Dmimalloc=false -Dstrip=false` (REPRs in Zig: `kbv-zz`; in
+C: `kbv-c4`); stacks name file and line in C and Zig, the JIT's frames show as `???`. [ran]
+
+- It sees what AddressSanitizer does not: the Zig code's own loads and stores (four rows of
+  `KB2-repossession` whose bad access is in the Zig P6int, both settings: 8 cells that `kba-zz` misses) and
+  OB23's wild `memset` inside the Zig VMArray, named at its first word (it needs
+  `MVM_SPESH_BLOCKING=1`: under valgrind the specialiser's thread is otherwise too late). On the 288 runs
+  of `KB2-repossession` at the unfixed tip it reports everything AddressSanitizer reports.
+- nqp's suite passes under it on both REPR selections, with and without the blocking specialiser, without
+  a report; Rakudo builds and starts under it, and `t/04-nativecall` plus
+  `t/02-rakudo/26-channel-closed-promise-race.t` give the ordinary build's verdicts (OB15a only), no
+  report. The rest of Rakudo's `make test` and the spectest were not run under it.
+- One kind of noise, suppressed by `kbv.supp` and entered as OB60: a `realloc` of 0 bytes in the
+  specialiser's `merge_graph`.
+- **Still open for both instruments:** memory inside MoarVM's own blocks (the nursery and generation 2's
+  pages are one block each to them; `src/memdebug.h`'s mempool macros are empty and unused), so OB52's row
+  stays silent. Valgrind runs one thread at a time and costs 40 to 70 times the time: it is not the
+  instrument for races (OB56) or for the whole spectest. The exit status after a report is 99, except
+  when a wild write breaks valgrind's own heap (OB23: exit 1, no summary).
 
 [record: cfix-mirror.md section 6; plan Outcome "Not run: ASAN"] The reproducers' ASAN halves were not run on the
 port. Several cfix bugs show only under ASAN on glibc (S1, the B and P overruns). The Zig side has
@@ -3017,6 +3043,28 @@ could be.
 
 **Reach.** Narrow. For a repossessed STable the exchange of Task 2's fix hits the barrier on the STable
 after the read, so only a stubbed STable is left. OB55's CArray item is the same thing.
+
+**Zig port.** Not in a port: shared C.
+
+## OB60. `merge_graph` calls `realloc` with a size of 0 (added 2026-12-08)
+
+**Where found.** "The other known bugs", the valgrind runs in the container (`kb-valgrind.md` section 8):
+valgrind 3.22 reports "realloc() with size 0" on nearly every program the specialiser inlines in (71 of
+the 72 specialiser-on rows of `ob-repro/KB2-repossession`). Reproduced.
+
+**Location** [read by the valgrind runs' reviewer at MoarVM `14ad9984a`]: `src/spesh/inline.c` 996 and
+1007, in `merge_graph`: `MVM_realloc(inliner->local_types, (inliner count + inlinee count) *
+sizeof(MVMuint16))`, and the same for `lexical_types`.
+
+**What goes wrong.** When neither frame has locals (or lexicals) the size is 0. With glibc the pointer
+alternates between a 0-byte block and NULL; `MVM_realloc` accepts a NULL result for a size of 0, and
+nothing reads through the pointer while the count is 0. No effect is known with glibc or mimalloc. The
+call is implementation-defined in C17 and undefined in C23.
+
+**Reach.** Any program the specialiser inlines in.
+
+**Fix.** Skip the `realloc` when the new count is 0. Until then `kb-valgrind-raw/kbv.supp` keeps this one
+site out of valgrind's reports (`fun:MVM_realloc*` under `fun:merge_graph*`).
 
 **Zig port.** Not in a port: shared C.
 

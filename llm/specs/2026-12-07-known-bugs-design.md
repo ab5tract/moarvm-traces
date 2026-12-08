@@ -187,6 +187,8 @@ The exception's text is proposed to the owner before code, as every new message 
   `t/02-rakudo/26-channel-closed-promise-race.t`, 27 of 28 runs under the instrument; the ordinary builds
   load the pointer once and pass). First step: settle which thread stores, with a ThreadSanitizer build or
   an instrumented one. A fix that changes who may write a frame's `extra` is proposed before code.
+- Added 2026-12-08: OB60 (the specialiser's `merge_graph` calls `realloc` with a size of 0; found by
+  valgrind, no effect known): skip the call when the count is 0, and drop the suppression.
 - Added 2026-12-08: OB53 (a throw inside the serialization reader that does not pass through
   `fail_deserialize` leaves the reader's working count raised and the thread allocating in the old
   generation) and OB54 (the container data of a repossessed container type is freed and zeroed before the
