@@ -281,3 +281,111 @@ by a run (two threads; a load failure followed by a look at `allocate_in_gen2`);
 against roast); a Debug build; every REPR's `at_pos`, `at_key` and `elems` (VMArray, MVMHash, P6opaque,
 MVMContext, CArray read); `debugserver.c`; the Zig REPRs other than P6int and P6num line by line; the
 reproductions' outputs beyond the files named.
+
+## Task 2, the second part, reviewed 2026-12-08
+
+Reviewer: Opus. Reviewed: MoarVM `76fdc99f5` (OB53), `9d4b3f891` (OB68), `39ab3df93` (the reader whole for
+the collector), `17447ad80` (OB54), `6fb94279d` (unit tests), on top of `6f6152cfe`; the record
+`kb-repossession-part2.md`; the rows of `ob-repro/KB2-repossession/run-part2.sh` and their outputs. Sources
+read with `git show 6fb94279d:<path>`. The reviewer ran no build and changed nothing under `src/`; one probe
+on the `kb3-c4`, `kb4-c4` and `kb4-a4` prefixes, kept in `ob-repro/KB2-repossession/review-part2/`.
+
+Verdict: **accept.** Nothing Critical, nothing Important; eight Minor, on wording, tests and one path that
+the set-aside in `MVM_interp_run_nested` does not cover (a path that was broken before and is not made worse).
+The diff was read before the record; the record's account of the code matches what the code does.
+
+### Findings (all Minor)
+
+| # | Finding | How known | What I would do |
+|---|---|---|---|
+| m1 | The record's Q2 (section 9) says that after another function's throw "repossessions that were not reached are made at the demand of their slot". True only in part, and only for objects: `MVM_serialization_demand_object` installs the original object (the install half of `install_object_repos`), but the body clear, `change_type` and work-list add are left to the repossession loop, which never runs again, so the slot holds the original object with its **old** contents. `MVM_serialization_demand_stable` has no repossession window at all: an STable repossession not reached leaves its slot empty, and a later demand stubs and reads a **fresh** STable, so the type in use is never updated and the context holds a second STable for it. Not a crash; before the diff the slot got an unread stub | read (`serialization.c` 3243-3260, 3313-3375 at `6fb94279d`) | correct the sentence in the record; it is one more reason for the Q2 recommendation (remove the reader on every throw) |
+| m2 | The unwinder stores `working` and the read position as absolute values. For a demand that is under the context's mutex. For the entry of `MVM_serialization_deserialize`, which holds no mutex, a demand of the same context on another thread (the handle is in the registry from `createsc` on, so another unit's `wval` can reach it while the load runs) can have its increment overwritten; its later decrement then wraps `working`. A facet of the reader's existing lack of a lock during a load, not a new race in kind | read | a sentence in the unwinder's comment ("the load's own entry holds no mutex; a concurrent demand during a load is not supported, as before"); no code |
+| m3 | The set-aside in `MVM_interp_run_nested` does not cover a throw from `initial_invoke` before `MVM_setjmp` (`interp.c` 185-194): `tc->interp_jump` is still the outer runloop's, the jump abandons `MVM_interp_run_nested`, and `serialization_reader_entries` stays NULL, so entries below the nested runloop would never be unwound. Reachable in kind: dispatching the callback's frame resolves static lexicals through `MVM_sc_get_object` (`frame.c` 183-189), and that can throw. The same path already skips every other restore of `MVM_interp_run_nested` (`interp_jump`, `nested_interpreter`, the runloop pointers); no reader entry is below a nested runloop today | read | a line in the record's "unsure" next to "The save and restore in `MVM_interp_run_nested` runs on no path today"; no code in this part |
+| m4 | The three unit tests copy `enter_reader` (static in the C) by hand: a change of the real function (a field added, a save moved) is not caught. Nothing tests `enter_reader`/`leave_reader` themselves, the call from `MVM_exception_throw_adhoc_free_va`, the lookup-entry restore on a program, or `MVM_serialization_demand_code`'s entry. The tests cannot run on the old code (the function and the field do not exist), so "fail first" rests on the mutation run of 8.4, whose log was not kept | read | acceptable for this part; if the owner wants it, a `MVM_serialization_enter_reader_for_test`-style export is not worth it — better a `run-part2.sh` row for the lookup entry (a parameterized STable whose intern read throws) |
+| m5 | Section 3 of the record lists "the mutex left held by `fail_deserialize` inside a demand" as not shown by a run. The reviewer's probe shows it: `run-part2.sh`'s `demand` case with the first byte of the P6int row damaged (the HOW reference) instead of its REPR data, so the read fails in the reader inside a lazy demand: before (`kb3-c4`) `locks held 1`, after (`kb4-c4`, `kb4-a4`) `locks held 0`; both then end in N1's segmentation fault at the next lookup of that context (`in enter_reader`, AddressSanitizer on `kb4-a4`) | ran (`review-part2/run-probe.sh`, `out.txt`) | add the case to `run-part2.sh` (it also gives N1 a fourth row); the record's sentence updated |
+| m6 | `deserialize_stable`'s pre-existing comment "Call post deserialize handlerse." now stands between the `}` of the read-aside block and the `else if`, and the blank line before it is gone: it reads as if it named both branches. Typo kept | read (`serialization.c` 2996-3001) | move the comment inside the `else if` or reword it ("Any other STable: the post deserialize handler, in place"); comment-only |
+| m7 | `76fdc99f5`, `9d4b3f891`, `39ab3df93` were checked with `gcc -fsyntax-only` only. For an upstream pull request each commit should build. The reviewer saw nothing that would stop one: each carries its own declarations (`types.h`, `serialization.h`, `threadcontext.h` in the first) | read | build each of the three once before the upstream branch is cut |
+| m8 | `MVM_serialization_demand_code` makes its record before its race check, where the other two demands make it after theirs. Harmless (`MVM_sc_get_code` calls it only for a null slot or a working reader, so the lost-race path is rare) and needed, since the check reads through `sr`; but the three now differ in shape | read | none, or a one-line comment |
+
+### Per point of the brief
+
+1. **Every way out of a reader entry: sound.** `longjmp` appears once in `src/` (`exceptions.c` 1024), none in
+   `src/zig` (the Zig REPRs throw through `MVM_exception_throw_adhoc`). `MVM_exception_throwobj`,
+   `_throwpayload`, `_throwcat`, `_die`, `_resume` do not jump: they set up the handler and return to their
+   caller, so C code below them runs on and its entries leave normally; the reader calls none of them. An
+   unhandled exception, `MVM_panic`, `MVM_oops` and a throw on the specialiser's or event loop's thread end
+   the process (`exit`/`abort`); a thread cannot end inside C code otherwise. Lexotic returns and
+   continuations are bytecode-level and the reader runs no bytecode; the debugserver has no jump of its own.
+   Every return path of the four entries calls `leave_reader` (checked one by one), so no record can be left
+   linked to a dead frame: the one failure mode found is entries *lost* (m3), not stale. A stale list would
+   make the next throw write through dead stack data and unlock a mutex the thread may not hold (which itself
+   throws); none can arise today. The list is per thread (`MVMThreadContext`, zeroed at creation).
+2. **Where the jump lands: sound,** with m3. The list is cleared for the nested runloop and put back on its
+   only exit; an exception thrown inside the nested runloop jumps to that runloop's buffer, below every
+   record in the (cleared) list, whether its handler is inside or outside the nested runloop (outside: the
+   callstack unwind stops at the nested-runloop record, the runloop returns normally and the list is put
+   back). `MVM_interp_run_nested` is the only other writer of `interp_jump`. JIT code runs on the C stack of
+   `MVM_interp_run`, above its `setjmp`. The specialiser never demands (no `MVM_sc_get_*` in `src/spesh`);
+   specialiser and event-loop throws exit the process, which leaves the mutex held, irrelevant as the process
+   ends. NativeCall callbacks: the nested runloop, above.
+3. **What is restored: right.** Restoring `allocate_in_gen2` to the outermost abandoned entry's value is right
+   for nesting (innermost first, the last store wins) and for raises inside the reader that a throw skipped
+   (`read_param_intern`, the read-aside allocation); no code raises the count for longer than one scope, so
+   nothing legitimate is undone. A raise by a caller *outside* every entry stays raised, as before (N2).
+   `working` and the read position: before the diff a lookup after a foreign throw went to the demand (working
+   stuck) and got the slot's stub or a new unread stub; after it the slot's half-read object is returned the
+   same way and new demands read fully, and work-list leftovers (including repossessed objects whose bodies
+   were cleared) are now read at the next work loop. I found no path where a reader that reads on crashes
+   where before it stubbed; m1 is what is stale. The read-position restore also removes the pointer into
+   `read_param_intern`'s dead frame. The mutex: one record per lock, taken after the lock and unlinked just
+   before the unlock, so a throw before the lock or after the release has no record; the unlock is by the
+   owner and reads the mutex through the context body at unwind time (the object may have moved). Lookup
+   entry: it holds an index, not row data; putting it back is right whatever was read.
+4. **The collector: sound.** After a refusal the reader is off the context before it is freed, so neither
+   `SCRef` gc_mark nor gc_free sees it; no double free of the work lists (gc_free frees them only for a
+   reader still on the context; `fail_deserialize` runs once). After another throw: `dependent_scs` is zeroed
+   from its allocation, `contexts` is allocated right after the header is read (`check_and_dissect_input`
+   has no throw but `fail_deserialize`'s after it sets the counts), `current_object` is cleared, the read-aside
+   STable of the first part is temp-rooted (popped by `MVM_gc_root_temp_pop_all`) and a valid STable at every
+   point. The freed work lists are freed with the reader, so nulling them is not needed.
+5. **OB54: sound.** No reader keeps a pointer to container data across a safepoint: the fetch and store
+   functions load `STABLE(cont)->container_data` per call; spesh's `value_desc_cont_spesh` copies the offset
+   into the specialised code (equal before and after, the layout check having passed); the JIT
+   devirtualizes only `native_ref`, which has no data. The old data is freed with the second STable at a full
+   collection, when every thread is stopped. `value_desc_cont_post_deserialize` reads `st->container_data`
+   and, through `MVM_p6opaque_attr_offset`, `st->WHAT->st->REPR_data` only; `try_get_slot` compares the
+   row's class handles with the mapping's, both real types, so the temporary type object's identity never
+   matters. `code_pair` and `native_ref` have no handler. The type object is allocated by
+   `MVM_gc_allocate_type_object` (generation 2, as every `deserialize_stable` runs inside an entry that raised
+   the count), reachable only through the second STable's `WHAT`, and dies with it. Row without a spec: the
+   held spec stays, as in place. N8 (another kind): the exchange narrows the window to two plain stores where
+   the old code ran the type with a zeroed block of the new kind for the whole read.
+6. **The tests.** The 12 rows are as the record says: `out-part2-before*/` and `out-part2-after*/` summaries
+   tallied by case, exit status and output, one output per row across builds and settings, the before/after
+   differences exactly those of 8.1. The 78 rows: `out-part2-rows78*/` equal `out-final*/` after normalising
+   the prefix names (468 and 312 lines, no difference). Not executed by any test: the unwinder on a thread
+   with a nested runloop; the lookup-entry restore on a program; `demand_code`'s entry; a foreign throw (not
+   `fail_deserialize`) after the container spec was read aside (the `cont` row's throw is "Invalid
+   dependencies table index", a refusal); OB54 with a second thread; N8. The unit tests: m4.
+7. **Upstream quality: good,** with m6 and m7. Each commit is one concern; messages and comments are true to
+   the code (I checked the oops claim of N4 against `allocation.h` 31-35 and the "only longjmp" claim). Names
+   are explicit. Hot path: the fast paths of `demand_object` and `demand_stable` (slot filled) are untouched;
+   a demand that reaches the reader fills a stack record of ten fields; `throw_adhoc` makes one call that
+   tests a NULL.
+8. **N1 to N9: all real as described,** none made worse. N1: moved one function down (my probe adds a fourth
+   way in, m5). N2, N3: read and confirmed (the writer's 13 own throws all lower the count first). N4: real,
+   removed. N5: real, closed. N6: `is_static` is written through an unchecked cast (`serialization.c` 3646).
+   N7: real (and a refusal of the old reader would also clear the new one from the context). N8: narrowed
+   (point 5). N9: real, unchanged. **Q1:** the recommendation (an exception, raised after the mutex is taken
+   and the slot is seen empty, with the mutex released, before `enter_reader`) is sound; a null would move the
+   crash into code that does not expect one. **Q2:** sound and, with m1, stronger than the record says; doing
+   it before Q1 would trade stubs for crashes, as the record says. Neither question is a reason not to accept
+   this diff: both crashes exist before it in the same place.
+
+### Not checked by the reviewer
+
+Builds of the first three commits alone; the unit tests run or the mutation run of 8.4 repeated (no build was
+allowed); the evidence job's runs on `kb4-*` (suites, Rakudo, spectest, differential, valgrind); `run-part2.sh`
+itself on `kb4-*` (only the recorded outputs were compared, and the probe run); a Raku program; two threads in
+OB54's window or in m2; a Debug build; the Zig-side builds of the repr-test root; anything of P6opaque beyond
+`try_get_slot` and `MVM_p6opaque_attr_offset`.

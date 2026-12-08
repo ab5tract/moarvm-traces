@@ -1,0 +1,32 @@
+# run-probe.sh, 2026-12-08, by the reviewer (load about 1.8). Output lines
+# cut at 200 characters; of the AddressSanitizer run the report's first
+# frames only.
+
+=== kb3-c4 (before: 6f6152cfe and the first part)
+STable 3 (P6int): row start, byte 568: 151 -> 0
+before: locks held 0, collections while 300,000 strings are made: some
+caught: Invalid dependencies table index encountered (index 24)
+after : locks held 1, collections while 300,000 strings are made: some
+timeout: the monitored command dumped core
+exit 139
+
+=== kb4-c4 (after: 6fb94279d)
+STable 3 (P6int): row start, byte 568: 151 -> 0
+before: locks held 0, collections while 300,000 strings are made: some
+caught: Invalid dependencies table index encountered (index 24)
+after : locks held 0, collections while 300,000 strings are made: some
+timeout: the monitored command dumped core
+exit 139
+
+=== kb4-a4, runner kba-zz/bin/nqp-m, ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66
+STable 3 (P6int): row start, byte 568: 151 -> 0
+before: locks held 0, collections while 300,000 strings are made: some
+caught: Invalid dependencies table index encountered (index 24)
+after : locks held 0, collections while 300,000 strings are made: some
+==ERROR: AddressSanitizer: SEGV on unknown address 0x0000000000e8
+    #0 in enter_reader src/6model/serialization.c:3155:44
+    #1 in MVM_serialization_demand_object src/6model/serialization.c:3231:5
+    #2 in MVM_sc_get_object src/6model/sc.c:222:15
+    #3 in MVM_sc_get_sc_object src/6model/sc.h:36:12
+    #4 in MVM_interp_run src/core/interp.c:3020:40
+exit 66
