@@ -110,6 +110,13 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB69 | `change_type` to a mixin type that adds a flattened attribute never initializes the new slot: the zeroed bytes of a P6bigint attribute read as a big integer with a NULL pointer (a fresh object of the mixin type reads 0) | 6model/reprs/P6opaque.c:change_type, allocate_replaced_body (no `initialize` of the flattened slots beyond the copied bytes) | reproduced by the review's probe: exit 139 on `kb3-c4`, `kb3-zz`; AddressSanitizer: SEGV in `mp_count_bits` from P6bigint `get_int` from `get_attribute` 299. The probe is not kept | a crash at the first read of the added attribute | from nqp: a role with a flattened big-integer attribute mixed into an object; from Raku not established (two attempts did not build the role) | shared C |
 | OB70 | `change_type` to a type that was never composed dereferences its NULL REPR data | 6model/reprs/P6opaque.c:change_type 1425 | reproduced by the review's probe: exit 139 on `kb3-c4`, `kb3-zz`; SEGV in `change_type` on `kb3-a4`. The probe is not kept | a crash | `Metamodel::Primitives.create_type(:mixin)` without `compose_type`, then `rebless`: from Raku without `nqp::` ops by reading, not run from Raku | shared C |
 | OB71 | `compose` accepts a flattened attribute as a positional or associative delegate: it tests the attribute type's boxed primitive where it means "not flattened", so a flattened NativeCall attribute passes and its bytes are used as an object pointer | 6model/reprs/P6opaque.c:compose 1003-1005, 1026-1028 | reproduced by the review's probe: `nqp::elems` exits 139 on `kb3-c4`, `kb3-zz`. The probe is not kept | a crash at the first delegated operation | a hand-made type; not from Raku without `nqp::` | shared C |
+| OB72 | a lookup of an empty slot of a serialization context that has no reader dereferences the null reader | 6model/serialization.c: MVM_serialization_demand_object, _stable, _code (since `76fdc99f5` in `enter_reader`); 6model/sc.c 216-222, 289-292, 348-357 send every empty slot to the demand | reproduced: exit 139 in three rows of `ob-repro/KB2-repossession/run-part2.sh`, SEGV under AddressSanitizer | a crash | after any refused load (a `wval` of the unit, `nqp::scgetobj`), and for a hole in a context made with `nqp::createsc`; from Raku: a caught failed load of a damaged precompiled file, then a use of the unit (read, not run) | shared C |
+| OB73 | `MVM_cu_obtain_string` raises `allocate_in_gen2` around `MVM_string_utf8_decode`, which can throw: the count stays raised and the thread allocates in the old generation from then on | core/compunit.c about 249-256 | read | every allocation of the thread goes to the old generation | a compilation unit with a string that does not decode | shared C; since `76fdc99f5` healed when the throw comes inside a reader entry |
+| OB74 | the serialization writer raises `allocate_in_gen2` and lowers it before each of its own throws; a throw of a function it calls leaves it raised | 6model/serialization.c 1388, 1450 | read | as OB73 | a serialization that throws in a REPR's `serialize` and is caught | shared C |
+| OB75 | `MVM_serialization_deserialize` sets `is_static` on every entry of the list of static code it is given without checking that the entry is code | 6model/serialization.c 3515-3519 | read | a write into an object of another REPR | `nqp::deserialize` with a hand-made list | shared C |
+| OB76 | a second `MVM_serialization_deserialize` on a context that has a reader stores the new reader over the old, which leaks with its blocks | 6model/serialization.c 3505 | read | a leak; the old reader's unread rows are lost | `nqp::deserialize` twice on one context | shared C |
+| OB77 | a repossession that gives a type another kind of container spec than it has is not refused: containers that exist are then read by the new kind's functions | 6model/serialization.c: deserialize_stable, the exchange | read | wrong reads through existing containers | a crafted or mismatched precompiled file | shared C |
+| OB78 | after a throw that is not the reader's own, inside `MVM_serialization_force_stable` or the work loop, the index being read is off the work list: its STable or object stays half read and is never read again | 6model/serialization.c: work_loop, MVM_serialization_force_stable | read | a half-read object in use after a caught failed load | a damaged file, a caught exception, the process going on | shared C; moot if every throw removes the reader (the owner's question Q2 of `kb-repossession-part2.md`) |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -206,8 +213,8 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB50 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P2 `1bb6296c7`: a row with another layout is refused, for P6opaque and the six other REPRs; one limit for the struct REPRs in the entry's status line; `kb-repossession.md`. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB51 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P3 `bfdd27f90`, completed after the review by `8a5bb530d` (a row whose REPR name is no REPR's, or missing, is refused as a conflict too, without a lookup that throws): the slot and the row's REPR are checked where the entry is read; `kb-repossession.md` sections 5 and 12.1. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB52 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P4 `3bd9ddd23`: the copy takes what the source holds and the new block takes; `kb-repossession.md`. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
-| OB53 | open (shared C: `serialization.c`; read only) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
-| OB54 | open (shared C: `serialization.c`, `containers.c`; read only) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
+| OB53 | fixed on `zig-known-bugs`, evidence and review pending (`76fdc99f5`, `39ab3df93`: an exception puts back the gen2 count, the working count, the read position and the mutex; `kb-repossession-part2.md`) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
+| OB54 | fixed on `zig-known-bugs`, evidence and review pending (`17447ad80`: the container spec and data are read aside and exchanged with the row) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB55 | open (shared C: CArray, P6opaque; read only but one throw). Its MultiDimArray item no longer happens since Task 2's fix, 2026-12-08 (`kb-repossession.md` section 11) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB56 | open (shared C: `exceptions.c`, `frame.c`, `callstack.c`; run on the AddressSanitizer builds, not fixed) | found by "the other known bugs", the AddressSanitizer build's suites, 2026-12-08; `kb-asan.md` section 8.1 |
 | OB57 | open (shared C: MultiDimArray, `nativecall.c`; run once with leak detection on, not triaged, not fixed) | found by "the other known bugs", the AddressSanitizer build's leak trial, 2026-12-08; `kb-asan.md` section 8.2 |
@@ -221,10 +228,17 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB65 | open; fix proposed (P7) | the same |
 | OB66 | open; fix proposed with P4 (question 7) | the same; read only |
 | OB67 | open; not in Task 3 | the same; read only |
-| OB68 | open; not in Task 3 (the family of OB53) | the same |
+| OB68 | fixed on `zig-known-bugs`, evidence and review pending (`9d4b3f891`) | the same |
 | OB69 | open; proposed for P8 of Task 3 (review finding I1) | found by the review of the P6opaque proposal, 2026-12-08; `kb-reviews.md` |
 | OB70 | open; proposed for P8 of Task 3 (review finding I2) | the same |
 | OB71 | open; proposed for P3 of Task 3 (review finding m4) | the same |
+| OB72 | open; waits for the owner's answer (Q1 of `kb-repossession-part2.md`: an exception text) | found by "the other known bugs", Task 2 second part, 2026-12-08 |
+| OB73 | open; not in a task | the same; read only |
+| OB74 | open; not in a task | the same; read only |
+| OB75 | open; not in a task | the same; read only |
+| OB76 | open; not in a task | the same; read only |
+| OB77 | open; not in a task | the same; read only |
+| OB78 | open; waits for the owner's answer (Q2) | the same; read only |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
