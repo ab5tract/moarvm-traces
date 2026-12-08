@@ -121,6 +121,9 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB80 | an attribute name read as NULL (string heap index 0) makes every lookup that reaches that entry throw "requires a concrete string", so the names behind it in the class cannot be found | 6model/reprs/P6opaque.c:deserialize_repr_data, try_get_slot | read (a throw, not the crash Step 0 of Task 3 said) | attributes that cannot be found | a damaged or crafted precompiled file | shared C |
 | OB81 | an STable that was stubbed with a size, whose row then threw outside the reader's own refusal (so it has no REPR data, and stub objects of the old size may exist), and that a later row of another size repossesses, takes the row's size in the exchange (since `e60e9d5f9`; before, it kept the old size with the new layout, wrong the other way) | 6model/serialization.c:exchange_with_read_aside_stable | read, not run | objects of two sizes under one type | hand-made contexts, a caught failed load, then a repossession | shared C; closed if every throw removes the reader (Q2 of `kb-repossession-part2.md`) or by a refusal in the exchange |
 | OB82 | `compose` divides by an alignment of 0 from a flattened type's storage spec (`align_to` in both passes) where both readers refuse it | 6model/reprs/P6opaque.c:compose | read; no REPR of the VM reports such a spec | a division by zero | a dynamically registered REPR | shared C; waits for a text (the owner) |
+| OB83 | `nativecast` to a type of 1, 2 or 4 bits reads 8 bytes (the default arm of the switch on the width) from a source that may be one byte long | core/nativecall.c 696 | reproduced from Raku on `kb5-az`: heap-buffer-overflow, READ of size 8 (`ob-repro/KB4-nativecall/`) | a read past the source | from Raku: `nativecast` with a sub-byte native type | shared C |
+| OB84 | binding a value of a wider subclass to an inlined CStruct member copies the value's `struct_size` into the member's room: the check compares the REPR id only | 6model/reprs/CStruct.c 640-642 | reproduced from Raku on `kb5-az`: heap-buffer-overflow, WRITE of size 40 | a write past the member, into the next members or past the struct | from Raku: an `HAS` member bound to an object of a subclass with more members | shared C; CPPStruct and CUnion to be checked for the same |
+| OB85 | a second compose that CArray refuses frees the type's REPR data and nulls the pointer before it throws: an array that exists segfaults at its next use | 6model/reprs/CArray.c:compose | reproduced: exit 139 (`ob-repro/KB4-nativecall/recompose/`) | a crash | a second `compose_type` of a CArray type with an element type it refuses | shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -247,6 +250,9 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB80 | open; not in a task | the same; read only |
 | OB81 | open; waits for the owner's answer to Q2 of the second part of Task 2 | found by the wave after Task 3, 2026-12-09; read only |
 | OB82 | open; waits for the owner (a text) | the same; read only |
+| OB83 | open; fix proposed (P3 of `kb-nativecall-proposal.md`) | found by "the other known bugs", Task 4 Step 0, 2026-12-09; `ob-repro/KB4-nativecall/` |
+| OB84 | open; fix proposed (P7) | the same |
+| OB85 | open; fix proposed (P2) | the same |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -3173,6 +3179,23 @@ type of 65,536 or more classes makes the writer loop without end; the reader cut
 **OB64**: the reader narrows each number to 16 bits before any comparison could run, so a damaged value
 of 65,536 + k reads as k. The review's m6 (a plain throw inside the reader leaves the reader's
 bookkeeping raised) is OB53.
+
+## What Step 0 of the native-call task found (added 2026-12-09)
+
+`kb-nativecall-proposal.md`, reproductions `ob-repro/KB4-nativecall/`, outputs `kb-nativecall-raw/`, at
+MoarVM `240095695` on the `kb5-*` prefixes. Reproduced by runs: OB39 (not reachable from Raku: a HOW
+composes a type in its declaring unit), OB58 (all six REPRs; CArray from Raku through
+`Metamodel::Primitives.compose_type`), OB48 (two of its three counts, CStruct only; 136 bytes in five
+blocks left by a throw), OB34 (from Raku: a `uint8` box of 255 made by `nativecast` prints
+18446744073709551615 as `%lu`), D12 (from Raku: `nativesizeof` of a 1, 2 or 4-bit type is 0 and
+`Pointer[...].add(2)` moves 0 bytes), row 8 of the P6opaque table (the object under a `dimensions` key
+is read as P6opaque REPR data), OB57 (three leaks, all the VM's and not the tests': `set_dimensions`
+leaks the storage on a failed CAS, `copy_to` overwrites the dimensions block `allocate` made,
+`MVM_nativecall_build` overwrites the argument arrays and the symbol name of a body built before; from
+Raku: a shaped array cloned, a native sub rebuilt). Read only: OB55's CArray and MultiDimArray items,
+OB59. **Proposed to strike: the member half of OB41** (the three struct REPRs refuse a member of 1, 2 or
+4 bits at compose, "only supports native types that are a multiple of 8 bits wide", so none reaches
+`bits / 8`); the owner rules. New: OB83, OB84, OB85 in the table above.
 
 ## Not verified in this pass
 
