@@ -169,3 +169,115 @@ rows on `kb2-c4` reproduce `out-review-before/`.
 
 Not checked: an AddressSanitizer run of the padded block (the evidence run's); two threads; a damaged
 UTF-8 string; a Debug build.
+
+## Task 3, the proposal before the owner's rulings, reviewed 2026-12-08
+
+Reviewer: Opus. Reviewed: `kb-p6opaque-proposal.md` (traces `284b7c6`), against `P6opaque.c` and the rest of
+`src/` at MoarVM `6f6152cfe`, nqp `0a9a097f8`, Rakudo `96e42c25eb`. A reading review: no build, no edit under
+`src/`. Four probe programs were written to `/tmp` (not kept) and run for seconds on `kb3-c4`, `kb3-zz` and
+`kb3-a4` (the last with `kba-zz`'s `nqp-m`, as `run.sh` does). The code was read before the proposal's
+argument for each point.
+
+Verdict: nothing Critical; three Important; ten Minor. The two strikes hold (row 9 with a condition on what
+the comment says). P3, P4, P7, P8 and P9 hold with conditions; P2, P5 and P6 hold. Two of the Important
+findings are defects of `change_type` that the proposal neither lists nor fixes and that belong in P8; the
+third is a change P9 proposes that would leak in the P6int and P6num readers, C and Zig alike.
+
+### Findings
+
+| # | Finding | Evidence | What I would do |
+|---|---|---|---|
+| I1 (Important) | `change_type` never runs `initialize` for the flattened slots the new type adds. `allocate_replaced_body` gives a `calloc`'d body; a P6bigint slot of all zeroes has a flag that is not `MVM_BIGINT_32_FLAG`, so it reads as a big integer whose `mp_int *` is NULL. An object created of the same mixin type reads 0. P6bigint is the one inlineable REPR with an `initialize` (C; none of the Zig REPRs has one) | run: a hand-made mixin type whose added class has one attribute of a `P6bigint` type, `nqp::rebless`, then `getattr_i`: exit 139 on `kb3-c4` and `kb3-zz`; on `kb3-a4` "SEGV on unknown address 0x000000000000 ... mp_count_bits ... get_int P6bigint.c:117 ... get_attribute P6opaque.c:299". Reach from Raku (a role whose attribute has `Int.^attributes[0].type`) not established: my two attempts did not build the role | in P8: after the copy, call the new type's `initialize` for every slot of `initialize_slots` that lies outside the bytes copied from the old body (the classes the new type adds). A row of `rebless/` with an added `P6bigint` attribute as its test |
+| I2 (Important) | `change_type` dereferences the new type's REPR data without asking whether it is composed (`new_repr_data->name_to_index_mapping`, 1425): a rebless to a mixin type that was never composed is a NULL dereference | run: `nqp::newmixintype`, no `composetype`, `nqp::rebless`: exit 139 on `kb3-c4` and `kb3-zz`; `kb3-a4`: "SEGV on unknown address 0x000000000040 ... in change_type P6opaque.c". The same reach as the layout check ruled in (`Metamodel::Primitives.create_type(:mixin)` without `compose_type`) | in P8, before the walk: refuse with a "must compose %s before" text of the file's kind; one more row in `rebless/` and M-number in section 4 |
+| I3 (Important) | P9 has `deserialize_stable` call "the REPR's `deserialize_stable_size`" on the second STable of a repossessed row. For P6int and P6num that function also *reads the REPR data* when the STable has none (`P6int.c` 274-278, `P6num.c` 214-218; `p6/int.zig` 491-494, `p6/num.zig` 396-399), and the second STable has none: the row's REPR data would be read into it there and again by `deserialize_repr_data` a moment later, and the first block leaks. Separately, `exchange_with_read_aside_stable` exchanges the REPR data and does not touch `size` (serialization.c 2734-2758), so P9's "the STable takes the row's size with the row's REPR data" when the held type has no REPR data needs a line in the exchange that P9's "Where" does not list | read | restrict the new call to what P9 needs (P6opaque), or let the P6opaque reader compare its layout with the size it computes from the same row itself; say in "Where" that the exchange gives the held STable the row's size in the first-layout case |
+| m1 | OB63 is wider than listed: the expression JIT's `sp_fastcreate` template passes the size operand to `MVM_gc_allocate_nursery` as a signed 16-bit constant (`core_templates.expr` 2931-2938, `expr.c` 234-236), so a specialised `create` of an object above 32,767 bytes would ask for a negative size; the lego JIT's `emit_fastcreate` reads it unsigned (`emit.dasc` 417) | read; a probe of a 4,200-attribute class created 200,000 times ran right on `kb3-c4` with the JIT on and off, but the spesh log shows no `sp_fastcreate` of that type, so it says nothing | name the template in OB63 and in question 3: option (a) must cover the size operand too; option (b) covers it |
+| m2 | A smaller limit P7 leaves out: the name map's classes. `serialize_repr_data` counts them in `MVMuint16` (1102, 1154-1157): a type with 65,536 or more classes in its protocol makes that loop wrap and never end; the reader cuts the count to 16 bits (1235); `compose` checks nothing (`mro_count` is 64-bit). Classes without attributes count, so neither of P7's limits catches it. Hand-made protocols only | read | a third limit in P7: at most 65,535 classes, refused by `compose` and by the reader |
+| m3 | The reader narrows before it could check: the count to `MVMuint16` (1183), each unbox pair's REPR id and slot (1217-1218), the name map's slots (1250), the delegate slots (1259-1260) and the box slots into `MVMint16` (1206-1212). A damaged 65,536 + k reads as k and passes any check made after the cast; a pair (65,536, 0) becomes (0,0) and is skipped as padding | read | P3 and P4 say that every number is compared as the 64-bit value read, before it is stored into a narrower field |
+| m4 | `compose` takes a flattened attribute as a delegate when its type boxes no primitive: the test at 996 and 1019 is `unboxed_type == MVM_STORAGE_SPEC_BP_NONE`, which a flattened NativeCall also has. P3's reader rule ("a delegate slot is the slot of an attribute that is not flattened") would refuse a file that this `compose` writes, against P3's "every slot a sound file holds is taken" | run: a hand-made class whose one attribute is of a NativeCall type with `positional_delegate`: composes, then `nqp::elems` exits 139 on `kb3-c4` and `kb3-zz` | make `compose` refuse it with the existing "Positional/Associative delegate attribute must be a reference type", testing `inlined`; then P3's claim holds |
+| m5 | Two statements about a collection are not quite right. (a) 2.9's last bullet: the reader's stores are harmless "because the second generation does not move"; it does not move, but it is swept. The auto-vivification values nqp's `@` and `%` attributes have are read inline (`REFVAR_VM_ARR_VAR`, `REFVAR_VM_HASH_STR_VAR`, serialization.c 1946-1975) into new objects that only the uninstalled block holds; a later read of the row that demands an object of an SC another thread is reading blocks on that SC's mutex (`MVM_sc_get_object` 216-222, `MVM_reentrantmutex_lock` marks the thread blocked, ReentrantMutex.c 145-149), and a full collection there frees them. P4's filling pass still demands such objects (`sc_working`), so it narrows the window and does not close it. (b) If `compose`'s window could collect, its unrooted C locals (`info`, `class_info`, `attr_list`, `type_obj`, `attr_info`, `name_obj`, `type`) would be stale as well, so P4's first alternative would not "close row 9's window too" | read; needs two threads; not run | (a) correct 2.9's bullet; if the owner wants it closed, root the auto-vivification values until the install. (b) the comment P6.2 proposes at the first store names the locals together with the REPR data |
+| m6 | An exception thrown with `MVM_exception_throw_adhoc` from inside a REPR reader leaves `tc->allocate_in_gen2` raised (`MVM_serialization_demand_stable` sets it at 3236, only `fail_deserialize` lowers one level, 1514), with `sr->working` raised and the SC's mutex held: after a caught load failure the thread allocates in the second generation. P6opaque's existing refusals do this, and so would M1 to M4, M10 and P5's throw from `value_desc_cont_post_deserialize` (2963). Shared C, not P6opaque's own | read | not for Task 3; register it beside OB68 (or under OB53) |
+| m7 | P6 changes a meaningful answer: for a flattened `str` attribute the eight bytes read are exactly the string pointer, so today's "not initialized" (NULL) is right, and P6 would answer 1 | read (`inited` rows cover `int`, `num` and 8-bit attributes only) | question 2 says so, with the choice of keeping the pointer test for P6str |
+| m8 | Messages: the format specifiers match their arguments (16-bit fields promote to `int` for `%d`; `num_attrs` and `st->size` are `MVMuint32` for `%u`). Beside them: `is_attribute_initialized`'s existing "must compose %s before using bind_attribute_boxed" (482) names another function; M5 and M6 start lowercase after "While composing %s:" where the neighbours start with a capital; M5 says 65535 where every size is a multiple of 8 (65,528); the missing-name text ends "when trying to get the offset of" (as "get atomic reference to" does) | read | fix 482 with P5's texts; capitalise M5 and M6; the rest the owner's taste (question 6) |
+| m9 | P10's comment says why no barrier is needed; it should also say that the copy *moves* what a flattened attribute owns (P6bigint's `mp_int`, NativeCall's strings and arrays; their `copy_to` deep-copies, P6bigint.c 76-90, NativeCall.c 21-60), which is why the old block is freed with `MVM_free` and no `gc_cleanup`, and that this needs the new body not to be shorter (a cut copy leaks what lies past the end; P8 makes that unreachable through `change_type`) | read | two more sentences in P10's comment |
+| m10 | P4's cost: the checking pass reads every inline auto-vivification value once more, which allocates a list or hash per `@`/`%` attribute of an nqp class (garbage in the second generation until a full collection) | read | P4's cost run (section 7, run 3) counts it; or the checking pass skips inline references by kind without building them |
+
+### Per point of the brief
+
+1. Row 12 strike: holds. The barrier records the holder (`wb.c` 10-19); a young collection marks each remembered
+   object through its REPR (`roots.c` 330-371, Zig `roots.zig` 482-517 the same), and P6opaque's `gc_mark`
+   follows `replaced`; the copy stores no pointer the object did not hold, nothing between the `memcpy` and the
+   switch allocates, and `MVM_CF_REF_FROM_GEN2` is a mark on the referenced object (C `collect.c` 254, Zig
+   `collect.zig` 477) that the copy does not touch. A flattened `copy_to` is not needed: the `memcpy` is a move
+   (m9). Row 9 strike: holds with a condition. Between 827 and 1063 `compose` calls `MVM_repr_at_pos_o`,
+   `MVM_repr_at_key_o`, `exists_key`, `elems`, `MVM_repr_get_str`, `get_storage_spec`,
+   `MVM_6model_note_type_used` (a flag), `MVM_ASSIGN_REF` and `mk_storage_spec`. With VMArray and MVMHash (what
+   nqp, Rakudo, and also `Metamodel::Primitives.compose_type`, which converts every list and hash with
+   `nqp::list` and `nqp::hash`, pass) none allocates or blocks; a string or P6str-boxed name does not allocate;
+   a name of another kind throws (no collection). The Zig REPRs' `get_storage_spec` return a static or the REPR
+   data's spec. Only a hand-made `nqp::composetype` with a REPR whose `at_pos`/`at_key` allocates (CArray of
+   structures; an `nqp::ctx()`, whose `at_key` may vivify a lexical) opens it, and then the locals too (m5 b).
+2. P3: holds with conditions (m3, m4). `compose` sets a pair only for a flattened box target under
+   `REPR(type)->ID` (957-962), and a deserialized flattened STable is the same object as the attribute type's,
+   so the ids agree; REPR id 0 is MVMString, `MVM_STORAGE_SPEC_REFERENCE` (MVMString.c 81-88): never flattened.
+   The writer's padding count cannot go negative (a padding pair appears only when there is room). Dynamic REPR
+   ids remain open, as the proposal says.
+3. P4: holds with conditions (m5, m10). The read functions keep no state but the offset; nested demands save
+   and restore the position (`stub_stable` 2195-2240); a second read finds every reference stubbed; a demand
+   that threw in the checking pass throws there; `reader->current_object` is NULL while an STable is read (set
+   only around an object, 2995-3002), so the inline lists are not pushed to `owned_objects` twice; P6int and
+   P6num flattened types carry their REPR data from the stub (their `deserialize_stable_size`), so the spec
+   does not change between the passes. Not deterministic: an inline reference builds a new object on each read
+   (harmless garbage), and a read can still block (m5). For `compose`, the REPR functions of VMArray, MVMHash and
+   P6opaque delegates are idempotent; a protocol's `MVMContext` is not (vivification), hand-made only.
+4. P7: holds with conditions (m1, m2). 65,528 and 32,768 are the right numbers: `MVMCollectable.size` is 16 bits
+   (6model.h 215); `initialize_slots`, `gc_mark_slots`, `gc_cleanup_slots` are `MVMint16` ended by -1; the box
+   and delegate slots `MVMint16`; `num_attributes` and `gc_obj_mark_offsets_count` `MVMuint16` (32,768 fits);
+   `MVM_p6opaque_get_bigint_offset` returns `sizeof(MVMObject)` + offset in 16 bits, under the size; PEA and
+   deopt use 32-bit counts and `MVMuint16` offsets. The smaller hidden limit is the number of classes (m2).
+5. P8: holds with conditions (I1, I2). The flattened STables compared by identity are the same objects in a
+   deserialized base type and a mixin type composed in this process: both come from the attribute type's
+   STable, an SC's STable is one object per process, and Task 2's exchange keeps the STable's identity.
+   Rakudo's sites (`Raku/Metamodel/Mixins.nqp` 46-60, `Raku/ast/type.rakumod` 1188, `Raku/Grammar.nqp` 1467 and
+   1508, `Array/Jagged.rakumod` 44) and nqp's `NQPClassHOW` mixin rebless to a type the same HOW composed from
+   the shared classes' own attribute objects; a sibling mixin or a shorter type is refused today by the
+   existing class-key walk, so P8 adds no refusal for them. A type cannot be composed twice ("already
+   composed", 751). Not verified by run against roast: run 1's census has no spectest stage, so run 5 (the
+   spectest on the fixed build) is the one that would show a refused legitimate rebless. The cost estimate is
+   sound: the compares touch the two REPR data blocks, against a `calloc` and a copy.
+6. P9: holds with a condition (I3). For a new STable both sizes are recomputed from the row by today's
+   functions (the file stores neither), so files written before Task 1 read equal; zero attributes and the
+   final alignment agree (both start at `sizeof(MVMP6opaque)` resp. the body and align to a pointer); a
+   flattened type's spec is final from its stub (point 3) and the reader's work list is a stack (3011-3028), so
+   a class is never sized before and laid out after its flattened type's REPR data. A flattened type that is not
+   inlineable gives two different sizes and is refused by the equality, which is the right outcome.
+7. P5, P6, P2: hold. `MVM_p6opaque_attr_offset`'s only callers are `containers.c` 202-205, at
+   `setcontspec` and in `post_deserialize`, which runs after the REPR data and the exchange (2963); no spesh or
+   JIT caller. `attrinited` is not lowered by spesh; the JIT calls the REPR's own function (graph.c 968-996), so
+   P6 reaches it. `slice` reaches `oslice` from the interpreter (interp.c 5205-5213) and from the JIT through
+   `MVM_repr_pos_slice` (reprconv.c 73-80) alike.
+8. Messages: see m8; nothing a reader could not act on, except that M9's "attribute %s" should say which
+   type's attribute it names when the names differ (the `exchanged` case).
+9. Not listed by the proposal: I1, I2, m4, m6. Zig: no proposed change breaks the Zig REPRs beside P6opaque
+   but I3, which leaks in the Zig P6int and P6num readers as in the C ones.
+
+### The seven questions, in the light of this
+
+1. As put.
+2. Add `str` (m7): today's answer for a P6str attribute is right; the choice is "1 for every flattened
+   attribute" or "1, but the pointer test for `str`".
+3. Option (a) includes the `sp_fastcreate` template's size operand (m1).
+4. Add the limit of 65,535 classes (m2).
+5. Add that every number is compared before it is narrowed (m3), and that `compose` refuses a flattened
+   delegate (m4), without which P3 refuses files `compose` writes.
+6. Add the texts for I2 and the correction of 482 (m8).
+7. As put.
+New: whether I1 and I2 go into P8 (they are in the ruled-in function and have the same reach). Among the
+choices "decided by me": P9's call of `deserialize_stable_size` on the second STable (I3).
+
+### Not checked by the reviewer
+
+No build, so nothing proposed was tried. I1 from Raku; the `sp_fastcreate` template by a run (m1); m5 and m6
+by a run (two threads; a load failure followed by a look at `allocate_in_gen2`); the census and run 5 (P8
+against roast); a Debug build; every REPR's `at_pos`, `at_key` and `elems` (VMArray, MVMHash, P6opaque,
+MVMContext, CArray read); `debugserver.c`; the Zig REPRs other than P6int and P6num line by line; the
+reproductions' outputs beyond the files named.
