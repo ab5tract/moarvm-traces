@@ -139,8 +139,12 @@ that allocates in the nursery and `none` on one that does not; the working count
 the context returns.
 
 Not shown by a run: OB54's window without a throw (a second thread would have to read in the microseconds
-between 2878 and 2964); the two [read] items of 2.1; the mutex left held by `fail_deserialize` inside a
-demand (the unit test of section 8.4 holds the unwinder's side of it).
+between 2878 and 2964); the two [read] items of 2.1.
+
+*Corrected after the review (m5).* This paragraph also listed "the mutex left held by `fail_deserialize`
+inside a demand" as not shown. The reviewer's probe shows it, and it is a row of `run-part2.sh` since the
+wave of section 14: `demand: the reader's own refusal inside a demand` prints `locks held 1` on `kb3-c4`
+and `locks held 0` on `kb4-c4`, and then ends in Q1's segmentation fault [ran, section 14].
 
 The `cont` row under LeakSanitizer also reports 112 and 1,008 bytes `in deserialize_repr_data P6opaque.c`,
 before and after: P6opaque's REPR data that its own function had not stored yet when it threw. That is
@@ -385,13 +389,28 @@ No code object at index %PRId64 of serialization context '%s': the slot is empty
 
 Today, and after this part: `fail_deserialize` removes the reader, so the context is dead (and Q1's case
 from then on); any other function's throw leaves the reader, and after this part it reads on lazily. In
-that state the steps of `MVM_serialization_deserialize` behind the throw have not run: repossessions that
-were not reached are made at the demand of their slot (the reader stays in its repossession window), the
-row whose read threw is not read again (it was taken off the work list), and the unit's code believes the
-load failed. Removing the reader on every throw would make the two kinds of failure one: a load that
-throws is refused whole. It changes what a program sees after such a throw (lookups in that context then
-meet Q1's answer where they get objects today), so it is the owner's. Recommendation: yes, once Q1 has an
-answer; before that it would trade stubs for crashes.
+that state the steps of `MVM_serialization_deserialize` behind the throw have not run. What that means
+for a repossession that was not reached [read; *corrected after the review (m1)*: this sentence said
+"repossessions that were not reached are made at the demand of their slot", which is true of neither
+kind]:
+
+- *An object.* The reader stays in its repossession window, so a demand of the slot installs the original
+  object there (`MVM_serialization_demand_object` calls the install half, `install_object_repos`). The
+  other half is the repossession loop's, which does not run again: the object's body is not cleared, its
+  type is not changed, and its slot is not put on the work list. The slot holds the original object with
+  its **old** contents, and the row is never read into it.
+- *An STable.* `MVM_serialization_demand_stable` has no repossession window. The slot is empty, so a demand
+  stubs a new STable and reads the row into it, in place: the context then holds a **second** STable for
+  the type, read fresh, beside the STable the type's objects use, which is never updated.
+
+Neither is a crash; before this part the slot got a stub that was never read. The row whose read threw is
+not read again (it was taken off the work list), and the unit's code believes the load failed. This is one
+more reason for the recommendation below.
+
+Removing the reader on every throw would make the two kinds of failure one: a load that throws is refused
+whole. It changes what a program sees after such a throw (lookups in that context then meet Q1's answer
+where they get objects today), so it is the owner's. Recommendation: yes, once Q1 has an answer; before
+that it would trade stubs for crashes.
 
 ## 10. Callers, the format, and reach from Raku
 
@@ -473,7 +492,8 @@ how many repossessed rows carry a container spec, by kind.
 
 Not run: everything in section 12; any Raku program; the three commits before the last on their own; a
 second thread in OB54's window; a failure of `fail_deserialize` inside a demand as a row; the collector on
-a half-made reader (N5).
+a half-made reader (N5). (*After the review:* the three commits were built, each on its own, and the
+failure inside a demand is a row; section 14.)
 
 Unsure:
 
@@ -489,3 +509,89 @@ Unsure:
   reorder them, a reader with the old spec and the new data) hold here as well, and matter only for N8.
 - The save and restore in `MVM_interp_run_nested` runs on no path today. It is there so that the list's
   meaning ("entries above the jump's target") holds if a callback ever runs under a reader.
+- *Added after the review (m3).* That save and restore does not cover a throw from `initial_invoke`, which
+  `MVM_interp_run_nested` reaches through `MVM_interp_run` before the nested runloop's `MVM_setjmp`
+  (`src/core/interp.c` 184, 194): `tc->interp_jump` is still the outer runloop's then, the jump abandons
+  `MVM_interp_run_nested`, and the list it set aside stays set aside, so entries below the nested runloop
+  would never be unwound. Reachable in kind (dispatching the callback's frame resolves static lexicals
+  through `MVM_sc_get_object`, which can throw); the same path skips every other restore of
+  `MVM_interp_run_nested` already, and no reader entry is below a nested runloop today [read, the
+  reviewer's finding; not run, no code written for it].
+
+## 14. After the review: the wave of 2026-12-08
+
+The review of this part (`kb-reviews.md`, "Task 2, the second part, reviewed 2026-12-08") has eight minor
+findings. A later agent (the wave that also closed P9 of Task 3, `kb-p6opaque.md` section 10) took them;
+this section is its record, and the corrections it made above are marked "after the review". OB72 (Q1's
+segmentation fault) and Q2 are the owner's: no code was written for them.
+
+| finding | what was done |
+|---|---|
+| m1 | the record corrected: section 9, Q2 says what a reader that reads on does for a repossession that was not reached, apart for an object and an STable [read: `serialization.c`, `MVM_serialization_demand_object` and `install_object_repos`, `MVM_serialization_demand_stable`] |
+| m2 | `0bb1a6ef1`, comment only: the unwinder's comment says that the working count and the read position are stored as values and not counted back, that a demand makes its entry under the context's mutex and the entry of `MVM_serialization_deserialize` under none, and that a demand of the same context from another thread during a load is not supported, as before |
+| m3 | the record: a line under "Unsure" in section 13 |
+| m4 | nothing, as the review says |
+| m5 | a row of `run-part2.sh`: `demand: the reader's own refusal inside a demand` (`part2/damage-own.py` got the mode `row-start`, the reviewer's damage); section 3's sentence corrected. Outputs below |
+| m6 | `c51191956`, comment only: the comment "Call post deserialize handlerse." stood between the two branches; it is inside the `else if` now and names its branch ("Any other STable: call the post deserialize handler in place.") |
+| m7 | each of `76fdc99f5`, `9d4b3f891`, `39ab3df93` built once on its own, below |
+| m8 | nothing, as the review says |
+
+### 14.1 The row of m5 [ran]
+
+`kb-repossession-part2-raw/wave/m5-before/` (`kb3-c4`: the tip of this part's "before"; `kb4-c4`: this
+part's four commits), specialiser on and off alike:
+
+| prefix | exit | after the caught refusal |
+|---|---|---|
+| `kb3-c4` | 139 | `caught: Invalid dependencies table index encountered (index 24)`, `after : locks held 1, collections while 300,000 strings are made: some` |
+| `kb4-c4` | 139 | the same refusal, `after : locks held 0, collections ...: some` |
+
+The exit status 139 on both is OB72 (Q1): the refusal removed the reader, and the program's next lookup in
+that context reads through the null reader. It is recorded as it is. On the wave's final builds (`e8c4fe554`;
+`kb-repossession-part2-raw/wave/final/`): `kbt-c4`, `kbt-c3`, `kbt-zz` and the Debug build `kbt-d4` print
+what `kb4-c4` prints, exit 139; `kbt-a4` and `kbt-az` print the same lines and then `AddressSanitizer:
+SEGV on unknown address, in enter_reader serialization.c`, exit 66, in the plain pass and in the leak
+pass alike.
+
+The row makes `run-part2.sh` 13 rows. The kept outputs `out-part2-after*/` have 12: a comparison shows the
+new row as an added one.
+
+### 14.2 The three commits, each built on its own (m7) [ran]
+
+Each commit was exported with `git archive` to `<MoarVM>/.superpowers/kbw/src/<commit>/MoarVM` (with the
+`3rdparty` submodules at the commits it records, the checkout's `zig-pkg/`, and a `VERSION` file from `git
+describe`), and built there with `zig build install` in the default selection and a prefix of its own
+(`kb-repossession-part2-raw/wave/m7/m7-build.sh`, the outputs beside it; the directory was removed after):
+
+| commit | exit | time | warnings | `moar --version` |
+|---|---|---|---|---|
+| `76fdc99f5` | 0 | 68 s | 0 | `2026.11-533-g76fdc99f5` |
+| `9d4b3f891` | 0 | 54 s | 0 | `2026.11-534-g9d4b3f891` |
+| `39ab3df93` | 0 | 54 s | 0 | `2026.11-535-g39ab3df93` |
+
+"Warnings 0" is a count of the lines of the build's output that hold "warning". Not run on them: the unit
+tests, any row, the other two selections (`-Dzig-reprs=false`, `-Dzig-reprs=VMArray`): the three commits
+change C that every selection compiles, and none changes Zig.
+
+### 14.3 The rows on the wave's final builds [ran]
+
+`run-part2.sh` on scratch builds of `e8c4fe554` (`kbt-c4`, `kbt-c3`, `kbt-zz`; `kbt-a4`, `kbt-az` plain
+and with `detect_leaks=1`; `kb-repossession-part2-raw/wave/final/`), compared with `compare-rows.py` of
+`kb-p6opaque-raw/fix/`:
+
+| builds | kept output | in both | changed | only in the new run |
+|---|---|---|---|---|
+| `kbt-c4` `kbt-c3` `kbt-zz` | `out-part2-after/` | 72 | 0 | 6: the row of m5 |
+| `kbt-a4` `kbt-az` | `out-part2-after-asan/` | 96 | 4 | 8: the row of m5 and its `leak` form |
+| `kbt-a4` `kbt-az` | `kb-p6opaque-raw/fix/kb2-part2-asan/` | 96 | 0 | 8 |
+
+The four changed rows are `leak cont: the row damaged behind the container spec` on the four sanitizer
+pairs: LeakSanitizer's 112 and 1,008 bytes `in deserialize_repr_data P6opaque.c` are gone, exit 0. That
+is Task 3's fix (`51a0e1e26`, section 3's last paragraph here), which `out-part2-after-asan/` predates;
+against the output Task 3's fix agent kept, nothing changed. The 13 rows on the Debug build `kbt-d4`
+(`-Doptimize=debug -Dzig-reprs=false`) print what `kbt-c4` prints, all 26. The 78 rows of `run.sh` and
+its three new ones: `kb-p6opaque.md` 10.6.
+
+Not run in the wave: section 12's suites, the spectest, valgrind, cost. What the evidence job should run
+for the wave is in `kb-p6opaque.md` 10.10.
+

@@ -63,6 +63,15 @@
 #             type check cache of each type shorter and not empty (two
 #             entries to one); istype is asked before, after, and after a
 #             collection (use-typecheck.nqp)
+# Added with P9 of Task 3 (kb-p6opaque.md, "P9, done in the wave"):
+#   first     a repossession that gives a type its first layout, the type
+#             having no REPR data in the process. first/: a P6opaque type
+#             that was never composed, in two contexts made by hand
+#             (write-first.nqp writes the repossessing context's data,
+#             use-first.nqp reads it); its control, the type composed with
+#             the row's three attributes. multidim/use-multidim-first.nqp:
+#             a MultiDimArray type that is not composed, whose objects have
+#             one size whatever the row says
 # With KB2_ONLY=<a word> only the cases whose name starts with that word
 # run (the units are compiled all the same).
 # With KB2_GC_HOOK=1 in the environment, for a scratch build that has the
@@ -146,7 +155,7 @@ for prefix_name in "$@"; do
         rm -rf "$work_dir"; mkdir -p "$work_dir"
         command cp -f "$script_dir"/width/*.nqp "$script_dir"/kind/*.nqp "$script_dir"/layout/*.nqp "$script_dir"/throw/*.nqp \
             "$script_dir"/window/*.nqp "$script_dir"/body/*.nqp "$script_dir"/struct/*.nqp "$script_dir"/carray/*.nqp \
-            "$script_dir"/multidim/*.nqp "$script_dir"/nativeref/*.nqp "$script_dir"/repr/*.nqp "$work_dir/"
+            "$script_dir"/multidim/*.nqp "$script_dir"/nativeref/*.nqp "$script_dir"/repr/*.nqp "$script_dir"/first/*.nqp "$work_dir/"
         : > "$report_file"
 
         # width: "<int bits in the process> <num bits in the process> <int
@@ -333,6 +342,18 @@ for prefix_name in "$@"; do
 
         for unit in KBBodyA KBBodyB1 KBBodyB2; do compile_unit $unit; done
         run_case "body: an object repossessed again as a mixin" use-body.nqp
+
+        # first: the P6opaque contexts are made by hand; write-first.nqp
+        # leaves KBFirstB.serialized in the work directory.
+        # shellcheck disable=SC2086
+        ( cd "$work_dir" && env $scrub_options LD_LIBRARY_PATH="$library_dir" "$nqp_bin" write-first.nqp ) > "$work_dir/compile-output.txt" 2>&1 \
+            || { echo "write-first.nqp failed:"; head -5 "$work_dir/compile-output.txt"; } >> "$report_file"
+        run_case "first: P6opaque, process not composed, repossession 3 attributes" use-first.nqp KB2_SLOTS=none
+        run_case "first: P6opaque, control, process 3 attributes, repossession 3" use-first.nqp KB2_SLOTS=3
+        compile_unit KBMultiA KB2_DIMENSIONS=2 KB2_ELEMENTS=int8
+        compile_unit KBMultiB
+        compile_unit KBMultiA KB2_DIMENSIONS=none KB2_ELEMENTS=int8
+        run_case "first: MultiDimArray, process not composed, repossession 2 dimensions of int8" use-multidim-first.nqp
 
         rm -rf "$work_dir"
     done

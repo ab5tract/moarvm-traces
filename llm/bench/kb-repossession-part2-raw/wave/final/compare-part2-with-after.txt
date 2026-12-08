@@ -1,0 +1,6 @@
+before: ob-repro/KB2-repossession/out-part2-after/summary.tsv (72 rows)
+after:  kb-repossession-part2-raw/wave/final/kb2-part2/summary.tsv (78 rows)
+in both: 72; the same: 72; changed: 0; only after: 6; only before, among the prefixes of after: 0
+
+new: demand: the reader's own refusal inside a demand
+  6 pairs, 1 different outputs; one: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some

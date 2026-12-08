@@ -1,0 +1,588 @@
+--- width: process int 8 num 32, repossession int 8 num 32:  use-width.nqp
+widths before: int 8, num 32
+before: a=1 b=2 c=3 d=4 obj=hello; x=1.5 y=2.5 obj=hello; box=7
+widths after:  int 8, num 32
+after:  a=1 b=2 c=3 d=4; x=1.5 y=2.5; box=7
+a new object:  a=1 b=2 c=3 d=4; x=1.5 y=2.5
+after a bind of the last native attribute: ints obj=hello
+after a bind of the last native attribute: nums obj=hello
+survived gc
+exit: 0
+--- width: process int 8 num 32, repossession int 16 num 64:  use-width.nqp
+widths before: int 8, num 32
+before: a=1 b=2 c=3 d=4 obj=hello; x=1.5 y=2.5 obj=hello; box=7
+STable layout conflict detected during deserialization of type kb_num (P6num).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- width: process int 8 num 32, repossession int 32 num 64:  use-width.nqp
+widths before: int 8, num 32
+before: a=1 b=2 c=3 d=4 obj=hello; x=1.5 y=2.5 obj=hello; box=7
+STable layout conflict detected during deserialization of type kb_num (P6num).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- width: process int 8 num 32, repossession int 64 num 64:  use-width.nqp
+widths before: int 8, num 32
+before: a=1 b=2 c=3 d=4 obj=hello; x=1.5 y=2.5 obj=hello; box=7
+STable layout conflict detected during deserialization of type kb_num (P6num).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- width: process int 64 num 64, repossession int 8 num 32:  use-width.nqp
+widths before: int 64, num 64
+before: a=1 b=2 c=3 d=4 obj=hello; x=1.5 y=2.5 obj=hello; box=7
+STable layout conflict detected during deserialization of type kb_num (P6num).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- width: process int 8 num 32, repossession int 16 num 32:  use-width.nqp
+widths before: int 8, num 32
+before: a=1 b=2 c=3 d=4 obj=hello; x=1.5 y=2.5 obj=hello; box=7
+STable layout conflict detected during deserialization of type kb_int (P6int).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- width: process int 8 num 32, repossession int 8 num 64:  use-width.nqp
+widths before: int 8, num 32
+before: a=1 b=2 c=3 d=4 obj=hello; x=1.5 y=2.5 obj=hello; box=7
+STable layout conflict detected during deserialization of type kb_num (P6num).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- width: process int 8 signed, repossession int 8 unsigned 0:  use-sign.nqp
+before: width 8, unsigned 0, box=-1
+loaded without an exception
+after:  width 8, unsigned 0, box=-1
+a new box: -1
+survived gc
+exit: 0
+--- width: process int 8 signed, repossession int 8 unsigned 1:  use-sign.nqp
+before: width 8, unsigned 0, box=-1
+refused: STable layout conflict detected during deserialization of type kb_int (P6int).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  width 8, unsigned 0, box=-1
+a new box: -1
+survived gc
+exit: 0
+--- width: control, the type check cache from 2 entries to 1, istype:  use-typecheck.nqp
+before: istype kb_int 1, NQPMu 1, kb_num 0; box=7
+after : istype kb_int 1, NQPMu 0, kb_num 0; box=7
+after a collection: istype kb_int 1, NQPMu 0, kb_num 0; box=7
+end
+exit: 0
+--- kind: process int8, repossession int8: KB2_ELEMENTS=int8 use-kind.nqp
+before: elems=3 as int: 1,2,3 as num: refused as str: refused
+after : elems=3 as int: 1,2,3 as num: refused as str: refused
+as obj: refused
+survived gc
+exit: 0
+--- kind: process int64, repossession int8: KB2_ELEMENTS=int64 use-kind.nqp
+before: elems=3 as int: 1,2,3 as num: refused as str: refused
+STable layout conflict detected during deserialization of type KBArr (VMArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- kind: process obj, repossession int8: KB2_ELEMENTS=obj use-kind.nqp
+before: elems=3 as int: refused as num: refused as str: refused
+STable layout conflict detected during deserialization of type KBArr (VMArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- kind: process str, repossession int8: KB2_ELEMENTS=str use-kind.nqp
+before: elems=3 as int: refused as num: refused as str: one,three
+STable layout conflict detected during deserialization of type KBArr (VMArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- kind: process int8, repossession int64: KB2_ELEMENTS=int8 use-kind.nqp
+before: elems=3 as int: 1,2,3 as num: refused as str: refused
+STable layout conflict detected during deserialization of type KBArr (VMArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- kind: process int8, repossession obj: KB2_ELEMENTS=int8 use-kind.nqp
+before: elems=3 as int: 1,2,3 as num: refused as str: refused
+STable layout conflict detected during deserialization of type KBArr (VMArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- kind: process num, repossession obj: KB2_ELEMENTS=num use-kind.nqp
+before: elems=3 as int: refused as num: 1.5,3.5 as str: refused
+STable layout conflict detected during deserialization of type KBArr (VMArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- layout: process 2 attributes, repossession 2: KB2_SLOTS=2 use-layout.nqp
+before: first: slot0=first0 slot1=first1 slot2=no such attribute slot3=no such attribute; second: slot0=second0 slot1=second1 slot2=no such attribute slot3=no such attribute
+after:  first: slot0=first0 slot1=first1 slot2=no such attribute slot3=no such attribute
+after:  second: slot0=second0 slot1=second1 slot2=no such attribute slot3=no such attribute
+slot3 of the first object: no such attribute
+after the bind: second: slot0=second0 slot1=second1 slot2=no such attribute slot3=no such attribute
+survived gc
+exit: 0
+--- layout: process 4 attributes, repossession 1: KB2_SLOTS=4 use-layout.nqp
+before: first: slot0=first0 slot1=first1 slot2=first2 slot3=first3; second: slot0=second0 slot1=second1 slot2=second2 slot3=second3
+STable layout conflict detected during deserialization of type KBLayout (P6opaque).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- layout: process 1 attributes, repossession 4: KB2_SLOTS=1 use-layout.nqp
+before: first: slot0=first0 slot1=no such attribute slot2=no such attribute slot3=no such attribute; second: slot0=second0 slot1=no such attribute slot2=no such attribute slot3=no such attribute
+STable layout conflict detected during deserialization of type KBLayout (P6opaque).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- layout: process attributes slot0 slot1, repossession other0 other1: KB2_SLOTS=2 use-layout.nqp
+before: first: slot0=first0 slot1=first1 slot2=no such attribute slot3=no such attribute; second: slot0=second0 slot1=second1 slot2=no such attribute slot3=no such attribute
+STable layout conflict detected during deserialization of type KBLayout (P6opaque).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- layout: process two int64 attributes, repossession two int64:  use-flat.nqp
+before: slot0=-1 slot1=-2
+loaded without an exception
+after:  slot0=-1 slot1=-2
+survived gc
+exit: 0
+--- layout: process two int64 attributes, repossession two num64:  use-flat.nqp
+before: slot0=-1 slot1=-2
+refused: STable layout conflict detected during deserialization of type KBLayout (P6opaque).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  slot0=-1 slot1=-2
+survived gc
+exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+after:  a=-1 b=-2 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+refused: STable layout conflict detected during deserialization of type KBStruct (CStruct).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  a=-1 b=-2 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=-3
+refused: STable layout conflict detected during deserialization of type KBStruct (CStruct).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  a=-1 b=-2 c=-3
+a new object: a=-11 b=-12 c=-13
+the first object again: a=-1 b=-2 c=-3
+survived gc
+exit: 0
+--- struct: CPPStruct, process a:int32,b:int32, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+after:  a=-1 b=-2 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CPPStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+refused: STable layout conflict detected during deserialization of type KBStruct (CPPStruct).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  a=-1 b=-2 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CPPStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=-3
+refused: STable layout conflict detected during deserialization of type KBStruct (CPPStruct).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  a=-1 b=-2 c=-3
+a new object: a=-11 b=-12 c=-13
+the first object again: a=-1 b=-2 c=-3
+survived gc
+exit: 0
+--- struct: CUnion, process a:int32,b:int32, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-2 b=-2 c=no such attribute
+loaded without an exception
+after:  a=-2 b=-2 c=no such attribute
+a new object: a=-12 b=-12 c=no such attribute
+the first object again: a=-2 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CUnion, process a:int32,b:int32, repossession a:int64,b:int64,c:int64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-2 b=-2 c=no such attribute
+refused: STable layout conflict detected during deserialization of type KBStruct (CUnion).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  a=-2 b=-2 c=no such attribute
+a new object: a=-12 b=-12 c=no such attribute
+the first object again: a=-2 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CUnion, process a:int64,b:int64,c:int64, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-3 b=-3 c=-3
+refused: STable layout conflict detected during deserialization of type KBStruct (CUnion).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  a=-3 b=-3 c=-3
+a new object: a=-13 b=-13 c=-13
+the first object again: a=-3 b=-3 c=-3
+survived gc
+exit: 0
+--- struct: CStruct, process a:int64,b:int64, repossession a:num64,b:num64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+refused: STable layout conflict detected during deserialization of type KBStruct (CStruct).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  a=-1 b=-2 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession c:int32,d:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+refused: STable layout conflict detected during deserialization of type KBStruct (CStruct).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  a=-1 b=-2 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession b:int32,a:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+refused: STable layout conflict detected during deserialization of type KBStruct (CStruct).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  a=-1 b=-2 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- carray: process int8, repossession int8: KB2_ELEMENTS=int8 use-carray.nqp
+before: elems=3 1,2,3
+loaded without an exception
+after : elems=3 1,2,3
+bound the fourth element
+after the bind: elems=4 1,2,3
+survived gc
+exit: 0
+--- carray: process int8, repossession int64: KB2_ELEMENTS=int8 use-carray.nqp
+before: elems=3 1,2,3
+refused: STable layout conflict detected during deserialization of type KBCArr (CArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : elems=3 1,2,3
+bound the fourth element
+after the bind: elems=4 1,2,3
+survived gc
+exit: 0
+--- carray: process int64, repossession int8: KB2_ELEMENTS=int64 use-carray.nqp
+before: elems=3 1,2,3
+refused: STable layout conflict detected during deserialization of type KBCArr (CArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : elems=3 1,2,3
+bound the fourth element
+after the bind: elems=4 1,2,3
+survived gc
+exit: 0
+--- carray: process int64, repossession num64: KB2_ELEMENTS=int64 use-carray.nqp
+before: elems=3 1,2,3
+refused: STable layout conflict detected during deserialization of type KBCArr (CArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : elems=3 1,2,3
+bound the fourth element
+after the bind: elems=4 1,2,3
+survived gc
+exit: 0
+--- multidim: process 2 dimensions of int8, repossession 2 of int8: KB2_DIMENSIONS=2 use-multidim.nqp
+before: dimensions=2 the element bound: 7
+loaded without an exception
+after : dimensions=2 the element bound: 7
+a new array of the same dimensions: element=9
+survived gc
+exit: 0
+--- multidim: process 1 dimensions of int8, repossession 2 of int8: KB2_DIMENSIONS=1 use-multidim.nqp
+before: dimensions=1 the element bound: 7
+refused: STable layout conflict detected during deserialization of type KBMulti (MultiDimArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : dimensions=1 the element bound: 7
+a new array of the same dimensions: element=9
+survived gc
+exit: 0
+--- multidim: process 2 dimensions of int8, repossession 1 of int8: KB2_DIMENSIONS=2 use-multidim.nqp
+before: dimensions=2 the element bound: 7
+refused: STable layout conflict detected during deserialization of type KBMulti (MultiDimArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : dimensions=2 the element bound: 7
+a new array of the same dimensions: element=9
+survived gc
+exit: 0
+--- multidim: process 2 dimensions of int8, repossession 2 of int64: KB2_DIMENSIONS=2 use-multidim.nqp
+before: dimensions=2 the element bound: 7
+refused: STable layout conflict detected during deserialization of type KBMulti (MultiDimArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : dimensions=2 the element bound: 7
+a new array of the same dimensions: element=9
+survived gc
+exit: 0
+--- multidim: process 2 dimensions of int64, repossession 2 of int8: KB2_DIMENSIONS=2 use-multidim.nqp
+before: dimensions=2 the element bound: 7
+refused: STable layout conflict detected during deserialization of type KBMulti (MultiDimArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : dimensions=2 the element bound: 7
+a new array of the same dimensions: element=9
+survived gc
+exit: 0
+--- multidim: process 2 dimensions of int8, repossession none of int8: KB2_DIMENSIONS=2 use-multidim.nqp
+before: dimensions=2 the element bound: 7
+refused: STable layout conflict detected during deserialization of type KBMulti (MultiDimArray).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : dimensions=2 the element bound: 7
+a new array of the same dimensions: element=9
+survived gc
+exit: 0
+--- nativeref: process int lexical, repossession int lexical:  use-nativeref.nqp
+before: accepted as int_lex_ref
+loaded without an exception
+after : accepted as int_lex_ref
+survived gc
+exit: 0
+--- nativeref: process int lexical, repossession num lexical:  use-nativeref.nqp
+before: accepted as int_lex_ref
+refused: STable layout conflict detected during deserialization of type KBRef (NativeRef).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : accepted as int_lex_ref
+survived gc
+exit: 0
+--- nativeref: process int lexical, repossession int attribute:  use-nativeref.nqp
+before: accepted as int_lex_ref
+refused: STable layout conflict detected during deserialization of type KBRef (NativeRef).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : accepted as int_lex_ref
+survived gc
+exit: 0
+--- nativeref: process int lexical, repossession uint lexical:  use-nativeref.nqp
+before: accepted as int_lex_ref
+refused: STable layout conflict detected during deserialization of type KBRef (NativeRef).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after : accepted as int_lex_ref
+survived gc
+exit: 0
+--- repr: process P6int, repossession P6int: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+loaded without an exception
+after : width 8, box=7
+survived gc
+exit: 0
+--- repr: process P6opaque, repossession P6int: KB2_REPR=P6opaque use-repr.nqp
+before: first=one second=two
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : first=one second=two
+survived gc
+exit: 0
+--- repr: process P6int, repossession P6opaque: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : width 8, box=7
+survived gc
+exit: 0
+--- repr: process P6int, repossession P6num: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : width 8, box=7
+survived gc
+exit: 0
+--- repr: process P6num, repossession P6int: KB2_REPR=P6num use-repr.nqp
+before: width 32, box=1.5
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : width 32, box=1.5
+survived gc
+exit: 0
+/tmp/claude-1000/kbw-C69uZ5/final/kb2-rows-asan/work-kbt-a4-nospesh/KBReprLoaded.moarvm: serialized data at 3872, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode slot: the slot at byte 1244 of the serialized data, 3 -> 12
+--- repr: process P6int, a slot outside the table: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : width 8, box=7
+survived gc
+exit: 0
+/tmp/claude-1000/kbw-C69uZ5/final/kb2-rows-asan/work-kbt-a4-nospesh/KBReprLoaded.moarvm: serialized data at 3872, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 3 ('KBReprB.nqp')
+--- repr: process P6int, damage repr-name: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : width 8, box=7
+survived gc
+exit: 0
+/tmp/claude-1000/kbw-C69uZ5/final/kb2-rows-asan/work-kbt-a4-nospesh/KBReprLoaded.moarvm: serialized data at 3872, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name-none: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 0 (no string)
+--- repr: process P6int, damage repr-name-none: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : width 8, box=7
+survived gc
+exit: 0
+/tmp/claude-1000/kbw-C69uZ5/final/kb2-rows-asan/work-kbt-a4-nospesh/KBReprLoaded.moarvm: serialized data at 3872, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name-outside: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 155 (outside the heap of 151 strings)
+--- repr: process P6int, damage repr-name-outside: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: Attempt to read past end of compilation unit string heap (index 154)
+after : width 8, box=7
+survived gc
+exit: 0
+--- window: an object of the class is read in the window:  use-window.nqp
+before: first=one second=two number=7
+after:  first=one second=two number=7
+kept:   first=kept one second=kept two number=42
+a new object: first=new one second=new two number=8
+survived gc
+exit: 0
+--- window: control, the object is read before: KB2_READ_KEPT_FIRST=1 use-window.nqp
+before: first=one second=two number=7
+kept, read first: first=kept one second=kept two number=42
+after:  first=one second=two number=7
+kept:   first=kept one second=kept two number=42
+a new object: first=new one second=new two number=8
+survived gc
+exit: 0
+--- window: a class stubbed in the window of a narrow type, then a mixin:  use-stub.nqp
+before: a=1 b=2 c=3 d=4
+after:  a=1 b=2 c=3 d=4
+obj: hello
+survived gc
+exit: 0
+--- window: a class stubbed in the window of a narrow type, no mixin: KB2_NO_MIXIN=1 use-stub.nqp
+before: a=1 b=2 c=3 d=4
+survived gc
+exit: 0
+--- throw: control, the file undamaged, then attributes: KB2_AFTER=attributes use-throw-class.nqp
+before: first=one second=two number=7
+loaded without an exception
+after:  first=one second=two number=7
+a new object: first=new one second=new two number=8
+end
+exit: 0
+--- throw: control, the file undamaged, then typecheck: KB2_AFTER=typecheck use-throw-class.nqp
+before: first=one second=two number=7
+loaded without an exception
+istype: 1
+end
+exit: 0
+--- throw: control, the file undamaged, then collect: KB2_AFTER=collect use-throw-class.nqp
+before: first=one second=two number=7
+loaded without an exception
+survived gc
+end
+exit: 0
+/tmp/claude-1000/kbw-C69uZ5/final/kb2-rows-asan/work-kbt-a4-nospesh/KBWinDamaged.moarvm: serialized data at 3912, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 466 of the serialized data, 10 -> 127
+--- throw: class, damage who, then attributes: KB2_AFTER=attributes use-throw-class.nqp
+before: first=one second=two number=7
+caught: Serialization Error: Unimplemented case of read_ref
+after:  first=one second=two number=7
+a new object: first=new one second=new two number=8
+end
+exit: 0
+--- throw: class, damage who, then typecheck: KB2_AFTER=typecheck use-throw-class.nqp
+before: first=one second=two number=7
+caught: Serialization Error: Unimplemented case of read_ref
+istype: 1
+end
+exit: 0
+--- throw: class, damage who, then collect: KB2_AFTER=collect use-throw-class.nqp
+before: first=one second=two number=7
+caught: Serialization Error: Unimplemented case of read_ref
+survived gc
+end
+exit: 0
+/tmp/claude-1000/kbw-C69uZ5/final/kb2-rows-asan/work-kbt-a4-nospesh/KBWinDamaged.moarvm: serialized data at 3912, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode attributes: byte 496 of the serialized data, 132 -> 255
+--- throw: class, damage attributes, then attributes: KB2_AFTER=attributes use-throw-class.nqp
+before: first=one second=two number=7
+caught: Invalid dependencies table index encountered (index 1280)
+after:  first=one second=two number=7
+a new object: first=new one second=new two number=8
+end
+exit: 0
+--- throw: class, damage attributes, then typecheck: KB2_AFTER=typecheck use-throw-class.nqp
+before: first=one second=two number=7
+caught: Invalid dependencies table index encountered (index 1280)
+istype: 1
+end
+exit: 0
+--- throw: class, damage attributes, then collect: KB2_AFTER=collect use-throw-class.nqp
+before: first=one second=two number=7
+caught: Invalid dependencies table index encountered (index 1280)
+survived gc
+end
+exit: 0
+--- throw: control, the file undamaged, P6int, then width: KB2_AFTER=width use-throw-int.nqp
+before: width 8, box=7
+loaded without an exception
+after:  width 8
+after:  box=7
+end
+exit: 0
+--- throw: control, the file undamaged, P6int, then collect: KB2_AFTER=collect use-throw-int.nqp
+before: width 8, box=7
+loaded without an exception
+survived gc
+end
+exit: 0
+/tmp/claude-1000/kbw-C69uZ5/final/kb2-rows-asan/work-kbt-a4-nospesh/KBWidthDamaged.moarvm: serialized data at 3904, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 488 of the serialized data, 10 -> 127
+--- throw: P6int, damage who, then width: KB2_AFTER=width use-throw-int.nqp
+before: width 8, box=7
+caught: Serialization Error: Unimplemented case of read_ref
+after:  width 8
+after:  box=7
+end
+exit: 0
+--- throw: P6int, damage who, then collect: KB2_AFTER=collect use-throw-int.nqp
+before: width 8, box=7
+caught: Serialization Error: Unimplemented case of read_ref
+survived gc
+end
+exit: 0
+/tmp/claude-1000/kbw-C69uZ5/final/kb2-rows-asan/work-kbt-a4-nospesh/KBWidthDamaged.moarvm: serialized data at 3904, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode repr-data: byte 509 of the serialized data, 137 -> 132
+--- throw: P6int, damage repr-data, then width: KB2_AFTER=width use-throw-int.nqp
+before: width 8, box=7
+caught: MVMP6int: Unsupported int size (3bit)
+after:  width 8
+after:  box=7
+end
+exit: 0
+--- throw: P6int, damage repr-data, then collect: KB2_AFTER=collect use-throw-int.nqp
+before: width 8, box=7
+caught: MVMP6int: Unsupported int size (3bit)
+survived gc
+end
+exit: 0
+--- body: an object repossessed again as a mixin:  use-body.nqp
+as in A:  a=a of A b=b of A
+after B1: a=a of A b=b of A x1=x1 x4=x4
+after B2: a=a of B2 b=b of B2 x1=x1 x4=x4
+survived gc
+exit: 0
+--- first: P6opaque, process not composed, repossession 3 attributes: KB2_SLOTS=none use-first.nqp
+the first context: Representation for KBFirst must be composed before it can be serialized
+before: create: P6opaque: must compose KBFirst before allocating
+loaded without an exception
+after : created; slot0=value0 slot1=value1 slot2=value2
+objects made: 200000; of 200 kept, 200 read back
+survived gc
+exit: 0
+--- first: P6opaque, control, process 3 attributes, repossession 3: KB2_SLOTS=3 use-first.nqp
+the first context: serialized
+before: created; slot0=value0 slot1=value1 slot2=value2
+loaded without an exception
+after : created; slot0=value0 slot1=value1 slot2=value2
+objects made: 200000; of 200 kept, 200 read back
+survived gc
+exit: 0
+--- first: MultiDimArray, process not composed, repossession 2 dimensions of int8:  use-multidim-first.nqp
+before: an array of 2 by 4: refused (Cannot allocate a multi-dim array type before it is composed)
+loaded without an exception
+after : an array of 2 by 4: dimensions=2 element=9
+arrays made: 100000; of 100 kept, 100 read back
+survived gc
+exit: 0

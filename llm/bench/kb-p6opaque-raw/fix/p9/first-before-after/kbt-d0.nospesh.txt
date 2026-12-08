@@ -1,0 +1,47 @@
+/tmp/claude-1000/kbw-C69uZ5/first-a/work-kbt-d0-nospesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode slot: the slot at byte 1244 of the serialized data, 3 -> 12
+/tmp/claude-1000/kbw-C69uZ5/first-a/work-kbt-d0-nospesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 3 ('KBReprB.nqp')
+/tmp/claude-1000/kbw-C69uZ5/first-a/work-kbt-d0-nospesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name-none: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 0 (no string)
+/tmp/claude-1000/kbw-C69uZ5/first-a/work-kbt-d0-nospesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name-outside: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 155 (outside the heap of 151 strings)
+/tmp/claude-1000/kbw-C69uZ5/first-a/work-kbt-d0-nospesh/KBWinDamaged.moarvm: serialized data at 3864, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 466 of the serialized data, 10 -> 127
+/tmp/claude-1000/kbw-C69uZ5/first-a/work-kbt-d0-nospesh/KBWinDamaged.moarvm: serialized data at 3864, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode attributes: byte 496 of the serialized data, 132 -> 255
+/tmp/claude-1000/kbw-C69uZ5/first-a/work-kbt-d0-nospesh/KBWidthDamaged.moarvm: serialized data at 3856, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 488 of the serialized data, 10 -> 127
+/tmp/claude-1000/kbw-C69uZ5/first-a/work-kbt-d0-nospesh/KBWidthDamaged.moarvm: serialized data at 3856, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode repr-data: byte 509 of the serialized data, 137 -> 132
+--- first: P6opaque, process not composed, repossession 3 attributes: KB2_SLOTS=none use-first.nqp
+the first context: Representation for KBFirst must be composed before it can be serialized
+before: create: P6opaque: must compose KBFirst before allocating
+loaded without an exception
+after : create: P6opaque: must compose KBFirst before allocating
+objects made: 0; of 0 kept, 0 read back
+survived gc
+exit: 0
+--- first: P6opaque, control, process 3 attributes, repossession 3: KB2_SLOTS=3 use-first.nqp
+the first context: serialized
+before: created; slot0=value0 slot1=value1 slot2=value2
+loaded without an exception
+after : created; slot0=value0 slot1=value1 slot2=value2
+objects made: 200000; of 200 kept, 200 read back
+survived gc
+exit: 0
+--- first: MultiDimArray, process not composed, repossession 2 dimensions of int8:  use-multidim-first.nqp
+before: an array of 2 by 4: refused (Cannot allocate a multi-dim array type before it is composed)
+loaded without an exception
+after : an array of 2 by 4: dimensions=2 element=9
+arrays made: 100000; of 100 kept, 100 read back
+survived gc
+exit: 0

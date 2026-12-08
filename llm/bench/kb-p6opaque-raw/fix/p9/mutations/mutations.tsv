@@ -1,0 +1,7 @@
+none	exit 0	89s	run test repr-test 159 pass (159 total) 1s MaxRSS:60M	
+name-check	exit 1	71s	run test repr-test 158 pass, 1 fail (159 total)	compose refuses a name that holds no string;
+second-initialize	exit 1	73s	run test repr-test 157 pass, 2 fail (159 total)	change_type initializes the flattened attributes the new type adds;change_type initializes what a second change adds, whatever the first did to the body;
+short-object	exit 1	72s	run test repr-test 158 pass, 1 fail (159 total)	change_type initializes an attribute of a shared class that lies past what the object holds;
+alignment	exit 1	71s	run test repr-test 158 pass, 1 fail (159 total)	the reader refuses a flattened type whose storage spec has an alignment of 0;
+size-check	exit 1	70s	run test repr-test 158 pass, 1 fail (159 total)	the reader compares the size a row's layout comes to with the size of the STable;
+first-layout	exit 1	69s	run test repr-test 158 pass, 1 fail (159 total)	the reader compares the size a row's layout comes to with the size of the STable;

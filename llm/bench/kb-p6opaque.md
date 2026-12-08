@@ -16,6 +16,7 @@ Every statement about behaviour is marked **[run]** (I ran it and the output is 
 - **P9 is open.** Its two halves cannot be committed apart, one of them is in `serialization.c`, and that
   file was not mine to edit: no word from the controller reached me. The assert is still in the reader.
   The design, a tested patch for the P6opaque half and the exact lines for the other half are in section 4.
+  (*Added by the wave of 2026-12-08:* P9 is in since `e60e9d5f9` and `a96719895`; section 10.)
 - The 78 + 12 repossession rows print on the fixed builds what they print on `kb4-*`, but for the
   LeakSanitizer pass of one row, which reported P6opaque's reader and is clean now (P4) **[run]**.
 - `zig build test` passes in the three selections (154 repr tests each) and `zig fmt --check` is clean
@@ -387,3 +388,389 @@ F-zz, F-a4 (`-Dasan=true -Dzig-reprs=false`), F-az (`-Dasan=true`) here; the bas
   `unit-after/`, `new-rows-before/`, `new-rows-before-asan/`, `repro-after/`, `repro-after-asan/`,
   `repro-raku-after/`, `kb2-rows78/`, `kb2-part2/`, `kb2-rows78-asan/`, `kb2-part2-asan/`, `p9/`,
   `compare-rows.py`, `compare-*.txt`.
+
+## 10. P9, done in the wave
+
+Record of the wave's agent, 2026-12-08 and the night after. Branch `zig-known-bugs`, from `a49d0cf53` to
+`e8c4fe554` (nine commits). The wave had three parts: P9 (this section's 10.1 to 10.4), the minor findings
+of the review of Task 2's second part (`kb-repossession-part2.md`, section 14) and the minor findings of
+the review of this task's fix (`kb-reviews.md`, "Task 3, the fix, reviewed 2026-12-08"; 10.5 here). The
+sections above are the fix agent's and are left as they were, but for one line in section 1.
+**[run]** and **[read]** as above; raw outputs under `kb-p6opaque-raw/fix/p9/`.
+
+| commit | what |
+|---|---|
+| `e60e9d5f9` | P9, `serialization.c`: the second STable of a repossessed row has no size; the exchange gives a type without REPR data the size the row's layout comes to |
+| `a96719895` | P9, `P6opaque.c`: the reader compares (M10), an STable without a size takes the row's; the assert is gone; the unit test |
+| `c51191956` | Task 2 part 2, m6: a comment of `deserialize_stable` |
+| `0bb1a6ef1` | Task 2 part 2, m2: the unwinder's comment |
+| `f4ce83272` | m1: `compose` refuses an attribute name that holds no string; unit test |
+| `0bb59e94a` | m2: the comment at the head of `compose`'s first pass |
+| `a1dfae9af` | m3: `compose`'s second pass stays within what the first pass counted |
+| `5dba7e2c0` | m5: the reader roots the class keys of a row |
+| `e8c4fe554` | m7: unit tests |
+
+### 10.1 The design taken
+
+The design of section 4.2, unchanged. I read the code again before writing and found nothing against it.
+
+1. `deserialize_stable` no longer copies the held type's size to the second STable (`read_aside_st->size
+   = st->size` is gone). The second STable is allocated zeroed: its size is 0, "not sized".
+2. P6opaque's `deserialize_repr_data`: the first pass has the size the row's layout comes to. An STable
+   with a size is refused with M10 when the two differ ("Serialization error: P6opaque's layout needs an
+   object of %PRIu64 bytes and the type's size is %u."); an STable without one takes the row's size when
+   the REPR data is installed. The assert is gone, so a Debug build and a release build do the same.
+3. `exchange_with_read_aside_stable`: when the held STable had no REPR data and the second STable has a
+   size, the held STable takes it, before it takes the REPR data. A type that had REPR data keeps its
+   size.
+
+So the comparison is made in every build, for the one case in which there are two sizes to compare: an
+STable that `stub_stable` sized with `deserialize_stable_size` and whose row is then read by
+`deserialize_repr_data`. For a repossessed row there is one size from the row and one layout in use, and
+the comparison of the two layouts is `repossessed_layout_differs`'s, as Task 2 made it.
+
+The two commits: after `e60e9d5f9` alone a release build behaves as before (the assert is compiled out;
+nothing else reads the size, 10.2) and a Debug build no longer aborts on a repossessed row, because the
+assert's right side, `st->size - sizeof(MVMObject)`, wraps for a size of 0 **[read]**; the type of the
+first-layout case still keeps no size. `a96719895` closes both.
+
+### 10.2 What was checked before writing: who reads the size of the second STable **[read]**
+
+The second STable exists from its allocation in `deserialize_stable` to the exchange (or the refusal),
+and is reachable only through the reader's local and, for a container spec's `post_deserialize`, through
+the type object made for it.
+
+| reader of `st->size` | does it see the second STable? |
+|---|---|
+| `stub_stable` (`serialization.c`, "STable with size zero after deserialization") | no. A repossessed STable is not stubbed: `stub_stable` runs for a new STable only, and it is the only caller of a REPR's `deserialize_stable_size` |
+| the REPRs' `deserialize_repr_data`, C: P6opaque, P6int, P6num, VMArray, MultiDimArray, NativeRef, CArray, CStruct, CPPStruct, CUnion | it is their `st`. Only P6opaque read the size (the assert, now the comparison). None of the others reads or writes it |
+| the same, Zig: P6int, P6num, P6str (`p6/int.zig`, `p6/num.zig`, `p6/shared.zig`), VMArray | none reads it. The comments there that describe the second STable (near `int.zig` 438-456, `num.zig` 347-363, `shared.zig` 262-296) do not state that it has the held size; nothing to change |
+| the REPRs' `deserialize_stable_size`, C and Zig | not called for it (see `stub_stable`) |
+| container specs' `deserialize` and `post_deserialize` (`containers.c`) | they get the second STable; none reads a size. `value_desc_cont`'s `post_deserialize` calls `MVM_p6opaque_attr_offset` on the type object of the STable it is given, which reads REPR data of other types, not a size |
+| the type object made for `post_deserialize` (`17447ad80`) | `MVM_gc_allocate_type_object` allocates `sizeof(MVMObject)` and does not read the STable's size (`allocation.c`; `allocation.zig` the same) |
+| the collector, the heap snapshot, the profiler, the debug server | they size an STable itself as `sizeof(MVMSTable)` and an object by its header; none reads `st->size` of an STable that has no objects. `MVM_gc_allocate_object` reads it, for an allocation |
+| allocation from the second STable | nothing allocates from it: it has no type object but the temporary one, which no program can reach (it is never in a context's slots or a register) |
+| `repossessed_layout_differs` | compares REPR data through the REPR's `layout_differs`; reads no size |
+| spesh (`optimize.c`), `profiler/instrument.c` | read `st->size` of types that code names; the second STable is named by none |
+| allocation from the held type while the exchange runs | the first-layout case only (the size of a type with REPR data is not written). The size is stored before the REPR data. Another thread sees (0, no REPR data): `allocate` refuses, as before the load; or (the row's size, no REPR data): `allocate` gives an object of the right size and `initialize` or any attribute access refuses "must compose"; or both. The stores are plain, as the rest of the exchange's (its comment says what that leaves) |
+
+**Can 0 be taken for a size?** No object has a size of 0: a composed P6opaque type is 24 bytes at least,
+and every other REPR sets `sizeof` of its object in `type_object_for`. A size of 0 exists in two places:
+a P6opaque type that is not composed (`allocate` tests exactly that: "must compose %s before
+allocating"), and an STable between its allocation and `stub_stable`. The held STable of the first-layout
+case is the first of the two, and "0 = take the row's size" is what composing it would do. A row whose
+layout came to 0 bytes cannot exist (the body's header is counted in).
+
+**The order of the refusals.** A repossessed row with another layout must get Task 2's "STable layout
+conflict detected ..." and not M10. It does: its second STable has size 0, so the reader's comparison is
+not made, the row is read, and `repossessed_layout_differs` refuses. M10 can meet a repossessed row in no
+case **[read]**; the `layout` rows show it for six cases, release and Debug (10.4).
+
+**What a type with REPR data keeps.** `repossessed_layout_differs` lets a row through only when its
+layout is the held one, attribute for attribute; the same layout comes to the same size, so there is
+nothing to store.
+
+### 10.3 Tests
+
+Unit tests **[run]** (`fix/p9/unit/`): "the reader compares the size a row's layout comes to with the
+size of the STable" (a row of 56 bytes: held 56 is read; held 64 and 48 are refused with M10 and nothing
+stays allocated; held 0 takes 56).
+
+| tree | default | `-Dzig-reprs=VMArray` | `-Dzig-reprs=false` |
+|---|---|---|---|
+| `e60e9d5f9` (the test not yet there) | `repr-test 154 pass`, exit 0 | the same | the same |
+| `e60e9d5f9` with the test and without the P6opaque change | 154 pass, 1 fail ("read, size 64": no refusal), exit 1 | not run | not run |
+| `a96719895` | `repr-test 155 pass (155 total)`, exit 0 | the same | the same |
+| `e8c4fe554` with `if (st->size && cur_offset != st->size)` made `if (0)` | 158 pass, 1 fail (that test, case 1) | not run | not run |
+| `e8c4fe554` without `if (!st->size) st->size = row_object_size;` | 158 pass, 1 fail (that test, case 3: "state: 3 attributes, size 0") | not run | not run |
+
+The last two are rows of the mutation table of 10.5.
+
+Rows **[run]**. `ob-repro/KB2-repossession/run.sh` has three new rows, `first:` (`first/write-first.nqp`,
+`first/use-first.nqp`, `multidim/use-multidim-first.nqp`): a type that exists in the process without REPR
+data and gets its first layout from a repossessed row. No compiler makes such a file from source (a type
+that is not composed cannot be serialized: "Representation for KBFirst must be composed before it can be
+serialized", which the row prints), so the program builds two serialization contexts by hand: the type is
+made and put in the first, composed with three attributes while the second context is the compiling one
+(which repossesses its STable), and the second is serialized to a file. The reading process makes the
+type again in a context of the first's handle, does not compose it, and reads the file.
+
+| row | before (`kb4-c4`, `kb4-zz`; Debug `kbt-d0` at `a49d0cf53`) | after (`a96719895` release and Debug; `e8c4fe554`) |
+|---|---|---|
+| `first: P6opaque, process not composed, repossession 3 attributes` | `loaded without an exception`, then `after : create: P6opaque: must compose KBFirst before allocating`, `objects made: 0`: the type has the row's layout and no size, and can never be used | `after : created; slot0=value0 slot1=value1 slot2=value2`, `objects made: 200000; of 200 kept, 200 read back`, `survived gc` |
+| `first: P6opaque, control, process 3 attributes, repossession 3` | created before and after the load, 200000 objects | the same |
+| `first: MultiDimArray, process not composed, repossession 2 dimensions of int8` | `before: ... refused (Cannot allocate a multi-dim array type before it is composed)`, `after : an array of 2 by 4: dimensions=2 element=9`, 100000 arrays | the same: the REPR of the row gives the second STable no size, and the type keeps the one it was made with |
+
+"Before" for the first-layout row is not a crash and not a wrong read: the type stayed unusable. Exit 0
+in every cell.
+
+### 10.4 The `layout` rows on a release and a Debug build **[run]**
+
+`KB2_ONLY=layout sh run.sh` (six rows, specialiser on and off), `fix/p9/layout-before-after/` and
+`fix/p9/final/kb2-debug-layout/`. The Debug builds are `-Doptimize=debug -Dzig-reprs=false` (the brief's
+`-Doptimize=Debug` is not a value the build takes).
+
+| prefix | commit | build | the six rows |
+|---|---|---|---|
+| `kb4-c4` | `777ad9baa` | release | the reference: exit 0, 1, 1, 1, 0, 0; the four refusals are "STable layout conflict detected during deserialization of type KBLayout (P6opaque)." |
+| `kbt-d0` | `a49d0cf53` | Debug, before | as the reference but `layout: process 1 attributes, repossession 4`: exit 134, `Assertion \`cur_offset <= st->size - sizeof(MVMObject)' failed` in `deserialize_repr_data` (`P6opaque.c:1508`), both settings |
+| `kbt-d1` | `a96719895` | Debug, after | the reference's outputs and exit statuses, all 12 |
+| `kbt-c1` | `a96719895` | release, after | the same, all 12 |
+| `kbt-d4` | `e8c4fe554` | Debug, final | the same, all 12 |
+
+So the row the review of Task 2 named (M2: a Debug build aborts where a release build refuses) gives
+Task 2's refusal with exit 1 in both builds now. The whole of `run.sh` and `run-part2.sh` on the Debug
+build `kbt-d4`: 10.6.
+
+### 10.5 The minor findings of the review of the fix
+
+| finding | what was done |
+|---|---|
+| m1 | `f4ce83272`. `compose`'s first pass takes the name's string (the name itself when it is a VM string, `get_str` of it otherwise) and refuses one that is null or not concrete with the existing text, "P6opaque: %s missing attribute name for attribute %PRId64". The text is true for both cases (the attribute has no name that could be looked up), so no new text was needed. Unit test "compose refuses a name that holds no string" (a P6str box that holds no string; the type object of the VM's string type), and the probe's rows `null-name` and `type-object-name` |
+| m2 | `0bb59e94a`, comment only: the comment no longer says "in the same order"; it says that of a class the first pass reads the attributes and the parents before the key, that it makes calls the second pass does not, and that of two faults of a protocol the one reported is the first this pass meets. The message of `1f3ab385f` is as it was: see 10.7 |
+| m3 | `a1dfae9af`. The second pass tests the count before it stores an attribute, and at its end compares the count and the size with the first pass's; a difference is an `MVM_oops` ("P6opaque: the attribute protocol of %s changed while the type was composed"). **Decided by me**, and why: (a) the review offered "say so or cap"; a cap costs one comparison an attribute. (b) `MVM_oops` and not an exception: the pass holds REPR data that is half filled, an exception would have to free it and would promise a type that can be composed again from a protocol that another thread is still changing; and a protocol that changes between the passes can differ in ways neither check sees (a name, a type of the same size), so the process cannot be said to be sound. (c) Not only "more": "fewer" leaves entries of the tables unset under the first pass's count, and "another size" gives the type a size no limit was checked on; both are the same fault and cost nothing more to see. The number of classes cannot grow between the passes: both use the one `mro_count`. **[read]**; no test: it needs a protocol that changes between the passes. On one thread only a function the passes call could change it, and they call functions of REPRs only (of the protocol's arrays and hashes, `get_str` of a name, `get_storage_spec` of an attribute's type), no code of the program's; a test would need a fake REPR that rewrites the protocol from one of them, and would then end the test's child with an abort, which is what it would show |
+| m4 | **not written; a question for the owner (10.8).** The readers' text, "Serialization error: Storage Spec of P6opaque must not have align set to 0.", is false in `compose` (nothing is deserialized) and does not have the form of its neighbours there ("While composing %s: ..."). No REPR reports an inlined spec with an alignment of 0, so nothing reaches the division today **[read]** |
+| m5 | `5dba7e2c0`: the class keys are rooted with the auto-viv values (the choice: rooting, not the comment). A class key that the row holds inline is an object only the half-filled REPR data refers to, like a value. One temporary root a class that has a key; they are popped with the values' at the end of the pass. `num_rooted_values` is `num_rooted_objects` now. **[read]**; no test (it needs a full collection inside the read of one row) |
+| m6 | nothing changed. For an upstream branch: 10.7 |
+| m7 | `e8c4fe554`, unit tests, and the probe as rows; below |
+| m8 | waits for the owner (Q1 of section 6); left |
+
+**m7, the unit tests [run]** (`p6opaque_test.zig`; `repr-test 159 pass (159 total)` at `e8c4fe554`):
+
+- "change_type initializes what a second change adds, whatever the first did to the body": three cases.
+  The first change added a reference attribute (a new body), or a big integer that the program then
+  bound to 2^40 (a new body that holds an initialized attribute, which must keep its value), or an 8-bit
+  attribute beside an 8-bit one (no new body: the size stays). The second change adds a class with a big
+  integer; it reads 0 and takes a bind of 2^40 + 1; the earlier attributes keep their values.
+- "change_type initializes an attribute of a shared class that lies past what the object holds": an
+  object allocated for a small type says a larger type (as after a repossession that made its type
+  larger) whose extra class has a big integer, and is changed to a mixin of that type: the big integer of
+  the shared class reads 0.
+- "the reader refuses a flattened type whose storage spec has an alignment of 0": for
+  `deserialize_stable_size` and for `deserialize_repr_data`. No REPR reports such a spec, so the STable
+  of a P6int type gets a copy of P6int's table of functions with another `get_storage_spec` for the test
+  (and the real one back before the collector sees it).
+
+Not added: a test of the rooting across a collection, and of the reader's `version < 24` branch (the
+review calls both reading-only).
+
+**Which test notices which change [run]** (`fix/p9/mutations/`: `mutations.sh` runs the default
+selection on an export of `e8c4fe554` with one change of `P6opaque.c` taken out or bent at a time,
+`mutate.py`):
+
+| the C changed back | `repr-test` | the test that fails, and how |
+|---|---|---|
+| nothing (the control) | 159 pass | - |
+| m1: the name check never refuses | 158 pass, 1 fail | "compose refuses a name that holds no string": `returned`, `state: 3 attributes, size 56` |
+| OB69: every initialize slot of the new type is initialized, held or not | 157 pass, 2 fail | "change_type initializes the flattened attributes the new type adds" (the fix agent's) and the new one's second case: the bound 2^40 is lost |
+| OB69: no initialize for a shared slot past what the object holds | 158 pass, 1 fail | "... that lies past what the object holds": SIGSEGV at the read of `$!big` |
+| `deserialize_stable_size` without its alignment check | 158 pass, 1 fail | "the reader refuses ... alignment of 0": SIGFPE |
+| P9: the reader compares nothing | 158 pass, 1 fail | the P9 test, case 1 |
+| P9: an STable without a size keeps none | 158 pass, 1 fail | the P9 test, case 3 |
+
+So m1's test fails before its fix, and each of m7's tests runs the lines it was written for. For m7's
+tests there is no "before": they pass on the fix as it was (`aa0787fd8`'s C; the reviewer's finding was
+that nothing ran those paths, not that they were wrong).
+
+**m7, the reviewer's probe [run]** (`ob-repro/KB3-p6opaque/review-fix/rebless-replaced-body.nqp`, five
+cases; they are rows of `KB3-p6opaque/run.sh` now, group `review`; `fix/p9/review-before/`,
+`fix/p9/final/`):
+
+| case | `kb4-c4` (before the fix) | `kbt-c1` (`a96719895`) | final builds (`e8c4fe554`: `kbt-c4`, `kbt-zz`, `kbt-d4`, sanitizer) |
+|---|---|---|---|
+| `twice-bigint` | `a=value of a`, exit 139 | `a=value of a`, `$!big: 0`, `$!big after a bind of 2**40+1: 1099511627777`, `end` | as `kbt-c1` |
+| `bigint-twice` | exit 139 | `$!big1 after the first rebless: 0`, `a=value of a`, `$!big1 after the second rebless: 1099511627776`, `$!big: 0`, `$!big after a bind of 2**40+1: 1099511627777` | the same |
+| `same-size-bigint` | `b=7 c=9`, exit 139 | `b=7 c=9`, `$!big: 0` | the same |
+| `null-name` | `composed`, `lookup of $!after: equal requires a concrete string, but got null` | the same as before (m1 is a later commit) | `compose refused: P6opaque: KBOddName missing attribute name for attribute 0` |
+| `type-object-name` | `composed`, `lookup of $!after: equal requires a concrete string, but got a type object` | the same as before | `compose refused: P6opaque: KBOddName missing attribute name for attribute 0` |
+
+Exit 0 wherever no 139 is named; specialiser on and off alike; one output a case across `kbt-c4`,
+`kbt-zz`, `kbt-d4`, `kbt-a4` and `kbt-az` (no report of AddressSanitizer).
+
+The three rebless cases print what the controller's brief gives as the output of sound code: no defect in
+OB69's fix was found.
+
+### 10.6 The rows on the final builds, against the kept outputs
+
+**[run]** The final builds are scratch prefixes at `e8c4fe554`, built from the checkout with
+`pb-base-raw/build.sh` (`fix/p9/builds/final-builds.tsv`, all exit 0): `kbt-c4` (`-Dzig-reprs=false`),
+`kbt-c3` (`-Dzig-reprs=VMArray`), `kbt-zz`, `kbt-d4` (`-Doptimize=debug -Dzig-reprs=false`), `kbt-a4`
+(`-Dasan=true -Dzig-reprs=false`), `kbt-az` (`-Dasan=true`); removed after. `fix/p9/final/final-rows.sh`
+ran everything below; the sanitizer runs with `KB2_NQP_BIN`/`KB3_NQP_BIN` at `kba-zz`'s `nqp-m`,
+`ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66`, and the leak passes of
+`run-part2.sh` and KB3's `run.sh` with `detect_leaks=1`. Compared with `compare-rows.py`
+(`fix/p9/final/compare-*.txt`, `kb-repossession-part2-raw/wave/final/compare-*.txt`):
+
+| script, builds | kept output | in both | changed | only in the new run |
+|---|---|---|---|---|
+| KB2 `run.sh`, `kbt-c4` `kbt-c3` `kbt-zz` | `out-part2-rows78/` | 468 | 0 | 18: the three `first:` rows |
+| KB2 `run.sh`, `kbt-a4` `kbt-az` | `out-part2-rows78-asan/` | 312 | 0 | 12: the three `first:` rows |
+| KB2 `run-part2.sh`, `kbt-c4` `kbt-c3` `kbt-zz` | `out-part2-after/` | 72 | 0 | 6: `demand: the reader's own refusal inside a demand` |
+| KB2 `run-part2.sh`, `kbt-a4` `kbt-az` | `out-part2-after-asan/` | 96 | 4 | 8: the new `demand:` row and its `leak` form |
+| the same | `fix/kb2-part2-asan/` (the fix agent's) | 96 | 0 | 8 |
+| KB3 `run.sh`, `kbt-c4` `kbt-zz` | `fix/repro-after/` | 238 | 1 | 20: the five `review:` rows |
+| KB3 `run.sh`, `kbt-a4` `kbt-az` | `fix/repro-after-asan/` | 294 | 0 | 20: the five `review:` rows |
+
+The rows that differ, and why:
+
+- **`leak cont: the row damaged behind the container spec`**, 4 of 4 sanitizer pairs, against
+  `out-part2-after-asan/` only: exit 66 with LeakSanitizer's 112 and 1,008 bytes `in
+  deserialize_repr_data P6opaque.c` there, exit 0 and no report now. `out-part2-after-asan/` was written
+  before this task's fix; P4 (`51a0e1e26`) closed that leak, and section 3.3 names the same four rows.
+  Against the fix agent's own output the row is unchanged. Not the wave's.
+- **`big: 4200 object attributes, slot 4150 probed`** (the JIT on), 1 of 4 pairs (`kbt-zz`, specialiser
+  on): exit 139 in both; the new run prints one line more before it dies ("300,000 reads of slot 4150
+  through a method: some gave something else than the bound string"). OB63: the JIT reads the 16-bit
+  offset as signed, and what the wrong read hits differs from run to run; `kb3-zz` printed that same line
+  in the reproduction's first run (`kb-p6opaque-raw/repro/summary.tsv`). Section 7 expects it. Not the
+  wave's.
+- **The new rows** print one output each across their pairs. The `first:` rows: 10.3. The `review:`
+  rows: 10.5. The `demand:` row: exit 139, `locks held 0`; under AddressSanitizer exit 66, `SEGV on
+  unknown address, in enter_reader serialization.c` (OB72, recorded as it is;
+  `kb-repossession-part2.md` 14.1).
+
+No row prints M10 ("P6opaque's layout needs an object of", `grep -r` over the outputs): in none of these
+cases does an STable's stubbed size differ from what its row's layout comes to.
+
+**The Debug build.** `run.sh` (81 rows) and `run-part2.sh` (13 rows) whole on `kbt-d4`, specialiser on
+and off: every one of the 162 + 26 rows has the output and the exit status of `kbt-c4`, the release build
+of the same commit and selection (`fix/p9/final/kb2-debug-rows/`,
+`kb-repossession-part2-raw/wave/final/kb2-debug-part2/`). The five `review:` rows of KB3 on `kbt-d4`:
+as the release builds. The rest of KB3's `run.sh` was not run on the Debug build.
+
+### 10.7 For whoever prepares an upstream branch
+
+- **`1f3ab385f`'s message (m2).** Its sentence "The messages and their order are unchanged" overstates:
+  the messages are unchanged; which of two faults of one protocol is reported can differ from the code
+  before, because the first pass reads a class's attributes and parents before its key. The commit's
+  message stays as it is on this branch; the sentence should be reworded when the commit is rewritten
+  for upstream.
+- **`1f3ab385f`'s message (m3).** "Not changed: a protocol that another thread changes between the passes
+  is filled from what the second pass reads" understates what the code of that commit does in that case:
+  a second pass that sees more attributes writes behind the tables. `a1dfae9af` ends the process there;
+  for upstream the two belong together, or the sentence must say so.
+- **`51a0e1e26` (m6).** The change of `gc_free_repr_data` to call `free_repr_data` rides in the reader's
+  two-pass commit, and section 2.1's reason for it does not hold (the reader used `free_repr_data`
+  before). For upstream it is a commit of its own. `deserialize_stable_size`'s alignment check
+  (`972308381`) and `mi` stored as 0 or 1 (`cb06d49bf`) may stay where they are.
+
+### 10.8 For the owner
+
+**Q3. The text for an alignment of 0 in `compose` (m4).** Proposed, in the form of its neighbours:
+"While composing %s: The type of attribute %PRId64 has a storage spec with an alignment of 0" (the number
+is the attribute's slot, as in the "Duplicate box_target" messages). The check would stand in the first
+pass, where the spec of a flattened type is read. Nothing reaches it today; it would make `compose`
+agree with the two readers. Recommended: approve the text, or rule that `compose` needs none.
+
+### 10.9 Candidates for the register (texts for OB81 on; nothing is entered)
+
+OB79 and OB80 of section 5.2 stand. With m1, OB80's state can no longer be reached from `compose`; a
+damaged file still reaches it.
+
+- **OB81. A repossessed row can give a new size to a type whose objects have the old one.**
+  `serialization.c:exchange_with_read_aside_stable` (the store of `st->size` for a held STable without
+  REPR data). An STable that `stub_stable` sized and whose row then threw outside the reader's own
+  refusal (N9 of `kb-repossession-part2.md`: it keeps its size and has no REPR data; stub objects of that
+  size can exist) and that a later unit repossesses with a row of another size takes the row's size.
+  Before the wave it kept its old size with the new layout, which is as wrong the other way round: new
+  objects then were too small for the layout. Reach: a load that threw in a REPR's function, the program
+  going on, and a second unit that repossesses the same type with another layout; hand-made. Read only,
+  not run. A fix would be the owner's Q2 of `kb-repossession-part2.md` (a throw removes the reader), or
+  a refusal in the exchange when the held size is not 0 and differs.
+- **OB82. `compose` divides by an alignment of 0.** `P6opaque.c:compose` (`align_to` in both passes)
+  where both readers refuse it. Unreachable with the REPRs of the VM (m4). Read only. Q3 above.
+
+### 10.10 Runs for the evidence job
+
+Not run by me. Prefixes at `e8c4fe554` are called W-c4, W-c3, W-zz, W-a4, W-az, W-d4 here (options as in
+10.6); the base is `kb4-*` (`777ad9baa`). From the MoarVM checkout:
+
+1. Builds: `sh traces/llm/bench/pb-base-raw/build.sh "W-c4 -Dzig-reprs=false" "W-c3 -Dzig-reprs=VMArray"
+   "W-zz" "W-a4 -Dasan=true -Dzig-reprs=false" "W-az -Dasan=true" "W-d4 -Doptimize=debug
+   -Dzig-reprs=false"`.
+2. Unit tests: `sh traces/llm/bench/pb-evidence-raw/task7/unit.sh OUT`; expected three times `repr-test
+   159 pass (159 total)`, fmt exit 0.
+3. The rows, to compare with `kb-p6opaque-raw/fix/p9/final/` and
+   `kb-repossession-part2-raw/wave/final/` (expected: 0 changed, but for where `big: 4200` and `big:
+   8187` die):
+
+   ```
+   cd traces/llm/bench/ob-repro/KB2-repossession
+   A=<MoarVM>/.superpowers/pb/kba-zz/bin/nqp-m
+   AO=detect_leaks=0:allocator_may_return_null=1:exitcode=66
+   LO=detect_leaks=1:allocator_may_return_null=1:exitcode=66
+   sh run.sh OUT/kb2-rows W-c4 W-c3 W-zz
+   sh run-part2.sh OUT/kb2-part2 W-c4 W-c3 W-zz
+   KB2_NQP_BIN=$A ASAN_OPTIONS=$AO sh run.sh OUT/kb2-rows-asan W-a4 W-az
+   KB2_NQP_BIN=$A ASAN_OPTIONS=$AO KB2_LEAK_ASAN_OPTIONS=$LO sh run-part2.sh OUT/kb2-part2-asan W-a4 W-az
+   sh run.sh OUT/kb2-debug-rows W-d4; sh run-part2.sh OUT/kb2-debug-part2 W-d4
+   cd ../KB3-p6opaque
+   sh run.sh OUT/kb3 W-c4 W-zz; sh run.sh OUT/kb3-debug W-d4
+   KB3_NQP_BIN=$A ASAN_OPTIONS=$AO KB3_LEAK_ASAN_OPTIONS=$LO sh run.sh OUT/kb3-asan W-a4 W-az
+   sh run-raku.sh OUT/kb3-raku W-c4 W-zz
+   python3 ../../kb-p6opaque-raw/fix/compare-rows.py \
+     ../../kb-p6opaque-raw/fix/p9/final/kb3/summary.tsv OUT/kb3/summary.tsv
+   ```
+
+   KB3's `run.sh` whole on a Debug build and `run-raku.sh` I did not run.
+4. The suites against W-c4, W-c3, W-zz and the two sanitizer builds, as for Task 2 and for the fix
+   (section 7, item 5): nqp's and Rakudo's `make test`, the spectest on the latest roast. P9's comparison
+   is new in release builds: the logs must hold no "P6opaque's layout needs an object of" (`grep -r` over
+   the suites' outputs); m1's refusal must refuse nothing there ("missing attribute name"); m3's
+   `MVM_oops` must not appear ("changed while the type was composed").
+5. nqp's suite and Rakudo's `make test` on the Debug build W-d4: before the wave a Debug build could
+   abort in the reader's assert; whether it met it in the suites I do not know. Expected: the verdicts of
+   W-c4.
+6. valgrind, in podman (`kb-valgrind-raw/kbv-run.sh`): the three `first:` rows (`KB2_ONLY=first`) and the
+   five `review:` rows (`KB3_ONLY=review`) on W-c4, and whatever of section 7, item 4 is still owed.
+7. Cost: the reader makes one comparison a row more and one temporary root a class key (m5); `compose`
+   one comparison an attribute (m3) and no call more (m1 tests the result of a `get_str` that the first
+   pass made already). `python3
+   traces/llm/bench/kb-repossession-raw/start-cost.py <rakudo> 20 base=<kb4-c4 lib> fixed=<W-c4 lib>`
+   and `perf stat -e instructions:u -r 10 <rakudo>/rakudo-m -e ''` for both, as section 7, item 7.
+
+### 10.11 Not run, and unsure
+
+- Not run: the suites, the spectest, any Raku program, valgrind, the cost measurements, `run-raku.sh`
+  (10.10).
+- Unit tests ran in the three selections at `e60e9d5f9`, `a96719895` and `e8c4fe554` from the checkout;
+  for the six commits between, the default selection only, each on an export of the commit
+  (`fix/p9/unit/percommit/`: exit 0, `repr-test 155 pass` for the two comment commits, `156 pass` from
+  `f4ce83272` on). The mutation runs: default selection only. No unit test ran in a Debug build of the
+  tests.
+- KB3's `run.sh` was not run on `kbt-c3` (the kept outputs have `c4` and `zz` only), and on the Debug
+  build only its `review` group.
+- The Debug build before the wave (`kbt-d0`) ran the `layout` and `first` rows only; that the other 75
+  rows did not abort there before is not known from a run.
+- m3's `MVM_oops` and m5's rooting are read, not run: no test makes a protocol change between the passes
+  or a full collection inside the read of one row. Every row and unit test that reads a P6opaque row runs
+  m5's push and pop (and the sanitizer rows are clean); none checks that the root keeps a key alive. A
+  type of 65,535 classes that all have keys pushes that many temporary roots; the list grows by doubling
+  **[read]**, and no row reads such a type back (`classes: 65535` composes one, it does not read one).
+- 10.2 is a reading. I went through the readers named there; a REPR outside the checkout (a
+  dynamically registered one) whose `deserialize_repr_data` reads `st->size` would see 0 for a
+  repossessed row where it saw the held type's size before. I know none.
+- The first-layout rows use contexts made by hand. That no compiler makes such a file from source is
+  what the serializer's refusal says; I did not look for another way into the case (a type that is not
+  composed and is repossessed), and the census of this task did not count it.
+- OB81 is read only.
+- The wave's builds were made beside the evidence job, at loads of 2 to 8: no time in this section is a
+  measurement.
+
+### 10.12 Files
+
+- Code: `src/6model/serialization.c`, `src/6model/reprs/P6opaque.c`; tests
+  `src/zig/6model/test/p6opaque_test.zig`.
+- Reproductions: `ob-repro/KB2-repossession/run.sh` (group `first`), `first/write-first.nqp`,
+  `first/use-first.nqp`, `multidim/use-multidim-first.nqp`; `ob-repro/KB3-p6opaque/run.sh` (group
+  `review`; the program is the reviewer's `review-fix/rebless-replaced-body.nqp`);
+  `ob-repro/KB2-repossession/run-part2.sh` and `part2/damage-own.py` (one row,
+  `kb-repossession-part2.md` section 14).
+- Raw outputs, `kb-p6opaque-raw/fix/p9/` (the home directory replaced by `<home>`): `unit/` (per commit; `percommit/` with
+  its script), `builds/` (the scratch builds of `a49d0cf53` and `a96719895` from exports, with
+  `export-build.sh`; `final-builds.tsv`), `layout-before-after/` (`kb4-c4`, `kbt-d0`, `kbt-d1`,
+  `kbt-c1`), `first-before/` (`kb4-c4`, `kb4-zz`), `first-before-after/` (`kbt-d0`, `kbt-d1`, `kbt-c1`),
+  `review-before/` (`kb4-c4`, `kbt-c1`), `mutations/` (with `mutations.sh`, `mutate.py`), `final/` (with
+  `final-rows.sh` and the comparisons). `p6opaque-half.patch` and the two `unit-*.txt` beside them are
+  the fix agent's.
+

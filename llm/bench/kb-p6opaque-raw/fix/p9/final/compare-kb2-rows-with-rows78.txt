@@ -1,0 +1,12 @@
+before: ob-repro/KB2-repossession/out-part2-rows78/summary.tsv (468 rows)
+after:  kb-p6opaque-raw/fix/p9/final/kb2-rows/summary.tsv (486 rows)
+in both: 468; the same: 468; changed: 0; only after: 18; only before, among the prefixes of after: 0
+
+new: first: P6opaque, process not composed, repossession 3 attributes
+  6 pairs, 1 different outputs; one: exit 0: the first context: Representation for KBFirst must be composed before it can be serialized | before: create: P6opaque: must compose KBFirst before allocating | loaded without an exception | after : created; slot0=value0 slot1=value1 slot2=value2 | objects made: 200000; of 200 kept, 200 read back | survived gc
+
+new: first: P6opaque, control, process 3 attributes, repossession 3
+  6 pairs, 1 different outputs; one: exit 0: the first context: serialized | before: created; slot0=value0 slot1=value1 slot2=value2 | loaded without an exception | after : created; slot0=value0 slot1=value1 slot2=value2 | objects made: 200000; of 200 kept, 200 read back | survived gc
+
+new: first: MultiDimArray, process not composed, repossession 2 dimensions of int8
+  6 pairs, 1 different outputs; one: exit 0: before: an array of 2 by 4: refused (Cannot allocate a multi-dim array type before it is composed) | loaded without an exception | after : an array of 2 by 4: dimensions=2 element=9 | arrays made: 100000; of 100 kept, 100 read back | survived gc

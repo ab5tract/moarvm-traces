@@ -23,7 +23,13 @@
 #           The program catches it and shows the thread's state, reads
 #           another class of the same context, lets a second thread read a
 #           third (it waits five seconds for it; exit status 3 when that
-#           thread did not finish), loads another unit. With its control
+#           thread did not finish), loads another unit. With its control.
+#           Added after the review of the second part (finding m5, the
+#           reviewer's probe review-part2/): the same program with the row
+#           damaged at its start (damage-own.py row-start), so that the
+#           reader itself refuses it inside the demand, with the context's
+#           mutex held. The refusal removes the reader, and the program's
+#           next lookup in that context is the "fresh" case below
 #   load    part2/use-load.nqp: a load that fails and a program that goes on
 #           (OB53; the row the re-review of Task 2 asked for, m3; OB68 under
 #           LeakSanitizer). The control; a REPR's own throw inside
@@ -139,6 +145,9 @@ for prefix_name in "$@"; do
         run_case "demand: control, the unit undamaged" use-lazy.nqp
         python3 "$script_dir/part2/damage-own.py" "$work_dir/KBP2LazyLoaded.moarvm" P6int repr-data >> "$report_file" 2>&1
         run_case "demand: a REPR's throw inside a demand" use-lazy.nqp
+        command cp -f "$work_dir/KBP2LazyB.moarvm" "$work_dir/KBP2LazyLoaded.moarvm"
+        python3 "$script_dir/part2/damage-own.py" "$work_dir/KBP2LazyLoaded.moarvm" P6int row-start >> "$report_file" 2>&1
+        run_case "demand: the reader's own refusal inside a demand" use-lazy.nqp
 
         # load: the handle of KBP2LoadB's context, for the rows that ask
         # for its slots after the load failed.

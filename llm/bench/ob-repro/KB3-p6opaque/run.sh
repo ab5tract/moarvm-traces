@@ -45,6 +45,16 @@
 #              flattened type that is no box (OB71)
 #   classes    big/many-classes.nqp: types of 65,535 and 65,536 classes
 #              (the third limit, review finding m2)
+# Added after the review of the fix (kb-reviews.md, "Task 3, the fix",
+# findings m1 and m7; the program is the reviewer's):
+#   review     review-fix/rebless-replaced-body.nqp: nqp::rebless of an
+#              object whose body an earlier rebless replaced, to a type that
+#              adds a P6bigint attribute (twice-bigint); the same where the
+#              earlier one added a P6bigint that was bound since
+#              (bigint-twice); where the earlier one kept the size
+#              (same-size-bigint); nqp::composetype with an attribute name
+#              that is a box of a null string (null-name) or a type object
+#              of the VM's string type (type-object-name)
 # With KB3_ONLY=<a word> only the cases whose name starts with that word
 # run (the units are compiled all the same).
 # With KB3_LEAK_ASAN_OPTIONS=<options> the cases of compose and throw run a
@@ -161,7 +171,7 @@ for prefix_name in "$@"; do
         rm -rf "$work_dir"; mkdir -p "$work_dir"
         command cp -f "$script_dir"/delegates/*.nqp "$script_dir"/slice/*.nqp "$script_dir"/rebless/*.nqp "$script_dir"/container/*.nqp \
             "$script_dir"/inited/*.nqp "$script_dir"/compose/*.nqp "$script_dir"/big/*.nqp "$script_dir"/unbox/*.nqp \
-            "$script_dir"/barrier/*.nqp "$work_dir/"
+            "$script_dir"/barrier/*.nqp "$script_dir"/review-fix/*.nqp "$work_dir/"
         : > "$report_file"
 
         # delegates: the attributes in order (o ordinary, p positional
@@ -238,6 +248,9 @@ for prefix_name in "$@"; do
         done
         for classes in 65535 65536; do
             run_case "classes: $classes" many-classes.nqp KB3_CLASSES="$classes"
+        done
+        for review_case in twice-bigint bigint-twice same-size-bigint null-name type-object-name; do
+            run_case "review: $review_case" rebless-replaced-body.nqp KB3R="$review_case"
         done
 
         rm -rf "$work_dir"

@@ -1,0 +1,18 @@
+before: kb-p6opaque-raw/fix/repro-after-asan/summary.tsv (294 rows)
+after:  kb-p6opaque-raw/fix/p9/final/kb3-asan/summary.tsv (314 rows)
+in both: 294; the same: 294; changed: 0; only after: 20; only before, among the prefixes of after: 0
+
+new: review: twice-bigint: KB3R=twice-bigint rebless-replaced-body.nqp
+  4 pairs, 1 different outputs; one: exit 0: case: twice-bigint | a=value of a | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+
+new: review: bigint-twice: KB3R=bigint-twice rebless-replaced-body.nqp
+  4 pairs, 1 different outputs; one: exit 0: case: bigint-twice | $!big1 after the first rebless: 0 | a=value of a | $!big1 after the second rebless: 1099511627776 | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+
+new: review: same-size-bigint: KB3R=same-size-bigint rebless-replaced-body.nqp
+  4 pairs, 1 different outputs; one: exit 0: case: same-size-bigint | b=7 c=9 | $!big: 0 | end
+
+new: review: null-name: KB3R=null-name rebless-replaced-body.nqp
+  4 pairs, 1 different outputs; one: exit 0: case: null-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+
+new: review: type-object-name: KB3R=type-object-name rebless-replaced-body.nqp
+  4 pairs, 1 different outputs; one: exit 0: case: type-object-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end

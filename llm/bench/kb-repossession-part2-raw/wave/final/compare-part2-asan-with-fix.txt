@@ -1,0 +1,9 @@
+before: kb-p6opaque-raw/fix/kb2-part2-asan/summary.tsv (96 rows)
+after:  kb-repossession-part2-raw/wave/final/kb2-part2-asan/summary.tsv (104 rows)
+in both: 96; the same: 96; changed: 0; only after: 8; only before, among the prefixes of after: 0
+
+new: demand: the reader's own refusal inside a demand
+  4 pairs, 1 different outputs; one: exit 66: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | AddressSanitizer: SEGV on unknown address ADDRESS, in enter_reader serialization.c
+
+new: leak demand: the reader's own refusal inside a demand
+  4 pairs, 1 different outputs; one: exit 66: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | AddressSanitizer: SEGV on unknown address ADDRESS, in enter_reader serialization.c

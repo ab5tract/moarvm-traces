@@ -1,0 +1,11 @@
+prefix	setting	case	exit	output
+kbt-d4	spesh	review: twice-bigint: KB3R=twice-bigint rebless-replaced-body.nqp	0	case: twice-bigint | a=value of a | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+kbt-d4	spesh	review: bigint-twice: KB3R=bigint-twice rebless-replaced-body.nqp	0	case: bigint-twice | $!big1 after the first rebless: 0 | a=value of a | $!big1 after the second rebless: 1099511627776 | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+kbt-d4	spesh	review: same-size-bigint: KB3R=same-size-bigint rebless-replaced-body.nqp	0	case: same-size-bigint | b=7 c=9 | $!big: 0 | end
+kbt-d4	spesh	review: null-name: KB3R=null-name rebless-replaced-body.nqp	0	case: null-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+kbt-d4	spesh	review: type-object-name: KB3R=type-object-name rebless-replaced-body.nqp	0	case: type-object-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+kbt-d4	nospesh	review: twice-bigint: KB3R=twice-bigint rebless-replaced-body.nqp	0	case: twice-bigint | a=value of a | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+kbt-d4	nospesh	review: bigint-twice: KB3R=bigint-twice rebless-replaced-body.nqp	0	case: bigint-twice | $!big1 after the first rebless: 0 | a=value of a | $!big1 after the second rebless: 1099511627776 | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+kbt-d4	nospesh	review: same-size-bigint: KB3R=same-size-bigint rebless-replaced-body.nqp	0	case: same-size-bigint | b=7 c=9 | $!big: 0 | end
+kbt-d4	nospesh	review: null-name: KB3R=null-name rebless-replaced-body.nqp	0	case: null-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+kbt-d4	nospesh	review: type-object-name: KB3R=type-object-name rebless-replaced-body.nqp	0	case: type-object-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end

@@ -1,0 +1,42 @@
+mode unbox-slot-equal: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 3
+mode unbox-slot-past: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 4
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 582 of the serialized data, 1 -> 127
+mode name-count: the number of attributes of the name map's first class at byte 610 of the serialized data, 0 -> 126
+mode count-negative: the number of attributes at byte 575 of the serialized data, 3 -> -1
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 514 of the serialized data, 1 -> 127
+mode name-count: the number of attributes of the name map's first class at byte 542 of the serialized data, 0 -> 126
+mode box-slot-past: the integer box slot at byte 593 of the serialized data, 0 -> 6
+mode name-slot-past: the slot of the last name of the name map's first class that has names at byte 622 of the serialized data, 2 -> 6
+mode delegate-past: the positional delegate slot at byte 708 of the serialized data, 1 -> 7
+--- review: twice-bigint: KB3R=twice-bigint rebless-replaced-body.nqp
+case: twice-bigint
+a=value of a
+$!big: 0
+$!big after a bind of 2**40+1: 1099511627777
+end
+exit: 0
+--- review: bigint-twice: KB3R=bigint-twice rebless-replaced-body.nqp
+case: bigint-twice
+$!big1 after the first rebless: 0
+a=value of a
+$!big1 after the second rebless: 1099511627776
+$!big: 0
+$!big after a bind of 2**40+1: 1099511627777
+end
+exit: 0
+--- review: same-size-bigint: KB3R=same-size-bigint rebless-replaced-body.nqp
+case: same-size-bigint
+b=7 c=9
+$!big: 0
+end
+exit: 0
+--- review: null-name: KB3R=null-name rebless-replaced-body.nqp
+case: null-name
+compose refused: P6opaque: KBOddName missing attribute name for attribute 0
+end
+exit: 0
+--- review: type-object-name: KB3R=type-object-name rebless-replaced-body.nqp
+case: type-object-name
+compose refused: P6opaque: KBOddName missing attribute name for attribute 0
+end
+exit: 0

@@ -1,0 +1,60 @@
+--- layout: process 2 attributes, repossession 2: KB2_SLOTS=2 use-layout.nqp
+before: first: slot0=first0 slot1=first1 slot2=no such attribute slot3=no such attribute; second: slot0=second0 slot1=second1 slot2=no such attribute slot3=no such attribute
+after:  first: slot0=first0 slot1=first1 slot2=no such attribute slot3=no such attribute
+after:  second: slot0=second0 slot1=second1 slot2=no such attribute slot3=no such attribute
+slot3 of the first object: no such attribute
+after the bind: second: slot0=second0 slot1=second1 slot2=no such attribute slot3=no such attribute
+survived gc
+exit: 0
+--- layout: process 4 attributes, repossession 1: KB2_SLOTS=4 use-layout.nqp
+before: first: slot0=first0 slot1=first1 slot2=first2 slot3=first3; second: slot0=second0 slot1=second1 slot2=second2 slot3=second3
+STable layout conflict detected during deserialization of type KBLayout (P6opaque).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- layout: process 1 attributes, repossession 4: KB2_SLOTS=1 use-layout.nqp
+before: first: slot0=first0 slot1=no such attribute slot2=no such attribute slot3=no such attribute; second: slot0=second0 slot1=no such attribute slot2=no such attribute slot3=no such attribute
+nqp-m: ./src/6model/reprs/P6opaque.c:1508: void deserialize_repr_data(MVMThreadContext *, MVMSTable *, MVMSerializationReader *): Assertion `cur_offset <= st->size + sizeof(MVMP6opaqueBody) - sizeof(MVMP6opaque)' failed.
+timeout: the monitored command dumped core
+exit: 134
+--- layout: process attributes slot0 slot1, repossession other0 other1: KB2_SLOTS=2 use-layout.nqp
+before: first: slot0=first0 slot1=first1 slot2=no such attribute slot3=no such attribute; second: slot0=second0 slot1=second1 slot2=no such attribute slot3=no such attribute
+STable layout conflict detected during deserialization of type KBLayout (P6opaque).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+exit: 1
+--- layout: process two int64 attributes, repossession two int64:  use-flat.nqp
+before: slot0=-1 slot1=-2
+loaded without an exception
+after:  slot0=-1 slot1=-2
+survived gc
+exit: 0
+--- layout: process two int64 attributes, repossession two num64:  use-flat.nqp
+before: slot0=-1 slot1=-2
+refused: STable layout conflict detected during deserialization of type KBLayout (P6opaque).
+(Probable attempt to load a module that was compiled against another build of a module it depends on).
+after:  slot0=-1 slot1=-2
+survived gc
+exit: 0
+/tmp/claude-1000/kbw-C69uZ5/layout-a/work-kbt-d0-nospesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode slot: the slot at byte 1244 of the serialized data, 3 -> 12
+/tmp/claude-1000/kbw-C69uZ5/layout-a/work-kbt-d0-nospesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 3 ('KBReprB.nqp')
+/tmp/claude-1000/kbw-C69uZ5/layout-a/work-kbt-d0-nospesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name-none: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 0 (no string)
+/tmp/claude-1000/kbw-C69uZ5/layout-a/work-kbt-d0-nospesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name-outside: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 155 (outside the heap of 151 strings)
+/tmp/claude-1000/kbw-C69uZ5/layout-a/work-kbt-d0-nospesh/KBWinDamaged.moarvm: serialized data at 3864, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 466 of the serialized data, 10 -> 127
+/tmp/claude-1000/kbw-C69uZ5/layout-a/work-kbt-d0-nospesh/KBWinDamaged.moarvm: serialized data at 3864, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode attributes: byte 496 of the serialized data, 132 -> 255
+/tmp/claude-1000/kbw-C69uZ5/layout-a/work-kbt-d0-nospesh/KBWidthDamaged.moarvm: serialized data at 3856, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 488 of the serialized data, 10 -> 127
+/tmp/claude-1000/kbw-C69uZ5/layout-a/work-kbt-d0-nospesh/KBWidthDamaged.moarvm: serialized data at 3856, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode repr-data: byte 509 of the serialized data, 137 -> 132
