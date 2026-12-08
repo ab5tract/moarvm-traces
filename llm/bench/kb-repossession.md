@@ -213,7 +213,9 @@ into the STable in place as before, and a throw leaves them as far as the read c
 - Another thread that reads `type_check_cache` and `type_check_cache_length` without a lock (a type check)
   can read one from before the exchange and the other from after it: a length that belongs to the other
   array. The prototype ordered the stores (length 0, array, length); that narrows the window and does not
-  close it, and the fix does not do it. The same pair is written the same way by `settypecache`. Before
+  close it, and the fix does not do it (after the review the two stores are ordered by the lengths, which
+  narrows it again and does not close it either: section 12.2). The same pair is written the same way by
+  `settypecache`. Before
   the fix the same reader met a freed array for the whole length of the read, so the window is far
   narrower; it is not closed. It belongs to OB37's family (unlocked readers of an STable).
 - A reader that picked up the old REPR data, cache or spec just before the exchange goes on reading a block
@@ -242,7 +244,8 @@ for each, so that no REPR data is read through another REPR's type. The struct n
 unit's STables table, and the REPR the row names (`MVM_repr_get_by_name` of the row's first field, as
 `stub_stable` reads it) must be the STable's. Either failing is refused with the conflict text the function
 already has. A row that names a REPR the VM does not know throws `MVM_repr_get_by_name`'s own exception,
-as `stub_stable` does for such a row.
+as `stub_stable` does for such a row. (So `bfdd27f90`. Changed after the review: the names are compared,
+nothing is looked up, and such a row is refused with the conflict text; section 12.1.)
 
 ### 4.4 P4: the replaced body (closes OB52; the arithmetic of M4)
 
@@ -568,9 +571,12 @@ Zig commit changed comments only, in two of the test files among others; no test
 7. **What a refused load leaves** (section 5): the STable belongs to the refused unit's context and its
    fields outside the four are the row's. Whether a refusal should put those back is not ruled; the fix
    does not.
-8. **P3 and a row that names an unknown REPR:** `MVM_repr_get_by_name` throws its own exception there
-   ("Lookup by name of unknown REPR"), not `fail_deserialize`'s, so it is an OB53 path. `stub_stable` has
-   the same call.
+8. **P3 and a row that names an unknown REPR** (closed after the review, section 12.1): as P3 was written
+   (`bfdd27f90`), `MVM_repr_get_by_name` threw its own exception there ("Lookup by name of unknown REPR"),
+   not `fail_deserialize`'s. This item called that an OB53 path and left it; the review rated it Important
+   (I1): the ruling is that a row of another REPR is refused with the conflict text through
+   `fail_deserialize`, and a name the VM does not know is such a row. `8a5bb530d` compares the names and no
+   longer makes the call. `stub_stable` has the same call for a new STable; that one is OB53 and stays.
 9. **The peak resident set of a start** (section 8.2): the median is 1.5 % higher with ranges that
    overlap; not explained.
 
@@ -593,8 +599,8 @@ Fixed in the port by this task (`cfix-open-bugs.md`, each entry's status line an
 Open, and not touched by a rewritten line:
 
 - **OB53** (a throw in the reader that is not `fail_deserialize`'s leaves its bookkeeping raised). P2's
-  and P3's refusals go through `fail_deserialize`. P3 adds one call that can throw otherwise (section 10,
-  item 8).
+  and P3's refusals go through `fail_deserialize`. P3 added one call that can throw otherwise (section 10,
+  item 8); it is gone since `8a5bb530d` (section 12.1).
 - **OB54** (the container data of a repossessed container type is freed and zeroed before the new is
   read). The controller's answer Q1 (a) left it out; the container spec is still written in place.
 - **OB55**, of its three items: the MultiDimArray one (a row without dimensions leaves the freed pointer)
@@ -618,3 +624,113 @@ New in the register, found while writing this fix, not fixed:
   map's class keys and maps with plain assignments, without the write barrier (CStruct.c 906, 912-913;
   CPPStruct.c 858, 864-865; CUnion.c 796, 802-803). Read only. Covered for a repossessed STable by the
   exchange's barrier, as OB55's CArray item.
+
+## 12. After the review
+
+The review of this fix (`kb-reviews.md`) was answered by three commits on top of the branch (`7bf8fef11`);
+the reviewed commits are not rewritten. No Zig code changed.
+
+| commit | finding | completes |
+|---|---|---|
+| `8a5bb530d` Refuse a repossessed row with an unknown REPR name as a conflict | I1 | P3 `bfdd27f90` |
+| `8141d6314` Store a repossessed STable's type check cache in an order by length | M4 | P1 `44e05a5fb` |
+| `b8b74a539` Repossession of an STable: two comments say what the code does | M1, M6 | P2 `1bb6296c7`, P1 `44e05a5fb` |
+
+All three touch `src/6model/serialization.c` only. The findings M2, M3, M5 and M7 are not answered here.
+
+### 12.1 I1: the row's REPR name is compared, not looked up
+
+P3 looked the row's REPR name up (`MVM_repr_get_by_name`) and compared the REPR found with the STable's.
+The lookup throws its own exception for a name that is no REPR's and for no name at all: not the ruled
+text, and not through `fail_deserialize`, so the reader stayed attached to its context
+(`sc->body->sr`). `repossess` now reads the name and compares it with the name the STable's REPR is
+registered under, `tc->instance->repr_names[orig_st->REPR->ID]` (set once when the REPR is registered,
+`reprs.c` `register_repr`; the writer takes a row's name from the same array; `interp.c` reads it without
+the registry's mutex as well). `MVM_string_equal` throws only for a null or a type object, and the null is
+tested first. The registry maps a name to one REPR, so "the names are equal" is "the lookup finds the
+STable's REPR" for every name the lookup does not throw on.
+
+Three rows were added to `run.sh` before the change (`damage-row.py` `repr-name`, `repr-name-none`,
+`repr-name-outside`; traces `dff9c3b`): the row's first field, 68 ('P6int'), becomes 3 ('KBReprB.nqp', the
+heap's first string that has a character no REPR name has), 0, or 155 (the heap has 151 strings). The
+program is `repr/use-repr.nqp` with a P6int type. **[ran]** `out-review-before/` (kb2-c4, `fabde2b55`, the
+`repr` rows only) and `out-review-after/` (kbt-w4, `b8b74a539`, every row); both settings alike:
+
+| the name in the row | `fabde2b55` | `b8b74a539` |
+|---|---|---|
+| another REPR's name (the four rows of section 6) | STable conflict, through `fail_deserialize` | the same |
+| a string that is no REPR's name (`repr-name`) | `refused: Lookup by name of unknown REPR: KBReprB.nqp` (thrown by `MVM_repr_name_to_id`, not through `fail_deserialize`) | `refused: STable conflict detected during deserialization.` and its second line |
+| no string, index 0 (`repr-name-none`) | `refused: Hash keys must be concrete strings (got )` (thrown by `MVM_str_hash_key_throw_invalid`, not through `fail_deserialize`) | the STable conflict text |
+| an index outside the heap (`repr-name-outside`) | `refused: Attempt to read past end of compilation unit string heap (index 154)` (`read_string_from_heap`, through `fail_deserialize`) | the same |
+
+In every row the value made before the load reads back (width 8, box=7) and a collection runs, before and
+after; the difference the rows show is the message. That the reader is detached from its context is
+**[read]** (`fail_deserialize`), not shown by a row.
+
+Left as it is, for the controller to rule on if it should be otherwise: the index outside the heap keeps
+the string heap's own message. It is refused through `fail_deserialize`, by the read every string index of
+the reader goes through; the row names nothing, so it is not "a row of another REPR". Making it the
+conflict text would need a bounds test in `repossess` that repeats `read_string_from_heap`'s.
+
+**[read]**, not run: a serialization whose string heap is an array (not a compilation unit's) refuses an
+index past its end the same way and gives a null for an empty element, which is refused as a conflict.
+A compilation unit decodes a string when it is first read (`MVM_cu_obtain_string`); a string heap that is
+cut short or is not UTF-8 throws from there, for every string the reader reads, not through
+`fail_deserialize`: OB53, not changed.
+
+### 12.2 M4: the order of the two stores of the type check cache
+
+`exchange_with_read_aside_stable` stored the array and then the length. The reader without a lock
+(`MVM_6model_try_cache_type_check`, `6model.c` 31-32) loads the length and then the array. The stores are
+now ordered by the lengths: the length first when the new cache is not longer than the old, the array
+first when it is longer. A reader with none or one of the two stores between its two loads then has a
+consistent pair or the shorter length with the longer array.
+
+**The review's sentence that this "leaves only short length, longer array" is not right**, and the code's
+comment and the commit message do not say it. A reader that loaded the length before both stores and loads
+the array after both has the old length with the new array whatever the order of the stores; when the new
+cache is the shorter one (and not empty: the reader skips a null array) it reads past the array. The order
+takes every reader but this one out of that case. So what remains is:
+
+- that reader, for a cache that shrinks: a read past the new array, as before but in a narrower window
+  (section 4.1 already said of the prototype's order that it narrows and does not close);
+- the stores and the loads are plain ones, which the C memory model lets a compiler reorder; only atomics
+  on both sides close that;
+- a reader with a torn pair can miss a type that both caches hold (a false negative, once).
+
+What would make every torn pair stay inside an array without touching the reader: give the new array at
+least the old one's number of elements when it is the shorter (reallocate it in the exchange, the tail
+null), and store the array first, always. Not done: it is more than the finding asked and adds an
+allocation to the exchange; for the controller to rule on. `settypecache` (`interp.c` 2490-2493) has the
+same two plain stores and frees the old array at once.
+
+No test can show any of this: it needs a second thread between two adjacent loads. Nothing was run with
+two threads. The rows and the unit tests only show that the exchange still exchanges.
+
+### 12.3 M1, M6: two comments
+
+- M1: the refusal's comment in `deserialize_stable` said "the STable keeps what it held". It keeps its
+  REPR data, type check cache, boolification spec and debug name; the rest of the row is written in place
+  by then (section 5). The comment says the four now, and the comment at the head of the read aside
+  ("holds what it held, whole") says "the four it held" and that the rest of the row is read in place.
+- M6: the description of `repossessed_layout_differs` stood above `struct_name_map_differs`'s comment; it
+  is at its function now.
+
+### 12.4 The runs after the three commits [ran]
+
+- A scratch build `kbt-w4` of `b8b74a539` (`pb-base-raw/build.sh "kbt-w4 -Dzig-reprs=false"`, 47 s, exit
+  0, `2026.11-524-gb8b74a539`), removed afterwards.
+- `run.sh` on it, every row, both settings (`out-review-after/`): 154 runs, 77 rows. The 148 runs of the
+  74 rows of section 6 have the exit status and the output of `out-fix-after/` kb2-c4, line for line (the
+  report files differ in the six new runs and in the paths `damage-row.py` prints). The six new runs: the
+  table of 12.1.
+- `zig build test --summary all`, the default selection, on `b8b74a539` with a clean tree
+  (`kb-repossession-raw/review-unit/`): 311 of 323 passed, 12 skipped, 0 failed; 107 of 107 steps. Sixteen
+  of the twenty test runs were taken from the build's cache (their inputs did not change); shim-test,
+  hash-str-test, gc-test and repr-test ran.
+- Each of the three states of `serialization.c` was not built on its own; the last was checked with `gcc
+  -fsyntax-only -Wall` before the commits (no warning) and built once.
+
+Not run after the three commits: the rows on any other build (kb2-c3's and kb2-zz's selections, the
+AddressSanitizer builds), the unit tests' other two selections, `zig fmt --check` (no Zig file changed),
+the suites, the census, the differential comparisons, valgrind. They are the controller's runs.
