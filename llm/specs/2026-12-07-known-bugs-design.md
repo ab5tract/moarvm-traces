@@ -149,6 +149,14 @@ check turns that case, and any path not yet known, from a write past a heap bloc
 test program can reach it once Tasks 1 and 2 are done, so it is covered by a unit test on hand-made types.
 The exception's text is proposed to the owner before code, as every new message is.
 
+Added 2026-12-08, after Step 0, its review and the owner's answers (`kb-p6opaque-proposal.md` section
+5.1): the fixes are P1 to P10 of the proposal with the approved texts; `nqp::slice` of a delegating
+object is refused; `attrinited` answers 1 for a flattened attribute other than `str`; oversized types are
+refused (65,528 bytes, 32,768 attributes, 65,535 classes), not given wider fields; rows 9 and 12 are
+struck; OB62, OB64, OB65, OB66 and, by the controller, OB69, OB70 and OB71 are fixed here; OB63 (the
+JIT) goes to Task 5; OB67 and OB68 are not this task's (OB68 goes with OB53). The task's code comes after
+the second part of Task 2.
+
 ### Task 4. The native-call REPRs and `nativecall.c`: OB39, OB41, D12, OB34, row 8 of the B3 table
 
 - OB39: CStruct, CPPStruct, CUnion (members), CArray (elements) and MultiDimArray (element kind) lay storage

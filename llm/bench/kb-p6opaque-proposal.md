@@ -695,6 +695,51 @@ Decided by me (one defensible answer each; listed so that they can be overruled)
 P4 and its choice against a second STable; P5's refusals; P9's equality and the row's own size for a
 repossessed row; P10; that row 9 gets a comment and no code; that P8 runs in every `change_type`.
 
+### 5.1 The owner's answers, 2026-12-08
+
+The questions were put to the owner twice: as above, and then amended by the review of this proposal
+(`kb-reviews.md`, "Task 3, the proposal before the owner's rulings"). The owner's words: "1. refuse; 2.
+your recommendation; 3. refuse; 4. your recommendation; 5. yes; 6. yes; 7. yes; 8. your recommendation;".
+The numbers are those of the controller's message, which differ from this section's:
+
+| asked | answer | what it means |
+|---|---|---|
+| 1. `nqp::slice` of an object with a positional delegate (OB22) | refuse | candidate A of P2, text M11 |
+| 2. `nqp::attrinited` of a flattened attribute (row 7) | the recommendation | 1 for every flattened attribute except `str`; a `str` attribute keeps today's test of its pointer (review m7) |
+| 3. Oversized types (OB65; this section's question 4) | refuse | P7: no wider fields; refused above 65,528 bytes, 32,768 attributes, and (review m2) 65,535 classes, at compose and at the load |
+| 4. The JIT's signed offset (OB63; this section's question 3) | the recommendation | (a): the JIT is fixed in Task 5, the offset operands and (review m1) the size operand of `sp_fastcreate`; the limit stays 65,528 bytes; OB63 stays open until then |
+| 5. Damaged files (OB64) | yes | P3: refused at the load; every number is compared before it is narrowed to 16 bits (review m3) |
+| 6. The "Duplicate box_target" messages (OB66; this section's question 7) | yes | they print the slot |
+| 7. Strike rows 9 and 12 | yes | struck; row 12's comment by P10 with the review's m9; row 9 gets the comment that states the condition (the protocol's lists and hashes must not allocate from the collector's heap) |
+| 8. The texts | the recommendation | as proposed in section 4, with the changes below |
+
+Not answered: the controller's question 9, whether OB69, OB70 and OB71 (the review's I1, I2 and m4) are
+fixed in this task. The controller takes them in (each is a crash in the code this task rewrites) and has
+told the owner so; the owner can strike that.
+
+The texts as approved, where they differ from section 4:
+
+```
+M5   While composing %s: Object too large (%PRIu64 bytes); an object can have 65528 at most
+M6   While composing %s: Too many attributes (%PRId64); a type can have 32768 at most
+M6b  While composing %s: Too many classes (%PRId64); a type can have 65535 at most
+M4b  Serialization error: P6opaque's number of classes out of range (%PRId64).
+M9   Incompatible attribute layouts in P6opaque rebless for types %s and %s (class %s, attribute %d: %s and %s)
+M12  P6opaque: must compose %s before using change_type
+M13  P6opaque: must compose %s before using is_attribute_initialized
+```
+
+M9's `%d` is the attribute's position in its class, the two `%s` its name in the object's type and in
+the new type; its form for another number of attributes is section 4's. M12 is OB70's refusal. M13
+replaces line 482's "before using bind_attribute_boxed". OB71 uses the existing "Positional delegate
+attribute must be a reference type" and its associative twin.
+
+Controller's rulings on the review (K6): P9's part for a repossessed row is designed again when the fix
+is written (the second STable gets the row's size without any REPR reading its REPR data twice; the
+exchange carries `size` where the row gives a first layout); the code of this task comes after the second
+part of Task 2, because its new throws inside the reader leave the reader's state raised until OB53 is
+fixed (review m6).
+
 ## 6. For the register
 
 Text for `cfix-open-bugs.md`; that file is not edited in this step.
