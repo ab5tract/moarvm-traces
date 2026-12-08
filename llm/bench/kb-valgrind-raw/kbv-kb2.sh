@@ -60,5 +60,8 @@ for prefix_name in "$@"; do
             KB2_EXTRA_ENV="${KBV_KB2_EXTRA_ENV:-}" KB2_ONLY="${KB2_ONLY:-}" \
             KBV_KB2_TIMES="$out_dir/times.tsv" KBV_KB2_SPESH_ONLY="${KBV_KB2_SPESH_ONLY:-}" \
             bash --posix "$reproduction_dir/run.sh" "$out_dir" "$prefix_name"
-    echo "$(date '+%F %T') $prefix_name: run.sh exit $?, $(( $(date +%s) - start_seconds )) s" >> "$out_dir/kbv-kb2.log"
+    # run.sh's status is kept before the line is written: a $? inside the
+    # line would be that of its own $(date) (correction of 2026-12-08).
+    run_exit_status=$?
+    echo "$(date '+%F %T') $prefix_name: run.sh exit $run_exit_status, $(( $(date +%s) - start_seconds )) s" >> "$out_dir/kbv-kb2.log"
 done

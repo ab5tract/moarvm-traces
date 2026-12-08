@@ -2,6 +2,11 @@
 # kbv-suite.sh PREFIX_NAME OUT_NAME [TEST_PATH...]: nqp's test files under
 # valgrind in the container, one at a time, with the nqp-m installed in the
 # prefix $KBV_ROOT/PREFIX_NAME by kbv-nqp.sh (record: kb-valgrind.md).
+# With KBV_SUITE_PROJECT=rakudo: Rakudo's test files instead, with the
+# rakudo-m installed in the prefix (KBV_RAKUDO of kbv-nqp.sh), in the Rakudo
+# export, and prove's --ignore-exit, as Rakudo's t/harness5 runs them
+# (ignore_exit => 1); a valgrind report is then seen in the logs only.
+# There is no default list of Rakudo's files: TEST_PATH is required.
 #
 #   OUT_NAME   the outputs go to $KBV_ROOT/work/suite/OUT_NAME/
 #   TEST_PATH  files or directories under the nqp export, as prove takes
@@ -9,7 +14,7 @@
 #              t/nqp t/hll t/qregex t/p5regex t/qast t/moar t/serialization
 #              t/nativecall t/concurrency)
 #
-# The working directory is the nqp export of the prefix
+# The working directory is the nqp (or Rakudo) export of the prefix
 # ($KBV_ROOT/src/PREFIX_NAME/nqp, where kbv-nqp.sh built it): the tests name
 # their files relative to it and some write there. The command is nqp's own,
 # with valgrind in front of the runner and one job:
@@ -34,19 +39,26 @@ script_dir=$(cd "$(dirname "$0")" && pwd)
 [ $# -ge 2 ] || { echo "usage: kbv-suite.sh PREFIX_NAME OUT_NAME [TEST_PATH...]" >&2; exit 64; }
 prefix_name=$1; out_name=$2; shift 2
 prefix_dir=$kbv_root/$prefix_name
-nqp_export=$kbv_root/src/$prefix_name/nqp
-[ -x "$prefix_dir/bin/nqp-m" ] && [ -d "$nqp_export/t" ] || { echo "kbv-suite.sh: no nqp for $prefix_name (kbv-nqp.sh makes it)" >&2; exit 64; }
+project_name=${KBV_SUITE_PROJECT:-nqp}
+case $project_name in
+    nqp) runner_name=nqp-m; prove_extra= ;;
+    rakudo) runner_name=rakudo-m; prove_extra=--ignore-exit
+        [ $# -gt 0 ] || { echo "kbv-suite.sh: name Rakudo's test files or directories" >&2; exit 64; } ;;
+    *) echo "kbv-suite.sh: KBV_SUITE_PROJECT is nqp or rakudo" >&2; exit 64 ;;
+esac
+project_export=$kbv_root/src/$prefix_name/$project_name
+[ -x "$prefix_dir/bin/$runner_name" ] && [ -d "$project_export/t" ] || { echo "kbv-suite.sh: no $project_name for $prefix_name (kbv-nqp.sh makes it)" >&2; exit 64; }
 [ $# -gt 0 ] || set -- t/nqp t/hll t/qregex t/p5regex t/qast t/moar t/serialization t/nativecall t/concurrency
 out_dir=$kbv_root/work/suite/$out_name
 rm -rf "$out_dir/vg"; mkdir -p "$out_dir/vg" || exit 1
 
 wait_for_load
 start_seconds=$(date +%s)
-echo "$(date '+%F %T') start: $prefix_name; tests: $*; environment: ${KBV_ENV:-none}; valgrind extra: ${KBV_VALGRIND_EXTRA:-none}; load $(cut -d' ' -f1 /proc/loadavg)" >> "$out_dir/suite.log"
+echo "$(date '+%F %T') start: $prefix_name, $project_name; tests: $*; environment: ${KBV_ENV:-none}; valgrind extra: ${KBV_VALGRIND_EXTRA:-none}; load $(cut -d' ' -f1 /proc/loadavg)" >> "$out_dir/suite.log"
 # shellcheck disable=SC2016
-KBV_PLAIN=1 KBV_WORK_DIR=$nqp_export KBV_TIMEOUT=${KBV_TIMEOUT:-14400} "$script_dir/kbv-run.sh" "$prefix_name" \
-    bash -c 'log_dir=$1; shift; exec prove -r --exec "$KBV_VALGRIND_COMMAND --trace-children=yes --trace-children-skip=/bin/*,/usr/bin/* --log-file=$log_dir/vg.%p.log $KBV_PREFIX/bin/nqp-m" "$@"' \
-    kbv-suite "$out_dir/vg" "$@" > "$out_dir/prove.out" 2>&1
+KBV_PLAIN=1 KBV_WORK_DIR=$project_export KBV_TIMEOUT=${KBV_TIMEOUT:-14400} "$script_dir/kbv-run.sh" "$prefix_name" \
+    bash -c 'log_dir=$1; runner_name=$2; prove_extra=$3; shift 3; exec prove -r $prove_extra --exec "$KBV_VALGRIND_COMMAND --trace-children=yes --trace-children-skip=/bin/*,/usr/bin/* --log-file=$log_dir/vg.%p.log $KBV_PREFIX/bin/$runner_name" "$@"' \
+    kbv-suite "$out_dir/vg" "$runner_name" "$prove_extra" "$@" > "$out_dir/prove.out" 2>&1
 exit_status=$?
 grep -E '^t/.* \.\.' "$out_dir/prove.out" | sed -E 's/ \.+ / /; s/ +[0-9]+\/[0-9]+ *$//' \
     | awk '{print $1, ($NF=="ok" ? "ok" : ($2=="skipped:" ? "skipped" : "notok"))}' | sort > "$out_dir/verdicts.list"

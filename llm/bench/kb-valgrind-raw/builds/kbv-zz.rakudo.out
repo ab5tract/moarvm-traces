@@ -1,0 +1,152 @@
+Using <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/kbv-zz/bin/nqp (version 2026.11-19-g0a9a097f8 / MoarVM 2026.11-515-g14ad9984a).
+Cleaning up ...
+
+You can now use 'make' to build Rakudo.
+After that, 'make test' will run some tests and
+'make install' will install Rakudo.
++++ Checking for moar NQP version
++++ Expanding	gen/moar/main-version.nqp
++++ Generating	gen/moar/rakudo.nqp
++++ Generating	gen/moar/Grammar.nqp
++++ Generating	gen/moar/Actions.nqp
++++ Generating	gen/moar/ModuleLoader.nqp
++++ Compiling	blib/Raku/ModuleLoader.moarvm
+Stage start      :   0.000
+Stage parse      :   0.074
+Stage ast        :   0.000
+Stage optimize   :   0.003
+Stage mast       :   0.018
+Stage mbc        :   0.001
++++ Generating	gen/moar/Ops.nqp
++++ Compiling	dynext/libperl6_ops_moar.so
++++ Compiling	blib/Raku/Ops.moarvm
+Stage start      :   0.000
+Stage parse      :   0.119
+Stage ast        :   0.000
+Stage optimize   :   0.018
+Stage mast       :   0.029
+Stage mbc        :   0.003
++++ Compiling	blib/Raku/Actions.moarvm
+Stage start      :   0.000
+Stage parse      :   1.228
+Stage ast        :   0.000
+Stage optimize   :   0.051
+Stage mast       :   0.311
+Stage mbc        :   0.015
++++ Compiling	blib/Raku/Grammar.moarvm
+Stage start      :   0.000
+Stage parse      :   2.579
+Stage ast        :   0.000
+Stage optimize   :   0.071
+Stage mast       :   0.618
+Stage mbc        :   0.055
++++ Generating	gen/moar/Compiler.nqp
++++ Compiling	blib/Raku/Compiler.moarvm
+Stage start      :   0.000
+Stage parse      :   0.093
+Stage ast        :   0.000
+Stage optimize   :   0.005
+Stage mast       :   0.030
+Stage mbc        :   0.002
++++ Generating	gen/moar/SysConfig.nqp
++++ Compiling	blib/Raku/SysConfig.moarvm
+Stage start      :   0.000
+Stage parse      :   0.029
+Stage ast        :   0.000
+Stage optimize   :   0.002
+Stage mast       :   0.014
+Stage mbc        :   0.001
++++ Compiling	rakudo.moarvm
+Stage start      :   0.000
+Stage parse      :   0.051
+Stage ast        :   0.000
+Stage optimize   :   0.002
+Stage mast       :   0.016
+Stage mbc        :   0.001
++++ Generating	gen/moar/ast.nqp
++++ Generating	gen/moar/BOOTSTRAP/v6c.nqp
++++ Generating	gen/moar/Metamodel.nqp
++++ Compiling	blib/Raku/Metamodel.moarvm
+Stage start      :   0.000
+Stage parse      :   1.445
+Stage ast        :   0.000
+Stage optimize   :   0.041
+Stage mast       :   0.164
+Stage mbc        :   0.016
++++ Compiling	blib/Raku/BOOTSTRAP/v6c.moarvm
+Stage start      :   0.000
+Stage parse      : 109.610
+Stage ast        :   0.000
+Stage optimize   :   0.419
+Stage mast       :   4.763
+Stage mbc        :   0.665
++++ Compiling	blib/CORE.c.setting.moarvm
+The following step can take a long time, please be patient.
+Stage start      :   0.000
+Stage parse      :  83.444
+Stage syntaxcheck:   0.000
+Stage ast        :   0.000
+Stage optimize   :   8.331
+Stage qast       :   8.863
+Stage mast       :  10.042
+Stage mbc        :   0.773
++++ Generating	gen/moar/BOOTSTRAP/v6d.nqp
++++ Compiling	blib/Raku/BOOTSTRAP/v6d.moarvm
+Stage start      :   0.000
+Stage parse      :   0.007
+Stage ast        :   0.000
+Stage optimize   :   0.001
+Stage mast       :   0.007
+Stage mbc        :   0.001
++++ Compiling	blib/CORE.d.setting.moarvm
+The following step can take a long time, please be patient.
+Stage start      :   0.000
+Stage parse      :   0.319
+Stage syntaxcheck:   0.000
+Stage ast        :   0.000
+Stage optimize   :   0.042
+Stage qast       :   0.021
+Stage mast       :   0.028
+Stage mbc        :   0.002
++++ Generating	gen/moar/BOOTSTRAP/v6e.nqp
++++ Compiling	blib/Raku/BOOTSTRAP/v6e.moarvm
+Stage start      :   0.000
+Stage parse      :   0.009
+Stage ast        :   0.000
+Stage optimize   :   0.001
+Stage mast       :   0.008
+Stage mbc        :   0.001
++++ Compiling	blib/CORE.e.setting.moarvm
+The following step can take a long time, please be patient.
+Stage start      :   0.000
+Stage parse      :   2.634
+Stage syntaxcheck:   0.000
+Stage ast        :   0.000
+Stage optimize   :   0.369
+Stage qast       :   0.380
+Stage mast       :   0.316
+Stage mbc        :   0.019
++++ Generating	rakudo-m
++++ Compiling	inst-rakudo
++++ Compiling	inst-rakudo-debug
++++ Compiling	inst-rakudo-m
++++ Compiling	inst-rakudo-debug-m
++++ Compiling	inst-perl6
++++ Compiling	inst-perl6-debug
++++ Compiling	inst-perl6-m
++++ Compiling	inst-perl6-debug-m
++++ Generating	rakudo-gdb-m
++++ Generating	rakudo-lldb-m
++++ Generating	rakudo-valgrind-m
++++ Generating	perl6-gdb-m
++++ Generating	perl6-lldb-m
++++ Generating	perl6-valgrind-m
++++ Creating installation directories
++++ Removing old files
++++ Installing files
++++ Preparing installation
+    Installed 24 core modules in 16.102436755 seconds!
++++ MOAR BACKEND INSTALLED
++++ Installing MOAR launchers
++++ Creating Raku executable alias
++++ Rakudo installed successfully!

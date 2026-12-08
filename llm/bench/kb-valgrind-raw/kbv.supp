@@ -17,10 +17,18 @@
 # register", has it as a candidate entry.
 # Covers only a realloc of 0 bytes called from merge_graph: the same report
 # from any other place, and any other report in merge_graph, still shows.
+# The two names end in "*" (correction of 2026-12-08): in the build of
+# record both are inlined and valgrind takes their names from the debug
+# info, but a static function that LTO keeps out of line gets a numbered
+# symbol name that changes from build to build (the reports name
+# CStruct's initialize "initialize.3080" in kbv-c4 and "initialize.2957"
+# in kbv-zz). No other function of src/ starts with "merge_graph";
+# MVM_realloc_at_safepoint starts with "MVM_realloc", and merge_graph does
+# not call it, so the entry still matches only merge_graph's two calls.
 {
    merge_graph-realloc-of-zero-bytes
    Memcheck:ReallocZero
    fun:realloc
-   fun:MVM_realloc
-   fun:merge_graph
+   fun:MVM_realloc*
+   fun:merge_graph*
 }

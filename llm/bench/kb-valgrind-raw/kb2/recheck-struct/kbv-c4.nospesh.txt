@@ -1,0 +1,128 @@
+--- struct: CStruct, process a:int32,b:int32, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+after:  a=-1 b=-2 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+==640== Invalid read of size 8
+==640==    at 0x50DDEC6: MVMP6int_get_int (P6int.c:100)
+==640==    by 0x50EED39: get_attribute.3082 (CStruct.c:552)
+==640==    by 0x506C2D3: MVM_interp_run (interp.c:0)
+==640==    by 0x1002365: main (main.c:369)
+==640==  Address 0x8d718d8 is 0 bytes after a block of size 8 alloc'd
+==640==    at 0x484D953: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==640==    by 0x50EEB2E: initialize.3080 (CStruct.c:426)
+==640==    by 0x506B0F1: MVM_interp_run (interp.c:1719)
+==640==    by 0x1002365: main (main.c:369)
+==640== 
+after:  a=-4294967297 b=0 c=0
+a new object: a=-11 b=-12 c=-13
+the first object again: a=-4294967297 b=0 c=0
+survived gc
+exit: 99
+--- struct: CStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=-3
+loaded without an exception
+after:  a=-1 b=-1 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-1 c=no such attribute
+survived gc
+exit: 0
+--- struct: CPPStruct, process a:int32,b:int32, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+after:  a=-1 b=-2 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CPPStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+==688== Invalid read of size 8
+==688==    at 0x50DDEC6: MVMP6int_get_int (P6int.c:100)
+==688==    by 0x50F6B83: get_attribute.3351 (CPPStruct.c:533)
+==688==    by 0x506C2D3: MVM_interp_run (interp.c:0)
+==688==    by 0x1002365: main (main.c:369)
+==688==  Address 0x8d71958 is 0 bytes after a block of size 8 alloc'd
+==688==    at 0x484D953: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==688==    by 0x50F697E: initialize.3349 (CPPStruct.c:417)
+==688==    by 0x506B0F1: MVM_interp_run (interp.c:1719)
+==688==    by 0x1002365: main (main.c:369)
+==688== 
+after:  a=-4294967297 b=0 c=0
+a new object: a=-11 b=-12 c=-13
+the first object again: a=-4294967297 b=0 c=0
+survived gc
+exit: 99
+--- struct: CPPStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=-3
+loaded without an exception
+after:  a=-1 b=-1 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-1 b=-1 c=no such attribute
+survived gc
+exit: 0
+--- struct: CUnion, process a:int32,b:int32, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-2 b=-2 c=no such attribute
+loaded without an exception
+after:  a=-2 b=-2 c=no such attribute
+a new object: a=-12 b=-12 c=no such attribute
+the first object again: a=-2 b=-2 c=no such attribute
+survived gc
+exit: 0
+--- struct: CUnion, process a:int32,b:int32, repossession a:int64,b:int64,c:int64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-2 b=-2 c=no such attribute
+loaded without an exception
+==736== Invalid read of size 8
+==736==    at 0x50DDEC6: MVMP6int_get_int (P6int.c:100)
+==736==    by 0x50F2CA0: get_attribute.3158 (CUnion.c:483)
+==736==    by 0x506C2D3: MVM_interp_run (interp.c:0)
+==736==    by 0x1002365: main (main.c:369)
+==736==  Address 0x8d71ae0 is 0 bytes inside a block of size 4 alloc'd
+==736==    at 0x484D953: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==736==    by 0x50F2A9E: initialize.3156 (CUnion.c:363)
+==736==    by 0x506B0F1: MVM_interp_run (interp.c:1719)
+==736==    by 0x1002365: main (main.c:369)
+==736== 
+after:  a=4294967294 b=4294967294 c=4294967294
+a new object: a=-13 b=-13 c=-13
+the first object again: a=4294967294 b=4294967294 c=4294967294
+survived gc
+exit: 99
+--- struct: CUnion, process a:int64,b:int64,c:int64, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-3 b=-3 c=-3
+loaded without an exception
+after:  a=-3 b=-3 c=no such attribute
+a new object: a=-12 b=-12 c=no such attribute
+the first object again: a=-3 b=-3 c=no such attribute
+survived gc
+exit: 0
+--- struct: CStruct, process a:int64,b:int64, repossession a:num64,b:num64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+after:  a=refused (This representation (P6num) cannot unbox to a native int (for type kb_member_num64)) b=refused (This representation (P6num) cannot unbox to a native int (for type kb_member_num64)) c=no such attribute
+a new object: a=refused (This representation (P6num) cannot unbox to a native int (for type kb_member_num64)) b=refused (This representation (P6num) cannot unbox to a native int (for type kb_member_num64)) c=no such attribute
+the first object again: a=refused (This representation (P6num) cannot unbox to a native int (for type kb_member_num64)) b=refused (This representation (P6num) cannot unbox to a native int (for type kb_member_num64)) c=no such attribute
+survived gc
+exit: 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/recheck-struct/work-kbv-c4-nospesh/KBReprLoaded.moarvm: serialized data at 3872, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode slot: the slot at byte 1244 of the serialized data, 3 -> 12
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/recheck-struct/work-kbv-c4-nospesh/KBWinDamaged.moarvm: serialized data at 3912, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 466 of the serialized data, 10 -> 127
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/recheck-struct/work-kbv-c4-nospesh/KBWinDamaged.moarvm: serialized data at 3912, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode attributes: byte 496 of the serialized data, 132 -> 255
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/recheck-struct/work-kbv-c4-nospesh/KBWidthDamaged.moarvm: serialized data at 3904, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 488 of the serialized data, 10 -> 127
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/recheck-struct/work-kbv-c4-nospesh/KBWidthDamaged.moarvm: serialized data at 3904, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode repr-data: byte 509 of the serialized data, 137 -> 132

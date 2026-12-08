@@ -1,0 +1,35 @@
+plain: nqp-m -e say(1)	1	26 ms	exit 0
+plain: nqp-m -e say(1)	2	25 ms	exit 0
+plain: nqp-m -e say(1)	3	24 ms	exit 0
+plain: nqp-m -e say(1)	4	25 ms	exit 0
+plain: nqp-m -e say(1)	5	25 ms	exit 0
+valgrind: nqp-m -e say(1)	1	1566 ms	exit 0
+valgrind: nqp-m -e say(1)	2	1582 ms	exit 0
+valgrind: nqp-m -e say(1)	3	1564 ms	exit 0
+valgrind: nqp-m -e say(1)	4	1811 ms	exit 0
+valgrind: nqp-m -e say(1)	5	1576 ms	exit 0
+plain: nqp-m small.nqp	1	44 ms	exit 0
+plain: nqp-m small.nqp	2	48 ms	exit 0
+plain: nqp-m small.nqp	3	41 ms	exit 0
+plain: nqp-m small.nqp	4	47 ms	exit 0
+plain: nqp-m small.nqp	5	41 ms	exit 0
+valgrind: nqp-m small.nqp	1	2132 ms	exit 0
+valgrind: nqp-m small.nqp	2	2138 ms	exit 0
+valgrind: nqp-m small.nqp	3	2121 ms	exit 0
+valgrind: nqp-m small.nqp	4	2135 ms	exit 0
+valgrind: nqp-m small.nqp	5	2176 ms	exit 0
+valgrind, MVM_SPESH_BLOCKING=1: nqp-m small.nqp	1	2763 ms	exit 0
+valgrind, MVM_SPESH_BLOCKING=1: nqp-m small.nqp	2	2789 ms	exit 0
+valgrind, MVM_SPESH_BLOCKING=1: nqp-m small.nqp	3	2774 ms	exit 0
+valgrind, MVM_SPESH_BLOCKING=1: nqp-m small.nqp	4	2791 ms	exit 0
+valgrind, MVM_SPESH_BLOCKING=1: nqp-m small.nqp	5	2761 ms	exit 0
+plain: moar --version	1	3 ms	exit 0
+plain: moar --version	2	2 ms	exit 0
+plain: moar --version	3	2 ms	exit 0
+plain: moar --version	4	2 ms	exit 0
+plain: moar --version	5	2 ms	exit 0
+valgrind: moar --version	1	325 ms	exit 0
+valgrind: moar --version	2	323 ms	exit 0
+valgrind: moar --version	3	324 ms	exit 0
+valgrind: moar --version	4	331 ms	exit 0
+valgrind: moar --version	5	319 ms	exit 0

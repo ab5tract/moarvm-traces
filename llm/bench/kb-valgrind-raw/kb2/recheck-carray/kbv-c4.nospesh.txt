@@ -1,0 +1,68 @@
+--- carray: process int8, repossession int8: KB2_ELEMENTS=int8 use-carray.nqp
+before: elems=3 1,2,3
+loaded without an exception
+after : elems=3 1,2,3
+bound the fourth element
+after the bind: elems=4 1,2,3
+survived gc
+exit: 0
+--- carray: process int8, repossession int64: KB2_ELEMENTS=int8 use-carray.nqp
+before: elems=3 1,2,3
+loaded without an exception
+==634== Invalid read of size 8
+==634==    at 0x50DDEC6: MVMP6int_get_int (P6int.c:100)
+==634==    by 0x50EDBD7: at_pos.3039 (CArray.c:276)
+==634==    by 0x506C96F: MVM_interp_run (interp.c:0)
+==634==    by 0x1002365: main (main.c:369)
+==634==  Address 0x8c1d850 is 0 bytes inside a block of size 4 alloc'd
+==634==    at 0x484D953: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==634==    by 0x50ED87C: initialize.3037 (CArray.c:114)
+==634==    by 0x506B0F1: MVM_interp_run (interp.c:1719)
+==634==    by 0x1002365: main (main.c:369)
+==634== 
+after : elems=3 other values
+==634== Invalid write of size 8
+==634==    at 0x50DDE96: MVMP6int_set_int (P6int.c:90)
+==634==    by 0x506CB5F: MVM_interp_run (interp.c:0)
+==634==    by 0x1002365: main (main.c:369)
+==634==  Address 0x8c1d868 is 20 bytes after a block of size 4 alloc'd
+==634==    at 0x484D953: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==634==    by 0x50ED87C: initialize.3037 (CArray.c:114)
+==634==    by 0x506B0F1: MVM_interp_run (interp.c:1719)
+==634==    by 0x1002365: main (main.c:369)
+==634== 
+bound the fourth element
+after the bind: elems=4 other values
+survived gc
+exit: 99
+--- carray: process int64, repossession int8: KB2_ELEMENTS=int64 use-carray.nqp
+before: elems=3 1,2,3
+loaded without an exception
+after : elems=3 other values
+bound the fourth element
+after the bind: elems=4 other values
+survived gc
+exit: 0
+--- carray: process int64, repossession num64: KB2_ELEMENTS=int64 use-carray.nqp
+before: elems=3 1,2,3
+loaded without an exception
+after : elems=3 the read is refused: This representation (P6num) cannot unbox to a native int (for type kb_element_num64)
+the bind of the fourth element is refused: This representation (P6num) cannot box a native int (for type kb_element_num64)
+after the bind: elems=4 the read is refused: This representation (P6num) cannot unbox to a native int (for type kb_element_num64)
+survived gc
+exit: 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/recheck-carray/work-kbv-c4-nospesh/KBReprLoaded.moarvm: serialized data at 3872, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode slot: the slot at byte 1244 of the serialized data, 3 -> 12
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/recheck-carray/work-kbv-c4-nospesh/KBWinDamaged.moarvm: serialized data at 3912, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 466 of the serialized data, 10 -> 127
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/recheck-carray/work-kbv-c4-nospesh/KBWinDamaged.moarvm: serialized data at 3912, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode attributes: byte 496 of the serialized data, 132 -> 255
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/recheck-carray/work-kbv-c4-nospesh/KBWidthDamaged.moarvm: serialized data at 3904, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 488 of the serialized data, 10 -> 127
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/recheck-carray/work-kbv-c4-nospesh/KBWidthDamaged.moarvm: serialized data at 3904, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode repr-data: byte 509 of the serialized data, 137 -> 132

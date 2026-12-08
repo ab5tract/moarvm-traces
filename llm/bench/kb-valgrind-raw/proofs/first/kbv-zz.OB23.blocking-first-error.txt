@@ -1,0 +1,47 @@
+run: KBV_ENV="MVM_SPESH_BLOCKING=1" KBV_VALGRIND_EXTRA="--exit-on-first-error=yes" kbv-run.sh kbv-zz nqp-m typeobj-bindpos-jit.nqp write
+----
+==2== Memcheck, a memory error detector
+==2== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2== Command: nqp-m typeobj-bindpos-jit.nqp write
+==2== 
+==2== Invalid write of size 8
+==2==    at 0x4FEA6FB: memsetSmallPowerOf2__func_2 (compiler_rt.zig:606)
+==2==    by 0x4FEA6FB: memset (compiler_rt.zig:657)
+==2==    by 0x4FF83A3: setSizeWith (src/zig/6model/reprs/vmarray/storage.zig:0)
+==2==    by 0x4FF83A3: 6model.reprs.vmarray.storage.Storage(6model.reprs.VMArray.S__struct_6).setSize (src/zig/6model/reprs/vmarray/storage.zig:119)
+==2==    by 0x4FF5A8C: bindIndex (src/zig/6model/reprs/vmarray/elements.zig:170)
+==2==    by 0x4FF5A8C: MVM_VMArray_bind_pos (src/zig/6model/reprs/vmarray/elements.zig:527)
+==2==    by 0x50CA852: MVM_repr_bind_pos_i (reprconv.c:291)
+==2==    by 0xA752C2B: ???
+==2==    by 0x5081307: UnknownInlinedFun (interface.c:12)
+==2==    by 0x5081307: MVM_interp_run (interp.c:6537)
+==2==    by 0x1002365: main (main.c:369)
+==2==  Address 0x7fb1358 is 0 bytes after a block of size 152 alloc'd
+==2==    at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2==    by 0x505810E: MVM_malloc (o/9f8895e1b19709277b5199cac83ecede/moar_c.zig:11631)
+==2==    by 0x505810E: mvmAlloc (src/zig/moar.zig:350)
+==2==    by 0x505810E: rawAlloc (std/mem/Allocator.zig:147)
+==2==    by 0x505810E: allocBytesAligned__func_94 (std/mem/Allocator.zig:325)
+==2==    by 0x505810E: allocWithSizeAndAlignment__func_896 (std/mem/Allocator.zig:311)
+==2==    by 0x505810E: allocAdvancedWithRetAddr (std/mem/Allocator.zig:299)
+==2==    by 0x505810E: alignedAlloc__func_281 (std/mem/Allocator.zig:287)
+==2==    by 0x505810E: alloc (src/zig/core/hash/tiers/small.zig:116)
+==2==    by 0x505810E: init (src/zig/core/hash/tiers/small.zig:123)
+==2==    by 0x505810E: f__func_1023 (src/zig/core/hash/table.zig:404)
+==2==    by 0x505810E: resolve (src/zig/core/hash/table.zig:222)
+==2==    by 0x505810E: core.hash.table.Table(core.hash.str.StrSpec).initRung (src/zig/core/hash/table.zig:409)
+==2==    by 0x5059980: materialise (src/zig/core/hash/table.zig:418)
+==2==    by 0x5059980: lvalue__func_1071 (src/zig/core/hash/table.zig:645)
+==2==    by 0x5059980: lvalueFetch (src/zig/core/hash/table.zig:674)
+==2==    by 0x5059980: core.hash.str.lvalueFetchNocheck (src/zig/core/hash/str.zig:256)
+==2==    by 0x50D2A57: UnknownInlinedFun (str_exports.zig:80)
+==2==    by 0x50D2A57: MVMHash_bind_key (MVMHash.c:119)
+==2==    by 0x507324F: MVM_interp_run (interp.c:0)
+==2==    by 0x1002365: main (main.c:369)
+==2== 
+==2== 
+==2== Exit program on first error (--exit-on-first-error=yes)
+----
+exit: 99
+seconds: 3.6

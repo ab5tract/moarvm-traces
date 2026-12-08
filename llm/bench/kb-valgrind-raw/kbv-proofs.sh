@@ -36,6 +36,29 @@ git -C "$traces_dir" show "$traces_commit:llm/bench/ob-fixes-raw/adhoc-t6-ob3/pr
 git -C "$traces_dir" show "$traces_commit:llm/bench/ob-fixes-raw/gate-t7/probes/oslice-delegate.nqp" > "$program_dir/oslice-delegate.nqp" || exit 1
 [ -e "$out_dir/summary.tsv" ] || printf 'prefix\trun\texit\tseconds\tvalgrind errors\tfirst lines\n' > "$out_dir/summary.tsv"
 
+# error_summary_of REPORT_FILE: the column "valgrind errors": valgrind's own
+# count from its ERROR SUMMARY line ("6 (suppressed 6)"), or, when there is
+# none, the number of error blocks and why there is no summary. A wild
+# write without --exit-on-first-error breaks valgrind's heap: valgrind
+# stops with an assertion, prints no summary and exits 1, not 99
+# (correction of 2026-12-08: the column was a count of report lines, and
+# read 6 for such a run as for a finished one).
+error_summary_of() {
+    summary_line=$(grep -o 'ERROR SUMMARY: [0-9]* errors from [0-9]* contexts (suppressed: [0-9]*' "$1" | tail -1)
+    if [ -n "$summary_line" ]; then
+        echo "$summary_line" | awk '{ print $3 " (suppressed " $NF ")" }'
+        return
+    fi
+    block_count=$(grep -c -E '^==[0-9]+== (Invalid|Conditional|Use of|Process terminating|realloc\(\)|Syscall|Source and|Mismatched|Argument)' "$1")
+    if grep -q 'Exit program on first error' "$1"; then
+        echo "$block_count (stopped at the first error, no summary)"
+    elif grep -q '^valgrind: .*Assertion' "$1"; then
+        echo "$block_count (valgrind's own assertion failed, no summary)"
+    else
+        echo "$block_count (no summary)"
+    fi
+}
+
 # proof_run NAME ENVIRONMENT VALGRIND_EXTRA COMMAND...
 proof_run() {
     run_name=$1; run_environment=$2; valgrind_extra=$3; shift 3
@@ -54,7 +77,7 @@ proof_run() {
     echo "seconds: $(awk -v ms="$elapsed_milliseconds" 'BEGIN { printf "%.1f", ms / 1000 }')" >> "$report_file"
     printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$prefix_name" "$run_name" "$(sed -n 's/^exit: //p' "$report_file" | tail -1)" \
         "$(sed -n 's/^seconds: //p' "$report_file")" \
-        "$(grep -c -E '^==[0-9]+== (Invalid|Conditional|Use of|Process terminating|realloc\(\)|Syscall|Source and|Mismatched|Argument)' "$report_file")" \
+        "$(error_summary_of "$report_file")" \
         "$(sed -n '/^----$/,/^----$/p' "$report_file" | grep -v -e '^----$' -e '^==[0-9]*== *$' -e 'Memcheck, a memory' -e 'Copyright (C)' -e 'Using Valgrind' -e '== Command:' | head -3 | cut -c1-150 | tr '\n' '|' | sed 's/|$//; s/|/ | /g')" \
         >> "$out_dir/summary.tsv"
 }
