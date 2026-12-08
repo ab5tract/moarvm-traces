@@ -1,0 +1,40 @@
+== nqp-build.tsv
+CHANGE: 7619 calls (7619 with two sizes); verdicts: same 7619
+CHANGE: classes compared: largest 3, sum 15302; attributes compared: largest 12, sum 58933
+READ: 4246 rows; held size not the computed size: 0 rows; largest: 32 attributes, 280 bytes
+READ: 31 rows with an unbox list; pairs: named 31, padding 0, other 0; rows with a slot number outside: 0
+COMPOSE: 444 calls; largest: 32 attributes, 280 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 0 calls
+== nqp-test.tsv
+CHANGE: 4528 calls (4519 with two sizes); verdicts: same 4528
+CHANGE: classes compared: largest 3, sum 9035; attributes compared: largest 12, sum 27061
+READ: 21032 rows; held size not the computed size: 0 rows; largest: 32 attributes, 280 bytes
+READ: 154 rows with an unbox list; pairs: named 154, padding 0, other 0; rows with a slot number outside: 0
+COMPOSE: 1867 calls; largest: 14 attributes, 144 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 0 calls
+== rakudo-build.tsv
+CHANGE: 37258 calls (32051 with two sizes); verdicts: same 37258
+CHANGE: classes compared: largest 8, sum 84366; attributes compared: largest 51, sum 355075
+READ: 13039 rows; held size not the computed size: 0 rows; largest: 98 attributes, 816 bytes
+READ: 129 rows with an unbox list; pairs: named 133, padding 80, other 0; rows with a slot number outside: 0
+COMPOSE: 2839 calls; largest: 98 attributes, 816 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 0 calls
+== rakudo-test.tsv
+CHANGE: 74057 calls (42870 with two sizes); verdicts: same 74057
+CHANGE: classes compared: largest 10, sum 192419; attributes compared: largest 51, sum 1122015
+READ: 2813496 rows; held size not the computed size: 0 rows; largest: 98 attributes, 816 bytes
+READ: 42911 rows with an unbox list; pairs: named 45761, padding 80288, other 0; rows with a slot number outside: 0
+COMPOSE: 18939 calls; largest: 77 attributes, 648 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 0 calls
+== total
+CHANGE: 123462 calls (87059 with two sizes); verdicts: same 123462
+CHANGE: classes compared: largest 10, sum 301122; attributes compared: largest 51, sum 1563084
+READ: 2851813 rows; held size not the computed size: 0 rows; largest: 98 attributes, 816 bytes
+READ: 43225 rows with an unbox list; pairs: named 46079, padding 80368, other 0; rows with a slot number outside: 0
+COMPOSE: 24089 calls; largest: 98 attributes, 816 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 0 calls
