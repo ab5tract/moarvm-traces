@@ -100,6 +100,13 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB59 | CStruct's, CPPStruct's and CUnion's `deserialize_repr_data` store the member types and the name map's class keys and maps without the write barrier | reprs/CStruct.c 906, 912-913; CPPStruct.c 858, 864-865; CUnion.c 796, 802-803 | read | a second-generation STable referring to a nursery object the collector was not told of | a struct type read while one of those objects is in the nursery; deserialization allocates in the second generation, so the objects it makes are not | not in a port: shared C |
 | OB60 | the specialiser's `merge_graph` grows the inliner's `local_types` and `lexical_types` with a `realloc` of 0 bytes when neither frame has locals (lexicals) | spesh/inline.c 996, 1007 | reproduced (valgrind, 71 of 72 specialiser-on rows of `KB2-repossession`) | none with glibc or mimalloc (the pointer alternates between a 0-byte block and NULL; nothing reads while the count is 0); implementation-defined in C17, undefined in C23 | any program the specialiser inlines in | not in a port: shared C |
 | OB61 | under AddressSanitizer on the default build, Rakudo's `t/12-rakuast/sub.rakutest` ends in a segmentation fault in the collector's `processWorklist` (a worklist entry that names no slot), once in a "Heap corruption detected: pointer to past fromspace" panic | zig/gc/collect.zig:processWorklist 406, in a nursery collection entered from `MVM_frame_move_to_heap` (core/frame.c 674); what puts the entry on the worklist is not known | reproduced: 5 of 25 runs on `kba-zz`, 1 of 25 on `kb3-az`, 1 of 1 suite run on `kb3-az`; passes on record on every ordinary build | the collector follows a pointer that is not a slot's address: a crash, or a panic; whether an ordinary build can corrupt its heap silently is not known | from Raku: the test file as it is | not known whether the C collector has it (every run was on the Zig collector) |
+| OB62 | `MVM_p6opaque_attr_offset` reads the REPR data of any type as a composed P6opaque's: a type that is not composed gives a NULL dereference, a type of another REPR has its data read as `MVMP6opaqueREPRData`, a missing name indexes with slot -1 | 6model/reprs/P6opaque.c:MVM_p6opaque_attr_offset 2347-2352 | reproduced: `container` rows, exit 139; AddressSanitizer: heap-buffer-overflow READ at 2350 and 2351 | a crash, or a container that reads at a wrong offset | `nqp::setcontspec(type, 'value_desc_cont', ...)` on such a type, or a serialized STable whose spec names a missing attribute; not from Raku without `nqp::` | shared C |
+| OB63 | the JIT reads the 16-bit offset operand of a specialised attribute access as a signed number, the interpreter as unsigned: an attribute at an object offset of 32,768 or more (slot 4,092 and later of a class of object attributes) is read and written 65,536 bytes lower by JIT-compiled code | jit/x64/emit.dasc (`MVMint16 offset = ...lit_i16`: 781, 890, 918, 927, 941, 980 and others), jit/expr.c 234-236 | reproduced: `big` row of 4,200 attributes, wrong reads and exit 139; right with `MVM_JIT_DISABLE=1` | silent wrong reads and writes outside the object | from Raku: a class of more than 4,092 attributes in hot code | shared C (`src/jit` is not changed by the port); whether upstream has it was not checked |
+| OB64 | slot numbers of a P6opaque row are used unchecked: the four box slots, every slot of the name map and the two delegate slots index `attribute_offsets` and `flattened_stables` later without a comparison with the number of attributes | 6model/reprs/P6opaque.c:deserialize_repr_data 1206-1212, 1250, 1259-1260 | reproduced: `slots` rows, each damaged file loads and gives exit 139 at first use | a crash or a wild read at first use | a damaged or hostile precompiled file | shared C |
+| OB65 | a P6opaque type can be composed larger than an object can be: `compose` and the reader check neither the size against the 16 bits of `MVMCollectable.size` nor the number of attributes against the signed 16 bits of the slot lists or the 16 bits of `attribute_offsets` (row 10 of the P6opaque table) | 6model/reprs/P6opaque.c:compose, deserialize_repr_data | reproduced: `big` rows: 8,188 object attributes, the header says size 0 and the collection does not end or crashes; 8,200, an offset wraps and exit 139; 32,769, the last is not marked | a crash, a hang, or an unmarked attribute | from Raku: a class with that many attributes (run: 8,200, exit 139) | shared C; the header's width is upstream's |
+| OB66 | the four "Duplicate box_target" messages name the second attribute by its index within its class where the first number is a slot | 6model/reprs/P6opaque.c:compose 910-950 | read only | a misleading message | a hand-made type with two box targets of one kind | shared C |
+| OB67 | a `value_desc_cont` container is read at its own body even when the body was replaced (`(char *)cont + data->value_offset`, without `MVM_p6opaque_real_data`) | 6model/containers.c 208-216, 366 | read only, not run | a stale value read, or a write the object's real body does not see | a type with that container spec whose objects got a replaced body; Rakudo's mixin of a `Scalar` has no container spec | shared C |
+| OB68 | a load that throws leaves the reader's work lists behind: one or two blocks of 512 bytes per failed load | 6model/serialization.c:worklist_add_index 3013, from `MVM_serialization_demand_object` and `MVM_serialization_demand_stable` | reproduced: LeakSanitizer in the `leak throw` rows | a small leak per failed load | a file whose load throws | shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -205,6 +212,13 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB59 | open (shared C: CStruct, CPPStruct, CUnion; read only) | found by "the other known bugs", Task 2's fix, 2026-12-08; `kb-repossession.md` section 11 |
 | OB60 | open (shared C: the specialiser; no effect known; kept out of valgrind's reports by `kb-valgrind-raw/kbv.supp`) | found by "the other known bugs", the valgrind container runs, 2026-12-08; `kb-valgrind.md` sections 8 and 14 |
 | OB61 | open (cause unknown; not Task 2's fix: the build before the fix has it) | found by "the other known bugs", the AddressSanitizer suite of Task 2's final evidence, 2026-12-08; `kb-repossession.md` section 13.1, `ob-repro/OB61-collector-worklist/` |
+| OB62 | open; fix proposed (P5 of `kb-p6opaque-proposal.md`) | found by "the other known bugs", Task 3 Step 0, 2026-12-08; `ob-repro/KB3-p6opaque/` |
+| OB63 | open; not in Task 3 (the owner's question 3 of the proposal) | the same |
+| OB64 | open; fix proposed (P3) | the same |
+| OB65 | open; fix proposed (P7) | the same |
+| OB66 | open; fix proposed with P4 (question 7) | the same; read only |
+| OB67 | open; not in Task 3 | the same; read only |
+| OB68 | open; not in Task 3 (the family of OB53) | the same |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -3108,6 +3122,18 @@ an AddressSanitizer build with the C collector, and on upstream's C built with i
 entry's origin (the worklist's adders record who added what, in a scratch build).
 
 **Zig port.** Not known: every run so far was on the Zig collector.
+
+## OB62 to OB68. Found by Step 0 of the P6opaque task (added 2026-12-08)
+
+The rows of the table above are the entries; each one's evidence, line numbers and reproduction are in
+`kb-p6opaque-proposal.md` (sections 2 and 6.3) and `ob-repro/KB3-p6opaque/` (outputs in
+`kb-p6opaque-raw/`), all at MoarVM `5d1498624`. The same step reproduced OB43 (also from Raku without
+`nqp::` ops, through `Attribute.new(..., :associative_delegate)` twice), OB22, and OB55's P6opaque item
+(a count of -1 becomes 65,535 attributes and leaves 524,280 bytes behind), and found that `change_type`
+with another layout of a shared class is reachable from Raku through `Metamodel::Primitives` (the spec
+had said no test program reaches it). Rows 3, 5 and 10 of the P6opaque table of the brief
+(`egm/p6opaque-port/concepts_brief.md`, B3), which were inferred, are now reproduced by runs; rows 9 and
+12 are proposed to be struck (not defects by reading), which is the owner's ruling to make.
 
 ## Not verified in this pass
 
