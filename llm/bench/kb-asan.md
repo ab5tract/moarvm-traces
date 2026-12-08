@@ -140,13 +140,20 @@ prefix (`default-build/`) **[ran]**:
 - **Not watched: the Zig code's loads and stores** (the hash engine, the collector, the Zig REPRs, the
   shims). Its `memcpy`, `memmove`, `memset` and `strlen` are zig's own, linked into libmoar as local
   symbols (`nm libmoar.so`: `t memcpy`, `t memmove`, `t memset`, `t strlen`) **[ran]**; so `strlen` called
-  from C is not intercepted either. With the default REPRs an overrun inside `VMArray`, `P6int`, `P6num`
+  from C is not intercepted either. Nor is C's `memcmp` (added by the review of 2026-12-08, **[ran]** by
+  the reviewer): zig's `bcmp` is a local symbol too (`t bcmp`), libmoar has no `memcmp` symbol at all, and
+  45 call sites of the instrumented C call that local `bcmp` (among them
+  `MVM_string_substrings_equal_nocheck`, `MVM_bytecode_unpack`, `find_interned_callsite`, libuv). An
+  over-read by a C `memcmp` is therefore not reported. With the default REPRs an overrun inside `VMArray`, `P6int`, `P6num`
   or `P6str` is seen only when it faults or when C touches the damage. `kba-c4` puts those four REPRs back
   in C, where they are watched: that is what the second prefix is for. Valgrind would be the instrument
   for the Zig side (section 10).
 - **Not watched: memory inside MoarVM's own blocks** **[read]**. The nursery is one block, generation 2
   is pages carved into size classes: an overrun from one object into the next, or a read of a dead
-  object, stays inside a live block. The C has no poisoning hooks (`grep -rn "ASAN\|VALGRIND" src/`
+  object, stays inside a live block. The same holds for the call-stack regions (`callstack.h`: the `work`
+  and `env` registers of frames and the argument buffers of stack frames) and the specialiser's region
+  allocator (`src/core/regionalloc.c`): a register index out of range in the interpreter lands inside a
+  live block (added by the review of 2026-12-08, **[read]**). The C has no poisoning hooks (`grep -rn "ASAN\|VALGRIND" src/`
   finds hooks in `src/memdebug.h` only: valgrind's mempool macros, defined empty, which no file uses;
   `Configure.pl --valgrind` only sets `-DMVM_VALGRIND_SUPPORT`). So there was nothing for the option to switch on. What is allocated on
   its own with `MVM_malloc` is watched: REPR data, an array's slots, a P6opaque's replaced body.

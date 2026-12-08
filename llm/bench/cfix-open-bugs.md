@@ -2850,7 +2850,20 @@ that threw it first, while that thread returns through them.
 Which thread stored the NULL is not shown by a run; it is this reading. What the race does on an ordinary
 build (the test passes there) was not looked at: with one load of `f->extra` the fault becomes a store into
 a block that is queued for the safepoint, or a block from `MVM_calloc` that the other thread overwrites
-with NULL; the walk also reads `caller`, which the leaving thread clears.
+with NULL; the walk also reads `caller`, which the leaving thread clears only when `need_caller` is 0
+(`callstack.c` 618-620): if the first thrower's handler was an INVOKE handler, its own walk has set
+`caller_info_needed` on the chain and `caller` is kept.
+
+Added by the review of 2026-12-08 (`kb-reviews.md`). **[run]** In the ordinary libraries (`kb1-c4`,
+`kb1-zz`) `MVM_frame_extra` loads `f->extra` once (`mov 0xa0(%rsi),%rax; test; je`), so it cannot return
+NULL there: the ordinary builds' passes are structural, not luck. In `kba-c4` it compares and then loads
+again. The test pinned to one CPU (`taskset -c 2`) on `kba-zz` passes 4 of 4, against 4 of 4 failing
+unpinned in the same sitting: the fault needs two threads really running at once. With the reviewer's
+runs the rate under the instrument is 27 failing of 28 (`kba-c4` 14 of 14, `kba-zz` 13 of 14), and 26 of
+26 passing on the ordinary builds. **[read]** The other store of NULL to `extra`, `callstack.c` 200 (every
+new stack frame), does not apply: the frames of the walked chain are heap frames. What would settle which
+thread stores: a ThreadSanitizer build, or a scratch build in which `MVM_frame_extra` loads once and the
+store at `callstack.c` 614 records its thread.
 
 **Reach.** Raku code in which one exception object is thrown on more than one thread at a time, and the
 frames of its first throw are still being left: several threads receiving from one failed `Channel` do it.

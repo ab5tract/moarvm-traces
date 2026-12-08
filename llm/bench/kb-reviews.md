@@ -44,3 +44,49 @@ census sums (26 and 13), two instruction ratios and one spread, the unit counts 
 A rebuild at `4cc604094`; reruns of the `c3` pair, `run-rakudo.sh`, the suites, the builds of nqp and
 Rakudo under the fixed library, the instruction runs and the census (raw files read); the `.text` deltas;
 more than one thread; AddressSanitizer or valgrind; the P6num unit test file line by line.
+
+## OB15c (the AddressSanitizer build, `-Dasan`), reviewed 2026-12-08
+
+Reviewer: Opus. Reviewed: MoarVM `69e71d642` (the option), `e0e51325f` (docs); traces `6559e1e`, `d006dbb`;
+the prefixes `kba-c4`, `kba-zz` against `kb1-c4`, `kb1-zz`. The reviewer ran no build (the fix of Task 2 was
+being written in the same checkout) and edited nothing.
+
+Verdict: nothing Critical, nothing Important. "The build change is correct and close to as small as it can
+be. Every claim in the record that I could rerun came out the same."
+
+### Findings (all Minor) and their disposition
+
+| # | Finding | Reviewer's evidence | Disposition |
+|---|---|---|---|
+| 1 | C's `memcmp` is not intercepted: zig's `bcmp` is a local symbol in libmoar, no `memcmp` symbol exists, 45 call sites of the instrumented C use it | run (`nm`) | added to `kb-asan.md` section 4; the same sentence goes into `docs/zig-build.md` with the next MoarVM commit of this item (held until Task 2's builds are done, so that their recorded commit is one) |
+| 2 | the list of MoarVM's own blocks names only the nursery and generation 2; the call-stack regions and the specialiser's region allocator are equally unwatched | read | added to `kb-asan.md` section 4; docs as for 1 |
+| 3 | OB56's entry says the leaving thread clears `caller`; it does so only when `need_caller` is 0. And `callstack.c` 200, a second store of NULL to `extra`, is not said to be ruled out | read | the register's OB56 entry corrected, with the reviewer's new runs (below) |
+| 4 | `-Dasan` overrides an explicit `-Dstrip=true` without a word, as `-Dhash-stats` does | read | left: the docs say "forces"; the same as the existing option |
+| 5 | `ldrpath_relocatable` does not get the runtime's directory | read | a line in the docs, as for 1 (`--relocatable` is not supported by the port) |
+| 6 | the docs do not warn that `t/02-rakudo/26-channel-closed-promise-race.t` fails under the instrument (OB56) | read | a line in the docs, as for 1 |
+| 7 | an absolute `-Dasan-runtime` path that does not exist fails only at link; `-Dasan-runtime=/` panics in `dirname(...).?` | read | to be fixed in `options.zig` with the docs commit: the path must name an existing file |
+
+### Sound, by the reviewer's own check
+
+Read: the flags reach every C compile of libmoar, `main.c`, the five bundled libraries and the test and
+bench shims, and not the host tools or dyncall's assembly; the backend config of `kba-zz`; the runtime's
+discovery and override; the four refusals; every new branch is gated on the option, and the raw evidence
+supports "nothing changes without it" (`cmp` of the 15 compile commands exits 0, equal sha256). No ASan or
+valgrind hook exists in the C that the option should have switched on (`src/memdebug.h` only, unused).
+
+Ran again (load under 1): `readelf -d` and `ldd` on both prefixes (the runtime first, the prefix's own
+`libmoar.so` resolved, the clang directory last in RUNPATH); the whole of `KB2-repossession/run.sh` on
+`kba-c4` and `kba-zz`, all 140 exit columns and every `SUMMARY:` line as recorded (60 of exit 66, 80 of
+0), and on `kb1-c4` and `kb1-zz`, exits as recorded; OB23 and OB22 on all four prefixes, as recorded;
+`valgrind /bin/true`, which stops as the record says.
+
+OB56: the race test 4 of 4 failing on `kba-zz` and on `kba-c4`, 3 of 3 passing on `kb1-c4` and `kb1-zz`.
+New: the ordinary libraries' `MVM_frame_extra` loads `f->extra` once, the instrumented one twice
+(disassembly), so the ordinary builds cannot take this fault; pinned to one CPU the test passes 4 of 4 on
+`kba-zz`. "The reading holds as the best explanation and I found no better one."
+
+### Not checked by the reviewer
+
+Anything that needs a build: the byte identity of the default build, the refusals, the unit-test runs
+(raw files read). The suites, the leak trial (OB57) and the gcc-runtime trial were not rerun. No
+ThreadSanitizer or upstream build for OB56.
