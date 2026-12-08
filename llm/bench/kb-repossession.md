@@ -240,7 +240,8 @@ for each, so that no REPR data is read through another REPR's type. The struct n
 
 ### 4.3 P3: the entry's slot and REPR (closes OB51)
 
-`repossess`, STable branch, before the STable is touched: the slot must be below the number of rows of the
+`repossess`, STable branch, before this row's STable is touched (STables that earlier rows of the same
+file repossessed have been moved to the unit's context by then, as before the fix; re-review, m4): the slot must be below the number of rows of the
 unit's STables table, and the REPR the row names (`MVM_repr_get_by_name` of the row's first field, as
 `stub_stable` reads it) must be the STable's. Either failing is refused with the conflict text the function
 already has. A row that names a REPR the VM does not know throws `MVM_repr_get_by_name`'s own exception,
@@ -740,11 +741,15 @@ nothing but the allocator.
 
 **What remains**, and the code's comment says it:
 
-- the stores and the reader's loads are plain ones, which the C memory model lets a compiler reorder; only
+- the stores and the reader's loads are plain ones, which the C memory model lets a compiler reorder,
+  and which a CPU with weak ordering (AArch64) reorders by itself (added by the re-review, m2); only
   atomics on both sides close that (stored the other way round, the new length with the old array would be
   outside the old array when the cache got longer);
 - a wrong answer once, while a load is in flight: a reader with the old length and a longer new array
-  misses a type that the row put behind the old length; a `type` that is a C null equals a null of the
+  misses a type that the row put behind the old length. When that reader is the specialiser it is not
+  once: `optimize_istype` (`spesh/optimize.c` 176) folds the cache's answer into a constant, and a wrong
+  answer read in the window stays in that specialised candidate for its life (added by the re-review,
+  m1; `settypecache` has the same race with the specialiser today); a `type` that is a C null equals a null of the
   tail (with a consistent pair that call goes on to dereference the null, see the table);
 - the array is sized from the length the STable holds at this exchange. A reader whose length is older
   than that, because a `settypecache` or another exchange of the same STable came between its two loads,

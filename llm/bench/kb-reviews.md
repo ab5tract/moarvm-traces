@@ -139,3 +139,33 @@ Recounted from the raw files: the census on the fixed code (102,581 rows taken, 
 The differential against the base, the suites on `kb2-*`, the AddressSanitizer suites and Task 1's
 reproductions (the controller's runs); `window-gc` and the P4 note (they need the hook builds); each commit
 compiled alone; the two-thread behaviour of M4 and a Debug run of M2 (read only).
+
+## Task 2, the fix wave, re-reviewed 2026-12-08
+
+Reviewer: Opus. Reviewed: MoarVM `8a5bb530d` (I1), `8141d6314` and `0e8defeaf` (M4), `b8b74a539` (M1, M6).
+No build, no edit. Verdict: nothing Critical, nothing Important. "The wave answers I1, M1, M4 and M6.
+Padding is the right answer to M4." Five Minor, on wording and tests; no code defect.
+
+| # | Finding | Evidence | Disposition |
+|---|---|---|---|
+| m1 | "a wrong answer, once" understates the case where the reader is the specialiser: `optimize_istype` folds the cache's answer into a constant, so a wrong answer read in the window stays in that candidate. `settypecache` has the same race | read | the record's 12.2 extended; the code comment with a comment-only commit after the `kb3-*` builds |
+| m2 | the comment names only the compiler as what reorders the plain stores and loads; a weakly ordered CPU does too | read | as m1 |
+| m3 | the I1 rows show the message only; that the reader is detached from its context through `fail_deserialize` is read, not shown by a row | run (the rows on `kb2-c4`) | a test gap; a row that uses the refused context afterwards is written with OB53 (the second part of Task 2), which is about the reader's state after a throw |
+| m4 | "before the STable is touched" is true of the refused row's STable; STables of earlier rows of the same file have been moved by then (as upstream) | read | the record's section 5 reworded |
+| m5 | decoding a damaged string inside the heap can still throw outside `fail_deserialize` (`compunit.c` 237-266); the record files it under OB53 and the commit message does not claim it | read | stands under OB53 |
+
+Read: every listed bad row is refused through `fail_deserialize` before the row's STable is touched;
+`MVM_string_equal` cannot throw there; `repr_names[ID]` is set for every REPR an STable can have (the 47
+core REPRs, the Zig ones included, and those registered later) and names map one to one to REPRs; the
+reallocation runs before the first store and nothing after it can throw or collect; each block has one
+owner and is freed once, also when the load is refused; every reader of the cache in C, Zig, the JIT's
+code, the specialiser, the collector, the heap snapshot, the serializer and nqp's dispatchers (table in
+the reviewer's report, the same readers as the record's 12.2); a `type` that is a C NULL cannot reach the
+lookup with a consistent pair; the block's real size is relied on nowhere.
+
+Ran again: the whole of `run.sh` on `kb3-c4` and `kb3-zz` (the final code, `d38ddd6d8`), both settings:
+156 of 156 runs on each identical to the recorded `out-review-after/` and `out-review2-after/`; the I1
+rows on `kb2-c4` reproduce `out-review-before/`.
+
+Not checked: an AddressSanitizer run of the padded block (the evidence run's); two threads; a damaged
+UTF-8 string; a Debug build.
