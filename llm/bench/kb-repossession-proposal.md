@@ -525,6 +525,25 @@ is repossessed with REPR data in the row: 0 in the census.) *Recommendation: yes
 exist yet that was laid out from it wrongly, except a class stubbed from the default width, which is OB39's
 question and not this task's.
 
+### 6.1 The answers (2026-12-08)
+
+The owner, asked Q2 and Q3 with the controller's recommendation of all ten REPRs and the text of P2 as
+given: "1. Cover all 10; 2. Text approved".
+
+- **Q2: (c).** The comparison covers all ten REPRs that read REPR data: P6int, P6num, VMArray,
+  MultiDimArray, P6opaque, NativeRef, CArray, CStruct, CPPStruct, CUnion. P6opaque's includes the name map
+  (the controller's ruling, on this section's recommendation). What "another layout" means for the five
+  REPRs that section 4 leaves open is defined in the fix's first step and reviewed with it.
+- **Q3:** the layout conflict's text is P2's as given. P3 uses the existing "STable conflict detected
+  during deserialization" text unchanged.
+
+The controller (ledger, K3), for the questions with one defensible answer:
+
+- **Q1: (a).** The four freed things are read aside; the container data's window stays registered as OB54.
+- **Q4: (a).** The collector frees the old four with the second STable.
+- **Q5:** P3 and P4 are done in Task 2.
+- **Q6:** a row that gives a type its first REPR data is taken as it is.
+
 ## 7. New register entries
 
 OB49 to OB55 in `cfix-open-bugs.md`; nothing is fixed.
