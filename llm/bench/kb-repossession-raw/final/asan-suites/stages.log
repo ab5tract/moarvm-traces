@@ -1,0 +1,11 @@
+2026-12-08 16:12:00 nqp-build start; load 1.19; nqp checkout 0a9a097f8; moar This is MoarVM version 2026.11-528-gd38ddd6d8 built with JIT support
+2026-12-08 16:12:46 nqp-build end exit 0; 47 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb3-az/lib/libmoar.so;  
+2026-12-08 16:12:46 nqp-test start; load 1.45; jobs 4
+2026-12-08 16:13:02 nqp-test end exit 0; 16 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb3-az/lib/libmoar.so; Files=150, Tests=13746, 15 wallclock secs ( 0.75 usr  0.17 sys + 52.58 cusr 17.94 csys = 71.44 CPU) Result: PASS
+2026-12-08 16:13:02 nqp-install start; load 1.95
+2026-12-08 16:13:04 nqp-install end exit 0; 2 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb3-az/lib/libmoar.so;  
+2026-12-08 16:13:05 rakudo-build start; load 1.95; rakudo checkout 96e42c25eb, roast 9d4a9873c
+2026-12-08 16:20:54 rakudo-build end exit 0; 470 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb3-az/lib/libmoar.so;  
+2026-12-08 16:20:54 rakudo-test start; load 1.20; jobs 4
+2026-12-08 16:46:14 rakudo-test end exit 2; 1520 s; reports 2; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb3-az/lib/libmoar.so; Files=600, Tests=11175, 1519 wallclock secs ( 4.85 usr  0.96 sys + 3588.47 cusr 2849.50 csys = 6443.78 CPU) Result: FAIL
+2026-12-08 16:46:14 done

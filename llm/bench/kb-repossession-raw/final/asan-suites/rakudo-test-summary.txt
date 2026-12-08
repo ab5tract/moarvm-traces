@@ -1,0 +1,13 @@
+Test Summary Report
+-------------------
+t/02-rakudo/26-channel-closed-promise-race.t                  (Wstat: 16896 (exited 66) Tests: 4 Failed: 0)
+  Non-zero exit status: 66
+  Parse errors: Bad plan.  You planned 10 tests but ran 4.
+t/04-nativecall/02-simple-args.t                              (Wstat: 512 (exited 2) Tests: 24 Failed: 2)
+  Failed tests:  17-18
+  Non-zero exit status: 2
+t/12-rakuast/sub.rakutest                                     (Wstat: 16896 (exited 66) Tests: 17 Failed: 0)
+  Non-zero exit status: 66
+  Parse errors: Bad plan.  You planned 18 tests but ran 17.
+Files=600, Tests=11175, 1519 wallclock secs ( 4.85 usr  0.96 sys + 3588.47 cusr 2849.50 csys = 6443.78 CPU)
+Result: FAIL

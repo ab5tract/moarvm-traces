@@ -1,0 +1,21 @@
+=================================================================
+==2621405==ERROR: AddressSanitizer: SEGV on unknown address 0x7c0c00000005 (pc 0x7f9c081e4839 bp 0x7ffcce9d21b0 sp 0x7ffcce9d2150 T0)
+==2621405==The signal is caused by a READ memory access.
+    #0 0x7f9c081e4839 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:406:9
+    #1 0x7f9c081e3691 in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:281:20
+    #2 0x7f9c081e3691 in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:382:14
+    #3 0x7f9c081e3691 in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
+    #4 0x7f9c081e29d6 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
+    #5 0x7f9c081e2796 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #6 0x7f9c08246d87 in gc.allocation.allocateNursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:81:43
+    #7 0x7f9c08246d87 in MVM_gc_allocate_nursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:165:27
+    #8 0x7b9bfd440d0c  (<unknown module>)
+
+==2621405==Register values:
+rax = 0x00007b9bf66e1800  rbx = 0x00000000000214df  rcx = 0x0000000000000022  rdx = 0x00007dec0b42e5a0  
+rdi = 0x00007d1c05be0080  rsi = 0x00007e7c05be05f8  rbp = 0x00007ffcce9d21b0  rsp = 0x00007ffcce9d2150  
+ r8 = 0x0000000000000001   r9 = 0x00007fffffffff01  r10 = 0x00007fffffffff01  r11 = 0xaf10a2b49bc80501  
+r12 = 0x00007d1c05be0080  r13 = 0x00007dec0b42e5a0  r14 = 0x00007c0c00000005  r15 = 0x00007bcc0896d220  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:406:9 in gc.collect.processWorklist
+==2621405==ABORTING

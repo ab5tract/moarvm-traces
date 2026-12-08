@@ -1,0 +1,259 @@
+== census-programs/augment-attribute.first.tsv
+entries that name an STable (ROW): 211
+    NativeRef      taken           36
+    P6opaque       taken           169
+    VMArray        taken           6
+repossessed STables whose row was read (ST): 211
+    NativeRef      same            36
+    P6opaque       same            169
+    VMArray        same            6
+refused: 0
+allocate_replaced_body calls (BODY): 9, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-attribute.second.tsv
+entries that name an STable (ROW): 71
+    NativeRef      taken           12
+    P6opaque       taken           57
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 71
+    NativeRef      same            12
+    P6opaque       same            57
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 2, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-cstruct.first.tsv
+entries that name an STable (ROW): 211
+    CStruct        taken           1
+    NativeRef      taken           36
+    P6opaque       taken           168
+    VMArray        taken           6
+repossessed STables whose row was read (ST): 211
+    CStruct        same            1
+    NativeRef      same            36
+    P6opaque       same            168
+    VMArray        same            6
+refused: 0
+allocate_replaced_body calls (BODY): 15, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-cstruct.second.tsv
+entries that name an STable (ROW): 71
+    CStruct        taken           1
+    NativeRef      taken           12
+    P6opaque       taken           56
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 71
+    CStruct        same            1
+    NativeRef      same            12
+    P6opaque       same            56
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 4, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-enum.first.tsv
+entries that name an STable (ROW): 210
+    NativeRef      taken           36
+    P6opaque       taken           168
+    VMArray        taken           6
+repossessed STables whose row was read (ST): 210
+    NativeRef      same            36
+    P6opaque       same            168
+    VMArray        same            6
+refused: 0
+allocate_replaced_body calls (BODY): 6, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-enum.second.tsv
+entries that name an STable (ROW): 70
+    NativeRef      taken           12
+    P6opaque       taken           56
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 70
+    NativeRef      same            12
+    P6opaque       same            56
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 0, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-int.first.tsv
+entries that name an STable (ROW): 141
+    NativeRef      taken           24
+    P6opaque       taken           113
+    VMArray        taken           4
+repossessed STables whose row was read (ST): 141
+    NativeRef      same            24
+    P6opaque       same            113
+    VMArray        same            4
+refused: 0
+allocate_replaced_body calls (BODY): 1, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-int.second.tsv
+entries that name an STable (ROW): 71
+    NativeRef      taken           12
+    P6opaque       taken           57
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 71
+    NativeRef      same            12
+    P6opaque       same            57
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 0, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-int-twice.first.tsv
+entries that name an STable (ROW): 141
+    NativeRef      taken           24
+    P6opaque       taken           113
+    VMArray        taken           4
+repossessed STables whose row was read (ST): 141
+    NativeRef      same            24
+    P6opaque       same            113
+    VMArray        same            4
+refused: 0
+allocate_replaced_body calls (BODY): 2, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-int-twice.second.tsv
+entries that name an STable (ROW): 71
+    NativeRef      taken           12
+    P6opaque       taken           57
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 71
+    NativeRef      same            12
+    P6opaque       same            57
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 1, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-many.first.tsv
+entries that name an STable (ROW): 145
+    NativeRef      taken           24
+    P6opaque       taken           117
+    VMArray        taken           4
+repossessed STables whose row was read (ST): 145
+    NativeRef      same            24
+    P6opaque       same            117
+    VMArray        same            4
+refused: 0
+allocate_replaced_body calls (BODY): 5, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-many.second.tsv
+entries that name an STable (ROW): 75
+    NativeRef      taken           12
+    P6opaque       taken           61
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 75
+    NativeRef      same            12
+    P6opaque       same            61
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 0, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-user-class.first.tsv
+entries that name an STable (ROW): 141
+    NativeRef      taken           24
+    P6opaque       taken           113
+    VMArray        taken           4
+repossessed STables whose row was read (ST): 141
+    NativeRef      same            24
+    P6opaque       same            113
+    VMArray        same            4
+refused: 0
+allocate_replaced_body calls (BODY): 8, reading past the source: 0, writing past the new block: 0
+== census-programs/augment-user-class.second.tsv
+entries that name an STable (ROW): 71
+    NativeRef      taken           12
+    P6opaque       taken           57
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 71
+    NativeRef      same            12
+    P6opaque       same            57
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 5, reading past the source: 0, writing past the new block: 0
+== census-programs/meta-add-method.first.tsv
+entries that name an STable (ROW): 141
+    NativeRef      taken           24
+    P6opaque       taken           113
+    VMArray        taken           4
+repossessed STables whose row was read (ST): 141
+    NativeRef      same            24
+    P6opaque       same            113
+    VMArray        same            4
+refused: 0
+allocate_replaced_body calls (BODY): 1, reading past the source: 0, writing past the new block: 0
+== census-programs/meta-add-method.second.tsv
+entries that name an STable (ROW): 71
+    NativeRef      taken           12
+    P6opaque       taken           57
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 71
+    NativeRef      same            12
+    P6opaque       same            57
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 0, reading past the source: 0, writing past the new block: 0
+== census-programs/mixin-constants.first.tsv
+entries that name an STable (ROW): 140
+    NativeRef      taken           24
+    P6opaque       taken           112
+    VMArray        taken           4
+repossessed STables whose row was read (ST): 140
+    NativeRef      same            24
+    P6opaque       same            112
+    VMArray        same            4
+refused: 0
+allocate_replaced_body calls (BODY): 3, reading past the source: 0, writing past the new block: 0
+== census-programs/mixin-constants.second.tsv
+entries that name an STable (ROW): 70
+    NativeRef      taken           12
+    P6opaque       taken           56
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 70
+    NativeRef      same            12
+    P6opaque       same            56
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 1, reading past the source: 0, writing past the new block: 0
+== census-programs/role-group.first.tsv
+entries that name an STable (ROW): 210
+    NativeRef      taken           36
+    P6opaque       taken           168
+    VMArray        taken           6
+repossessed STables whose row was read (ST): 210
+    NativeRef      same            36
+    P6opaque       same            168
+    VMArray        same            6
+refused: 0
+allocate_replaced_body calls (BODY): 14, reading past the source: 0, writing past the new block: 0
+== census-programs/role-group.second.tsv
+entries that name an STable (ROW): 70
+    NativeRef      taken           12
+    P6opaque       taken           56
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 70
+    NativeRef      same            12
+    P6opaque       same            56
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 5, reading past the source: 0, writing past the new block: 0
+== census-programs/test-nativecall.first.tsv
+entries that name an STable (ROW): 70
+    NativeRef      taken           12
+    P6opaque       taken           56
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 70
+    NativeRef      same            12
+    P6opaque       same            56
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 0, reading past the source: 0, writing past the new block: 0
+== census-programs/test-nativecall.second.tsv
+entries that name an STable (ROW): 70
+    NativeRef      taken           12
+    P6opaque       taken           56
+    VMArray        taken           2
+repossessed STables whose row was read (ST): 70
+    NativeRef      same            12
+    P6opaque       same            56
+    VMArray        same            2
+refused: 0
+allocate_replaced_body calls (BODY): 0, reading past the source: 0, writing past the new block: 0
+== all 22 logs together
+entries that name an STable (ROW): 2542
+    CStruct        taken           2
+    NativeRef      taken           432
+    P6opaque       taken           2036
+    VMArray        taken           72
+repossessed STables whose row was read (ST): 2542
+    CStruct        same            2
+    NativeRef      same            432
+    P6opaque       same            2036
+    VMArray        same            72
+refused: 0
+allocate_replaced_body calls (BODY): 82, reading past the source: 0, writing past the new block: 0

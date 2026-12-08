@@ -99,6 +99,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB58 | CArray, MultiDimArray, NativeRef, CStruct, CPPStruct and CUnion accept a second compose with another layout while objects of the type exist, and store the new REPR data over the old without freeing it | reprs/CArray.c compose 25-31; MultiDimArray.c compose 235; NativeRef.c compose 125-129; CStruct.c compose 413-417 (CPPStruct.c, CUnion.c alike) | run for the first four (`ob-repro/OB58-recompose/`); CPPStruct, CUnion and the leak read | objects laid out for one layout read by another; the old REPR data leaks | `nqp::composetype` twice on one type; nqp's and Rakudo's meta-objects compose a REPR once | not in a port: shared C (the port refuses it for P6int, P6num and VMArray) |
 | OB59 | CStruct's, CPPStruct's and CUnion's `deserialize_repr_data` store the member types and the name map's class keys and maps without the write barrier | reprs/CStruct.c 906, 912-913; CPPStruct.c 858, 864-865; CUnion.c 796, 802-803 | read | a second-generation STable referring to a nursery object the collector was not told of | a struct type read while one of those objects is in the nursery; deserialization allocates in the second generation, so the objects it makes are not | not in a port: shared C |
 | OB60 | the specialiser's `merge_graph` grows the inliner's `local_types` and `lexical_types` with a `realloc` of 0 bytes when neither frame has locals (lexicals) | spesh/inline.c 996, 1007 | reproduced (valgrind, 71 of 72 specialiser-on rows of `KB2-repossession`) | none with glibc or mimalloc (the pointer alternates between a 0-byte block and NULL; nothing reads while the count is 0); implementation-defined in C17, undefined in C23 | any program the specialiser inlines in | not in a port: shared C |
+| OB61 | under AddressSanitizer on the default build, Rakudo's `t/12-rakuast/sub.rakutest` ends in a segmentation fault in the collector's `processWorklist` (a worklist entry that names no slot), once in a "Heap corruption detected: pointer to past fromspace" panic | zig/gc/collect.zig:processWorklist 406, in a nursery collection entered from `MVM_frame_move_to_heap` (core/frame.c 674); what puts the entry on the worklist is not known | reproduced: 5 of 25 runs on `kba-zz`, 1 of 25 on `kb3-az`, 1 of 1 suite run on `kb3-az`; passes on record on every ordinary build | the collector follows a pointer that is not a slot's address: a crash, or a panic; whether an ordinary build can corrupt its heap silently is not known | from Raku: the test file as it is | not known whether the C collector has it (every run was on the Zig collector) |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -203,6 +204,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB58 | open (shared C: CArray, MultiDimArray, NativeRef, CStruct, CPPStruct, CUnion; run for four, not fixed) | found by "the other known bugs", Task 2's fix, 2026-12-08; `kb-repossession.md` section 11 |
 | OB59 | open (shared C: CStruct, CPPStruct, CUnion; read only) | found by "the other known bugs", Task 2's fix, 2026-12-08; `kb-repossession.md` section 11 |
 | OB60 | open (shared C: the specialiser; no effect known; kept out of valgrind's reports by `kb-valgrind-raw/kbv.supp`) | found by "the other known bugs", the valgrind container runs, 2026-12-08; `kb-valgrind.md` sections 8 and 14 |
+| OB61 | open (cause unknown; not Task 2's fix: the build before the fix has it) | found by "the other known bugs", the AddressSanitizer suite of Task 2's final evidence, 2026-12-08; `kb-repossession.md` section 13.1, `ob-repro/OB61-collector-worklist/` |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -3067,6 +3069,45 @@ call is implementation-defined in C17 and undefined in C23.
 site out of valgrind's reports (`fun:MVM_realloc*` under `fun:merge_graph*`).
 
 **Zig port.** Not in a port: shared C.
+
+## OB61. The collector follows a worklist entry that names no slot (`t/12-rakuast/sub.rakutest`, AddressSanitizer build; added 2026-12-08)
+
+**Where found.** "The other known bugs", the final evidence of Task 2: Rakudo's `make test` under
+AddressSanitizer on `kb3-az` (the default build: Zig collector, Zig REPRs) had one failing file more than
+the two known ones. `kb-repossession.md` section 13.1; outputs in `ob-repro/OB61-collector-worklist/`.
+
+**What is seen** [ran]. `t/12-rakuast/sub.rakutest` ends with exit 66 after 17 of 18 tests:
+`AddressSanitizer: SEGV on unknown address 0x7b7e00000000`, a READ, in `gc.collect.processWorklist`
+(`src/zig/gc/collect.zig` 406: `item_ptr.*`, the read of the slot that a worklist entry names) under
+`drain`, `mainRun`, `collect`, `runGc`, `enterFromAllocator`, `allocateNursery`, `MVM_gc_allocate_frame`,
+`MVM_frame_move_to_heap` (`frame.c` 674), `allocate_unspecialized_frame`, `MVM_frame_dispatch`,
+`MVM_disp_program_run`. So a nursery collection, started when a frame is moved to the heap, takes from its
+worklist an entry that is not the address of a slot. In four of six reports the address has its low 32
+bits zero (`0x7b7e00000000`, `0x7bea00000000`, `0x7bcc00000000`, `0x7c0d00000000`), in one they are 5
+(`0x7c0c00000005`), in one it looks like a heap address (`0x7bfc25aabed0`). One run instead ended with
+exit 1 and "MoarVM panic: Heap corruption detected: pointer 0x7b7dd0ac5c78 to past fromspace" (the
+collector's own check, `collect.zig` 452).
+
+**Rate** [ran]. 25 runs a library, in turn, one at a time (`rate.sh`): with the libmoar of `kba-zz`
+(`69e71d642`, before Task 2's fix) 4 runs with the report and 1 with the panic; with that of `kb3-az`
+(`d38ddd6d8`, after it) 1 run with the report. Before that: `kba-zz`'s and `kba-c4`'s suites passed the
+file once each; `kb3-az`'s suite failed it once. On the ordinary builds every suite on record passes the
+file. Task 2's fix is therefore not its cause.
+
+**Not known.** Whether an ordinary build has it and passes by luck of layout, or cannot have it; whether
+the C collector (`-Dzig-gc=false`) and upstream have it; what puts the entry on the worklist (a root added
+with a stale address, a frame's register or argument that is read with the wrong callsite or the wrong
+size while the frame is being moved, a worklist block read after it was handed on); whether it needs the
+instrument's timing or its allocator (blocks are never reused soon under AddressSanitizer, which turns a
+silent reuse into a fault).
+
+**Reach.** From Raku, without `nqp::` ops: the test file as it stands.
+
+**Next step.** A diagnosis before any fix: the rate on a build with `-Dgc-debug=1` and a small nursery, on
+an AddressSanitizer build with the C collector, and on upstream's C built with its own `--asan`; then the
+entry's origin (the worklist's adders record who added what, in a scratch build).
+
+**Zig port.** Not known: every run so far was on the Zig collector.
 
 ## Not verified in this pass
 

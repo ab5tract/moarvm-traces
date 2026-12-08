@@ -1,0 +1,30 @@
+    #   $x
+    # ) {
+    #     $x
+    # }
+    # documented(42)
+    ok 1 - deparse
+    ok 2 - AST
+    ok 3 - Str
+    ok 4 - Raku
+    1..4
+ok 16 - A routine with a documented parameter ends with its body
+# Subtest: An operator name that holds a double angle
+    # sub infix:«>>=» ($a, $b) {
+    #     $a ~ "=" ~ $b
+    # }
+    # 1 >>= 2
+    ok 1 - deparse
+    ok 2 - the deparse parses back to itself
+    ok 3 - AST
+    ok 4 - Str
+    ok 5 - Raku
+    1..5
+ok 17 - An operator name that holds a double angle
+# Subtest: An operator name that holds a double open angle
+    # sub infix:«<<=» ($a, $b) {
+    #     $a ~ "=" ~ $b
+    # }
+    # 1 <<= 2
+    ok 1 - deparse
+MoarVM panic: Heap corruption detected: pointer 0x7b7dd0ac5c78 to past fromspace

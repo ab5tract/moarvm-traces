@@ -230,6 +230,13 @@ after Tasks 2 to 6 because several of those fix lifetime errors in the same phas
 rate is measured again at that point. If the cause is not found, the task hands back what was ruled out and
 what a next attempt would need; the entry is then the owner's to keep or to pursue.
 
+Added 2026-12-08: **OB61**, the second entry with no known cause: under AddressSanitizer on the default
+build Rakudo's `t/12-rakuast/sub.rakutest` ends, in about one run in five before Task 2's fix, in a
+segmentation fault in the collector's `processWorklist` (a worklist entry that names no slot) or in the
+collector's "pointer to past fromspace" panic. It is diagnosed the same way and, because it reproduces in
+minutes where OB13 takes hundreds of runs, first. The diagnosis builds from a `git archive` export of a
+commit, outside the working tree, so that it can run beside a task that changes `src/`.
+
 ### Not in the list
 
 - OB37: kept as a known limit by the owner's ruling of 2026-12-06.

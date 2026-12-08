@@ -1,0 +1,36 @@
+=================================================================
+==2542478==ERROR: AddressSanitizer: SEGV on unknown address 0x7b7e00000000 (pc 0x7f4e46fe4a79 bp 0x7ffff5a05f60 sp 0x7ffff5a05f00 T0)
+==2542478==The signal is caused by a READ memory access.
+    #0 0x7f4e46fe4a79 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:406:9
+    #1 0x7f4e46fe38d1 in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:281:20
+    #2 0x7f4e46fe38d1 in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:382:14
+    #3 0x7f4e46fe38d1 in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
+    #4 0x7f4e46fe2c16 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
+    #5 0x7f4e46fe29d6 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #6 0x7f4e47047077 in gc.allocation.allocateNursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:81:43
+    #7 0x7f4e47047077 in gc.allocation.allocateNurseryExport <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:165:27
+    #8 0x7f4e47047077 in moar_c.MVM_gc_allocate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/.zig-cache/o/f8e4f9068df7032cc22ede4e766c7bc7/moar_c.zig:14902:128
+    #9 0x7f4e47047077 in moar_c.MVM_gc_allocate_zeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/.zig-cache/o/f8e4f9068df7032cc22ede4e766c7bc7/moar_c.zig:14909:27
+    #10 0x7f4e47047077 in gc.allocation.allocateZeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:97:47
+    #11 0x7f4e47047077 in gc.allocation.allocateFrame <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:154:34
+    #12 0x7f4e47047077 in MVM_gc_allocate_frame <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:181:25
+    #13 0x7f4e470daf39 in MVM_frame_move_to_heap <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:674:34
+    #14 0x7f4e470dc494 in MVM_frame_force_to_heap <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/frame.h:131:11
+    #15 0x7f4e470dc494 in allocate_unspecialized_frame <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:263:17
+    #16 0x7f4e470d7f06 in MVM_frame_dispatch <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:554:25
+    #17 0x7f4e4725ab82 in MVM_disp_program_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/disp/program.c:3581:17
+    #18 0x7f4e472521f4 in dispatch_monomorphic <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/disp/inline_cache.c:107:19
+    #19 0x7f4e470ba235 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #20 0x000001003931 in main <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #21 0x7f4e45a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #22 0x7f4e45a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #23 0x000001003294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb3-az/bin/moar+0x1003294)
+
+==2542478==Register values:
+rax = 0x00007b4e29310800  rbx = 0x000000000002acdf  rcx = 0x0000000000000022  rdx = 0x00007d9e44eb62c0  
+rdi = 0x00007cce449e0080  rsi = 0x00007e2e449e05f8  rbp = 0x00007ffff5a05f60  rsp = 0x00007ffff5a05f00  
+ r8 = 0x0000000000000001   r9 = 0x00007fffffffff01  r10 = 0x00007fffffffff01  r11 = 0x533033e13feda201  
+r12 = 0x00007cce449e0080  r13 = 0x00007d9e44eb62c0  r14 = 0x00007b7e00000000  r15 = 0x00007b7e4897aed0  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:406:9 in gc.collect.processWorklist
+==2542478==ABORTING

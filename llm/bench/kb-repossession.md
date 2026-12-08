@@ -831,3 +831,71 @@ the suites, the census, the differential comparisons, valgrind. They are the con
 - The state of `serialization.c` was built once, as the scratch build.
 
 Not run after the fourth commit: what 12.4 lists, but for `zig fmt --check`; and nothing with two threads.
+
+## 13. The evidence on the final code [ran]
+
+Run by the controller on 2026-12-08 as a background job without an agent (the owner, 2026-12-08: shell
+monitoring is not implementer work), with `kb-repossession-raw/evidence-final.sh` (evidence.sh with the
+names changed and a build stage) at MoarVM `d38ddd6d8`: the fix, the wave of section 12, and one commit
+that touches the build's options and the docs only. Every stage ended with exit 0
+(`kb-repossession-raw/final/evidence.log`). After these runs two commits were added that change no code:
+`46ad1c1eb` (docs) and `3758f6557` (the comment of the exchange, re-review m1 and m2). The raw outputs are
+in `kb-repossession-raw/final/`; the rows are in `ob-repro/KB2-repossession/out-final/`,
+`out-final-asan/` and `out-final-hook/`.
+
+Builds, all from `d38ddd6d8`: `kb3-c4` (`-Dzig-reprs=false`), `kb3-c3` (`=VMArray`), `kb3-zz` (default),
+`kb3-a4` (`-Dasan=true -Dzig-reprs=false`), `kb3-az` (`-Dasan=true`); scratch `kbt-g4`, `kbt-gz` with
+`final-instrumentation.py` (fix-instrumentation.py with the ROW line's anchor moved to the reworked check
+of `repossess`), removed afterwards, as were section 8.3's `kbt-f4` and `kbt-fz`. In the container, for
+valgrind: `kbw-zz` and `kbw-c4` (`.superpowers/kbv/`, `kb-valgrind.md` for the recipe).
+
+| what | result |
+|---|---|
+| the 78 rows, five builds, specialiser on and off (780 runs) | one exit status and one output per row across the ten runs, and it is the output of `out-review2-after/`; exit 0 for 630 runs and 1 for 150 (a refusal the row does not catch); no crash. By what a row ends in: 37 rows the layout conflict, 7 the STable conflict, 1 the string heap's message, 33 no refusal |
+| AddressSanitizer on those rows (`kb3-a4`, `kb3-az`, 312 runs) | 0 reports (before the fix: 26 and 22 of 74 rows a setting, section 6.2) |
+| valgrind on those rows (`kbw-zz`, `kbw-c4`, 312 runs; and the 156 specialiser-on runs again with `MVM_SPESH_BLOCKING=1`) | 0 errors in 312 and in 156 (`final/valgrind/`); at the unfixed tip valgrind reported every row AddressSanitizer reported and four more (`kb-valgrind.md`) |
+| `diff.sh --programs=all`, `kb3-c4` against `kb3-zz` | exit 0, identical |
+| the same, `kb1-c4` against `kb3-c4` and `kb1-zz` against `kb3-zz` | exit 0, identical, both: no differential program makes a repossession |
+| `zig build test` in three selections, `zig fmt --check` | exit 0 each; 311 of 323 passed with `-Dzig-reprs=VMArray` and `=false`, 366 of 378 in the default selection (12 skipped in each; the default run's total counts roots the other two took from the cache, `final/unit/unit.tsv`); `zig fmt` exit 0 |
+| Task 1's reproductions (`ob-repro/OB44-mixin-stub-layout`) on `kb3-c4`, `kb3-c3`, `kb3-zz` | 162 of 162 nqp rows, 36 of 36 Rakudo rows and 6 of 6 rows of the repossession form exit 0 |
+| nqp's suite and Rakudo's `make test` on `kb3-c4` and `kb3-zz` | the four verdict lists equal the base's (`pb0-zz`): nqp 150 files pass; Rakudo 600 files, one failing, `t/04-nativecall/02-simple-args.t` 17-18 (OB15a) |
+| the collection hook on `kbt-g4`, `kbt-gz` (`window-gc`: a collection before the row is read and again before the exchange) | exit 0 in both settings and in 20 of 20 repeated runs on each |
+| the copy of `allocate_replaced_body` by the instrumented note | the `body` row reads 24 bytes of a 24-byte body into a block of 56 (Step 0: 56 bytes out of 24); the M4 row copies 24 into a block of 32 |
+| the census on the final code (`kbt-gz`: nqp's build and tests, Rakudo's build and `make test`) | 102,581 entries that name an STable, all taken; 102,581 rows read, all "same" (P6opaque 82,603, NativeRef 17,124, VMArray 2,854); 0 refused; 87,059 body copies, none past either end. The suites on that build: nqp passes, Rakudo fails OB15a's file only |
+| the eleven Raku programs, each twice | 2,542 repossessions (P6opaque 2,036, NativeRef 432, VMArray 72, CStruct 2), 0 refused |
+| Rakudo's start, 60 runs a library | `kb1-zz` 85.6 ms median (81.6 to 89.4), `kb3-zz` 84.7 ms (81.1 to 89.0); peak RSS median 122,576 against 122,420 KiB. The load rose to 3 by the end of the run |
+| nqp's build and suite under AddressSanitizer (`kb3-az`, 4 jobs, a 14 GiB limit) | exit 0, 150 files pass, 0 reports |
+| Rakudo's build and `make test` under AddressSanitizer (`kb3-az`) | build exit 0, 0 reports; `make test` 600 files, three failing: OB15a's file; `t/02-rakudo/26-channel-closed-promise-race.t` with OB56's report in `run_handler`; and `t/12-rakuast/sub.rakutest`, see 13.1 |
+
+### 13.1 `t/12-rakuast/sub.rakutest` under AddressSanitizer: not the fix's, a new entry (OB61)
+
+In the suite on `kb3-az` that file ended with exit 66 after 17 of its 18 tests: a segmentation fault in
+the Zig collector, `processWorklist` (`src/zig/gc/collect.zig` 406, the read of the slot a worklist entry
+names), in a nursery collection entered from `MVM_frame_move_to_heap`; the entry's address was
+`0x7b7e00000000`. The file had passed in the two suites under the instrument before the fix (`kba-zz`,
+`kba-c4`, `kb-asan.md` section 7), each run once.
+
+To tell whether the fix causes it, the file was run 25 times on each library, in turn, one run at a time,
+with `kba-zz`'s installed `rakudo-m` and the libmoar of `kba-zz` (before the fix, `69e71d642`) or of
+`kb3-az` (after it) through `LD_LIBRARY_PATH` (`ob-repro/OB61-collector-worklist/rate.sh`, `rate.tsv`,
+`reports/`):
+
+| library | pass | exit 66, the same report | exit 1 |
+|---|---|---|---|
+| `kba-zz`, before the fix | 20 | 4 | 1: "MoarVM panic: Heap corruption detected: pointer 0x7b7dd0ac5c78 to past fromspace" |
+| `kb3-az`, after the fix | 24 | 1 | 0 |
+
+So the fault is in the code before the fix, at a rate there of 5 in 25, and the fix did not bring it; with
+these counts the two rates cannot be told apart, and nothing is claimed about the fix lowering it. All six
+reports (the suite's and the five here) have the same five top frames; in four of them the address read
+has its low 32 bits zero, in one they are 5, in one it is an ordinary-looking heap address. It is entered
+in the register as OB61 and is not fixed here. Not known: whether an ordinary build has it (the ordinary
+suites pass that file in every run on record), whether a build with the C collector has it, and what puts
+the entry on the worklist.
+
+### 13.2 Not run
+
+The spectest and the full-cleanup stress runs (the campaign's final gate, spec Task 8); Rakudo's whole
+`make test` under valgrind; anything with two threads other than the hook's collection; a Debug build
+(review finding M2); the suites after the two commits that change no code.
+
