@@ -1,0 +1,4 @@
+# Two lines of a specialiser log (MVM_SPESH_LOG) of a program of big/make-big-class.py with 4,200 attributes on kb3-c4,
+# the read of attribute 4,150 (object offset 24 + 8 + 8 * 4150 = 33,232; as a signed 16-bit number -32,304):
+      sp_getvt_o       r7(10),  r5(10), liti16(-32304), sslot(4)  # [001] getattr_o of '$!slot4150' in KBBig
+      sp_getvt_o        r8(9),   r6(8), liti16(-32304), sslot(5)  # [002] getattr_o of '$!slot4150' in KBBig

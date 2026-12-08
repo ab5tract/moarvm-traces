@@ -1,0 +1,7 @@
+spesh, big: 4200 object attributes, slot 4150 probed:  big-4200.nqp
+    kb3-c4: exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed
+    kb3-zz: exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: some gave something else than the bound string
+spesh, big: 8188 object attributes, slot 8187 probed:  big-8188.nqp
+    kb3-c4: exit 124: an object of 8188 attributes | after the binds: slot 0 first, slot 8187 probed | 300,000 reads of slot 8187 through a method: some gave something else than the bound string
+    kb3-zz: exit 139: an object of 8188 attributes | after the binds: slot 0 first, slot 8187 probed | 300,000 reads of slot 8187 through a method: some gave something else than the bound string
+101 rows of kb3-c4 compared with kb3-zz: 2 differ

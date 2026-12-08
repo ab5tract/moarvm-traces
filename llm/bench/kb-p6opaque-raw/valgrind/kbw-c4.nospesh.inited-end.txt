@@ -1,0 +1,16 @@
+mixed in: KBInitedNarrow+{KBInitedTail}
+==PID== Invalid read of size 8
+==PID==    at ADDRESS: is_attribute_initialized (P6opaque.c:491)
+==PID==    by ADDRESS: MVM_interp_run (interp.c:2077)
+==PID==    by ADDRESS: main (main.c:369)
+==PID==  Address ADDRESS is 25 bytes inside a block of size 32 alloc'd
+==PID==    at ADDRESS: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==PID==    by ADDRESS: MVM_calloc (alloc.h:18)
+==PID==    by ADDRESS: allocate_replaced_body (P6opaque.c:1333)
+==PID==    by ADDRESS: change_type (P6opaque.c:1440)
+==PID==    by ADDRESS: MVM_interp_run (interp.c:1754)
+==PID==    by ADDRESS: main (main.c:369)
+==PID== 
+the last 8-bit attribute of a replaced body: 0
+end
+exit 99

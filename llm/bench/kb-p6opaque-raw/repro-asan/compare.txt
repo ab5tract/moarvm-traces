@@ -1,0 +1,7 @@
+spesh, slots: damage delegate-past, then delegate: KB3_AFTER=delegate use-unbox.nqp
+    kb3-a4: exit 66: loaded without an exception | ==PID==ERROR: AddressSanitizer: heap-buffer-overflow on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | READ of size 2 at ADDRESS | ADDRESS is located 6 bytes after 8-byte region [ADDRESS,ADDRESS) |     in deserialize_repr_data P6opaque.c:1264 | SUMMARY: AddressSa
+    kb3-az: exit 66: loaded without an exception | ==PID==ERROR: AddressSanitizer: heap-buffer-overflow on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | READ of size 2 at ADDRESS | ADDRESS is located 6 bytes after 8-byte region [ADDRESS,ADDRESS) |     in deserialize_repr_data P6opaque.c:1264 | SUMMARY: AddressSa
+nospesh, slots: damage delegate-past, then delegate: KB3_AFTER=delegate use-unbox.nqp
+    kb3-a4: exit 66: loaded without an exception | ==PID==ERROR: AddressSanitizer: heap-buffer-overflow on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | READ of size 2 at ADDRESS | ADDRESS is located 6 bytes after 8-byte region [ADDRESS,ADDRESS) |     in deserialize_repr_data P6opaque.c:1264 | SUMMARY: AddressSa
+    kb3-az: exit 66: loaded without an exception | ==PID==ERROR: AddressSanitizer: heap-buffer-overflow on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | READ of size 2 at ADDRESS | ADDRESS is located 6 bytes after 8-byte region [ADDRESS,ADDRESS) |     in deserialize_repr_data P6opaque.c:1264 | SUMMARY: AddressSa
+129 rows of kb3-a4 compared with kb3-az: 2 differ

@@ -1,0 +1,27 @@
+prefix	setting	case	exit	output
+kb3-c4	spesh	rebless: KB3_REBLESS=control rebless-layouts.raku	0	before: a=value of a | reblessed | after: a=value of a | end
+kb3-c4	spesh	rebless: KB3_REBLESS=object-as-int rebless-layouts.raku	0	before: a=value of a | reblessed | after: a read as an integer is not 0: the address of the string object | end
+kb3-c4	spesh	rebless: KB3_REBLESS=int-as-object rebless-layouts.raku	139	before: a=280267669825
+kb3-c4	spesh	delegates:  two-delegates.raku	0	refused: While composing KBTwoAssociative: Duplicate associative delegate attributes: -1 and 1 | end
+kb3-c4	spesh	big: 4200 object attributes, slot 4150 probed:  big-4200.raku	139	an object of 4200 attributes
+kb3-c4	spesh	big: 4200 object attributes, slot 4150 probed, the JIT off: MVM_JIT_DISABLE=1 big-4200.raku	0	an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+kb3-c4	spesh	big: 8200 object attributes, slot 8191 probed:  big-8200.raku	139	an object of 8200 attributes
+kb3-c4	nospesh	rebless: KB3_REBLESS=control rebless-layouts.raku	0	before: a=value of a | reblessed | after: a=value of a | end
+kb3-c4	nospesh	rebless: KB3_REBLESS=object-as-int rebless-layouts.raku	0	before: a=value of a | reblessed | after: a read as an integer is not 0: the address of the string object | end
+kb3-c4	nospesh	rebless: KB3_REBLESS=int-as-object rebless-layouts.raku	139	before: a=280267669825
+kb3-c4	nospesh	delegates:  two-delegates.raku	0	refused: While composing KBTwoAssociative: Duplicate associative delegate attributes: -1 and 1 | end
+kb3-c4	nospesh	big: 4200 object attributes, slot 4150 probed:  big-4200.raku	0	an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+kb3-c4	nospesh	big: 8200 object attributes, slot 8191 probed:  big-8200.raku	139	an object of 8200 attributes
+kb3-zz	spesh	rebless: KB3_REBLESS=control rebless-layouts.raku	0	before: a=value of a | reblessed | after: a=value of a | end
+kb3-zz	spesh	rebless: KB3_REBLESS=object-as-int rebless-layouts.raku	0	before: a=value of a | reblessed | after: a read as an integer is not 0: the address of the string object | end
+kb3-zz	spesh	rebless: KB3_REBLESS=int-as-object rebless-layouts.raku	139	before: a=280267669825
+kb3-zz	spesh	delegates:  two-delegates.raku	0	refused: While composing KBTwoAssociative: Duplicate associative delegate attributes: -1 and 1 | end
+kb3-zz	spesh	big: 4200 object attributes, slot 4150 probed:  big-4200.raku	139	an object of 4200 attributes
+kb3-zz	spesh	big: 4200 object attributes, slot 4150 probed, the JIT off: MVM_JIT_DISABLE=1 big-4200.raku	0	an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+kb3-zz	spesh	big: 8200 object attributes, slot 8191 probed:  big-8200.raku	139	an object of 8200 attributes
+kb3-zz	nospesh	rebless: KB3_REBLESS=control rebless-layouts.raku	0	before: a=value of a | reblessed | after: a=value of a | end
+kb3-zz	nospesh	rebless: KB3_REBLESS=object-as-int rebless-layouts.raku	0	before: a=value of a | reblessed | after: a read as an integer is not 0: the address of the string object | end
+kb3-zz	nospesh	rebless: KB3_REBLESS=int-as-object rebless-layouts.raku	139	before: a=280267669825
+kb3-zz	nospesh	delegates:  two-delegates.raku	0	refused: While composing KBTwoAssociative: Duplicate associative delegate attributes: -1 and 1 | end
+kb3-zz	nospesh	big: 4200 object attributes, slot 4150 probed:  big-4200.raku	0	an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+kb3-zz	nospesh	big: 8200 object attributes, slot 8191 probed:  big-8200.raku	139	an object of 8200 attributes

@@ -1,0 +1,66 @@
+== nqp-start.tsv
+CHANGE: 1 calls (1 with two sizes); verdicts: same 1
+CHANGE: classes compared: largest 2, sum 2; attributes compared: largest 10, sum 10
+READ: 138 rows; held size not the computed size: 0 rows; largest: 32 attributes, 280 bytes
+READ: 1 rows with an unbox list; pairs: named 1, padding 0, other 0; rows with a slot number outside: 0
+COMPOSE: 9 calls; largest: 12 attributes, 128 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 0 calls
+== rakudo-mixin.tsv
+CHANGE: 1007 calls (1000 with two sizes); verdicts: same 1007
+CHANGE: classes compared: largest 1, sum 1007; attributes compared: largest 51, sum 1357
+READ: 1950 rows; held size not the computed size: 0 rows; largest: 98 attributes, 816 bytes
+READ: 29 rows with an unbox list; pairs: named 31, padding 39, other 0; rows with a slot number outside: 0
+COMPOSE: 1 calls; largest: 2 attributes, 48 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 0 calls
+== rakudo-start.tsv
+CHANGE: 7 calls (0 with two sizes); verdicts: same 7
+CHANGE: classes compared: largest 1, sum 7; attributes compared: largest 51, sum 357
+READ: 1948 rows; held size not the computed size: 0 rows; largest: 98 attributes, 816 bytes
+READ: 29 rows with an unbox list; pairs: named 31, padding 39, other 0; rows with a slot number outside: 0
+COMPOSE: 0 calls; largest: 0 attributes, 0 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 0 calls
+== repro-container.tsv
+CHANGE: 1 calls (1 with two sizes); verdicts: same 1
+CHANGE: classes compared: largest 2, sum 2; attributes compared: largest 10, sum 10
+READ: 138 rows; held size not the computed size: 0 rows; largest: 32 attributes, 280 bytes
+READ: 1 rows with an unbox list; pairs: named 1, padding 0, other 0; rows with a slot number outside: 0
+COMPOSE: 11 calls; largest: 12 attributes, 128 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 1 calls
+== repro-inited.tsv
+CHANGE: 9 calls (9 with two sizes); verdicts: same 9
+CHANGE: classes compared: largest 2, sum 18; attributes compared: largest 10, sum 90
+READ: 138 rows; held size not the computed size: 0 rows; largest: 32 attributes, 280 bytes
+READ: 1 rows with an unbox list; pairs: named 1, padding 0, other 0; rows with a slot number outside: 0
+COMPOSE: 12 calls; largest: 12 attributes, 128 bytes
+INITED of a flattened attribute: 6 calls; P6int 3; P6num 3
+OFFSET of an attribute that is not there: 0 calls
+== repro-rebless.tsv
+CHANGE: 8 calls (8 with two sizes); verdicts: differs-name 1, same 7
+CHANGE: classes compared: largest 2, sum 14; attributes compared: largest 10, sum 42
+CHANGE not same: 1 x KBObjectType -> KBMixinType: differs-name
+READ: 276 rows; held size not the computed size: 0 rows; largest: 32 attributes, 280 bytes
+READ: 2 rows with an unbox list; pairs: named 2, padding 0, other 0; rows with a slot number outside: 0
+COMPOSE: 30 calls; largest: 12 attributes, 128 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 0 calls
+== repro-units.tsv
+CHANGE: 3 calls (3 with two sizes); verdicts: same 3
+CHANGE: classes compared: largest 2, sum 6; attributes compared: largest 10, sum 30
+READ: 427 rows; held size not the computed size: 0 rows; largest: 32 attributes, 280 bytes
+READ: 6 rows with an unbox list; pairs: named 6, padding 6, other 0; rows with a slot number outside: 0
+COMPOSE: 29 calls; largest: 12 attributes, 128 bytes
+INITED of a flattened attribute: 0 calls
+OFFSET of an attribute that is not there: 0 calls
+== total
+CHANGE: 1036 calls (1022 with two sizes); verdicts: differs-name 1, same 1035
+CHANGE: classes compared: largest 2, sum 1056; attributes compared: largest 51, sum 1896
+CHANGE not same: 1 x KBObjectType -> KBMixinType: differs-name
+READ: 5015 rows; held size not the computed size: 0 rows; largest: 98 attributes, 816 bytes
+READ: 69 rows with an unbox list; pairs: named 73, padding 84, other 0; rows with a slot number outside: 0
+COMPOSE: 92 calls; largest: 12 attributes, 128 bytes
+INITED of a flattened attribute: 6 calls; P6int 3; P6num 3
+OFFSET of an attribute that is not there: 1 calls

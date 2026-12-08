@@ -1,0 +1,284 @@
+kb3-a4 spesh, leak compose: control, 100 times: KB3_COMPOSE=control KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-a4 spesh, leak compose: own-duplicate, 100 times: KB3_COMPOSE=own-duplicate KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-a4 spesh, leak compose: own-missing-name, 100 times: KB3_COMPOSE=own-missing-name KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-a4 spesh, leak compose: name-not-a-string, 100 times: KB3_COMPOSE=name-not-a-string KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+    Indirect: 6400 byte(s) in 100 object(s), in compose P6opaque.c:795
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:792
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:830
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:791
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:798
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:797
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:796
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:831
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:793
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:790
+kb3-a4 spesh, leak compose: attribute-not-a-hash, 100 times: KB3_COMPOSE=attribute-not-a-hash KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+    Indirect: 6400 byte(s) in 100 object(s), in compose P6opaque.c:795
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:792
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:830
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:791
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:798
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:797
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:796
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:831
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:793
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:790
+kb3-a4 spesh, leak compose: class-entry-short, 100 times: KB3_COMPOSE=class-entry-short KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+kb3-a4 spesh, leak compose: later-entry-short, 100 times: KB3_COMPOSE=later-entry-short KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+kb3-a4 spesh, leak throw: a new STable, damage none: KB3_AFTER=nothing use-unbox.nqp: exit 0
+    no leak reported
+kb3-a4 spesh, leak throw: a new STable, damage auto-viv-ref: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 512 byte(s) in 1 object(s), in deserialize_stable_size P6opaque.c:1075
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-a4 spesh, leak throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), in deserialize_stable_size P6opaque.c:1075
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 1008 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1244
+    Indirect: 252 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1245
+    Indirect: 128 byte(s) in 1 object(s), in allocate_unbox_slots P6opaque.c:725
+    Indirect: 96 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1236
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-a4 spesh, leak throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 524280 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-a4 spesh, leak throw: a repossessed STable, damage none: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 0
+    no leak reported
+kb3-a4 spesh, leak throw: a repossessed STable, damage auto-viv-ref: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-a4 spesh, leak throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 1008 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1244
+    Indirect: 252 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1245
+    Indirect: 128 byte(s) in 1 object(s), in allocate_unbox_slots P6opaque.c:725
+    Indirect: 96 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1236
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-a4 nospesh, leak compose: control, 100 times: KB3_COMPOSE=control KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-a4 nospesh, leak compose: own-duplicate, 100 times: KB3_COMPOSE=own-duplicate KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-a4 nospesh, leak compose: own-missing-name, 100 times: KB3_COMPOSE=own-missing-name KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-a4 nospesh, leak compose: name-not-a-string, 100 times: KB3_COMPOSE=name-not-a-string KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+    Indirect: 6400 byte(s) in 100 object(s), in compose P6opaque.c:795
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:792
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:830
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:791
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:798
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:797
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:796
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:831
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:793
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:790
+kb3-a4 nospesh, leak compose: attribute-not-a-hash, 100 times: KB3_COMPOSE=attribute-not-a-hash KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+    Indirect: 6400 byte(s) in 100 object(s), in compose P6opaque.c:795
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:792
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:830
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:791
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:798
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:797
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:796
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:831
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:793
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:790
+kb3-a4 nospesh, leak compose: class-entry-short, 100 times: KB3_COMPOSE=class-entry-short KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+kb3-a4 nospesh, leak compose: later-entry-short, 100 times: KB3_COMPOSE=later-entry-short KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+kb3-a4 nospesh, leak throw: a new STable, damage none: KB3_AFTER=nothing use-unbox.nqp: exit 0
+    no leak reported
+kb3-a4 nospesh, leak throw: a new STable, damage auto-viv-ref: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 512 byte(s) in 1 object(s), in deserialize_stable_size P6opaque.c:1075
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-a4 nospesh, leak throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), in deserialize_stable_size P6opaque.c:1075
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 1008 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1244
+    Indirect: 252 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1245
+    Indirect: 128 byte(s) in 1 object(s), in allocate_unbox_slots P6opaque.c:725
+    Indirect: 96 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1236
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-a4 nospesh, leak throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 524280 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-a4 nospesh, leak throw: a repossessed STable, damage none: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 0
+    no leak reported
+kb3-a4 nospesh, leak throw: a repossessed STable, damage auto-viv-ref: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-a4 nospesh, leak throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 1008 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1244
+    Indirect: 252 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1245
+    Indirect: 128 byte(s) in 1 object(s), in allocate_unbox_slots P6opaque.c:725
+    Indirect: 96 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1236
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-az spesh, leak compose: control, 100 times: KB3_COMPOSE=control KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-az spesh, leak compose: own-duplicate, 100 times: KB3_COMPOSE=own-duplicate KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-az spesh, leak compose: own-missing-name, 100 times: KB3_COMPOSE=own-missing-name KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-az spesh, leak compose: name-not-a-string, 100 times: KB3_COMPOSE=name-not-a-string KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+    Indirect: 6400 byte(s) in 100 object(s), in compose P6opaque.c:795
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:792
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:830
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:791
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:798
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:797
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:796
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:831
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:793
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:790
+kb3-az spesh, leak compose: attribute-not-a-hash, 100 times: KB3_COMPOSE=attribute-not-a-hash KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+    Indirect: 6400 byte(s) in 100 object(s), in compose P6opaque.c:795
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:792
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:830
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:791
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:798
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:797
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:796
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:831
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:793
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:790
+kb3-az spesh, leak compose: class-entry-short, 100 times: KB3_COMPOSE=class-entry-short KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+kb3-az spesh, leak compose: later-entry-short, 100 times: KB3_COMPOSE=later-entry-short KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+kb3-az spesh, leak throw: a new STable, damage none: KB3_AFTER=nothing use-unbox.nqp: exit 0
+    no leak reported
+kb3-az spesh, leak throw: a new STable, damage auto-viv-ref: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 512 byte(s) in 1 object(s), in deserialize_stable_size P6opaque.c:1075
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-az spesh, leak throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), in deserialize_stable_size P6opaque.c:1075
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 1008 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1244
+    Indirect: 252 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1245
+    Indirect: 128 byte(s) in 1 object(s), in allocate_unbox_slots P6opaque.c:725
+    Indirect: 96 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1236
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-az spesh, leak throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 524280 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-az spesh, leak throw: a repossessed STable, damage none: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 0
+    no leak reported
+kb3-az spesh, leak throw: a repossessed STable, damage auto-viv-ref: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-az spesh, leak throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 1008 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1244
+    Indirect: 252 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1245
+    Indirect: 128 byte(s) in 1 object(s), in allocate_unbox_slots P6opaque.c:725
+    Indirect: 96 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1236
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-az nospesh, leak compose: control, 100 times: KB3_COMPOSE=control KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-az nospesh, leak compose: own-duplicate, 100 times: KB3_COMPOSE=own-duplicate KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-az nospesh, leak compose: own-missing-name, 100 times: KB3_COMPOSE=own-missing-name KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 0
+    no leak reported
+kb3-az nospesh, leak compose: name-not-a-string, 100 times: KB3_COMPOSE=name-not-a-string KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+    Indirect: 6400 byte(s) in 100 object(s), in compose P6opaque.c:795
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:792
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:830
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:791
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:798
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:797
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:796
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:831
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:793
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:790
+kb3-az nospesh, leak compose: attribute-not-a-hash, 100 times: KB3_COMPOSE=attribute-not-a-hash KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+    Indirect: 6400 byte(s) in 100 object(s), in compose P6opaque.c:795
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:792
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:830
+    Indirect: 1600 byte(s) in 100 object(s), in compose P6opaque.c:791
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:798
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:797
+    Indirect: 600 byte(s) in 100 object(s), in compose P6opaque.c:796
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:831
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:793
+    Indirect: 400 byte(s) in 100 object(s), in compose P6opaque.c:790
+kb3-az nospesh, leak compose: class-entry-short, 100 times: KB3_COMPOSE=class-entry-short KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+kb3-az nospesh, leak compose: later-entry-short, 100 times: KB3_COMPOSE=later-entry-short KB3_COMPOSE_ROUNDS=100 compose-throws.nqp: exit 66
+    Direct: 11200 byte(s) in 100 object(s), in compose P6opaque.c:759
+kb3-az nospesh, leak throw: a new STable, damage none: KB3_AFTER=nothing use-unbox.nqp: exit 0
+    no leak reported
+kb3-az nospesh, leak throw: a new STable, damage auto-viv-ref: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 512 byte(s) in 1 object(s), in deserialize_stable_size P6opaque.c:1075
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-az nospesh, leak throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), in deserialize_stable_size P6opaque.c:1075
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 1008 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1244
+    Indirect: 252 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1245
+    Indirect: 128 byte(s) in 1 object(s), in allocate_unbox_slots P6opaque.c:725
+    Indirect: 96 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1236
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-az nospesh, leak throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp: exit 66
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 524280 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-az nospesh, leak throw: a repossessed STable, damage none: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 0
+    no leak reported
+kb3-az nospesh, leak throw: a repossessed STable, damage auto-viv-ref: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185
+kb3-az nospesh, leak throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp: exit 66
+    Direct: 512 byte(s) in 1 object(s), elsewhere
+    Direct: 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1181
+    Indirect: 1008 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1244
+    Indirect: 252 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1245
+    Indirect: 128 byte(s) in 1 object(s), in allocate_unbox_slots P6opaque.c:725
+    Indirect: 96 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1236
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1199
+    Indirect: 24 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c:1185

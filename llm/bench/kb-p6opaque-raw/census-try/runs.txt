@@ -1,0 +1,10 @@
+nqp-start: exit 0: 1|
+rakudo-start: exit 0: 
+rakudo-mixin: exit 0: 1000|
+repro-units: exit 0: 
+repro-units: exit 0: 
+repro-units: exit 0: before: 41 + 1 = 42|loaded without an exception|41 + 41 = 82|
+repro-rebless: exit 0: KBShared in the object's type: a:obj; in the mixin type: a:obj|before: a=value of a|reblessed|
+repro-rebless: exit 0: KBShared in the object's type: a:obj,b:obj; in the mixin type: b:obj,a:obj|before: a=value of a|reblessed|
+repro-inited: exit 0: object attribute, never bound: 0|int attribute, never bound: 0|int attribute, bound to 7: 1|
+repro-container: exit 0: setcontspec accepted the names $!no_such_value and $!descriptor|decont: null|end|
