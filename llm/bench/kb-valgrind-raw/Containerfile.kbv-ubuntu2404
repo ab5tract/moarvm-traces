@@ -1,0 +1,26 @@
+# Ubuntu 24.04 for the valgrind runs of the MoarVM Zig port (record:
+# kb-valgrind.md). Tag: localhost/kbv-ubuntu2404.
+#
+#   podman build -t kbv-ubuntu2404 -f Containerfile.kbv-ubuntu2404 .
+#
+# The same base and packages as prt-raw/Containerfile.ubuntu2404 (upstream's
+# CI image for the Linux jobs), less clang, libffi-dev and ca-certificates,
+# plus python3:
+#   valgrind, libc6-dbg  the instrument, and the C library's debug symbols
+#                        that valgrind needs for its redirections (the host's
+#                        glibc has none, which is why this is a container)
+#   build-essential      the C library's headers and start files that zig
+#                        links against, make for nqp and Rakudo, patch
+#   libzstd-dev          the port links the system libzstd (-Dzstd, default on)
+#   perl                 Configure.pl of nqp and Rakudo, prove
+#   git                  nqp's and Rakudo's Configure.pl call it
+#   pkg-config           as in the earlier image
+#   python3              ob-repro/KB2-repossession/throw/damage-row.py
+# Zig is not in the image: the host's /usr/bin/zig (one static executable)
+# and /usr/lib/zig are mounted read-only by the kbv-*.sh scripts.
+FROM docker.io/library/ubuntu:24.04
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      build-essential perl git pkg-config \
+      libzstd-dev valgrind libc6-dbg python3 \
+ && rm -rf /var/lib/apt/lists/*

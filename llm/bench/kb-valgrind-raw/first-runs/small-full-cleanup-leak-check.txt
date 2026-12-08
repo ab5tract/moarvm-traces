@@ -1,0 +1,17 @@
+==2== Memcheck, a memory error detector
+==2== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2== Command: nqp-m --full-cleanup small.nqp
+==2== 
+total 3998000, bumped 2001, squares 2000, last 3996001
+a,b,c
+==2== 
+==2== HEAP SUMMARY:
+==2==     in use at exit: 0 bytes in 0 blocks
+==2==   total heap usage: 213,004 allocs, 213,004 frees, 72,571,683 bytes allocated
+==2== 
+==2== All heap blocks were freed -- no leaks are possible
+==2== 
+==2== For lists of detected and suppressed errors, rerun with: -s
+==2== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 1 from 1)
+KBV_WORK_DIR=${kbv_root}/work/probe KBV_VALGRIND_EXTRA="--leak-check=full"     0.05s user 0.07s system 3% cpu 3.005 total

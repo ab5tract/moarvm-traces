@@ -1,0 +1,69 @@
+==2== Memcheck, a memory error detector
+==2== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==2== Command: nqp-m <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/repro/traces/llm/bench/ob-fixes-raw/adhoc-t6-ob3/probes/typeobj-bindpos-jit.nqp write
+==2== 
+write: died 3 returned 199997 msg [bindpos_i requires a concrete object (got a  type object instead)] last []
+==2== Thread 2 spesh optimizer:
+==2== realloc() with size 0
+==2==    at 0x484DB80: realloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2==    by 0x515425E: MVM_realloc (alloc.h:31)
+==2==    by 0x515425E: merge_graph (inline.c:1007)
+==2==    by 0x515425E: MVM_spesh_inline (inline.c:1489)
+==2==    by 0x514B38D: optimize_runbytecode (optimize.c:1646)
+==2==    by 0x514B38D: optimize_bb_switch (optimize.c:2339)
+==2==    by 0x5144947: optimize_bb (optimize.c:0)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144322: MVM_spesh_optimize (optimize.c:2846)
+==2==    by 0x516331C: MVM_spesh_candidate_add (MVMSpeshCandidate.c:249)
+==2==    by 0x5157EC3: worker (worker.c:243)
+==2==    by 0x5092473: thread_initial_invoke (threads.c:68)
+==2==    by 0x506C066: MVM_interp_run (interp.c:185)
+==2==    by 0x50923AA: start_thread (threads.c:101)
+==2==    by 0x53A7B63: start_thread (pthread_create.c:447)
+==2==    by 0x5434C83: clone (clone.S:100)
+==2==  Address 0x9c02e90 is 0 bytes after a block of size 0 alloc'd
+==2==    at 0x484DB80: realloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2==    by 0x515425E: MVM_realloc (alloc.h:31)
+==2==    by 0x515425E: merge_graph (inline.c:1007)
+==2==    by 0x515425E: MVM_spesh_inline (inline.c:1489)
+==2==    by 0x514B38D: optimize_runbytecode (optimize.c:1646)
+==2==    by 0x514B38D: optimize_bb_switch (optimize.c:2339)
+==2==    by 0x5144947: optimize_bb (optimize.c:0)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144322: MVM_spesh_optimize (optimize.c:2846)
+==2==    by 0x516331C: MVM_spesh_candidate_add (MVMSpeshCandidate.c:249)
+==2==    by 0x5157EC3: worker (worker.c:243)
+==2==    by 0x5092473: thread_initial_invoke (threads.c:68)
+==2==    by 0x506C066: MVM_interp_run (interp.c:185)
+==2==    by 0x50923AA: start_thread (threads.c:101)
+==2==    by 0x53A7B63: start_thread (pthread_create.c:447)
+==2==    by 0x5434C83: clone (clone.S:100)
+==2== 
+==2== 
+==2== HEAP SUMMARY:
+==2==     in use at exit: 27,136,458 bytes in 101,417 blocks
+==2==   total heap usage: 208,469 allocs, 107,052 frees, 61,838,374 bytes allocated
+==2== 
+==2== LEAK SUMMARY:
+==2==    definitely lost: 0 bytes in 0 blocks
+==2==    indirectly lost: 0 bytes in 0 blocks
+==2==      possibly lost: 486,384 bytes in 183 blocks
+==2==    still reachable: 26,650,074 bytes in 101,234 blocks
+==2==         suppressed: 0 bytes in 0 blocks
+==2== Rerun with --leak-check=full to see details of leaked memory
+==2== 
+==2== For lists of detected and suppressed errors, rerun with: -s
+==2== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+./kbv-run.sh $prefix_name nqp-m  write  0.04s user 0.06s system 3% cpu 3.205 total

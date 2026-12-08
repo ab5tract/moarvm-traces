@@ -1,0 +1,125 @@
+==2== Thread 2 spesh optimizer:
+==2== realloc() with size 0
+==2==    at 0x484DB80: realloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2==    by 0x515425E: MVM_realloc (alloc.h:31)
+==2==    by 0x515425E: merge_graph (inline.c:1007)
+==2==    by 0x515425E: MVM_spesh_inline (inline.c:1489)
+==2==    by 0x514B38D: optimize_runbytecode (optimize.c:1646)
+==2==    by 0x514B38D: optimize_bb_switch (optimize.c:2339)
+==2==    by 0x5144947: optimize_bb (optimize.c:0)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144322: MVM_spesh_optimize (optimize.c:2846)
+==2==    by 0x516331C: MVM_spesh_candidate_add (MVMSpeshCandidate.c:249)
+==2==    by 0x5157EC3: worker (worker.c:243)
+==2==    by 0x5092473: thread_initial_invoke (threads.c:68)
+==2==    by 0x506C066: MVM_interp_run (interp.c:185)
+==2==    by 0x50923AA: start_thread (threads.c:101)
+==2==    by 0x53A7B63: start_thread (pthread_create.c:447)
+==2==    by 0x5434C83: clone (clone.S:100)
+==2==  Address 0x8f92ff0 is 0 bytes after a block of size 0 alloc'd
+==2==    at 0x484DB80: realloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2==    by 0x515425E: MVM_realloc (alloc.h:31)
+==2==    by 0x515425E: merge_graph (inline.c:1007)
+==2==    by 0x515425E: MVM_spesh_inline (inline.c:1489)
+==2==    by 0x514B38D: optimize_runbytecode (optimize.c:1646)
+==2==    by 0x514B38D: optimize_bb_switch (optimize.c:2339)
+==2==    by 0x5144947: optimize_bb (optimize.c:0)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144322: MVM_spesh_optimize (optimize.c:2846)
+==2==    by 0x516331C: MVM_spesh_candidate_add (MVMSpeshCandidate.c:249)
+==2==    by 0x5157EC3: worker (worker.c:243)
+==2==    by 0x5092473: thread_initial_invoke (threads.c:68)
+==2==    by 0x506C066: MVM_interp_run (interp.c:185)
+==2==    by 0x50923AA: start_thread (threads.c:101)
+==2==    by 0x53A7B63: start_thread (pthread_create.c:447)
+==2==    by 0x5434C83: clone (clone.S:100)
+==2== 
+{
+   <insert_a_suppression_name_here>
+   Memcheck:ReallocZero
+   fun:realloc
+   fun:MVM_realloc
+   fun:merge_graph
+   fun:MVM_spesh_inline
+   fun:optimize_runbytecode
+   fun:optimize_bb_switch
+   fun:optimize_bb
+   fun:optimize_bb
+   fun:optimize_bb
+   fun:optimize_bb
+   fun:optimize_bb
+   fun:optimize_bb
+   fun:MVM_spesh_optimize
+   fun:MVM_spesh_candidate_add
+   fun:worker
+   fun:thread_initial_invoke
+   fun:MVM_interp_run
+   fun:start_thread
+   fun:start_thread
+   fun:clone
+}
+==2== realloc() with size 0
+==2==    at 0x484DB80: realloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2==    by 0x515425E: MVM_realloc (alloc.h:31)
+==2==    by 0x515425E: merge_graph (inline.c:1007)
+==2==    by 0x515425E: MVM_spesh_inline (inline.c:1489)
+==2==    by 0x514B85A: optimize_runbytecode (optimize.c:1580)
+==2==    by 0x514B85A: optimize_bb_switch (optimize.c:2339)
+==2==    by 0x5144947: optimize_bb (optimize.c:0)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144322: MVM_spesh_optimize (optimize.c:2846)
+==2==    by 0x516331C: MVM_spesh_candidate_add (MVMSpeshCandidate.c:249)
+==2==    by 0x5157EC3: worker (worker.c:243)
+==2==    by 0x5092473: thread_initial_invoke (threads.c:68)
+==2==    by 0x506C066: MVM_interp_run (interp.c:185)
+==2==    by 0x50923AA: start_thread (threads.c:101)
+==2==    by 0x53A7B63: start_thread (pthread_create.c:447)
+==2==    by 0x5434C83: clone (clone.S:100)
+==2==  Address 0x75e7610 is 0 bytes after a block of size 0 alloc'd
+==2==    at 0x484DB80: realloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2==    by 0x515425E: MVM_realloc (alloc.h:31)
+==2==    by 0x515425E: merge_graph (inline.c:1007)
+==2==    by 0x515425E: MVM_spesh_inline (inline.c:1489)
+==2==    by 0x514B85A: optimize_runbytecode (optimize.c:1580)
+==2==    by 0x514B85A: optimize_bb_switch (optimize.c:2339)
+==2==    by 0x5144947: optimize_bb (optimize.c:0)
+==2==    by 0x5144975: optimize_bb (optimize.c:2410)
+==2==    by 0x5144322: MVM_spesh_optimize (optimize.c:2846)
+==2==    by 0x516331C: MVM_spesh_candidate_add (MVMSpeshCandidate.c:249)
+==2==    by 0x5157EC3: worker (worker.c:243)
+==2==    by 0x5092473: thread_initial_invoke (threads.c:68)
+==2==    by 0x506C066: MVM_interp_run (interp.c:185)
+==2==    by 0x50923AA: start_thread (threads.c:101)
+==2==    by 0x53A7B63: start_thread (pthread_create.c:447)
+==2==    by 0x5434C83: clone (clone.S:100)
+==2== 
+{
+   <insert_a_suppression_name_here>
+   Memcheck:ReallocZero
+   fun:realloc
+   fun:MVM_realloc
+   fun:merge_graph
+   fun:MVM_spesh_inline
+   fun:optimize_runbytecode
+   fun:optimize_bb_switch
+   fun:optimize_bb
+   fun:optimize_bb
+   fun:MVM_spesh_optimize
+   fun:MVM_spesh_candidate_add
+   fun:worker
+   fun:thread_initial_invoke
+   fun:MVM_interp_run
+   fun:start_thread
+   fun:start_thread
+   fun:clone
+}
+total 3998000, bumped 2001, squares 2000, last 3996001
+a,b,c

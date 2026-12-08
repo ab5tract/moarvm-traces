@@ -1,0 +1,13 @@
+#!/bin/sh
+# systemd-run, for ob-repro/KB2-repossession/run.sh inside the container
+# (kbv-kb2.sh): there is no systemd there and the container has its own
+# memory limit. The options run.sh gives (--user --scope -q -p MemoryMax=4G)
+# are dropped and the command is started.
+while [ $# -gt 0 ]; do
+    case $1 in
+        --user|--scope|-q) shift ;;
+        -p) shift 2 ;;
+        *) break ;;
+    esac
+done
+exec "$@"

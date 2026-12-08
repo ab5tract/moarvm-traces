@@ -1,0 +1,289 @@
+case	build	setting	ordinary exit	AddressSanitizer	valgrind	who reports
+width: process int 8 num 32, repossession int 8 num 32	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 num 32, repossession int 8 num 32	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 num 32, repossession int 8 num 32	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 num 32, repossession int 8 num 32	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 num 32, repossession int 16 num 64	c4	spesh	139	exit 66: SEGV (READ) in `MVM_spesh_log_type spesh/log.c:154`	exit 139: Invalid read of size 8 in `MVM_spesh_log_type log.c:154`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 16 num 64	c4	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 16 num 64	zz	spesh	139	exit 66: SEGV (READ) in `MVM_spesh_log_type spesh/log.c:154`	exit 139: Invalid read of size 8 in `MVM_spesh_log_type log.c:154`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 16 num 64	zz	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 32 num 64	c4	spesh	139	exit 66: SEGV (READ) in `MVM_spesh_log_type spesh/log.c:154`	exit 139: Invalid read of size 8 in `MVM_spesh_log_type log.c:154`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 32 num 64	c4	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 32 num 64	zz	spesh	139	exit 66: SEGV (READ) in `MVM_spesh_log_type spesh/log.c:154`	exit 139: Invalid read of size 8 in `MVM_spesh_log_type log.c:154`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 32 num 64	zz	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 64 num 64	c4	spesh	139	exit 66: SEGV (READ) in `MVM_spesh_log_type spesh/log.c:154`	exit 139: Invalid read of size 8 in `MVM_spesh_log_type log.c:154`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 64 num 64	c4	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 8 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 64 num 64	zz	spesh	139	exit 66: SEGV (READ) in `MVM_spesh_log_type spesh/log.c:154`	exit 139: Invalid read of size 8 in `MVM_spesh_log_type log.c:154`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 64 num 64	zz	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 8 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 64 num 64, repossession int 8 num 32	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 64 num 64, repossession int 8 num 32	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 64 num 64, repossession int 8 num 32	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 64 num 64, repossession int 8 num 32	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 num 32, repossession int 16 num 32	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 num 32, repossession int 16 num 32	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 num 32, repossession int 16 num 32	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 num 32, repossession int 16 num 32	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 num 32, repossession int 8 num 64	c4	spesh	139	exit 66: SEGV (READ) in `MVM_spesh_log_type spesh/log.c:154`	exit 139: Invalid read of size 8 in `MVM_spesh_log_type log.c:154`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 8 num 64	c4	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 8 num 64	zz	spesh	139	exit 66: SEGV (READ) in `MVM_spesh_log_type spesh/log.c:154`	exit 139: Invalid read of size 8 in `MVM_spesh_log_type log.c:154`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 num 32, repossession int 8 num 64	zz	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+width: process int 8 signed, repossession int 8 unsigned 0	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 signed, repossession int 8 unsigned 0	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 signed, repossession int 8 unsigned 0	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 signed, repossession int 8 unsigned 0	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 signed, repossession int 8 unsigned 1	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 signed, repossession int 8 unsigned 1	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 signed, repossession int 8 unsigned 1	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+width: process int 8 signed, repossession int 8 unsigned 1	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int8, repossession int8	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int8, repossession int8	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int8, repossession int8	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int8, repossession int8	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int64, repossession int8	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int64, repossession int8	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int64, repossession int8	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int64, repossession int8	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process obj, repossession int8	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+kind: process obj, repossession int8	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process obj, repossession int8	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+kind: process obj, repossession int8	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process str, repossession int8	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+kind: process str, repossession int8	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process str, repossession int8	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+kind: process str, repossession int8	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int8, repossession int64	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int8, repossession int64	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int8, repossession int64	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int8, repossession int64	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+kind: process int8, repossession obj	c4	spesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+kind: process int8, repossession obj	c4	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+kind: process int8, repossession obj	zz	spesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+kind: process int8, repossession obj	zz	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+kind: process num, repossession obj	c4	spesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+kind: process num, repossession obj	c4	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+kind: process num, repossession obj	zz	spesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+kind: process num, repossession obj	zz	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+layout: process 2 attributes, repossession 2	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+layout: process 2 attributes, repossession 2	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+layout: process 2 attributes, repossession 2	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+layout: process 2 attributes, repossession 2	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+layout: process 4 attributes, repossession 1	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+layout: process 4 attributes, repossession 1	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+layout: process 4 attributes, repossession 1	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+layout: process 4 attributes, repossession 1	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+layout: process 1 attributes, repossession 4	c4	spesh	139	exit 66: SEGV (READ) in `MVM_spesh_log_type spesh/log.c:154`	exit 139: Invalid read of size 8 in `MVM_spesh_log_type log.c:154`, address not stack'd, malloc'd or (recently) free'd	both
+layout: process 1 attributes, repossession 4	c4	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+layout: process 1 attributes, repossession 4	zz	spesh	139	exit 66: SEGV (READ) in `MVM_spesh_log_type spesh/log.c:154`	exit 139: Invalid read of size 8 in `MVM_spesh_log_type log.c:154`, address not stack'd, malloc'd or (recently) free'd	both
+layout: process 1 attributes, repossession 4	zz	nospesh	139	exit 66: SEGV (READ) in `MVM_interp_run core/interp.c:2873`	exit 139: Invalid read of size 1 in `MVM_interp_run interp.c:2873`, address not stack'd, malloc'd or (recently) free'd	both
+layout: process attributes slot0 slot1, repossession other0 other1	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+layout: process attributes slot0 slot1, repossession other0 other1	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+layout: process attributes slot0 slot1, repossession other0 other1	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+layout: process attributes slot0 slot1, repossession other0 other1	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+layout: process two int64 attributes, repossession two int64	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+layout: process two int64 attributes, repossession two int64	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+layout: process two int64 attributes, repossession two int64	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+layout: process two int64 attributes, repossession two int64	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+layout: process two int64 attributes, repossession two num64	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+layout: process two int64 attributes, repossession two num64	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+layout: process two int64 attributes, repossession two num64	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+layout: process two int64 attributes, repossession two num64	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int32,b:int32, repossession a:int32,b:int32	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int32,b:int32, repossession a:int32,b:int32	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int32,b:int32, repossession a:int32,b:int32	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int32,b:int32, repossession a:int32,b:int32	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	c4	spesh	0	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 8-byte region in `MVMP6int_get_int 6model/reprs/P6int.c:100`	exit 99: Invalid read of size 8 in `MVMP6int_get_int P6int.c:100`, address 0 bytes after a block of size 8 alloc'd by `initialize.3080 CStruct.c:426`	both
+struct: CStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	c4	nospesh	0	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 8-byte region in `MVMP6int_get_int 6model/reprs/P6int.c:100`	exit 99: Invalid read of size 8 in `MVMP6int_get_int P6int.c:100`, address 0 bytes after a block of size 8 alloc'd by `initialize.3080 CStruct.c:426`	both
+struct: CStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	zz	spesh	0	exit 0, no report	exit 99: Invalid read of size 8 in `loadArm 6model/reprs/p6/int.zig:189 / byWidth 6model/reprs/p6/shared.zig:347 / MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address 0 bytes after a block of size 8 alloc'd by `initialize.2957 CStruct.c:426`	valgrind only
+struct: CStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	zz	nospesh	0	exit 0, no report	exit 99: Invalid read of size 8 in `loadArm 6model/reprs/p6/int.zig:189 / byWidth 6model/reprs/p6/shared.zig:347 / MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address 0 bytes after a block of size 8 alloc'd by `initialize.2957 CStruct.c:426`	valgrind only
+struct: CStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CPPStruct, process a:int32,b:int32, repossession a:int32,b:int32	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CPPStruct, process a:int32,b:int32, repossession a:int32,b:int32	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CPPStruct, process a:int32,b:int32, repossession a:int32,b:int32	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CPPStruct, process a:int32,b:int32, repossession a:int32,b:int32	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CPPStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	c4	spesh	0	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 8-byte region in `MVMP6int_get_int 6model/reprs/P6int.c:100`	exit 99: Invalid read of size 8 in `MVMP6int_get_int P6int.c:100`, address 0 bytes after a block of size 8 alloc'd by `initialize.3349 CPPStruct.c:417`	both
+struct: CPPStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	c4	nospesh	0	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 8-byte region in `MVMP6int_get_int 6model/reprs/P6int.c:100`	exit 99: Invalid read of size 8 in `MVMP6int_get_int P6int.c:100`, address 0 bytes after a block of size 8 alloc'd by `initialize.3349 CPPStruct.c:417`	both
+struct: CPPStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	zz	spesh	0	exit 0, no report	exit 99: Invalid read of size 8 in `loadArm 6model/reprs/p6/int.zig:189 / byWidth 6model/reprs/p6/shared.zig:347 / MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address 0 bytes after a block of size 8 alloc'd by `initialize.3226 CPPStruct.c:417`	valgrind only
+struct: CPPStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	zz	nospesh	0	exit 0, no report	exit 99: Invalid read of size 8 in `loadArm 6model/reprs/p6/int.zig:189 / byWidth 6model/reprs/p6/shared.zig:347 / MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address 0 bytes after a block of size 8 alloc'd by `initialize.3226 CPPStruct.c:417`	valgrind only
+struct: CPPStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CPPStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CPPStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CPPStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CUnion, process a:int32,b:int32, repossession a:int32,b:int32	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CUnion, process a:int32,b:int32, repossession a:int32,b:int32	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CUnion, process a:int32,b:int32, repossession a:int32,b:int32	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CUnion, process a:int32,b:int32, repossession a:int32,b:int32	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CUnion, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	c4	spesh	0	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 4-byte region in `MVMP6int_get_int 6model/reprs/P6int.c:100`	exit 99: Invalid read of size 8 in `MVMP6int_get_int P6int.c:100`, address 0 bytes inside a block of size 4 alloc'd by `initialize.3156 CUnion.c:363`	both
+struct: CUnion, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	c4	nospesh	0	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 4-byte region in `MVMP6int_get_int 6model/reprs/P6int.c:100`	exit 99: Invalid read of size 8 in `MVMP6int_get_int P6int.c:100`, address 0 bytes inside a block of size 4 alloc'd by `initialize.3156 CUnion.c:363`	both
+struct: CUnion, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	zz	spesh	0	exit 0, no report	exit 99: Invalid read of size 8 in `loadArm 6model/reprs/p6/int.zig:189 / byWidth 6model/reprs/p6/shared.zig:347 / MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address 0 bytes inside a block of size 4 alloc'd by `initialize.3033 CUnion.c:363`	valgrind only
+struct: CUnion, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	zz	nospesh	0	exit 0, no report	exit 99: Invalid read of size 8 in `loadArm 6model/reprs/p6/int.zig:189 / byWidth 6model/reprs/p6/shared.zig:347 / MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address 0 bytes inside a block of size 4 alloc'd by `initialize.3033 CUnion.c:363`	valgrind only
+struct: CUnion, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CUnion, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CUnion, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CUnion, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int64,b:int64, repossession a:num64,b:num64	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int64,b:int64, repossession a:num64,b:num64	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int64,b:int64, repossession a:num64,b:num64	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+struct: CStruct, process a:int64,b:int64, repossession a:num64,b:num64	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int8, repossession int8	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int8, repossession int8	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int8, repossession int8	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int8, repossession int8	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int8, repossession int64	c4	spesh	134	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 4-byte region in `MVMP6int_get_int 6model/reprs/P6int.c:100`	exit 99: Invalid read of size 8 in `MVMP6int_get_int P6int.c:100`, address 0 bytes inside a block of size 4 alloc'd by `initialize.3037 CArray.c:114`	both
+carray: process int8, repossession int64	c4	nospesh	134	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 4-byte region in `MVMP6int_get_int 6model/reprs/P6int.c:100`	exit 99: Invalid read of size 8 in `MVMP6int_get_int P6int.c:100`, address 0 bytes inside a block of size 4 alloc'd by `initialize.3037 CArray.c:114`	both
+carray: process int8, repossession int64	zz	spesh	134	exit 0, no report	exit 99: Invalid read of size 8 in `loadArm 6model/reprs/p6/int.zig:189 / byWidth 6model/reprs/p6/shared.zig:347 / MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address 0 bytes inside a block of size 4 alloc'd by `initialize.2915 CArray.c:114`	valgrind only
+carray: process int8, repossession int64	zz	nospesh	134	exit 0, no report	exit 99: Invalid read of size 8 in `loadArm 6model/reprs/p6/int.zig:189 / byWidth 6model/reprs/p6/shared.zig:347 / MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address 0 bytes inside a block of size 4 alloc'd by `initialize.2915 CArray.c:114`	valgrind only
+carray: process int64, repossession int8	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int64, repossession int8	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int64, repossession int8	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int64, repossession int8	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int64, repossession num64	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int64, repossession num64	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int64, repossession num64	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+carray: process int64, repossession num64	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int8, repossession 2 of int8	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int8, repossession 2 of int8	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int8, repossession 2 of int8	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int8, repossession 2 of int8	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 1 dimensions of int8, repossession 2 of int8	c4	spesh	0	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 8-byte region in `flat_elements 6model/reprs/MultiDimArray.c:11`	exit 99: Invalid read of size 8 in `flat_elements MultiDimArray.c:11 / gc_mark.3587 MultiDimArray.c:263`, address 0 bytes after a block of size 8 alloc'd by `MVM_calloc alloc.h:18 / allocate.3562 MultiDimArray.c:62`	both
+multidim: process 1 dimensions of int8, repossession 2 of int8	c4	nospesh	0	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 8-byte region in `flat_elements 6model/reprs/MultiDimArray.c:11`	exit 99: Invalid read of size 8 in `flat_elements MultiDimArray.c:11 / gc_mark.3587 MultiDimArray.c:263`, address 0 bytes after a block of size 8 alloc'd by `MVM_calloc alloc.h:18 / allocate.3562 MultiDimArray.c:62`	both
+multidim: process 1 dimensions of int8, repossession 2 of int8	zz	spesh	0	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 8-byte region in `flat_elements 6model/reprs/MultiDimArray.c:11`	exit 99: Invalid read of size 8 in `flat_elements MultiDimArray.c:11 / gc_mark.3457 MultiDimArray.c:263`, address 0 bytes after a block of size 8 alloc'd by `MVM_calloc alloc.h:18 / allocate.3439 MultiDimArray.c:62`	both
+multidim: process 1 dimensions of int8, repossession 2 of int8	zz	nospesh	0	exit 66: heap-buffer-overflow, READ of size 8, 0 bytes after 8-byte region in `flat_elements 6model/reprs/MultiDimArray.c:11`	exit 99: Invalid read of size 8 in `flat_elements MultiDimArray.c:11 / gc_mark.3457 MultiDimArray.c:263`, address 0 bytes after a block of size 8 alloc'd by `MVM_calloc alloc.h:18 / allocate.3439 MultiDimArray.c:62`	both
+multidim: process 2 dimensions of int8, repossession 1 of int8	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int8, repossession 1 of int8	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int8, repossession 1 of int8	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int8, repossession 1 of int8	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int8, repossession 2 of int64	c4	spesh	0	exit 66: heap-buffer-overflow, READ of size 8, 8 bytes before 16-byte region in `at_pos_multidim.7991 6model/reprs/MultiDimArray.c:516`	exit 99: Invalid read of size 8 in `at_pos_multidim.3573 MultiDimArray.c:0`, address 24 bytes before a block of size 16 free'd by `MVM_realloc alloc.h:31 / MVM_repr_populate_indices_array reprconv.c:55`	both
+multidim: process 2 dimensions of int8, repossession 2 of int64	c4	nospesh	0	exit 66: heap-buffer-overflow, READ of size 8, 8 bytes before 16-byte region in `at_pos_multidim.7991 6model/reprs/MultiDimArray.c:516`	exit 99: Invalid read of size 8 in `at_pos_multidim.3573 MultiDimArray.c:0`, address 24 bytes before a block of size 16 free'd by `MVM_realloc alloc.h:31 / MVM_repr_populate_indices_array reprconv.c:55`	both
+multidim: process 2 dimensions of int8, repossession 2 of int64	zz	spesh	0	exit 66: heap-buffer-overflow, READ of size 8, 8 bytes before 16-byte region in `at_pos_multidim 6model/reprs/MultiDimArray.c:516`	exit 99: Invalid read of size 8 in `at_pos_multidim MultiDimArray.c:0`, address 24 bytes before a block of size 16 free'd by `MVM_realloc alloc.h:31 / MVM_repr_populate_indices_array reprconv.c:55`	both
+multidim: process 2 dimensions of int8, repossession 2 of int64	zz	nospesh	0	exit 66: heap-buffer-overflow, READ of size 8, 8 bytes before 16-byte region in `at_pos_multidim 6model/reprs/MultiDimArray.c:516`	exit 99: Invalid read of size 8 in `at_pos_multidim MultiDimArray.c:0`, address 24 bytes before a block of size 16 free'd by `MVM_realloc alloc.h:31 / MVM_repr_populate_indices_array reprconv.c:55`	both
+multidim: process 2 dimensions of int64, repossession 2 of int8	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int64, repossession 2 of int8	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int64, repossession 2 of int8	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int64, repossession 2 of int8	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+multidim: process 2 dimensions of int8, repossession none of int8	c4	spesh	0	exit 66: heap-use-after-free, READ of size 8, 0 bytes inside of 32-byte region in `dimensions.7993 6model/reprs/MultiDimArray.c:682`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 8 in `dimensions.3575 MultiDimArray.c:682`, address 0 bytes inside a block of size 32 free'd by `deserialize_stable serialization.c:2537`	both
+multidim: process 2 dimensions of int8, repossession none of int8	c4	nospesh	0	exit 66: heap-use-after-free, READ of size 8, 0 bytes inside of 32-byte region in `dimensions.7993 6model/reprs/MultiDimArray.c:682`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 8 in `dimensions.3575 MultiDimArray.c:682`, address 0 bytes inside a block of size 32 free'd by `deserialize_stable serialization.c:2537`	both
+multidim: process 2 dimensions of int8, repossession none of int8	zz	spesh	0	exit 66: heap-use-after-free, READ of size 8, 0 bytes inside of 32-byte region in `dimensions 6model/reprs/MultiDimArray.c:682`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 8 in `dimensions MultiDimArray.c:682`, address 0 bytes inside a block of size 32 free'd by `deserialize_stable serialization.c:2537`	both
+multidim: process 2 dimensions of int8, repossession none of int8	zz	nospesh	0	exit 66: heap-use-after-free, READ of size 8, 0 bytes inside of 32-byte region in `dimensions 6model/reprs/MultiDimArray.c:682`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 8 in `dimensions MultiDimArray.c:682`, address 0 bytes inside a block of size 32 free'd by `deserialize_stable serialization.c:2537`	both
+nativeref: process int lexical, repossession int lexical	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession int lexical	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession int lexical	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession int lexical	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession num lexical	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession num lexical	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession num lexical	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession num lexical	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession int attribute	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession int attribute	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession int attribute	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession int attribute	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession uint lexical	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession uint lexical	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession uint lexical	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+nativeref: process int lexical, repossession uint lexical	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6int	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6int	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6int	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6int	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6opaque, repossession P6int	c4	spesh	139	exit 66: heap-use-after-free, READ of size 8, 64 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:280`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 8 in `get_attribute P6opaque.c:280`, address 64 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+repr: process P6opaque, repossession P6int	c4	nospesh	139	exit 66: heap-use-after-free, READ of size 8, 64 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:280`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 8 in `get_attribute P6opaque.c:280`, address 64 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+repr: process P6opaque, repossession P6int	zz	spesh	139	exit 66: heap-use-after-free, READ of size 8, 64 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:280`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 8 in `get_attribute P6opaque.c:280`, address 64 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+repr: process P6opaque, repossession P6int	zz	nospesh	139	exit 66: heap-use-after-free, READ of size 8, 64 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:280`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 8 in `get_attribute P6opaque.c:280`, address 64 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+repr: process P6int, repossession P6opaque	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6opaque	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6opaque	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6opaque	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6num	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6num	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6num	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6int, repossession P6num	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+repr: process P6num, repossession P6int	c4	spesh	139	exit 66: SEGV (READ) in `get_num.6088 6model/reprs/P6num.c:67`	exit 139: Invalid read of size 2 in `get_num.2703 P6num.c:67`, address not stack'd, malloc'd or (recently) free'd	both
+repr: process P6num, repossession P6int	c4	nospesh	139	exit 66: SEGV (READ) in `get_num.6088 6model/reprs/P6num.c:67`	exit 139: Invalid read of size 2 in `get_num.2703 P6num.c:67`, address not stack'd, malloc'd or (recently) free'd	both
+repr: process P6num, repossession P6int	zz	spesh	139	exit 66: SEGV (READ) in `6model.reprs.p6.shared.byWidth zig/6model/reprs/p6/shared.zig:347`	exit 139: Invalid read of size 2 in `byWidth 6model/reprs/p6/shared.zig:347 / getNum 6model/reprs/p6/num.zig:179`, address not stack'd, malloc'd or (recently) free'd	both
+repr: process P6num, repossession P6int	zz	nospesh	139	exit 66: SEGV (READ) in `6model.reprs.p6.shared.byWidth zig/6model/reprs/p6/shared.zig:347`	exit 139: Invalid read of size 2 in `byWidth 6model/reprs/p6/shared.zig:347 / getNum 6model/reprs/p6/num.zig:179`, address not stack'd, malloc'd or (recently) free'd	both
+repr: process P6int, a slot outside the table	c4	spesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int 6model/reprs/P6int.c:99`	exit 139: Invalid read of size 2 in `MVMP6int_get_int P6int.c:99`, address not stack'd, malloc'd or (recently) free'd	both
+repr: process P6int, a slot outside the table	c4	nospesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int 6model/reprs/P6int.c:99`	exit 139: Invalid read of size 2 in `MVMP6int_get_int P6int.c:99`, address not stack'd, malloc'd or (recently) free'd	both
+repr: process P6int, a slot outside the table	zz	spesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int zig/6model/reprs/p6/int.zig:246`	exit 139: Invalid read of size 2 in `MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address not stack'd, malloc'd or (recently) free'd	both
+repr: process P6int, a slot outside the table	zz	nospesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int zig/6model/reprs/p6/int.zig:246`	exit 139: Invalid read of size 2 in `MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address not stack'd, malloc'd or (recently) free'd	both
+window: an object of the class is read in the window	c4	spesh	139	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `deserialize.5786 6model/reprs/P6opaque.c:1349`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `deserialize.2510 P6opaque.c:1349`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+window: an object of the class is read in the window	c4	nospesh	139	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `deserialize.5786 6model/reprs/P6opaque.c:1349`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `deserialize.2510 P6opaque.c:1349`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+window: an object of the class is read in the window	zz	spesh	139	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `deserialize.5504 6model/reprs/P6opaque.c:1349`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `deserialize.2447 P6opaque.c:1349`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+window: an object of the class is read in the window	zz	nospesh	139	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `deserialize.5504 6model/reprs/P6opaque.c:1349`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `deserialize.2447 P6opaque.c:1349`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+window: control, the object is read before	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+window: control, the object is read before	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+window: control, the object is read before	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+window: control, the object is read before	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+window: a class stubbed in the window of a narrow type, then a mixin	c4	spesh	0	exit 66: heap-buffer-overflow, WRITE of size 48, 0 bytes after 32-byte region in `allocate_replaced_body 6model/reprs/P6opaque.c:1334`	exit 99: Invalid write of size 8 in `copyFixedLength memcpy.zig:162 / copyRange4 memcpy.zig:186 / copy16ToSmallLimit memcpy.zig:85 / copySmallLength memcpy.zig:53 / memcpy memcpy.zig:34`, address 0 bytes after a block of size 32 alloc'd by `MVM_calloc alloc.h:18 / allocate_replaced_body P6opaque.c:1330 / change_type P6opaque.c:1437`	both
+window: a class stubbed in the window of a narrow type, then a mixin	c4	nospesh	0	exit 66: heap-buffer-overflow, WRITE of size 48, 0 bytes after 32-byte region in `allocate_replaced_body 6model/reprs/P6opaque.c:1334`	exit 99: Invalid write of size 8 in `copyFixedLength memcpy.zig:162 / copyRange4 memcpy.zig:186 / copy16ToSmallLimit memcpy.zig:85 / copySmallLength memcpy.zig:53 / memcpy memcpy.zig:34`, address 0 bytes after a block of size 32 alloc'd by `MVM_calloc alloc.h:18 / allocate_replaced_body P6opaque.c:1330 / change_type P6opaque.c:1437`	both
+window: a class stubbed in the window of a narrow type, then a mixin	zz	spesh	0	exit 66: heap-buffer-overflow, WRITE of size 48, 0 bytes after 32-byte region in `allocate_replaced_body 6model/reprs/P6opaque.c:1334`	exit 99: Invalid write of size 8 in `copyFixedLength memcpy.zig:162 / copyRange4 memcpy.zig:186 / copy16ToSmallLimit memcpy.zig:85 / copySmallLength memcpy.zig:53 / memcpy memcpy.zig:34`, address 0 bytes after a block of size 32 alloc'd by `MVM_calloc alloc.h:18 / allocate_replaced_body P6opaque.c:1330 / change_type P6opaque.c:1437`	both
+window: a class stubbed in the window of a narrow type, then a mixin	zz	nospesh	0	exit 66: heap-buffer-overflow, WRITE of size 48, 0 bytes after 32-byte region in `allocate_replaced_body 6model/reprs/P6opaque.c:1334`	exit 99: Invalid write of size 8 in `copyFixedLength memcpy.zig:162 / copyRange4 memcpy.zig:186 / copy16ToSmallLimit memcpy.zig:85 / copySmallLength memcpy.zig:53 / memcpy memcpy.zig:34`, address 0 bytes after a block of size 32 alloc'd by `MVM_calloc alloc.h:18 / allocate_replaced_body P6opaque.c:1330 / change_type P6opaque.c:1437`	both
+window: a class stubbed in the window of a narrow type, no mixin	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+window: a class stubbed in the window of a narrow type, no mixin	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+window: a class stubbed in the window of a narrow type, no mixin	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+window: a class stubbed in the window of a narrow type, no mixin	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then attributes	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then attributes	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then attributes	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then attributes	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then typecheck	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then typecheck	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then typecheck	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then typecheck	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then collect	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then collect	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then collect	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, then collect	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: class, damage who, then attributes	c4	spesh	1	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:279`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `get_attribute P6opaque.c:279`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage who, then attributes	c4	nospesh	1	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:279`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `get_attribute P6opaque.c:279`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage who, then attributes	zz	spesh	1	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:279`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `get_attribute P6opaque.c:279`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage who, then attributes	zz	nospesh	1	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:279`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `get_attribute P6opaque.c:279`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage who, then typecheck	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: class, damage who, then typecheck	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: class, damage who, then typecheck	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: class, damage who, then typecheck	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: class, damage who, then collect	c4	spesh	139	exit 66: heap-use-after-free, READ of size 2, 16 bytes inside of 112-byte region in `gc_mark.5790 6model/reprs/P6opaque.c:131`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 139: Invalid read of size 2 in `gc_mark.2514 P6opaque.c:131`, address 16 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage who, then collect	c4	nospesh	139	exit 66: heap-use-after-free, READ of size 2, 16 bytes inside of 112-byte region in `gc_mark.5790 6model/reprs/P6opaque.c:131`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 139: Invalid read of size 2 in `gc_mark.2514 P6opaque.c:131`, address 16 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage who, then collect	zz	spesh	139	exit 66: heap-use-after-free, READ of size 2, 16 bytes inside of 112-byte region in `gc_mark.5506 6model/reprs/P6opaque.c:131`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 139: Invalid read of size 2 in `gc_mark.2449 P6opaque.c:131`, address 16 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage who, then collect	zz	nospesh	139	exit 66: heap-use-after-free, READ of size 2, 16 bytes inside of 112-byte region in `gc_mark.5506 6model/reprs/P6opaque.c:131`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 139: Invalid read of size 2 in `gc_mark.2449 P6opaque.c:131`, address 16 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage attributes, then attributes	c4	spesh	1	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:279`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `get_attribute P6opaque.c:279`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage attributes, then attributes	c4	nospesh	1	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:279`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `get_attribute P6opaque.c:279`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage attributes, then attributes	zz	spesh	1	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:279`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `get_attribute P6opaque.c:279`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage attributes, then attributes	zz	nospesh	1	exit 66: heap-use-after-free, READ of size 2, 0 bytes inside of 112-byte region in `get_attribute 6model/reprs/P6opaque.c:279`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `get_attribute P6opaque.c:279`, address 0 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage attributes, then typecheck	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: class, damage attributes, then typecheck	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: class, damage attributes, then typecheck	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: class, damage attributes, then typecheck	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: class, damage attributes, then collect	c4	spesh	139	exit 66: heap-use-after-free, READ of size 2, 16 bytes inside of 112-byte region in `gc_mark.5790 6model/reprs/P6opaque.c:131`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `gc_mark.2514 P6opaque.c:131`, address 16 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage attributes, then collect	c4	nospesh	139	exit 66: heap-use-after-free, READ of size 2, 16 bytes inside of 112-byte region in `gc_mark.5790 6model/reprs/P6opaque.c:131`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `gc_mark.2514 P6opaque.c:131`, address 16 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage attributes, then collect	zz	spesh	139	exit 66: heap-use-after-free, READ of size 2, 16 bytes inside of 112-byte region in `gc_mark.5506 6model/reprs/P6opaque.c:131`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `gc_mark.2449 P6opaque.c:131`, address 16 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: class, damage attributes, then collect	zz	nospesh	139	exit 66: heap-use-after-free, READ of size 2, 16 bytes inside of 112-byte region in `gc_mark.5506 6model/reprs/P6opaque.c:131`, freed by `deserialize_stable 6model/serialization.c:2537`	exit 99: Invalid read of size 2 in `gc_mark.2449 P6opaque.c:131`, address 16 bytes inside a block of size 112 free'd by `deserialize_stable serialization.c:2537`	both
+throw: control, the file undamaged, P6int, then width	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, P6int, then width	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, P6int, then width	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, P6int, then width	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, P6int, then collect	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, P6int, then collect	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, P6int, then collect	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: control, the file undamaged, P6int, then collect	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: P6int, damage who, then width	c4	spesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int 6model/reprs/P6int.c:99`	exit 139: Invalid read of size 2 in `MVMP6int_get_int P6int.c:99`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage who, then width	c4	nospesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int 6model/reprs/P6int.c:99`	exit 139: Invalid read of size 2 in `MVMP6int_get_int P6int.c:99`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage who, then width	zz	spesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int zig/6model/reprs/p6/int.zig:246`	exit 139: Invalid read of size 2 in `MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage who, then width	zz	nospesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int zig/6model/reprs/p6/int.zig:246`	exit 139: Invalid read of size 2 in `MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage who, then collect	c4	spesh	139	exit 66: SEGV (READ) in `moar.worklistAdd zig/moar.zig:198`	exit 139: Invalid read of size 8 in `markCollectable gc/collect.zig:0`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage who, then collect	c4	nospesh	139	exit 66: SEGV (READ) in `moar.worklistAdd zig/moar.zig:198`	exit 139: Invalid read of size 8 in `markCollectable gc/collect.zig:0`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage who, then collect	zz	spesh	139	exit 66: SEGV (READ) in `moar.worklistAdd zig/moar.zig:198`	exit 139: Invalid read of size 8 in `markCollectable gc/collect.zig:0`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage who, then collect	zz	nospesh	139	exit 66: SEGV (READ) in `moar.worklistAdd zig/moar.zig:198`	exit 139: Invalid read of size 8 in `markCollectable gc/collect.zig:0`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage repr-data, then width	c4	spesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int 6model/reprs/P6int.c:99`	exit 139: Invalid read of size 2 in `MVMP6int_get_int P6int.c:99`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage repr-data, then width	c4	nospesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int 6model/reprs/P6int.c:99`	exit 139: Invalid read of size 2 in `MVMP6int_get_int P6int.c:99`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage repr-data, then width	zz	spesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int zig/6model/reprs/p6/int.zig:246`	exit 139: Invalid read of size 2 in `MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage repr-data, then width	zz	nospesh	139	exit 66: SEGV (READ) in `MVMP6int_get_int zig/6model/reprs/p6/int.zig:246`	exit 139: Invalid read of size 2 in `MVMP6int_get_int 6model/reprs/p6/int.zig:246`, address not stack'd, malloc'd or (recently) free'd	both
+throw: P6int, damage repr-data, then collect	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: P6int, damage repr-data, then collect	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+throw: P6int, damage repr-data, then collect	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+throw: P6int, damage repr-data, then collect	zz	nospesh	0	exit 0, no report	exit 0, no report	neither
+body: an object repossessed again as a mixin	c4	spesh	0	exit 0, no report	exit 0, no report	neither
+body: an object repossessed again as a mixin	c4	nospesh	0	exit 0, no report	exit 0, no report	neither
+body: an object repossessed again as a mixin	zz	spesh	0	exit 0, no report	exit 0, no report	neither
+body: an object repossessed again as a mixin	zz	nospesh	0	exit 0, no report	exit 0, no report	neither

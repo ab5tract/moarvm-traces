@@ -1,0 +1,26 @@
+#!/bin/sh
+# The runner kbv-kb2.sh gives run.sh as KB2_NQP_BIN: the prefix's nqp-m,
+# under valgrind for a case, plain for a compilation (--target=mbc): a
+# compilation is not what a case is about and is the same on every row.
+# valgrind runs with -q, so a case without a report has the output of an
+# ordinary run. With KBV_KB2_TIMES=<file> a line "seconds<TAB>arguments" is
+# appended for each case.
+# With KBV_KB2_SPESH_ONLY=1 a case of the setting without the specialiser
+# (MVM_SPESH_DISABLE set) is not run: it prints one line and ends with 0.
+case $1 in
+    --target=*) exec "$KBV_PREFIX/bin/nqp-m" "$@" ;;
+esac
+if [ -n "$KBV_KB2_SPESH_ONLY" ] && [ -n "$MVM_SPESH_DISABLE" ]; then
+    echo "not run (KBV_KB2_SPESH_ONLY)"
+    exit 0
+fi
+if [ -n "$KBV_KB2_TIMES" ]; then
+    start_nanoseconds=$(date +%s%N)
+    # shellcheck disable=SC2086
+    $KBV_VALGRIND_COMMAND -q "$KBV_PREFIX/bin/nqp-m" "$@"
+    exit_status=$?
+    printf '%s\t%s\n' "$(( ($(date +%s%N) - start_nanoseconds) / 1000000 ))" "$*" >> "$KBV_KB2_TIMES"
+    exit "$exit_status"
+fi
+# shellcheck disable=SC2086
+exec $KBV_VALGRIND_COMMAND -q "$KBV_PREFIX/bin/nqp-m" "$@"

@@ -1,0 +1,231 @@
+--- width: process int 8 num 32, repossession int 8 num 32:  use-width.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- width: process int 8 num 32, repossession int 16 num 64:  use-width.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- width: process int 8 num 32, repossession int 32 num 64:  use-width.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- width: process int 8 num 32, repossession int 64 num 64:  use-width.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- width: process int 64 num 64, repossession int 8 num 32:  use-width.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- width: process int 8 num 32, repossession int 16 num 32:  use-width.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- width: process int 8 num 32, repossession int 8 num 64:  use-width.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- width: process int 8 signed, repossession int 8 unsigned 0:  use-sign.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- width: process int 8 signed, repossession int 8 unsigned 1:  use-sign.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- kind: process int8, repossession int8: KB2_ELEMENTS=int8 use-kind.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- kind: process int64, repossession int8: KB2_ELEMENTS=int64 use-kind.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- kind: process obj, repossession int8: KB2_ELEMENTS=obj use-kind.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- kind: process str, repossession int8: KB2_ELEMENTS=str use-kind.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- kind: process int8, repossession int64: KB2_ELEMENTS=int8 use-kind.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- kind: process int8, repossession obj: KB2_ELEMENTS=int8 use-kind.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- kind: process num, repossession obj: KB2_ELEMENTS=num use-kind.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- layout: process 2 attributes, repossession 2: KB2_SLOTS=2 use-layout.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- layout: process 4 attributes, repossession 1: KB2_SLOTS=4 use-layout.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- layout: process 1 attributes, repossession 4: KB2_SLOTS=1 use-layout.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- layout: process attributes slot0 slot1, repossession other0 other1: KB2_SLOTS=2 use-layout.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- layout: process two int64 attributes, repossession two int64:  use-flat.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- layout: process two int64 attributes, repossession two num64:  use-flat.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- struct: CStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- struct: CPPStruct, process a:int32,b:int32, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- struct: CPPStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- struct: CPPStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- struct: CUnion, process a:int32,b:int32, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- struct: CUnion, process a:int32,b:int32, repossession a:int64,b:int64,c:int64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- struct: CUnion, process a:int64,b:int64,c:int64, repossession a:int32,b:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- struct: CStruct, process a:int64,b:int64, repossession a:num64,b:num64: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- carray: process int8, repossession int8: KB2_ELEMENTS=int8 use-carray.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- carray: process int8, repossession int64: KB2_ELEMENTS=int8 use-carray.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- carray: process int64, repossession int8: KB2_ELEMENTS=int64 use-carray.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- carray: process int64, repossession num64: KB2_ELEMENTS=int64 use-carray.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- multidim: process 2 dimensions of int8, repossession 2 of int8: KB2_DIMENSIONS=2 use-multidim.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- multidim: process 1 dimensions of int8, repossession 2 of int8: KB2_DIMENSIONS=1 use-multidim.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- multidim: process 2 dimensions of int8, repossession 1 of int8: KB2_DIMENSIONS=2 use-multidim.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- multidim: process 2 dimensions of int8, repossession 2 of int64: KB2_DIMENSIONS=2 use-multidim.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- multidim: process 2 dimensions of int64, repossession 2 of int8: KB2_DIMENSIONS=2 use-multidim.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- multidim: process 2 dimensions of int8, repossession none of int8: KB2_DIMENSIONS=2 use-multidim.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- nativeref: process int lexical, repossession int lexical:  use-nativeref.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- nativeref: process int lexical, repossession num lexical:  use-nativeref.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- nativeref: process int lexical, repossession int attribute:  use-nativeref.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- nativeref: process int lexical, repossession uint lexical:  use-nativeref.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- repr: process P6int, repossession P6int: KB2_REPR=P6int use-repr.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- repr: process P6opaque, repossession P6int: KB2_REPR=P6opaque use-repr.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- repr: process P6int, repossession P6opaque: KB2_REPR=P6int use-repr.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- repr: process P6int, repossession P6num: KB2_REPR=P6int use-repr.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- repr: process P6num, repossession P6int: KB2_REPR=P6num use-repr.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/blocking/work-kbv-c4-nospesh/KBReprLoaded.moarvm: serialized data at 3872, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode slot: the slot at byte 1244 of the serialized data, 3 -> 12
+--- repr: process P6int, a slot outside the table: KB2_REPR=P6int use-repr.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- window: an object of the class is read in the window:  use-window.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- window: control, the object is read before: KB2_READ_KEPT_FIRST=1 use-window.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- window: a class stubbed in the window of a narrow type, then a mixin:  use-stub.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- window: a class stubbed in the window of a narrow type, no mixin: KB2_NO_MIXIN=1 use-stub.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: control, the file undamaged, then attributes: KB2_AFTER=attributes use-throw-class.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: control, the file undamaged, then typecheck: KB2_AFTER=typecheck use-throw-class.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: control, the file undamaged, then collect: KB2_AFTER=collect use-throw-class.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/blocking/work-kbv-c4-nospesh/KBWinDamaged.moarvm: serialized data at 3912, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 466 of the serialized data, 10 -> 127
+--- throw: class, damage who, then attributes: KB2_AFTER=attributes use-throw-class.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: class, damage who, then typecheck: KB2_AFTER=typecheck use-throw-class.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: class, damage who, then collect: KB2_AFTER=collect use-throw-class.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/blocking/work-kbv-c4-nospesh/KBWinDamaged.moarvm: serialized data at 3912, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode attributes: byte 496 of the serialized data, 132 -> 255
+--- throw: class, damage attributes, then attributes: KB2_AFTER=attributes use-throw-class.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: class, damage attributes, then typecheck: KB2_AFTER=typecheck use-throw-class.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: class, damage attributes, then collect: KB2_AFTER=collect use-throw-class.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: control, the file undamaged, P6int, then width: KB2_AFTER=width use-throw-int.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: control, the file undamaged, P6int, then collect: KB2_AFTER=collect use-throw-int.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/blocking/work-kbv-c4-nospesh/KBWidthDamaged.moarvm: serialized data at 3904, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 488 of the serialized data, 10 -> 127
+--- throw: P6int, damage who, then width: KB2_AFTER=width use-throw-int.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: P6int, damage who, then collect: KB2_AFTER=collect use-throw-int.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/work/kb2/blocking/work-kbv-c4-nospesh/KBWidthDamaged.moarvm: serialized data at 3904, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode repr-data: byte 509 of the serialized data, 137 -> 132
+--- throw: P6int, damage repr-data, then width: KB2_AFTER=width use-throw-int.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- throw: P6int, damage repr-data, then collect: KB2_AFTER=collect use-throw-int.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- body: an object repossessed again as a mixin:  use-body.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0

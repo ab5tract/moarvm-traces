@@ -1,0 +1,26 @@
+# kbv.supp: what kbv-run.sh keeps out of valgrind's reports (record:
+# kb-valgrind.md, "The noise"). One entry; each entry says what it is, why
+# it is kept out, and what it does not cover.
+
+# The specialiser's merge_graph (src/spesh/inline.c 996 and 1007) grows the
+# inliner's local_types and lexical_types with
+#     MVM_realloc(types, (inliner_count + inlinee_count) * sizeof(MVMuint16))
+# and when neither frame has lexicals (or locals) the size is 0. valgrind
+# 3.22 reports every realloc of 0 bytes ("realloc() with size 0"): what it
+# returns is up to the C library. glibc returns a block of no bytes for a
+# null pointer and frees the block and returns null for any other; MVM_realloc
+# takes null for a size of 0; nothing reads through the pointer while the
+# count is 0. So no byte is read or written wrongly, and the report comes
+# on nearly every program in which the specialiser inlines a frame (every
+# row of the reproductions with the specialiser on). It is upstream's C
+# (the file is the same as origin/main's); kb-valgrind.md, "For the
+# register", has it as a candidate entry.
+# Covers only a realloc of 0 bytes called from merge_graph: the same report
+# from any other place, and any other report in merge_graph, still shows.
+{
+   merge_graph-realloc-of-zero-bytes
+   Memcheck:ReallocZero
+   fun:realloc
+   fun:MVM_realloc
+   fun:merge_graph
+}
