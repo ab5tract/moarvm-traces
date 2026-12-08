@@ -117,6 +117,8 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB76 | a second `MVM_serialization_deserialize` on a context that has a reader stores the new reader over the old, which leaks with its blocks | 6model/serialization.c 3505 | read | a leak; the old reader's unread rows are lost | `nqp::deserialize` twice on one context | shared C |
 | OB77 | a repossession that gives a type another kind of container spec than it has is not refused: containers that exist are then read by the new kind's functions | 6model/serialization.c: deserialize_stable, the exchange | read | wrong reads through existing containers | a crafted or mismatched precompiled file | shared C |
 | OB78 | after a throw that is not the reader's own, inside `MVM_serialization_force_stable` or the work loop, the index being read is off the work list: its STable or object stays half read and is never read again | 6model/serialization.c: work_loop, MVM_serialization_force_stable | read | a half-read object in use after a caught failed load | a damaged file, a caught exception, the process going on | shared C; moot if every throw removes the reader (the owner's question Q2 of `kb-repossession-part2.md`) |
+| OB79 | a class key read as NULL in the middle of a P6opaque row ends the name map early: the later classes are hidden from lookups, their `names` are not marked, and their `names` and `slots` blocks leak when the REPR data is freed (`try_get_slot`, `gc_mark_repr_data`, `free_repr_data`, `serialize_repr_data` and `change_type` all stop at the first NULL key) | 6model/reprs/P6opaque.c:deserialize_repr_data and the five walkers | read | attributes that cannot be found; unmarked strings; a leak | a damaged or crafted precompiled file | shared C |
+| OB80 | an attribute name read as NULL (string heap index 0) makes every lookup that reaches that entry throw "requires a concrete string", so the names behind it in the class cannot be found | 6model/reprs/P6opaque.c:deserialize_repr_data, try_get_slot | read (a throw, not the crash Step 0 of Task 3 said) | attributes that cannot be found | a damaged or crafted precompiled file | shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -182,7 +184,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB19 | fixed in the port for pop and shift | ob-fixes, 2026-11-24 |
 | OB20 | gone with area K | ob-fixes, 2026-11-24 |
 | OB21 | fixed in the port | ob-fixes, 2026-11-24 |
-| OB22 | open | - |
+| OB22 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `cb918374b`: `nqp::slice` of an object with a positional delegate is refused, the owner 2026-12-08) | - |
 | OB23 | open (the read_buf/write_buf pair is fixed under OB3) | - |
 | OB24 | open | - |
 | OB25 | open | - |
@@ -203,7 +205,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB40 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P2 `1bb6296c7`: a row with another width or signedness is refused; `kb-repossession.md`. Found by the interlude, 2026-12-07 |
 | OB41 | open (shared C: CStruct, CPPStruct, CUnion, `nativecallsizeof`; with D12 of `p6-differences.md`) | found by the interlude, 2026-12-07 |
 | OB42 | open (shared C) | found by the interlude, 2026-12-07 |
-| OB43 | open (shared C) | found by the interlude, 2026-12-07 |
+| OB43 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `4e2dafe1c`) | found by the interlude, 2026-12-07 |
 | OB44 | **fixed in the port** (state after the interlude; in P6int and P6num, where the stub's answer is given, not in P6opaque) | "the other known bugs", Task 1, 2026-12-07: `5284efcb0` (C), `8e0013c8c` (Zig); `kb-ob44.md`. Open at the interlude's end (a segfault from nqp and from Rakudo: `pb-evidence.md`) |
 | OB45 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P2 `1bb6296c7`: a row with another slot type or element size is refused; `kb-repossession.md`. Found by the interlude, 2026-12-07 |
 | OB46 | open (shared C: the specialiser; older than the interlude, the same at its start and its tip) | found by the interlude's final review, 2026-12-07 |
@@ -222,16 +224,16 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB59 | open (shared C: CStruct, CPPStruct, CUnion; read only) | found by "the other known bugs", Task 2's fix, 2026-12-08; `kb-repossession.md` section 11 |
 | OB60 | open (shared C: the specialiser; no effect known; kept out of valgrind's reports by `kb-valgrind-raw/kbv.supp`) | found by "the other known bugs", the valgrind container runs, 2026-12-08; `kb-valgrind.md` sections 8 and 14 |
 | OB61 | open (cause unknown; not Task 2's fix: the build before the fix has it) | found by "the other known bugs", the AddressSanitizer suite of Task 2's final evidence, 2026-12-08; `kb-repossession.md` section 13.1, `ob-repro/OB61-collector-worklist/` |
-| OB62 | open; fix proposed (P5 of `kb-p6opaque-proposal.md`) | found by "the other known bugs", Task 3 Step 0, 2026-12-08; `ob-repro/KB3-p6opaque/` |
-| OB63 | open; not in Task 3 (the owner's question 3 of the proposal) | the same |
-| OB64 | open; fix proposed (P3) | the same |
-| OB65 | open; fix proposed (P7) | the same |
-| OB66 | open; fix proposed with P4 (question 7) | the same; read only |
+| OB62 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `e8211b6d7`) | found by "the other known bugs", Task 3 Step 0, 2026-12-08; `ob-repro/KB3-p6opaque/` |
+| OB63 | open; the owner 2026-12-08: fixed in the JIT in Task 5 (the offset operands and the size operand of `sp_fastcreate`) | the same |
+| OB64 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `cb06d49bf`) | the same |
+| OB65 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `972308381`; the limits are refusals: 65,528 bytes, 32,768 attributes, 65,535 classes) | the same |
+| OB66 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `d56ae135b`) | the same; read only |
 | OB67 | open; not in Task 3 | the same; read only |
 | OB68 | fixed on `zig-known-bugs`, evidence and review pending (`9d4b3f891`) | the same |
-| OB69 | open; proposed for P8 of Task 3 (review finding I1) | found by the review of the P6opaque proposal, 2026-12-08; `kb-reviews.md` |
-| OB70 | open; proposed for P8 of Task 3 (review finding I2) | the same |
-| OB71 | open; proposed for P3 of Task 3 (review finding m4) | the same |
+| OB69 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `6e44154e1`) | found by the review of the P6opaque proposal, 2026-12-08; `kb-reviews.md` |
+| OB70 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `81ae10fdf`) | the same |
+| OB71 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `b5b4d711c`) | the same |
 | OB72 | open; waits for the owner's answer (Q1 of `kb-repossession-part2.md`: an exception text) | found by "the other known bugs", Task 2 second part, 2026-12-08 |
 | OB73 | open; not in a task | the same; read only |
 | OB74 | open; not in a task | the same; read only |
@@ -239,6 +241,8 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB76 | open; not in a task | the same; read only |
 | OB77 | open; not in a task | the same; read only |
 | OB78 | open; waits for the owner's answer (Q2) | the same; read only |
+| OB79 | open; not in a task | found by "the other known bugs", Task 3's fix, 2026-12-08; read only |
+| OB80 | open; not in a task | the same; read only |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
