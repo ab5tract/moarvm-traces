@@ -1,0 +1,19 @@
+--- carray-recompose.raku
+before: 1,2,3
+CArray[int64] composed again with int8 elements
+after:  1,0,0
+exit: 0
+--- nativecast-subbyte.raku
+nativecast(nibble, <one byte 7>): 7
+exit: 0
+--- nativesizeof.raku
+nativesizeof(nibble, 4 bits): 0
+nativesizeof(byte, 8 bits):   1
+Pointer[nibble].add(2) moves by 0 bytes (8 expected for a byte)
+exit: 0
+--- variadic-unsigned.raku
+unsigned box is a OwnUnsigned8, Int: False
+snprintf("%lu", <uint8 box of 255>): 18446744073709551615
+snprintf("%ld", <int8 box of 0xFF>): -1
+snprintf("%lu", <uint8 variable 255>): 255
+exit: 0

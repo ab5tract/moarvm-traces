@@ -1,0 +1,17 @@
+prefix	setting	case	exit	output
+kb5-c4	spesh	carray-recompose.raku	0	before: 1,2,3 | CArray[int64] composed again with int8 elements | after:  1,0,0
+kb5-c4	spesh	nativecast-subbyte.raku	0	nativecast(nibble, <one byte 7>): 7
+kb5-c4	spesh	nativesizeof.raku	0	nativesizeof(nibble, 4 bits): 0 | nativesizeof(byte, 8 bits):   1 | Pointer[nibble].add(2) moves by 0 bytes (8 expected for a byte)
+kb5-c4	spesh	variadic-unsigned.raku	0	unsigned box is a OwnUnsigned8, Int: False | snprintf("%lu", <uint8 box of 255>): 18446744073709551615 | snprintf("%ld", <int8 box of 0xFF>): -1 | snprintf("%lu", <uint8 variable 255>): 255
+kb5-c4	nospesh	carray-recompose.raku	0	before: 1,2,3 | CArray[int64] composed again with int8 elements | after:  1,0,0
+kb5-c4	nospesh	nativecast-subbyte.raku	0	nativecast(nibble, <one byte 7>): 7
+kb5-c4	nospesh	nativesizeof.raku	0	nativesizeof(nibble, 4 bits): 0 | nativesizeof(byte, 8 bits):   1 | Pointer[nibble].add(2) moves by 0 bytes (8 expected for a byte)
+kb5-c4	nospesh	variadic-unsigned.raku	0	unsigned box is a OwnUnsigned8, Int: False | snprintf("%lu", <uint8 box of 255>): 18446744073709551615 | snprintf("%ld", <int8 box of 0xFF>): -1 | snprintf("%lu", <uint8 variable 255>): 255
+kb5-zz	spesh	carray-recompose.raku	0	before: 1,2,3 | CArray[int64] composed again with int8 elements | after:  1,0,0
+kb5-zz	spesh	nativecast-subbyte.raku	0	nativecast(nibble, <one byte 7>): 7
+kb5-zz	spesh	nativesizeof.raku	0	nativesizeof(nibble, 4 bits): 0 | nativesizeof(byte, 8 bits):   1 | Pointer[nibble].add(2) moves by 0 bytes (8 expected for a byte)
+kb5-zz	spesh	variadic-unsigned.raku	0	unsigned box is a OwnUnsigned8, Int: False | snprintf("%lu", <uint8 box of 255>): 18446744073709551615 | snprintf("%ld", <int8 box of 0xFF>): -1 | snprintf("%lu", <uint8 variable 255>): 255
+kb5-zz	nospesh	carray-recompose.raku	0	before: 1,2,3 | CArray[int64] composed again with int8 elements | after:  1,0,0
+kb5-zz	nospesh	nativecast-subbyte.raku	0	nativecast(nibble, <one byte 7>): 7
+kb5-zz	nospesh	nativesizeof.raku	0	nativesizeof(nibble, 4 bits): 0 | nativesizeof(byte, 8 bits):   1 | Pointer[nibble].add(2) moves by 0 bytes (8 expected for a byte)
+kb5-zz	nospesh	variadic-unsigned.raku	0	unsigned box is a OwnUnsigned8, Int: False | snprintf("%lu", <uint8 box of 255>): 18446744073709551615 | snprintf("%ld", <int8 box of 0xFF>): -1 | snprintf("%lu", <uint8 variable 255>): 255
