@@ -94,6 +94,8 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB53 | a throw inside the reader that is not `fail_deserialize`'s (a REPR's own, as P6int's "Unsupported int size") leaves the reader's `working` count raised and the thread's `allocate_in_gen2` raised, and where it came through a demand, the context's mutex held | 6model/serialization.c: MVM_serialization_deserialize (the `working` and gen2 brackets around `work_loop`), the demand functions (lock, count, loop, unlock); `fail_deserialize` 1500-1518 clears only the gen2 default | read | after a caught exception: every allocation of the thread goes to the old generation; later demands on that context stub and never read (the count never returns to 1); other threads that demand from it wait for the mutex | a damaged file, a caught exception, and the process going on | not in a port: shared C |
 | OB54 | reading the row of a repossessed container type calls `set_container_spec` again: `value_desc_cont` frees the container data and puts a zeroed block in its place, which `deserialize` and `post_deserialize` fill later; `code_pair` allocates a new block without freeing the old | 6model/serialization.c:deserialize_stable 2590-2600, 2669-2670; 6model/containers.c:value_desc_cont_set_container_spec 405-411, code_pair_set_container_spec 140-146 | read | between the two, a fetch or store through the container reads its attribute offsets as 0; a leak for `code_pair` | a second thread that uses a `Scalar` while another loads a unit that repossesses `Scalar` (Rakudo's `CORE.c` does at every start, with one thread); not reachable with one thread: nothing in the reader fetches | not in a port: shared C |
 | OB55 | smaller things in the REPRs' `deserialize_repr_data`: CArray stores its element type without the write barrier; MultiDimArray stores nothing when the count of dimensions is 0, so a repossessed type keeps the freed pointer without any throw; P6opaque sizes its arrays from the count of attributes as read (16 bits, unchecked) and leaves them unreferenced when a read throws | reprs/CArray.c deserialize_repr_data (`repr_data->elem_type = MVM_serialization_read_ref`); reprs/MultiDimArray.c deserialize_repr_data (`if (num_dims > 0)`); reprs/P6opaque.c 1175-1320 | read; the P6opaque throw run | a missing barrier; a dangling pointer; a leak | damaged or crafted files (the barrier: a nursery element type of a repossessed CArray type) | not in a port: shared C |
+| OB56 | a frame's `extra` is written by the frame's own thread without a lock and read and written by `run_handler` from another thread, when an exception object that was thrown on one thread is thrown again on another: `MVM_frame_extra` returns NULL and the store of `caller_info_needed` faults | core/exceptions.c:run_handler 397-403 (the walk from `origin` up `caller`), MVM_exception_throwobj 807-812; core/frame.c:MVM_frame_extra 1750-1754; core/callstack.c 607-616 (`returner->extra = NULL`) | reproduced on the AddressSanitizer builds (19 of 20 runs); the cause read | a segmentation fault on the AddressSanitizer builds; on the ordinary builds no symptom in 20 runs, what the race does there not looked at | Raku: several threads `receive` from one failed `Channel` (Rakudo's `t/02-rakudo/26-channel-closed-promise-race.t`) | not in a port: shared C |
+| OB57 | with LeakSanitizer on, two of nqp's test files end with blocks reported lost: a MultiDimArray's storage and dimensions; the argument arrays and a symbol name of `MVM_nativecall_build` | reprs/MultiDimArray.c 62, 700; core/nativecall.c 571, 621-622 | reproduced on the AddressSanitizer build (one run); not triaged | a leak, if the reports are true | nqp (`t/nqp/102-multidim.t`, `t/nativecall/01-basic.t`) | not in a port: shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -117,6 +119,8 @@ repossession to it, and added a note to item 38 (what the cleared pointer change
 Items 49 to 55 were added on 2026-12-07 by Step 0 of Task 2 of that campaign
 (traces/llm/bench/kb-repossession-proposal.md), which fixed nothing and added notes with what it ran to items
 38, 40, 45 and 47.
+Items 56 and 57 were added on 2026-12-08 by that campaign's AddressSanitizer build (traces/llm/bench/kb-asan.md),
+which fixed nothing in `src/` and added a note to item 15c.
 
 ### State of every entry at the end of the ported-bugs interlude (2026-12-07)
 
@@ -146,7 +150,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB14 | fixed in the port (branch `zig-safe-build`, merged into `zig-hash-engine` 2026-12-04) | stage B, 2026-12-04 |
 | OB15a | explained: the known clang and dyncall failure, not a defect of the port's code; it is the one failing file of Rakudo's `make test` on every prefix | 2026-12-04 |
 | OB15b | open (the Perl build path of the port's change was never exercised) | - |
-| OB15c | open (no AddressSanitizer build of the port) | - |
+| OB15c | **the C side closed in the port** (`-Dasan`, prefixes `kba-c4` and `kba-zz`); open for the Zig code and the collector's heap: AddressSanitizer does not watch them and valgrind does not start on the development machine | "the other known bugs", Task 7 first item, 2026-12-08: `69e71d642`; `kb-asan.md` |
 | OB15d | gone with area K | ob-fixes, 2026-11-24 |
 | OB16 | fixed in the port (the message) | ob-fixes, 2026-11-24 |
 | OB17 | gone with area K | ob-fixes, 2026-11-24 |
@@ -188,6 +192,8 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB53 | open (shared C: `serialization.c`; read only) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB54 | open (shared C: `serialization.c`, `containers.c`; read only) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB55 | open (shared C: CArray, MultiDimArray, P6opaque; read only but one throw) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
+| OB56 | open (shared C: `exceptions.c`, `frame.c`, `callstack.c`; run on the AddressSanitizer builds, not fixed) | found by "the other known bugs", the AddressSanitizer build's suites, 2026-12-08; `kb-asan.md` section 8.1 |
+| OB57 | open (shared C: MultiDimArray, `nativecall.c`; run once with leak detection on, not triaged, not fixed) | found by "the other known bugs", the AddressSanitizer build's leak trial, 2026-12-08; `kb-asan.md` section 8.2 |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -1005,6 +1011,30 @@ the `zig-gc` change). Next step: one Configure.pl build of the port and its `mak
 ### OB15c. No AddressSanitizer build of the port
 
 Status 2026-11-24: not in this campaign.
+
+Status 2026-12-08: **the build exists for the port's C** ("the other known bugs", spec Task 7, first item;
+record `kb-asan.md`). `zig build -Dasan=true` (MoarVM `69e71d642`) compiles every C file of libmoar, of the
+bundled libraries and of `moar` with `-fsanitize=address`, turns mimalloc off and links the system clang's
+shared runtime: Zig 0.17.1 instruments C and ships no AddressSanitizer runtime (`zig cc -fsanitize=address`
+ends with undefined `__asan_*` symbols) [ran]. Without the option the build is byte-identical [ran]. Two
+prefixes are kept, `kba-c4` (`-Dzig-reprs=false`) and `kba-zz` (the default REPRs; nqp and Rakudo are
+installed in it, built against it, so its runners start under the runtime).
+
+- What it showed [ran]: of the 35 rows of `ob-repro/KB2-repossession/` it reports 15 on both builds, among
+  them the row that ends with exit 0 on the ordinary builds and is a heap overflow (review finding M4 of
+  Task 1: `allocate_replaced_body` writes 48 bytes into a block of 32), and the reads of freed REPR data of
+  OB38 and OB47 with the line that freed it (`deserialize_stable`, serialization.c 2537). OB23 on `kba-c4`
+  is the report upstream's build gave (`WRITE of size 9007199254740993` under `zero_slots`).
+- The suites [ran]: nqp's build and `make test` and Rakudo's build and `make test` against `kba-zz` give
+  the ordinary builds' verdict lists (Rakudo's one failing file is OB15a's) and the runtime wrote no
+  report. The two `make test` with the `kba-c4` library: nqp the same; Rakudo one more failing file, with
+  a report, which is the new entry OB56. A trial with leak detection on gave OB57.
+- **What stays open under this entry: the Zig side.** The Zig code's own loads and stores are not
+  instrumented (OB23 on `kba-zz` is a segmentation fault in zig's `memset`, not a report of the write), nor
+  is anything inside the collector's own blocks (OB52's read past an object's body is not reported on either
+  build). Valgrind, the instrument for that, does not start on the development machine: the installed
+  glibc's dynamic linker is stripped and the configured debuginfod server answers 404 for its build id
+  (`kb-asan.md` section 10; installing the matching `glibc-debug` package is the owner's).
 
 [record: cfix-mirror.md section 6; plan Outcome "Not run: ASAN"] The reproducers' ASAN halves were not run on the
 port. Several cfix bugs show only under ASAN on glibc (S1, the B and P overruns). The Zig side has
@@ -2781,6 +2811,77 @@ asked two of these.
 when the type is read.
 
 **Zig port.** Not in a port: shared C.
+
+## OB56. `run_handler` writes the `extra` of frames that belong to another thread (added 2026-12-08)
+
+**Where found.** "The other known bugs", the AddressSanitizer build of the port (OB15c; `kb-asan.md` section
+8.1): Rakudo's `make test` with the `kba-c4` library, file `t/02-rakudo/26-channel-closed-promise-race.t`.
+Not fixed.
+
+**The report** [ran; `kb-asan-raw/suites/reports/rakudo-test-kba-c4.report.txt`]:
+
+```
+ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (... T21)
+The signal is caused by a WRITE memory access.
+    #0 run_handler            src/core/exceptions.c:401:39
+    #1 MVM_exception_throwobj src/core/exceptions.c:812:5
+    #2 MVM_interp_run         src/core/interp.c
+    #3 start_thread           src/core/threads.c:101:5
+```
+
+**Runs** [ran; `kb-asan-raw/repeat-race-test.sh`, `kb-asan-raw/race-test/runs.tsv`]: the file on its own, ten
+times a build, one run at a time. `kba-c4`: 10 of 10 exit 66 after test 4 of 10, this report. `kba-zz`: 9 of
+10 the same, one run passes. The ordinary builds of the same code, `kb1-c4` and `kb1-zz`: 10 of 10 pass
+each. All 19 reports have the same two top frames.
+
+**What goes wrong** [read; the disassembly ran]. exceptions.c 397-403 walks from the exception's `origin`
+frame up the `caller` chain and sets `MVM_frame_extra(tc, frame)->caller_info_needed = 1` on each frame.
+`caller_info_needed` is at offset 18 of `MVMFrameExtra`, and the faulting address is 0x12:
+`MVM_frame_extra` returned NULL. That function is `if (!f->extra) f->extra = MVM_calloc(...); return
+f->extra;` and `MVM_calloc` panics rather than return NULL; in the instrumented library it tests `f->extra`
+and loads it a second time for the return value (`objdump -d`: `cmpq $0x0,(%rsi)` ... `mov (%rsi),%rax`).
+The two loads differ only when another thread stores NULL between them. callstack.c 607-616 does: when a
+frame is left, its thread hands `extra` to `MVM_free_at_safepoint` and sets `returner->extra = NULL`. An
+exception's `origin` is set by its first throw only (exceptions.c 807-810). The test's fifth block has four
+threads call `receive` on the same failed channels; each `receive` throws the exception the channel was
+failed with, one object for all of them. So the second thread to throw it walks the frames of the thread
+that threw it first, while that thread returns through them.
+
+Which thread stored the NULL is not shown by a run; it is this reading. What the race does on an ordinary
+build (the test passes there) was not looked at: with one load of `f->extra` the fault becomes a store into
+a block that is queued for the safepoint, or a block from `MVM_calloc` that the other thread overwrites
+with NULL; the walk also reads `caller`, which the leaving thread clears.
+
+**Reach.** Raku code in which one exception object is thrown on more than one thread at a time, and the
+frames of its first throw are still being left: several threads receiving from one failed `Channel` do it.
+
+**Zig port.** Not in a port: shared C; the three files are the same as `origin/main`'s (`git diff --stat
+origin/main -- src/core/exceptions.c src/core/callstack.c src/core/frame.c` is empty) [ran].
+
+**Not run.** An upstream build; a thread sanitizer; the specialiser or the JIT off.
+
+## OB57. LeakSanitizer reports lost blocks in two of nqp's test files (added 2026-12-08)
+
+**Where found.** "The other known bugs", a trial of the AddressSanitizer build with leak detection on
+(`kb-asan.md` section 8.2): nqp's `make test` on `kba-zz` with
+`ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66`, once. Not triaged, not fixed.
+
+**The reports** [ran; `kb-asan-raw/suites/reports/nqp-test-leaks.report-1.txt`, `-2.txt`]: 148 of the 150
+files end as with leak detection off; two end with exit 66.
+
+- `t/nqp/102-multidim.t` (all 213 tests pass, then the report): 192 bytes in 4 blocks, allocated in
+  `set_dimensions` (MultiDimArray.c 700; called from `MVM_repr_set_dimensions` and from `set_elems`) and
+  in `allocate` (MultiDimArray.c 62).
+- `t/nativecall/01-basic.t` (1 of its 3 tests, then the report): 11 bytes in 3 blocks, allocated in
+  `MVM_nativecall_build` (nativecall.c 621 and 622, the two argument arrays) and in
+  `MVM_string_utf8_c8_encode_C_string` called from nativecall.c 571 (the symbol's name).
+
+**What is not known.** `moar` ends without freeing its heap, and the other 148 files end without a report,
+so the detector does not call everything that is alive at exit lost. Whether these blocks belong to objects
+the collector freed without their `gc_free`, were replaced without a free, or are reachable in a way the
+detector does not follow, was not read. They may be one cause or two.
+
+**Zig port.** Not in a port: shared C (the collector that would call `gc_free` is the port's Zig).
 
 ## Not verified in this pass
 
