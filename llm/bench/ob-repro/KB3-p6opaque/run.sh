@@ -37,6 +37,14 @@
 #              the attributes, which nothing checks (OB64)
 #   barrier    barrier/rebless-old-object.nqp: an old object with pointers
 #              to young ones gets a replaced body (row 12)
+# Added with the fix (kb-p6opaque.md), after the cases above:
+#   mixin      rebless/rebless-mixin-type.nqp: nqp::rebless to a mixin type
+#              that adds a P6bigint attribute (OB69) and to one that is not
+#              composed (OB70)
+#   flattened  delegates/flattened-delegate.nqp: a delegate attribute of a
+#              flattened type that is no box (OB71)
+#   classes    big/many-classes.nqp: types of 65,535 and 65,536 classes
+#              (the third limit, review finding m2)
 # With KB3_ONLY=<a word> only the cases whose name starts with that word
 # run (the units are compiled all the same).
 # With KB3_LEAK_ASAN_OPTIONS=<options> the cases of compose and throw run a
@@ -219,6 +227,18 @@ for prefix_name in "$@"; do
         run_case "slots: damage delegate-past, then delegate" use-unbox.nqp KB3_AFTER=delegate
 
         run_case "barrier: an old object with young pointers is reblessed" rebless-old-object.nqp
+
+        for mixin in control added-bigint not-composed; do
+            run_case "mixin: $mixin" rebless-mixin-type.nqp KB3_MIXIN="$mixin"
+        done
+        for delegate in "p object" "p nativecall" "a nativecall" "p int"; do
+            # shellcheck disable=SC2086
+            set -- $delegate
+            run_case "flattened: delegate $1, type $2" flattened-delegate.nqp KB3_DELEGATE="$1" KB3_TYPE="$2"
+        done
+        for classes in 65535 65536; do
+            run_case "classes: $classes" many-classes.nqp KB3_CLASSES="$classes"
+        done
 
         rm -rf "$work_dir"
     done
