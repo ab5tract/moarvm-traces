@@ -1,0 +1,13 @@
+$ LD_LIBRARY_PATH=<MoarVM>/.superpowers/pb/kba-zz/lib /tmp/claude-1000/tune-zig-prefix/bin/nqp-m -e "say(42)"   # a runner that is not linked with the runtime
+==2113303==ASan runtime does not come first in initial library list; you should either link runtime to your application or manually preload it with LD_PRELOAD.
+exit: 1
+
+$ ASAN_OPTIONS=detect_leaks=0 LD_LIBRARY_PATH=<MoarVM>/.superpowers/pb/kba-c4/lib <MoarVM>/.superpowers/pb/kba-zz/bin/nqp-m -e <print the libmoar mapped>   # the runner of one AddressSanitizer prefix, the library of the other
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-c4/lib/libmoar.so
+exit: 0
+
+$ readelf -d <MoarVM>/.superpowers/pb/kba-zz/bin/nqp-m | grep "NEEDED\|RUNPATH"
+ 0x000000000000001d (RUNPATH)            Library runpath: [<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib:/usr/lib/clang/23/lib/x86_64-pc-linux-gnu]
+ 0x0000000000000001 (NEEDED)             Shared library: [libclang_rt.asan.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libmoar.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]

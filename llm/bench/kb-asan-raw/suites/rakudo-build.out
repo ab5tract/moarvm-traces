@@ -1,0 +1,137 @@
++++ Checking for moar NQP version
++++ Expanding	gen/moar/main-version.nqp
++++ Generating	gen/moar/rakudo.nqp
++++ Generating	gen/moar/Grammar.nqp
++++ Generating	gen/moar/Actions.nqp
++++ Generating	gen/moar/ModuleLoader.nqp
++++ Compiling	blib/Raku/ModuleLoader.moarvm
+Stage start      :   0.001
+Stage parse      :   0.215
+Stage ast        :   0.000
+Stage optimize   :   0.012
+Stage mast       :   0.064
+Stage mbc        :   0.006
++++ Generating	gen/moar/Ops.nqp
++++ Compiling	dynext/libperl6_ops_moar.so
++++ Compiling	blib/Raku/Ops.moarvm
+Stage start      :   0.001
+Stage parse      :   0.300
+Stage ast        :   0.000
+Stage optimize   :   0.039
+Stage mast       :   0.103
+Stage mbc        :   0.007
++++ Compiling	blib/Raku/Actions.moarvm
+Stage start      :   0.001
+Stage parse      :   2.455
+Stage ast        :   0.000
+Stage optimize   :   0.087
+Stage mast       :   0.697
+Stage mbc        :   0.037
++++ Compiling	blib/Raku/Grammar.moarvm
+Stage start      :   0.001
+Stage parse      :   7.830
+Stage ast        :   0.000
+Stage optimize   :   0.150
+Stage mast       :   1.369
+Stage mbc        :   0.096
++++ Generating	gen/moar/Compiler.nqp
++++ Compiling	blib/Raku/Compiler.moarvm
+Stage start      :   0.001
+Stage parse      :   0.260
+Stage ast        :   0.000
+Stage optimize   :   0.015
+Stage mast       :   0.102
+Stage mbc        :   0.008
++++ Generating	gen/moar/SysConfig.nqp
++++ Compiling	blib/Raku/SysConfig.moarvm
+Stage start      :   0.001
+Stage parse      :   0.084
+Stage ast        :   0.000
+Stage optimize   :   0.005
+Stage mast       :   0.043
+Stage mbc        :   0.005
++++ Compiling	rakudo.moarvm
+Stage start      :   0.001
+Stage parse      :   0.135
+Stage ast        :   0.000
+Stage optimize   :   0.008
+Stage mast       :   0.056
+Stage mbc        :   0.005
++++ Generating	gen/moar/ast.nqp
++++ Generating	gen/moar/BOOTSTRAP/v6c.nqp
++++ Generating	gen/moar/Metamodel.nqp
++++ Compiling	blib/Raku/Metamodel.moarvm
+Stage start      :   0.001
+Stage parse      :   2.761
+Stage ast        :   0.000
+Stage optimize   :   0.081
+Stage mast       :   0.397
+Stage mbc        :   0.039
++++ Compiling	blib/Raku/BOOTSTRAP/v6c.moarvm
+Stage start      :   0.001
+Stage parse      : 152.100
+Stage ast        :   0.000
+Stage optimize   :   0.925
+Stage mast       :  10.755
+Stage mbc        :   1.549
++++ Compiling	blib/CORE.c.setting.moarvm
+The following step can take a long time, please be patient.
+Stage start      :   0.001
+Stage parse      : 167.130
+Stage syntaxcheck:   0.000
+Stage ast        :   0.000
+Stage optimize   :  20.358
+Stage qast       :  19.334
+Stage mast       :  22.476
+Stage mbc        :   2.074
++++ Generating	gen/moar/BOOTSTRAP/v6d.nqp
++++ Compiling	blib/Raku/BOOTSTRAP/v6d.moarvm
+Stage start      :   0.001
+Stage parse      :   0.024
+Stage ast        :   0.000
+Stage optimize   :   0.002
+Stage mast       :   0.024
+Stage mbc        :   0.004
++++ Compiling	blib/CORE.d.setting.moarvm
+The following step can take a long time, please be patient.
+Stage start      :   0.000
+Stage parse      :   1.001
+Stage syntaxcheck:   0.000
+Stage ast        :   0.000
+Stage optimize   :   0.103
+Stage qast       :   0.066
+Stage mast       :   0.098
+Stage mbc        :   0.007
++++ Generating	gen/moar/BOOTSTRAP/v6e.nqp
++++ Compiling	blib/Raku/BOOTSTRAP/v6e.moarvm
+Stage start      :   0.001
+Stage parse      :   0.031
+Stage ast        :   0.000
+Stage optimize   :   0.002
+Stage mast       :   0.026
+Stage mbc        :   0.004
++++ Compiling	blib/CORE.e.setting.moarvm
+The following step can take a long time, please be patient.
+Stage start      :   0.001
+Stage parse      :   6.357
+Stage syntaxcheck:   0.000
+Stage ast        :   0.000
+Stage optimize   :   0.927
+Stage qast       :   0.866
+Stage mast       :   0.796
+Stage mbc        :   0.049
++++ Generating	rakudo-m
++++ Compiling	inst-rakudo
++++ Compiling	inst-rakudo-debug
++++ Compiling	inst-rakudo-m
++++ Compiling	inst-rakudo-debug-m
++++ Compiling	inst-perl6
++++ Compiling	inst-perl6-debug
++++ Compiling	inst-perl6-m
++++ Compiling	inst-perl6-debug-m
++++ Generating	rakudo-gdb-m
++++ Generating	rakudo-lldb-m
++++ Generating	rakudo-valgrind-m
++++ Generating	perl6-gdb-m
++++ Generating	perl6-lldb-m
++++ Generating	perl6-valgrind-m

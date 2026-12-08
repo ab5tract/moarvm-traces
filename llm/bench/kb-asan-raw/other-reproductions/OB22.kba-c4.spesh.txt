@@ -1,0 +1,9 @@
+probe: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-c4/lib/libmoar.so
+run:   ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  LD_LIBRARY_PATH=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-c4/lib <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m oslice-delegate.nqp 
+----
+elems through the delegate: 4
+atpos 1 through the delegate: b
+==2138449==WARNING: AddressSanitizer failed to allocate 0x7fff800000008 bytes
+MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+----
+exit: 1

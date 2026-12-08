@@ -1,0 +1,26 @@
+probe: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib/libmoar.so
+run:   ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  LD_LIBRARY_PATH=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m typeobj-bindpos-jit.nqp write
+----
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==2138515==ERROR: AddressSanitizer: SEGV on unknown address 0x7caa88260000 (pc 0x7fca8a7de3f1 bp 0x7fffae6c3e90 sp 0x7fffae6c3e90 T0)
+==2138515==The signal is caused by a WRITE memory access.
+    #0 0x7fca8a7de3f1 in compiler_rt.memsetSmallPowerOf2__func_2 /usr/lib/zig/compiler_rt.zig:606:10
+    #1 0x7fca8a7de3f1 in memset /usr/lib/zig/compiler_rt.zig:657:32
+    #2 0x7fca8a7eac40 in 6model.reprs.vmarray.storage.Storage(6model.reprs.VMArray.S__struct_6).setSizeWith <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/vmarray/storage.zig
+    #3 0x7fca8a7eac40 in 6model.reprs.vmarray.storage.Storage(6model.reprs.VMArray.S__struct_6).setSize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/vmarray/storage.zig:119:24
+    #4 0x7fca8a7e873a in 6model.reprs.vmarray.elements.bindIndex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/vmarray/elements.zig:170:42
+    #5 0x7fca8a7e873a in MVM_VMArray_bind_pos <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/vmarray/elements.zig:527:32
+    #6 0x7fca8a9818e0 in MVM_repr_bind_pos_i <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:291:5
+    #7 0x7bca88044c2b  (<unknown module>)
+
+==2138515==Register values:
+rax = 0x00007caa88252260  rbx = 0x0000000000000001  rcx = 0x00007caa88252280  rdx = 0x0020000000000001  
+rdi = 0x0000000000000007  rsi = 0x0000000000000000  rbp = 0x00007fffae6c3e90  rsp = 0x00007fffae6c3e90  
+ r8 = 0x0000fffffffffff8   r9 = 0x00000000000006e8  r10 = 0x00007caa88260060  r11 = 0x0000000000000007  
+r12 = 0x0020000000000001  r13 = 0x00007d4a881e0080  r14 = 0x00007bca8574f3d8  r15 = 0x00007bfa8840f2a0  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /usr/lib/zig/compiler_rt.zig:606:10 in compiler_rt.memsetSmallPowerOf2__func_2
+==2138515==ABORTING
+----
+exit: 66

@@ -1,0 +1,41 @@
+prefix	run	exit	seconds	ok lines	report
+kba-c4	1	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7fab1447012e bp 0x7baaf66454d0 sp 0x7baaf6645420 T
+kba-c4	2	66	5	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7ffaf187012e bp 0x7bfad510a4d0 sp 0x7bfad510a420 T
+kba-c4	3	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7ff24f47012e bp 0x7bf22e4424d0 sp 0x7bf22e442420 T
+kba-c4	4	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f7f24e7012e bp 0x7b7f17edf4d0 sp 0x7b7f17edf420 T
+kba-c4	5	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f942267012e bp 0x7b94060f74d0 sp 0x7b94060f7420 T
+kba-c4	6	66	5	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f6a0bc7012e bp 0x7b69fdc414d0 sp 0x7b69fdc41420 T
+kba-c4	7	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f63e307012e bp 0x7b63c54d04d0 sp 0x7b63c54d0420 T
+kba-c4	8	66	5	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7fa32d47012e bp 0x7ba30b96b4d0 sp 0x7ba30b96b420 T
+kba-c4	9	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f2bc267012e bp 0x7b2ba69434d0 sp 0x7b2ba6943420 T
+kba-c4	10	66	5	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f975b67012e bp 0x7b97398e44d0 sp 0x7b97398e4420 T
+kba-zz	1	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f5e9bc70d2e bp 0x7b5e7f62e4d0 sp 0x7b5e7f62e420 T
+kba-zz	2	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f159c870d2e bp 0x7b157ba8d4d0 sp 0x7b157ba8d420 T
+kba-zz	3	66	5	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f612dc70d2e bp 0x7b610e7044d0 sp 0x7b610e704420 T
+kba-zz	4	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7fa006c70d2e bp 0x7b9fe61b74d0 sp 0x7b9fe61b7420 T
+kba-zz	5	66	5	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f4a1aa70d2e bp 0x7b4a0b1b34d0 sp 0x7b4a0b1b3420 T
+kba-zz	6	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f7c02470d2e bp 0x7b7be47df4d0 sp 0x7b7be47df420 T
+kba-zz	7	66	5	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f2256e70d2e bp 0x7b223aacd4d0 sp 0x7b223aacd420 T
+kba-zz	8	66	6	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f15ae470d2e bp 0x7b1591f734d0 sp 0x7b1591f73420 T
+kba-zz	9	0	6	10	
+kba-zz	10	66	5	4	ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f4e00e70d2e bp 0x7b4dded1b4d0 sp 0x7b4dded1b420 T
+kb1-c4	1	0	2	10	
+kb1-c4	2	0	2	10	
+kb1-c4	3	0	2	10	
+kb1-c4	4	0	1	10	
+kb1-c4	5	0	2	10	
+kb1-c4	6	0	2	10	
+kb1-c4	7	0	2	10	
+kb1-c4	8	0	2	10	
+kb1-c4	9	0	1	10	
+kb1-c4	10	0	2	10	
+kb1-zz	1	0	2	10	
+kb1-zz	2	0	2	10	
+kb1-zz	3	0	2	10	
+kb1-zz	4	0	2	10	
+kb1-zz	5	0	1	10	
+kb1-zz	6	0	2	10	
+kb1-zz	7	0	2	10	
+kb1-zz	8	0	2	10	
+kb1-zz	9	0	2	10	
+kb1-zz	10	0	2	10	

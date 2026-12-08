@@ -1,0 +1,8 @@
+probe: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb1-zz/lib/libmoar.so
+run:    MVM_SPESH_DISABLE=1 LD_LIBRARY_PATH=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb1-zz/lib /tmp/claude-1000/tune-zig-prefix/bin/nqp-m oslice-delegate.nqp 
+----
+elems through the delegate: 4
+atpos 1 through the delegate: b
+MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+----
+exit: 1

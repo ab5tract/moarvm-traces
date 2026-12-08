@@ -1,0 +1,6 @@
+# sha256 of the default build's outputs, installed to the same scratch prefix, at 1223981c6 (before) and with the option's change (after, the tree of 69e71d642)
+before: 6fc2966c0e69a529798747663c3ca80a028134edcea9538b8b4f7e9557372e0d  lib/libmoar.so
+before: 365bef82c84263b2468bac027969cebfdaf87d77fd825439c59a560763433fe4  bin/moar
+after:  6fc2966c0e69a529798747663c3ca80a028134edcea9538b8b4f7e9557372e0d  lib/libmoar.so
+after:  365bef82c84263b2468bac027969cebfdaf87d77fd825439c59a560763433fe4  bin/moar
+cmp before.cmds after.cmds: exit 0 (the 15 zig build-lib/build-exe/build-obj commands of `zig build install --verbose`, sorted)

@@ -1,0 +1,37 @@
+1..10
+ok 1 - closed promise is kept for every closed channel drained by poll
+ok 2 - await on every drained closed channel returns
+ok 3 - closed promise is kept for every closed channel drained by receive
+ok 4 - closed promise is broken with the failure for every failed channel drained by poll
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==2166628==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f942267012e bp 0x7b94060f74d0 sp 0x7b94060f7420 T21)
+==2166628==The signal is caused by a WRITE memory access.
+==2166628==HINT: address points to the zero page.
+    #0 0x7f942267012e in run_handler <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39
+    #1 0x7f942267241e in MVM_exception_throwobj <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:812:5
+    #2 0x7f94226a13e0 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #3 0x7f94226f526c in start_thread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:101:5
+    #4 0x7f942331a6a6 in asan_thread_start /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:306:28
+    #5 0x7f9421098041  (/usr/lib/libc.so.6+0x98041) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7f942112072b  (/usr/lib/libc.so.6+0x12072b) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+
+==2166628==Register values:
+rax = 0x0000000000000012  rbx = 0x00007b94060f7420  rcx = 0x0000000000000000  rdx = 0x0000000000000028  
+rdi = 0x00007bd421e2f9d0  rsi = 0x00007b9400d46d20  rbp = 0x00007b94060f74d0  rsp = 0x00007b94060f7420  
+ r8 = 0x0000000000000000   r9 = 0x00007fffffffff01  r10 = 0x00007fffffffff01  r11 = 0x54022e89539a3901  
+r12 = 0x00007b940126d228  r13 = 0x00007b940126d200  r14 = 0x00007b9400d46c80  r15 = 0x00007b94048a3a40  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39 in run_handler
+Thread T21 created by T0 here:
+    #0 0x7f94232ff838 in pthread_create /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:317:3
+    #1 0x7f942258a58d in uv_thread_create_ex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libuv/src/unix/thread.c:181:9
+    #2 0x7f942258a355 in uv_thread_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libuv/src/unix/thread.c:129:10
+    #3 0x7f94226f4e0f in MVM_thread_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:185:18
+    #4 0x7f9422686513 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3879:17
+    #5 0x0000010033c4 in main /tmp/kbasan.FNGtjo/suites/rakudo/src/vm/moar/runner/main.c:517:5
+    #6 0x7f9421027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f94210278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x000001002944 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/rakudo-m+0x1002944)
+
+==2166628==ABORTING

@@ -1,0 +1,6 @@
+===SORRY!===
+  <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp version 2026.11 is outdated, 2026.11-15-gcb713bcac expected. at /tmp/kbasan.FNGtjo/suites/rakudo/3rdparty/nqp-configure/lib/NQP/Config.pm line 192.
+ at /tmp/kbasan.FNGtjo/suites/rakudo/3rdparty/nqp-configure/lib/NQP/Config.pm line 34.
+	NQP::Config::__ANON__("===SORRY!===\x{a}  <home>/code/raku/x.core/zmoarz/rakud"...) called at /tmp/kbasan.FNGtjo/suites/rakudo/3rdparty/nqp-configure/lib/NQP/Config.pm line 192
+	NQP::Config::sorry(NQP::Config::Rakudo=HASH(0x5580594a2550), "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.s"...) called at /tmp/kbasan.FNGtjo/suites/rakudo/tools/lib/NQP/Config/Rakudo.pm line 687
+	NQP::Config::Rakudo::gen_nqp(NQP::Config::Rakudo=HASH(0x5580594a2550)) called at Configure.pl line 146

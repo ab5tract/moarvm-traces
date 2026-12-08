@@ -1,0 +1,12 @@
+Using <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp (version 2026.11-19-g0a9a097f8 / MoarVM 2026.11-513-g69e71d642).
+Cleaning up ...
+
+You can now use 'make' to build Rakudo.
+After that, 'make test' will run some tests and
+'make install' will install Rakudo.
++++ Cleaning up MOAR
+rm -f -- perl6
+rm -f -- rakudo
+rm -f -- gen/rakudo
+rm -rf -- gen/build_rakudo_home
+'/usr/bin/perl' -I'/tmp/kbasan.FNGtjo/suites/rakudo/tools/lib' -I'/tmp/kbasan.FNGtjo/suites/rakudo/3rdparty/nqp-configure/lib' '/tmp/kbasan.FNGtjo/suites/rakudo/tools/build/clean-precomps.pl' '/tmp/kbasan.FNGtjo/suites/rakudo'

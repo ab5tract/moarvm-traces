@@ -1,0 +1,6 @@
+probe: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib/libmoar.so
+run:   ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 MVM_SPESH_DISABLE=1 LD_LIBRARY_PATH=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m typeobj-bindpos-jit.nqp write
+----
+write: died 3 returned 199997 msg [bindpos_i requires a concrete object (got a  type object instead)] last []
+----
+exit: 0

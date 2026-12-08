@@ -1,0 +1,37 @@
+
+=================================================================
+==2192722==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 152 byte(s) in 2 object(s) allocated from:
+    #0 0x7fab73d1d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fab731fcf88 in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7fab731fcf88 in set_dimensions <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:700:25
+    #3 0x7fab7317ea4a in MVM_repr_set_dimensions <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:65:9
+    #4 0x7fab7308569b in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4663:17
+    #5 0x000001003931 in main <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #6 0x7fab71a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7fab71a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x000001003294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/moar+0x1003294)
+
+Direct leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fab73d1d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fab731fb6f5 in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7fab731fb6f5 in set_dimensions <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:700:25
+    #3 0x7fab731fb6f5 in set_elems.7581 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:725:5
+    #4 0x7fab730a1152 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2342:17
+    #5 0x000001003931 in main <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #6 0x7fab71a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7fab71a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x000001003294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/moar+0x1003294)
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7fab73d1d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fab731fabca in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7fab731fabca in allocate.7577 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:62:54
+    #3 0x7fab730760df in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:1727:45
+    #4 0x000001003931 in main <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #5 0x7fab71a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7fab71a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x000001003294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/moar+0x1003294)
+
+SUMMARY: AddressSanitizer: 192 byte(s) leaked in 4 allocation(s).

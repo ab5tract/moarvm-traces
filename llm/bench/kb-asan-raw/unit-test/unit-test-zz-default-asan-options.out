@@ -1,0 +1,946 @@
+test
++- unit-test
+   +- run test gc-test failure
+
+=================================================================
+==2172276==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 792 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fa44b6c9f25 in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7fa44b6c9f25 in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:8:28
+    #3 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #4 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #5 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #6 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #7 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #8 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #9 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #10 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 524288 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fa44b6c9f81 in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7fa44b6c9f81 in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:17:31
+    #3 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #4 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #5 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #6 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #7 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #8 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #9 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #10 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 131072 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7fa44b6e5c16 in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:5:17
+    #2 0x7fa44b6e5c16 in allocate_region <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/callstack.c:6:34
+    #3 0x7fa44b6e5c16 in MVM_callstack_init <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/callstack.c:148:57
+    #4 0x7fa44b6ca0ae in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:35:5
+    #5 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #6 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #7 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #8 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #9 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #10 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #11 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #12 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #14 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 1600 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fa44b646a76 in moar_c.MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11677:34
+    #2 0x7fa44b646a76 in gc.gen2.create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/gen2.zig:131:55
+    #3 0x7fa44b646a76 in MVM_gc_gen2_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/gen2.zig:381:18
+    #4 0x7fa44b6ca08a in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:32:16
+    #5 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #6 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #7 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #8 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #9 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #10 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #11 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #12 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #14 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 512 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7fa44b6ca05a in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:5:17
+    #2 0x7fa44b6ca05a in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:29:27
+    #3 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #4 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #5 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #6 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #7 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #8 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #9 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #10 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 256 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fa44b59d757 in mp_init <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libtommath/bn_mp_init.c:10:25
+    #2 0x7fa44b6ca118 in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:44:20
+    #3 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #4 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #5 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #6 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #7 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #8 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #9 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #10 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 256 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7fa44b646a96 in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x7fa44b646a96 in gc.gen2.create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/gen2.zig:136:52
+    #3 0x7fa44b646a96 in MVM_gc_gen2_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/gen2.zig:381:18
+    #4 0x7fa44b6ca08a in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:32:16
+    #5 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #6 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #7 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #8 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #9 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #10 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #11 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #12 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #14 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 256 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fa44b59d757 in mp_init <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libtommath/bn_mp_init.c:10:25
+    #2 0x7fa44b6ca19a in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:44:20
+    #3 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #4 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #5 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #6 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #7 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #8 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #9 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #10 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 256 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fa44b59d757 in mp_init <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libtommath/bn_mp_init.c:10:25
+    #2 0x7fa44b6ca159 in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:44:20
+    #3 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #4 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #5 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #6 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #7 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #8 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #9 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #10 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 128 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7fa44b6ca00b in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:5:17
+    #2 0x7fa44b6ca00b in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:24:27
+    #3 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #4 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #5 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #6 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #7 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #8 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #9 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #10 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7fa44b646a5f in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x7fa44b646a5f in gc.gen2.create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/gen2.zig:128:54
+    #3 0x7fa44b646a5f in MVM_gc_gen2_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/gen2.zig:381:18
+    #4 0x7fa44b6ca08a in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:32:16
+    #5 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #6 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #7 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #8 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #9 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #10 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #11 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #12 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #14 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7fa44b6ca16b in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:5:17
+    #2 0x7fa44b6ca16b in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:42:31
+    #3 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #4 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #5 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #6 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #7 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #8 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #9 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #10 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7fa44b6ca0e7 in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:5:17
+    #2 0x7fa44b6ca0e7 in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:42:31
+    #3 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #4 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #5 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #6 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #7 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #8 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #9 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #10 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fa44c31d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7fa44b6ca12a in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:5:17
+    #2 0x7fa44b6ca12a in MVM_tc_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threadcontext.c:42:31
+    #3 0x00000108a024 in test.orchestrate_test.registerThread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:72:41
+    #4 0x000001084a05 in test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:369:58
+    #5 0x00000101ec7c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #6 0x00000101e555 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #7 0x00000101e555 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #8 0x00000101e555 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #9 0x00000101e555 in main /usr/lib/zig/std/start.zig:754:28
+    #10 0x7fa44a027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fa44a0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x00000101be14 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test+0x101be14)
+
+SUMMARY: AddressSanitizer: 659512 byte(s) leaked in 14 allocation(s).
+error: test process unexpectedly exited with code 1
+failed command: ./.zig-cache/o/34c43c2d8bab7099caf2d2154fd14f83/gc-test --cache-dir=./.zig-cache --seed=0x629f4eb7 --listen=-
+
+test
++- unit-test
+   +- run test hash-str-test failure
+
+=================================================================
+==2172491==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 16 byte(s) in 2 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001123a0a in test.str_test.test.iteration matches MVMIter's protocol: start, first, delete current while holding next <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:214:33
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 16 byte(s) in 2 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001112bbf in test.str_test.test.APPEND (strategy 2) iteration with deletes matches MVMIter's protocol <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:706:33
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x0000011211cc in test.str_test.test.keyIsValid rejects a type object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:402:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001128cc6 in test.str_test.test.lookup of another key while a fresh entry's key is still null <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:116:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x0000011261e6 in test.str_test.test.insert, fetch, delete and count across the threshold <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:140:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001111347 in test.str_test.test.default ladder: MVMIter protocol survives the Robin Hood rung <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:754:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001120ecd in test.str_test.test.buildStrategy with the default strategy is build <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:441:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x00000111dfa7 in test.str_test.test.LOOKUP (strategy 1) round trip through the C-shaped API <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:472:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001125edc in test.str_test.test.insertNocheck of a fresh key returns an entry with the key filled in <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:190:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x00000110a513 in test.str_test.test.default ladder: random ops against std.AutoHashMap across the Robin Hood migration <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:815:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001118cf7 in test.str_test.test.APPEND (strategy 2) round trip <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:599:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x0000011233fc in test.str_test.test.migration marks the old block stale and publishes by CAS <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:269:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x00000111ab5d in test.str_test.test.LOOKUP (strategy 1) header set byte is the lookup set <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:571:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001106690 in test.fixkey_test.test.fixkey: insert 200 keys with entry_size 24; each fresh entry is malloced with its first word the key; foreach visits 200; fetch_nocheck finds each <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/fixkey_test.zig:50:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001121b39 in test.str_test.test.shallow copy of null and control-only tables <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:320:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001103ba3 in test.fixkey_test.test.fixkey: entry_size 0 indirects to the caller's static storage <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/fixkey_test.zig:117:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x00000112130c in test.str_test.test.allocated size is nonzero once built and grows at migration <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:364:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001114d86 in test.str_test.test.APPEND (strategy 2) shallow copy is independent <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:650:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x00000110631d in test.fixkey_test.test.fixkey: lvalue_fetch_nocheck of an absent key mallocs an entry with a NULL first word to fill in <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/fixkey_test.zig:95:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x00000111aed6 in test.str_test.test.LOOKUP (strategy 1) shallow copy is independent <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:523:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001102c9d in test.index_test.test.index: build(10), insert indices 0..9 of a 10-string list, fetch each by string, fetch of an absent string is NOT_FOUND, shallow_copy iterates the same <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/index_test.zig:28:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001110442 in test.str_test.test.default ladder: shallow copy of a Robin Hood-rung table is independent <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:787:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001101eb2 in test.index_test.test.index: growth from the minimum size keeps every index findable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/index_test.zig:92:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb874f1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001101add in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+    #2 0x000001101add in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+    #3 0x000001101add in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+    #4 0x000001101add in mem.Allocator.allocBytesAligned__func_160 /usr/lib/zig/std/mem/Allocator.zig:325:35
+    #5 0x000001101add in mem.Allocator.createAdvancedWithRetAddr /usr/lib/zig/std/mem/Allocator.zig:195:79
+    #6 0x000001101add in mem.Allocator.create__func_1308 /usr/lib/zig/std/mem/Allocator.zig:171:39
+    #7 0x000001101add in test.keys.makeNamed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:27:47
+    #8 0x000001101add in test.keys.make <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/keys.zig:13:21
+    #9 0x000001129fe2 in test.str_test.test.unbuilt, control-only and built states through the C-shaped API <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/core/hash/test/str_test.zig:68:29
+    #10 0x00000105f28c in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+    #11 0x00000105eb74 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+    #12 0x00000105eb74 in start.callMain /usr/lib/zig/std/start.zig:789:88
+    #13 0x00000105eb74 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+    #14 0x00000105eb74 in main /usr/lib/zig/std/start.zig:754:28
+    #15 0x7fb872c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fb872c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x00000105c294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test+0x105c294)
+
+SUMMARY: AddressSanitizer: 208 byte(s) leaked in 26 allocation(s).
+error: test process unexpectedly exited with code 1
+failed command: ./.zig-cache/o/fe1ec649f484c4852a275d1bb39730d9/hash-str-test --cache-dir=./.zig-cache --seed=0x629f4eb7 --listen=-
+
+test
++- unit-test
+   +- run test repr-test 128 pass, 5 fail (133 total)
+error: 'test.vmarray_elements_test.test.deserialize refuses a size it cannot allocate' failed:
+       child output lacks "Memory allocation failed; could not allocate 9223372036854775808 bytes":
+       =================================================================
+       ==2174768==ERROR: AddressSanitizer: requested allocation size 0x8000000000000000 (0x8000000000001000 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)
+           #0 0x7f632471d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+           #1 0x0000010fbd25 in moar_c.MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34
+           #2 0x0000010fbd25 in moar.mvmAlloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:350:27
+           #3 0x0000010fbd25 in mem.Allocator.rawAlloc /usr/lib/zig/std/mem/Allocator.zig:147:26
+           #4 0x0000010fbd25 in reprs.vmarray.storage.Storage(test.vmarray_elements_test.zig_serial__struct_1679).alloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/vmarray/storage.zig:59:41
+           #5 0x0000010fbd25 in reprs.vmarray.serial.Serial(reprs.vmarray.storage.Storage(test.vmarray_elements_test.zig_serial__struct_1679)).deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/vmarray/serial.zig:284:58
+           #6 0x0000010fbc7d in test.vmarray_elements_test.deserializeCount <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/test/vmarray_elements_test.zig:2507:16
+           #7 0x0000010f4444 in test.vmarray_elements_test.childThrow__func_1649 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/test/vmarray_elements_test.zig:1245:9
+           #8 0x0000010f5e44 in test.vmarray_elements_test.test.deserialize refuses a size it cannot allocate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/test/vmarray_elements_test.zig:2560:46
+           #9 0x00000102f1cc in test_runner.mainServer /usr/lib/zig/compiler/test_runner.zig:143:68
+           #10 0x00000102eab4 in test_runner.main /usr/lib/zig/compiler/test_runner.zig:72:26
+           #11 0x00000102eab4 in start.callMain /usr/lib/zig/std/start.zig:789:88
+           #12 0x00000102eab4 in start.callMainWithArgs /usr/lib/zig/std/start.zig:729:20
+           #13 0x00000102eab4 in main /usr/lib/zig/std/start.zig:754:28
+           #14 0x7f6322427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+           #15 0x7f63224278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+           #16 0x00000102be44 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/2172e50b42e2d7d76de38f3b9e4a541a/repr-test+0x102be44)
+       
+       ==2174768==HINT: if you don't care about these errors you may set allocator_may_return_null=1
+       SUMMARY: AddressSanitizer: allocation-size-too-big <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/.zig-cache/o/c9b058d60b486cd5cda5e9f6ef234f5e/moar_c.zig:11665:34 in moar_c.MVM_malloc
+       ==2174768==ABORTING
+error: 'test.p6int_test.test.deserialize_repr_data checks what it read before it allocates, and a type it read is composed and used' failed:
+       expected 0, found 1
+       row 7, zig
+error: 'test.p6int_test.test.deserialize_stable_size checks what it reads as deserialize_repr_data does, and the two make one block' failed:
+       expected 0, found 1
+       row 5, zig
+error: 'test.p6num_test.test.deserialize_repr_data accepts 32 and 64 bits, checks before it allocates, and a type it read is composed and used' failed:
+       expected 0, found 1
+       row 10, zig
+error: 'test.p6num_test.test.deserialize_stable_size checks what it reads as deserialize_repr_data does, and the two make one block' failed:
+       expected 0, found 1
+       row 4, zig
+failed command: ./.zig-cache/o/2172e50b42e2d7d76de38f3b9e4a541a/repr-test --cache-dir=./.zig-cache --seed=0x629f4eb7 --listen=-
+
+Build Summary: 102/107 steps succeeded (3 failed); 141/146 tests passed (5 failed)
+test transitive failure
++- run installed moar --version success 22ms
+|  +- install success
+|     +- install moar success
+|     |  +- compile lib moar fast native-native success 1m MaxRSS:3G
+|     |     +- configure autoconf_at header build/config.h.in to gen/config.h cached
+|     |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |     +- WriteFile jit/core_templates.h cached
+|     |     |  +- run exe expr_template_compiler (core_templates.h) cached
+|     |     |  |  +- compile exe expr_template_compiler safe native cached 6ms MaxRSS:41M
+|     |     |  +- run exe tiler_table_generator (tile_pattern.h) cached
+|     |     |     +- compile exe tiler_table_generator safe native cached 8ms MaxRSS:35M
+|     |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |     +- WriteFile cached
+|     |     +- compile obj moar_zig fast native-native cached 15ms MaxRSS:41M
+|     |     |  +- options cached
+|     |     |  +- translate-c moar_c cached
+|     |     |  |  +- compile exe translate-c debug native cached 7ms MaxRSS:41M
+|     |     |  |  |  +- options cached
+|     |     |  |  |  +- options cached
+|     |     |  |  |  +- options cached
+|     |     |  |  |  +- run exe generate-def (aarch64.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native cached 8ms MaxRSS:35M
+|     |     |  |  |  +- run exe generate-def (amdgcn.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (arm.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (bpf.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (common.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (hexagon.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (loongarch.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (mips.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (neon.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (nvptx.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (powerpc.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (riscv.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (s390x.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (ve.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (wasm.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (x86_64.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (x86.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (xcore.zig) cached
+|     |     |  |  |     +- compile exe generate-def debug native (reused)
+|     |     |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |     +- WriteFile cached
+|     |     +- compile lib uv fast native-native cached 14ms MaxRSS:37M
+|     |     +- WriteFile cached
+|     |     +- compile lib tommath fast native-native cached 13ms MaxRSS:40M
+|     |     +- WriteFile cached
+|     |     +- compile lib dyncall fast native-native cached 14ms MaxRSS:40M
+|     |     +- WriteFile cached
+|     |     +- compile lib sha1 fast native-native cached 13ms MaxRSS:39M
+|     |     +- WriteFile cached
+|     |     +- compile lib cmp fast native-native cached 13ms MaxRSS:39M
+|     |     +- run exe minilua (emit.c) cached
+|     |     |  +- compile exe minilua fast native cached 15ms MaxRSS:37M
+|     |     +- run exe fill_prefix (config.c) success 7ms
+|     |     |  +- compile exe fill_prefix debug native cached 4ms MaxRSS:40M
+|     |     |  +- WriteFile config.c.in cached
+|     |     +- compile obj moar_zig fast native-native (+3 more reused dependencies)
+|     |     +- compile lib uv fast native-native (reused)
+|     |     +- compile lib tommath fast native-native (reused)
+|     |     +- compile lib dyncall fast native-native (reused)
+|     |     +- compile lib sha1 fast native-native (reused)
+|     |     +- compile lib cmp fast native-native (reused)
+|     +- install moar success
+|     |  +- compile exe moar fast native-native success 95ms MaxRSS:53M
+|     |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- install tools/libmoar.so-gdb.py to libmoar.so-gdb.py cached
+|     +- install lib/MAST/Nodes.nqp to Nodes.nqp cached
+|     +- install lib/MAST/Ops.nqp to Ops.nqp cached
+|     +- install generated to moar.pc success
+|        +- run exe fill_prefix (moar.pc) success 7ms
+|           +- compile exe fill_prefix debug native (reused)
+|           +- WriteFile moar.pc.in cached
++- run installed moar on nqp stage0 success 174ms
+|  +- install (+6 more reused dependencies)
++- run installed moar with forced JIT success 1s
+|  +- install (+6 more reused dependencies)
++- unit-test transitive failure
+   +- run test cached
+   |  +- compile test debug native cached 5ms MaxRSS:40M
+   |     +- options cached
+   +- run test cached
+   |  +- compile test debug native cached 6ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 4ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 6ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 6ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 6ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 6ms MaxRSS:39M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 6ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 5ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 5ms MaxRSS:39M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 5ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 6ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 8ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 6ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 6ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 5ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test shim-test 13 pass (13 total) 96ms MaxRSS:324M
+   |  +- compile test shim-test fast native-native success 12s MaxRSS:501M
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- WriteFile moar success
+   |     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- translate-c moar_c (+2 more reused dependencies)
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   +- run test hash-str-test failure
+   |  +- compile test hash-str-test fast native-native success 23s MaxRSS:802M
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- WriteFile moar (+2 more reused dependencies)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- translate-c moar_c (+2 more reused dependencies)
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- options cached
+   |     +- options (reused)
+   +- run test gc-test failure
+   |  +- compile test gc-test fast native-native success 14s MaxRSS:558M
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- WriteFile moar (+2 more reused dependencies)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- translate-c moar_c (+2 more reused dependencies)
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- options (reused)
+   +- run test repr-test 128 pass, 5 fail (133 total)
+      +- compile test repr-test fast native-native success 26s MaxRSS:863M
+         +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+         +- WriteFile moar (+2 more reused dependencies)
+         +- compile lib moar fast native-native (+24 more reused dependencies)
+         +- compile lib moar fast native-native (+24 more reused dependencies)
+         +- translate-c moar_c (+2 more reused dependencies)
+         +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+         +- options (reused)
+

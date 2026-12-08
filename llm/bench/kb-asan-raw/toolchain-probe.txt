@@ -1,0 +1,184 @@
+$ zig version
+0.17.1
+exit: 0
+
+$ zig cc --version
+clang version 22.1.8
+Target: x86_64-unknown-linux6.12.117-gnu2.44.0
+Thread model: posix
+InstalledDir: /usr/bin
+exit: 0
+
+$ clang --version
+clang version 23.1.5
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+exit: 0
+
+$ gcc --version
+gcc (GCC) 16.2.1 20260810
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+exit: 0
+
+# 1. zig alone: compile and link
+$ zig cc -g -O1 -fsanitize=address use-after-free.c -o use-after-free-zig-alone
+ld.lld: error: undefined symbol: __asan_report_load1
+>>> referenced by use-after-free.c:7
+>>>               <home>/.cache/zig/o/5de33be299f810512e8261ea27394399/use-after-free.o:(main)
+
+ld.lld: error: undefined symbol: __asan_init
+>>> referenced by use-after-free.c
+>>>               <home>/.cache/zig/o/5de33be299f810512e8261ea27394399/use-after-free.o:(asan.module_ctor)
+
+ld.lld: error: undefined symbol: __asan_version_mismatch_check_v8
+>>> referenced by use-after-free.c
+>>>               <home>/.cache/zig/o/5de33be299f810512e8261ea27394399/use-after-free.o:(asan.module_ctor)
+
+ld.lld: error: undefined symbol: __asan_register_elf_globals
+>>> referenced by use-after-free.c
+>>>               <home>/.cache/zig/o/5de33be299f810512e8261ea27394399/use-after-free.o:(asan.module_ctor)
+
+ld.lld: error: undefined symbol: __asan_unregister_elf_globals
+>>> referenced by use-after-free.c
+>>>               <home>/.cache/zig/o/5de33be299f810512e8261ea27394399/use-after-free.o:(asan.module_dtor)
+exit: 1
+
+# 2. zig compiles the object; what it asks of a runtime
+$ zig cc -g -O1 -fsanitize=address -c use-after-free.c -o use-after-free.o
+exit: 0
+
+$ nm use-after-free.o | grep asan
+0000000000000008 C ___asan_globals_registered
+                 U __asan_init
+0000000000000000 t asan.module_ctor
+0000000000000000 t asan.module_dtor
+                 U __asan_register_elf_globals
+                 U __asan_report_load1
+                 U __asan_unregister_elf_globals
+                 U __asan_version_mismatch_check_v8
+                 w __start_asan_globals
+                 w __stop_asan_globals
+
+# 3. the runtimes on this machine and the interface version they export
+$ ls /usr/lib/zig
+build-web
+c
+compiler
+compiler_rt
+compiler_rt.zig
+c.zig
+docs
+fuzzer.zig
+include
+init
+libc
+libcxx
+libcxxabi
+libtsan
+libunwind
+lldb
+std
+ubsan_rt.zig
+zig.h
+exit: 0
+
+$ clang -print-file-name=libclang_rt.asan.so
+/usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.so
+exit: 0
+
+$ clang -print-file-name=libclang_rt.asan-x86_64.so
+/usr/lib/clang/23/lib/linux/libclang_rt.asan-x86_64.so
+exit: 0
+
+$ nm -D /usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.so | grep version_mismatch
+0000000000127c50 T __asan_version_mismatch_check_v8
+
+$ nm -D /usr/lib/libasan.so.8 | grep version_mismatch
+000000000013caf0 T __asan_version_mismatch_check_v8
+
+# 4. zig's object linked by zig cc with the system clang's shared runtime
+$ zig cc use-after-free.o -o use-after-free-clang-runtime /usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.so -Wl,-rpath,/usr/lib/clang/23/lib/x86_64-pc-linux-gnu
+exit: 0
+
+$ ./use-after-free-clang-runtime
+=================================================================
+==2092009==ERROR: AddressSanitizer: heap-use-after-free on address 0x7b420efe0010 at pc 0x000001001a7e bp 0x7fffdc047a90 sp 0x7fffdc047a88
+READ of size 1 at 0x7b420efe0010 thread T0
+    #0 0x000001001a7d in main /tmp/kbasan.FNGtjo/probe-work/use-after-free.c:7:20
+    #1 0x7f2210027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #2 0x7f22100278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x000001001944 in _start (/tmp/kbasan.FNGtjo/probe-work/use-after-free-clang-runtime+0x1001944)
+
+0x7b420efe0010 is located 0 bytes inside of 16-byte region [0x7b420efe0010,0x7b420efe0020)
+freed by thread T0 here:
+    #0 0x7f221051cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
+    #1 0x000001001a3d in main /tmp/kbasan.FNGtjo/probe-work/use-after-free.c:6:5
+    #2 0x7f2210027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f22100278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x000001001944 in _start (/tmp/kbasan.FNGtjo/probe-work/use-after-free-clang-runtime+0x1001944)
+
+previously allocated by thread T0 here:
+    #0 0x7f221051d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001001a32 in main /tmp/kbasan.FNGtjo/probe-work/use-after-free.c:4:19
+    #2 0x7f2210027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f22100278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x000001001944 in _start (/tmp/kbasan.FNGtjo/probe-work/use-after-free-clang-runtime+0x1001944)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /tmp/kbasan.FNGtjo/probe-work/use-after-free.c:7:20 in main
+exit: 1
+
+# 5. zig's object linked by zig cc with gcc's shared runtime
+$ zig cc use-after-free.o -o use-after-free-gcc-runtime /usr/lib/libasan.so.8
+exit: 0
+
+$ ./use-after-free-gcc-runtime
+=================================================================
+==2092049==ERROR: AddressSanitizer: heap-use-after-free on address 0x7c09811e0010 at pc 0x000001001a3e bp 0x7ffd961ec8b0 sp 0x7ffd961ec8a0
+READ of size 1 at 0x7c09811e0010 thread T0
+    #0 0x000001001a3d in main /tmp/kbasan.FNGtjo/probe-work/use-after-free.c:7
+    #1 0x7fe982427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #2 0x7fe9824278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x000001001904 in _start (/tmp/kbasan.FNGtjo/probe-work/use-after-free-gcc-runtime+0x1001904)
+
+0x7c09811e0010 is located 0 bytes inside of 16-byte region [0x7c09811e0010,0x7c09811e0020)
+freed by thread T0 here:
+    #0 0x7fe98292ae91  (/usr/lib/libasan.so.8+0x12ae91) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+    #1 0x0000010019fd in main /tmp/kbasan.FNGtjo/probe-work/use-after-free.c:6
+exit: 1
+
+# 6. zig's object linked with the system clang's static runtime
+$ zig cc use-after-free.o -o use-after-free-static-runtime -Wl,--whole-archive /usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.a -Wl,--no-whole-archive -lpthread -ldl -lm -lrt
+ld.lld: error: undefined symbol: _Unwind_Backtrace
+>>> referenced by sanitizer_unwind_linux_libcdep.cpp.o:(__sanitizer::BufferedStackTrace::UnwindSlow(unsigned long, unsigned int)) in archive /usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.a
+>>> referenced by sanitizer_unwind_linux_libcdep.cpp.o:(__sanitizer::BufferedStackTrace::UnwindSlow(unsigned long, void*, unsigned int)) in archive /usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.a
+
+ld.lld: error: undefined symbol: _Unwind_GetIP
+>>> referenced by sanitizer_unwind_linux_libcdep.cpp.o:(__sanitizer::(anonymous namespace)::Unwind_Trace(_Unwind_Context*, void*)) in archive /usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.a
+exit: 1
+
+# 7. leak detection: a block that is lost
+$ zig cc -g -O0 -fsanitize=address -c leak.c -o leak.o
+exit: 0
+
+$ zig cc leak.o -o leak /usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.so -Wl,-rpath,/usr/lib/clang/23/lib/x86_64-pc-linux-gnu
+exit: 0
+
+$ ./leak
+
+=================================================================
+==2092137==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 100 byte(s) in 1 object(s) allocated from:
+    #0 0x7fb14171d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x000001001878 in main /tmp/kbasan.FNGtjo/probe-work/leak.c:2:37
+    #2 0x7fb141227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7fb1412278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x000001001784 in _start (/tmp/kbasan.FNGtjo/probe-work/leak+0x1001784)
+
+SUMMARY: AddressSanitizer: 100 byte(s) leaked in 1 allocation(s).
+exit: 1
+

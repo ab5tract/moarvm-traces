@@ -50,11 +50,17 @@
 # LD_LIBRARY_PATH at the prefix's libmoar: core dumps off, timeout 120 s,
 # systemd-run --user --scope -p MemoryMax=4G; the caller's MVM_*, NQP_*,
 # RAKU*, PERL6*, MIMALLOC_* and MALLOC_* variables are removed.
+# With KB2_NQP_BIN=<path of an nqp-m> in the environment that runner is used
+# instead. An AddressSanitizer prefix (-Dasan, kb-asan.md) needs it: its
+# libmoar starts only under a runner that is linked with the runtime, such
+# as the nqp-m installed in kba-zz. ASAN_OPTIONS is not removed, so the
+# caller's value reaches the compilations and the cases alike.
 # Exit 0 when every program ran (whatever it did); 64 on misuse.
 script_dir=$(cd "$(dirname "$0")" && pwd)
 moarvm_dir=$(cd "$script_dir/../../../../.." && pwd)
 prefix_root=$moarvm_dir/.superpowers/pb
-nqp_bin=/tmp/claude-1000/tune-zig-prefix/bin/nqp-m
+nqp_bin=${KB2_NQP_BIN:-/tmp/claude-1000/tune-zig-prefix/bin/nqp-m}
+[ -x "$nqp_bin" ] || { echo "run.sh: no runner $nqp_bin" >&2; exit 64; }
 [ $# -ge 2 ] || { echo "usage: run.sh OUT_DIR PREFIX..." >&2; exit 64; }
 out_dir=$1; shift
 mkdir -p "$out_dir" || exit 64
@@ -64,7 +70,7 @@ for prefix_name in "$@"; do
 done
 extra_environment=$KB2_EXTRA_ENV
 gc_hook=$KB2_GC_HOOK
-scrub_options="-u LD_PRELOAD -u KB2_EXTRA_ENV -u KB2_GC_HOOK"
+scrub_options="-u LD_PRELOAD -u KB2_EXTRA_ENV -u KB2_GC_HOOK -u KB2_NQP_BIN"
 for variable_name in $(env | sed -n 's/^\(MVM_[A-Za-z0-9_]*\|NQP_[A-Za-z0-9_]*\|RAKU[A-Za-z0-9_]*\|PERL6[A-Za-z0-9_]*\|MIMALLOC_[A-Za-z0-9_]*\|MALLOC_[A-Za-z0-9_]*\|KB2_[A-Za-z0-9_]*\)=.*/\1/p'); do
     scrub_options="$scrub_options -u $variable_name"
 done

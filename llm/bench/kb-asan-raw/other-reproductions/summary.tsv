@@ -1,0 +1,17 @@
+entry	prefix	setting	exit	first lines
+OB23	kb1-c4	spesh	139	timeout: the monitored command dumped core
+OB22	kb1-c4	spesh	1	elems through the delegate: 4 | atpos 1 through the delegate: b | MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+OB23	kb1-c4	nospesh	0	write: died 3 returned 199997 msg [bindpos_i requires a concrete object (got a  type object instead)] last []
+OB22	kb1-c4	nospesh	1	elems through the delegate: 4 | atpos 1 through the delegate: b | MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+OB23	kb1-zz	spesh	139	timeout: the monitored command dumped core
+OB22	kb1-zz	spesh	1	elems through the delegate: 4 | atpos 1 through the delegate: b | MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+OB23	kb1-zz	nospesh	0	write: died 3 returned 199997 msg [bindpos_i requires a concrete object (got a  type object instead)] last []
+OB22	kb1-zz	nospesh	1	elems through the delegate: 4 | atpos 1 through the delegate: b | MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+OB23	kba-c4	spesh	66	==2138401==ERROR: AddressSanitizer: unknown-crash on address 0x207caad2652260 at pc 0x7fcad591addf bp 0x7ffc1a995ca0 sp 0x7ffc1a995470 | WRITE of size 9007199254740993 at 0x207caad2652260 thread T0 |     #0 0x7fcad591adde in __asan_memset /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:69:3
+OB22	kba-c4	spesh	1	elems through the delegate: 4 | atpos 1 through the delegate: b | ==2138449==WARNING: AddressSanitizer failed to allocate 0x7fff800000008 bytes
+OB23	kba-c4	nospesh	0	write: died 3 returned 199997 msg [bindpos_i requires a concrete object (got a  type object instead)] last []
+OB22	kba-c4	nospesh	1	elems through the delegate: 4 | atpos 1 through the delegate: b | ==2138490==WARNING: AddressSanitizer failed to allocate 0x7fff800000008 bytes
+OB23	kba-zz	spesh	66	AddressSanitizer:DEADLYSIGNAL | ==2138515==ERROR: AddressSanitizer: SEGV on unknown address 0x7caa88260000 (pc 0x7fca8a7de3f1 bp 0x7fffae6c3e90 sp 0x7fffae6c3e90 T0) | ==2138515==The signal is caused by a WRITE memory access.
+OB22	kba-zz	spesh	1	elems through the delegate: 4 | atpos 1 through the delegate: b | ==2138534==WARNING: AddressSanitizer failed to allocate 0x7fff800000008 bytes
+OB23	kba-zz	nospesh	0	write: died 3 returned 199997 msg [bindpos_i requires a concrete object (got a  type object instead)] last []
+OB22	kba-zz	nospesh	1	elems through the delegate: 4 | atpos 1 through the delegate: b | ==2138575==WARNING: AddressSanitizer failed to allocate 0x7fff800000008 bytes

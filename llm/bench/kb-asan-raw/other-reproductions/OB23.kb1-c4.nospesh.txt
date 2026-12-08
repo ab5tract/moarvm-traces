@@ -1,0 +1,6 @@
+probe: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb1-c4/lib/libmoar.so
+run:    MVM_SPESH_DISABLE=1 LD_LIBRARY_PATH=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb1-c4/lib /tmp/claude-1000/tune-zig-prefix/bin/nqp-m typeobj-bindpos-jit.nqp write
+----
+write: died 3 returned 199997 msg [bindpos_i requires a concrete object (got a  type object instead)] last []
+----
+exit: 0

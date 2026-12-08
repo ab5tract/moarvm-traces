@@ -1,0 +1,16 @@
+== zig build install -Dasan=true -Dmimalloc=true
+error: -Dasan needs -Dmimalloc=false (AddressSanitizer has to own malloc); leave -Dmimalloc out and -Dasan turns it off
+error: configure command exited with code 1: .zig-cache/o/f6daaf210975581ec0ec08e2cab94734/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dasan=true -Dmimalloc=true
+exit 1
+== zig build install -Dasan-runtime=/usr/lib/libasan.so.8
+error: -Dasan-runtime needs -Dasan
+error: configure command exited with code 1: .zig-cache/o/f6daaf210975581ec0ec08e2cab94734/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dasan-runtime=/usr/lib/libasan.so.8
+exit 1
+== zig build install -Dasan=true -Dstatic=true
+error: -Dasan with -Dstatic=true has not been tried; build the shared libmoar
+error: configure command exited with code 1: .zig-cache/o/f6daaf210975581ec0ec08e2cab94734/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dasan=true -Dstatic=true
+exit 1
+== zig build install -Dasan=true -Dasan-runtime=libasan.so.8
+error: -Dasan-runtime must be an absolute path, got libasan.so.8
+error: configure command exited with code 1: .zig-cache/o/f6daaf210975581ec0ec08e2cab94734/configurer --zig /usr/bin/zig --build-root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -Dasan=true -Dasan-runtime=libasan.so.8
+exit 1

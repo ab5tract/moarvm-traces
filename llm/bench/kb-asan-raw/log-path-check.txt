@@ -1,0 +1,8 @@
+$ ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66:log_path=<dir>/report <kba-zz>/bin/nqp-m typeobj-bindpos-jit.nqp write   (the options of run-suites.sh; kba-c4 library through LD_LIBRARY_PATH)
+exit: 66   (nothing on standard output or standard error above this line)
+$ ls <dir>; head -4 <dir>/report.*
+report.<pid>
+=================================================================
+==2140015==ERROR: AddressSanitizer: unknown-crash on address 0x207c2ec4852420 at pc 0x7f4ec7b1addf bp 0x7fff589c45a0 sp 0x7fff589c3d70
+WRITE of size 9007199254740993 at 0x207c2ec4852420 thread T0
+    #0 0x7f4ec7b1adde in __asan_memset /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:69:3

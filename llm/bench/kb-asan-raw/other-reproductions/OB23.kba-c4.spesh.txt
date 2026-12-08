@@ -1,0 +1,19 @@
+probe: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-c4/lib/libmoar.so
+run:   ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  LD_LIBRARY_PATH=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-c4/lib <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m typeobj-bindpos-jit.nqp write
+----
+=================================================================
+==2138401==ERROR: AddressSanitizer: unknown-crash on address 0x207caad2652260 at pc 0x7fcad591addf bp 0x7ffc1a995ca0 sp 0x7ffc1a995470
+WRITE of size 9007199254740993 at 0x207caad2652260 thread T0
+    #0 0x7fcad591adde in __asan_memset /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:69:3
+    #1 0x7fcad4d9aeca in zero_slots <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/VMArray.c
+    #2 0x7fcad4d9aa4f in set_size_internal_with <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/VMArray.c
+    #3 0x7fcad4d93951 in set_size_internal <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/VMArray.c:531:5
+    #4 0x7fcad4d93951 in MVM_VMArray_bind_pos <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/VMArray.c:614:9
+    #5 0x7fcad4d80d10 in MVM_repr_bind_pos_i <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:291:5
+    #6 0x7fcad2b08c2b  (<unknown module>)
+
+Address 0x207caad2652260 is a wild pointer inside of access range of size 0x20000000000001.
+SUMMARY: AddressSanitizer: unknown-crash <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/VMArray.c in zero_slots
+==2138401==ABORTING
+----
+exit: 66

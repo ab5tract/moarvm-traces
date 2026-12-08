@@ -1,0 +1,21 @@
+2026-12-08 11:26:26 nqp-build start; load 0.56; nqp checkout 0a9a097f8; moar This is MoarVM version 2026.11-513-g69e71d642 built with JIT support
+2026-12-08 11:27:13 nqp-build end exit 0; 47 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib/libmoar.so;  
+2026-12-08 11:27:13 nqp-test start; load 0.86; jobs 4
+2026-12-08 11:27:30 nqp-test end exit 0; 17 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib/libmoar.so; Files=150, Tests=13746, 15 wallclock secs ( 0.73 usr  0.20 sys + 54.45 cusr 17.99 csys = 73.37 CPU) Result: PASS
+2026-12-08 11:27:30 nqp-install start; load 1.99
+2026-12-08 11:27:31 nqp-install end exit 0; 1 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib/libmoar.so;  
+2026-12-08 11:27:33 rakudo-build start; load 1.99; rakudo checkout 96e42c25eb, roast 9d4a9873c
+2026-12-08 11:35:25 rakudo-build end exit 0; 474 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib/libmoar.so;  
+2026-12-08 11:35:25 rakudo-test start; load 1.24; jobs 4
+2026-12-08 12:01:31 rakudo-test end exit 2; 1566 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib/libmoar.so; Files=600, Tests=11182, 1565 wallclock secs ( 4.53 usr  0.97 sys + 3606.63 cusr 2909.26 csys = 6521.39 CPU) Result: FAIL
+2026-12-08 12:01:31 rakudo-install start; load 1.29
+2026-12-08 12:03:19 rakudo-install end exit 0; 108 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib/libmoar.so;  
+2026-12-08 12:03:19 done
+2026-12-08 12:06:13 nqp-test-kba-c4 start; load 0.73; jobs 4
+2026-12-08 12:06:29 nqp-test-kba-c4 end exit 0; 16 s; reports 0; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-c4/lib/libmoar.so; Files=150, Tests=13746, 15 wallclock secs ( 0.67 usr  0.21 sys + 52.64 cusr 18.08 csys = 71.60 CPU) Result: PASS
+2026-12-08 12:06:29 rakudo-test-kba-c4 start; load 1.36; jobs 4
+2026-12-08 12:30:50 rakudo-test-kba-c4 end exit 2; 1461 s; reports 1; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-c4/lib/libmoar.so; Files=600, Tests=11176, 1460 wallclock secs ( 4.70 usr  0.92 sys + 3394.91 cusr 2863.51 csys = 6264.04 CPU) Result: FAIL
+2026-12-08 12:30:50 done
+2026-12-08 12:41:23 nqp-test-leaks start; load 1.40; jobs 4
+2026-12-08 12:41:42 nqp-test-leaks end exit 2; 19 s; reports 2; maps <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/lib/libmoar.so; Files=150, Tests=13744, 18 wallclock secs ( 0.68 usr  0.20 sys + 60.40 cusr 20.73 csys = 82.01 CPU) Result: FAIL
+2026-12-08 12:41:42 done

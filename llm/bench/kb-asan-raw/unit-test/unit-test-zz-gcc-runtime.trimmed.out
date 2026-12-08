@@ -1,0 +1,253 @@
+# zig build test -Dasan=true -Dasan-runtime=/usr/lib/libasan.so.8 --summary all --verbose, ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1; exit 1.
+# Trimmed: the verbose command lines and the lines of the six process memory maps are left out.
+test
++- unit-test
+   +- run test gc-test 56 pass, 5 skip, 6 crash (67 total)
+error: 'test.allocation_test.test.allocation observes INTERRUPT set by another thread' exited with code 1 with stderr:
+       ==2084225==ERROR: AddressSanitizer failed to deallocate 0x40000 (262144) bytes at address 0x7bafc30dd6b8 (error code: 22)
+       ==2084225==Process memory map follows:
+       ==2084225==End of process memory map.
+       AddressSanitizer: CHECK failed: sanitizer_common.cpp:81 "((0 && "unable to unmmap")) != (0)" (0x0, 0x0) (tid=2084253)
+           #0 0x7fafd5b3a39e  (/usr/lib/libasan.so.8+0x13a39e) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #1 0x7fafd5b674e3  (/usr/lib/libasan.so.8+0x1674e3) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #2 0x7fafd5b44e28  (/usr/lib/libasan.so.8+0x144e28) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #3 0x7fafd5b52150  (/usr/lib/libasan.so.8+0x152150) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #4 0x7fafd5b53fa2  (/usr/lib/libasan.so.8+0x153fa2) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #5 0x7fafd5b3f785  (/usr/lib/libasan.so.8+0x13f785) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #6 0x7fafd3895391  (/usr/lib/libc.so.6+0x95391) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+           #7 0x7fafd3897e79  (/usr/lib/libc.so.6+0x97e79) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+           #8 0x7fafd392072b  (/usr/lib/libc.so.6+0x12072b) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+error: 'test.collect_test.test.work pushed to a thread's in-tray from two threads is all there' exited with code 1 with stderr:
+       ==2084254==ERROR: AddressSanitizer failed to deallocate 0x40000 (262144) bytes at address 0x7bec61a406b8 (error code: 22)
+       ERROR: Failed to munmap
+error: 'test.orchestrate_test.test.a blocked thread's collection is stolen by the coordinator' exited with code 1 with stderr:
+       ==2084282==ERROR: AddressSanitizer failed to deallocate 0x40000 (262144) bytes at address 0x7b150067b6b8 (error code: 22)
+       ==2084282==Process memory map follows:
+       ==2084282==End of process memory map.
+       AddressSanitizer: CHECK failed: sanitizer_common.cpp:81 "((0 && "unable to unmmap")) != (0)" (0x0, 0x0) (tid=2084295)
+           #0 0x7f150e13a39e  (/usr/lib/libasan.so.8+0x13a39e) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #1 0x7f150e1674e3  (/usr/lib/libasan.so.8+0x1674e3) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #2 0x7f150e144e28  (/usr/lib/libasan.so.8+0x144e28) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #3 0x7f150e152150  (/usr/lib/libasan.so.8+0x152150) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #4 0x7f150e153fa2  (/usr/lib/libasan.so.8+0x153fa2) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #5 0x7f150e13f785  (/usr/lib/libasan.so.8+0x13f785) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #6 0x7f150be95391  (/usr/lib/libc.so.6+0x95391) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+           #7 0x7f150be97e79  (/usr/lib/libc.so.6+0x97e79) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+           #8 0x7f150bf2072b  (/usr/lib/libc.so.6+0x12072b) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+error: 'test.orchestrate_test.test.a suspend request without a debugserver parks until the bits clear' exited with code 1 with stderr:
+       ==2084296==ERROR: AddressSanitizer failed to deallocate 0x40000 (262144) bytes at address 0x7b804a3bc6b8 (error code: 22)
+       ==2084296==Process memory map follows:
+       ==2084296==End of process memory map.
+       AddressSanitizer: CHECK failed: sanitizer_common.cpp:81 "((0 && "unable to unmmap")) != (0)" (0x0, 0x0) (tid=2084298)
+           #0 0x7f805353a39e  (/usr/lib/libasan.so.8+0x13a39e) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #1 0x7f80535674e3  (/usr/lib/libasan.so.8+0x1674e3) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #2 0x7f8053544e28  (/usr/lib/libasan.so.8+0x144e28) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #3 0x7f8053552150  (/usr/lib/libasan.so.8+0x152150) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #4 0x7f8053553fa2  (/usr/lib/libasan.so.8+0x153fa2) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #5 0x7f805353f785  (/usr/lib/libasan.so.8+0x13f785) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #6 0x7f8051295391  (/usr/lib/libc.so.6+0x95391) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+           #7 0x7f8051297e79  (/usr/lib/libc.so.6+0x97e79) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+           #8 0x7f805132072b  (/usr/lib/libc.so.6+0x12072b) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+error: 'test.orchestrate_test.test.global_destruction waits for the other threads to honour the suspend request' exited with code 1 with stderr:
+       ==2084299==ERROR: AddressSanitizer failed to deallocate 0x40000 (262144) bytes at address 0x7bf0ba1bb6b8 (error code: 22)
+       ==2084299==Process memory map follows:
+       ==2084299==End of process memory map.
+       AddressSanitizer: CHECK failed: sanitizer_common.cpp:81 "((0 && "unable to unmmap")) != (0)" (0x0, 0x0) (tid=2084301)
+           #0 0x7ff0c153a39e  (/usr/lib/libasan.so.8+0x13a39e) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #1 0x7ff0c15674e3  (/usr/lib/libasan.so.8+0x1674e3) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #2 0x7ff0c1544e28  (/usr/lib/libasan.so.8+0x144e28) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #3 0x7ff0c1552150  (/usr/lib/libasan.so.8+0x152150) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #4 0x7ff0c1553fa2  (/usr/lib/libasan.so.8+0x153fa2) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #5 0x7ff0c153f785  (/usr/lib/libasan.so.8+0x13f785) (BuildId: b8a4241051a1621937fdc46e867ba7ecb56d96ea)
+           #6 0x7ff0bf295391  (/usr/lib/libc.so.6+0x95391) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+           #7 0x7ff0bf297e79  (/usr/lib/libc.so.6+0x97e79) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+           #8 0x7ff0bf32072b  (/usr/lib/libc.so.6+0x12072b) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+error: 'test.atomic_test.test.cas from two threads loses no increment' exited with code 1 with stderr:
+       ==2084302==ERROR: AddressSanitizer failed to deallocate 0x40000 (262144) bytes at address 0x7b9a987bf6b8 (error code: 22)
+       ERROR: Failed to munmap
+failed command: ./.zig-cache/o/d0342c01fd1e5a39e2960d5f2400ac72/gc-test --cache-dir=./.zig-cache --seed=0x16e86ea4 --listen=-
+
+Build Summary: 104/107 steps succeeded (1 failed); 332/350 tests passed (12 skipped, 6 crashed)
+test transitive failure
++- run installed moar --version success 15ms
+|  +- install success
+|     +- install moar success
+|     |  +- compile lib moar fast native-native success 1m MaxRSS:3G
+|     |     +- configure autoconf_at header build/config.h.in to gen/config.h cached
+|     |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |     +- WriteFile jit/core_templates.h cached
+|     |     |  +- run exe expr_template_compiler (core_templates.h) cached
+|     |     |  |  +- compile exe expr_template_compiler safe native cached 42ms MaxRSS:41M
+|     |     |  +- run exe tiler_table_generator (tile_pattern.h) cached
+|     |     |     +- compile exe tiler_table_generator safe native cached 7ms MaxRSS:39M
+|     |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |     +- WriteFile cached
+|     |     +- compile obj moar_zig fast native-native cached 19ms MaxRSS:41M
+|     |     |  +- options cached
+|     |     |  +- translate-c moar_c cached
+|     |     |  |  +- compile exe translate-c debug native cached 8ms MaxRSS:41M
+|     |     |  |  |  +- options cached
+|     |     |  |  |  +- options cached
+|     |     |  |  |  +- options cached
+|     |     |  |  |  +- run exe generate-def (aarch64.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native cached 50ms MaxRSS:37M
+|     |     |  |  |  +- run exe generate-def (amdgcn.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (arm.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (bpf.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (common.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (hexagon.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (loongarch.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (mips.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (neon.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (nvptx.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (powerpc.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (riscv.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (s390x.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (ve.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (wasm.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (x86_64.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (x86.zig) cached
+|     |     |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |     |  |  |  +- run exe generate-def (xcore.zig) cached
+|     |     |  |  |     +- compile exe generate-def debug native (reused)
+|     |     |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |     +- WriteFile cached
+|     |     +- compile lib uv fast native-native cached 14ms MaxRSS:37M
+|     |     +- WriteFile cached
+|     |     +- compile lib tommath fast native-native cached 43ms MaxRSS:40M
+|     |     +- WriteFile cached
+|     |     +- compile lib dyncall fast native-native cached 40ms MaxRSS:35M
+|     |     +- WriteFile cached
+|     |     +- compile lib sha1 fast native-native cached 13ms MaxRSS:39M
+|     |     +- WriteFile cached
+|     |     +- compile lib cmp fast native-native cached 10ms MaxRSS:39M
+|     |     +- run exe minilua (emit.c) cached
+|     |     |  +- compile exe minilua fast native cached 17ms MaxRSS:39M
+|     |     +- run exe fill_prefix (config.c) success 8ms
+|     |     |  +- compile exe fill_prefix debug native cached 43ms MaxRSS:35M
+|     |     |  +- WriteFile config.c.in success
+|     |     +- compile obj moar_zig fast native-native (+3 more reused dependencies)
+|     |     +- compile lib uv fast native-native (reused)
+|     |     +- compile lib tommath fast native-native (reused)
+|     |     +- compile lib dyncall fast native-native (reused)
+|     |     +- compile lib sha1 fast native-native (reused)
+|     |     +- compile lib cmp fast native-native (reused)
+|     +- install moar success
+|     |  +- compile exe moar fast native-native success 124ms MaxRSS:53M
+|     |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- install tools/libmoar.so-gdb.py to libmoar.so-gdb.py cached
+|     +- install lib/MAST/Nodes.nqp to Nodes.nqp cached
+|     +- install lib/MAST/Ops.nqp to Ops.nqp cached
+|     +- install generated to moar.pc cached
+|        +- run exe fill_prefix (moar.pc) cached
+|           +- compile exe fill_prefix debug native (reused)
+|           +- WriteFile moar.pc.in cached
++- run installed moar on nqp stage0 success 115ms
+|  +- install (+6 more reused dependencies)
++- run installed moar with forced JIT success 1s
+|  +- install (+6 more reused dependencies)
++- unit-test transitive failure
+   +- run test cached
+   |  +- compile test debug native cached 45ms MaxRSS:40M
+   |     +- options cached
+   +- run test cached
+   |  +- compile test debug native cached 43ms MaxRSS:41M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 44ms MaxRSS:41M
+   |     +- options (reused)
+   +- run test 1 pass (1 total) 6ms MaxRSS:16M
+   |  +- compile test debug native success 727ms MaxRSS:165M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 45ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test 26 pass (26 total) 7ms MaxRSS:16M
+   |  +- compile test debug native success 698ms MaxRSS:170M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 8ms MaxRSS:41M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 7ms MaxRSS:38M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 45ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 44ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 5ms MaxRSS:39M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 44ms MaxRSS:41M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 8ms MaxRSS:38M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 45ms MaxRSS:40M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 45ms MaxRSS:36M
+   |     +- options (reused)
+   +- run test cached
+   |  +- compile test debug native cached 5ms MaxRSS:39M
+   |     +- options (reused)
+   +- run test shim-test 13 pass (13 total) 86ms MaxRSS:323M
+   |  +- compile test shim-test fast native-native success 12s MaxRSS:498M
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- WriteFile moar cached
+   |     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- translate-c moar_c (+2 more reused dependencies)
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   +- run test hash-str-test 103 pass, 7 skip (110 total) 1s MaxRSS:367M
+   |  +- compile test hash-str-test fast native-native success 23s MaxRSS:800M
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- WriteFile moar (+2 more reused dependencies)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- translate-c moar_c (+2 more reused dependencies)
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- options cached
+   |     +- options (reused)
+   +- run test gc-test 56 pass, 5 skip, 6 crash (67 total)
+   |  +- compile test gc-test fast native-native success 14s MaxRSS:554M
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- WriteFile moar (+2 more reused dependencies)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- compile lib moar fast native-native (+24 more reused dependencies)
+   |     +- translate-c moar_c (+2 more reused dependencies)
+   |     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+   |     +- options (reused)
+   +- run test repr-test 133 pass (133 total) 7s MaxRSS:386M
+      +- compile test repr-test fast native-native success 26s MaxRSS:861M
+         +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+         +- WriteFile moar (+2 more reused dependencies)
+         +- compile lib moar fast native-native (+24 more reused dependencies)
+         +- compile lib moar fast native-native (+24 more reused dependencies)
+         +- translate-c moar_c (+2 more reused dependencies)
+         +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+         +- options (reused)
+

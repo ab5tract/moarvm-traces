@@ -1,0 +1,6 @@
+probe: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb1-zz/lib/libmoar.so
+run:     LD_LIBRARY_PATH=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb1-zz/lib /tmp/claude-1000/tune-zig-prefix/bin/nqp-m typeobj-bindpos-jit.nqp write
+----
+timeout: the monitored command dumped core
+----
+exit: 139
