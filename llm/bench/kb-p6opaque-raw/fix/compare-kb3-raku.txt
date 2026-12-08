@@ -1,0 +1,23 @@
+before: kb-p6opaque-raw/repro-raku/summary-raku.tsv (26 rows)
+after:  kb-p6opaque-raw/fix/repro-raku-after/summary-raku.tsv (26 rows)
+in both: 26; the same: 10; changed: 16; only after: 0; only before, among the prefixes of after: 0
+
+rebless: KB3_REBLESS=object-as-int rebless-layouts.raku
+  changed in 4 of 4 (prefix, setting) pairs; shown: c4 spesh
+  before: exit 0: before: a=value of a | reblessed | after: a read as an integer is not 0: the address of the string object | end
+  after:  exit 0: before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types  and  (class KBShared, attribute 0: $!a and $!a) | the object is as it was: a=value of a | end
+
+rebless: KB3_REBLESS=int-as-object rebless-layouts.raku
+  changed in 4 of 4 (prefix, setting) pairs; shown: c4 spesh
+  before: exit 139: before: a=280267669825
+  after:  exit 0: before: a=280267669825 | rebless refused: Incompatible attribute layouts in P6opaque rebless for types  and  (class KBShared, attribute 0: $!a and $!a) | the object is as it was: a=280267669825 | end
+
+delegates:  two-delegates.raku
+  changed in 4 of 4 (prefix, setting) pairs; shown: c4 spesh
+  before: exit 0: refused: While composing KBTwoAssociative: Duplicate associative delegate attributes: -1 and 1 | end
+  after:  exit 0: refused: While composing KBTwoAssociative: Duplicate associative delegate attributes: 0 and 1 | end
+
+big: 8200 object attributes, slot 8191 probed:  big-8200.raku
+  changed in 4 of 4 (prefix, setting) pairs; shown: c4 spesh
+  before: exit 139: an object of 8200 attributes
+  after:  exit 1: ===SORRY!=== Error while compiling big-8200.raku | While composing KBBig: Object too large (65632 bytes); an object can have 65528 at most | ------> class <HERE>KBBig {

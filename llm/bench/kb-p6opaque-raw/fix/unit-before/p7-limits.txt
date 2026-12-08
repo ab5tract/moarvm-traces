@@ -1,0 +1,21 @@
+unit-test
++- run test repr-test 146 pass, 2 fail (148 total)
+error: 'test.p6opaque_test.test.compose refuses a type beyond the limits of a layout' failed:
+       child output lacks "Unhandled exception: While composing Composed: Object too large (65536 bytes); an object can have 65528 at most
+       " (signal null, exit 0):
+       returned
+       state: 8188 attributes, size 65536
+       
+       limit 1
+error: 'test.p6opaque_test.test.the reader refuses a row beyond the limits of a layout' failed:
+       child output lacks "Unhandled exception: Serialization error: P6opaque's number of attributes out of range (-1).
+       " (signal null, exit 1):
+       Unhandled exception: Invalid dependencies table index encountered (index -1)
+       state: no REPR data
+       blocks left: about 0 KiB (0 bytes)
+       
+       limit 2
+failed command: repr-test
+
+Build Summary: 91/93 steps succeeded (1 failed); 324/338 tests passed (12 skipped, 2 failed)
+exit 1 after 67s at 51a0e1e26

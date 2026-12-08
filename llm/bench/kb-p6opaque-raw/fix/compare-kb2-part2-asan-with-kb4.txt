@@ -1,0 +1,8 @@
+before: ob-repro/KB2-repossession/out-part2-final-new-asan/summary.tsv (96 rows)
+after:  kb-p6opaque-raw/fix/kb2-part2-asan/summary.tsv (96 rows)
+in both: 96; the same: 92; changed: 4; only after: 0; only before, among the prefixes of after: 0
+
+leak cont: the row damaged behind the container spec
+  changed in 4 of 4 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 66: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc |  | LeakSanitizer: Direct, 112 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c | LeakSanitizer: Indirect, 1008 byte(s) in 1 object(s), in deserialize_repr_data P6opaque.c
+  after:  exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc

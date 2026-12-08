@@ -1,0 +1,16 @@
+unit-test
++- run test repr-test 154 pass, 1 fail (155 total)
+error: 'test.p6opaque_test.test.the reader compares the size a row's layout comes to with the size of the STable' failed:
+       child output lacks "Unhandled exception: Serialization error: P6opaque's layout needs an object of 56 bytes and the type's size is 64.
+       " (signal null, exit 0):
+       read, size 64
+       unbox slots: no list
+       returned
+       state: 3 attributes, size 64
+       blocks left: about 0 KiB (288 bytes)
+       
+       case 1
+failed command: ./.zig-cache/o/b89706936f8260506deee847e20caf62/repr-test --cache-dir=./.zig-cache --seed=0x66c6505d --listen=-
+
+Build Summary: 91/93 steps succeeded (1 failed); 332/345 tests passed (12 skipped, 1 failed)
+exit 1 after 74s at aa0787fd8

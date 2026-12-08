@@ -1,0 +1,22 @@
+unit-test
++- run test repr-test 153 pass, 1 fail (154 total)
+error: 'test.p6opaque_test.test.change_type copies no more of an object than the object holds' failed:
+       slices differ. first difference occurs at index 24 (0x18)
+       
+       ============ expected this output: =============  len: 48 (0x30)
+       
+       00 00 00 00 00 00 00 00  11 11 11 11 11 11 11 11  ................
+       00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+       00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+       
+       ============= instead found this: ==============  len: 48 (0x30)
+       
+       00 00 00 00 00 00 00 00  11 11 11 11 11 11 11 11  ................
+       00 00 00 00 00 00 00 00  01 00 00 00 00 00 40 00  ..............@.
+       88 2C 40 61 53 05 00 00  00 00 00 00 00 00 00 00  .,@aS...........
+       
+       ================================================
+failed command: repr-test
+
+Build Summary: 91/93 steps succeeded (1 failed); 331/344 tests passed (12 skipped, 1 failed)
+exit 1 after 67s at cb06d49bf

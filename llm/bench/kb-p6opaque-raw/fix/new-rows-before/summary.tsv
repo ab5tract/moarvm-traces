@@ -1,0 +1,37 @@
+prefix	setting	case	exit	output
+kb4-c4	spesh	mixin: control: KB3_MIXIN=control rebless-mixin-type.nqp	0	the mixin type: control | reblessed; a=value of a | end
+kb4-c4	spesh	mixin: added-bigint: KB3_MIXIN=added-bigint rebless-mixin-type.nqp	139	the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object
+kb4-c4	spesh	mixin: not-composed: KB3_MIXIN=not-composed rebless-mixin-type.nqp	139	the mixin type: not-composed
+kb4-c4	nospesh	mixin: control: KB3_MIXIN=control rebless-mixin-type.nqp	0	the mixin type: control | reblessed; a=value of a | end
+kb4-c4	nospesh	mixin: added-bigint: KB3_MIXIN=added-bigint rebless-mixin-type.nqp	139	the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object
+kb4-c4	nospesh	mixin: not-composed: KB3_MIXIN=not-composed rebless-mixin-type.nqp	139	the mixin type: not-composed
+kb4-zz	spesh	mixin: control: KB3_MIXIN=control rebless-mixin-type.nqp	0	the mixin type: control | reblessed; a=value of a | end
+kb4-zz	spesh	mixin: added-bigint: KB3_MIXIN=added-bigint rebless-mixin-type.nqp	139	the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object
+kb4-zz	spesh	mixin: not-composed: KB3_MIXIN=not-composed rebless-mixin-type.nqp	139	the mixin type: not-composed
+kb4-zz	nospesh	mixin: control: KB3_MIXIN=control rebless-mixin-type.nqp	0	the mixin type: control | reblessed; a=value of a | end
+kb4-zz	nospesh	mixin: added-bigint: KB3_MIXIN=added-bigint rebless-mixin-type.nqp	139	the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object
+kb4-zz	nospesh	mixin: not-composed: KB3_MIXIN=not-composed rebless-mixin-type.nqp	139	the mixin type: not-composed
+kb4-c4	spesh	flattened: delegate p, type object: KB3_DELEGATE=p KB3_TYPE=object flattened-delegate.nqp	0	a positional delegate attribute of type object | composed | asking the object for its elems | elems through the delegate: 2 | end
+kb4-c4	spesh	flattened: delegate p, type nativecall: KB3_DELEGATE=p KB3_TYPE=nativecall flattened-delegate.nqp	139	a positional delegate attribute of type nativecall | composed | asking the object for its elems
+kb4-c4	spesh	flattened: delegate a, type nativecall: KB3_DELEGATE=a KB3_TYPE=nativecall flattened-delegate.nqp	139	an associative delegate attribute of type nativecall | composed | asking the object for its elems
+kb4-c4	spesh	flattened: delegate p, type int: KB3_DELEGATE=p KB3_TYPE=int flattened-delegate.nqp	0	a positional delegate attribute of type int | compose refused: While composing KBDelegating: Positional delegate attribute must be a reference type | end
+kb4-c4	nospesh	flattened: delegate p, type object: KB3_DELEGATE=p KB3_TYPE=object flattened-delegate.nqp	0	a positional delegate attribute of type object | composed | asking the object for its elems | elems through the delegate: 2 | end
+kb4-c4	nospesh	flattened: delegate p, type nativecall: KB3_DELEGATE=p KB3_TYPE=nativecall flattened-delegate.nqp	139	a positional delegate attribute of type nativecall | composed | asking the object for its elems
+kb4-c4	nospesh	flattened: delegate a, type nativecall: KB3_DELEGATE=a KB3_TYPE=nativecall flattened-delegate.nqp	139	an associative delegate attribute of type nativecall | composed | asking the object for its elems
+kb4-c4	nospesh	flattened: delegate p, type int: KB3_DELEGATE=p KB3_TYPE=int flattened-delegate.nqp	0	a positional delegate attribute of type int | compose refused: While composing KBDelegating: Positional delegate attribute must be a reference type | end
+kb4-zz	spesh	flattened: delegate p, type object: KB3_DELEGATE=p KB3_TYPE=object flattened-delegate.nqp	0	a positional delegate attribute of type object | composed | asking the object for its elems | elems through the delegate: 2 | end
+kb4-zz	spesh	flattened: delegate p, type nativecall: KB3_DELEGATE=p KB3_TYPE=nativecall flattened-delegate.nqp	139	a positional delegate attribute of type nativecall | composed | asking the object for its elems
+kb4-zz	spesh	flattened: delegate a, type nativecall: KB3_DELEGATE=a KB3_TYPE=nativecall flattened-delegate.nqp	139	an associative delegate attribute of type nativecall | composed | asking the object for its elems
+kb4-zz	spesh	flattened: delegate p, type int: KB3_DELEGATE=p KB3_TYPE=int flattened-delegate.nqp	0	a positional delegate attribute of type int | compose refused: While composing KBDelegating: Positional delegate attribute must be a reference type | end
+kb4-zz	nospesh	flattened: delegate p, type object: KB3_DELEGATE=p KB3_TYPE=object flattened-delegate.nqp	0	a positional delegate attribute of type object | composed | asking the object for its elems | elems through the delegate: 2 | end
+kb4-zz	nospesh	flattened: delegate p, type nativecall: KB3_DELEGATE=p KB3_TYPE=nativecall flattened-delegate.nqp	139	a positional delegate attribute of type nativecall | composed | asking the object for its elems
+kb4-zz	nospesh	flattened: delegate a, type nativecall: KB3_DELEGATE=a KB3_TYPE=nativecall flattened-delegate.nqp	139	an associative delegate attribute of type nativecall | composed | asking the object for its elems
+kb4-zz	nospesh	flattened: delegate p, type int: KB3_DELEGATE=p KB3_TYPE=int flattened-delegate.nqp	0	a positional delegate attribute of type int | compose refused: While composing KBDelegating: Positional delegate attribute must be a reference type | end
+kb4-c4	spesh	classes: 65535: KB3_CLASSES=65535 many-classes.nqp	0	a type of 65535 classes | composed | a=value of a | end
+kb4-c4	spesh	classes: 65536: KB3_CLASSES=65536 many-classes.nqp	0	a type of 65536 classes | composed | a=value of a | end
+kb4-c4	nospesh	classes: 65535: KB3_CLASSES=65535 many-classes.nqp	0	a type of 65535 classes | composed | a=value of a | end
+kb4-c4	nospesh	classes: 65536: KB3_CLASSES=65536 many-classes.nqp	0	a type of 65536 classes | composed | a=value of a | end
+kb4-zz	spesh	classes: 65535: KB3_CLASSES=65535 many-classes.nqp	0	a type of 65535 classes | composed | a=value of a | end
+kb4-zz	spesh	classes: 65536: KB3_CLASSES=65536 many-classes.nqp	0	a type of 65536 classes | composed | a=value of a | end
+kb4-zz	nospesh	classes: 65535: KB3_CLASSES=65535 many-classes.nqp	0	a type of 65535 classes | composed | a=value of a | end
+kb4-zz	nospesh	classes: 65536: KB3_CLASSES=65536 many-classes.nqp	0	a type of 65536 classes | composed | a=value of a | end

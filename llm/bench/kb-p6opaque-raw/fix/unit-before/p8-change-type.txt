@@ -1,0 +1,20 @@
+unit-test
++- run test repr-test 151 pass, 3 fail (154 total)
+error: 'test.p6opaque_test.test.change_type refuses another layout of a shared class and leaves the object' failed:
+       child output lacks "Unhandled exception: Incompatible attribute layouts in P6opaque rebless for types Base and Mixin (class Shared, attribute 0: $!a and $!a)
+       " (signal null, exit 0):
+       $!a: another object
+       returned
+       object: type changed, body changed
+       
+       case 1
+error: 'test.p6opaque_test.test.change_type refuses a type that is not composed' failed:
+       child output lacks "Unhandled exception: P6opaque: must compose Mixin before using change_type
+       " (signal .SEGV, exit null):
+error: 'test.p6opaque_test.test.change_type initializes the flattened attributes the new type adds' failed:
+       child output lacks "returned
+       " (signal .SEGV, exit null):
+failed command: repr-test
+
+Build Summary: 91/93 steps succeeded (1 failed); 329/344 tests passed (12 skipped, 3 failed)
+exit 1 after 69s at cb06d49bf

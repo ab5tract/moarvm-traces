@@ -1,0 +1,13 @@
+unit-test
++- run test repr-test 136 pass, 1 fail (137 total)
+error: 'test.p6opaque_test.test.a second delegate of one kind is refused with the slots of the two' failed:
+       child output lacks "Unhandled exception: While composing Composed: Duplicate associative delegate attributes: 0 and 1
+       " (signal null, exit 1):
+       Unhandled exception: While composing Composed: Duplicate associative delegate attributes: -1 and 1
+       state: no REPR data
+       
+       row 0
+failed command: repr-test
+
+Build Summary: 91/93 steps succeeded (1 failed); 136/137 tests passed (1 failed)
+exit 1 after 29s at 777ad9baa

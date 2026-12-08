@@ -1,0 +1,86 @@
+diff --git a/src/6model/reprs/P6opaque.c b/src/6model/reprs/P6opaque.c
+index 68b05001f..45c4449cb 100644
+--- a/src/6model/reprs/P6opaque.c
++++ b/src/6model/reprs/P6opaque.c
+@@ -1242,6 +1242,7 @@ static void deserialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerial
+     MVMuint16 i, num_classes;
+     MVMuint32 j, num_rooted_values;
+     MVMuint64 cur_offset;
++    MVMuint32 row_object_size;
+     MVMint16 cur_initialize_slot, cur_gc_mark_slot, cur_gc_cleanup_slot;
+     MVMP6opaqueREPRData *repr_data;
+ 
+@@ -1271,6 +1272,16 @@ static void deserialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerial
+     if (cur_offset > MVM_P6OPAQUE_MAX_OBJECT_SIZE)
+         MVM_exception_throw_adhoc(tc,
+             "Serialization error: P6opaque's object size out of range (%"PRIu64" bytes).", cur_offset);
++    /* The STable has the size deserialize_stable_size computed from this
++     * row, and the two functions must agree: a layout that needs more is
++     * written past the end of every object, one that needs less says that
++     * one of the two read the row wrongly. An STable without a size (the one
++     * the row of a repossessed STable is read into) takes the row's below. */
++    if (st->size && cur_offset != st->size)
++        MVM_exception_throw_adhoc(tc,
++            "Serialization error: P6opaque's layout needs an object of %"PRIu64" bytes and the type's size is %u.",
++            cur_offset, st->size);
++    row_object_size = (MVMuint32)cur_offset;
+ 
+     MVM_serialization_read_int(tc, reader); /* mi */
+ 
+@@ -1505,7 +1516,6 @@ static void deserialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerial
+             cur_offset += attribute_storage_bytes(spec->bits);
+         }
+     }
+-    assert(cur_offset <= st->size + sizeof(MVMP6opaqueBody) - sizeof(MVMP6opaque));
+     repr_data->initialize_slots[cur_initialize_slot] = -1;
+     repr_data->gc_mark_slots[cur_gc_mark_slot] = -1;
+     repr_data->gc_cleanup_slots[cur_gc_cleanup_slot] = -1;
+@@ -1513,6 +1523,8 @@ static void deserialize_repr_data(MVMThreadContext *tc, MVMSTable *st, MVMSerial
+     mk_storage_spec(tc, repr_data, &repr_data->storage_spec);
+ 
+     st->REPR_data = repr_data;
++    if (!st->size)
++        st->size = row_object_size;
+ }
+ 
+ static void allocate_replaced_body(MVMThreadContext *tc, MVMObject *obj, MVMSTable *new_type) {
+diff --git a/src/zig/6model/test/p6opaque_test.zig b/src/zig/6model/test/p6opaque_test.zig
+index 9992aa949..3a14fecd3 100644
+--- a/src/zig/6model/test/p6opaque_test.zig
++++ b/src/zig/6model/test/p6opaque_test.zig
+@@ -1133,6 +1133,35 @@ test "the reader refuses a row beyond the limits of a layout" {
+     }
+ }
+ 
++test "the reader compares the size a row's layout comes to with the size of the STable" {
++    // Row 11 of the P6opaque table: an assert was the only comparison, so a
++    // build without asserts read a layout into an STable of any size. An
++    // STable without a size takes the size of the row.
++    const instance = c.MVM_vm_create_instance();
++    defer c.MVM_vm_destroy_instance(instance);
++    const tc: *c.MVMThreadContext = instance.*.main_thread;
++    c.MVM_gc_allocate_gen2_default_set(tc);
++    defer c.MVM_gc_allocate_gen2_default_clear(tc);
++
++    const key = newOpaqueType(tc, "Key");
++    const three_names: []const RowName = &.{ .{ .slot = 0 }, .{ .slot = 1 }, .{ .slot = 2 } };
++    const row: ReprDataRow = .{ .attributes = referenceAttributes(3), .classes = &.{.{ .key = key, .names = three_names }} };
++    const Case = struct { held_size: u32, message: ?[]const u8, printed: []const u8 = "state: no REPR data\n" };
++    const cases = [_]Case{
++        .{ .held_size = 56, .message = null, .printed = "state: 3 attributes, size 56\n" },
++        .{ .held_size = 64, .message = "Serialization error: P6opaque's layout needs an object of 56 bytes and the type's size is 64." },
++        .{ .held_size = 48, .message = "Serialization error: P6opaque's layout needs an object of 56 bytes and the type's size is 48." },
++        .{ .held_size = 0, .message = null, .printed = "state: 3 attributes, size 56\n" },
++    };
++    for (cases, 0..) |case, case_index| {
++        errdefer std.debug.print("case {d}\n", .{case_index});
++        const result = try childRun(readRowInChild, .{ tc, row, .repr_data, case.held_size });
++        if (case.message) |message| try result.expectThrew(message) else try result.expectReturned();
++        try result.expectHas(case.printed);
++        if (liveAllocatedBytes() != null and case.message != null) try result.expectHas("blocks left: about 0 KiB");
++    }
++}
++
+ // ---- the slot numbers of a row -----------------------------------------------------
+ 
+ test "the reader takes an unbox pair for what it names and checks every slot number" {

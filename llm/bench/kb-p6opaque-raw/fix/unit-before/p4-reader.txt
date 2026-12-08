@@ -1,0 +1,11 @@
+unit-test
++- run test repr-test 145 pass, 1 fail (146 total)
+error: 'test.p6opaque_test.test.a row that ends before its last number leaves no block behind' failed:
+       child output lacks "blocks left: about 0 KiB" (signal null, exit 1):
+       Unhandled exception: Read past end of serialization data buffer
+       state: no REPR data
+       blocks left: about 192 KiB (212896 bytes)
+failed command: repr-test
+
+Build Summary: 91/93 steps succeeded (1 failed); 323/336 tests passed (12 skipped, 1 failed)
+exit 1 after 69s at 1f3ab385f

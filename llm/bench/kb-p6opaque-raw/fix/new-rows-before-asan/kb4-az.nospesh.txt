@@ -1,0 +1,22 @@
+mode unbox-slot-equal: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 3
+mode unbox-slot-past: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 4
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 582 of the serialized data, 1 -> 127
+mode name-count: the number of attributes of the name map's first class at byte 610 of the serialized data, 0 -> 126
+mode count-negative: the number of attributes at byte 575 of the serialized data, 3 -> -1
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 514 of the serialized data, 1 -> 127
+mode name-count: the number of attributes of the name map's first class at byte 542 of the serialized data, 0 -> 126
+mode box-slot-past: the integer box slot at byte 593 of the serialized data, 0 -> 6
+mode name-slot-past: the slot of the last name of the name map's first class that has names at byte 622 of the serialized data, 2 -> 6
+mode delegate-past: the positional delegate slot at byte 708 of the serialized data, 1 -> 7
+--- classes: 65535: KB3_CLASSES=65535 many-classes.nqp
+a type of 65535 classes
+composed
+a=value of a
+end
+exit: 0
+--- classes: 65536: KB3_CLASSES=65536 many-classes.nqp
+a type of 65536 classes
+composed
+a=value of a
+end
+exit: 0

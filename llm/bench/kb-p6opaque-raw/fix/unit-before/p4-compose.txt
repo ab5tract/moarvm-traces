@@ -1,0 +1,11 @@
+unit-test
++- run test repr-test 143 pass, 1 fail (144 total)
+error: 'test.p6opaque_test.test.a compose that something it calls makes throw leaves no block behind' failed:
+       child output lacks "blocks left: about 0 KiB" (signal null, exit 1):
+       Unhandled exception: This representation (VMArray) cannot unbox to a native string (for type BOOTArray)
+       state: no REPR data
+       blocks left: about 288 KiB (295184 bytes)
+failed command: repr-test
+
+Build Summary: 91/93 steps succeeded (1 failed); 321/334 tests passed (12 skipped, 1 failed)
+exit 1 after 70s at fa04cb853

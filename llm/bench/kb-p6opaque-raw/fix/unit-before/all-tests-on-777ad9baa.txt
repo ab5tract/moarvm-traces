@@ -1,0 +1,103 @@
+unit-test
++- run test repr-test 138 pass, 16 fail (154 total)
+error: 'test.p6opaque_test.test.a second delegate of one kind is refused with the slots of the two' failed:
+       child output lacks "Unhandled exception: While composing Composed: Duplicate associative delegate attributes: 0 and 1
+       " (signal null, exit 1):
+       Unhandled exception: While composing Composed: Duplicate associative delegate attributes: -1 and 1
+       state: no REPR data
+       
+       row 0
+error: 'test.p6opaque_test.test.a second box target of one kind is refused with the slots of the two' failed:
+       child output lacks "Unhandled exception: While composing Composed: Duplicate box_target for native int: attributes 1 and 2
+       " (signal null, exit 1):
+       Unhandled exception: While composing Composed: Duplicate box_target for native int: attributes 1 and 1
+       state: no REPR data
+       
+       row 0
+error: 'test.p6opaque_test.test.a flattened attribute is refused as a delegate, whatever its type boxes' failed:
+       child output lacks "Unhandled exception: While composing Composed: Positional delegate attribute must be a reference type
+       " (signal null, exit 0):
+       returned
+       state: 1 attributes, size 112
+       
+       row 0
+error: 'test.p6opaque_test.test.a slice of an object with a positional delegate is refused' failed:
+       child output lacks "Unhandled exception: This type (Sliced) does not support slice: its positional operations are delegated
+       " (signal null, exit 1):
+       elems through the delegate: 4
+       Unhandled exception: MVMArray: Unhandled slot type
+error: 'test.p6opaque_test.test.the offset of an attribute is refused for what has none' failed:
+       child output lacks "Unhandled exception: P6opaque: no such attribute '$!no_such' on type Key in a Holder when trying to get the offset of
+       " (signal null, exit 0):
+       offset 0
+       returned
+       
+       row 1
+error: 'test.p6opaque_test.test.is_attribute_initialized: 1 for a flattened attribute, the pointer for a reference and a native string' failed:
+       expected 1, found 0
+       $!int, fresh
+error: 'test.p6opaque_test.test.a compose that something it calls makes throw leaves no block behind' failed:
+       child output lacks "blocks left: about 0 KiB" (signal null, exit 1):
+       Unhandled exception: This representation (VMArray) cannot unbox to a native string (for type BOOTArray)
+       state: no REPR data
+       blocks left: about 288 KiB (295184 bytes)
+error: 'test.p6opaque_test.test.a row of REPR data is read into what compose made' failed:
+       expected 65535, found 0
+error: 'test.p6opaque_test.test.a row that ends before its last number leaves no block behind' failed:
+       child output lacks "blocks left: about 0 KiB" (signal null, exit 1):
+       Unhandled exception: Read past end of serialization data buffer
+       state: no REPR data
+       blocks left: about 192 KiB (212896 bytes)
+error: 'test.p6opaque_test.test.compose refuses a type beyond the limits of a layout' failed:
+       child output lacks "Unhandled exception: While composing Composed: Object too large (65536 bytes); an object can have 65528 at most
+       " (signal null, exit 0):
+       returned
+       state: 8188 attributes, size 65536
+       
+       limit 1
+error: 'test.p6opaque_test.test.the reader refuses a row beyond the limits of a layout' failed:
+       child output lacks "Unhandled exception: Serialization error: P6opaque's number of attributes out of range (-1).
+       " (signal null, exit 1):
+       Unhandled exception: Invalid dependencies table index encountered (index -1)
+       state: no REPR data
+       blocks left: about 496 KiB (524144 bytes)
+       
+       limit 2
+error: 'test.p6opaque_test.test.the reader takes an unbox pair for what it names and checks every slot number' failed:
+       child output lacks "unbox slots: 8=1 13=2
+       " (signal null, exit 0):
+       read, size 56
+       unbox slots: 0=0 8=1 13=2
+       returned
+       state: 3 attributes, size 56
+       blocks left: about 0 KiB (416 bytes)
+       
+       case 0
+error: 'test.p6opaque_test.test.a refusal that needs the tables frees what the row was read into' failed:
+       child output lacks "Unhandled exception: Serialization error: P6opaque's int box slot 0 is not a flattened attribute.
+       " (signal null, exit 0):
+       read, size 64032
+       unbox slots: no list
+       returned
+       state: 8000 attributes, size 64032
+       blocks left: about 288 KiB (295088 bytes)
+       
+       case 0
+error: 'test.p6opaque_test.test.change_type refuses another layout of a shared class and leaves the object' failed:
+       child output lacks "Unhandled exception: Incompatible attribute layouts in P6opaque rebless for types Base and Mixin (class Shared, attribute 0: $!a and $!a)
+       " (signal null, exit 0):
+       $!a: another object
+       returned
+       object: type changed, body changed
+       
+       case 1
+error: 'test.p6opaque_test.test.change_type refuses a type that is not composed' failed:
+       child output lacks "Unhandled exception: P6opaque: must compose Mixin before using change_type
+       " (signal .SEGV, exit null):
+error: 'test.p6opaque_test.test.change_type initializes the flattened attributes the new type adds' failed:
+       child output lacks "returned
+       " (signal .SEGV, exit null):
+failed command: repr-test
+
+Build Summary: 91/93 steps succeeded (1 failed); 316/344 tests passed (12 skipped, 16 failed)
+exit 1 after 74s at aa0787fd8

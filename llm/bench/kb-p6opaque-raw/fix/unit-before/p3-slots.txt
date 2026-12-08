@@ -1,0 +1,28 @@
+unit-test
++- run test repr-test 147 pass, 3 fail (150 total)
+error: 'test.p6opaque_test.test.a row of REPR data is read into what compose made' failed:
+       expected 65535, found 0
+error: 'test.p6opaque_test.test.the reader takes an unbox pair for what it names and checks every slot number' failed:
+       child output lacks "unbox slots: 8=1 13=2
+       " (signal null, exit 0):
+       read, size 56
+       unbox slots: 0=0 8=1 13=2
+       returned
+       state: 3 attributes, size 56
+       blocks left: about 0 KiB (416 bytes)
+       
+       case 0
+error: 'test.p6opaque_test.test.a refusal that needs the tables frees what the row was read into' failed:
+       child output lacks "Unhandled exception: Serialization error: P6opaque's int box slot 0 is not a flattened attribute.
+       " (signal null, exit 0):
+       read, size 64032
+       unbox slots: no list
+       returned
+       state: 8000 attributes, size 64032
+       blocks left: about 288 KiB (295088 bytes)
+       
+       case 0
+failed command: repr-test
+
+Build Summary: 91/93 steps succeeded (1 failed); 325/340 tests passed (12 skipped, 3 failed)
+exit 1 after 69s at 972308381
