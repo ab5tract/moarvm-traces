@@ -1,0 +1,76 @@
+case	kb1-c4	kb1-c3	kb1-zz	kba-c4	kba-zz	kb2-c4	kb2-c3	kb2-zz	kb2-a4	kb2-az	kbt-f4	kbt-fz
+width: process int 8 num 32, repossession int 8 num 32	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+width: process int 8 num 32, repossession int 16 num 64	139/139	139/139	139/139	66/66	66/66	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+width: process int 8 num 32, repossession int 32 num 64	139/139	139/139	139/139	66/66	66/66	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+width: process int 8 num 32, repossession int 64 num 64	139/139	139/139	139/139	66/66	66/66	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+width: process int 64 num 64, repossession int 8 num 32	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+width: process int 8 num 32, repossession int 16 num 32	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+width: process int 8 num 32, repossession int 8 num 64	139/139	139/139	139/139	66/66	66/66	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+width: process int 8 signed, repossession int 8 unsigned 0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+width: process int 8 signed, repossession int 8 unsigned 1	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+kind: process int8, repossession int8	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+kind: process int64, repossession int8	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process obj, repossession int8	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process str, repossession int8	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process int8, repossession int64	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process int8, repossession obj	139/139	139/139	139/139	66/66	66/66	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+kind: process num, repossession obj	139/139	139/139	139/139	66/66	66/66	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+layout: process 2 attributes, repossession 2	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+layout: process 4 attributes, repossession 1	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+layout: process 1 attributes, repossession 4	139/139	139/139	139/139	66/66	66/66	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+layout: process attributes slot0 slot1, repossession other0 other1	0/0	0/0	0/0	0/0	0/0	1/1	1/1	1/1	1/1	1/1	1/1	1/1
+layout: process two int64 attributes, repossession two int64	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+layout: process two int64 attributes, repossession two num64	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CStruct, process a:int32,b:int32, repossession a:int32,b:int32	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	0/0	0/0	0/0	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CPPStruct, process a:int32,b:int32, repossession a:int32,b:int32	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CPPStruct, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	0/0	0/0	0/0	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CPPStruct, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CUnion, process a:int32,b:int32, repossession a:int32,b:int32	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CUnion, process a:int32,b:int32, repossession a:int64,b:int64,c:int64	0/0	0/0	0/0	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CUnion, process a:int64,b:int64,c:int64, repossession a:int32,b:int32	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CStruct, process a:int64,b:int64, repossession a:num64,b:num64	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CStruct, process a:int32,b:int32, repossession c:int32,d:int32	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+struct: CStruct, process a:int32,b:int32, repossession b:int32,a:int32	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+carray: process int8, repossession int8	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+carray: process int8, repossession int64	134/134	134/134	134/134	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+carray: process int64, repossession int8	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+carray: process int64, repossession num64	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+multidim: process 2 dimensions of int8, repossession 2 of int8	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+multidim: process 1 dimensions of int8, repossession 2 of int8	0/0	0/0	0/0	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+multidim: process 2 dimensions of int8, repossession 1 of int8	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+multidim: process 2 dimensions of int8, repossession 2 of int64	0/0	0/0	0/0	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+multidim: process 2 dimensions of int64, repossession 2 of int8	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+multidim: process 2 dimensions of int8, repossession none of int8	0/0	0/0	0/0	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+nativeref: process int lexical, repossession int lexical	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+nativeref: process int lexical, repossession num lexical	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+nativeref: process int lexical, repossession int attribute	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+nativeref: process int lexical, repossession uint lexical	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+repr: process P6int, repossession P6int	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+repr: process P6opaque, repossession P6int	139/139	139/139	139/139	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+repr: process P6int, repossession P6opaque	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+repr: process P6int, repossession P6num	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+repr: process P6num, repossession P6int	139/139	139/139	139/139	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+repr: process P6int, a slot outside the table	139/139	139/139	139/139	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+window: an object of the class is read in the window	139/139	139/139	139/139	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+window: control, the object is read before	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+window: a class stubbed in the window of a narrow type, then a mixin	0/0	0/0	0/0	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+window: a class stubbed in the window of a narrow type, no mixin	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: control, the file undamaged, then attributes	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: control, the file undamaged, then typecheck	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: control, the file undamaged, then collect	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage who, then attributes	1/1	1/1	1/1	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage who, then typecheck	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage who, then collect	139/139	139/139	139/139	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage attributes, then attributes	1/1	1/1	1/1	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage attributes, then typecheck	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: class, damage attributes, then collect	139/139	139/139	139/139	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: control, the file undamaged, P6int, then width	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: control, the file undamaged, P6int, then collect	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: P6int, damage who, then width	139/139	139/139	139/139	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: P6int, damage who, then collect	139/139	139/139	139/139	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: P6int, damage repr-data, then width	139/139	139/139	139/139	66/66	66/66	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+throw: P6int, damage repr-data, then collect	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+body: an object repossessed again as a mixin	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0	0/0
+window-gc: a collection from a second thread in the window	-/-	-/-	-/-	-/-	-/-	-/-	-/-	-/-	-/-	-/-	0/0	0/0

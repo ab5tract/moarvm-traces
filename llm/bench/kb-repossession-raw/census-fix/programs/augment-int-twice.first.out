@@ -1,0 +1,6 @@
+===SORRY!=== Error while compiling <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb2/census-programs/work/augment-int-twice.raku
+STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+at <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb2/census-programs/work/augment-int-twice.raku:2
+------> <BOL><HERE>use KB2AugmentIntAgain;
+exit: 1

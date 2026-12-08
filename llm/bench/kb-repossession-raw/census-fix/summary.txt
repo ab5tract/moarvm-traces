@@ -1,0 +1,43 @@
+== nqp-build.tsv
+entries that name an STable (ROW): 0
+repossessed STables whose row was read (ST): 0
+refused: 0
+allocate_replaced_body calls (BODY): 7619, reading past the source: 0, writing past the new block: 0
+== nqp-test.tsv
+entries that name an STable (ROW): 0
+repossessed STables whose row was read (ST): 0
+refused: 0
+allocate_replaced_body calls (BODY): 4519, reading past the source: 0, writing past the new block: 0
+== rakudo-build.tsv
+entries that name an STable (ROW): 140
+    NativeRef      taken           24
+    P6opaque       taken           112
+    VMArray        taken           4
+repossessed STables whose row was read (ST): 140
+    NativeRef      same            24
+    P6opaque       same            112
+    VMArray        same            4
+refused: 0
+allocate_replaced_body calls (BODY): 32051, reading past the source: 0, writing past the new block: 0
+== rakudo-test.tsv
+entries that name an STable (ROW): 102441
+    NativeRef      taken           17100
+    P6opaque       taken           82491
+    VMArray        taken           2850
+repossessed STables whose row was read (ST): 102441
+    NativeRef      same            17100
+    P6opaque       same            82491
+    VMArray        same            2850
+refused: 0
+allocate_replaced_body calls (BODY): 42870, reading past the source: 0, writing past the new block: 0
+== all 4 logs together
+entries that name an STable (ROW): 102581
+    NativeRef      taken           17124
+    P6opaque       taken           82603
+    VMArray        taken           2854
+repossessed STables whose row was read (ST): 102581
+    NativeRef      same            17124
+    P6opaque       same            82603
+    VMArray        same            2854
+refused: 0
+allocate_replaced_body calls (BODY): 87059, reading past the source: 0, writing past the new block: 0

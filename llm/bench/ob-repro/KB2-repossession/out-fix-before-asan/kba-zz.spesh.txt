@@ -17,23 +17,23 @@ a new object:  a=513 b=770 c=1027 d=4; x=not 1.5 y=2.5
 after a bind of the last native attribute: ints obj=hello
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2234555==ERROR: AddressSanitizer: SEGV on unknown address 0x7b0540040010 (pc 0x7f05baaee1ee bp 0x7ffc901bd0f0 sp 0x7ffc901bd0c0 T0)
-==2234555==The signal is caused by a READ memory access.
-    #0 0x7f05baaee1ee in MVM_spesh_log_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71
-    #1 0x7f05ba887fe6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2012:21
+==2283620==ERROR: AddressSanitizer: SEGV on unknown address 0x7b2440040010 (pc 0x7f245e6ee1ee bp 0x7ffd2c080fd0 sp 0x7ffd2c080fa0 T0)
+==2283620==The signal is caused by a READ memory access.
+    #0 0x7f245e6ee1ee in MVM_spesh_log_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71
+    #1 0x7f245e487fe6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2012:21
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7f05b9227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7f05b92278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f245ce27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f245ce278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2234555==Register values:
-rax = 0x00007b0540040010  rbx = 0x00007b05b56930e8  rcx = 0x00000f60a8008002  rdx = 0x0000000000000000  
-rdi = 0x00007c85b81e0080  rsi = 0x00007b0540040000  rbp = 0x00007ffc901bd0f0  rsp = 0x00007ffc901bd0c0  
- r8 = 0x00007c85b81e0080   r9 = 0x00007b05b5693110  r10 = 0x0000000000000004  r11 = 0x00007c85b81e0201  
-r12 = 0x00007d35b81efda8  r13 = 0x00007c85b82c0f90  r14 = 0x00000f60b6ad2622  r15 = 0x00007b05b398cce8  
+==2283620==Register values:
+rax = 0x00007b2440040010  rbx = 0x00007b24592930e8  rcx = 0x00000f6488008002  rdx = 0x0000000000000000  
+rdi = 0x00007ca45bde0080  rsi = 0x00007b2440040000  rbp = 0x00007ffd2c080fd0  rsp = 0x00007ffd2c080fa0  
+ r8 = 0x00007ca45bde0080   r9 = 0x00007b2459293110  r10 = 0x0000000000000004  r11 = 0x00007ca45bde0201  
+r12 = 0x00007d545bdefda8  r13 = 0x00007ca45bec0f90  r14 = 0x00000f648b252622  r15 = 0x00007b245752ace8  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71 in MVM_spesh_log_type
-==2234555==ABORTING
+==2283620==ABORTING
 exit: 66
 --- width: process int 8 num 32, repossession int 32 num 64:  use-width.nqp
 widths before: int 8, num 32
@@ -44,23 +44,23 @@ a new object:  a=67305985 b=262914 c=1027 d=4; x=not 1.5 y=2.5
 after a bind of the last native attribute: ints obj=hello
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2234588==ERROR: AddressSanitizer: SEGV on unknown address 0x7b1f40040010 (pc 0x7f1f242ee1ee bp 0x7ffc2e52fd10 sp 0x7ffc2e52fce0 T0)
-==2234588==The signal is caused by a READ memory access.
-    #0 0x7f1f242ee1ee in MVM_spesh_log_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71
-    #1 0x7f1f24087fe6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2012:21
+==2283670==ERROR: AddressSanitizer: SEGV on unknown address 0x7b6840040010 (pc 0x7f68ea4ee1ee bp 0x7ffce2eb9b50 sp 0x7ffce2eb9b20 T0)
+==2283670==The signal is caused by a READ memory access.
+    #0 0x7f68ea4ee1ee in MVM_spesh_log_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71
+    #1 0x7f68ea287fe6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2012:21
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7f1f22a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7f1f22a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f68e8c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f68e8c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2234588==Register values:
-rax = 0x00007b1f40040010  rbx = 0x00007b1f1ee8fdb0  rcx = 0x00000f63e8008002  rdx = 0x0000000000000000  
-rdi = 0x00007c9f219e0080  rsi = 0x00007b1f40040000  rbp = 0x00007ffc2e52fd10  rsp = 0x00007ffc2e52fce0  
- r8 = 0x00007c9f219e0080   r9 = 0x00007b1f1ee8fdd8  r10 = 0x0000000000000004  r11 = 0x00007c9f219e0201  
-r12 = 0x00007d4f219efda8  r13 = 0x00007c9f21ac0f90  r14 = 0x00000f63e3dd1fbb  r15 = 0x00007b1f1d0783b8  
+==2283670==Register values:
+rax = 0x00007b6840040010  rbx = 0x00007b68e50930e8  rcx = 0x00000f6d08008002  rdx = 0x0000000000000000  
+rdi = 0x00007ce8e7be0080  rsi = 0x00007b6840040000  rbp = 0x00007ffce2eb9b50  rsp = 0x00007ffce2eb9b20  
+ r8 = 0x00007ce8e7be0080   r9 = 0x00007b68e5093110  r10 = 0x0000000000000004  r11 = 0x00007ce8e7be0201  
+r12 = 0x00007d98e7befda8  r13 = 0x00007ce8e7cc0f90  r14 = 0x00000f6d1ca12622  r15 = 0x00007b68e3266ce8  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71 in MVM_spesh_log_type
-==2234588==ABORTING
+==2283670==ABORTING
 exit: 66
 --- width: process int 8 num 32, repossession int 64 num 64:  use-width.nqp
 widths before: int 8, num 32
@@ -70,24 +70,24 @@ after:  a=67305985 b=4611686018427650818 c=5494391545392006147 d=not 4; x=not 1.
 a new object:  a=67305985 b=262914 c=1027 d=4; x=not 1.5 y=2.5
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2234611==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000060 (pc 0x7fd4338ee209 bp 0x7fffc4a10f50 sp 0x7fffc4a10f20 T0)
-==2234611==The signal is caused by a READ memory access.
-==2234611==HINT: address points to the zero page.
-    #0 0x7fd4338ee209 in MVM_spesh_log_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:75
-    #1 0x7fd433687fe6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2012:21
+==2283693==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000060 (pc 0x7f16f9eee209 bp 0x7ffd5ff81b10 sp 0x7ffd5ff81ae0 T0)
+==2283693==The signal is caused by a READ memory access.
+==2283693==HINT: address points to the zero page.
+    #0 0x7f16f9eee209 in MVM_spesh_log_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:75
+    #1 0x7f16f9c87fe6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2012:21
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7fd432027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7fd4320278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f16f8627780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f16f86278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2234611==Register values:
-rax = 0x0000000000000060  rbx = 0x00007bd42e4930e8  rcx = 0x000000000000000c  rdx = 0x0000000000000000  
-rdi = 0x00007d5430fe0080  rsi = 0x00007bd42effffff  rbp = 0x00007fffc4a10f50  rsp = 0x00007fffc4a10f20  
- r8 = 0x00007d5430fe0080   r9 = 0x00007bd42e493110  r10 = 0x0000000000000008  r11 = 0x00007d5430fe0201  
-r12 = 0x00007e0430fefd90  r13 = 0x00007d54310c0f60  r14 = 0x00000f7a85c92622  r15 = 0x00007bd42c72a6e8  
+==2283693==Register values:
+rax = 0x0000000000000060  rbx = 0x00007b16f4a930e8  rcx = 0x000000000000000c  rdx = 0x0000000000000000  
+rdi = 0x00007c96f75e0080  rsi = 0x00007b16f4ffffff  rbp = 0x00007ffd5ff81b10  rsp = 0x00007ffd5ff81ae0  
+ r8 = 0x00007c96f75e0080   r9 = 0x00007b16f4a93110  r10 = 0x0000000000000008  r11 = 0x00007c96f75e0201  
+r12 = 0x00007d46f75efd90  r13 = 0x00007c96f76c0f60  r14 = 0x00000f62de952622  r15 = 0x00007b16f2cc86e8  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:75 in MVM_spesh_log_type
-==2234611==ABORTING
+==2283693==ABORTING
 exit: 66
 --- width: process int 64 num 64, repossession int 8 num 32:  use-width.nqp
 widths before: int 64, num 64
@@ -118,23 +118,23 @@ a new object:  a=1 b=2 c=3 d=4; x=not 1.5 y=2.5
 after a bind of the last native attribute: ints obj=hello
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2234681==ERROR: AddressSanitizer: SEGV on unknown address 0x7b1040040010 (pc 0x7f1050aee1ee bp 0x7ffc65f4eb70 sp 0x7ffc65f4eb40 T0)
-==2234681==The signal is caused by a READ memory access.
-    #0 0x7f1050aee1ee in MVM_spesh_log_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71
-    #1 0x7f1050887fe6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2012:21
+==2283783==ERROR: AddressSanitizer: SEGV on unknown address 0x7b8540040010 (pc 0x7f8515eee1ee bp 0x7ffcabb2fa50 sp 0x7ffcabb2fa20 T0)
+==2283783==The signal is caused by a READ memory access.
+    #0 0x7f8515eee1ee in MVM_spesh_log_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71
+    #1 0x7f8515c87fe6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2012:21
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7f104f227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7f104f2278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f8514627780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f85146278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2234681==Register values:
-rax = 0x00007b1040040010  rbx = 0x00007b104b6930e8  rcx = 0x00000f6208008002  rdx = 0x0000000000000000  
-rdi = 0x00007c904e1e0080  rsi = 0x00007b1040040000  rbp = 0x00007ffc65f4eb70  rsp = 0x00007ffc65f4eb40  
- r8 = 0x00007c904e1e0080   r9 = 0x00007b104b693110  r10 = 0x0000000000000004  r11 = 0x00007c904e1e0201  
-r12 = 0x00007d404e1efda8  r13 = 0x00007c904e2c0f90  r14 = 0x00000f62096d2622  r15 = 0x00007b104992ace8  
+==2283783==Register values:
+rax = 0x00007b8540040010  rbx = 0x00007b8510a90a70  rcx = 0x00000f70a8008002  rdx = 0x0000000000000000  
+rdi = 0x00007d05135e0080  rsi = 0x00007b8540040000  rbp = 0x00007ffcabb2fa50  rsp = 0x00007ffcabb2fa20  
+ r8 = 0x00007d05135e0080   r9 = 0x00007b8510a90a98  r10 = 0x0000000000000004  r11 = 0x00007d05135e0201  
+r12 = 0x00007db5135efda8  r13 = 0x00007d05136c0f90  r14 = 0x00000f70a2152153  r15 = 0x00007b850ed331f0  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71 in MVM_spesh_log_type
-==2234681==ABORTING
+==2283783==ABORTING
 exit: 66
 --- width: process int 8 signed, repossession int 8 unsigned 0:  use-sign.nqp
 before: width 8, unsigned 0, box=-1
@@ -185,45 +185,45 @@ before: elems=3 as int: 1,2,3 as num: refused as str: refused
 after : elems=3 as int: refused as num: refused as str: refused
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2234867==ERROR: AddressSanitizer: SEGV on unknown address 0x00000003020d (pc 0x7fcb0169d633 bp 0x7ffcc0b5b830 sp 0x7ffcc0b5b120 T0)
-==2234867==The signal is caused by a READ memory access.
-    #0 0x7fcb0169d633 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2873:38
+==2284021==ERROR: AddressSanitizer: SEGV on unknown address 0x00000003020d (pc 0x7f318e49d633 bp 0x7ffcb3a8e1b0 sp 0x7ffcb3a8daa0 T0)
+==2284021==The signal is caused by a READ memory access.
+    #0 0x7f318e49d633 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2873:38
     #1 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #2 0x7fcb00027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #3 0x7fcb000278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #2 0x7f318ce27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f318ce278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #4 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2234867==Register values:
-rax = 0x00007fcafff71288  rbx = 0x00007d4afefe0080  rcx = 0x000000000000001d  rdx = 0x0000000000000000  
-rdi = 0x000000000003020d  rsi = 0x0000000000030201  rbp = 0x00007ffcc0b5b830  rsp = 0x00007ffcc0b5b120  
- r8 = 0x0000000000000000   r9 = 0x00007fcafff71370  r10 = 0x00007fcb015e8270  r11 = 0x00007dfafeff91c3  
-r12 = 0x0000000000000187  r13 = 0x00007c2aff5f54c8  r14 = 0x00007fcafff71370  r15 = 0x00007dfafeff96aa  
+==2284021==Register values:
+rax = 0x00007f318cd21288  rbx = 0x00007cb18bde0080  rcx = 0x000000000000001d  rdx = 0x0000000000000000  
+rdi = 0x000000000003020d  rsi = 0x0000000000030201  rbp = 0x00007ffcb3a8e1b0  rsp = 0x00007ffcb3a8daa0  
+ r8 = 0x0000000000000000   r9 = 0x00007f318cd21370  r10 = 0x00007f318e3e8270  r11 = 0x00007d618bdf91c3  
+r12 = 0x0000000000000187  r13 = 0x00007b918c3f24c8  r14 = 0x00007f318cd21370  r15 = 0x00007d618bdf96aa  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2873:38 in MVM_interp_run
-==2234867==ABORTING
+==2284021==ABORTING
 exit: 66
 --- kind: process num, repossession obj: KB2_ELEMENTS=num use-kind.nqp
 before: elems=3 as int: refused as num: 1.5,3.5 as str: refused
 after : elems=3 as int: refused as num: refused as str: refused
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2234891==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x7f3a65c9d620 bp 0x7ffc9d0569d0 sp 0x7ffc9d0562c0 T0)
-==2234891==The signal is caused by a READ memory access.
-==2234891==HINT: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
-    #0 0x7f3a65c9d620 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2873:21
+==2284044==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x7f94f909d620 bp 0x7ffd34796530 sp 0x7ffd34795e20 T0)
+==2284044==The signal is caused by a READ memory access.
+==2284044==HINT: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+    #0 0x7f94f909d620 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2873:21
     #1 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #2 0x7f3a64627780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #3 0x7f3a646278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #2 0x7f94f7a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f94f7a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #4 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2234891==Register values:
-rax = 0x00007f3a645c1288  rbx = 0x00007cba635e0080  rcx = 0x000000000000001d  rdx = 0x07ff000000000001  
-rdi = 0x3ff800000000000c  rsi = 0x3ff8000000000000  rbp = 0x00007ffc9d0569d0  rsp = 0x00007ffc9d0562c0  
- r8 = 0x0000000000000000   r9 = 0x00007f3a645c1370  r10 = 0x00007f3a65be8270  r11 = 0x00007d6a635f91c3  
-r12 = 0x0000000000000187  r13 = 0x00007b9a63bf50a8  r14 = 0x00007f3a645c1368  r15 = 0x00007d6a635f96aa  
+==2284044==Register values:
+rax = 0x00007f94f7243288  rbx = 0x00007d14f69e0080  rcx = 0x000000000000001d  rdx = 0x07ff000000000001  
+rdi = 0x3ff800000000000c  rsi = 0x3ff8000000000000  rbp = 0x00007ffd34796530  rsp = 0x00007ffd34795e20  
+ r8 = 0x0000000000000000   r9 = 0x00007f94f7243370  r10 = 0x00007f94f8fe8270  r11 = 0x00007dc4f69f91c3  
+r12 = 0x0000000000000187  r13 = 0x00007bf4f6ff80a8  r14 = 0x00007f94f7243368  r15 = 0x00007dc4f69f96aa  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2873:21 in MVM_interp_run
-==2234891==ABORTING
+==2284044==ABORTING
 exit: 66
 --- layout: process 2 attributes, repossession 2: KB2_SLOTS=2 use-layout.nqp
 before: first: slot0=first0 slot1=first1 slot2=no such attribute slot3=no such attribute; second: slot0=second0 slot1=second1 slot2=no such attribute slot3=no such attribute
@@ -245,24 +245,24 @@ exit: 0
 before: first: slot0=first0 slot1=no such attribute slot2=no such attribute slot3=no such attribute; second: slot0=second0 slot1=no such attribute slot2=no such attribute slot3=no such attribute
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2234969==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x7fb1506ee1e1 bp 0x7ffeaac94950 sp 0x7ffeaac94920 T0)
-==2234969==The signal is caused by a READ memory access.
-==2234969==HINT: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
-    #0 0x7fb1506ee1e1 in MVM_spesh_log_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71
-    #1 0x7fb150487be0 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2069:21
+==2284141==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x7f4beceee1e1 bp 0x7fff080831b0 sp 0x7fff08083180 T0)
+==2284141==The signal is caused by a READ memory access.
+==2284141==HINT: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+    #0 0x7f4beceee1e1 in MVM_spesh_log_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71
+    #1 0x7f4becc87be0 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2069:21
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7fb14ee27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7fb14ee278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f4beb627780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f4beb6278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2234969==Register values:
-rax = 0x0028000000000011  rbx = 0x00007bb14b34e2b8  rcx = 0x0005000000000002  rdx = 0x0000000000000000  
-rdi = 0x00007d314dde0080  rsi = 0x0028000000000001  rbp = 0x00007ffeaac94950  rsp = 0x00007ffeaac94920  
- r8 = 0x00007d314dde0080   r9 = 0x00007bb14b34e2e0  r10 = 0x0000000000000004  r11 = 0x00007e214dea66b0  
-r12 = 0x000000000000011a  r13 = 0x00007c814de109f8  r14 = 0x00000f7629669c5c  r15 = 0x00007bb149217e08  
+==2284141==Register values:
+rax = 0x0028000000000011  rbx = 0x00007b4be7b4e178  rcx = 0x0005000000000002  rdx = 0x0000000000000000  
+rdi = 0x00007ccbea5e0080  rsi = 0x0028000000000001  rbp = 0x00007fff080831b0  rsp = 0x00007fff08083180  
+ r8 = 0x00007ccbea5e0080   r9 = 0x00007b4be7b4e1a0  r10 = 0x0000000000000004  r11 = 0x00007dbbea6a66b0  
+r12 = 0x000000000000011a  r13 = 0x00007c1bea6109f8  r14 = 0x00000f697cf69c34  r15 = 0x00007b4be5adbe08  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:154:71 in MVM_spesh_log_type
-==2234969==ABORTING
+==2284141==ABORTING
 exit: 66
 --- layout: process attributes slot0 slot1, repossession other0 other1: KB2_SLOTS=2 use-layout.nqp
 before: first: slot0=first0 slot1=first1 slot2=no such attribute slot3=no such attribute; second: slot0=second0 slot1=second1 slot2=no such attribute slot3=no such attribute
@@ -364,6 +364,22 @@ a new object: a=refused (This representation (P6num) cannot unbox to a native in
 the first object again: a=refused (This representation (P6num) cannot unbox to a native int (for type kb_member_num64)) b=refused (This representation (P6num) cannot unbox to a native int (for type kb_member_num64)) c=no such attribute
 survived gc
 exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession c:int32,d:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+after:  a=no such attribute b=no such attribute c=-1
+a new object: a=no such attribute b=no such attribute c=-13
+the first object again: a=no such attribute b=no such attribute c=-1
+survived gc
+exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession b:int32,a:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+after:  a=-2 b=-1 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-2 b=-1 c=no such attribute
+survived gc
+exit: 0
 --- carray: process int8, repossession int8: KB2_ELEMENTS=int8 use-carray.nqp
 before: elems=3 1,2,3
 loaded without an exception
@@ -409,46 +425,46 @@ loaded without an exception
 after : dimensions=2 the element bound: refused (Cannot access 2 dimension array with 1 indices)
 a new array of the same dimensions: refused (Array type of 2 dimensions cannot be initialized with 1 dimensions)
 =================================================================
-==2235483==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b81fc014378 at pc 0x7f61fe6003d0 bp 0x7ffdd4314670 sp 0x7ffdd4314668
-READ of size 8 at 0x7b81fc014378 thread T0
-    #0 0x7f61fe6003cf in flat_elements <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:11:19
-    #1 0x7f61fe6003cf in gc_mark.7595 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:263:31
-    #2 0x7f61fe3e4a71 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:557:24
-    #3 0x7f61fe3e34aa in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:281:20
-    #4 0x7f61fe3e34aa in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:369:10
-    #5 0x7f61fe3e34aa in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
-    #6 0x7f61fe3e29d6 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
-    #7 0x7f61fe3e2796 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
-    #8 0x7f61fe47c840 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4240:17
+==2284824==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7be618216358 at pc 0x7fc61a8003d0 bp 0x7ffd6550e510 sp 0x7ffd6550e508
+READ of size 8 at 0x7be618216358 thread T0
+    #0 0x7fc61a8003cf in flat_elements <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:11:19
+    #1 0x7fc61a8003cf in gc_mark.7595 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:263:31
+    #2 0x7fc61a5e4a71 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:557:24
+    #3 0x7fc61a5e34aa in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:281:20
+    #4 0x7fc61a5e34aa in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:369:10
+    #5 0x7fc61a5e34aa in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
+    #6 0x7fc61a5e29d6 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
+    #7 0x7fc61a5e2796 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #8 0x7fc61a67c840 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4240:17
     #9 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #10 0x7f61fce27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #11 0x7f61fce278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7fc619027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fc6190278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #12 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-0x7b81fc014378 is located 0 bytes after 8-byte region [0x7b81fc014370,0x7b81fc014378)
+0x7be618216358 is located 0 bytes after 8-byte region [0x7be618216350,0x7be618216358)
 allocated by thread T0 here:
-    #0 0x7f61ff11d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
-    #1 0x7f61fe5fabca in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
-    #2 0x7f61fe5fabca in allocate.7577 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:62:54
-    #3 0x7f61fe481b84 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:1716:35
+    #0 0x7fc61b31d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fc61a7fabca in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7fc61a7fabca in allocate.7577 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:62:54
+    #3 0x7fc61a681b84 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:1716:35
     #4 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #5 0x7f61fce27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #6 0x7f61fce278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #5 0x7fc619027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7fc6190278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #7 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 SUMMARY: AddressSanitizer: heap-buffer-overflow <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:11:19 in flat_elements
 Shadow bytes around the buggy address:
-  0x7b81fc014080: fa fa fd fd fa fa fd fd fa fa 00 00 fa fa 00 00
-  0x7b81fc014100: fa fa 03 fa fa fa fd fd fa fa fd fd fa fa 00 00
-  0x7b81fc014180: fa fa 00 00 fa fa 02 fa fa fa 00 00 fa fa 02 fa
-  0x7b81fc014200: fa fa 00 00 fa fa fd fd fa fa fd fd fa fa 00 00
-  0x7b81fc014280: fa fa 00 00 fa fa 01 fa fa fa 00 fa fa fa fd fd
-=>0x7b81fc014300: fa fa fd fd fa fa 00 00 fa fa 00 00 fa fa 00[fa]
-  0x7b81fc014380: fa fa 00 fa fa fa 00 00 fa fa fd fd fa fa 00 00
-  0x7b81fc014400: fa fa 00 fa fa fa 00 00 fa fa fd fd fa fa 00 00
-  0x7b81fc014480: fa fa fd fa fa fa 04 fa fa fa fd fa fa fa 00 00
-  0x7b81fc014500: fa fa 00 01 fa fa 00 00 fa fa 01 fa fa fa 00 fa
-  0x7b81fc014580: fa fa 00 00 fa fa fd fd fa fa 00 00 fa fa 00 00
+  0x7be618216080: fa fa fd fd fa fa 00 00 fa fa 00 00 fa fa 03 fa
+  0x7be618216100: fa fa fd fd fa fa fd fd fa fa 00 00 fa fa 00 00
+  0x7be618216180: fa fa 02 fa fa fa 00 00 fa fa 02 fa fa fa 00 00
+  0x7be618216200: fa fa fd fd fa fa fd fd fa fa 00 00 fa fa 00 00
+  0x7be618216280: fa fa 01 fa fa fa 00 fa fa fa fd fd fa fa fd fd
+=>0x7be618216300: fa fa 00 00 fa fa 00 00 fa fa 00[fa]fa fa 00 fa
+  0x7be618216380: fa fa 00 00 fa fa fd fd fa fa 00 00 fa fa 00 fa
+  0x7be618216400: fa fa 00 00 fa fa fd fd fa fa 00 00 fa fa fd fa
+  0x7be618216480: fa fa 04 fa fa fa fd fa fa fa 00 00 fa fa 00 01
+  0x7be618216500: fa fa 00 00 fa fa 01 fa fa fa 00 fa fa fa 00 00
+  0x7be618216580: fa fa fd fd fa fa 00 00 fa fa 00 00 fa fa 02 fa
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -468,7 +484,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==2235483==ABORTING
+==2284824==ABORTING
 exit: 66
 --- multidim: process 2 dimensions of int8, repossession 1 of int8: KB2_DIMENSIONS=2 use-multidim.nqp
 before: dimensions=2 the element bound: 7
@@ -481,41 +497,41 @@ exit: 0
 before: dimensions=2 the element bound: 7
 loaded without an exception
 =================================================================
-==2235540==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b85e04154c8 at pc 0x7f65e29fc070 bp 0x7ffe773a95a0 sp 0x7ffe773a9598
-READ of size 8 at 0x7b85e04154c8 thread T0
-    #0 0x7f65e29fc06f in at_pos_multidim <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:516:44
-    #1 0x7f65e297fe41 in at_pos_multidim <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:182:5
-    #2 0x7f65e297fe41 in MVM_repr_at_pos_multidim_i <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:188:5
-    #3 0x7f65e2893274 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4549:42
+==2284891==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7c0d77c144a8 at pc 0x7fed7a1fc070 bp 0x7ffea6e33700 sp 0x7ffea6e336f8
+READ of size 8 at 0x7c0d77c144a8 thread T0
+    #0 0x7fed7a1fc06f in at_pos_multidim <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:516:44
+    #1 0x7fed7a17fe41 in at_pos_multidim <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:182:5
+    #2 0x7fed7a17fe41 in MVM_repr_at_pos_multidim_i <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:188:5
+    #3 0x7fed7a093274 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4549:42
     #4 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #5 0x7f65e1227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #6 0x7f65e12278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #5 0x7fed78a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7fed78a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #7 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-0x7b85e04154c8 is located 8 bytes before 16-byte region [0x7b85e04154d0,0x7b85e04154e0)
+0x7c0d77c144a8 is located 8 bytes before 16-byte region [0x7c0d77c144b0,0x7c0d77c144c0)
 allocated by thread T0 here:
-    #0 0x7f65e351d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
-    #1 0x7f65e2a4e5cf in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:5:17
-    #2 0x7f65e2a4e5cf in getlexstatic_initial <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/disp/inline_cache.c:29:62
-    #3 0x7f65e2884cfd in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4062:36
+    #0 0x7fed7ad1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7fed7a24e5cf in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:5:17
+    #2 0x7fed7a24e5cf in getlexstatic_initial <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/disp/inline_cache.c:29:62
+    #3 0x7fed7a084cfd in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4062:36
     #4 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #5 0x7f65e1227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #6 0x7f65e12278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #5 0x7fed78a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7fed78a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #7 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 SUMMARY: AddressSanitizer: heap-buffer-overflow <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:516:44 in at_pos_multidim
 Shadow bytes around the buggy address:
-  0x7b85e0415200: fa fa fd fd fa fa fd fd fa fa 00 00 fa fa 00 00
-  0x7b85e0415280: fa fa 01 fa fa fa 00 fa fa fa fd fd fa fa fd fd
-  0x7b85e0415300: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 fa
-  0x7b85e0415380: fa fa 00 00 fa fa fd fd fa fa 00 00 fa fa 00 fa
-  0x7b85e0415400: fa fa 00 00 fa fa fd fd fa fa 00 00 fa fa fd fd
-=>0x7b85e0415480: fa fa 00 fa fa fa fd fd fa[fa]00 00 fa fa 00 01
-  0x7b85e0415500: fa fa 00 00 fa fa 01 fa fa fa 00 fa fa fa 00 00
-  0x7b85e0415580: fa fa fd fd fa fa 00 00 fa fa 00 00 fa fa 02 fa
-  0x7b85e0415600: fa fa 00 fa fa fa 00 fa fa fa 01 fa fa fa 00 fa
-  0x7b85e0415680: fa fa 00 05 fa fa 00 fa fa fa 00 00 fa fa fd fd
-  0x7b85e0415700: fa fa 00 00 fa fa 00 05 fa fa 00 fa fa fa 00 00
+  0x7c0d77c14200: fa fa fd fd fa fa 00 00 fa fa 00 00 fa fa 01 fa
+  0x7c0d77c14280: fa fa 00 fa fa fa fd fd fa fa fd fd fa fa 00 00
+  0x7c0d77c14300: fa fa 00 00 fa fa 00 00 fa fa 00 fa fa fa 00 00
+  0x7c0d77c14380: fa fa fd fd fa fa 00 00 fa fa 00 fa fa fa 00 00
+  0x7c0d77c14400: fa fa fd fd fa fa 00 00 fa fa fd fd fa fa 00 fa
+=>0x7c0d77c14480: fa fa fd fd fa[fa]00 00 fa fa 00 01 fa fa 00 00
+  0x7c0d77c14500: fa fa 01 fa fa fa 00 fa fa fa 00 00 fa fa fd fd
+  0x7c0d77c14580: fa fa 00 00 fa fa 00 00 fa fa 02 fa fa fa 00 fa
+  0x7c0d77c14600: fa fa 00 fa fa fa 01 fa fa fa 00 fa fa fa 00 05
+  0x7c0d77c14680: fa fa 00 fa fa fa 00 00 fa fa fd fd fa fa 00 00
+  0x7c0d77c14700: fa fa 00 05 fa fa 00 fa fa fa 00 00 fa fa fd fd
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -535,7 +551,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==2235540==ABORTING
+==2284891==ABORTING
 exit: 66
 --- multidim: process 2 dimensions of int64, repossession 2 of int8: KB2_DIMENSIONS=2 use-multidim.nqp
 before: dimensions=2 the element bound: 7
@@ -548,58 +564,58 @@ exit: 0
 before: dimensions=2 the element bound: 7
 loaded without an exception
 =================================================================
-==2235594==ERROR: AddressSanitizer: heap-use-after-free on address 0x7bc138c5ebe0 at pc 0x7f913b3fc98b bp 0x7ffcf40b6030 sp 0x7ffcf40b6028
-READ of size 8 at 0x7bc138c5ebe0 thread T0
-    #0 0x7f913b3fc98a in dimensions <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:682:38
-    #1 0x7f913b385ba7 in MVM_repr_num_dimensions <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:690:9
-    #2 0x7f913b2846bc in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4667:42
+==2284956==ERROR: AddressSanitizer: heap-use-after-free on address 0x7bcd3005ebe0 at pc 0x7f9d327fc98b bp 0x7fff217d3ef0 sp 0x7fff217d3ee8
+READ of size 8 at 0x7bcd3005ebe0 thread T0
+    #0 0x7f9d327fc98a in dimensions <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:682:38
+    #1 0x7f9d32785ba7 in MVM_repr_num_dimensions <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:690:9
+    #2 0x7f9d326846bc in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4667:42
     #3 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #4 0x7f9139c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #5 0x7f9139c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f9d31027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #5 0x7f9d310278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #6 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-0x7bc138c5ebe0 is located 0 bytes inside of 32-byte region [0x7bc138c5ebe0,0x7bc138c5ec00)
+0x7bcd3005ebe0 is located 0 bytes inside of 32-byte region [0x7bcd3005ebe0,0x7bcd3005ec00)
 freed by thread T0 here:
-    #0 0x7f913bf1cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
-    #1 0x7f913b43c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
-    #2 0x7f913b43b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #3 0x7f913b44309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
-    #4 0x7f913b298946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
+    #0 0x7f9d3331cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
+    #1 0x7f9d3283c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
+    #2 0x7f9d3283b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #3 0x7f9d3284309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
+    #4 0x7f9d32698946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
     #5 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #6 0x7f9139c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #7 0x7f9139c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7f9d31027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f9d310278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 previously allocated by thread T0 here:
-    #0 0x7f913bf1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
-    #1 0x7f913b3ff7e4 in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:5:17
-    #2 0x7f913b3ff7e4 in deserialize_repr_data.7593 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:450:75
-    #3 0x7f913b43d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
-    #4 0x7f913b43b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #5 0x7f913b4396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
-    #6 0x7f913b41ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
-    #7 0x7f913b2e1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
-    #8 0x7f913b514ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
-    #9 0x7f913b3b7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
-    #10 0x7f913b296b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #0 0x7f9d3331d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7f9d327ff7e4 in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:5:17
+    #2 0x7f9d327ff7e4 in deserialize_repr_data.7593 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:450:75
+    #3 0x7f9d3283d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
+    #4 0x7f9d3283b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #5 0x7f9d328396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
+    #6 0x7f9d3281ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #7 0x7f9d326e1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #8 0x7f9d32914ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
+    #9 0x7f9d327b7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
+    #10 0x7f9d32696b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
     #11 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #12 0x7f9139c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #13 0x7f9139c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x7f9d31027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7f9d310278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #14 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 SUMMARY: AddressSanitizer: heap-use-after-free <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MultiDimArray.c:682:38 in dimensions
 Shadow bytes around the buggy address:
-  0x7bc138c5e900: fa fa 00 00 04 fa fa fa 00 00 00 fa fa fa 00 00
-  0x7bc138c5e980: 00 fa fa fa 00 00 00 00 fa fa 00 00 00 fa fa fa
-  0x7bc138c5ea00: 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa
-  0x7bc138c5ea80: fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00
-  0x7bc138c5eb00: 00 fa fa fa 00 00 05 fa fa fa 00 00 02 fa fa fa
-=>0x7bc138c5eb80: 00 00 01 fa fa fa 00 00 01 fa fa fa[fd]fd fd fd
-  0x7bc138c5ec00: fa fa 00 00 00 00 fa fa 00 00 00 fa fa fa 00 00
-  0x7bc138c5ec80: 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa
-  0x7bc138c5ed00: 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00 00 00
-  0x7bc138c5ed80: fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00
-  0x7bc138c5ee00: 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa
+  0x7bcd3005e900: fa fa 00 00 04 fa fa fa 00 00 00 fa fa fa 00 00
+  0x7bcd3005e980: 00 fa fa fa 00 00 00 00 fa fa 00 00 00 fa fa fa
+  0x7bcd3005ea00: 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa
+  0x7bcd3005ea80: fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00
+  0x7bcd3005eb00: 00 fa fa fa 00 00 05 fa fa fa 00 00 02 fa fa fa
+=>0x7bcd3005eb80: 00 00 01 fa fa fa 00 00 01 fa fa fa[fd]fd fd fd
+  0x7bcd3005ec00: fa fa 00 00 00 00 fa fa 00 00 00 fa fa fa 00 00
+  0x7bcd3005ec80: 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa
+  0x7bcd3005ed00: 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00 00 00
+  0x7bcd3005ed80: fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00
+  0x7bcd3005ee00: 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -619,7 +635,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==2235594==ABORTING
+==2284956==ABORTING
 exit: 66
 --- nativeref: process int lexical, repossession int lexical:  use-nativeref.nqp
 before: accepted as int_lex_ref
@@ -655,57 +671,57 @@ exit: 0
 before: first=one second=two
 refused: Invalid dependencies table index encountered (index 1027)
 =================================================================
-==2235754==ERROR: AddressSanitizer: heap-use-after-free on address 0x7c236fbed650 at pc 0x7f737239843f bp 0x7ffd4606a2b0 sp 0x7ffd4606a2a8
-READ of size 8 at 0x7c236fbed650 thread T0
-    #0 0x7f737239843e in get_attribute <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:280:9
-    #1 0x7f7372287f10 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2007:17
+==2285145==ERROR: AddressSanitizer: heap-use-after-free on address 0x7bb2e71ed650 at pc 0x7f02e999843f bp 0x7ffd0a0e2770 sp 0x7ffd0a0e2768
+READ of size 8 at 0x7bb2e71ed650 thread T0
+    #0 0x7f02e999843e in get_attribute <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:280:9
+    #1 0x7f02e9887f10 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2007:17
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7f7370c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7f7370c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f02e8227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f02e82278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-0x7c236fbed650 is located 64 bytes inside of 112-byte region [0x7c236fbed610,0x7c236fbed680)
+0x7bb2e71ed650 is located 64 bytes inside of 112-byte region [0x7bb2e71ed610,0x7bb2e71ed680)
 freed by thread T0 here:
-    #0 0x7f7372f1cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
-    #1 0x7f737243c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
-    #2 0x7f737243b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #3 0x7f737244309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
-    #4 0x7f7372298946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
+    #0 0x7f02ea51cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
+    #1 0x7f02e9a3c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
+    #2 0x7f02e9a3b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #3 0x7f02e9a4309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
+    #4 0x7f02e9898946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
     #5 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #6 0x7f7370c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #7 0x7f7370c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7f02e8227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f02e82278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 previously allocated by thread T0 here:
-    #0 0x7f7372f1d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
-    #1 0x7f737239de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
-    #2 0x7f737239de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
-    #3 0x7f737243d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
-    #4 0x7f737243b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #5 0x7f73724396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
-    #6 0x7f737241ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
-    #7 0x7f73722e1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
-    #8 0x7f7372514ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
-    #9 0x7f73723b7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
-    #10 0x7f7372296b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #0 0x7f02ea51d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7f02e999de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7f02e999de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
+    #3 0x7f02e9a3d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
+    #4 0x7f02e9a3b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #5 0x7f02e9a396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
+    #6 0x7f02e9a1ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #7 0x7f02e98e1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #8 0x7f02e9b14ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
+    #9 0x7f02e99b7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
+    #10 0x7f02e9896b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
     #11 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #12 0x7f7370c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #13 0x7f7370c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x7f02e8227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7f02e82278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #14 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 SUMMARY: AddressSanitizer: heap-use-after-free <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:280:9 in get_attribute
 Shadow bytes around the buggy address:
-  0x7c236fbed380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
-  0x7c236fbed400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
-  0x7c236fbed480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
-  0x7c236fbed500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
-  0x7c236fbed580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
-=>0x7c236fbed600: fa fa fd fd fd fd fd fd fd fd[fd]fd fd fd fd fd
-  0x7c236fbed680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
-  0x7c236fbed700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
-  0x7c236fbed780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
-  0x7c236fbed800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7c236fbed880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
+  0x7bb2e71ed380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
+  0x7bb2e71ed400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
+  0x7bb2e71ed480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
+  0x7bb2e71ed500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
+  0x7bb2e71ed580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
+=>0x7bb2e71ed600: fa fa fd fd fd fd fd fd fd fd[fd]fd fd fd fd fd
+  0x7bb2e71ed680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x7bb2e71ed700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
+  0x7bb2e71ed780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x7bb2e71ed800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7bb2e71ed880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -725,7 +741,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==2235754==ABORTING
+==2285145==ABORTING
 exit: 66
 --- repr: process P6int, repossession P6opaque: KB2_REPR=P6int use-repr.nqp
 before: width 8, box=7
@@ -744,25 +760,25 @@ before: width 32, box=1.5
 refused: MVMP6num: Unsupported num size (8bit)
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2235843==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7f6604051528 bp 0x7ffd593b2f50 sp 0x7ffd593b2f50 T0)
-==2235843==The signal is caused by a READ memory access.
-==2235843==HINT: address points to the zero page.
-    #0 0x7f6604051528 in 6model.reprs.p6.shared.byWidth <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/shared.zig:347:26
-    #1 0x7f6604051528 in 6model.reprs.p6.num.getNum <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/num.zig:179:26
-    #2 0x7f6604078750 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2111:42
+==2285236==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7f0f66a51528 bp 0x7ffc5e1caf70 sp 0x7ffc5e1caf70 T0)
+==2285236==The signal is caused by a READ memory access.
+==2285236==HINT: address points to the zero page.
+    #0 0x7f0f66a51528 in 6model.reprs.p6.shared.byWidth <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/shared.zig:347:26
+    #1 0x7f0f66a51528 in 6model.reprs.p6.num.getNum <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/num.zig:179:26
+    #2 0x7f0f66a78750 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2111:42
     #3 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #4 0x7f6602a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #5 0x7f6602a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f0f65427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #5 0x7f0f654278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #6 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2235843==Register values:
-rax = 0x0000000000000000  rbx = 0x00007ce6019e0080  rcx = 0x00007b65fef3c018  rdx = 0x00007b65fef3c000  
-rdi = 0x00007ce6019e0080  rsi = 0x00007e46019eec08  rbp = 0x00007ffd593b2f50  rsp = 0x00007ffd593b2f50  
- r8 = 0x0000000000000000   r9 = 0x00007b65fef3a650  r10 = 0x00007b65fef3a650  r11 = 0x0000000000000000  
-r12 = 0x0000000000000120  r13 = 0x00007c7602181018  r14 = 0x00007f66021e3600  r15 = 0x00007d8601b83658  
+==2285236==Register values:
+rax = 0x0000000000000000  rbx = 0x00007c8f643e0080  rcx = 0x00007b0f6193be68  rdx = 0x00007b0f6193be50  
+rdi = 0x00007c8f643e0080  rsi = 0x00007def643eec08  rbp = 0x00007ffc5e1caf70  rsp = 0x00007ffc5e1caf70  
+ r8 = 0x0000000000000000   r9 = 0x00007b0f6193a4a0  r10 = 0x00007b0f6193a4a0  r11 = 0x0000000000000000  
+r12 = 0x0000000000000120  r13 = 0x00007c1f64b54f18  r14 = 0x00007f0f64bd3600  r15 = 0x00007d2f64583658  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/shared.zig:347:26 in 6model.reprs.p6.shared.byWidth
-==2235843==ABORTING
+==2285236==ABORTING
 exit: 66
 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB2-repossession/out-fix-before-asan/work-kba-zz-spesh/KBReprLoaded.moarvm: serialized data at 3872, 1256 bytes, version 24, 9 STables, 1 repossessions
 repossession 0: an STable, slot 3 here, STable 9 of dependency 2
@@ -772,87 +788,87 @@ before: width 8, box=7
 refused: Read before start of serialization data buffer
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2235871==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7fbd4b7e7688 bp 0x7ffe6c572390 sp 0x7ffe6c572390 T0)
-==2235871==The signal is caused by a READ memory access.
-==2235871==HINT: address points to the zero page.
-    #0 0x7fbd4b7e7688 in MVMP6int_get_int <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/int.zig:246:95
-    #1 0x7fbd4b8a4641 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2102:42
+==2285268==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7f75889e7688 bp 0x7ffe3f952e90 sp 0x7ffe3f952e90 T0)
+==2285268==The signal is caused by a READ memory access.
+==2285268==HINT: address points to the zero page.
+    #0 0x7f75889e7688 in MVMP6int_get_int <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/int.zig:246:95
+    #1 0x7f7588aa4641 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2102:42
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7fbd4a227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7fbd4a2278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f7587427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f75874278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2235871==Register values:
-rax = 0x0000000000000000  rbx = 0x00007d3d491e0080  rcx = 0x00007bbd4673be28  rdx = 0x00007bbd4673be10  
-rdi = 0x00007d3d491e0080  rsi = 0x00007e9d491eec08  rbp = 0x00007ffe6c572390  rsp = 0x00007ffe6c572390  
- r8 = 0x0000000000000000   r9 = 0x00007bbd4673a5a0  r10 = 0x00007bbd4673a5a0  r11 = 0x0000000000000000  
-r12 = 0x000000000000011f  r13 = 0x00007ccd49980fe8  r14 = 0x00007fbd4a1415f0  r15 = 0x00007ddd49383594  
+==2285268==Register values:
+rax = 0x0000000000000000  rbx = 0x00007cf5863e0080  rcx = 0x00007b758393bfb8  rdx = 0x00007b758393bfa0  
+rdi = 0x00007cf5863e0080  rsi = 0x00007e55863eec08  rbp = 0x00007ffe3f952e90  rsp = 0x00007ffe3f952e90  
+ r8 = 0x0000000000000000   r9 = 0x00007b758393a730  r10 = 0x00007b758393a730  r11 = 0x0000000000000000  
+r12 = 0x000000000000011f  r13 = 0x00007c8586b94fe8  r14 = 0x00007f75873315f0  r15 = 0x00007d9586583594  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/int.zig:246:95 in MVMP6int_get_int
-==2235871==ABORTING
+==2285268==ABORTING
 exit: 66
 --- window: an object of the class is read in the window:  use-window.nqp
 before: first=one second=two number=7
 =================================================================
-==2235915==ERROR: AddressSanitizer: heap-use-after-free on address 0x7bffde1ed610 at pc 0x7f4fe099d44c bp 0x7ffda0f20720 sp 0x7ffda0f20718
-READ of size 2 at 0x7bffde1ed610 thread T0
-    #0 0x7f4fe099d44b in deserialize.5504 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1349:43
-    #1 0x7f4fe0a3bb84 in deserialize_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2704:13
-    #2 0x7f4fe0a3bb84 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2753:13
-    #3 0x7f4fe0a396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
-    #4 0x7f4fe0a1ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
-    #5 0x7f4fe0a37738 in MVM_serialization_read_ref <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:1924:20
-    #6 0x7f4fe0a3c9cc in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2558:72
-    #7 0x7f4fe0a3b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #8 0x7f4fe0a4309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
-    #9 0x7f4fe0898946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
+==2285330==ERROR: AddressSanitizer: heap-use-after-free on address 0x7c7fb17ed610 at pc 0x7fcfb3f9d44c bp 0x7ffcdeac41a0 sp 0x7ffcdeac4198
+READ of size 2 at 0x7c7fb17ed610 thread T0
+    #0 0x7fcfb3f9d44b in deserialize.5504 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1349:43
+    #1 0x7fcfb403bb84 in deserialize_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2704:13
+    #2 0x7fcfb403bb84 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2753:13
+    #3 0x7fcfb40396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
+    #4 0x7fcfb401ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #5 0x7fcfb4037738 in MVM_serialization_read_ref <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:1924:20
+    #6 0x7fcfb403c9cc in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2558:72
+    #7 0x7fcfb403b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #8 0x7fcfb404309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
+    #9 0x7fcfb3e98946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
     #10 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #11 0x7f4fdf227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #12 0x7f4fdf2278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7fcfb2827780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x7fcfb28278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #13 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-0x7bffde1ed610 is located 0 bytes inside of 112-byte region [0x7bffde1ed610,0x7bffde1ed680)
+0x7c7fb17ed610 is located 0 bytes inside of 112-byte region [0x7c7fb17ed610,0x7c7fb17ed680)
 freed by thread T0 here:
-    #0 0x7f4fe151cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
-    #1 0x7f4fe0a3c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
-    #2 0x7f4fe0a3b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #3 0x7f4fe0a4309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
-    #4 0x7f4fe0898946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
+    #0 0x7fcfb4b1cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
+    #1 0x7fcfb403c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
+    #2 0x7fcfb403b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #3 0x7fcfb404309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
+    #4 0x7fcfb3e98946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
     #5 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #6 0x7f4fdf227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #7 0x7f4fdf2278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7fcfb2827780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7fcfb28278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 previously allocated by thread T0 here:
-    #0 0x7f4fe151d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
-    #1 0x7f4fe099de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
-    #2 0x7f4fe099de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
-    #3 0x7f4fe0a3d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
-    #4 0x7f4fe0a3b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #5 0x7f4fe0a396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
-    #6 0x7f4fe0a1ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
-    #7 0x7f4fe08e1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
-    #8 0x7f4fe0b14ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
-    #9 0x7f4fe09b7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
-    #10 0x7f4fe0896b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #0 0x7fcfb4b1d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fcfb3f9de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7fcfb3f9de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
+    #3 0x7fcfb403d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
+    #4 0x7fcfb403b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #5 0x7fcfb40396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
+    #6 0x7fcfb401ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #7 0x7fcfb3ee1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #8 0x7fcfb4114ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
+    #9 0x7fcfb3fb7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
+    #10 0x7fcfb3e96b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
     #11 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #12 0x7f4fdf227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #13 0x7f4fdf2278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x7fcfb2827780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7fcfb28278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #14 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 SUMMARY: AddressSanitizer: heap-use-after-free <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1349:43 in deserialize.5504
 Shadow bytes around the buggy address:
-  0x7bffde1ed380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
-  0x7bffde1ed400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
-  0x7bffde1ed480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
-  0x7bffde1ed500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
-  0x7bffde1ed580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
-=>0x7bffde1ed600: fa fa[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd
-  0x7bffde1ed680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
-  0x7bffde1ed700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
-  0x7bffde1ed780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
-  0x7bffde1ed800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7bffde1ed880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
+  0x7c7fb17ed380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
+  0x7c7fb17ed400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
+  0x7c7fb17ed480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
+  0x7c7fb17ed500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
+  0x7c7fb17ed580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
+=>0x7c7fb17ed600: fa fa[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7c7fb17ed680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x7c7fb17ed700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
+  0x7c7fb17ed780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x7c7fb17ed800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7c7fb17ed880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -872,7 +888,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==2235915==ABORTING
+==2285330==ABORTING
 exit: 66
 --- window: control, the object is read before: KB2_READ_KEPT_FIRST=1 use-window.nqp
 before: first=one second=two number=7
@@ -885,42 +901,42 @@ exit: 0
 --- window: a class stubbed in the window of a narrow type, then a mixin:  use-stub.nqp
 before: a=1 b=2 c=3 d=4
 =================================================================
-==2235965==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b4eeff9c7e0 at pc 0x7f1ef311aba0 bp 0x7ffd7499de40 sp 0x7ffd7499d600
-WRITE of size 48 at 0x7b4eeff9c7e0 thread T0
-    #0 0x7f1ef311ab9f in __asan_memcpy /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:65:3
-    #1 0x7f1ef259c91a in allocate_replaced_body <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1334:5
-    #2 0x7f1ef259c91a in change_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1437:9
-    #3 0x7f1ef248f729 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:1754:17
+==2285359==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b691a59dfb0 at pc 0x7f391d71aba0 bp 0x7fff6fe5c200 sp 0x7fff6fe5b9c0
+WRITE of size 48 at 0x7b691a59dfb0 thread T0
+    #0 0x7f391d71ab9f in __asan_memcpy /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:65:3
+    #1 0x7f391cb9c91a in allocate_replaced_body <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1334:5
+    #2 0x7f391cb9c91a in change_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1437:9
+    #3 0x7f391ca8f729 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:1754:17
     #4 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #5 0x7f1ef0e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #6 0x7f1ef0e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #5 0x7f391b427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7f391b4278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #7 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-0x7b4eeff9c7e0 is located 0 bytes after 32-byte region [0x7b4eeff9c7c0,0x7b4eeff9c7e0)
+0x7b691a59dfb0 is located 0 bytes after 32-byte region [0x7b691a59df90,0x7b691a59dfb0)
 allocated by thread T0 here:
-    #0 0x7f1ef311d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
-    #1 0x7f1ef259c8f4 in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
-    #2 0x7f1ef259c8f4 in allocate_replaced_body <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1330:24
-    #3 0x7f1ef259c8f4 in change_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1437:9
-    #4 0x7f1ef248f729 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:1754:17
+    #0 0x7f391d71d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7f391cb9c8f4 in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7f391cb9c8f4 in allocate_replaced_body <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1330:24
+    #3 0x7f391cb9c8f4 in change_type <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1437:9
+    #4 0x7f391ca8f729 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:1754:17
     #5 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #6 0x7f1ef0e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #7 0x7f1ef0e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7f391b427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f391b4278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 SUMMARY: AddressSanitizer: heap-buffer-overflow <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1334:5 in allocate_replaced_body
 Shadow bytes around the buggy address:
-  0x7b4eeff9c500: 00 fa fa fa 00 00 00 fa fa fa 00 00 00 07 fa fa
-  0x7b4eeff9c580: 00 00 03 fa fa fa 00 00 00 fa fa fa 00 00 00 fa
-  0x7b4eeff9c600: fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa 00 00
-  0x7b4eeff9c680: 00 fa fa fa 00 00 00 fa fa fa fd fd fd fd fa fa
-  0x7b4eeff9c700: 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa
-=>0x7b4eeff9c780: fa fa 00 00 00 fa fa fa 00 00 00 00[fa]fa fa fa
-  0x7b4eeff9c800: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x7b4eeff9c880: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x7b4eeff9c900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x7b4eeff9c980: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
-  0x7b4eeff9ca00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7b691a59dd00: 00 fa fa fa 00 00 00 07 fa fa 00 00 03 fa fa fa
+  0x7b691a59dd80: 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00 00 00
+  0x7b691a59de00: fa fa 00 00 00 00 fa fa 00 00 00 fa fa fa 00 00
+  0x7b691a59de80: 00 fa fa fa fd fd fd fd fa fa 00 00 00 fa fa fa
+  0x7b691a59df00: 00 00 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa
+=>0x7b691a59df80: fa fa 00 00 00 00[fa]fa fa fa fa fa fa fa fa fa
+  0x7b691a59e000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7b691a59e080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7b691a59e100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7b691a59e180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7b691a59e200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -940,7 +956,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==2235965==ABORTING
+==2285359==ABORTING
 exit: 66
 --- window: a class stubbed in the window of a narrow type, no mixin: KB2_NO_MIXIN=1 use-stub.nqp
 before: a=1 b=2 c=3 d=4
@@ -972,57 +988,57 @@ mode who: byte 466 of the serialized data, 10 -> 127
 before: first=one second=two number=7
 caught: Serialization Error: Unimplemented case of read_ref
 =================================================================
-==2236026==ERROR: AddressSanitizer: heap-use-after-free on address 0x7c4bed7ed610 at pc 0x7f9beff98164 bp 0x7ffc9df210d0 sp 0x7ffc9df210c8
-READ of size 2 at 0x7c4bed7ed610 thread T0
-    #0 0x7f9beff98163 in get_attribute <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:279:43
-    #1 0x7f9befe87f10 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2007:17
+==2285426==ERROR: AddressSanitizer: heap-use-after-free on address 0x7c32153ed610 at pc 0x7f8217b98164 bp 0x7ffc034f4f90 sp 0x7ffc034f4f88
+READ of size 2 at 0x7c32153ed610 thread T0
+    #0 0x7f8217b98163 in get_attribute <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:279:43
+    #1 0x7f8217a87f10 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2007:17
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7f9bee827780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7f9bee8278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f8216427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f82164278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-0x7c4bed7ed610 is located 0 bytes inside of 112-byte region [0x7c4bed7ed610,0x7c4bed7ed680)
+0x7c32153ed610 is located 0 bytes inside of 112-byte region [0x7c32153ed610,0x7c32153ed680)
 freed by thread T0 here:
-    #0 0x7f9bf0b1cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
-    #1 0x7f9bf003c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
-    #2 0x7f9bf003b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #3 0x7f9bf004309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
-    #4 0x7f9befe98946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
+    #0 0x7f821871cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
+    #1 0x7f8217c3c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
+    #2 0x7f8217c3b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #3 0x7f8217c4309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
+    #4 0x7f8217a98946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
     #5 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #6 0x7f9bee827780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #7 0x7f9bee8278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7f8216427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f82164278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 previously allocated by thread T0 here:
-    #0 0x7f9bf0b1d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
-    #1 0x7f9beff9de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
-    #2 0x7f9beff9de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
-    #3 0x7f9bf003d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
-    #4 0x7f9bf003b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #5 0x7f9bf00396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
-    #6 0x7f9bf001ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
-    #7 0x7f9befee1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
-    #8 0x7f9bf0114ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
-    #9 0x7f9beffb7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
-    #10 0x7f9befe96b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #0 0x7f821871d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7f8217b9de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7f8217b9de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
+    #3 0x7f8217c3d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
+    #4 0x7f8217c3b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #5 0x7f8217c396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
+    #6 0x7f8217c1ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #7 0x7f8217ae1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #8 0x7f8217d14ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
+    #9 0x7f8217bb7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
+    #10 0x7f8217a96b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
     #11 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #12 0x7f9bee827780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #13 0x7f9bee8278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x7f8216427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7f82164278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #14 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 SUMMARY: AddressSanitizer: heap-use-after-free <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:279:43 in get_attribute
 Shadow bytes around the buggy address:
-  0x7c4bed7ed380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
-  0x7c4bed7ed400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
-  0x7c4bed7ed480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
-  0x7c4bed7ed500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
-  0x7c4bed7ed580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
-=>0x7c4bed7ed600: fa fa[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd
-  0x7c4bed7ed680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
-  0x7c4bed7ed700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
-  0x7c4bed7ed780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
-  0x7c4bed7ed800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7c4bed7ed880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
+  0x7c32153ed380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
+  0x7c32153ed400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
+  0x7c32153ed480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
+  0x7c32153ed500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
+  0x7c32153ed580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
+=>0x7c32153ed600: fa fa[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7c32153ed680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x7c32153ed700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
+  0x7c32153ed780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x7c32153ed800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7c32153ed880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -1042,7 +1058,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==2236026==ABORTING
+==2285426==ABORTING
 exit: 66
 --- throw: class, damage who, then typecheck: KB2_AFTER=typecheck use-throw-class.nqp
 before: first=one second=two number=7
@@ -1054,63 +1070,63 @@ exit: 0
 before: first=one second=two number=7
 caught: Serialization Error: Unimplemented case of read_ref
 =================================================================
-==2236051==ERROR: AddressSanitizer: heap-use-after-free on address 0x7bb807ded620 at pc 0x7f080a59fcf2 bp 0x7fffda76abb0 sp 0x7fffda76aba8
-READ of size 2 at 0x7bb807ded620 thread T0
-    #0 0x7f080a59fcf1 in gc_mark.5506 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:131:32
-    #1 0x7f080a3e4a71 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:557:24
-    #2 0x7f080a3e34aa in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:281:20
-    #3 0x7f080a3e34aa in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:369:10
-    #4 0x7f080a3e34aa in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
-    #5 0x7f080a3e29d6 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
-    #6 0x7f080a3e2796 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
-    #7 0x7f080a47c840 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4240:17
+==2285453==ERROR: AddressSanitizer: heap-use-after-free on address 0x7c0d5ffed620 at pc 0x7f5d6279fcf2 bp 0x7ffe8f33d710 sp 0x7ffe8f33d708
+READ of size 2 at 0x7c0d5ffed620 thread T0
+    #0 0x7f5d6279fcf1 in gc_mark.5506 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:131:32
+    #1 0x7f5d625e4a71 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:557:24
+    #2 0x7f5d625e34aa in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:281:20
+    #3 0x7f5d625e34aa in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:369:10
+    #4 0x7f5d625e34aa in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
+    #5 0x7f5d625e29d6 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
+    #6 0x7f5d625e2796 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #7 0x7f5d6267c840 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4240:17
     #8 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #9 0x7f0808e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #10 0x7f0808e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #9 0x7f5d61027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7f5d610278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #11 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-0x7bb807ded620 is located 16 bytes inside of 112-byte region [0x7bb807ded610,0x7bb807ded680)
+0x7c0d5ffed620 is located 16 bytes inside of 112-byte region [0x7c0d5ffed610,0x7c0d5ffed680)
 freed by thread T0 here:
-    #0 0x7f080b11cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
-    #1 0x7f080a63c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
-    #2 0x7f080a63b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #3 0x7f080a64309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
-    #4 0x7f080a498946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
+    #0 0x7f5d6331cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
+    #1 0x7f5d6283c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
+    #2 0x7f5d6283b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #3 0x7f5d6284309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
+    #4 0x7f5d62698946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
     #5 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #6 0x7f0808e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #7 0x7f0808e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7f5d61027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f5d610278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 previously allocated by thread T0 here:
-    #0 0x7f080b11d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
-    #1 0x7f080a59de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
-    #2 0x7f080a59de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
-    #3 0x7f080a63d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
-    #4 0x7f080a63b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #5 0x7f080a6396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
-    #6 0x7f080a61ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
-    #7 0x7f080a4e1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
-    #8 0x7f080a714ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
-    #9 0x7f080a5b7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
-    #10 0x7f080a496b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #0 0x7f5d6331d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7f5d6279de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7f5d6279de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
+    #3 0x7f5d6283d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
+    #4 0x7f5d6283b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #5 0x7f5d628396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
+    #6 0x7f5d6281ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #7 0x7f5d626e1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #8 0x7f5d62914ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
+    #9 0x7f5d627b7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
+    #10 0x7f5d62696b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
     #11 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #12 0x7f0808e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #13 0x7f0808e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x7f5d61027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7f5d610278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #14 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 SUMMARY: AddressSanitizer: heap-use-after-free <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:131:32 in gc_mark.5506
 Shadow bytes around the buggy address:
-  0x7bb807ded380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
-  0x7bb807ded400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
-  0x7bb807ded480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
-  0x7bb807ded500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
-  0x7bb807ded580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
-=>0x7bb807ded600: fa fa fd fd[fd]fd fd fd fd fd fd fd fd fd fd fd
-  0x7bb807ded680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
-  0x7bb807ded700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
-  0x7bb807ded780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
-  0x7bb807ded800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7bb807ded880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
+  0x7c0d5ffed380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
+  0x7c0d5ffed400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
+  0x7c0d5ffed480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
+  0x7c0d5ffed500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
+  0x7c0d5ffed580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
+=>0x7c0d5ffed600: fa fa fd fd[fd]fd fd fd fd fd fd fd fd fd fd fd
+  0x7c0d5ffed680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x7c0d5ffed700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
+  0x7c0d5ffed780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x7c0d5ffed800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7c0d5ffed880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -1130,7 +1146,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==2236051==ABORTING
+==2285453==ABORTING
 exit: 66
 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB2-repossession/out-fix-before-asan/work-kba-zz-spesh/KBWinDamaged.moarvm: serialized data at 3912, 1320 bytes, version 24, 9 STables, 1 repossessions
 repossession 0: an STable, slot 3 here, STable 3 of dependency 2
@@ -1139,57 +1155,57 @@ mode attributes: byte 496 of the serialized data, 132 -> 255
 before: first=one second=two number=7
 caught: Invalid dependencies table index encountered (index 1280)
 =================================================================
-==2236064==ERROR: AddressSanitizer: heap-use-after-free on address 0x7bae75bed610 at pc 0x7efe78398164 bp 0x7ffffd15c8d0 sp 0x7ffffd15c8c8
-READ of size 2 at 0x7bae75bed610 thread T0
-    #0 0x7efe78398163 in get_attribute <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:279:43
-    #1 0x7efe78287f10 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2007:17
+==2285472==ERROR: AddressSanitizer: heap-use-after-free on address 0x7c1d97ded610 at pc 0x7f6d9a598164 bp 0x7ffe05832490 sp 0x7ffe05832488
+READ of size 2 at 0x7c1d97ded610 thread T0
+    #0 0x7f6d9a598163 in get_attribute <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:279:43
+    #1 0x7f6d9a487f10 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2007:17
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7efe76c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7efe76c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f6d98e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f6d98e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-0x7bae75bed610 is located 0 bytes inside of 112-byte region [0x7bae75bed610,0x7bae75bed680)
+0x7c1d97ded610 is located 0 bytes inside of 112-byte region [0x7c1d97ded610,0x7c1d97ded680)
 freed by thread T0 here:
-    #0 0x7efe78f1cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
-    #1 0x7efe7843c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
-    #2 0x7efe7843b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #3 0x7efe7844309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
-    #4 0x7efe78298946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
+    #0 0x7f6d9b11cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
+    #1 0x7f6d9a63c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
+    #2 0x7f6d9a63b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #3 0x7f6d9a64309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
+    #4 0x7f6d9a498946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
     #5 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #6 0x7efe76c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #7 0x7efe76c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7f6d98e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f6d98e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 previously allocated by thread T0 here:
-    #0 0x7efe78f1d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
-    #1 0x7efe7839de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
-    #2 0x7efe7839de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
-    #3 0x7efe7843d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
-    #4 0x7efe7843b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #5 0x7efe784396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
-    #6 0x7efe7841ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
-    #7 0x7efe782e1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
-    #8 0x7efe78514ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
-    #9 0x7efe783b7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
-    #10 0x7efe78296b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #0 0x7f6d9b11d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7f6d9a59de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7f6d9a59de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
+    #3 0x7f6d9a63d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
+    #4 0x7f6d9a63b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #5 0x7f6d9a6396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
+    #6 0x7f6d9a61ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #7 0x7f6d9a4e1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #8 0x7f6d9a714ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
+    #9 0x7f6d9a5b7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
+    #10 0x7f6d9a496b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
     #11 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #12 0x7efe76c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #13 0x7efe76c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x7f6d98e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7f6d98e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #14 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 SUMMARY: AddressSanitizer: heap-use-after-free <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:279:43 in get_attribute
 Shadow bytes around the buggy address:
-  0x7bae75bed380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
-  0x7bae75bed400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
-  0x7bae75bed480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
-  0x7bae75bed500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
-  0x7bae75bed580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
-=>0x7bae75bed600: fa fa[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd
-  0x7bae75bed680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
-  0x7bae75bed700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
-  0x7bae75bed780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
-  0x7bae75bed800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7bae75bed880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
+  0x7c1d97ded380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
+  0x7c1d97ded400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
+  0x7c1d97ded480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
+  0x7c1d97ded500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
+  0x7c1d97ded580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
+=>0x7c1d97ded600: fa fa[fd]fd fd fd fd fd fd fd fd fd fd fd fd fd
+  0x7c1d97ded680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x7c1d97ded700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
+  0x7c1d97ded780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x7c1d97ded800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7c1d97ded880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -1209,7 +1225,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==2236064==ABORTING
+==2285472==ABORTING
 exit: 66
 --- throw: class, damage attributes, then typecheck: KB2_AFTER=typecheck use-throw-class.nqp
 before: first=one second=two number=7
@@ -1221,63 +1237,63 @@ exit: 0
 before: first=one second=two number=7
 caught: Invalid dependencies table index encountered (index 1280)
 =================================================================
-==2236093==ERROR: AddressSanitizer: heap-use-after-free on address 0x7bc64eded620 at pc 0x7f165159fcf2 bp 0x7fff26cb03f0 sp 0x7fff26cb03e8
-READ of size 2 at 0x7bc64eded620 thread T0
-    #0 0x7f165159fcf1 in gc_mark.5506 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:131:32
-    #1 0x7f16513e4a71 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:557:24
-    #2 0x7f16513e34aa in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:281:20
-    #3 0x7f16513e34aa in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:369:10
-    #4 0x7f16513e34aa in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
-    #5 0x7f16513e29d6 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
-    #6 0x7f16513e2796 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
-    #7 0x7f165147c840 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4240:17
+==2285492==ERROR: AddressSanitizer: heap-use-after-free on address 0x7bb73a3ed620 at pc 0x7f073cb9fcf2 bp 0x7ffec54fd3f0 sp 0x7ffec54fd3e8
+READ of size 2 at 0x7bb73a3ed620 thread T0
+    #0 0x7f073cb9fcf1 in gc_mark.5506 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:131:32
+    #1 0x7f073c9e4a71 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:557:24
+    #2 0x7f073c9e34aa in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:281:20
+    #3 0x7f073c9e34aa in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:369:10
+    #4 0x7f073c9e34aa in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
+    #5 0x7f073c9e29d6 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
+    #6 0x7f073c9e2796 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #7 0x7f073ca7c840 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4240:17
     #8 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #9 0x7f164fe27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #10 0x7f164fe278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #9 0x7f073b427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7f073b4278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #11 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-0x7bc64eded620 is located 16 bytes inside of 112-byte region [0x7bc64eded610,0x7bc64eded680)
+0x7bb73a3ed620 is located 16 bytes inside of 112-byte region [0x7bb73a3ed610,0x7bb73a3ed680)
 freed by thread T0 here:
-    #0 0x7f165211cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
-    #1 0x7f165163c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
-    #2 0x7f165163b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #3 0x7f165164309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
-    #4 0x7f1651498946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
+    #0 0x7f073d71cf49 in free /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:51:3
+    #1 0x7f073cc3c5de in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2537:13
+    #2 0x7f073cc3b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #3 0x7f073cc4309c in MVM_serialization_deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3269:5
+    #4 0x7f073ca98946 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3012:17
     #5 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #6 0x7f164fe27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #7 0x7f164fe278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7f073b427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f073b4278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 previously allocated by thread T0 here:
-    #0 0x7f165211d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
-    #1 0x7f165159de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
-    #2 0x7f165159de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
-    #3 0x7f165163d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
-    #4 0x7f165163b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
-    #5 0x7f16516396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
-    #6 0x7f165161ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
-    #7 0x7f16514e1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
-    #8 0x7f1651714ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
-    #9 0x7f16515b7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
-    #10 0x7f1651496b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #0 0x7f073d71d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7f073cb9de1c in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7f073cb9de1c in deserialize_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1181:38
+    #3 0x7f073cc3d3b7 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2666:9
+    #4 0x7f073cc3b876 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2745:13
+    #5 0x7f073cc396a0 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2895:17
+    #6 0x7f073cc1ce44 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #7 0x7f073cae1170 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #8 0x7f073cd14ca6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
+    #9 0x7f073cbb7612 in at_key.5912 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
+    #10 0x7f073ca96b45 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
     #11 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #12 0x7f164fe27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #13 0x7f164fe278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x7f073b427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7f073b4278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #14 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
 SUMMARY: AddressSanitizer: heap-use-after-free <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:131:32 in gc_mark.5506
 Shadow bytes around the buggy address:
-  0x7bc64eded380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
-  0x7bc64eded400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
-  0x7bc64eded480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
-  0x7bc64eded500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
-  0x7bc64eded580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
-=>0x7bc64eded600: fa fa fd fd[fd]fd fd fd fd fd fd fd fd fd fd fd
-  0x7bc64eded680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
-  0x7bc64eded700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
-  0x7bc64eded780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
-  0x7bc64eded800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
-  0x7bc64eded880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
+  0x7bb73a3ed380: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
+  0x7bb73a3ed400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fa fa
+  0x7bb73a3ed480: fa fa fa fa fa fa 00 00 00 00 00 00 00 00 00 00
+  0x7bb73a3ed500: 00 00 00 00 fa fa fa fa fa fa fa fa 00 00 00 00
+  0x7bb73a3ed580: 00 00 00 00 00 00 00 00 00 00 fa fa fa fa fa fa
+=>0x7bb73a3ed600: fa fa fd fd[fd]fd fd fd fd fd fd fd fd fd fd fd
+  0x7bb73a3ed680: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x7bb73a3ed700: 00 00 00 00 00 00 fa fa fa fa fa fa fa fa 00 00
+  0x7bb73a3ed780: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x7bb73a3ed800: fa fa fa fa 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7bb73a3ed880: 00 00 fa fa fa fa fa fa fa fa 00 00 00 00 00 00
 Shadow byte legend (one shadow byte represents 8 application bytes):
   Addressable:           00
   Partially addressable: 01 02 03 04 05 06 07 
@@ -1297,7 +1313,7 @@ Shadow byte legend (one shadow byte represents 8 application bytes):
   ASan internal:           fe
   Left alloca redzone:     ca
   Right alloca redzone:    cb
-==2236093==ABORTING
+==2285492==ABORTING
 exit: 66
 --- throw: control, the file undamaged, P6int, then width: KB2_AFTER=width use-throw-int.nqp
 before: width 8, box=7
@@ -1321,54 +1337,54 @@ caught: Serialization Error: Unimplemented case of read_ref
 after:  width 64
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2236133==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7f609c5e7688 bp 0x7ffebaaee0b0 sp 0x7ffebaaee0b0 T0)
-==2236133==The signal is caused by a READ memory access.
-==2236133==HINT: address points to the zero page.
-    #0 0x7f609c5e7688 in MVMP6int_get_int <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/int.zig:246:95
-    #1 0x7f609c6a4641 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2102:42
+==2285545==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7fe5c49e7688 bp 0x7ffc20e929b0 sp 0x7ffc20e929b0 T0)
+==2285545==The signal is caused by a READ memory access.
+==2285545==HINT: address points to the zero page.
+    #0 0x7fe5c49e7688 in MVMP6int_get_int <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/int.zig:246:95
+    #1 0x7fe5c4aa4641 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2102:42
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7f609b027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7f609b0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7fe5c3427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7fe5c34278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2236133==Register values:
-rax = 0x0000000000000000  rbx = 0x00007ce099fe0080  rcx = 0x00007b6097458558  rdx = 0x00007b6097458540  
-rdi = 0x00007ce099fe0080  rsi = 0x00007e4099fee968  rbp = 0x00007ffebaaee0b0  rsp = 0x00007ffebaaee0b0  
- r8 = 0x0000000000000000   r9 = 0x0000000000000004  r10 = 0x00007b6097454670  r11 = 0x00007d509a034518  
-r12 = 0x000000000000011f  r13 = 0x00007bc09a50c668  r14 = 0x00007f609a7b32f8  r15 = 0x00007d509a0348e6  
+==2285545==Register values:
+rax = 0x0000000000000000  rbx = 0x00007d65c23e0080  rcx = 0x00007be5bf858558  rdx = 0x00007be5bf858540  
+rdi = 0x00007d65c23e0080  rsi = 0x00007ec5c23ee968  rbp = 0x00007ffc20e929b0  rsp = 0x00007ffc20e929b0  
+ r8 = 0x0000000000000000   r9 = 0x0000000000000004  r10 = 0x00007be5bf854610  r11 = 0x00007dd5c2434518  
+r12 = 0x000000000000011f  r13 = 0x00007c45c290c668  r14 = 0x00007fe5c33b12f8  r15 = 0x00007dd5c24348e6  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/int.zig:246:95 in MVMP6int_get_int
-==2236133==ABORTING
+==2285545==ABORTING
 exit: 66
 --- throw: P6int, damage who, then collect: KB2_AFTER=collect use-throw-int.nqp
 before: width 8, box=7
 caught: Serialization Error: Unimplemented case of read_ref
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2236151==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7f3cc71e65f4 bp 0x7ffdf64f6140 sp 0x7ffdf64f6110 T0)
-==2236151==The signal is caused by a READ memory access.
-==2236151==HINT: address points to the zero page.
-    #0 0x7f3cc71e65f4 in moar.worklistAdd <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:198:9
-    #1 0x7f3cc71e65f4 in gc.collect.markCollectable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:593:28
-    #2 0x7f3cc71e3659 in gc.roots.addGen2sToWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/roots.zig:502:32
-    #3 0x7f3cc71e3659 in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:381:33
-    #4 0x7f3cc71e3659 in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
-    #5 0x7f3cc71e29d6 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
-    #6 0x7f3cc71e2796 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
-    #7 0x7f3cc727c840 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4240:17
+==2285563==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7fa2a53e65f4 bp 0x7ffcdbc61700 sp 0x7ffcdbc616d0 T0)
+==2285563==The signal is caused by a READ memory access.
+==2285563==HINT: address points to the zero page.
+    #0 0x7fa2a53e65f4 in moar.worklistAdd <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:198:9
+    #1 0x7fa2a53e65f4 in gc.collect.markCollectable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:593:28
+    #2 0x7fa2a53e3659 in gc.roots.addGen2sToWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/roots.zig:502:32
+    #3 0x7fa2a53e3659 in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:381:33
+    #4 0x7fa2a53e3659 in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
+    #5 0x7fa2a53e29d6 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
+    #6 0x7fa2a53e2796 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #7 0x7fa2a547c840 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4240:17
     #8 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #9 0x7f3cc5c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #10 0x7f3cc5c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #9 0x7fa2a3e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7fa2a3e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #11 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2236151==Register values:
-rax = 0x0000000000000002  rbx = 0x00007b6cc4daf330  rcx = 0x00007e0cc4eec400  rdx = 0x00007e1cc4bee968  
-rdi = 0x00007cbcc4be0080  rsi = 0x00007c1cc4c28e40  rbp = 0x00007ffdf64f6140  rsp = 0x00007ffdf64f6110  
- r8 = 0x00007b6cc4daf330   r9 = 0x00000f6d989b5e69  r10 = 0x00000f6d989b5e67  r11 = 0x00000f6d989b5e68  
-r12 = 0x0000000000000000  r13 = 0x0000000000000002  r14 = 0x00007e1cc4bee968  r15 = 0x00007cbcc4be0080  
+==2285563==Register values:
+rax = 0x0000000000000002  rbx = 0x00007bd2a2fa7b00  rcx = 0x00007e72a30e2400  rdx = 0x00007e82a2dee968  
+rdi = 0x00007d22a2de0080  rsi = 0x00007c82a2e28e40  rbp = 0x00007ffcdbc61700  rsp = 0x00007ffcdbc616d0  
+ r8 = 0x00007bd2a2fa7b00   r9 = 0x00000f7a545f4f63  r10 = 0x00000f7a545f4f61  r11 = 0x00000f7a545f4f62  
+r12 = 0x0000000000000000  r13 = 0x0000000000000002  r14 = 0x00007e82a2dee968  r15 = 0x00007d22a2de0080  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:198:9 in moar.worklistAdd
-==2236151==ABORTING
+==2285563==ABORTING
 exit: 66
 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB2-repossession/out-fix-before-asan/work-kba-zz-spesh/KBWidthDamaged.moarvm: serialized data at 3904, 1336 bytes, version 24, 10 STables, 2 repossessions
 repossession 0: an STable, slot 3 here, STable 3 of dependency 2
@@ -1379,24 +1395,24 @@ caught: MVMP6int: Unsupported int size (3bit)
 after:  width 64
 AddressSanitizer:DEADLYSIGNAL
 =================================================================
-==2236186==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7fdb58fe7688 bp 0x7ffc692695b0 sp 0x7ffc692695b0 T0)
-==2236186==The signal is caused by a READ memory access.
-==2236186==HINT: address points to the zero page.
-    #0 0x7fdb58fe7688 in MVMP6int_get_int <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/int.zig:246:95
-    #1 0x7fdb590a4641 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2102:42
+==2285576==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7f35c53e7688 bp 0x7ffdfb306c90 sp 0x7ffdfb306c90 T0)
+==2285576==The signal is caused by a READ memory access.
+==2285576==HINT: address points to the zero page.
+    #0 0x7f35c53e7688 in MVMP6int_get_int <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/int.zig:246:95
+    #1 0x7f35c54a4641 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2102:42
     #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
-    #3 0x7fdb57a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
-    #4 0x7fdb57a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f35c3e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f35c3e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
     #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
 
-==2236186==Register values:
-rax = 0x0000000000000000  rbx = 0x00007d5b569e0080  rcx = 0x00007bdb53e585f8  rdx = 0x00007bdb53e585e0  
-rdi = 0x00007d5b569e0080  rsi = 0x00007ebb569ee968  rbp = 0x00007ffc692695b0  rsp = 0x00007ffc692695b0  
- r8 = 0x0000000000000000   r9 = 0x0000000000000004  r10 = 0x00007bdb53e592d0  r11 = 0x00007dcb56a34518  
-r12 = 0x000000000000011f  r13 = 0x00007c3b56f0c668  r14 = 0x00007fdb579912f8  r15 = 0x00007dcb56a348e6  
+==2285576==Register values:
+rax = 0x0000000000000000  rbx = 0x00007cb5c2de0080  rcx = 0x00007b35c0258728  rdx = 0x00007b35c0258710  
+rdi = 0x00007cb5c2de0080  rsi = 0x00007e15c2dee968  rbp = 0x00007ffdfb306c90  rsp = 0x00007ffdfb306c90  
+ r8 = 0x0000000000000000   r9 = 0x0000000000000004  r10 = 0x00007b35c0257028  r11 = 0x00007d25c2e34518  
+r12 = 0x000000000000011f  r13 = 0x00007b95c330c668  r14 = 0x00007f35c36532f8  r15 = 0x00007d25c2e348e6  
 AddressSanitizer can not provide additional info.
 SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/6model/reprs/p6/int.zig:246:95 in MVMP6int_get_int
-==2236186==ABORTING
+==2285576==ABORTING
 exit: 66
 --- throw: P6int, damage repr-data, then collect: KB2_AFTER=collect use-throw-int.nqp
 before: width 8, box=7

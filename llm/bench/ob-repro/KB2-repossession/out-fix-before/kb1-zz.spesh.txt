@@ -30,7 +30,7 @@ exit: 139
 widths before: int 8, num 32
 before: a=1 b=2 c=3 d=4 obj=hello; x=1.5 y=2.5 obj=hello; box=7
 widths after:  int 64, num 64
-after:  a=67305985 b=4611686018427650818 c=7007601020188492803 d=not 4; x=not 1.5 y=not 2.5; box=7
+after:  a=67305985 b=-6917529027640818942 c=7322852994104427523 d=not 4; x=not 1.5 y=not 2.5; box=7
 a new object:  a=67305985 b=262914 c=1027 d=4; x=not 1.5 y=2.5
 timeout: the monitored command dumped core
 exit: 139
@@ -237,6 +237,22 @@ a new object: a=refused (This representation (P6num) cannot unbox to a native in
 the first object again: a=refused (This representation (P6num) cannot unbox to a native int (for type kb_member_num64)) b=refused (This representation (P6num) cannot unbox to a native int (for type kb_member_num64)) c=no such attribute
 survived gc
 exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession c:int32,d:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+after:  a=no such attribute b=no such attribute c=-1
+a new object: a=no such attribute b=no such attribute c=-13
+the first object again: a=no such attribute b=no such attribute c=-1
+survived gc
+exit: 0
+--- struct: CStruct, process a:int32,b:int32, repossession b:int32,a:int32: KB2_STRUCT_NAMES=a,b,c use-struct.nqp
+before: a=-1 b=-2 c=no such attribute
+loaded without an exception
+after:  a=-2 b=-1 c=no such attribute
+a new object: a=-11 b=-12 c=no such attribute
+the first object again: a=-2 b=-1 c=no such attribute
+survived gc
+exit: 0
 --- carray: process int8, repossession int8: KB2_ELEMENTS=int8 use-carray.nqp
 before: elems=3 1,2,3
 loaded without an exception
@@ -295,7 +311,7 @@ exit: 0
 --- multidim: process 2 dimensions of int8, repossession 2 of int64: KB2_DIMENSIONS=2 use-multidim.nqp
 before: dimensions=2 the element bound: 7
 loaded without an exception
-after : dimensions=2 the element bound: 5522526802144
+after : dimensions=2 the element bound: 3074127010320
 a new array of the same dimensions: element=9
 survived gc
 exit: 0
@@ -346,7 +362,7 @@ exit: 0
 --- repr: process P6opaque, repossession P6int: KB2_REPR=P6opaque use-repr.nqp
 before: first=one second=two
 refused: Invalid dependencies table index encountered (index 1027)
-after : refused (P6opaque: no such attribute '$!first' on type KBRepr in a KBRepr when trying to get a value)
+after : refused (equal requires a concrete string, but got null)
 timeout: the monitored command dumped core
 exit: 139
 --- repr: process P6int, repossession P6opaque: KB2_REPR=P6int use-repr.nqp

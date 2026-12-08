@@ -42,7 +42,8 @@
 #             sizes being the same (use-flat.nqp)
 #   struct    struct/: a CStruct, CPPStruct or CUnion class with other
 #             members in the repossession; for CStruct also members of
-#             another type of the same size
+#             another type of the same size, members of other names, and
+#             the same names the other way round
 #   carray    carray/: a CArray type with another element size, or another
 #             element type of the same size and kind
 #   multidim  multidim/: a MultiDimArray type with another number of
@@ -220,6 +221,14 @@ for prefix_name in "$@"; do
         compile_unit KBStructB
         compile_unit KBStructA KB2_STRUCT_REPR=CStruct KB2_STRUCT_MEMBERS=a:int64,b:int64
         run_case "struct: CStruct, process a:int64,b:int64, repossession a:num64,b:num64" use-struct.nqp KB2_STRUCT_NAMES=a,b,c
+        # Only the names differ: other names, and the same names the other
+        # way round (the name map: the names, and the slot of each).
+        for members in "c:int32,d:int32" "b:int32,a:int32"; do
+            compile_unit KBStructA KB2_STRUCT_REPR=CStruct KB2_STRUCT_MEMBERS="$members"
+            compile_unit KBStructB
+            compile_unit KBStructA KB2_STRUCT_REPR=CStruct KB2_STRUCT_MEMBERS=a:int32,b:int32
+            run_case "struct: CStruct, process a:int32,b:int32, repossession $members" use-struct.nqp KB2_STRUCT_NAMES=a,b,c
+        done
 
         # carray: "<elements in the process> <elements in the repossession>"
         for kinds in "int8 int8" "int8 int64" "int64 int8" "int64 num64"; do
