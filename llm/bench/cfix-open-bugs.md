@@ -119,6 +119,8 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB78 | after a throw that is not the reader's own, inside `MVM_serialization_force_stable` or the work loop, the index being read is off the work list: its STable or object stays half read and is never read again | 6model/serialization.c: work_loop, MVM_serialization_force_stable | read | a half-read object in use after a caught failed load | a damaged file, a caught exception, the process going on | shared C; moot if every throw removes the reader (the owner's question Q2 of `kb-repossession-part2.md`) |
 | OB79 | a class key read as NULL in the middle of a P6opaque row ends the name map early: the later classes are hidden from lookups, their `names` are not marked, and their `names` and `slots` blocks leak when the REPR data is freed (`try_get_slot`, `gc_mark_repr_data`, `free_repr_data`, `serialize_repr_data` and `change_type` all stop at the first NULL key) | 6model/reprs/P6opaque.c:deserialize_repr_data and the five walkers | read | attributes that cannot be found; unmarked strings; a leak | a damaged or crafted precompiled file | shared C |
 | OB80 | an attribute name read as NULL (string heap index 0) makes every lookup that reaches that entry throw "requires a concrete string", so the names behind it in the class cannot be found | 6model/reprs/P6opaque.c:deserialize_repr_data, try_get_slot | read (a throw, not the crash Step 0 of Task 3 said) | attributes that cannot be found | a damaged or crafted precompiled file | shared C |
+| OB81 | an STable that was stubbed with a size, whose row then threw outside the reader's own refusal (so it has no REPR data, and stub objects of the old size may exist), and that a later row of another size repossesses, takes the row's size in the exchange (since `e60e9d5f9`; before, it kept the old size with the new layout, wrong the other way) | 6model/serialization.c:exchange_with_read_aside_stable | read, not run | objects of two sizes under one type | hand-made contexts, a caught failed load, then a repossession | shared C; closed if every throw removes the reader (Q2 of `kb-repossession-part2.md`) or by a refusal in the exchange |
+| OB82 | `compose` divides by an alignment of 0 from a flattened type's storage spec (`align_to` in both passes) where both readers refuse it | 6model/reprs/P6opaque.c:compose | read; no REPR of the VM reports such a spec | a division by zero | a dynamically registered REPR | shared C; waits for a text (the owner) |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -243,6 +245,8 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB78 | open; waits for the owner's answer (Q2) | the same; read only |
 | OB79 | open; not in a task | found by "the other known bugs", Task 3's fix, 2026-12-08; read only |
 | OB80 | open; not in a task | the same; read only |
+| OB81 | open; waits for the owner's answer to Q2 of the second part of Task 2 | found by the wave after Task 3, 2026-12-09; read only |
+| OB82 | open; waits for the owner (a text) | the same; read only |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
