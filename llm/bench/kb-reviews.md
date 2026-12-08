@@ -389,3 +389,147 @@ allowed); the evidence job's runs on `kb4-*` (suites, Rakudo, spectest, differen
 itself on `kb4-*` (only the recorded outputs were compared, and the probe run); a Raku program; two threads in
 OB54's window or in m2; a Debug build; the Zig-side builds of the repr-test root; anything of P6opaque beyond
 `try_get_slot` and `MVM_p6opaque_attr_offset`.
+
+## Task 3, the fix, reviewed 2026-12-08
+
+Reviewer: Opus. Reviewed: MoarVM `777ad9baa..aa0787fd8` (fourteen commits; `P6opaque.c`, `p6opaque_test.zig`,
+`repr_test.zig`), read with `git show` from the commits, never from the working tree. Against: the proposal's
+sections 2 to 5.1, this file's review of the proposal (I1 to I3, m1 to m10), register rows OB22, OB43, OB55, OB62,
+OB64 to OB66, OB69 to OB71, OB79, OB80. The diff was read and judged before the record `kb-p6opaque.md`. No build
+(none of the fixed code exists as a prefix). One probe was written and run on `kb4-c4` (the code before the fix)
+only, for seconds per case; on the fixed code it is **to run**.
+
+Verdict: **accept.** Nothing Critical, nothing Important; eight Minor findings, none of which is a reason to hold
+the commits. P9 is not in (the record says so; not under review).
+
+### Findings (all Minor)
+
+| # | Where | What | How I know | What I would do |
+|---|---|---|---|---|
+| m1 | `compose`, first pass (`P6opaque.c` 816-820 at `aa0787fd8`) | The name check refuses only a null or VMNull name object. A name that is a P6str box of a null string (its `get_str` returns NULL without a throw) or a type object of the MVMString REPR (not null, and no `get_str` is made for it) is stored; the type composes, and every lookup of an attribute of that class throws, also for the class's sound names. This is OB80's state, reached from `compose` and not only from a damaged file; for the type object `serialize_repr_data` throws too (MVMHash refuses the key). Hand-made protocol only | **run** on `kb4-c4`: `review-fix/rebless-replaced-body.nqp`, cases `null-name` and `type-object-name`: "composed", then "lookup of $!after: equal requires a concrete string, but got null" (resp. "but got a type object"), exit 0. **read**: the fix does not change this path (its first pass calls `get_str` only for a non-MVMString name, which returns NULL) | refuse in the first pass a name whose string is null or not concrete (the existing "missing attribute name" text fits); add "also from `nqp::composetype`" to OB80's reach. The owner's call whether in this task |
+| m2 | `1f3ab385f`: message, and the comment at the head of `compose`'s first pass | "makes every call ... that the second pass makes, in the same order" and "The messages and their order are unchanged" are not literally true: per class the first pass reads entries 1 and 2 before 0 and makes calls the second does not (parent list, the delegate `exists_key`s). For a protocol with faults in two classes the first reported differs from the code before (P4 of the proposal says so itself). No effect on what is allocated | read | reword: "every call the second pass makes, and the checks; the first fault met may be another than before when a protocol has two" |
+| m3 | `1f3ab385f`: message ("Not changed: a protocol that another thread changes between the passes is filled from what the second pass reads") | Understated: if the second pass sees more attributes than the first counted, it writes past `attribute_offsets`, `flattened_stables`, `auto_viv_values` and the slot lists (sized by `total_attrs`), and `st->size` escapes P7's limit. The exposure is the code's before the fix too (its first pass counted as well); it needs a second thread changing a compose protocol | read | say so in the message, or cap the second pass (an `MVM_oops` when `cur_slot` reaches `total_attrs`: the pass may not throw, but it may abort) |
+| m4 | `compose` (first pass 870, second 1049) | An inlined type's alignment of 0 divides by zero in `align_to`; both readers refuse it now (the reader since before, `deserialize_stable_size` since `972308381`), `compose` does not. No REPR reports an inlined spec with alignment 0 (P6int's `mk_storage_spec` gives 1 to 8; P6num, P6str, P6bigint, NativeCall are static), so unreachable | read | the same refusal in `compose`'s first pass ("While composing %s: ..."), for the three places to agree; or leave it, noted |
+| m5 | `deserialize_repr_data`, second pass (1341-1356) | The temporary roots cover the auto-vivification values. Any other reference of the row that is written inline is an object only the block holds as well: a class key that is an untracked `BOOTArray` (a hand-made `nqp::composetype` can use one; the writer writes it `REFVAR_VM_ARR_VAR`) would be freed by a full collection while a later read of the row blocks (m5 of the proposal's review). Contrived; the class key is useless for lookups anyway | read | root the class keys the same way, or say in the comment that only the values are rooted and why that suffices for files of nqp and Rakudo |
+| m6 | `51a0e1e26`, `972308381`, `cb06d49bf` | Three changes ride in commits of another concern: `gc_free_repr_data` calling `free_repr_data` (in the reader's two-pass commit; the record's reason, "the reader's refusals after the second pass need the function", does not hold: `free_repr_data` was defined above and used by the reader before), `deserialize_stable_size`'s alignment-0 refusal (in the limits commit), `mi` stored as 0 or 1 (in the slot-number commit). Each is correct and each is said in its message | read | for upstream, the `gc_free_repr_data` cleanup as a commit of its own; the other two may stay |
+| m7 | tests | Paths of the diff that no unit test and no row of `run.sh` executes: `change_type`'s `initialize` on a body that was already replaced, after a rebless that kept the size, and for a shared slot past what the object holds (`offset >= held_body_size`); `deserialize_stable_size`'s alignment-0 refusal; the rooting across a collection; the reader's `version < 24` branch (not new). The P5 unit test's fails-before evidence covers its first failing row only (the loop stops there); the other two rows' "before" is `run.sh`'s exit 139 | read; the record's section 8 says the same of the evidence | run the probe (below) for the first; the others are reading-only or unreachable |
+| m8 | M4's text for a class's number of names (record Q1) | True for the case (the class's number of attributes is out of range), but the same words name the type's count, so a reader of the message cannot tell which; the owner's Q1 is open | read | the owner's answer to Q1; "of a class" if approved |
+
+### Per point of the brief
+
+1. **Texts: hold.** Every approved text is printed where 5.1 and section 4 say, word for word for every value an
+   `int` holds: OB43 and OB66 (now `%PRId64` with `MVMint64` locals), M1 (as M3's form with "unbox", identical
+   to M1), M2, M3 (seven kinds, two "is/is not a flattened attribute" forms with `%d` of an `MVMint16`, promoted),
+   M4, M4b, M5, M6, M6b (the limits printed with `%d` of `int` macros: the same characters as the approved
+   literals), M7, M8, M9 in both forms (`%u` of the `MVMuint32` `num_attrs`; `(int)attr_index` for `%d`; the
+   C strings freed by `MVM_exception_throw_adhoc_free`), M11, M12, M13, the missing name's "get the offset of".
+   Every `%PRId64`/`%PRIu64` has an `MVMint64`/`MVMuint64` argument; correct on 64-bit Linux. True for the case:
+   `%PRId64` for the slot numbers (a damaged 65,537 prints as 65,537, which is the point of m3); M3's form for the
+   unbox range (true, and M1 exactly); M2 for a negative REPR id ("holds no attribute of REPR id -1": true, no
+   attribute has one; a pair with a negative id and a slot out of range gets M1 first, also true); M4 for a
+   class's count: true, unspecific (m8).
+2. **P4: holds.** Reader: the first pass makes every read and `get_storage_spec` the second makes, on the same
+   bytes, from the same `cur_read_offset` variable (nested demands restore the reader's pointers and values,
+   `serialization.c` 2204-2252, 2313-2376); `current_object` is NULL for an STable row, so inline values are
+   not pushed to `owned_objects`; the reads run with `allocate_in_gen2` raised (the assert at 1917), so nothing
+   moves; references found in the first pass are found in the second; inline values are built twice (garbage,
+   as the message says). Every number the second pass narrows was range-checked as read. The second pass's own
+   refusals come after the last read and the pop of the roots and free the block; a throw that should not happen
+   in the second pass would leave the block (and its roots are dropped at the catch by
+   `MVM_gc_root_temp_pop_all`). Nothing of P6opaque's can leak on a throw except the later classes' `names` and
+   `slots` behind a NULL class key (OB79, as the record says). `compose`: the second pass makes no call that the
+   first did not make on the same objects and has no throw left; with VMArray, MVMHash and string or P6str
+   names nothing allocates, so the unrooted locals cannot go stale; the comment for struck row 9 states the real
+   condition and names the locals (review m5 b). Not sound for a protocol whose REPR allocates or changes between
+   the passes, which the comment and m3 say. No TOCTOU within one thread for nqp's and Rakudo's inputs.
+3. **P3 and OB71: hold.** Every type `compose` makes passes the reader: box slots are flattened, delegates now
+   are not (OB71's refusal in `compose`), unbox pairs are entered only for a flattened box target under its
+   REPR's id, counts and sizes within P7's limits on both sides (32,768 attributes fit the `MVMuint16` count;
+   65,535 classes fit the writer's `MVMuint16` loop exactly: it stops at the sentinel 65,535). Files written
+   before: the census (2,851,813 rows: "other 0", "slot number outside 0", "held size not the computed size 0")
+   shows none refused; a round-tripped file's leading (0,0) is skipped (unit test "read into what compose made"
+   writes the read data back byte-identical). Every number is compared before it is narrowed (m3 of the proposal
+   review: count, pairs, box and delegate slots, names' slots, classes, per-class counts; `mi` normalised).
+   `unbox_slots` left NULL: its only readers are `get_boxed_ref` (678) and `MVM_p6opaque_get_bigint_offset`
+   (2689), both NULL-safe; nothing in `src/spesh`, `src/jit`, `P6opaque.h` or the Zig REPRs reads it
+   (`git grep unbox_slots`).
+4. **P7: holds.** All three sizes are computed in `MVMuint64` from 16-bit `bits` (at most 8,192 bytes an
+   attribute) and 16-bit `align`; the final alignment comes before the comparison in `compose`, the reader and
+   `deserialize_stable_size`; no intermediate is narrower. 65,528 accepted and 65,536 refused (unit tests for
+   `compose` and both reader functions), 32,768 accepted and 32,769 refused, 65,535 and 65,536 classes in
+   `compose`; the reader's 65,535 is not tested accepted (a row that large), read only. An alignment that is not
+   a power of two is handled by `align_to` (modulo); 0 is refused by both readers and not by `compose` (m4). The
+   `MVMint16` counters `cur_initialize_slot` etc. of the reader cannot overflow: every REPR with `initialize`,
+   `gc_mark` or `gc_cleanup` takes at least 8 bytes, so at most 8,187 of them fit. `deserialize_stable_size` agrees with
+   `deserialize_repr_data` on the count and the size limit; they still differ on a flattened type that is not
+   inlineable (row 11, P9, not in).
+5. **P8, OB69, OB70: hold.** The comparison (count; per attribute slot, name, offset, flattened STable) refuses
+   all six reproduced cases (unit test, `rebless` rows) and, for types composed from the same attribute objects
+   by the same walk, can only refuse what the class-key walk already refused: slots and offsets of a shared
+   class depend only on the shared classes before it, which the walk pairs. I went through the roast-only
+   shapes: mixins into boxed types (`42 but R`: Int's `$!value` is the same P6bigint STable), `but` with a value
+   and enums (an added class), punned and parametric roles (attribute objects instantiated once, at the class's
+   compose), `does` on a type object (no rebless), `Metamodel::Primitives.rebless` (roast's `S12-meta/primitives.t`
+   reblesses between two empty protocols: no class to compare), grammar braids (`Grammar.nqp` 1467, 1508: a
+   mismatch there is refused by the key walk already), subclassing a mixin type and mixing twice (prefix
+   classes, same attributes): none would be refused by P8 that is not refused today. Not shown against roast
+   by run (the census has no spectest stage). Box, delegate slots and auto-viv values are not compared and need
+   not be: a delegate is a reference slot in both types, a box slot a flattened one whose STable is compared.
+   Every throw of `change_type` comes before `allocate_replaced_body`; after it nothing throws (P6bigint's
+   `initialize` sets a flag), so a refusal leaves the object as it was. OB69: the slots initialized are the new
+   type's `initialize_slots` that are added (slot at or past the old count: the shared slots are equal by P8)
+   or lie past what the object holds, and within the new body; copied slots are not initialized again; the
+   offsets are in body coordinates on the right block (`MVM_p6opaque_real_data` after the replace) also when the
+   body was replaced before; rounding padding is covered by the slot test, not the offset. The function is the
+   flattened STable's REPR's `initialize`, which `initialize_slots` lists only where it is non-NULL (none of the
+   Zig REPRs has one). Nothing allocates while the object has its new body and its old STable (the same contract
+   as `initialize` at creation); `initialize` stores no pointer, so no barrier. OB70: refused before anything
+   is touched (unit test, `mixin: not-composed`).
+6. **P5, P6, P2 and callers: hold.** `MVM_p6opaque_attr_offset`'s callers are `containers.c` 202-205 only (at
+   `setcontspec` and `post_deserialize`), no spesh or JIT caller; `_and_arg_type`'s one caller
+   (`disp/program.c` 1068) already refuses a non-P6opaque or non-concrete object, so its new checks change
+   nothing there. `attrinited`: interp and the JIT both call the REPR function (`MVM_repr_attribute_inited`),
+   spesh does not lower it; the census saw no call on a flattened attribute. `slice`: the interpreter and the
+   JIT's `MVM_repr_pos_slice` call `oslice`; nqp and Rakudo do not slice a delegating object.
+7. **Unit tests: sound, with gaps (m7).** The whole-file run against `777ad9baa`'s C (`unit-before/`) fails
+   each of the sixteen tests of a fix for its own reason: OB43 "-1 and 1"; OB66 "1 and 1"; OB71 composed with
+   a NativeCall delegate; P2 the delegate's slice run on the P6opaque ("Unhandled slot type"); P5 "offset 0"
+   for a missing name; P6 "$!int, fresh: expected 1, found 0"; P4 288 KiB and 192 KiB left; P7 "8188
+   attributes, size 65536" and the count -1 misread; P3 "0=0 8=1 13=2" and no refusal; P8 "type changed";
+   OB70 and OB69 SEGV. The two that pass before are the control and the read-bound test, as said. The tests
+   use their own flattened types and REPR ids by constant, so the three selections run the same assertions
+   with C or Zig P6int/P6num/P6str flattened (the record: 154 pass in each; not run by me).
+8. **Upstream quality: holds, with m2, m3, m6.** Read for use before definition across commits: `free_repr_data`
+   is above `gc_free_repr_data` from `51a0e1e26` on; `read_slot_number` comes with its first use in
+   `cb06d49bf`; the limits' macros with `972308381`; nothing is used before the commit that defines it. Not
+   built per commit. Every hash in the fourteen messages exists: the only one is `3bd9ddd23` (`git cat-file -t`:
+   commit, an ancestor of `777ad9baa`, "P6opaque: a replaced body copies what the old body holds");
+   `2251765453946888` in `cb918374b` is a byte count. `aa0787fd8` changes only comments in C (checked line by
+   line) plus its test. Names explicit; no file outside the three. The deviations: `mi` as 0 or 1 (right;
+   harmless for every file), `deserialize_stable_size`'s alignment-0 refusal (right: it divided by it), and
+   `gc_free_repr_data` through `free_repr_data` (right: same body); placement per m6.
+9. **OB79 and OB80: both hold** (read). OB79: `MVM_serialization_read_ref` answers NULL for `REFVAR_NULL`; the
+   writer writes one only for a NULL class key, which `compose` never stores (VMArray's `at_pos` gives VMNull),
+   so a damaged or crafted file; the five walkers stop at the first NULL, and the reader's own refusals free
+   through the same walk. OB80: confirmed, and reachable from `compose` (m1). Nothing else in `P6opaque.c` at
+   `aa0787fd8` that I would add as a defect beyond m1 (fold into OB80 or a row of its own) and m4 (unreachable).
+
+### Probe, to run
+
+`traces/llm/bench/ob-repro/KB3-p6opaque/review-fix/rebless-replaced-body.nqp`, five cases by `KB3R`; how to run
+is in its head (`KB3R=<case> LD_LIBRARY_PATH=<prefix>/lib /tmp/claude-1000/tune-zig-prefix/bin/nqp-m <file>`).
+On `kb4-c4` (run): `twice-bigint`, `bigint-twice`, `same-size-bigint` exit 139 (OB69 before its fix);
+`null-name`, `type-object-name` as in m1. Expected on a prefix of `aa0787fd8`: `twice-bigint` "a=value of a |
+$!big: 0 | $!big after a bind of 2**40+1: 1099511627777"; `bigint-twice` "$!big1 after the first rebless: 0",
+"$!big1 after the second rebless: 1099511627776", "$!big: 0", the bound value; `same-size-bigint` "b=7 c=9 |
+$!big: 0"; the two name cases as on `kb4-c4`. Any other output is a finding against OB69's fix.
+
+### Not checked by the reviewer
+
+Any build of the fixed code, per commit or at the tip; the unit tests and `run.sh` on it (the record's outputs
+were read, not reproduced); the probe on the fixed code; the suites, the spectest (P8 against roast is reasoned,
+not run), valgrind, the cost of the two passes and of P8; a second thread in any window (m3, m5); Raku programs;
+the Zig sources beyond a search for comments that mirror the changed behaviour (none found); P9's patch;
+`debugserver.c`'s and PEA's readers of the REPR data beyond seeing that they read no field whose meaning changed;
+stale objects (an object smaller or larger than its type) in `change_type` beyond what the code before already
+did.
