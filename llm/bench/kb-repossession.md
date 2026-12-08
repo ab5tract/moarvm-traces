@@ -213,9 +213,9 @@ into the STable in place as before, and a throw leaves them as far as the read c
 - Another thread that reads `type_check_cache` and `type_check_cache_length` without a lock (a type check)
   can read one from before the exchange and the other from after it: a length that belongs to the other
   array. The prototype ordered the stores (length 0, array, length); that narrows the window and does not
-  close it, and the fix does not do it (after the review the two stores are ordered by the lengths, which
-  narrows it again and does not close it either: section 12.2). The same pair is written the same way by
-  `settypecache`. Before
+  close it, and the fix does not do it (after the review the exchange gives a cache that gets shorter an
+  array of the old length, so that a pair torn across the exchange stays inside an array: section 12.2).
+  The same pair is written the same way by `settypecache`. Before
   the fix the same reader met a freed array for the whole length of the read, so the window is far
   narrower; it is not closed. It belongs to OB37's family (unlocked readers of an STable).
 - A reader that picked up the old REPR data, cache or spec just before the exchange goes on reading a block
@@ -627,16 +627,18 @@ New in the register, found while writing this fix, not fixed:
 
 ## 12. After the review
 
-The review of this fix (`kb-reviews.md`) was answered by three commits on top of the branch (`7bf8fef11`);
-the reviewed commits are not rewritten. No Zig code changed.
+The review of this fix (`kb-reviews.md`) was answered by three commits on top of the branch (`7bf8fef11`),
+and by a fourth after the controller's decision on M4 (section 12.2); the reviewed commits are not
+rewritten. No Zig code changed.
 
 | commit | finding | completes |
 |---|---|---|
 | `8a5bb530d` Refuse a repossessed row with an unknown REPR name as a conflict | I1 | P3 `bfdd27f90` |
-| `8141d6314` Store a repossessed STable's type check cache in an order by length | M4 | P1 `44e05a5fb` |
+| `8141d6314` Store a repossessed STable's type check cache in an order by length | M4, first answer | P1 `44e05a5fb` |
 | `b8b74a539` Repossession of an STable: two comments say what the code does | M1, M6 | P2 `1bb6296c7`, P1 `44e05a5fb` |
+| `0e8defeaf` Keep every torn pair of a repossessed STable's type check cache inside an array | M4, as decided | P1 `44e05a5fb`; replaces the logic of `8141d6314` |
 
-All three touch `src/6model/serialization.c` only. The findings M2, M3, M5 and M7 are not answered here.
+All four touch `src/6model/serialization.c` only. The findings M2, M3, M5 and M7 are not answered here.
 
 ### 12.1 I1: the row's REPR name is compared, not looked up
 
@@ -678,34 +680,109 @@ A compilation unit decodes a string when it is first read (`MVM_cu_obtain_string
 cut short or is not UTF-8 throws from there, for every string the reader reads, not through
 `fail_deserialize`: OB53, not changed.
 
-### 12.2 M4: the order of the two stores of the type check cache
+### 12.2 M4: the type check cache across the exchange
 
 `exchange_with_read_aside_stable` stored the array and then the length. The reader without a lock
-(`MVM_6model_try_cache_type_check`, `6model.c` 31-32) loads the length and then the array. The stores are
-now ordered by the lengths: the length first when the new cache is not longer than the old, the array
-first when it is longer. A reader with none or one of the two stores between its two loads then has a
-consistent pair or the shorter length with the longer array.
+(`MVM_6model_try_cache_type_check`, `6model.c` 31-32) loads the length and then the array.
 
-**The review's sentence that this "leaves only short length, longer array" is not right**, and the code's
-comment and the commit message do not say it. A reader that loaded the length before both stores and loads
-the array after both has the old length with the new array whatever the order of the stores; when the new
+**First answer, `8141d6314`: the order of the two stores.** The length first when the new cache is not
+longer than the old, the array first when it is longer. A reader with none or one of the two stores
+between its two loads then has a consistent pair or the shorter length with the longer array.
+
+**The review's sentence that this "leaves only short length, longer array" is not right**, and neither
+commit's comment or message says it. A reader that loaded the length before both stores and loads the
+array after both has the old length with the new array whatever the order of the stores; when the new
 cache is the shorter one (and not empty: the reader skips a null array) it reads past the array. The order
-takes every reader but this one out of that case. So what remains is:
+took every reader but this one out of that case, and section 4.1 had already said of the prototype's
+order that it narrows and does not close.
 
-- that reader, for a cache that shrinks: a read past the new array, as before but in a narrower window
-  (section 4.1 already said of the prototype's order that it narrows and does not close);
-- the stores and the loads are plain ones, which the C memory model lets a compiler reorder; only atomics
-  on both sides close that;
-- a reader with a torn pair can miss a type that both caches hold (a false negative, once).
+**As decided by the controller, `0e8defeaf`: the array of a cache that gets shorter is as long as the old
+one.** In the exchange, before its first store: when the row's cache has an array and fewer entries than
+the cache the STable holds, the row's array is reallocated to the held number of elements
+(`MVM_realloc`) and the elements after the row's entries are set to null. The length stays the row's.
+Then the array is stored, then the length, always. A cache that does not get shorter is stored as it was
+read and nothing is allocated; a row without a cache leaves the STable without an array.
 
-What would make every torn pair stay inside an array without touching the reader: give the new array at
-least the old one's number of elements when it is the shorter (reallocate it in the exchange, the tail
-null), and store the array first, always. Not done: it is more than the finding asked and adds an
-allocation to the exchange; for the controller to rule on. `settypecache` (`interp.c` 2490-2493) has the
-same two plain stores and frees the old array at once.
+What a reader can now pair across one exchange:
 
-No test can show any of this: it needs a second thread between two adjacent loads. Nothing was run with
-two threads. The rows and the unit tests only show that the exchange still exchanges.
+| the reader has | when | what it reads |
+|---|---|---|
+| the old length, the new array | the cache got shorter | the row's entries, then nulls, inside the reallocated array |
+| the old length, the new array | the cache got longer, or kept its length | some or all of the row's entries, inside the row's array |
+| the old length, no array | the row has no cache | nothing: the reader tests the array for null first |
+| the new length, the old array | never, as the stores are written: the array is stored first | |
+
+**The block.** `MVM_realloc` returns the block or panics; it does not throw and is not an allocation of the
+collector's heap, so no collection comes between it and the stores. The second STable's pointer is set to
+the reallocated block at once and its length is still the row's, so it owns a valid cache until the
+stores; after them the repossessed STable owns that block and the second STable the old array, each freed
+once by `MVM_6model_stable_gc_free`. Nothing leaks and nothing is freed twice **[read]**.
+
+**Who reads the cache, and what a null entry or the longer block is to each [read]** (every use of
+`type_check_cache` in the tree, `git grep`):
+
+| where | what it does | the nulls, the size |
+|---|---|---|
+| `6model.c` 31-39, `MVM_6model_try_cache_type_check` | loads the length, then the array; `cache[i] == type`, a pointer comparison, nothing dereferenced | a null equals only a `type` that is a C null; the function does not test `type` for one, and with a consistent pair such a call goes on to `STABLE(type)` unless the object's type asks for the method after the cache |
+| `interp.c` 1765 (`istype`), 5891 (`sp_istype`); `jit/x64/emit.dasc` 3609-3615; `spesh/optimize.c` 176 | call that function; none reads the two fields itself (no hit in `src/jit`, `src/spesh`, the expression templates) | as above |
+| `gc/collect.c` 371, `zig/gc/collect.zig` 592 | mark `type_check_cache_length` entries | never reach the nulls |
+| `profiler/heapsnapshot.c` 517 | the same, by the length | never reaches them |
+| `serialization.c` 1062-1064, the writer | writes the length and that many entries | the nulls are not written; a file is the same as without them |
+| `serialization.c` `deserialize_stable` | allocates by the row's length | makes the array that is reallocated |
+| `interp.c` 2480-2493, `settypecache` | makes a new array of its own length, frees the old one, stores array then length | frees the longer block like any other; relies on no size |
+| `6model.c` 56, `MVM_6model_stable_gc_free` | `MVM_free` | frees the block whatever its size |
+| `disp/syscall.c` 1153, `has-type-check-cache` | array not null | unchanged: a row without a cache gets no array |
+| `bootstrap.c` 167-169 | the first cache of a boot type | not concerned |
+
+Nothing reallocates the array by its length, copies it by anything but its length, or compares its size
+with the length; the parametric type code does not touch the cache. The longer block is visible to
+nothing but the allocator.
+
+**What remains**, and the code's comment says it:
+
+- the stores and the reader's loads are plain ones, which the C memory model lets a compiler reorder; only
+  atomics on both sides close that (stored the other way round, the new length with the old array would be
+  outside the old array when the cache got longer);
+- a wrong answer once, while a load is in flight: a reader with the old length and a longer new array
+  misses a type that the row put behind the old length; a `type` that is a C null equals a null of the
+  tail (with a consistent pair that call goes on to dereference the null, see the table);
+- the array is sized from the length the STable holds at this exchange. A reader whose length is older
+  than that, because a `settypecache` or another exchange of the same STable came between its two loads,
+  is not covered;
+- the old array lives until the second STable is collected (section 4.1). `settypecache` still frees its
+  old array at once (`interp.c` 2490-2491, "technically this free isn't thread safe"); not changed.
+
+**How often a real load makes a cache shorter.** The fixed code's census (section 7) did not record the
+lengths. Step 0's census of the unfixed code did, per row (`kb-repossession-raw/census/`), and of the rows
+that are on file none gets shorter **[counted from the raw files]**: Rakudo's build, 140 repossessed
+STables, 118 longer, 22 of the same length; the program `augment-int`, 71, 59 longer and 12 the same. For
+Rakudo's tests (102,441 repossessed STables) only the summary is on file: 84,075 changed their length,
+which is 1,425 processes times the 59 rows that get longer in a process of the build; the direction is not
+in the summary. So: none seen, and not known for the tests. The reallocation is for a file whose row has
+fewer entries than the type has in the process; no real file with one is known.
+
+**What covers it.** No test can show the two-thread case: it needs a second thread between two adjacent
+loads, and nothing was run with two threads. What a row can show is that a cache that got shorter answers
+and is collected. The units of `width/` already made such a cache (KBWidthA gives each native type two
+entries, the type and NQPMu; KBWidthB repossesses each with one), in every row that loads KBWidthB with
+the widths the process has: the two `width` controls and the two P6int `throw` controls; none of them
+asked `istype`. One row was added before the change (`width/use-typecheck.nqp`, traces `475a4e1`):
+`istype` of a box of the type against the type, NQPMu and the num type, before the load, after it and
+after a collection. **[ran]** `out-review2-before/` (kb2-c4, `fabde2b55`, the `width` rows) and
+`out-review2-after/` (kbt-w4, `0e8defeaf`), both settings, the same four lines:
+
+```
+before: istype kb_int 1, NQPMu 1, kb_num 0; box=7
+after : istype kb_int 1, NQPMu 0, kb_num 0; box=7
+after a collection: istype kb_int 1, NQPMu 0, kb_num 0; box=7
+end
+```
+
+The row answers the same before and after the commit, as it must: it guards the answers of a cache that
+got shorter (NQPMu, behind the new length, is 0), not the race. That the reallocation runs in these rows
+is **[read]** (the held length is 2 and the row's is 1); no instrumented build counted it. No
+AddressSanitizer build of this commit was made; that the longer block is freed without a report at a
+collection and at a full cleanup comes with the final evidence run.
 
 ### 12.3 M1, M6: two comments
 
@@ -734,3 +811,18 @@ two threads. The rows and the unit tests only show that the exchange still excha
 Not run after the three commits: the rows on any other build (kb2-c3's and kb2-zz's selections, the
 AddressSanitizer builds), the unit tests' other two selections, `zig fmt --check` (no Zig file changed),
 the suites, the census, the differential comparisons, valgrind. They are the controller's runs.
+
+### 12.5 The runs after the fourth commit [ran]
+
+- A scratch build `kbt-w4` of `0e8defeaf` (the same command, 46 s, exit 0, `2026.11-526-g0e8defeaf`),
+  removed afterwards.
+- `run.sh` on it, every row, both settings (`out-review2-after/`): 156 runs, 78 rows. The 154 runs of
+  `out-review-after/` have the same exit status and output, line for line; the two new runs are the row of
+  12.2.
+- `zig build test --summary all`, the default selection, on `0e8defeaf` with a clean tree
+  (`kb-repossession-raw/review2-unit/`): 311 of 323 passed, 12 skipped, 0 failed; 107 of 107 steps; the
+  same sixteen test runs from the cache. The load was 2.05 when it started, from the rows that had just
+  run. `zig fmt --check src/zig build.zig build/zig tools/zig`: exit 0.
+- The state of `serialization.c` was built once, as the scratch build.
+
+Not run after the fourth commit: what 12.4 lists, but for `zig fmt --check`; and nothing with two threads.
