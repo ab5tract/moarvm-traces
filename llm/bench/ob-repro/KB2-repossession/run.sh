@@ -54,6 +54,10 @@
 #   repr      repr/: the repossessing unit's row names another REPR than
 #             the STable has; its slot is outside its STables table
 #             (damage-row.py slot) (OB51)
+# Added after the fix's review (finding I1):
+#   repr      also: the row's REPR name is a string that is no REPR, no
+#             string, or an index outside the string heap (damage-row.py
+#             repr-name, repr-name-none, repr-name-outside)
 # With KB2_ONLY=<a word> only the cases whose name starts with that word
 # run (the units are compiled all the same).
 # With KB2_GC_HOOK=1 in the environment, for a scratch build that has the
@@ -278,6 +282,13 @@ for prefix_name in "$@"; do
         command cp -f "$work_dir/KBReprB.moarvm" "$work_dir/KBReprLoaded.moarvm"
         python3 "$script_dir/throw/damage-row.py" "$work_dir/KBReprLoaded.moarvm" slot >> "$report_file" 2>&1
         run_case "repr: process P6int, a slot outside the table" use-repr.nqp KB2_REPR=P6int
+        # The row's REPR name: a string that is no REPR, no string, an
+        # index outside the string heap (damage-row.py repr-name*).
+        for damage in repr-name repr-name-none repr-name-outside; do
+            command cp -f "$work_dir/KBReprB.moarvm" "$work_dir/KBReprLoaded.moarvm"
+            python3 "$script_dir/throw/damage-row.py" "$work_dir/KBReprLoaded.moarvm" "$damage" >> "$report_file" 2>&1
+            run_case "repr: process P6int, damage $damage" use-repr.nqp KB2_REPR=P6int
+        done
 
         # window and throw share KBWinA.
         for unit in KBWinA KBWinD KBWinB KBWinPlainB KBStubA KBStubB; do compile_unit $unit; done

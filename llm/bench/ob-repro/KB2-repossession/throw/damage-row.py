@@ -2,7 +2,8 @@
 # damage-row.py FILE.moarvm MODE: damages, in place, the serialized row of
 # the first STable that FILE.moarvm repossesses, so that reading it throws
 # between the free of the STable's old REPR data and the store of the new
-# one (OB38). One byte is changed (four for the mode slot):
+# one (OB38). One byte is changed (four for the mode slot and the modes
+# repr-name*):
 #   who         the discriminator of the row's WHO reference becomes 127,
 #               a kind no reference has: the read of the WHO throws
 #               ("Serialization Error: Unimplemented case of read_ref"),
@@ -19,9 +20,23 @@
 #               file's STables table (4 bytes of the repossession's entry)
 #               becomes the number of STables plus 3, a row the table does
 #               not have (OB51)
+#   repr-name   the row's first field, the index of the name of the row's
+#               REPR in the file's string heap, becomes the index of the
+#               first string of the heap that cannot be a REPR's name (it
+#               is not empty and has a character that is no letter and no
+#               digit): a row that names a REPR the VM does not have (OB51,
+#               review finding I1)
+#   repr-name-none     the same field becomes 0, which is no string (the
+#               reader gives a null for it)
+#   repr-name-outside  the same field becomes the number of the heap's
+#               strings plus 4, an index the heap does not have
 # Prints what it found and changed. The file's layout is read from
-# src/core/bytecode.c (the serialized data's offset and size at 52 and 56 of
-# the header) and src/6model/serialization.c (the tables' offsets in the
+# src/core/bytecode.c (the string heap's offset and number of strings at 44
+# and 48 of the header, each string a 32-bit word of its length in bytes
+# times two, plus one when it is UTF-8, and its bytes padded to four; the
+# serialized data's offset and size at 52 and 56; an index in the serialized
+# data is the string's place in the heap plus one) and
+# src/6model/serialization.c (the tables' offsets in the
 # data's header; rows of 12 bytes for STables and 16 for repossessions; the
 # variable-length integers of MVM_serialization_read_int).
 import struct
@@ -57,6 +72,17 @@ def skip_sc_and_index(data, offset):
         offset += varint_length(data, offset)
     return offset
 
+def heap_strings(data):
+    offset, count = int32(data, 44), int32(data, 48)
+    strings = []
+    for _ in range(count):
+        packed = struct.unpack_from('<I', data, offset)[0]
+        byte_length = packed >> 1
+        raw = bytes(data[offset + 4:offset + 4 + byte_length])
+        strings.append(raw.decode('utf-8' if packed & 1 else 'latin-1'))
+        offset += 4 + byte_length + (-byte_length % 4)
+    return strings
+
 path, mode = sys.argv[1], sys.argv[2]
 data = bytearray(open(path, 'rb').read())
 assert data[:8] == b'MOARVM\r\n', 'not a MoarVM bytecode file'
@@ -84,6 +110,24 @@ if mode == 'slot':
     open(path, 'wb').write(data)
     sys.exit(0)
 stable_row = stables_table + 12 * slot
+if mode in ('repr-name', 'repr-name-none', 'repr-name-outside'):
+    strings = heap_strings(data)
+    name_index = int32(blob, stable_row)
+    assert 1 <= name_index <= len(strings), 'the row names no string of the heap'
+    if mode == 'repr-name':
+        new_index = next(place + 1 for place, string in enumerate(strings)
+                         if string and not string.isalnum())
+        new_name = repr(strings[new_index - 1])
+    elif mode == 'repr-name-none':
+        new_index, new_name = 0, 'no string'
+    else:
+        new_index, new_name = len(strings) + 4, 'outside the heap of %d strings' % len(strings)
+    print('mode %s: the REPR name at byte %d of the serialized data, %d (%r) -> %d (%s)' % (
+        mode, stable_row, name_index, strings[name_index - 1], new_index, new_name))
+    struct.pack_into('<i', blob, stable_row, new_index)
+    blob.release()
+    open(path, 'wb').write(data)
+    sys.exit(0)
 row_data = stables_data + int32(blob, stable_row + 4)
 repr_data = stables_data + int32(blob, stable_row + 8)
 if mode == 'who':

@@ -1,0 +1,83 @@
+--- repr: process P6int, repossession P6int: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+loaded without an exception
+after : width 8, box=7
+survived gc
+exit: 0
+--- repr: process P6opaque, repossession P6int: KB2_REPR=P6opaque use-repr.nqp
+before: first=one second=two
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : first=one second=two
+survived gc
+exit: 0
+--- repr: process P6int, repossession P6opaque: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : width 8, box=7
+survived gc
+exit: 0
+--- repr: process P6int, repossession P6num: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : width 8, box=7
+survived gc
+exit: 0
+--- repr: process P6num, repossession P6int: KB2_REPR=P6num use-repr.nqp
+before: width 32, box=1.5
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : width 32, box=1.5
+survived gc
+exit: 0
+<scratch>/before/work-kb2-c4-spesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode slot: the slot at byte 1244 of the serialized data, 3 -> 12
+--- repr: process P6int, a slot outside the table: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: STable conflict detected during deserialization.
+(Probable attempt to load a mutated module or modules that cannot be loaded together).
+after : width 8, box=7
+survived gc
+exit: 0
+<scratch>/before/work-kb2-c4-spesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 3 ('KBReprB.nqp')
+--- repr: process P6int, damage repr-name: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: Lookup by name of unknown REPR: KBReprB.nqp
+after : width 8, box=7
+survived gc
+exit: 0
+<scratch>/before/work-kb2-c4-spesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name-none: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 0 (no string)
+--- repr: process P6int, damage repr-name-none: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: Hash keys must be concrete strings (got )
+after : width 8, box=7
+survived gc
+exit: 0
+<scratch>/before/work-kb2-c4-spesh/KBReprLoaded.moarvm: serialized data at 3824, 1256 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 9 of dependency 2
+mode repr-name-outside: the REPR name at byte 188 of the serialized data, 68 ('P6int') -> 155 (outside the heap of 151 strings)
+--- repr: process P6int, damage repr-name-outside: KB2_REPR=P6int use-repr.nqp
+before: width 8, box=7
+refused: Attempt to read past end of compilation unit string heap (index 154)
+after : width 8, box=7
+survived gc
+exit: 0
+<scratch>/before/work-kb2-c4-spesh/KBWinDamaged.moarvm: serialized data at 3864, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 466 of the serialized data, 10 -> 127
+<scratch>/before/work-kb2-c4-spesh/KBWinDamaged.moarvm: serialized data at 3864, 1320 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode attributes: byte 496 of the serialized data, 132 -> 255
+<scratch>/before/work-kb2-c4-spesh/KBWidthDamaged.moarvm: serialized data at 3856, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 488 of the serialized data, 10 -> 127
+<scratch>/before/work-kb2-c4-spesh/KBWidthDamaged.moarvm: serialized data at 3856, 1336 bytes, version 24, 10 STables, 2 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode repr-data: byte 509 of the serialized data, 137 -> 132
