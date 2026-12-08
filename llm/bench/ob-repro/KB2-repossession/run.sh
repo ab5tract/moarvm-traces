@@ -58,6 +58,11 @@
 #   repr      also: the row's REPR name is a string that is no REPR, no
 #             string, or an index outside the string heap (damage-row.py
 #             repr-name, repr-name-none, repr-name-outside)
+# Added with the answer to review finding M4:
+#   width     also: the control's units, where the repossession makes the
+#             type check cache of each type shorter and not empty (two
+#             entries to one); istype is asked before, after, and after a
+#             collection (use-typecheck.nqp)
 # With KB2_ONLY=<a word> only the cases whose name starts with that word
 # run (the units are compiled all the same).
 # With KB2_GC_HOOK=1 in the environment, for a scratch build that has the
@@ -173,6 +178,9 @@ for prefix_name in "$@"; do
         # The files of the control stay for throw/.
         compile_unit KBWidthA KB2_INT_BITS=8 KB2_NUM_BITS=32
         compile_unit KBWidthB
+        # The control again, asking istype: the repossession makes each
+        # type's type check cache shorter, two entries to one.
+        run_case "width: control, the type check cache from 2 entries to 1, istype" use-typecheck.nqp
 
         # kind: "<elements in the process> <elements in the repossession>"
         for kinds in "int8 int8" "int64 int8" "obj int8" "str int8" "int8 int64" "int8 obj" "num obj"; do
