@@ -2,7 +2,7 @@
 # damage-row.py FILE.moarvm MODE: damages, in place, the serialized row of
 # the first STable that FILE.moarvm repossesses, so that reading it throws
 # between the free of the STable's old REPR data and the store of the new
-# one (OB38). One byte is changed:
+# one (OB38). One byte is changed (four for the mode slot):
 #   who         the discriminator of the row's WHO reference becomes 127,
 #               a kind no reference has: the read of the WHO throws
 #               ("Serialization Error: Unimplemented case of read_ref"),
@@ -15,6 +15,10 @@
 #               For P6opaque that is the number of attributes: its
 #               deserialize_repr_data then reads past the row's data and
 #               one of its reads throws
+#   slot        not the row: the slot that the repossession names in this
+#               file's STables table (4 bytes of the repossession's entry)
+#               becomes the number of STables plus 3, a row the table does
+#               not have (OB51)
 # Prints what it found and changed. The file's layout is read from
 # src/core/bytecode.c (the serialized data's offset and size at 52 and 56 of
 # the header) and src/6model/serialization.c (the tables' offsets in the
@@ -72,6 +76,13 @@ for entry in range(repossessions_count):
             entry, slot, int32(blob, row + 12), int32(blob, row + 8)))
         break
 assert slot is not None, 'no STable is repossessed'
+if mode == 'slot':
+    position = row + 4
+    print('mode slot: the slot at byte %d of the serialized data, %d -> %d' % (position, slot, stables_count + 3))
+    struct.pack_into('<i', blob, position, stables_count + 3)
+    blob.release()
+    open(path, 'wb').write(data)
+    sys.exit(0)
 stable_row = stables_table + 12 * slot
 row_data = stables_data + int32(blob, stable_row + 4)
 repr_data = stables_data + int32(blob, stable_row + 8)

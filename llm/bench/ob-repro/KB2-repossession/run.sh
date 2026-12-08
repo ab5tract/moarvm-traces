@@ -33,6 +33,28 @@
 #   body      body/: an object repossessed twice, the second time as a
 #             mixin whose replaced body the repossession has just freed
 #             (row 6)
+# Added with the fix (kb-repossession.md), so that every REPR that reads REPR
+# data has a row with another layout, and OB51 has rows:
+#   width     also: only the integer type's width differs, only the num
+#             type's, only the integer type's signedness (use-sign.nqp)
+#   layout    also: the attributes' names differ (P6opaque's name map); the
+#             type flattened into the attributes differs, the offsets and
+#             sizes being the same (use-flat.nqp)
+#   struct    struct/: a CStruct, CPPStruct or CUnion class with other
+#             members in the repossession; for CStruct also members of
+#             another type of the same size
+#   carray    carray/: a CArray type with another element size, or another
+#             element type of the same size and kind
+#   multidim  multidim/: a MultiDimArray type with another number of
+#             dimensions, another element kind, or no REPR data at all in
+#             the repossession
+#   nativeref nativeref/: a NativeRef type with another primitive kind or
+#             reference kind
+#   repr      repr/: the repossessing unit's row names another REPR than
+#             the STable has; its slot is outside its STables table
+#             (damage-row.py slot) (OB51)
+# With KB2_ONLY=<a word> only the cases whose name starts with that word
+# run (the units are compiled all the same).
 # With KB2_GC_HOOK=1 in the environment, for a scratch build that has the
 # hook of kb-repossession-raw/census-instrumentation.py:
 #   window-gc window/use-window-gc.nqp with MVM_KB2_WINDOW_GC=KBWinBase: a
@@ -70,7 +92,8 @@ for prefix_name in "$@"; do
 done
 extra_environment=$KB2_EXTRA_ENV
 gc_hook=$KB2_GC_HOOK
-scrub_options="-u LD_PRELOAD -u KB2_EXTRA_ENV -u KB2_GC_HOOK -u KB2_NQP_BIN"
+only_cases=$KB2_ONLY
+scrub_options="-u LD_PRELOAD -u KB2_EXTRA_ENV -u KB2_GC_HOOK -u KB2_NQP_BIN -u KB2_ONLY"
 for variable_name in $(env | sed -n 's/^\(MVM_[A-Za-z0-9_]*\|NQP_[A-Za-z0-9_]*\|RAKU[A-Za-z0-9_]*\|PERL6[A-Za-z0-9_]*\|MIMALLOC_[A-Za-z0-9_]*\|MALLOC_[A-Za-z0-9_]*\|KB2_[A-Za-z0-9_]*\)=.*/\1/p'); do
     scrub_options="$scrub_options -u $variable_name"
 done
@@ -88,6 +111,7 @@ compile_unit() {
 # run_case CASE PROGRAM [ASSIGNMENT...]: PROGRAM in a process of its own.
 run_case() {
     case_name=$1; program_name=$2; shift 2
+    case $case_name in "$only_cases"*) ;; *) return ;; esac
     # shellcheck disable=SC2086
     # The braces keep the shell's own report of a killed child out of the
     # caller's terminal.
@@ -111,7 +135,8 @@ for prefix_name in "$@"; do
         work_dir=$out_dir/work-$prefix_name-$setting
         rm -rf "$work_dir"; mkdir -p "$work_dir"
         command cp -f "$script_dir"/width/*.nqp "$script_dir"/kind/*.nqp "$script_dir"/layout/*.nqp "$script_dir"/throw/*.nqp \
-            "$script_dir"/window/*.nqp "$script_dir"/body/*.nqp "$work_dir/"
+            "$script_dir"/window/*.nqp "$script_dir"/body/*.nqp "$script_dir"/struct/*.nqp "$script_dir"/carray/*.nqp \
+            "$script_dir"/multidim/*.nqp "$script_dir"/nativeref/*.nqp "$script_dir"/repr/*.nqp "$work_dir/"
         : > "$report_file"
 
         # width: "<int bits in the process> <num bits in the process> <int
@@ -123,6 +148,22 @@ for prefix_name in "$@"; do
             compile_unit KBWidthB
             compile_unit KBWidthA KB2_INT_BITS="$1" KB2_NUM_BITS="$2"
             run_case "width: process int $1 num $2, repossession int $3 num $4" use-width.nqp
+        done
+        # One type at a time, and the signedness: "<int bits> <num bits>
+        # <int unsigned>" of the repossession; the process has 8, 32, signed.
+        for widths in "16 32 0" "8 64 0"; do
+            # shellcheck disable=SC2086
+            set -- $widths
+            compile_unit KBWidthA KB2_INT_BITS="$1" KB2_NUM_BITS="$2"
+            compile_unit KBWidthB
+            compile_unit KBWidthA KB2_INT_BITS=8 KB2_NUM_BITS=32
+            run_case "width: process int 8 num 32, repossession int $1 num $2" use-width.nqp
+        done
+        for unsigned in 0 1; do
+            compile_unit KBWidthA KB2_INT_BITS=8 KB2_NUM_BITS=32 KB2_INT_UNSIGNED="$unsigned"
+            compile_unit KBWidthB
+            compile_unit KBWidthA KB2_INT_BITS=8 KB2_NUM_BITS=32 KB2_INT_UNSIGNED=0
+            run_case "width: process int 8 signed, repossession int 8 unsigned $unsigned" use-sign.nqp
         done
         # The files of the control stay for throw/.
         compile_unit KBWidthA KB2_INT_BITS=8 KB2_NUM_BITS=32
@@ -147,6 +188,87 @@ for prefix_name in "$@"; do
             compile_unit KBLayoutA KB2_SLOTS="$1"
             run_case "layout: process $1 attributes, repossession $2" use-layout.nqp KB2_SLOTS="$1"
         done
+
+        # layout, the names: two attributes '$!slot0', '$!slot1' in the
+        # process, '$!other0', '$!other1' in the repossession.
+        compile_unit KBLayoutA KB2_SLOTS=2 KB2_SLOT_STEM=other
+        compile_unit KBLayoutB
+        compile_unit KBLayoutA KB2_SLOTS=2
+        run_case "layout: process attributes slot0 slot1, repossession other0 other1" use-layout.nqp KB2_SLOTS=2
+        # layout, the flattened type: "<type in the repossession>"; the
+        # process has two attributes of the 64-bit integer type.
+        for slot_type in int64 num64; do
+            compile_unit KBLayoutA KB2_SLOTS=2 KB2_SLOT_TYPE="$slot_type"
+            compile_unit KBLayoutB
+            compile_unit KBLayoutA KB2_SLOTS=2 KB2_SLOT_TYPE=int64
+            run_case "layout: process two int64 attributes, repossession two $slot_type" use-flat.nqp
+        done
+
+        # struct: per REPR, "<members in the process> <members in the
+        # repossession>"; the program binds and reads a, b and c.
+        for struct_repr in CStruct CPPStruct CUnion; do
+            for members in "a:int32,b:int32 a:int32,b:int32" "a:int32,b:int32 a:int64,b:int64,c:int64" "a:int64,b:int64,c:int64 a:int32,b:int32"; do
+                # shellcheck disable=SC2086
+                set -- $members
+                compile_unit KBStructA KB2_STRUCT_REPR="$struct_repr" KB2_STRUCT_MEMBERS="$2"
+                compile_unit KBStructB
+                compile_unit KBStructA KB2_STRUCT_REPR="$struct_repr" KB2_STRUCT_MEMBERS="$1"
+                run_case "struct: $struct_repr, process $1, repossession $2" use-struct.nqp KB2_STRUCT_NAMES=a,b,c
+            done
+        done
+        compile_unit KBStructA KB2_STRUCT_REPR=CStruct KB2_STRUCT_MEMBERS=a:num64,b:num64
+        compile_unit KBStructB
+        compile_unit KBStructA KB2_STRUCT_REPR=CStruct KB2_STRUCT_MEMBERS=a:int64,b:int64
+        run_case "struct: CStruct, process a:int64,b:int64, repossession a:num64,b:num64" use-struct.nqp KB2_STRUCT_NAMES=a,b,c
+
+        # carray: "<elements in the process> <elements in the repossession>"
+        for kinds in "int8 int8" "int8 int64" "int64 int8" "int64 num64"; do
+            # shellcheck disable=SC2086
+            set -- $kinds
+            compile_unit KBCArrA KB2_ELEMENTS="$2"
+            compile_unit KBCArrB
+            compile_unit KBCArrA KB2_ELEMENTS="$1"
+            run_case "carray: process $1, repossession $2" use-carray.nqp KB2_ELEMENTS="$1"
+        done
+
+        # multidim: "<dimensions and elements in the process> <dimensions
+        # and elements in the repossession>"
+        for shapes in "2 int8 2 int8" "1 int8 2 int8" "2 int8 1 int8" "2 int8 2 int64" "2 int64 2 int8" "2 int8 none int8"; do
+            # shellcheck disable=SC2086
+            set -- $shapes
+            compile_unit KBMultiA KB2_DIMENSIONS="$3" KB2_ELEMENTS="$4"
+            compile_unit KBMultiB
+            compile_unit KBMultiA KB2_DIMENSIONS="$1" KB2_ELEMENTS="$2"
+            run_case "multidim: process $1 dimensions of $2, repossession $3 of $4" use-multidim.nqp KB2_DIMENSIONS="$1"
+        done
+
+        # nativeref: "<primitive and reference kind in the process> <the
+        # same in the repossession>"
+        for references in "int lexical int lexical" "int lexical num lexical" "int lexical int attribute" "int lexical uint lexical"; do
+            # shellcheck disable=SC2086
+            set -- $references
+            compile_unit KBRefA KB2_REF_PRIMITIVE="$3" KB2_REF_KIND="$4"
+            compile_unit KBRefB
+            compile_unit KBRefA KB2_REF_PRIMITIVE="$1" KB2_REF_KIND="$2"
+            run_case "nativeref: process $1 $2, repossession $3 $4" use-nativeref.nqp
+        done
+
+        # repr: "<REPR in the process> <REPR in the repossession>", then a
+        # slot outside the table in the file of the control.
+        for reprs in "P6int P6int" "P6opaque P6int" "P6int P6opaque" "P6int P6num" "P6num P6int"; do
+            # shellcheck disable=SC2086
+            set -- $reprs
+            compile_unit KBReprA KB2_REPR="$2"
+            compile_unit KBReprB
+            compile_unit KBReprA KB2_REPR="$1"
+            command cp -f "$work_dir/KBReprB.moarvm" "$work_dir/KBReprLoaded.moarvm"
+            run_case "repr: process $1, repossession $2" use-repr.nqp KB2_REPR="$1"
+        done
+        compile_unit KBReprA KB2_REPR=P6int
+        compile_unit KBReprB
+        command cp -f "$work_dir/KBReprB.moarvm" "$work_dir/KBReprLoaded.moarvm"
+        python3 "$script_dir/throw/damage-row.py" "$work_dir/KBReprLoaded.moarvm" slot >> "$report_file" 2>&1
+        run_case "repr: process P6int, a slot outside the table" use-repr.nqp KB2_REPR=P6int
 
         # window and throw share KBWinA.
         for unit in KBWinA KBWinD KBWinB KBWinPlainB KBStubA KBStubB; do compile_unit $unit; done

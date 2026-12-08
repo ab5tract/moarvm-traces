@@ -2,13 +2,15 @@
 # environment (KB2_INT_BITS, KB2_NUM_BITS), and classes with attributes of
 # them. The file's text is the same for every width, so the serialization
 # context has one handle whatever the width, as a module has that is built
-# again in another configuration.
+# again in another configuration. KB2_INT_UNSIGNED=1 makes the integer type
+# unsigned (the default is signed).
 native kb_int is repr('P6int') { }
 native kb_num is repr('P6num') { }
 BEGIN {
     my $int_bits := +nqp::atkey(nqp::getenvhash(), 'KB2_INT_BITS');
     my $num_bits := +nqp::atkey(nqp::getenvhash(), 'KB2_NUM_BITS');
-    nqp::composetype(kb_int, nqp::hash('integer', nqp::hash('bits', $int_bits, 'unsigned', 0)));
+    my $int_unsigned := nqp::existskey(nqp::getenvhash(), 'KB2_INT_UNSIGNED') ?? +nqp::atkey(nqp::getenvhash(), 'KB2_INT_UNSIGNED') !! 0;
+    nqp::composetype(kb_int, nqp::hash('integer', nqp::hash('bits', $int_bits, 'unsigned', $int_unsigned)));
     nqp::composetype(kb_num, nqp::hash('float', nqp::hash('bits', $num_bits)));
     # Each type has a type check cache of two entries from the start (the
     # later unit stores one of one entry; throw/ needs a cache to be there).
