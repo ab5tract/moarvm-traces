@@ -90,3 +90,52 @@ New: the ordinary libraries' `MVM_frame_extra` loads `f->extra` once, the instru
 Anything that needs a build: the byte identity of the default build, the refusals, the unit-test runs
 (raw files read). The suites, the leak trial (OB57) and the gcc-runtime trial were not rerun. No
 ThreadSanitizer or upstream build for OB56.
+
+## Task 2 (the repossession of an STable), the fix, reviewed 2026-12-08
+
+Reviewer: Opus. Reviewed: MoarVM `44e05a5fb` (P1), `1bb6296c7` (P2), `bfdd27f90` (P3), `3bd9ddd23` (P4),
+`fabde2b55` (Zig comments); the reproductions `ob-repro/KB2-repossession` (traces `4ada7da`, `54c2e22`); the
+builds `kb1-*`, `kba-*` (before) and `kb2-*` (after). The reviewer ran no build and edited nothing.
+
+Verdict: nothing Critical; one Important; seven Minor. "P1 and P4 are correct as far as I can tell from
+reading. P2 meets the ruling for all ten REPRs. P3 falls short of the ruling's wording in one reachable
+case, which I reproduced."
+
+### Findings and their disposition
+
+| # | Finding | Reviewer's evidence | Disposition |
+|---|---|---|---|
+| I1 (Important) | P3's `MVM_repr_get_by_name` throws its own exception for a REPR name the VM does not know (and for a NULL name): the row is refused with "Lookup by name of unknown REPR", not through `fail_deserialize`, and the reader stays set (an OB53 path). Reach: a damaged file, or one from a VM with a REPR this one lacks | run: a copy of `KBReprB.moarvm` with the row's REPR-name index changed 68 to 69 on `kb2-c4` | fix wave (Fable, 2026-12-08): the name is compared without a throwing lookup; a new row, test first |
+| M1 | the refusal's comment and P2's commit message say the STable "keeps what it held"; only the four read-aside things are kept, the rest of the row is written in place by then | read | fix wave: the comment. The commit message stays; noted in `kb-upstream-candidates.md` |
+| M2 | in a Debug build P6opaque's `assert(cur_offset <= st->size + ...)` in `deserialize_repr_data` fires before P2's refusal for a row with more or larger attributes (the second STable's `size` is the held type's). The old code had the same assert | read | not in the wave: this assert is row 11 of the P6opaque table, Task 3 replaces it with a check; noted there |
+| M3 | no plain or AddressSanitizer run tells P4 apart: the over-read is inside the collector's heap; P4 is shown by the instrumented note only, and its write bound is not exercised by P4 alone | run (`body` on `kba-zz`: exit 0) | stands as a recorded test gap; a unit test on hand-made types is considered with Task 3's `change_type` check, which touches the same function |
+| M4 | the exchange stores the type check cache's array and then its length; a reader that loads the length and then the array can pair the old, longer length with the new, shorter array. Storing in an order that depends on the lengths leaves only "short length, longer array", which is memory-safe | read | fix wave: the order |
+| M5 | for upstream, P1 needs rework: it uses `type_has_been_used` and `MVM_6model_note_type_used`, which upstream does not have, and its `P6int.c`/`P6num.c` hunks describe port-only text. P2 depends on P1; P3 and P4 stand alone | read | noted in `kb-upstream-candidates.md` |
+| M6 | P2's doc comment sits far from `repossessed_layout_differs` | read | fix wave |
+| M7 | the record's header says the scratch builds were removed (they are on disk); its 8.4 says "a clean tree" where the submodule pointer was modified | read | the record corrected |
+
+### Sound, by the reviewer's own check
+
+Read, P1: nothing of the four is freed early, and a fresh STable's path is unchanged; the second STable is
+allocated in generation 2, rooted from its allocation to the exchange, and popped on a throw; it is a valid
+STable at every point a collection can see it (all ten `gc_mark_repr_data` take a NULL; C and Zig VMArray
+store early a whole default); one owner per block after the exchange; both write barriers are hit, which
+also covers the REPRs' own unbarriered stores (OB55, OB59) for a repossessed STable; no REPR keeps a
+pointer to the second STable (ten C REPRs and the Zig P6int, P6num, VMArray). P2: the compared fields cover
+size and how bytes are read for all ten REPRs; the name-map comparison of the structs does not depend on
+order; the comparison is safe on malformed data. P4: the arithmetic is right for every caller. The two
+message texts match the ruling exactly. Names are explicit snake_case. The Zig comments are accurate.
+
+Ran again: the whole of `run.sh`, both settings, on `kb2-c4`, `kb2-zz`, `kb2-az` (148 of 148 rows identical
+to `out-fix-after*/`, 0 AddressSanitizer reports), on `kb1-c4`, `kb1-zz` (exit statuses and messages as
+`out-fix-before/`) and on `kba-zz` (as `out-fix-before-asan/`, 22 of 74 rows reported a setting).
+
+Recounted from the raw files: the census on the fixed code (102,581 rows taken, 0 refused; P6opaque
+82,603, NativeRef 17,124, VMArray 2,854; 87,059 body copies, none past either end); the unit tests (311 of
+323, 12 skipped, three selections); the start cost.
+
+### Not checked by the reviewer
+
+The differential against the base, the suites on `kb2-*`, the AddressSanitizer suites and Task 1's
+reproductions (the controller's runs); `window-gc` and the P4 note (they need the hook builds); each commit
+compiled alone; the two-thread behaviour of M4 and a Debug run of M2 (read only).
