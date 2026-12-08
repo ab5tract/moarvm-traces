@@ -1,0 +1,98 @@
+mode unbox-slot-equal: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 3
+mode unbox-slot-past: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 4
+--- leak throw: a new STable, damage none: KB3_AFTER=nothing ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 use-unbox.nqp
+loaded without an exception
+end
+exit: 0
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 582 of the serialized data, 1 -> 127
+--- leak throw: a new STable, damage auto-viv-ref: KB3_AFTER=nothing ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 use-unbox.nqp
+caught: Serialization Error: Unimplemented case of read_ref
+end
+==PID==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 112 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1181
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1199
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1185
+SUMMARY: AddressSanitizer: 160 byte(s) leaked in 3 allocation(s).
+exit: 66
+mode name-count: the number of attributes of the name map's first class at byte 610 of the serialized data, 0 -> 126
+--- leak throw: a new STable, damage name-count: KB3_AFTER=nothing ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 use-unbox.nqp
+caught: Attempt to read past end of compilation unit string heap (index 84030083)
+end
+==PID==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 112 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1181
+Indirect leak of 1008 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1244
+Indirect leak of 252 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1245
+Indirect leak of 128 byte(s) in 1 object(s) allocated from:
+    in allocate_unbox_slots P6opaque.c:725
+    in deserialize_repr_data P6opaque.c:1215
+Indirect leak of 96 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1236
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1199
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1185
+SUMMARY: AddressSanitizer: 1644 byte(s) leaked in 7 allocation(s).
+exit: 66
+mode count-negative: the number of attributes at byte 575 of the serialized data, 3 -> -1
+--- leak throw: a new STable, damage count-negative: KB3_AFTER=nothing ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 use-unbox.nqp
+caught: Probable version skew in pre-compiled 'gen/moar/stage2/QAST.nqp' (cause: no STable at index 864258)
+end
+==PID==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 112 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1181
+Indirect leak of 524280 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1185
+SUMMARY: AddressSanitizer: 524392 byte(s) leaked in 2 allocation(s).
+exit: 66
+--- leak throw: a repossessed STable, damage none: KB3_AFTER=box KB3_LOAD=repossessed ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 use-unbox.nqp
+before: 41 + 1 = 42
+loaded without an exception
+41 + 41 = 82
+end
+exit: 0
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 514 of the serialized data, 1 -> 127
+--- leak throw: a repossessed STable, damage auto-viv-ref: KB3_AFTER=box KB3_LOAD=repossessed ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 use-unbox.nqp
+before: 41 + 1 = 42
+caught: Serialization Error: Unimplemented case of read_ref
+end
+==PID==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 112 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1181
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1199
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1185
+SUMMARY: AddressSanitizer: 160 byte(s) leaked in 3 allocation(s).
+exit: 66
+mode name-count: the number of attributes of the name map's first class at byte 542 of the serialized data, 0 -> 126
+--- leak throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 use-unbox.nqp
+before: 41 + 1 = 42
+caught: Attempt to read past end of compilation unit string heap (index 12289)
+end
+==PID==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 112 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1181
+Indirect leak of 1008 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1244
+Indirect leak of 252 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1245
+Indirect leak of 128 byte(s) in 1 object(s) allocated from:
+    in allocate_unbox_slots P6opaque.c:725
+    in deserialize_repr_data P6opaque.c:1215
+Indirect leak of 96 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1236
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1199
+Indirect leak of 24 byte(s) in 1 object(s) allocated from:
+    in deserialize_repr_data P6opaque.c:1185
+SUMMARY: AddressSanitizer: 1644 byte(s) leaked in 7 allocation(s).
+exit: 66
+mode box-slot-past: the integer box slot at byte 593 of the serialized data, 0 -> 6
+mode name-slot-past: the slot of the last name of the name map's first class that has names at byte 622 of the serialized data, 2 -> 6
+mode delegate-past: the positional delegate slot at byte 708 of the serialized data, 1 -> 7
