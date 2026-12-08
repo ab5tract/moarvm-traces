@@ -12,7 +12,7 @@ Builds:    <MoarVM>/.superpowers/pb/  kb1-c4 kb1-c3 kb1-zz  before the fix (ordi
                                       kb2-c4 kb2-c3 kb2-zz  the fix (fabde2b55)
                                       kb2-a4 kb2-az         the fix, -Dasan (-Dzig-reprs=false, default)
                                       kbt-f4 kbt-fz         scratch: the fix with fix-instrumentation.py
-                                                            (-Dzig-reprs=false, default); removed at the end
+                                                            (-Dzig-reprs=false, default); left on disk, see 8.3
            c4: -Dzig-reprs=false (every REPR in C), c3: -Dzig-reprs=VMArray, zz: the default
 Raw files: kb-repossession-raw/ (scripts and outputs), ob-repro/KB2-repossession/ (the reproductions)
 ```
@@ -511,7 +511,7 @@ two waits for a collection, `MVM_KB2_WINDOW_NOTE=1` prints the sizes of each rep
 ### 8.4 The unit tests
 
 `pb-evidence-raw/task7/unit.sh` (`zig build test --summary all` in the three selections, then `zig fmt
---check`), on `fabde2b55` with a clean tree **[ran]** (`kb-repossession-raw/fix-unit/`):
+--check`), on `fabde2b55` with no change under `src/` (the `traces` pointer was modified) **[ran]** (`kb-repossession-raw/fix-unit/`):
 
 | selection | result |
 |---|---|

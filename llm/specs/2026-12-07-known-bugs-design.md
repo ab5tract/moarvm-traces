@@ -131,6 +131,14 @@ stands).
 | row 11 | the only check that the two layout computations of a deserialized class agree is an `assert` |
 | row 12 | `allocate_replaced_body` copies object pointers without the write barrier upstream's own comment asks about |
 
+Added 2026-12-08 from Task 2's review (`bench/kb-reviews.md`): row 11's `assert` also fires, in a Debug
+build, before Task 2's refusal of a repossessed row with more or larger attributes (finding M2), so the
+check that replaces it must let that refusal speak; and the bounded copy of `allocate_replaced_body`
+(OB52, fixed in Task 2) has no test that an ordinary or AddressSanitizer run can fail (finding M3): the
+unit test on hand-made types that covers the `change_type` check covers it too. OB55's P6opaque item
+(blocks left unreferenced when a read throws, sized from an unchecked count) is row 4's pattern and is
+done with it.
+
 Rows 3, 5, 6, 9 and 10 are inferred in the brief and are confirmed or struck first. Row 2's fix is on the
 reader's side or behind the writer's version, so that files already written stay readable.
 
@@ -152,6 +160,12 @@ The exception's text is proposed to the owner before code, as every new message 
 - OB34, from Raku: a variadic `unsigned long` / `unsigned long long` argument is read with the signed getter;
   255 in a narrow unsigned box arrives as 18446744073709551615.
 - row 8: CStruct casts the REPR data of any `dimensions` object to P6opaque's.
+- Added 2026-12-08: OB48 (the three struct REPRs' `deserialize_repr_data` use three counts of the blob
+  unchecked and leak on a throw); OB55's CArray and MultiDimArray items; OB58 (CArray, MultiDimArray,
+  NativeRef, CStruct, CPPStruct and CUnion accept a second compose with another layout while objects
+  exist; found by Task 2, run for four of the six); OB59 (the struct REPRs' `deserialize_repr_data` store
+  member types and name maps without the write barrier; read); OB57 (two leak reports under
+  AddressSanitizer in nqp's `t/nqp/102-multidim.t` and `t/nativecall/01-basic.t`; to be triaged first).
 
 ### Task 5. The specialiser, the dispatcher, the interpreter, the JIT: OB29, OB46, OB31, OB32, OB33, D9, OB23
 
@@ -166,6 +180,18 @@ The exception's text is proposed to the owner before code, as every new message 
   of a small value are one object specialised and two interpreted.
 - OB23: the JIT's generic repr-op calls skip the interpreter's concreteness check (memory unsafety given a
   type object; reproduced with AddressSanitizer).
+
+- Added 2026-12-08: OB56 (found by the AddressSanitizer build): `run_handler` marks the frames of an
+  exception's origin chain through `MVM_frame_extra` while the thread that owns those frames leaves them
+  and clears `extra`; a segmentation fault when several threads throw one exception object (Rakudo's
+  `t/02-rakudo/26-channel-closed-promise-race.t`, 27 of 28 runs under the instrument; the ordinary builds
+  load the pointer once and pass). First step: settle which thread stores, with a ThreadSanitizer build or
+  an instrumented one. A fix that changes who may write a frame's `extra` is proposed before code.
+- Added 2026-12-08: OB53 (a throw inside the serialization reader that does not pass through
+  `fail_deserialize` leaves the reader's working count raised and the thread allocating in the old
+  generation) and OB54 (the container data of a repossessed container type is freed and zeroed before the
+  new one is read). They are `serialization.c`'s and `containers.c`'s, left open by Task 2 on purpose, and
+  are done as a second part of Task 2 after its evidence is in.
 
 These are the hot paths of the list: each fix reports instruction counts.
 
