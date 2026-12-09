@@ -154,6 +154,8 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB120 | `MVMStaticFrameSpesh`'s `describe_refs` omits its candidates and its argument guard: a heap snapshot holds no specialisation candidate; `MVM_spesh_arg_guard_gc_describe` is never called; a frame's `spesh_cand` is no reference in a snapshot either | 6model/reprs/MVMStaticFrameSpesh.c 72-76 (against `gc_mark` 26-36); spesh/arg_guard.c 623-637; gc/roots.c 420 | reproduced (`KB6-small` `ob42-snapshot`: 0 objects of type SpeshCandidate, 56 specialisations made, all four prefixes) | heap snapshots miss every specialisation | from Raku: any heap snapshot | shared C |
 | OB121 | a repossession target that is still young, object or STable, is read through unrooted locals: `repossess`/`install_object_repos` queue the original object of another context without checking its generation, and `deserialize_stable` holds `st` across calls that can block while STables are allocated in the nursery (widened by the review, 2026-12-09) | 6model/serialization.c 3130-, 3478-, 2866-2868; gc/allocation.c 58 | read, not reproduced (needs a collection by another thread while the reader waits for a mutex) | stale `obj`, `root` and body pointers | nqp only: a context made by hand (`nqp::createsc` with the handle a unit depends on, `nqp::scsetobj` of a fresh object), then the unit loaded | shared C; the Zig REPRs' `deserialize` are called by it |
 | OB122 | NFA.c and NativeCall.c store references read during deserialization without a write barrier | 6model/reprs/NFA.c:deserialize, NativeCall.c:deserialize | read | an old object pointing at a young one with no remembered-set entry, only with a young value (OB121's case) | as OB121 | shared C |
+| OB140 | `sc.c`'s version-skew texts encode a context's description, which is null for a context made by `nqp::createsc`: the throw becomes "chars requires a concrete string, but got null" | 6model/sc.c (the "Probable version skew" texts) | reproduced (E wave, `kb-ewave.md`) | a misleading message | nqp | shared C |
+| OB141 | a second `nqp::scdisclaim` of the same context segfaults in `MVM_repr_elems` from `MVM_sc_disclaim` | 6model/sc.c:MVM_sc_disclaim | reproduced on `kb5-c4`, `kbe-c4` and under AddressSanitizer | a crash | nqp | shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -269,7 +271,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB69 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `6e44154e1`) | found by the review of the P6opaque proposal, 2026-12-08; `kb-reviews.md` |
 | OB70 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `81ae10fdf`) | the same |
 | OB71 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `b5b4d711c`) | the same |
-| OB72 | open; waits for the owner's answer (Q1 of `kb-repossession-part2.md`: an exception text) | found by "the other known bugs", Task 2 second part, 2026-12-08 |
+| OB72 | fixed on `zig-known-bugs`, review and evidence pending (`kb-ewave.md`: `542683e4d`: a lookup of an empty slot of a context without a reader throws one of three texts, E1, the owner 2026-12-09) | found by "the other known bugs", Task 2 second part, 2026-12-08 |
 | OB73 | open; not in a task | the same; read only |
 | OB74 | open; not in a task | the same; read only |
 | OB75 | open; not in a task | the same; read only |
@@ -279,7 +281,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB79 | open; not in a task | found by "the other known bugs", Task 3's fix, 2026-12-08; read only |
 | OB80 | open; not in a task | the same; read only |
 | OB81 | open; waits for the owner's answer to Q2 of the second part of Task 2 | found by the wave after Task 3, 2026-12-09; read only |
-| OB82 | open; waits for the owner (a text) | the same; read only |
+| OB82 | fixed on `zig-known-bugs`, review and evidence pending (`kb-ewave.md`: `ab8bcec29`: `compose` refuses an alignment of 0, E4, the owner 2026-12-09) | the same; read only |
 | OB83 | open; fix proposed (P3 of `kb-nativecall-proposal.md`) | found by "the other known bugs", Task 4 Step 0, 2026-12-09; `ob-repro/KB4-nativecall/` |
 | OB84 | open; fix proposed (P7) | the same |
 | OB85 | open; fix proposed (P2) | the same |
@@ -313,6 +315,8 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB110 | open; proposed for Task 5 (`kb-spesh-proposal.md`) | found by Task 5 Step 0, 2026-12-09; `ob-repro/KB5-spesh/` |
 | OB111 | open; the owner's question Q6 of `kb-spesh-proposal.md` | the same |
 | OB112 | open (candidate) | the same |
+| OB140 | open; not in a task | found by the E wave, 2026-12-09; `kb-ewave.md` |
+| OB141 | open; not in a task | the same |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
