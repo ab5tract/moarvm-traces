@@ -1,0 +1,6 @@
+1..10
+ok 1 - closed promise is kept for every closed channel drained by poll
+ok 2 - await on every drained closed channel returns
+ok 3 - closed promise is kept for every closed channel drained by receive
+ok 4 - closed promise is broken with the failure for every failed channel drained by poll
+timeout: the monitored command dumped core

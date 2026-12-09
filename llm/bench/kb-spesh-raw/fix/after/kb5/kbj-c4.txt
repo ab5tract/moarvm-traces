@@ -1,0 +1,393 @@
+--- [blocking] ob29: box/unbox pair of narrow types:  ob29-box-unbox-width.nqp
+int8   unbox_i(box_i(128)):   first call -128, after 200000 calls -128
+uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 1
+num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.10000000149011612
+same
+exit: 0
+--- [nojit] ob29: box/unbox pair of narrow types:  ob29-box-unbox-width.nqp
+int8   unbox_i(box_i(128)):   first call -128, after 200000 calls -128
+uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 1
+num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.10000000149011612
+same
+exit: 0
+--- [nospesh] ob29: box/unbox pair of narrow types:  ob29-box-unbox-width.nqp
+int8   unbox_i(box_i(128)):   first call -128, after 200000 calls -128
+uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 1
+num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.10000000149011612
+same
+exit: 0
+--- [blocking] ob46: objprimspec folded, then the first compose:  ob46-objprimspec.nqp
+before compose: 1 (interpreted would say 1)
+compose ok
+after compose, specialised ask: 10; direct: 10
+exit: 0
+--- [nospesh] ob46: objprimspec folded, then the first compose:  ob46-objprimspec.nqp
+before compose: 1 (interpreted would say 1)
+compose ok
+after compose, specialised ask: 10; direct: 10
+exit: 0
+--- [blocking] ob31: a tracked 8-bit attribute:  ob31-track-attr.nqp
+Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute $!b is 8 bits)
+exit: 1
+--- [nospesh] ob31: a tracked 8-bit attribute:  ob31-track-attr.nqp
+Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute $!b is 8 bits)
+exit: 1
+--- [blocking] ob32: a value outcome of kind uint:  ob32-uint-outcome.nqp
+before the dispatch
+the tracked attribute in the capture: primspec=10 (10 is uint)
+the dispatch returned 5
+exit: 0
+--- [nospesh] ob32: a value outcome of kind uint:  ob32-uint-outcome.nqp
+before the dispatch
+the tracked attribute in the capture: primspec=10 (10 is uint)
+the dispatch returned 5
+exit: 0
+--- [blocking] ob33: captureposarg_u of a uint and an int argument:  ob33-captureposarg-u.nqp
+an unsigned attribute (uint argument): primspec=10, captureposarg_u gives 5, captureposarg_i gives 5
+a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+exit: 0
+--- [nospesh] ob33: captureposarg_u of a uint and an int argument:  ob33-captureposarg-u.nqp
+an unsigned attribute (uint argument): primspec=10, captureposarg_u gives 5, captureposarg_i gives 5
+a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+exit: 0
+--- [blocking] d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp
+box_i of 7 twice: one object in 200000 of 200000 calls
+box_u of 7 twice: one object in 200000 of 200000 calls
+box_u of 20 twice: one object in 0 of 200000 calls
+exit: 0
+--- [nojit] d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp
+box_i of 7 twice: one object in 200000 of 200000 calls
+box_u of 7 twice: one object in 200000 of 200000 calls
+box_u of 20 twice: one object in 0 of 200000 calls
+exit: 0
+--- [nospesh] d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp
+box_i of 7 twice: one object in 200000 of 200000 calls
+box_u of 7 twice: one object in 200000 of 200000 calls
+box_u of 20 twice: one object in 0 of 200000 calls
+exit: 0
+--- [blocking] ob23: atpos_i on a type object: KB5_OP=atpos_i ob23-typeobj-repr-ops.nqp
+atpos_i: died 3, returned 200000, sum of results 200000, last message [atpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nojit] ob23: atpos_i on a type object: KB5_OP=atpos_i ob23-typeobj-repr-ops.nqp
+atpos_i: died 3, returned 200000, sum of results 200000, last message [atpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [expr] ob23: atpos_i on a type object: KB5_OP=atpos_i ob23-typeobj-repr-ops.nqp
+atpos_i: died 3, returned 200000, sum of results 200000, last message [atpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nospesh] ob23: atpos_i on a type object: KB5_OP=atpos_i ob23-typeobj-repr-ops.nqp
+atpos_i: died 3, returned 200000, sum of results 200000, last message [atpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [blocking] ob23: bindpos_i on a type object: KB5_OP=bindpos_i ob23-typeobj-repr-ops.nqp
+bindpos_i: died 3, returned 200000, sum of results 0, last message [bindpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nojit] ob23: bindpos_i on a type object: KB5_OP=bindpos_i ob23-typeobj-repr-ops.nqp
+bindpos_i: died 3, returned 200000, sum of results 0, last message [bindpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [expr] ob23: bindpos_i on a type object: KB5_OP=bindpos_i ob23-typeobj-repr-ops.nqp
+bindpos_i: died 3, returned 200000, sum of results 0, last message [bindpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nospesh] ob23: bindpos_i on a type object: KB5_OP=bindpos_i ob23-typeobj-repr-ops.nqp
+bindpos_i: died 3, returned 200000, sum of results 0, last message [bindpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [blocking] ob23: push_i on a type object: KB5_OP=push_i ob23-typeobj-repr-ops.nqp
+push_i: died 3, returned 200000, sum of results 0, last message [push_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nojit] ob23: push_i on a type object: KB5_OP=push_i ob23-typeobj-repr-ops.nqp
+push_i: died 3, returned 200000, sum of results 0, last message [push_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [expr] ob23: push_i on a type object: KB5_OP=push_i ob23-typeobj-repr-ops.nqp
+push_i: died 3, returned 200000, sum of results 0, last message [push_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nospesh] ob23: push_i on a type object: KB5_OP=push_i ob23-typeobj-repr-ops.nqp
+push_i: died 3, returned 200000, sum of results 0, last message [push_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [blocking] ob23: pop_i on a type object: KB5_OP=pop_i ob23-typeobj-repr-ops.nqp
+pop_i: died 3, returned 200000, sum of results 0, last message [pop_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nojit] ob23: pop_i on a type object: KB5_OP=pop_i ob23-typeobj-repr-ops.nqp
+pop_i: died 3, returned 200000, sum of results 0, last message [pop_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [expr] ob23: pop_i on a type object: KB5_OP=pop_i ob23-typeobj-repr-ops.nqp
+pop_i: died 3, returned 200000, sum of results 0, last message [pop_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nospesh] ob23: pop_i on a type object: KB5_OP=pop_i ob23-typeobj-repr-ops.nqp
+pop_i: died 3, returned 200000, sum of results 0, last message [pop_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [blocking] ob23: shift_i on a type object: KB5_OP=shift_i ob23-typeobj-repr-ops.nqp
+shift_i: died 3, returned 200000, sum of results 0, last message [shift_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nojit] ob23: shift_i on a type object: KB5_OP=shift_i ob23-typeobj-repr-ops.nqp
+shift_i: died 3, returned 200000, sum of results 0, last message [shift_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [expr] ob23: shift_i on a type object: KB5_OP=shift_i ob23-typeobj-repr-ops.nqp
+shift_i: died 3, returned 200000, sum of results 0, last message [shift_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nospesh] ob23: shift_i on a type object: KB5_OP=shift_i ob23-typeobj-repr-ops.nqp
+shift_i: died 3, returned 200000, sum of results 0, last message [shift_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [blocking] ob23: unshift_i on a type object: KB5_OP=unshift_i ob23-typeobj-repr-ops.nqp
+unshift_i: died 3, returned 200000, sum of results 0, last message [unshift_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nojit] ob23: unshift_i on a type object: KB5_OP=unshift_i ob23-typeobj-repr-ops.nqp
+unshift_i: died 3, returned 200000, sum of results 0, last message [unshift_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [expr] ob23: unshift_i on a type object: KB5_OP=unshift_i ob23-typeobj-repr-ops.nqp
+unshift_i: died 3, returned 200000, sum of results 0, last message [unshift_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nospesh] ob23: unshift_i on a type object: KB5_OP=unshift_i ob23-typeobj-repr-ops.nqp
+unshift_i: died 3, returned 200000, sum of results 0, last message [unshift_i requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [blocking] ob23: elems on a type object: KB5_OP=elems ob23-typeobj-repr-ops.nqp
+elems: died 3, returned 200000, sum of results 800000, last message [elems requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nojit] ob23: elems on a type object: KB5_OP=elems ob23-typeobj-repr-ops.nqp
+elems: died 3, returned 200000, sum of results 800000, last message [elems requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [expr] ob23: elems on a type object: KB5_OP=elems ob23-typeobj-repr-ops.nqp
+elems: died 3, returned 200000, sum of results 800000, last message [elems requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nospesh] ob23: elems on a type object: KB5_OP=elems ob23-typeobj-repr-ops.nqp
+elems: died 3, returned 200000, sum of results 800000, last message [elems requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [blocking] ob23: existspos on a type object: KB5_OP=existspos ob23-typeobj-repr-ops.nqp
+existspos: died 3, returned 200000, sum of results 200000, last message [existspos requires a concrete object (got a NQPArray type object instead)]
+exit: 0
+--- [nojit] ob23: existspos on a type object: KB5_OP=existspos ob23-typeobj-repr-ops.nqp
+existspos: died 3, returned 200000, sum of results 200000, last message [existspos requires a concrete object (got a NQPArray type object instead)]
+exit: 0
+--- [expr] ob23: existspos on a type object: KB5_OP=existspos ob23-typeobj-repr-ops.nqp
+existspos: died 3, returned 200000, sum of results 200000, last message [existspos requires a concrete object (got a NQPArray type object instead)]
+exit: 0
+--- [nospesh] ob23: existspos on a type object: KB5_OP=existspos ob23-typeobj-repr-ops.nqp
+existspos: died 3, returned 200000, sum of results 200000, last message [existspos requires a concrete object (got a NQPArray type object instead)]
+exit: 0
+--- [blocking] ob23: setelems on a type object: KB5_OP=setelems ob23-typeobj-repr-ops.nqp
+setelems: died 3, returned 200000, sum of results 0, last message [setelemspos requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nojit] ob23: setelems on a type object: KB5_OP=setelems ob23-typeobj-repr-ops.nqp
+setelems: died 3, returned 200000, sum of results 0, last message [setelemspos requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [expr] ob23: setelems on a type object: KB5_OP=setelems ob23-typeobj-repr-ops.nqp
+setelems: died 3, returned 200000, sum of results 0, last message [setelemspos requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [nospesh] ob23: setelems on a type object: KB5_OP=setelems ob23-typeobj-repr-ops.nqp
+setelems: died 3, returned 200000, sum of results 0, last message [setelemspos requires a concrete object (got a BOOTIntArray type object instead)]
+exit: 0
+--- [blocking] ob23: splice on a type object: KB5_OP=splice ob23-typeobj-repr-ops.nqp
+splice: died 3, returned 200000, sum of results 0, last message [splice requires a concrete object (got a NQPArray type object instead)]
+exit: 0
+--- [nojit] ob23: splice on a type object: KB5_OP=splice ob23-typeobj-repr-ops.nqp
+splice: died 3, returned 200000, sum of results 0, last message [splice requires a concrete object (got a NQPArray type object instead)]
+exit: 0
+--- [expr] ob23: splice on a type object: KB5_OP=splice ob23-typeobj-repr-ops.nqp
+splice: died 3, returned 200000, sum of results 0, last message [splice requires a concrete object (got a NQPArray type object instead)]
+exit: 0
+--- [nospesh] ob23: splice on a type object: KB5_OP=splice ob23-typeobj-repr-ops.nqp
+splice: died 3, returned 200000, sum of results 0, last message [splice requires a concrete object (got a NQPArray type object instead)]
+exit: 0
+--- [blocking] ob23: atpos_o on a type object: KB5_OP=atpos_o ob23-typeobj-repr-ops.nqp
+atpos_o: died 0, returned 200003, sum of results 3, last message [none]
+exit: 0
+--- [nojit] ob23: atpos_o on a type object: KB5_OP=atpos_o ob23-typeobj-repr-ops.nqp
+atpos_o: died 0, returned 200003, sum of results 3, last message [none]
+exit: 0
+--- [expr] ob23: atpos_o on a type object: KB5_OP=atpos_o ob23-typeobj-repr-ops.nqp
+atpos_o: died 0, returned 200003, sum of results 3, last message [none]
+exit: 0
+--- [nospesh] ob23: atpos_o on a type object: KB5_OP=atpos_o ob23-typeobj-repr-ops.nqp
+atpos_o: died 0, returned 200003, sum of results 3, last message [none]
+exit: 0
+--- [blocking] ob23: bindkey_o on a type object: KB5_OP=bindkey_o ob23-typeobj-repr-ops.nqp
+bindkey_o: died 3, returned 200000, sum of results 0, last message [bindkey_o requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [nojit] ob23: bindkey_o on a type object: KB5_OP=bindkey_o ob23-typeobj-repr-ops.nqp
+bindkey_o: died 3, returned 200000, sum of results 0, last message [bindkey_o requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [expr] ob23: bindkey_o on a type object: KB5_OP=bindkey_o ob23-typeobj-repr-ops.nqp
+bindkey_o: died 3, returned 200000, sum of results 0, last message [bindkey_o requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [nospesh] ob23: bindkey_o on a type object: KB5_OP=bindkey_o ob23-typeobj-repr-ops.nqp
+bindkey_o: died 3, returned 200000, sum of results 0, last message [bindkey_o requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [blocking] ob23: existskey on a type object: KB5_OP=existskey ob23-typeobj-repr-ops.nqp
+existskey: died 3, returned 200000, sum of results 200000, last message [existskey requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [nojit] ob23: existskey on a type object: KB5_OP=existskey ob23-typeobj-repr-ops.nqp
+existskey: died 3, returned 200000, sum of results 200000, last message [existskey requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [expr] ob23: existskey on a type object: KB5_OP=existskey ob23-typeobj-repr-ops.nqp
+existskey: died 3, returned 200000, sum of results 200000, last message [existskey requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [nospesh] ob23: existskey on a type object: KB5_OP=existskey ob23-typeobj-repr-ops.nqp
+existskey: died 3, returned 200000, sum of results 200000, last message [existskey requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [blocking] ob23: deletekey on a type object: KB5_OP=deletekey ob23-typeobj-repr-ops.nqp
+deletekey: died 3, returned 200000, sum of results 0, last message [deletekey requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [nojit] ob23: deletekey on a type object: KB5_OP=deletekey ob23-typeobj-repr-ops.nqp
+deletekey: died 3, returned 200000, sum of results 0, last message [deletekey requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [expr] ob23: deletekey on a type object: KB5_OP=deletekey ob23-typeobj-repr-ops.nqp
+deletekey: died 3, returned 200000, sum of results 0, last message [deletekey requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [nospesh] ob23: deletekey on a type object: KB5_OP=deletekey ob23-typeobj-repr-ops.nqp
+deletekey: died 3, returned 200000, sum of results 0, last message [deletekey requires a concrete object (got a BOOTHash type object instead)]
+exit: 0
+--- [blocking] ob23: atkey_o on a type object: KB5_OP=atkey_o ob23-typeobj-repr-ops.nqp
+atkey_o: died 0, returned 200003, sum of results 3, last message [none]
+exit: 0
+--- [nojit] ob23: atkey_o on a type object: KB5_OP=atkey_o ob23-typeobj-repr-ops.nqp
+atkey_o: died 0, returned 200003, sum of results 3, last message [none]
+exit: 0
+--- [expr] ob23: atkey_o on a type object: KB5_OP=atkey_o ob23-typeobj-repr-ops.nqp
+atkey_o: died 0, returned 200003, sum of results 3, last message [none]
+exit: 0
+--- [nospesh] ob23: atkey_o on a type object: KB5_OP=atkey_o ob23-typeobj-repr-ops.nqp
+atkey_o: died 0, returned 200003, sum of results 3, last message [none]
+exit: 0
+--- [blocking] ob63: KB3's big row, 100 object attributes, slot 50 read by a method:  big-attr-100.nqp
+an object of 100 attributes
+after the binds: slot 0 first, slot 50 probed
+300,000 reads of slot 50 through a method: all gave the bound string
+after a collection: slot 0 first, slot 50 probed
+end
+exit: 0
+--- [nojit] ob63: KB3's big row, 100 object attributes, slot 50 read by a method:  big-attr-100.nqp
+an object of 100 attributes
+after the binds: slot 0 first, slot 50 probed
+300,000 reads of slot 50 through a method: all gave the bound string
+after a collection: slot 0 first, slot 50 probed
+end
+exit: 0
+--- [nopea] ob63: KB3's big row, 100 object attributes, slot 50 read by a method:  big-attr-100.nqp
+an object of 100 attributes
+after the binds: slot 0 first, slot 50 probed
+300,000 reads of slot 50 through a method: all gave the bound string
+after a collection: slot 0 first, slot 50 probed
+end
+exit: 0
+--- [nospesh] ob63: KB3's big row, 100 object attributes, slot 50 read by a method:  big-attr-100.nqp
+an object of 100 attributes
+after the binds: slot 0 first, slot 50 probed
+300,000 reads of slot 50 through a method: all gave the bound string
+after a collection: slot 0 first, slot 50 probed
+end
+exit: 0
+--- [blocking] ob63: 100 object attributes, objects made by a hot routine (sp_fastcreate):  big-alloc-100.nqp
+class of 100 object attributes (object size 832), slot 50 at object offset 432
+of the 1000 objects kept last, 0 read something else than the bound string after a collection
+end
+exit: 0
+--- [expr] ob63: 100 object attributes, objects made by a hot routine (sp_fastcreate):  big-alloc-100.nqp
+class of 100 object attributes (object size 832), slot 50 at object offset 432
+of the 1000 objects kept last, 0 read something else than the bound string after a collection
+end
+exit: 0
+--- [nospesh] ob63: 100 object attributes, objects made by a hot routine (sp_fastcreate):  big-alloc-100.nqp
+class of 100 object attributes (object size 832), slot 50 at object offset 432
+of the 1000 objects kept last, 0 read something else than the bound string after a collection
+end
+exit: 0
+--- [blocking] ob63: 100 object attributes, slot 50 bound and read on an object that does not escape:  big-pea-100.nqp
+class of 100 object attributes (object size 832), slot 50 at object offset 432
+200,000 round trips through a new object: all gave the bound string
+end
+exit: 0
+--- [nojit] ob63: 100 object attributes, slot 50 bound and read on an object that does not escape:  big-pea-100.nqp
+class of 100 object attributes (object size 832), slot 50 at object offset 432
+200,000 round trips through a new object: all gave the bound string
+end
+exit: 0
+--- [nopea] ob63: 100 object attributes, slot 50 bound and read on an object that does not escape:  big-pea-100.nqp
+class of 100 object attributes (object size 832), slot 50 at object offset 432
+200,000 round trips through a new object: all gave the bound string
+end
+exit: 0
+--- [nospesh] ob63: 100 object attributes, slot 50 bound and read on an object that does not escape:  big-pea-100.nqp
+class of 100 object attributes (object size 832), slot 50 at object offset 432
+200,000 round trips through a new object: all gave the bound string
+end
+exit: 0
+--- [blocking] ob63: 100 object attributes, slot 50 bound on objects made by a hot routine:  big-create-100.nqp
+class of 100 object attributes (object size 832), slot 50 at object offset 432
+of the 1000 objects kept last, 0 read something else than the bound string
+end
+exit: 0
+--- [nopea] ob63: 100 object attributes, slot 50 bound on objects made by a hot routine:  big-create-100.nqp
+class of 100 object attributes (object size 832), slot 50 at object offset 432
+of the 1000 objects kept last, 0 read something else than the bound string
+end
+exit: 0
+--- [blocking] ob63: KB3's big row, 4200 object attributes, slot 4150 read by a method:  big-attr-4200.nqp
+an object of 4200 attributes
+after the binds: slot 0 first, slot 4150 probed
+300,000 reads of slot 4150 through a method: all gave the bound string
+after a collection: slot 0 first, slot 4150 probed
+end
+exit: 0
+--- [nojit] ob63: KB3's big row, 4200 object attributes, slot 4150 read by a method:  big-attr-4200.nqp
+an object of 4200 attributes
+after the binds: slot 0 first, slot 4150 probed
+300,000 reads of slot 4150 through a method: all gave the bound string
+after a collection: slot 0 first, slot 4150 probed
+end
+exit: 0
+--- [nopea] ob63: KB3's big row, 4200 object attributes, slot 4150 read by a method:  big-attr-4200.nqp
+an object of 4200 attributes
+after the binds: slot 0 first, slot 4150 probed
+300,000 reads of slot 4150 through a method: all gave the bound string
+after a collection: slot 0 first, slot 4150 probed
+end
+exit: 0
+--- [nospesh] ob63: KB3's big row, 4200 object attributes, slot 4150 read by a method:  big-attr-4200.nqp
+an object of 4200 attributes
+after the binds: slot 0 first, slot 4150 probed
+300,000 reads of slot 4150 through a method: all gave the bound string
+after a collection: slot 0 first, slot 4150 probed
+end
+exit: 0
+--- [blocking] ob63: 4200 object attributes, objects made by a hot routine (sp_fastcreate):  big-alloc-4200.nqp
+class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+of the 1000 objects kept last, 0 read something else than the bound string after a collection
+end
+exit: 0
+--- [expr] ob63: 4200 object attributes, objects made by a hot routine (sp_fastcreate):  big-alloc-4200.nqp
+class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+of the 1000 objects kept last, 0 read something else than the bound string after a collection
+end
+exit: 0
+--- [nospesh] ob63: 4200 object attributes, objects made by a hot routine (sp_fastcreate):  big-alloc-4200.nqp
+class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+of the 1000 objects kept last, 0 read something else than the bound string after a collection
+end
+exit: 0
+--- [blocking] ob63: 4200 object attributes, slot 4150 bound and read on an object that does not escape:  big-pea-4200.nqp
+class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+200,000 round trips through a new object: all gave the bound string
+end
+exit: 0
+--- [nojit] ob63: 4200 object attributes, slot 4150 bound and read on an object that does not escape:  big-pea-4200.nqp
+class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+200,000 round trips through a new object: all gave the bound string
+end
+exit: 0
+--- [nopea] ob63: 4200 object attributes, slot 4150 bound and read on an object that does not escape:  big-pea-4200.nqp
+class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+200,000 round trips through a new object: all gave the bound string
+end
+exit: 0
+--- [nospesh] ob63: 4200 object attributes, slot 4150 bound and read on an object that does not escape:  big-pea-4200.nqp
+class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+200,000 round trips through a new object: all gave the bound string
+end
+exit: 0
+--- [blocking] ob63: 4200 object attributes, slot 4150 bound on objects made by a hot routine:  big-create-4200.nqp
+class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+of the 1000 objects kept last, 0 read something else than the bound string
+end
+exit: 0
+--- [nopea] ob63: 4200 object attributes, slot 4150 bound on objects made by a hot routine:  big-create-4200.nqp
+class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+of the 1000 objects kept last, 0 read something else than the bound string
+end
+exit: 0

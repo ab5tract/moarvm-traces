@@ -1,0 +1,36 @@
+--- rebless: KB3_REBLESS=control rebless-layouts.raku
+before: a=value of a
+reblessed
+after: a=value of a
+end
+exit: 0
+--- rebless: KB3_REBLESS=object-as-int rebless-layouts.raku
+before: a=value of a
+rebless refused: Incompatible attribute layouts in P6opaque rebless for types  and  (class KBShared, attribute 0: $!a and $!a)
+the object is as it was: a=value of a
+end
+exit: 0
+--- rebless: KB3_REBLESS=int-as-object rebless-layouts.raku
+before: a=280267669825
+rebless refused: Incompatible attribute layouts in P6opaque rebless for types  and  (class KBShared, attribute 0: $!a and $!a)
+the object is as it was: a=280267669825
+end
+exit: 0
+--- delegates:  two-delegates.raku
+refused: While composing KBTwoAssociative: Duplicate associative delegate attributes: 0 and 1
+end
+exit: 0
+--- big: 4200 object attributes, slot 4150 probed:  big-4200.raku
+an object of 4200 attributes
+exit: 139
+--- big: 4200 object attributes, slot 4150 probed, the JIT off: MVM_JIT_DISABLE=1 big-4200.raku
+an object of 4200 attributes
+after the binds: slot 0 first, slot 4150 probed
+300,000 reads of slot 4150 through a method: all gave the bound string
+end
+exit: 0
+--- big: 8200 object attributes, slot 8191 probed:  big-8200.raku
+===SORRY!=== Error while compiling big-8200.raku
+While composing KBBig: Object too large (65632 bytes); an object can have 65528 at most
+------> class <HERE>KBBig {
+exit: 1

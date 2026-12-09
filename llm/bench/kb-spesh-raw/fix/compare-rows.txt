@@ -1,0 +1,510 @@
+## kb5/summary.tsv: before 200 rows, after 200; same 110, changed 90, only before 0, only after 0
+- c4 blocking | ob29: box/unbox pair of narrow types:  ob29-box-unbox-width.nqp | exit 0 -> 0
+    before: int8   unbox_i(box_i(128)):   first call -128, after 200000 calls 128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 65537 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.1 | DIFFERENT
+    after:  int8   unbox_i(box_i(128)):   first call -128, after 200000 calls -128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 1 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.10000000149011612 | same
+- c4 nojit | ob29: box/unbox pair of narrow types:  ob29-box-unbox-width.nqp | exit 0 -> 0
+    before: int8   unbox_i(box_i(128)):   first call -128, after 200000 calls 128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 65537 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.1 | DIFFERENT
+    after:  int8   unbox_i(box_i(128)):   first call -128, after 200000 calls -128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 1 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.10000000149011612 | same
+- c4 blocking | ob46: objprimspec folded, then the first compose:  ob46-objprimspec.nqp | exit 0 -> 0
+    before: before compose: 1 (interpreted would say 1) | compose ok | after compose, specialised ask: 1; direct: 10
+    after:  before compose: 1 (interpreted would say 1) | compose ok | after compose, specialised ask: 10; direct: 10
+- c4 blocking | ob31: a tracked 8-bit attribute:  ob31-track-attr.nqp | exit 0 -> 1
+    before: getattr_i of $!b: 34 (0x22 is 34) | the dispatcher while recording: primspec=1 value=-33645715804376286 | the dispatch, first call (recording) -33645715804376286, second call (the recorded program) -33645715804376286 | 0xFF88776655443322 as a signed integer is -33645715804376286 | WIDER THAN THE ATT
+    after:  Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute $!b is 8 bits)
+- c4 nospesh | ob31: a tracked 8-bit attribute:  ob31-track-attr.nqp | exit 0 -> 1
+    before: getattr_i of $!b: 34 (0x22 is 34) | the dispatcher while recording: primspec=1 value=-33645715804376286 | the dispatch, first call (recording) -33645715804376286, second call (the recorded program) -33645715804376286 | 0xFF88776655443322 as a signed integer is -33645715804376286 | WIDER THAN THE ATT
+    after:  Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute $!b is 8 bits)
+- c4 blocking | ob32: a value outcome of kind uint:  ob32-uint-outcome.nqp | exit 1 -> 0
+    before: before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | MoarVM oops: Unknown result kind in dispatch value outcome
+    after:  before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | the dispatch returned 5
+- c4 nospesh | ob32: a value outcome of kind uint:  ob32-uint-outcome.nqp | exit 1 -> 0
+    before: before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | MoarVM oops: Unknown result kind in dispatch value outcome
+    after:  before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | the dispatch returned 5
+- c4 blocking | ob33: captureposarg_u of a uint and an int argument:  ob33-captureposarg-u.nqp | exit 0 -> 0
+    before: an unsigned attribute (uint argument): primspec=10, captureposarg_u throws "Capture argument is not an integer argument for captureposarg_u", captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+    after:  an unsigned attribute (uint argument): primspec=10, captureposarg_u gives 5, captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+- c4 nospesh | ob33: captureposarg_u of a uint and an int argument:  ob33-captureposarg-u.nqp | exit 0 -> 0
+    before: an unsigned attribute (uint argument): primspec=10, captureposarg_u throws "Capture argument is not an integer argument for captureposarg_u", captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+    after:  an unsigned attribute (uint argument): primspec=10, captureposarg_u gives 5, captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+- c4 blocking | d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp | exit 0 -> 0
+    before: box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 199326 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+    after:  box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 200000 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+- c4 nojit | d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp | exit 0 -> 0
+    before: box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 199327 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+    after:  box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 200000 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+- c4 nospesh | d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp | exit 0 -> 0
+    before: box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 0 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+    after:  box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 200000 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+- c4 blocking | ob23: atpos_i on a type object: KB5_OP=atpos_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: atpos_i: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  atpos_i: died 3, returned 200000, sum of results 200000, last message [atpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 expr | ob23: atpos_i on a type object: KB5_OP=atpos_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: atpos_i: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  atpos_i: died 3, returned 200000, sum of results 200000, last message [atpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 blocking | ob23: bindpos_i on a type object: KB5_OP=bindpos_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  bindpos_i: died 3, returned 200000, sum of results 0, last message [bindpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 expr | ob23: bindpos_i on a type object: KB5_OP=bindpos_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  bindpos_i: died 3, returned 200000, sum of results 0, last message [bindpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 blocking | ob23: push_i on a type object: KB5_OP=push_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  push_i: died 3, returned 200000, sum of results 0, last message [push_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 expr | ob23: push_i on a type object: KB5_OP=push_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  push_i: died 3, returned 200000, sum of results 0, last message [push_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 blocking | ob23: pop_i on a type object: KB5_OP=pop_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: pop_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't pop from an empty array]
+    after:  pop_i: died 3, returned 200000, sum of results 0, last message [pop_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 expr | ob23: pop_i on a type object: KB5_OP=pop_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: pop_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't pop from an empty array]
+    after:  pop_i: died 3, returned 200000, sum of results 0, last message [pop_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 blocking | ob23: shift_i on a type object: KB5_OP=shift_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: shift_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't shift from an empty array]
+    after:  shift_i: died 3, returned 200000, sum of results 0, last message [shift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 expr | ob23: shift_i on a type object: KB5_OP=shift_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: shift_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't shift from an empty array]
+    after:  shift_i: died 3, returned 200000, sum of results 0, last message [shift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 blocking | ob23: unshift_i on a type object: KB5_OP=unshift_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  unshift_i: died 3, returned 200000, sum of results 0, last message [unshift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 expr | ob23: unshift_i on a type object: KB5_OP=unshift_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  unshift_i: died 3, returned 200000, sum of results 0, last message [unshift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 blocking | ob23: elems on a type object: KB5_OP=elems ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: elems: died 0, returned 200003, sum of results 800000, last message [none]
+    after:  elems: died 3, returned 200000, sum of results 800000, last message [elems requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 expr | ob23: elems on a type object: KB5_OP=elems ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: elems: died 0, returned 200003, sum of results 800000, last message [none]
+    after:  elems: died 3, returned 200000, sum of results 800000, last message [elems requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 blocking | ob23: existspos on a type object: KB5_OP=existspos ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existspos: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existspos: died 3, returned 200000, sum of results 200000, last message [existspos requires a concrete object (got a NQPArray type object instead)]
+- c4 expr | ob23: existspos on a type object: KB5_OP=existspos ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existspos: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existspos: died 3, returned 200000, sum of results 200000, last message [existspos requires a concrete object (got a NQPArray type object instead)]
+- c4 blocking | ob23: setelems on a type object: KB5_OP=setelems ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  setelems: died 3, returned 200000, sum of results 0, last message [setelemspos requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 expr | ob23: setelems on a type object: KB5_OP=setelems ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  setelems: died 3, returned 200000, sum of results 0, last message [setelemspos requires a concrete object (got a BOOTIntArray type object instead)]
+- c4 blocking | ob23: splice on a type object: KB5_OP=splice ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: splice: died 0, returned 200003, sum of results 0, last message [none]
+    after:  splice: died 3, returned 200000, sum of results 0, last message [splice requires a concrete object (got a NQPArray type object instead)]
+- c4 expr | ob23: splice on a type object: KB5_OP=splice ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: splice: died 0, returned 200003, sum of results 0, last message [none]
+    after:  splice: died 3, returned 200000, sum of results 0, last message [splice requires a concrete object (got a NQPArray type object instead)]
+- c4 blocking | ob23: bindkey_o on a type object: KB5_OP=bindkey_o ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: bindkey_o: died 0, returned 200003, sum of results 0, last message [none]
+    after:  bindkey_o: died 3, returned 200000, sum of results 0, last message [bindkey_o requires a concrete object (got a BOOTHash type object instead)]
+- c4 expr | ob23: bindkey_o on a type object: KB5_OP=bindkey_o ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: bindkey_o: died 0, returned 200003, sum of results 0, last message [none]
+    after:  bindkey_o: died 3, returned 200000, sum of results 0, last message [bindkey_o requires a concrete object (got a BOOTHash type object instead)]
+- c4 blocking | ob23: existskey on a type object: KB5_OP=existskey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existskey: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existskey: died 3, returned 200000, sum of results 200000, last message [existskey requires a concrete object (got a BOOTHash type object instead)]
+- c4 expr | ob23: existskey on a type object: KB5_OP=existskey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existskey: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existskey: died 3, returned 200000, sum of results 200000, last message [existskey requires a concrete object (got a BOOTHash type object instead)]
+- c4 blocking | ob23: deletekey on a type object: KB5_OP=deletekey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: deletekey: died 0, returned 200003, sum of results 0, last message [none]
+    after:  deletekey: died 3, returned 200000, sum of results 0, last message [deletekey requires a concrete object (got a BOOTHash type object instead)]
+- c4 expr | ob23: deletekey on a type object: KB5_OP=deletekey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: deletekey: died 0, returned 200003, sum of results 0, last message [none]
+    after:  deletekey: died 3, returned 200000, sum of results 0, last message [deletekey requires a concrete object (got a BOOTHash type object instead)]
+- c4 blocking | ob63: KB3's big row, 4200 object attributes, slot 4150 read by a method:  big-attr-4200.nqp | exit 139 -> 0
+    before: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | after a collection: slot 0 first, slot 4150 probed | end
+- c4 nopea | ob63: KB3's big row, 4200 object attributes, slot 4150 read by a method:  big-attr-4200.nqp | exit 139 -> 0
+    before: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | after a collection: slot 0 first, slot 4150 probed | end
+- c4 expr | ob63: 4200 object attributes, objects made by a hot routine (sp_fastcreate):  big-alloc-4200.nqp | exit 139 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 0 read something else than the bound string after a collection | end
+- c4 blocking | ob63: 4200 object attributes, slot 4150 bound and read on an object that does not escape:  big-pea-4200.nqp | exit 1 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | MoarVM oops in spesh thread: P6opaque: slot offset not found
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | 200,000 round trips through a new object: all gave the bound string | end
+- c4 nojit | ob63: 4200 object attributes, slot 4150 bound and read on an object that does not escape:  big-pea-4200.nqp | exit 1 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | MoarVM oops in spesh thread: P6opaque: slot offset not found
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | 200,000 round trips through a new object: all gave the bound string | end
+- c4 blocking | ob63: 4200 object attributes, slot 4150 bound on objects made by a hot routine:  big-create-4200.nqp | exit 1 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | MoarVM oops in spesh thread: P6opaque: slot offset not found
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 0 read something else than the bound string | end
+- c4 nopea | ob63: 4200 object attributes, slot 4150 bound on objects made by a hot routine:  big-create-4200.nqp | exit 0 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 1000 read something else than the bound string | end
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 0 read something else than the bound string | end
+- zz blocking | ob29: box/unbox pair of narrow types:  ob29-box-unbox-width.nqp | exit 0 -> 0
+    before: int8   unbox_i(box_i(128)):   first call -128, after 200000 calls 128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 65537 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.1 | DIFFERENT
+    after:  int8   unbox_i(box_i(128)):   first call -128, after 200000 calls -128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 1 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.10000000149011612 | same
+- zz nojit | ob29: box/unbox pair of narrow types:  ob29-box-unbox-width.nqp | exit 0 -> 0
+    before: int8   unbox_i(box_i(128)):   first call -128, after 200000 calls 128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 65537 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.1 | DIFFERENT
+    after:  int8   unbox_i(box_i(128)):   first call -128, after 200000 calls -128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 1 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.10000000149011612 | same
+- zz blocking | ob46: objprimspec folded, then the first compose:  ob46-objprimspec.nqp | exit 0 -> 0
+    before: before compose: 1 (interpreted would say 1) | compose ok | after compose, specialised ask: 1; direct: 10
+    after:  before compose: 1 (interpreted would say 1) | compose ok | after compose, specialised ask: 10; direct: 10
+- zz blocking | ob31: a tracked 8-bit attribute:  ob31-track-attr.nqp | exit 0 -> 1
+    before: getattr_i of $!b: 34 (0x22 is 34) | the dispatcher while recording: primspec=1 value=-33645715804376286 | the dispatch, first call (recording) -33645715804376286, second call (the recorded program) -33645715804376286 | 0xFF88776655443322 as a signed integer is -33645715804376286 | WIDER THAN THE ATT
+    after:  Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute $!b is 8 bits)
+- zz nospesh | ob31: a tracked 8-bit attribute:  ob31-track-attr.nqp | exit 0 -> 1
+    before: getattr_i of $!b: 34 (0x22 is 34) | the dispatcher while recording: primspec=1 value=-33645715804376286 | the dispatch, first call (recording) -33645715804376286, second call (the recorded program) -33645715804376286 | 0xFF88776655443322 as a signed integer is -33645715804376286 | WIDER THAN THE ATT
+    after:  Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute $!b is 8 bits)
+- zz blocking | ob32: a value outcome of kind uint:  ob32-uint-outcome.nqp | exit 1 -> 0
+    before: before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | MoarVM oops: Unknown result kind in dispatch value outcome
+    after:  before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | the dispatch returned 5
+- zz nospesh | ob32: a value outcome of kind uint:  ob32-uint-outcome.nqp | exit 1 -> 0
+    before: before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | MoarVM oops: Unknown result kind in dispatch value outcome
+    after:  before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | the dispatch returned 5
+- zz blocking | ob33: captureposarg_u of a uint and an int argument:  ob33-captureposarg-u.nqp | exit 0 -> 0
+    before: an unsigned attribute (uint argument): primspec=10, captureposarg_u throws "Capture argument is not an integer argument for captureposarg_u", captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+    after:  an unsigned attribute (uint argument): primspec=10, captureposarg_u gives 5, captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+- zz nospesh | ob33: captureposarg_u of a uint and an int argument:  ob33-captureposarg-u.nqp | exit 0 -> 0
+    before: an unsigned attribute (uint argument): primspec=10, captureposarg_u throws "Capture argument is not an integer argument for captureposarg_u", captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+    after:  an unsigned attribute (uint argument): primspec=10, captureposarg_u gives 5, captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+- zz blocking | d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp | exit 0 -> 0
+    before: box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 199326 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+    after:  box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 200000 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+- zz nojit | d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp | exit 0 -> 0
+    before: box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 199327 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+    after:  box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 200000 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+- zz nospesh | d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp | exit 0 -> 0
+    before: box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 0 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+    after:  box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 200000 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+- zz blocking | ob23: atpos_i on a type object: KB5_OP=atpos_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: atpos_i: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  atpos_i: died 3, returned 200000, sum of results 200000, last message [atpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz expr | ob23: atpos_i on a type object: KB5_OP=atpos_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: atpos_i: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  atpos_i: died 3, returned 200000, sum of results 200000, last message [atpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz blocking | ob23: bindpos_i on a type object: KB5_OP=bindpos_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  bindpos_i: died 3, returned 200000, sum of results 0, last message [bindpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz expr | ob23: bindpos_i on a type object: KB5_OP=bindpos_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  bindpos_i: died 3, returned 200000, sum of results 0, last message [bindpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz blocking | ob23: push_i on a type object: KB5_OP=push_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  push_i: died 3, returned 200000, sum of results 0, last message [push_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz expr | ob23: push_i on a type object: KB5_OP=push_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  push_i: died 3, returned 200000, sum of results 0, last message [push_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz blocking | ob23: pop_i on a type object: KB5_OP=pop_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: pop_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't pop from an empty array]
+    after:  pop_i: died 3, returned 200000, sum of results 0, last message [pop_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz expr | ob23: pop_i on a type object: KB5_OP=pop_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: pop_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't pop from an empty array]
+    after:  pop_i: died 3, returned 200000, sum of results 0, last message [pop_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz blocking | ob23: shift_i on a type object: KB5_OP=shift_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: shift_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't shift from an empty array]
+    after:  shift_i: died 3, returned 200000, sum of results 0, last message [shift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz expr | ob23: shift_i on a type object: KB5_OP=shift_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: shift_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't shift from an empty array]
+    after:  shift_i: died 3, returned 200000, sum of results 0, last message [shift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz blocking | ob23: unshift_i on a type object: KB5_OP=unshift_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  unshift_i: died 3, returned 200000, sum of results 0, last message [unshift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz expr | ob23: unshift_i on a type object: KB5_OP=unshift_i ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  unshift_i: died 3, returned 200000, sum of results 0, last message [unshift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- zz blocking | ob23: elems on a type object: KB5_OP=elems ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: elems: died 0, returned 200003, sum of results 800000, last message [none]
+    after:  elems: died 3, returned 200000, sum of results 800000, last message [elems requires a concrete object (got a BOOTIntArray type object instead)]
+- zz expr | ob23: elems on a type object: KB5_OP=elems ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: elems: died 0, returned 200003, sum of results 800000, last message [none]
+    after:  elems: died 3, returned 200000, sum of results 800000, last message [elems requires a concrete object (got a BOOTIntArray type object instead)]
+- zz blocking | ob23: existspos on a type object: KB5_OP=existspos ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existspos: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existspos: died 3, returned 200000, sum of results 200000, last message [existspos requires a concrete object (got a NQPArray type object instead)]
+- zz expr | ob23: existspos on a type object: KB5_OP=existspos ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existspos: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existspos: died 3, returned 200000, sum of results 200000, last message [existspos requires a concrete object (got a NQPArray type object instead)]
+- zz blocking | ob23: setelems on a type object: KB5_OP=setelems ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  setelems: died 3, returned 200000, sum of results 0, last message [setelemspos requires a concrete object (got a BOOTIntArray type object instead)]
+- zz expr | ob23: setelems on a type object: KB5_OP=setelems ob23-typeobj-repr-ops.nqp | exit 139 -> 0
+    before: 
+    after:  setelems: died 3, returned 200000, sum of results 0, last message [setelemspos requires a concrete object (got a BOOTIntArray type object instead)]
+- zz blocking | ob23: splice on a type object: KB5_OP=splice ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: splice: died 0, returned 200003, sum of results 0, last message [none]
+    after:  splice: died 3, returned 200000, sum of results 0, last message [splice requires a concrete object (got a NQPArray type object instead)]
+- zz expr | ob23: splice on a type object: KB5_OP=splice ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: splice: died 0, returned 200003, sum of results 0, last message [none]
+    after:  splice: died 3, returned 200000, sum of results 0, last message [splice requires a concrete object (got a NQPArray type object instead)]
+- zz blocking | ob23: bindkey_o on a type object: KB5_OP=bindkey_o ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: bindkey_o: died 0, returned 200003, sum of results 0, last message [none]
+    after:  bindkey_o: died 3, returned 200000, sum of results 0, last message [bindkey_o requires a concrete object (got a BOOTHash type object instead)]
+- zz expr | ob23: bindkey_o on a type object: KB5_OP=bindkey_o ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: bindkey_o: died 0, returned 200003, sum of results 0, last message [none]
+    after:  bindkey_o: died 3, returned 200000, sum of results 0, last message [bindkey_o requires a concrete object (got a BOOTHash type object instead)]
+- zz blocking | ob23: existskey on a type object: KB5_OP=existskey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existskey: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existskey: died 3, returned 200000, sum of results 200000, last message [existskey requires a concrete object (got a BOOTHash type object instead)]
+- zz expr | ob23: existskey on a type object: KB5_OP=existskey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existskey: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existskey: died 3, returned 200000, sum of results 200000, last message [existskey requires a concrete object (got a BOOTHash type object instead)]
+- zz blocking | ob23: deletekey on a type object: KB5_OP=deletekey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: deletekey: died 0, returned 200003, sum of results 0, last message [none]
+    after:  deletekey: died 3, returned 200000, sum of results 0, last message [deletekey requires a concrete object (got a BOOTHash type object instead)]
+- zz expr | ob23: deletekey on a type object: KB5_OP=deletekey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: deletekey: died 0, returned 200003, sum of results 0, last message [none]
+    after:  deletekey: died 3, returned 200000, sum of results 0, last message [deletekey requires a concrete object (got a BOOTHash type object instead)]
+- zz blocking | ob63: KB3's big row, 4200 object attributes, slot 4150 read by a method:  big-attr-4200.nqp | exit 139 -> 0
+    before: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | after a collection: slot 0 first, slot 4150 probed | end
+- zz nopea | ob63: KB3's big row, 4200 object attributes, slot 4150 read by a method:  big-attr-4200.nqp | exit 139 -> 0
+    before: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | after a collection: slot 0 first, slot 4150 probed | end
+- zz expr | ob63: 4200 object attributes, objects made by a hot routine (sp_fastcreate):  big-alloc-4200.nqp | exit 139 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 0 read something else than the bound string after a collection | end
+- zz blocking | ob63: 4200 object attributes, slot 4150 bound and read on an object that does not escape:  big-pea-4200.nqp | exit 1 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | MoarVM oops in spesh thread: P6opaque: slot offset not found
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | 200,000 round trips through a new object: all gave the bound string | end
+- zz nojit | ob63: 4200 object attributes, slot 4150 bound and read on an object that does not escape:  big-pea-4200.nqp | exit 1 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | MoarVM oops in spesh thread: P6opaque: slot offset not found
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | 200,000 round trips through a new object: all gave the bound string | end
+- zz blocking | ob63: 4200 object attributes, slot 4150 bound on objects made by a hot routine:  big-create-4200.nqp | exit 1 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | MoarVM oops in spesh thread: P6opaque: slot offset not found
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 0 read something else than the bound string | end
+- zz nopea | ob63: 4200 object attributes, slot 4150 bound on objects made by a hot routine:  big-create-4200.nqp | exit 0 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 1000 read something else than the bound string | end
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 0 read something else than the bound string | end
+## kb5/summary-raku.tsv: before 36 rows, after 36; same 18, changed 18, only before 0, only after 0
+- c4 blocking | ob29: box_i into int8 and unbox_i in one routine:  ob29-box-unbox-width.raku | exit 0 -> 0
+    before: int8 unbox_i(box_i(128)): first call -128, after 200000 calls 128 | DIFFERENT
+    after:  int8 unbox_i(box_i(128)): first call -128, after 200000 calls -128 | same
+- c4 blocking | d9: two reads of 7 from a native int and a native uint array:  d9-box-u-identity.raku | exit 0 -> 0
+    before: int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 0 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+    after:  int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 200000 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+- c4 nospesh | d9: two reads of 7 from a native int and a native uint array:  d9-box-u-identity.raku | exit 0 -> 0
+    before: int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 0 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+    after:  int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 200000 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+- c4 spesh | ob63: 4200 attributes, slot 4150 through .new and its accessor:  big-new-4200.raku | exit 1 -> 0
+    before: Cannot resolve caller infix:<===>(VMString, Str:D); none of these signatures match: |     ($? --> Bool::True) |     (Mu:U \a, Mu:U \b --> Bool) |     (\a, \b --> Bool) |     (Enumeration:D $a, Enumeration:D $b --> Bool) |     (Int:D $a, Int:D $b --> Bool) |     (int $a, int $b --> Bool) |     (uint 
+    after:  class of 4200 attributes, slot 4150: 100,000 round trips through .new and the accessor, 0 gave something else | end
+- c4 blocking | ob63: 4200 attributes, slot 4150 through .new and its accessor:  big-new-4200.raku | exit 139 -> 0
+    before: 
+    after:  class of 4200 attributes, slot 4150: 100,000 round trips through .new and the accessor, 0 gave something else | end
+- c4 spesh | ob63: KB3's big row, 4200 attributes, slot 4150 read by a method:  big-attr-4200.raku | exit 139 -> 0
+    before: an object of 4200 attributes
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+- c4 blocking | ob63: KB3's big row, 4200 attributes, slot 4150 read by a method:  big-attr-4200.raku | exit 0 -> 0
+    before: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: some gave something else than the bound string | end
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+- c4 blocking | ob111: a native sub's unsigned result as an object:  ob111-native-uint-return.raku | exit 0 -> 0
+    before: strtoul (--> ulong) into a scalar: -1 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: -1 | strtoull (--> uint64) in a string: -1 | after 100000 calls: -1
+    after:  strtoul (--> ulong) into a scalar: 18446744073709551615 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: 18446744073709551615 | strtoull (--> uint64) in a string: 18446744073709551615 | after 100000 calls: -1
+- c4 nospesh | ob111: a native sub's unsigned result as an object:  ob111-native-uint-return.raku | exit 0 -> 0
+    before: strtoul (--> ulong) into a scalar: -1 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: -1 | strtoull (--> uint64) in a string: -1 | after 100000 calls: -1
+    after:  strtoul (--> ulong) into a scalar: 18446744073709551615 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: 18446744073709551615 | strtoull (--> uint64) in a string: 18446744073709551615 | after 100000 calls: 18446744073709551615
+- zz blocking | ob29: box_i into int8 and unbox_i in one routine:  ob29-box-unbox-width.raku | exit 0 -> 0
+    before: int8 unbox_i(box_i(128)): first call -128, after 200000 calls 128 | DIFFERENT
+    after:  int8 unbox_i(box_i(128)): first call -128, after 200000 calls -128 | same
+- zz blocking | d9: two reads of 7 from a native int and a native uint array:  d9-box-u-identity.raku | exit 0 -> 0
+    before: int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 0 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+    after:  int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 200000 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+- zz nospesh | d9: two reads of 7 from a native int and a native uint array:  d9-box-u-identity.raku | exit 0 -> 0
+    before: int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 0 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+    after:  int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 200000 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+- zz spesh | ob63: 4200 attributes, slot 4150 through .new and its accessor:  big-new-4200.raku | exit 1 -> 0
+    before: Cannot resolve caller infix:<===>(VMString, Str:D); none of these signatures match: |     ($? --> Bool::True) |     (Mu:U \a, Mu:U \b --> Bool) |     (\a, \b --> Bool) |     (Enumeration:D $a, Enumeration:D $b --> Bool) |     (Int:D $a, Int:D $b --> Bool) |     (int $a, int $b --> Bool) |     (uint 
+    after:  class of 4200 attributes, slot 4150: 100,000 round trips through .new and the accessor, 0 gave something else | end
+- zz blocking | ob63: 4200 attributes, slot 4150 through .new and its accessor:  big-new-4200.raku | exit 139 -> 0
+    before: 
+    after:  class of 4200 attributes, slot 4150: 100,000 round trips through .new and the accessor, 0 gave something else | end
+- zz spesh | ob63: KB3's big row, 4200 attributes, slot 4150 read by a method:  big-attr-4200.raku | exit 139 -> 0
+    before: an object of 4200 attributes
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+- zz blocking | ob63: KB3's big row, 4200 attributes, slot 4150 read by a method:  big-attr-4200.raku | exit 0 -> 0
+    before: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: some gave something else than the bound string | end
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+- zz blocking | ob111: a native sub's unsigned result as an object:  ob111-native-uint-return.raku | exit 0 -> 0
+    before: strtoul (--> ulong) into a scalar: -1 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: -1 | strtoull (--> uint64) in a string: -1 | after 100000 calls: -1
+    after:  strtoul (--> ulong) into a scalar: 18446744073709551615 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: 18446744073709551615 | strtoull (--> uint64) in a string: 18446744073709551615 | after 100000 calls: -1
+- zz nospesh | ob111: a native sub's unsigned result as an object:  ob111-native-uint-return.raku | exit 0 -> 0
+    before: strtoul (--> ulong) into a scalar: -1 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: -1 | strtoull (--> uint64) in a string: -1 | after 100000 calls: -1
+    after:  strtoul (--> ulong) into a scalar: 18446744073709551615 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: 18446744073709551615 | strtoull (--> uint64) in a string: 18446744073709551615 | after 100000 calls: 18446744073709551615
+## kb5-asan/summary.tsv: before 100 rows, after 100; same 55, changed 45, only before 0, only after 0
+- a4 blocking | ob29: box/unbox pair of narrow types:  ob29-box-unbox-width.nqp | exit 0 -> 0
+    before: int8   unbox_i(box_i(128)):   first call -128, after 200000 calls 128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 65537 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.1 | DIFFERENT
+    after:  int8   unbox_i(box_i(128)):   first call -128, after 200000 calls -128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 1 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.10000000149011612 | same
+- a4 nojit | ob29: box/unbox pair of narrow types:  ob29-box-unbox-width.nqp | exit 0 -> 0
+    before: int8   unbox_i(box_i(128)):   first call -128, after 200000 calls 128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 65537 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.1 | DIFFERENT
+    after:  int8   unbox_i(box_i(128)):   first call -128, after 200000 calls -128 | uint16 unbox_u(box_u(65537)): first call 1, after 200000 calls 1 | num32  unbox_n(box_n(0.1)):   first call 0.10000000149011612, after 200000 calls 0.10000000149011612 | same
+- a4 blocking | ob46: objprimspec folded, then the first compose:  ob46-objprimspec.nqp | exit 0 -> 0
+    before: before compose: 1 (interpreted would say 1) | compose ok | after compose, specialised ask: 1; direct: 10
+    after:  before compose: 1 (interpreted would say 1) | compose ok | after compose, specialised ask: 10; direct: 10
+- a4 blocking | ob31: a tracked 8-bit attribute:  ob31-track-attr.nqp | exit 0 -> 1
+    before: getattr_i of $!b: 34 (0x22 is 34) | the dispatcher while recording: primspec=1 value=-33645715804376286 | the dispatch, first call (recording) -33645715804376286, second call (the recorded program) -33645715804376286 | 0xFF88776655443322 as a signed integer is -33645715804376286 | WIDER THAN THE ATT
+    after:  Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute $!b is 8 bits)
+- a4 nospesh | ob31: a tracked 8-bit attribute:  ob31-track-attr.nqp | exit 0 -> 1
+    before: getattr_i of $!b: 34 (0x22 is 34) | the dispatcher while recording: primspec=1 value=-33645715804376286 | the dispatch, first call (recording) -33645715804376286, second call (the recorded program) -33645715804376286 | 0xFF88776655443322 as a signed integer is -33645715804376286 | WIDER THAN THE ATT
+    after:  Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute $!b is 8 bits)
+- a4 blocking | ob32: a value outcome of kind uint:  ob32-uint-outcome.nqp | exit 1 -> 0
+    before: before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | MoarVM oops: Unknown result kind in dispatch value outcome
+    after:  before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | the dispatch returned 5
+- a4 nospesh | ob32: a value outcome of kind uint:  ob32-uint-outcome.nqp | exit 1 -> 0
+    before: before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | MoarVM oops: Unknown result kind in dispatch value outcome
+    after:  before the dispatch | the tracked attribute in the capture: primspec=10 (10 is uint) | the dispatch returned 5
+- a4 blocking | ob33: captureposarg_u of a uint and an int argument:  ob33-captureposarg-u.nqp | exit 0 -> 0
+    before: an unsigned attribute (uint argument): primspec=10, captureposarg_u throws "Capture argument is not an integer argument for captureposarg_u", captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+    after:  an unsigned attribute (uint argument): primspec=10, captureposarg_u gives 5, captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+- a4 nospesh | ob33: captureposarg_u of a uint and an int argument:  ob33-captureposarg-u.nqp | exit 0 -> 0
+    before: an unsigned attribute (uint argument): primspec=10, captureposarg_u throws "Capture argument is not an integer argument for captureposarg_u", captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+    after:  an unsigned attribute (uint argument): primspec=10, captureposarg_u gives 5, captureposarg_i gives 5 | a signed attribute (int argument):     primspec=1, captureposarg_u gives 6, captureposarg_i gives 6
+- a4 blocking | d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp | exit 0 -> 0
+    before: box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 199326 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+    after:  box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 200000 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+- a4 nojit | d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp | exit 0 -> 0
+    before: box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 199327 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+    after:  box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 200000 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+- a4 nospesh | d9: two boxes of one value into BOOTInt:  d9-box-u-identity.nqp | exit 0 -> 0
+    before: box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 0 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+    after:  box_i of 7 twice: one object in 200000 of 200000 calls | box_u of 7 twice: one object in 200000 of 200000 calls | box_u of 20 twice: one object in 0 of 200000 calls
+- a4 blocking | ob23: atpos_i on a type object: KB5_OP=atpos_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: atpos_i: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  atpos_i: died 3, returned 200000, sum of results 200000, last message [atpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 expr | ob23: atpos_i on a type object: KB5_OP=atpos_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: atpos_i: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  atpos_i: died 3, returned 200000, sum of results 200000, last message [atpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 blocking | ob23: bindpos_i on a type object: KB5_OP=bindpos_i ob23-typeobj-repr-ops.nqp | exit 1 -> 0
+    before: ==PID==ERROR: AddressSanitizer: unknown-crash on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | WRITE of size 54060822074228744 at ADDRESS |     in zero_slots src/6model/reprs/VMArray.c |     in set_size_internal_with src/6model/reprs/VMArray.c |     in set_size_internal src/6model/reprs/VMAr
+    after:  bindpos_i: died 3, returned 200000, sum of results 0, last message [bindpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 expr | ob23: bindpos_i on a type object: KB5_OP=bindpos_i ob23-typeobj-repr-ops.nqp | exit 1 -> 0
+    before: ==PID==ERROR: AddressSanitizer: unknown-crash on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | WRITE of size 54060822074228744 at ADDRESS |     in zero_slots src/6model/reprs/VMArray.c |     in set_size_internal_with src/6model/reprs/VMArray.c |     in set_size_internal src/6model/reprs/VMAr
+    after:  bindpos_i: died 3, returned 200000, sum of results 0, last message [bindpos_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 blocking | ob23: push_i on a type object: KB5_OP=push_i ob23-typeobj-repr-ops.nqp | exit 1 -> 0
+    before: ==PID==ERROR: AddressSanitizer: unknown-crash on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | WRITE of size 54060822074228744 at ADDRESS |     in zero_slots src/6model/reprs/VMArray.c |     in set_size_internal_with src/6model/reprs/VMArray.c |     in set_size_internal_caller_writes src/6mo
+    after:  push_i: died 3, returned 200000, sum of results 0, last message [push_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 expr | ob23: push_i on a type object: KB5_OP=push_i ob23-typeobj-repr-ops.nqp | exit 1 -> 0
+    before: ==PID==ERROR: AddressSanitizer: unknown-crash on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | WRITE of size 54060822074228744 at ADDRESS |     in zero_slots src/6model/reprs/VMArray.c |     in set_size_internal_with src/6model/reprs/VMArray.c |     in set_size_internal_caller_writes src/6mo
+    after:  push_i: died 3, returned 200000, sum of results 0, last message [push_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 blocking | ob23: pop_i on a type object: KB5_OP=pop_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: pop_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't pop from an empty array]
+    after:  pop_i: died 3, returned 200000, sum of results 0, last message [pop_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 expr | ob23: pop_i on a type object: KB5_OP=pop_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: pop_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't pop from an empty array]
+    after:  pop_i: died 3, returned 200000, sum of results 0, last message [pop_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 blocking | ob23: shift_i on a type object: KB5_OP=shift_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: shift_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't shift from an empty array]
+    after:  shift_i: died 3, returned 200000, sum of results 0, last message [shift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 expr | ob23: shift_i on a type object: KB5_OP=shift_i ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: shift_i: died 3, returned 200000, sum of results 0, last message [MVMArray: Can't shift from an empty array]
+    after:  shift_i: died 3, returned 200000, sum of results 0, last message [shift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 blocking | ob23: unshift_i on a type object: KB5_OP=unshift_i ob23-typeobj-repr-ops.nqp | exit 1 -> 0
+    before: AddressSanitizer:DEADLYSIGNAL | ==PID==ERROR: AddressSanitizer: SEGV on unknown address (pc ADDRESS bp ADDRESS sp ADDRESS T0) | ==PID==The signal is caused by a READ memory access. |     in unshift src/6model/reprs/VMArray.c:891:46 |     in <unknown module> (JIT-compiled code) |     in MVM_jit_code_
+    after:  unshift_i: died 3, returned 200000, sum of results 0, last message [unshift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 expr | ob23: unshift_i on a type object: KB5_OP=unshift_i ob23-typeobj-repr-ops.nqp | exit 1 -> 0
+    before: AddressSanitizer:DEADLYSIGNAL | ==PID==ERROR: AddressSanitizer: SEGV on unknown address (pc ADDRESS bp ADDRESS sp ADDRESS T0) | ==PID==The signal is caused by a READ memory access. |     in unshift src/6model/reprs/VMArray.c:891:46 |     in <unknown module> (JIT-compiled code) |     in MVM_jit_code_
+    after:  unshift_i: died 3, returned 200000, sum of results 0, last message [unshift_i requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 blocking | ob23: elems on a type object: KB5_OP=elems ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: elems: died 0, returned 200003, sum of results 800000, last message [none]
+    after:  elems: died 3, returned 200000, sum of results 800000, last message [elems requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 expr | ob23: elems on a type object: KB5_OP=elems ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: elems: died 0, returned 200003, sum of results 800000, last message [none]
+    after:  elems: died 3, returned 200000, sum of results 800000, last message [elems requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 blocking | ob23: existspos on a type object: KB5_OP=existspos ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existspos: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existspos: died 3, returned 200000, sum of results 200000, last message [existspos requires a concrete object (got a NQPArray type object instead)]
+- a4 expr | ob23: existspos on a type object: KB5_OP=existspos ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existspos: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existspos: died 3, returned 200000, sum of results 200000, last message [existspos requires a concrete object (got a NQPArray type object instead)]
+- a4 blocking | ob23: setelems on a type object: KB5_OP=setelems ob23-typeobj-repr-ops.nqp | exit 1 -> 0
+    before: ==PID==ERROR: AddressSanitizer: unknown-crash on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | WRITE of size 54060822074228744 at ADDRESS |     in zero_slots src/6model/reprs/VMArray.c |     in set_size_internal_with src/6model/reprs/VMArray.c |     in <unknown module> (JIT-compiled code) | 
+    after:  setelems: died 3, returned 200000, sum of results 0, last message [setelemspos requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 expr | ob23: setelems on a type object: KB5_OP=setelems ob23-typeobj-repr-ops.nqp | exit 1 -> 0
+    before: ==PID==ERROR: AddressSanitizer: unknown-crash on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | WRITE of size 54060822074228744 at ADDRESS |     in zero_slots src/6model/reprs/VMArray.c |     in set_size_internal_with src/6model/reprs/VMArray.c |     in <unknown module> (JIT-compiled code) | 
+    after:  setelems: died 3, returned 200000, sum of results 0, last message [setelemspos requires a concrete object (got a BOOTIntArray type object instead)]
+- a4 blocking | ob23: splice on a type object: KB5_OP=splice ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: splice: died 0, returned 200003, sum of results 0, last message [none]
+    after:  splice: died 3, returned 200000, sum of results 0, last message [splice requires a concrete object (got a NQPArray type object instead)]
+- a4 expr | ob23: splice on a type object: KB5_OP=splice ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: splice: died 0, returned 200003, sum of results 0, last message [none]
+    after:  splice: died 3, returned 200000, sum of results 0, last message [splice requires a concrete object (got a NQPArray type object instead)]
+- a4 blocking | ob23: bindkey_o on a type object: KB5_OP=bindkey_o ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: bindkey_o: died 0, returned 200003, sum of results 0, last message [none]
+    after:  bindkey_o: died 3, returned 200000, sum of results 0, last message [bindkey_o requires a concrete object (got a BOOTHash type object instead)]
+- a4 expr | ob23: bindkey_o on a type object: KB5_OP=bindkey_o ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: bindkey_o: died 0, returned 200003, sum of results 0, last message [none]
+    after:  bindkey_o: died 3, returned 200000, sum of results 0, last message [bindkey_o requires a concrete object (got a BOOTHash type object instead)]
+- a4 blocking | ob23: existskey on a type object: KB5_OP=existskey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existskey: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existskey: died 3, returned 200000, sum of results 200000, last message [existskey requires a concrete object (got a BOOTHash type object instead)]
+- a4 expr | ob23: existskey on a type object: KB5_OP=existskey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: existskey: died 0, returned 200003, sum of results 200000, last message [none]
+    after:  existskey: died 3, returned 200000, sum of results 200000, last message [existskey requires a concrete object (got a BOOTHash type object instead)]
+- a4 blocking | ob23: deletekey on a type object: KB5_OP=deletekey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: deletekey: died 0, returned 200003, sum of results 0, last message [none]
+    after:  deletekey: died 3, returned 200000, sum of results 0, last message [deletekey requires a concrete object (got a BOOTHash type object instead)]
+- a4 expr | ob23: deletekey on a type object: KB5_OP=deletekey ob23-typeobj-repr-ops.nqp | exit 0 -> 0
+    before: deletekey: died 0, returned 200003, sum of results 0, last message [none]
+    after:  deletekey: died 3, returned 200000, sum of results 0, last message [deletekey requires a concrete object (got a BOOTHash type object instead)]
+- a4 blocking | ob63: KB3's big row, 4200 object attributes, slot 4150 read by a method:  big-attr-4200.nqp | exit 1 -> 0
+    before: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | AddressSanitizer:DEADLYSIGNAL | ==PID==ERROR: AddressSanitizer: SEGV on unknown address (pc ADDRESS bp ADDRESS sp ADDRESS T0) | ==PID==The signal is caused by a READ memory access. |     in MVM_spesh_log_return_type src
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | after a collection: slot 0 first, slot 4150 probed | end
+- a4 nopea | ob63: KB3's big row, 4200 object attributes, slot 4150 read by a method:  big-attr-4200.nqp | exit 1 -> 0
+    before: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | AddressSanitizer:DEADLYSIGNAL | ==PID==ERROR: AddressSanitizer: SEGV on unknown address (pc ADDRESS bp ADDRESS sp ADDRESS T0) | ==PID==The signal is caused by a READ memory access. |     in MVM_spesh_log_return_type src
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | after a collection: slot 0 first, slot 4150 probed | end
+- a4 expr | ob63: 4200 object attributes, objects made by a hot routine (sp_fastcreate):  big-alloc-4200.nqp | exit 1 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | AddressSanitizer:DEADLYSIGNAL | ==PID==ERROR: AddressSanitizer: SEGV on unknown address (pc ADDRESS bp ADDRESS sp ADDRESS T0) | ==PID==The signal is caused by a READ memory access. |     in gc_mark.5971 src/6mode
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 0 read something else than the bound string after a collection | end
+- a4 blocking | ob63: 4200 object attributes, slot 4150 bound and read on an object that does not escape:  big-pea-4200.nqp | exit 1 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | MoarVM oops in spesh thread: P6opaque: slot offset not found
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | 200,000 round trips through a new object: all gave the bound string | end
+- a4 nojit | ob63: 4200 object attributes, slot 4150 bound and read on an object that does not escape:  big-pea-4200.nqp | exit 1 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | MoarVM oops in spesh thread: P6opaque: slot offset not found
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | 200,000 round trips through a new object: all gave the bound string | end
+- a4 blocking | ob63: 4200 object attributes, slot 4150 bound on objects made by a hot routine:  big-create-4200.nqp | exit 1 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | MoarVM oops in spesh thread: P6opaque: slot offset not found
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 0 read something else than the bound string | end
+- a4 nopea | ob63: 4200 object attributes, slot 4150 bound on objects made by a hot routine:  big-create-4200.nqp | exit 0 -> 0
+    before: class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 1000 read something else than the bound string | end
+    after:  class of 4200 object attributes (object size 33632), slot 4150 at object offset 33232 | of the 1000 objects kept last, 0 read something else than the bound string | end
+## kb5-asan/summary-raku.tsv: before 18 rows, after 18; same 9, changed 9, only before 0, only after 0
+- a4 blocking | ob29: box_i into int8 and unbox_i in one routine:  ob29-box-unbox-width.raku | exit 0 -> 0
+    before: int8 unbox_i(box_i(128)): first call -128, after 200000 calls 128 | DIFFERENT
+    after:  int8 unbox_i(box_i(128)): first call -128, after 200000 calls -128 | same
+- a4 blocking | d9: two reads of 7 from a native int and a native uint array:  d9-box-u-identity.raku | exit 0 -> 0
+    before: int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 0 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+    after:  int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 200000 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+- a4 nospesh | d9: two reads of 7 from a native int and a native uint array:  d9-box-u-identity.raku | exit 0 -> 0
+    before: int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 0 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+    after:  int array, two reads of 7: one object in 200000 of 200000 | uint array, two reads of 7: one object in 200000 of 200000 | WHICH: Int | 7 Int | 7; ===: True
+- a4 spesh | ob63: 4200 attributes, slot 4150 through .new and its accessor:  big-new-4200.raku | exit 1 -> 0
+    before: AddressSanitizer:DEADLYSIGNAL | ==PID=============================================================== | ==PID==ERROR: AddressSanitizer: SEGV on unknown address ADDRESS (pc ADDRESS bp ADDRESS sp ADDRESS T0) | ==PID==The signal is caused by a READ memory access. | ==PID==HINT: address points to the zer
+    after:  class of 4200 attributes, slot 4150: 100,000 round trips through .new and the accessor, 0 gave something else | end
+- a4 blocking | ob63: 4200 attributes, slot 4150 through .new and its accessor:  big-new-4200.raku | exit 1 -> 0
+    before: AddressSanitizer:DEADLYSIGNAL | ==PID=============================================================== | ==PID==ERROR: AddressSanitizer: SEGV on unknown address ADDRESS (pc ADDRESS bp ADDRESS sp ADDRESS T0) | ==PID==The signal is caused by a READ memory access. |     #0 ADDRESS in MVM_interp_run <Moar
+    after:  class of 4200 attributes, slot 4150: 100,000 round trips through .new and the accessor, 0 gave something else | end
+- a4 spesh | ob63: KB3's big row, 4200 attributes, slot 4150 read by a method:  big-attr-4200.raku | exit 1 -> 0
+    before: an object of 4200 attributes | AddressSanitizer:DEADLYSIGNAL | ==PID=============================================================== | ==PID==ERROR: AddressSanitizer: SEGV on unknown address (pc ADDRESS bp ADDRESS sp ADDRESS T0) | ==PID==The signal is caused by a READ memory access. | ==PID==HINT: th
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+- a4 blocking | ob63: KB3's big row, 4200 attributes, slot 4150 read by a method:  big-attr-4200.raku | exit 1 -> 0
+    before: an object of 4200 attributes | AddressSanitizer:DEADLYSIGNAL | ==PID=============================================================== | ==PID==ERROR: AddressSanitizer: SEGV on unknown address (pc ADDRESS bp ADDRESS sp ADDRESS T0) | ==PID==The signal is caused by a READ memory access. | ==PID==HINT: th
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+- a4 blocking | ob111: a native sub's unsigned result as an object:  ob111-native-uint-return.raku | exit 0 -> 0
+    before: strtoul (--> ulong) into a scalar: -1 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: -1 | strtoull (--> uint64) in a string: -1 | after 100000 calls: -1
+    after:  strtoul (--> ulong) into a scalar: 18446744073709551615 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: 18446744073709551615 | strtoull (--> uint64) in a string: 18446744073709551615 | after 100000 calls: -1
+- a4 nospesh | ob111: a native sub's unsigned result as an object:  ob111-native-uint-return.raku | exit 0 -> 0
+    before: strtoul (--> ulong) into a scalar: -1 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: -1 | strtoull (--> uint64) in a string: -1 | after 100000 calls: -1
+    after:  strtoul (--> ulong) into a scalar: 18446744073709551615 | strtoul (--> ulong) into a native uint: 18446744073709551615 | strtoull (--> ulonglong) in a string: 18446744073709551615 | strtoull (--> uint64) in a string: 18446744073709551615 | after 100000 calls: 18446744073709551615
+## kb3/summary.tsv: before 258 rows, after 258; same 254, changed 4, only before 0, only after 0
+- c4 spesh | big: 4200 object attributes, slot 4150 probed:  big-4200.nqp | exit 139 -> 0
+    before: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: some gave something else than the bound string
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | after a collection: slot 0 first, slot 4150 probed | end
+- c4 spesh | big: 8187 object attributes, slot 8186 probed:  big-8187.nqp | exit 0 -> 0
+    before: an object of 8187 attributes | after the binds: slot 0 first, slot 8186 probed | 300,000 reads of slot 8186 through a method: some gave something else than the bound string | after a collection: slot 0 first, slot 8186 something that is no string | end
+    after:  an object of 8187 attributes | after the binds: slot 0 first, slot 8186 probed | 300,000 reads of slot 8186 through a method: all gave the bound string | after a collection: slot 0 first, slot 8186 probed | end
+- zz spesh | big: 4200 object attributes, slot 4150 probed:  big-4200.nqp | exit 139 -> 0
+    before: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | after a collection: slot 0 first, slot 4150 probed | end
+- zz spesh | big: 8187 object attributes, slot 8186 probed:  big-8187.nqp | exit 0 -> 0
+    before: an object of 8187 attributes | after the binds: slot 0 first, slot 8186 probed | 300,000 reads of slot 8186 through a method: some gave something else than the bound string | after a collection: slot 0 first, slot 8186 something that is no string | end
+    after:  an object of 8187 attributes | after the binds: slot 0 first, slot 8186 probed | 300,000 reads of slot 8186 through a method: all gave the bound string | after a collection: slot 0 first, slot 8186 probed | end
+## kb3/summary-raku.tsv: before 26 rows, after 26; same 24, changed 2, only before 0, only after 0
+- c4 spesh | big: 4200 object attributes, slot 4150 probed:  big-4200.raku | exit 139 -> 0
+    before: an object of 4200 attributes
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end
+- zz spesh | big: 4200 object attributes, slot 4150 probed:  big-4200.raku | exit 139 -> 0
+    before: an object of 4200 attributes
+    after:  an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | end

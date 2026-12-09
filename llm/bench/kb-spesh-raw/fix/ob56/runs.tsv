@@ -1,0 +1,31 @@
+prefix	run	exit	last test line	OB56 lines	totals or summary
+kbj-d4	1	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kbj-d4	2	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kbj-d4	3	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kbj-d4	4	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kbj-d4	5	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kbj-d4	6	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kbj-d4	7	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kbj-d4	8	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kbj-d4	9	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kbj-d4	10	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kbj-a4	1	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 3080 byte(s) leaked in 77 allocation(s). 
+kbj-a4	2	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 1760 byte(s) leaked in 44 allocation(s). 
+kbj-a4	3	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 3240 byte(s) leaked in 81 allocation(s). 
+kbj-a4	4	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 2640 byte(s) leaked in 66 allocation(s). 
+kbj-a4	5	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 3040 byte(s) leaked in 76 allocation(s). 
+kbj-a4	6	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 4840 byte(s) leaked in 121 allocation(s). 
+kbj-a4	7	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 4520 byte(s) leaked in 113 allocation(s). 
+kbj-a4	8	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 2120 byte(s) leaked in 53 allocation(s). 
+kbj-a4	9	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 5680 byte(s) leaked in 142 allocation(s). 
+kbj-a4	10	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 3920 byte(s) leaked in 98 allocation(s). 
+kbs-d4	1	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kbs-d4	2	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kbs-d4	3	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kbs-d4	4	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kbs-d4	5	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kbs-d4	6	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kbs-d4	7	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kbs-d4	8	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kbs-d4	9	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kbs-d4	10	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
