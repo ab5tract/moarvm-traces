@@ -267,3 +267,16 @@ which `compare-rows.py` does not read).
 - traces: this file; `ob-repro/KB6-small/fix/` (`run-fix.sh`, `null-for-zero.c`, `ob121/`);
   `kb-small-raw/fix/` (`rows/`, `ob121/`, `ob121-before/`, `shim/`, `kb2/`, `kb2-rows.sh`, `compare-kb6.py`,
   `suites/`, `unit/`, `unit-dev/`).
+
+
+## Note after the review (2026-12-09)
+
+The KB2 program `ob-repro/KB2-repossession/first/use-first.nqp` was edited after this record was
+written: traces `c0882cb` adds two `nqp::force_gc()` before the second context, so its types are old
+when the context that repossesses them loads (OB121's refusal, ruling S2 B, refuses fresh types by
+design). Where sections 4 and 6 say the program was not edited, read this. With the edit, its rows on
+`kbs-*` equal those on `kbm-*` (review: `kb-reviews.md`, "Task 6, the fix", KB2 amendment).
+
+The review's m2: the refusal pass reads another context's slots without its mutex, as
+`MVM_sc_get_object`'s fast path does; two threads mutating one context during a load can slip a
+`scsetobj` past it (a Debug build then aborts on the assertion). nqp misuse only, not reproduced.
