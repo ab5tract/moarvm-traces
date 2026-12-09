@@ -130,6 +130,16 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB89 | the width of an inlined array member is computed in 32 bits from a dimension nothing checks: a negative dimension gives a struct of size 0 or overlapping members, a large one wraps | 6model/reprs/CStruct.c:compose (and CPPStruct.c, CUnion.c) | reproduced: `@.a[-4]` struct size 0 and a WRITE of size 8 on `kb5-az`; `@.a[-1]` two members overlap; `@.a[2**29]` of int8 size 8 where 536870920 is meant | writes past the struct; a struct smaller than its members | from Raku: an `HAS` array with such a dimension | shared C; the part of OB41 that is real for the struct REPRs |
 | OB90 | a native call that throws leaves its `dcNewCallVM` (8 KB) and, for a variadic call, its argument type list | core/nativecall_dyncall.c | read | a leak per throwing call | from Raku: a native call whose argument marshalling throws | shared C; the libffi backend was not read |
 | OB91 | a negative index into a CArray reads memory before the array | 6model/reprs/CArray.c:at_pos | reproduced on `kb5-zz` (a non-element value read); the one AddressSanitizer run reported nothing | a wild read | from Raku: `$carray[-1]` | shared C |
+| OB92 | CStruct's spesh hook puts a member's 32-bit offset into a 16-bit operand | 6model/reprs/CStruct.c 1015, 1053 | reproduced from Raku (`big-offset.raku`): at offset 70008 about 299,500 of 300,000 writes are wrong with and without the JIT; at 40008 only with the JIT (that half is OB63); none with the specialiser off | silent wrong reads and writes of members past 64 KiB | from Raku: a struct with a member at an offset of 65,536 or more, in hot code | shared C |
+| OB93 | `bind_attribute` of the three struct REPRs caches the bound value as the member's child object before it tests the value: a refused bind leaves the refused value as the member | 6model/reprs/CStruct.c 622, CPPStruct.c 603, CUnion.c 553 | reproduced | a later get returns the refused value | from Raku: a bind that throws and is caught | shared C |
+| OB94 | an inlined CArray whose elements are structs is laid out as structs and read as pointers | 6model/reprs/CStruct.c:compose, CArray.c:at_pos | reproduced: SEGV | a crash at the first element access | from Raku: `HAS` array of a struct type | shared C |
+| OB95 | inlined-array layouts that are not C's: CUnion makes an inlined array a pointer (`char a[3]` gives size 8); CPPStruct aligns it as a pointer (16 where C++ gives 4); an array without a shape gets one element's room | 6model/reprs/CUnion.c, CPPStruct.c, CStruct.c:compose | reproduced (sizes) | a layout that does not match the C library's | from Raku: such declarations | shared C |
+| OB96 | CUnion's `bind_attribute` writes NULL for a CPPStruct or CUnion value at a pointer member (the two arms are missing) | 6model/reprs/CUnion.c:bind_attribute | reproduced | the C side reads a null pointer | from Raku | shared C |
+| OB97 | the NativeCall REPR's `deserialize` narrows the number of arguments to 16 bits unchecked and stores references without the write barrier | 6model/reprs/NativeCall.c:deserialize | read | a wrong argument count from a damaged file; an unmarked reference | a precompiled module with a native sub | shared C |
+| OB98 | `MVM_nativecall_build` narrows the argument count unchecked and leaks what it allocated on its own throws | core/nativecall.c 593, 620, 628 | read | a wrong count above 32,767 arguments; a leak per failed build | `nqp::buildnativecall` | shared C |
+| OB99 | the C block of a struct or union made in Raku is never freed (the `free` is commented out); the views of inlined members rely on it | 6model/reprs/CStruct.c:gc_free (and the twins) | read | a leak per struct object | from Raku: every `CStruct` object made with `.new` | shared C; upstream's choice, not Task 4's |
+| OB100 | CStruct's spesh hook tests `getattrs_i` in the branch for a bind | 6model/reprs/CStruct.c 1031 | read, not run | a specialisation taken or missed for the wrong op | hot code that binds struct members | shared C |
+| OB101 | after every native call the refresh drops each cached struct child but inlined arrays | core/nativecall.c:MVM_nativecall_refresh | read and seen | a cost (views remade), and a bound value's identity lost after a call | from Raku | shared C; a cost, not a fault |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -265,6 +275,16 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB89 | open; proposed for Task 4 (I3) | the same |
 | OB90 | open; not in a task yet (m6) | the same; read only |
 | OB91 | open; not in a task yet (m7) | the same |
+| OB92 | open; proposed for Task 4 (P8 of the revised `kb-nativecall-proposal.md`) | found by the revision of the native-call proposal, 2026-12-09; `ob-repro/KB4-nativecall/` |
+| OB93 | open; proposed for Task 4 (P7) | the same |
+| OB94 | open; the owner's question Q1f | the same |
+| OB95 | open; proposed to stay out of Task 4 (the CUnion case is the owner's question Q1e) | the same |
+| OB96 | open; proposed for Task 4 (P7) | the same |
+| OB97 | open; proposed for Task 4 (P4) | the same; read only |
+| OB98 | open; proposed for Task 4 (P6) | the same; read only |
+| OB99 | open; not in a task | the same; read only |
+| OB100 | open; not in a task | the same; read only |
+| OB101 | open; not a fault | the same |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -3234,6 +3254,19 @@ the NativeCall REPR's own reader narrows `num_args` to 16 bits unchecked), and M
 already uses the barrier for its element type; **OB57**: freeing the arrays of a native-call body on a
 rebuild is not safe by reading (a concurrent call uses them across the blocking C call, and the JIT bakes
 the entry point and argument kinds into specialised code).
+
+## What the revision of the native-call proposal adds (added 2026-12-09)
+
+`kb-nativecall-proposal.md` as revised (section 0 lists each review finding and what became of it; all
+sixteen were taken). To earlier entries: **OB86** is wider than registered: of twelve combinations of
+outer REPR and inlined kind only CStruct in CStruct has the member's bytes in the member; a struct made
+in Raku with an `HAS` array aborts an ordinary build when the array is collected or grown (exit 134, a
+bad free at CArray.c 159 and 228). **OB88** has four sites (`nativesizeof`, `nativecast`, `initialize`
+at CStruct.c 426, the compose of an inlined array of a stubbed struct at 244). **OB57**'s third leak
+also happens at every load of a precompiled module with a native sub: Rakudo builds over a body read
+from the file. **OB90** is reproduced under LeakSanitizer (five blocks of 8,352 bytes and five of 8
+for five throwing variadic calls) and **OB91** under AddressSanitizer on `kb5-a4` (a READ of size 8 from
+`at_pos`, CArray.c 276). OB92 to OB101 are new, in the table above.
 
 ## Not verified in this pass
 
