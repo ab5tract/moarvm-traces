@@ -383,3 +383,15 @@ setsid nohup systemd-run --user --scope -q -p MemoryMax=10G \
 
 (outputs in `.superpowers/ob13/runs/kbo-rate-{zs,cs}/`; `rate.sh` sets `ulimit -c unlimited` for the
 loop, which is how section 2's cores were taken.)
+
+## 11. The rate at the committed tip (2026-12-09)
+
+`rate.sh` (as in section 3, `ulimit -c unlimited`), 5,000 runs each, both loops at once under one
+10G scope each, started at load 0.39, on exports of `b40c6b0e6` (the fix `c0c9064c5` plus K21):
+
+| Build | Runs | Exit codes |
+|---|---|---|
+| `ob13-kbo` (Zig collector) | 5,000 | 0 × 5,000 |
+| `ob13-kboc` (C collector, `-Dzig-gc=false`) | 5,000 | 0 × 5,000 |
+
+Against 29 in 12,500 unfixed at `3b7c7aca3` (section 3): 0 in 10,000. Rows in `kb-ob13-raw/tip-rate/`.
