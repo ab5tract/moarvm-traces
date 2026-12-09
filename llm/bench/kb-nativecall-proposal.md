@@ -1945,6 +1945,8 @@ The text for Q1d's refusal of a longer value, not in section 4 and so not covere
 in the form of its neighbours; the owner can change it):
 `Cannot store a CArray of %"PRIu64" elements in an inlined CArray slot of %"PRId64" elements in CStruct`
 
+Approved by the owner, 2026-12-09 (verbatim): "the Q1d text is fine".
+
 Everything under "Decided by the author" stands.
 
 ## 6. For the register (revised after the re-review)
