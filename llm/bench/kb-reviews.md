@@ -672,3 +672,167 @@ stub-then-define native types; a second thread in any window (I4 is by reading);
 `num_classes`/`num_slots` by run; OB59 by run; the Zig sources (the native-call REPRs are shared C); how Rakudo's
 construction picks the array object it binds to an `HAS` array member (C1 shows what the VM then does with it,
 not where Rakudo makes it); the free of the interior pointer of C1 by run.
+
+## Task 4, the revised proposal, re-reviewed 2026-12-09
+
+Reviewer: Opus. Reviewed: `kb-nativecall-proposal.md` as revised (traces `4ebdb49`, unchanged at `c18b024`),
+against MoarVM `240095695` (read with `git show`: CStruct, CPPStruct, CUnion, CArray, NativeCall, P6opaque,
+VMArray, `nativecall.c`, `nativecall_dyncall.c`, `serialization.c`, `jit/graph.c`, `jit/x64/emit.dasc`), nqp
+`t/nativecall/01-basic.t`, Rakudo `96e42c25eb` (`lib/NativeCall.rakumod`, `lib/NativeCall/Types.rakumod`,
+`src/Raku/ast/simple-declaration.rakumod`, `src/Raku/Metamodel/{BUILDPLAN,REPRComposeProtocol}.nqp`,
+`src/core.c/Mu.rakumod`; this checkout has only the RakuAST front end), the register rows named in the brief,
+and the census of `c18b024` (`kb-nativecall-raw/census/summary.txt`). No build, no edit under `src/`. The code
+was read and today's behaviour run before the proposal's argument for each point. New probes are in
+`ob-repro/KB4-nativecall/review/`, all named `rr-*.raku`, plain Raku, each saying how it is run (`probe.sh`);
+they ran for seconds on `kb5-zz`, `kb5-c4`, and where named on `kb5-a4` or `kb5-az` with `kba-zz`'s `rakudo-m`
+(`ASAN_OPTIONS=detect_leaks=0`). One ran on the census build `kbt-census` (`rr-census-bind-type.raku`, with
+its own log). Rakudo's `06-struct.t`, `12-sizeof.t`, `13-union.t`, `23-incomplete-types.t`, `25-embedded.t` and
+`28-inline-array-shape.t` were run on `kb5-zz` from a copy in `/tmp` (the C libraries compiled there): all
+pass today; `25-embedded.t`'s C function prints "Have 2a67fdb0", a pointer, as the proposal says.
+
+Verdict: one Critical, four Important, eight Minor. Every finding of the first review is taken, none only
+mentioned; two of them (I5, I6) are taken for what they named but leave a gap of the same kind elsewhere
+(I4, I3 below). P7, the centre, is right in its rule for the bytes and needs no change to Rakudo; it does not
+yet hold for the lifetime of what lives behind a view (C1: the refresh after every native call drops the only
+owner of memory a struct points at, today, from plain Raku, and P7 rule 5 and OB101 call that harmless), for
+inlined arrays of pointers (I2), or for indexes past the member (I1). Not ready for the owner until P7 takes
+C1 and puts I1 and I2 as choices; the other points are ready with the changes below.
+
+### Findings
+
+| # | Finding | Evidence | What I would do |
+|---|---|---|---|
+| C1 (Critical) | OB101 is a use-after-free, not "a cost, not a fault", and P7 rule 5 ("`MVM_nativecall_refresh` may drop a cached view after a call, and the next get makes another") rests on it. `MVM_nativecall_refresh` (nativecall.c 950-1001, CPPStruct 1002-1053) takes `cptr` as the *address of the member's slot* (965, 1017) and compares it with the pointer the child holds, so for a pointer member it never dereferences the slot and drops every cached child; for an inlined struct-kind member it compares with `OBJECT_BODY(child)` (975-981, 1027-1033), never equal, and drops the view. The cached child is the only owner of what was bound: a managed CArray bound to an ordinary pointer member (the shape of `06-struct.t`'s `MyStruct`, an array bound in `TWEAK`, the struct then passed to C) is collected after the call and frees the storage the struct still points at; the next `$s.arr` wraps freed memory. The same through a view: an array bound to a pointer member of a view of an inlined struct is owned by the view alone, which the refresh drops. Today this is every pointer member and the CStruct-in-CStruct view; under P7 every inlined struct-kind member is a view, so P7 widens it. Refresh runs after every native call on every argument (nativecall_dyncall.c 800, 875; libffi 786, 858) | run: `rr-refresh-pointer-member.raku` (20,000 `WithArray.new`, each with `has CArray[int32] $.arr` bound in `TWEAK`, then NativeCall's `refresh`, then other arrays made): on `kb5-zz` and `kb5-c4` 20000 of 20000 read garbage or the later arrays' 99,98,97,96; with `RR_CASE=norefresh` 0 of 20000; on `kb5-a4` READ of size 4 in `at_pos` CArray.c:276 into a region that is not the array's. `rr-view-refresh-owner.raku` (the array bound through `$outer.inner`, a view of `HAS Inner`): 20000 of 20000 on both, 0 without the refresh, the same report on `kb5-a4`. The suites cannot see it: `06-struct.t` reads `$obj.arr` before `TakeAStruct` and binds a type object after; the census records the binds (`BIND owner=CStruct kind=CArray inlined=0 ...`), not what is read after a call | correct OB101 in the register (a use-after-free from plain Raku on every native call that takes a struct with a pointer member bound in Raku); put the refresh into P7 and Task 4: for a pointer member compare `*(void **)cptr` with the child's pointer; for an inlined member keep the view (its memory is the room; compare the room's address with `->cstruct`/`->cunion`/`->cppstruct`, not the object body) and refresh it recursively; the CUnion arm the function lacks; P7 rule 5 rewritten ("the refresh keeps a view and every child whose pointer C did not replace"); a test with the two probes' shape |
+| I1 (Important) | Under P7 an inlined array of a struct made by Raku is a view with no length, and indexes past the member are written unchecked: into the next member, and past the struct's block. Today such a write at index 4 or more aborts (C1 of the first review); P7 turns the abort into silent corruption, while P7's "testable" says the programs "run clean under AddressSanitizer or die with a refusal". The declared dimension is not available to a view: the REPR data keeps only offsets (`dim_one` is a local of the compose, CStruct.c 243-253), and the room is not the dimension (`HAS int8 @.a[3]` before an `int32` has 4 bytes). Nothing forbids storing it: the row gains one number per inlined array and the format version moves (serialization.c 13-14, `CURRENT_VERSION` 24, `MIN_VERSION` 23) | run: `rr-inline-array-view-bounds.raku` (a struct from C memory through `nativecast`, which is what P7 makes every Raku-made one): `nativesizeof` 8 for `a[3]` then `b`; `a[3]` writes the padding; `a[4] = 1` makes `b` 1; `.elems` dies; `a[16]` on `kb5-a4`: heap-buffer-overflow WRITE of size 1 in `MVMP6int_set_int`, "0 bytes after 16-byte region" | a question for the owner (Q1g below): the view gets a length, the dimension stored in the REPR data (a format change; `.elems` and iteration then answer the dimension, `at_pos`/`bind_pos` of a view refuse past it with VMArray's "Index out of bounds" form), or the room's length (no format change; padding counted), or unchecked as proposed. Recommend the dimension |
+| I2 (Important) | P7 rule 3 copies `min(room, elems * elem_size)` bytes and keeps nothing of the value. For an inlined array whose elements are pointers (Str, CArray, CPointer, which compose today with a pointer per element) the room then holds pointers the value owns while nothing keeps the value alive: a managed `CArray[Str]` frees its strings in `gc_cleanup` (CArray.c 156), a managed `CArray[CArray[T]]`'s elements free their storage. After the value is collected the struct, and the view (`at_pos` decodes `storage[i]`), read freed memory. P7 names only numeric arrays in its examples and does not say what happens here; Q1f covers struct elements only | run: `rr-inline-pointer-array.raku`: `HAS Str @.s[2] is CArray`, `HAS CArray[int32] @.x[2] is CArray`, `HAS Pointer @.p[2] is CArray` compose (`nativesizeof` 32 each). The use-after-free under the rule is by reading (there is no code) | P7: copy only numeric elements; for a pointer element kind either (i) refuse a bind of a value with counted elements (as Q1f(ii) does for structs; Rakudo's construction binds an empty array, which stays accepted), or (ii) keep the value in a second slot as the owner, which P7's "never stores the value" excludes. A question (Q1h below); recommend (i). A census event for such binds (I4) |
+| I3 (Important) | P4 compares "every number of each row", but the numbers that index the REPR data's arrays at use are not in the row. CStruct, CPPStruct and CUnion keep the name map as a hash *object* per class (the row has a reference, CStruct.c 866-867), and `try_get_slot` (379-393) returns the boxed integer it finds there unchecked; `get_attribute`, `bind_attribute` and the spesh hook index `flattened_stables`, `attribute_locations` and `struct_offsets` with it. The hash is deserialized as an object, later and lazily, so the row's reader cannot see it. P6opaque's model does not cover it (its row holds the names and slots itself, P6opaque.c 1349-1357) | read | one comparison in `try_get_slot` against `num_attributes`, with P6opaque's "Serialization error: CStruct's ... slot out of range" form or a plain "CStruct: slot out of range" (the hash can be a hand-built one too); in Task 4 with P4 |
+| I4 (Important) | The census cannot say that P7 changes nothing that works: it counts P7's refusals, not the Raku-visible changes that are not refusals, and its list of figures that must be zero misses two refusals it does record. Not counted: `.elems` and iteration of an `HAS` array of a struct made by Raku (P7 makes them die); writes through a bound value after the bind (the CStruct-in-CStruct alias P7 ends); indexes past the member (I1); a CPPStruct get of an inlined member that answers the type object today (P7: a view; `.defined` and `with` change); binds of a pointer-element array with counted elements (I2); reads of a pointer member after a call (C1). Recorded but not in section 7's zero list: binds of an array of unknown length (`size=managed=0`, Q1d's refusal) and a concrete `dimensions` object that is no positional (P8's new refusal for row 8) | read (`census-instrumentation.py` 46-90, 455-498; section 7); the census of `c18b024`: 3 binds to inlined members in the suites, all exact; run: `rr-census-bind-type.raku` on `kbt-census` gives `type=exact` for the construction's array and a `TWEAK` struct, so the type verdict is right | add events: CArray `elems`, `at_pos`, `bind_pos` on a managed array whose storage is a room (`kb4_census_is_room`), and on a view past the room; an access through a struct object that was bound into a room; CPPStruct GET of an inlined member answering a type object; BIND of an inlined array with its element kind and counted elements. Add the two recorded refusals to the zero list. And say in section 7 that zero in the nqp and Rakudo suites is weak evidence for P7: they declare `HAS` in six files |
+| m1 | Texts of section 4. (a) "CStruct's %s slot out of range (slot %"PRId64", %"PRId64" attributes)" for the child-object slot prints the number of attributes where the bound is the running count of non-flattened members (`num_child_objs`), so the text misleads there. (b) "initialize slot %d is not a flattened attribute" is false for its case: a string member is accepted (P4's table) and is not flattened; the refusal is "has no STable". (c) No text for several refusals of P4's table: `num_child_objs`, `num_slots`, the inlined bit on a pointer or string kind, a flattened width other than 8/16/32/64 or not its STable's, kind 0 without an STable, an offset below the one before; NativeRef's `is_unsigned`. (d) P9's `CStruct: must compose %s before asking for its size` is at a site in nativecall.c that serves three REPRs: say it takes the type's REPR name. (e) "got %"PRId64"" for a count from `MVM_repr_elems` (`MVMuint64`): cast or `PRIu64`. The neighbours cited all exist with the words quoted (checked at 240095695) | read | fix the five; P6opaque's "is not a flattened attribute" form fits only (b)'s neighbour, not its case: "CStruct's initialize slot %d is an attribute without a storage type" |
+| m2 | P4's NativeCall reader bounds `num_args` only. `convention`, `ret_type` and each `arg_types[i]` reach switches whose default throws, and one an abort: `MVM_oops` for a string argument type with unknown flags (nativecall_dyncall.c 1135) | read | bound them in the first pass to what `MVM_nativecall_get_calling_convention` and `MVM_nativecall_get_arg_type` produce |
+| m3 | P6's "the body's names and arrays are freed" for a read body should name `ffi_arg_types`: the reader allocates it on libffi builds (NativeCall.c 130-135) and a build allocates another (nativecall.c 624) | read | name it in P6 and in its "Where" |
+| m4 | P7 rule 3 leaves the tail of the room as it was when a shorter array is bound (`min(room, elems * elem_size)`): binding `CArray[int32].new(1, 2)` to a member of four after `a[3] = 7` keeps the 7. A choice with an alternative (zero the rest), not stated | read | say it in P7 and in Q1d |
+| m5 | "Decided by me" items that real code can notice: CPPStruct's get of an inlined member stops answering the type object when the room's first 8 bytes are 0 (a `.defined` or `with` on it changes); CUnion's two arms (C now sees the pointer where it saw NULL). Neither is in a question; the first is in P7's "with it" only | read | name both in Q1a's "what changes" |
+| m6 | OB99's note says whoever frees a struct's block "must make a view keep its outer alive". A view is itself a struct object (`MVM_nativecall_make_cstruct`), and a `gc_free` that frees `cstruct` would free the outer's interior from the view; that is the likely reason the `free` crashed ("XXX ... causes crashes"). The fix needs an "owns its memory" mark as well | read (CStruct.c 794-802; nativecall.c 282-295) | add to the note |
+| m7 | Found in passing, not in the register: CArray's `copy_to` (CArray.c 128-145) copies a managed array's storage, which for an array of Str holds pointers the array owns, and leaves the clone's `child_objs` NULL: the two arrays free the same strings, and reading an element of the clone dereferences NULL | run: `rr-carray-clone-strings.raku`: on `kb5-zz` "mimalloc: corrupted local-free list (possibly due to a double free)" after 2000 clones; on `kb5-az` "attempting double-free" in `gc_cleanup` CArray.c:156; `RR_CASE=read`: exit 139 on `kb5-zz`, SEGV at address 0 in `at_pos` CArray.c:304 on `kb5-az` | a register entry; not Task 4's unless the owner says so |
+| m8 | 2.11's "No test binds a struct-kind value to an inlined member and then reads it from C" is true, but `25-embedded.t` binds a CUnion in `TWEAK` and its C function reads the member (it prints a pointer today); P7 changes what it prints to "Have 11" and the test still passes only because it asks `lives-ok`. The proposal says this; it is the one test whose C side changes | run (above) | none; a note that the test could assert the printed value after the fix |
+
+### Per point of the brief
+
+1. **The sixteen findings: all taken.** C1 and C2: P7 is copy semantics for all twelve combinations, the value
+   never re-pointed, the refused bind stores nothing (OB93), CUnion's arms (OB96); taken, with C1 and I2
+   above as what the new rule still lacks. I1: 2.1, P1, Q5, and the P6opaque precedent run. I2: P9, widened to
+   four sites by run. I3: P8, Q3, OB92 found on the way (checked: the JIT reads `lit_i16` signed, emit.dasc
+   918; the interpreter unsigned). I4: P6's three states and Q4, with the read body found by run. I5: the
+   census rewritten; it counts what the first review listed (I4 above is what P7 now needs). I6 (a) to (e):
+   taken; I3 above is the part outside the row. m1 to m8: taken as section 0 says (checked each: P5 narrowed,
+   no struct-kind marks and marks after the checks, the free on the failed CAS, P2's comparison, both cast
+   arms, OB90 and OB91 reproduced, `inline-bind-wider.raku` and its WRITE of size 40 at CStruct.c:640 kept).
+2. **P7: holds for the bytes and for Rakudo; does not hold for lifetime (C1, I2) and bounds (I1).**
+   - *What Rakudo binds.* A `$`-sigil `HAS` member is bound by nothing at construction: `.new(inner => ...)`
+     dies ("Cannot assign to an immutable value", op 0 assigns into the view); a default `= I.new(a => 5)` or
+     `.= new(a => 5)` is silently not applied (op 400 asks `p6attrinited` of the view, which is concrete),
+     today and under P7 alike; `is built(:bind)` binds the user's argument (op 1300) and is copied under P7;
+     a `TWEAK`/`BUILD` bind is the user's. An `@`-sigil `HAS` member gets a container initializer
+     (`simple-declaration.rakumod` 611-660, op 900 in `Mu.rakumod` 363-364) for a shape or `is CArray`, a
+     fresh empty `CArray[T]`. Run (`rr-has-defaults.raku`, one case per process). A struct class inheriting
+     another struct class constructs as its parent (size 24, the member bound in the parent's `TWEAK`).
+   - *The refusals.* Rakudo's construction never binds a type object or another type: op 900's value is of
+     the declared type itself, and `CArray[int32]` is one type object in a file, across files and across a
+     precompiled module (`rr-carray-type-identity.raku`; the census build agrees, `rr-census-bind-type.raku`).
+     Roles cannot be mixed into a struct value (no `copy_to`, no `change_type`); `Nil` is another REPR and is
+     refused today. So rule 4 breaks no construction. Two layouts of one width (`CArray[long]` and
+     `CArray[int64]`) are different types and refused: say so in Q1b.
+   - *The tests.* `06-struct.t`: the `InlinedArrayInStruct.new` bind copies 0 bytes, `$iais.b[0..2]` write the
+     room through the view, C reads them: passes. `12-sizeof.t`: sizes only. `13-union.t`: gets of inlined
+     unions and structs after C wrote them, no bind: passes. `25-embedded.t`: m8. `28-inline-array-shape.t`:
+     sizes, and `a[3]` of four through the view: passes. `23-incomplete-types.t`: the compose refusal,
+     untouched. No test relies on CStruct-in-CStruct aliasing (none binds a struct to an inlined struct
+     member). Roast: as the proposal says. So "Rakudo needs no change" holds.
+   - *The view's lifetime.* A view needs its outer's block: it holds no reference to it. For a struct made by
+     Raku the block is never freed (OB99), so the view cannot dangle; for a struct over C memory
+     (`nativecast`, a return value, a struct element of a CArray, which holds pointers to structs, not structs)
+     the view dangles exactly when the outer does, as today. Marking: the outer's `gc_mark` marks the cached
+     view; the view marks its own children, and is the only owner of them, which is C1. `copy_to` of the
+     three structs throws; a CArray view's clone shares the storage, unmanaged. A struct object cannot be
+     serialized (no `serialize`); a type's row holds no view. `MVM_nativecall_refresh`: C1.
+   - *Arrays.* I1: the declared dimension is not stored; the room overcounts by padding; storing it is a
+     format change nothing forbids; a length is the better rule for memory safety.
+   - *CUnion and CPPStruct.* The rule fits both (a CUnion's room is its `struct_size`, every member at 0);
+     the refresh has no CUnion arm at all (nativecall.c 892-1054), so a CUnion argument's children are never
+     refreshed. CUnion's two missing pointer arms are OB96, in P7.
+3. **P4: holds with I3 and m2.** The list against the writer (CStruct.c 841-878): complete for the row;
+   checked that the flattened width and the child slot share bits 4 and up, that a flattened member writes a
+   null member type, a string member an STable, and that `initialize_slots` can name a string member. The
+   bounds a sound file satisfies: as P4's table, with an offset equal to `struct_size` allowed. Objects:
+   `deserialize_object` (serialization.c 3035-3065) points `cur_read_offset` at `objects_data_offset` set from
+   the table row; a REPR reads through `*(reader->cur_read_offset)`, so saving and restoring it gives two
+   passes as for REPR data. A reference read inside the first pass cannot start a nested object read on the
+   same reader: `MVM_serialization_demand_object` only stubs and queues while the reader is working
+   (the `working == 1` test, 3327), and a nested STable read (`deserialize_stable`) saves and restores the
+   positions with their values (2822, 3029). `MVM_serialization_force_stable` in a struct reader:
+   safe for the read position by the same save; for a struct that inlines itself or a cycle of two it is a
+   no-op (it tests `st->WHAT`, which `deserialize_stable` sets before the REPR data, 2867), so the inlined
+   type has no REPR data and P4 refuses the row ("inlines a type that is not composed"): the right answer for
+   a crafted file, and a sound file has no cycle (a struct's compose needs its inlined member composed). A
+   refusal inside the forced row leaves that row's index in the work list (the steal loop decrements after
+   the call) and the outer STable with `WHAT` and no REPR data; P9 then refuses its use. The unwinder records
+   of `76fdc99f5` restore the reader's positions for the entry; P4's throws are `MVM_exception_throw_adhoc`
+   as P6opaque's, which the unwinder's comment says leave the reader with its context: as for P6opaque.
+4. **The options.**
+   - *P1/Q5:* the facts hold (the precedent run, the census: no `would-refuse` in the suites). (a) is right.
+   - *P2/Q6:* the facts hold; the census found no second compose. Fine as "decided by me".
+   - *P3/Q2:* the facts hold; add that the byte is not masked, so a 4-bit unsigned type read through a cast
+     can hold 255. `MVM_nativecall_sizeof` has one caller (the op). (a) as the spec says is supported.
+   - *P6/Q4:* the facts hold: Rakudo builds once per process under one lock (`$setup-lock`, `nqp::unbox_i`
+     is "has a library handle", NativeCall.c 188-190), and over a read body (no entry point, no handle);
+     `nativecast` to a signature makes a new routine each time (`NativeCall.rakumod` 520-527); a body's clone
+     gets its own handle when its source had an entry point (NativeCall.c 20-38), so it is "built". nqp's
+     `01-basic.t` retries a failed first build in `CATCH` (the "data and no handle" state P6 keeps). (a) is
+     the one the facts support. m3.
+   - *P8/Q3:* the limits are as stated: `sp_get_*`/`sp_bind_*` take `int16` (oplist), the spesh hook stores
+     a 32-bit offset in `lit_i16` (CStruct.c 1015, 1053), the interpreter reads it unsigned, the JIT signed.
+     Only CStruct has a spesh hook (CPPStruct and CUnion: NULL). Tell the owner the P6opaque precedent: in
+     Task 3 the owner capped P6opaque at 65,528 bytes; structs differ because a C struct over 64 KiB is
+     ordinary, so the recommendation stands.
+   - *P9:* complete for the four sites and the twins.
+5. **The texts:** m1. The neighbours cited exist and say what is quoted.
+6. **The questions:** below. Raku-visible "decided by me": m5's two; P5 (a variadic `%lu` now prints 255;
+   correct, keep decided); P8's `opaque` refusal (only through a hand-built hash; keep decided); the room's
+   tail (m4, into Q1d).
+7. **The census:** the events cover every figure section 7 names, and the census of `c18b024` gives zero for
+   each in the nqp and Rakudo suites; but zero is not enough for P7 (I4), and the zero list misses two
+   recorded refusals. Roast is not in it (five files name `is native` or a struct REPR).
+
+### The questions of section 5, in the light of this
+
+- **Q1a:** put, with C1 fixed in P7 (or the owner told that rule 5 drops the owners of what views point at),
+  and m5's two changes in its "what changes".
+- **Q1b:** put; add "`CArray[long]` and `CArray[int64]` are different types and refused" (I checked that
+  `CArray[T]` is one type across files and precompiled modules, so Rakudo's own binds are of the exact type).
+- **Q1c:** put as written.
+- **Q1d:** reword: "An array bound to an inlined array: (i) refuse a value of unknown length, copy the counted
+  elements, leave the rest of the room as it was; (ii) the same, zeroing the rest; (iii) copy the room's size
+  from any value. Recommend (i) or (ii)."
+- **Q1e, Q1f:** put as written.
+- **Add Q1g (I1):** "The length of a view of an inlined array: (i) the declared dimension, stored in the REPR
+  data (one number per inlined array; a serialization format change); `.elems` and iteration answer it and an
+  index past it is refused; (ii) the room's length (no format change; padding counted); (iii) none, unchecked,
+  `.elems` dies (today's behaviour for a struct from C). Recommend (i)."
+- **Add Q1h (I2):** "An inlined array of pointers (Str, CArray, CPointer): (i) a bind accepts only an array
+  with no counted element (what Rakudo's construction binds); (ii) the bound value is kept as the owner;
+  (iii) refuse such declarations. Recommend (i)."
+- **Q2, Q3, Q4, Q5, Q7:** put as written (Q3 with the P6opaque precedent named, Q4 with m3).
+- **Q6:** drop as a question and keep it "decided by me": the facts leave one answer.
+- **Add (C1):** not a choice but a fact the owner must have before Q1: "OB101 is a use-after-free today, on
+  every native call that takes a struct with a pointer member bound in Raku; the fix is in the refresh, and
+  P7 needs it."
+
+### Not checked by the reviewer
+
+The libffi file by run (the prefixes are dyncall builds); the JIT's native call path and whether it runs the
+refresh (`graph.c` names no refresh); `MVM_nativecall_refresh` for a CArray of structs; callbacks; the
+census by its own run (read its committed summary, ran one program on its build); any suite but the six
+Rakudo files above, and roast; the ecosystem (how often `HAS` arrays of pointers, `.elems` on `HAS` arrays,
+or writes through a bound struct after the bind occur); I2's use-after-free by run (there is no code of the
+rule); the NativeCall reader's two passes by run; I3 by run (it needs a damaged name map); a second thread in
+any window.
