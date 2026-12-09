@@ -176,6 +176,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB182 | `MVM_coerce_u_s` prints unsigned values as signed (`i64toa_jeaiii` for `u64toa_jeaiii`): 2^64-1 prints "-1" | core/coerce.c:199 | reproduced (`review-fix/out-coerce-us.txt`) | a wrong string from `nqp::coerce_us`, JIT `coerce_us`, OB32's `dispatch_s` translation; Rakudo `uintarray.unique`/`.repeated` (hash keys only, results unchanged) | from nqp; upstream the same | shared C, no Zig twin; one word |
 | OB183 | `elems` on a type object returns 0 once specialised: VMArray's spesh hook rewrites it into `sp_get_i64` without a concreteness check (the interpreter refuses) | 6model/reprs/VMArray.c spesh; Zig twin `vmarray/spesh.zig` 52-63 | reproduced (`review-fix/out-elems-typeobj-hot.txt`: 949 refusals then 199,051 zeros), before and after Task 5 | a silent 0 instead of an exception | from nqp | C and Zig |
 | OB184 | a uint dispatch result into a str register: the interpreter throws "from int NYI" (no STR arm in `MVM_args_set_dispatch_result_uint`), specialised code converts with `coerce_us` (OB182) | core/args.c; spesh dispatch translation | read (not reachable from nqp) | interpreter and specialiser disagree | - | shared C; the int arm splits the same way (OB118) |
+| OB185 | with spesh on, a hot `die` loses its inlined subs from the backtrace: the full chain in 198 to 202 of 20,000 throws (20,000 of 20,000 with spesh off) | spesh inlining / backtrace (not placed) | reproduced (`ob-repro/KB5-spesh/review-followup/`), the same before and after Task 5 | an incomplete backtrace | from Raku | not placed; may be a known limit of inlining (the owner's ruling) |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -357,6 +358,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB182 | open; question to the owner | found by the review of Task 5's fix, 2026-12-09 |
 | OB183 | open; question to the owner | the same |
 | OB184 | open; not in a task | the same |
+| OB185 | open; not in a task | found by the review of the follow-up wave, 2026-12-09 |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
