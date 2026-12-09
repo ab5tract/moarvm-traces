@@ -1,0 +1,10 @@
+--- a/src/gc/orchestrate.c
++++ b/src/gc/orchestrate.c
+@@ -895,4 +895,7 @@
+     MVM_gc_root_gen2_cleanup(tc);
+     MVM_gc_collect_free_gen2_unmarked(tc, tc, 1);
+     MVM_gc_collect_free_stables(tc);
++    /* OB13 amplifier (diagnosis only): hold the process 100 ms after the
++     * frees, so a thread that wakes from a sleep meanwhile runs on. */
++    MVM_platform_nanosleep(100000000);
+ }

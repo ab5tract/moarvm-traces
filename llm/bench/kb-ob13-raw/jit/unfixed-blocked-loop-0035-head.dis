@@ -1,0 +1,60 @@
+   0:	55                   	push   rbp
+   1:	48 89 e5             	mov    rbp,rsp
+   4:	48 81 ec 00 01 00 00 	sub    rsp,0x100
+   b:	4c 89 75 f8          	mov    QWORD PTR [rbp-0x8],r14
+   f:	4c 89 6d f0          	mov    QWORD PTR [rbp-0x10],r13
+  13:	48 89 5d e8          	mov    QWORD PTR [rbp-0x18],rbx
+  17:	49 89 fe             	mov    r14,rdi
+  1a:	49 89 f5             	mov    r13,rsi
+  1d:	4d 8b 9e a8 01 00 00 	mov    r11,QWORD PTR [r14+0x1a8]
+  24:	49 8b 5b 18          	mov    rbx,QWORD PTR [r11+0x18]
+  28:	48 8d 44 24 f8       	lea    rax,[rsp-0x8]
+  2d:	49 89 86 e8 01 00 00 	mov    QWORD PTR [r14+0x1e8],rax
+  34:	ff e2                	jmp    rdx
+  36:	49 8b 4e 10          	mov    rcx,QWORD PTR [r14+0x10]
+  3a:	48 8b 89 18 07 00 00 	mov    rcx,QWORD PTR [rcx+0x718]
+  41:	48 89 4b 50          	mov    QWORD PTR [rbx+0x50],rcx
+  45:	49 8b 4e 10          	mov    rcx,QWORD PTR [r14+0x10]
+  49:	48 8b 89 18 07 00 00 	mov    rcx,QWORD PTR [rcx+0x718]
+  50:	48 89 4b 68          	mov    QWORD PTR [rbx+0x68],rcx
+  54:	49 8b 4e 10          	mov    rcx,QWORD PTR [r14+0x10]
+  58:	48 8b 89 18 07 00 00 	mov    rcx,QWORD PTR [rcx+0x718]
+  5f:	48 89 0b             	mov    QWORD PTR [rbx],rcx
+  62:	48 c7 43 08 01 00 00 	mov    QWORD PTR [rbx+0x8],0x1
+  69:	00 
+  6a:	48 b9 fc a9 f1 d2 4d 	movabs rcx,0x3f50624dd2f1a9fc
+  71:	62 50 3f 
+  74:	48 89 4b 20          	mov    QWORD PTR [rbx+0x20],rcx
+  78:	4d 89 f3             	mov    r11,r14
+  7b:	4c 89 df             	mov    rdi,r11
+  7e:	ff 15 15 04 00 00    	call   QWORD PTR [rip+0x415]        # 0x499
+  84:	4c 8b 5b 20          	mov    r11,QWORD PTR [rbx+0x20]
+  88:	66 49 0f 6e c3       	movq   xmm0,r11
+  8d:	ff 15 0e 04 00 00    	call   QWORD PTR [rip+0x40e]        # 0x4a1
+  93:	4d 89 f3             	mov    r11,r14
+  96:	4c 89 df             	mov    rdi,r11
+  99:	ff 15 0a 04 00 00    	call   QWORD PTR [rip+0x40a]        # 0x4a9
+  9f:	4c 89 f7             	mov    rdi,r14
+  a2:	48 c7 c6 38 00 00 00 	mov    rsi,0x38
+  a9:	ff 15 02 04 00 00    	call   QWORD PTR [rip+0x402]        # 0x4b1
+  af:	49 8b 8e a8 01 00 00 	mov    rcx,QWORD PTR [r14+0x1a8]
+  b6:	48 8b 49 68          	mov    rcx,QWORD PTR [rcx+0x68]
+  ba:	48 8b 49 08          	mov    rcx,QWORD PTR [rcx+0x8]
+  be:	48 89 48 10          	mov    QWORD PTR [rax+0x10],rcx
+  c2:	66 c7 40 0e 38 00    	mov    WORD PTR [rax+0xe],0x38
+  c8:	41 8b 0e             	mov    ecx,DWORD PTR [r14]
+  cb:	89 48 08             	mov    DWORD PTR [rax+0x8],ecx
+  ce:	48 89 43 10          	mov    QWORD PTR [rbx+0x10],rax
+  d2:	48 c7 43 30 00 00 00 	mov    QWORD PTR [rbx+0x30],0x0
+  d9:	00 
+  da:	48 8b 4b 30          	mov    rcx,QWORD PTR [rbx+0x30]
+  de:	48 83 f9 0e          	cmp    rcx,0xe
+  e2:	7f 1d                	jg     0x101
+  e4:	48 83 f9 ff          	cmp    rcx,0xffffffffffffffff
+  e8:	7c 17                	jl     0x101
+  ea:	48 ff c1             	inc    rcx
+  ed:	48 ba 20 04 22 d0 3a 	movabs rdx,0x33ad0220420
+  f4:	03 00 00 
+  f7:	48 8b 14 ca          	mov    rdx,QWORD PTR [rdx+rcx*8]
+  fb:	48 89 53 18          	mov    QWORD PTR [rbx+0x18],rdx
+  ff:	eb 3b                	jmp    0x13c

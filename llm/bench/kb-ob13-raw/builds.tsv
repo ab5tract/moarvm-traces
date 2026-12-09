@@ -1,0 +1,8 @@
+2026-12-09 18:14:36	ob13-zs	exit 0	78s	load 0.22	opts -Dgc-debug=1 -Dnursery-size=524288 -Dstrip=false	This is MoarVM version 2026.11-627-g3b7c7aca3 built with JIT support
+2026-12-09 18:15:48	ob13-cs	exit 0	72s	load 1.12	opts -Dgc-debug=1 -Dnursery-size=524288 -Dstrip=false -Dzig-gc=false	This is MoarVM version 2026.11-627-g3b7c7aca3 built with JIT support
+2026-12-09 18:21:32	ob13-amp	exit 0	78s	load 1.21	opts -Dgc-debug=1 -Dnursery-size=524288 -Dstrip=false -Dzig-gc=false	This is MoarVM version 2026.11-627-g3b7c7aca3 built with JIT support
+2026-12-09 18:21:52	ob13-ampfix	exit 1	20s	load 2.19	opts -Dgc-debug=1 -Dnursery-size=524288 -Dstrip=false -Dzig-gc=false	<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-ob13-raw/scripts/build.sh: line 18: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob13/ob13-ampfix/bin/moar: No such file or directory
+2026-12-09 18:22:13	ob13-fix	exit 1	21s	load 2.42	opts -Dgc-debug=1 -Dnursery-size=524288 -Dstrip=false	<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-ob13-raw/scripts/build.sh: line 18: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob13/ob13-fix/bin/moar: No such file or directory
+2026-12-09 18:25:31	ob13-ampfix	exit 0	68s	load 1.89	opts -Dgc-debug=1 -Dnursery-size=524288 -Dstrip=false -Dzig-gc=false	This is MoarVM version 2026.11-627-g3b7c7aca3 built with JIT support
+2026-12-09 18:26:37	ob13-fix	exit 0	66s	load 3.71	opts -Dgc-debug=1 -Dnursery-size=524288 -Dstrip=false	This is MoarVM version 2026.11-627-g3b7c7aca3 built with JIT support
+2026-12-09 18:28:11	ob13-fixc	exit 0	75s	load 2.18	opts -Dgc-debug=1 -Dnursery-size=524288 -Dstrip=false -Dzig-gc=false	This is MoarVM version 2026.11-627-g3b7c7aca3 built with JIT support

@@ -1,0 +1,79 @@
+--- a/src/core/interp.c
++++ b/src/core/interp.c
+@@ -3540,9 +3540,7 @@
+                 cur_op += 2;
+                 goto NEXT;
+             OP(sleep): {
+-                MVM_gc_mark_thread_blocked(tc);
+-                MVM_platform_sleep(GET_REG(cur_op, 0).n64);
+-                MVM_gc_mark_thread_unblocked(tc);
++                MVM_thread_sleep(tc, GET_REG(cur_op, 0).n64);
+                 cur_op += 2;
+                 goto NEXT;
+             }
+--- a/src/core/threads.c
++++ b/src/core/threads.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++#include "platform/time.h"
+ 
+ /* Temporary structure for passing data to thread start. */
+ typedef struct {
+@@ -253,6 +254,20 @@
+     MVM_platform_thread_yield();
+ }
+ 
++/* Sleeps for the given number of seconds, marked blocked meanwhile, for
++ * the sleep op of the interpreter and of the JIT. The unblock is done here,
++ * in C, before returning to the caller: global destruction counts a thread
++ * that is blocked with the suspend request set as settled and frees the
++ * code of frames meanwhile, JIT code included, and a thread unblocking with
++ * that request parks inside MVM_gc_mark_thread_unblocked. JIT code that
++ * marked itself blocked around the call instead would return into code that
++ * may be unmapped by then (OB13). */
++void MVM_thread_sleep(MVMThreadContext *tc, MVMnum64 seconds) {
++    MVM_gc_mark_thread_blocked(tc);
++    MVM_platform_sleep(seconds);
++    MVM_gc_mark_thread_unblocked(tc);
++}
++
+ /* Gets the object representing the current thread. */
+ MVMObject * MVM_thread_current(MVMThreadContext *tc) {
+     return (MVMObject *)tc->thread_obj;
+--- a/src/core/threads.h
++++ b/src/core/threads.h
+@@ -5,6 +5,7 @@
+ MVMint64 MVM_thread_native_id(MVMThreadContext *tc, MVMObject *thread);
+ MVMint64 MVM_thread_current_os_thread_id(MVMThreadContext *tc);
+ void MVM_thread_yield(MVMThreadContext *tc);
++void MVM_thread_sleep(MVMThreadContext *tc, MVMnum64 seconds);
+ MVMObject * MVM_thread_current(MVMThreadContext *tc);
+ MVMint64 MVM_thread_lock_count(MVMThreadContext *tc, MVMObject *thread);
+ MVMint32 MVM_thread_cleanup_threads_list(MVMThreadContext *tc, MVMThread **head);
+--- a/src/jit/graph.c
++++ b/src/jit/graph.c
+@@ -381,7 +381,7 @@
+     case MVM_OP_freemem: return MVM_platform_free_memory;
+     case MVM_OP_totalmem: return MVM_platform_total_memory;
+     case MVM_OP_getsignals: return MVM_io_get_signals;
+-    case MVM_OP_sleep: return MVM_platform_sleep;
++    case MVM_OP_sleep: return MVM_thread_sleep;
+     case MVM_OP_getlexref_i32: case MVM_OP_getlexref_i16: case MVM_OP_getlexref_i8: case MVM_OP_getlexref_i: return MVM_nativeref_lex_i;
+     case MVM_OP_getlexref_u32: case MVM_OP_getlexref_u16: case MVM_OP_getlexref_u8: case MVM_OP_getlexref_u: return MVM_nativeref_lex_u;
+     case MVM_OP_getlexref_n32: case MVM_OP_getlexref_n: return MVM_nativeref_lex_n;
+@@ -3569,11 +3569,10 @@
+     }
+     case MVM_OP_sleep: {
+         MVMint16 time = ins->operands[0].reg.orig;
+-        MVMJitCallArg block_args[] = { { MVM_JIT_INTERP_VAR, { MVM_JIT_INTERP_TC } } };
+-        MVMJitCallArg sleep_args[] = { { MVM_JIT_REG_VAL_F, { time } } };
+-        jg_append_call_c(tc, jg, MVM_gc_mark_thread_blocked, 1, block_args, MVM_JIT_RV_VOID, -1);
+-        jg_append_call_c(tc, jg, op_to_func(tc, op), 1, sleep_args, MVM_JIT_RV_VOID, -1);
+-        jg_append_call_c(tc, jg, MVM_gc_mark_thread_unblocked, 1, block_args, MVM_JIT_RV_VOID, -1);
++        MVMJitCallArg args[] = { { MVM_JIT_INTERP_VAR, { MVM_JIT_INTERP_TC } },
++                                 { MVM_JIT_REG_VAL_F, { time } } };
++        /* One call: MVM_thread_sleep unblocks before it returns here. */
++        jg_append_call_c(tc, jg, op_to_func(tc, op), 2, args, MVM_JIT_RV_VOID, -1);
+         break;
+     }
+     case MVM_OP_currentthread: {

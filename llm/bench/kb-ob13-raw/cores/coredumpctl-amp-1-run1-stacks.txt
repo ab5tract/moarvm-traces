@@ -1,0 +1,19 @@
+                Stack trace of thread 3697242:
+                #0  0x00007f12de2421ed n/a (n/a + 0x0)
+                #1  0x00007f12dec39640 MVM_jit_code_enter (libmoar.so + 0x839640)
+                #2  0x00007f12dec4ed6c start_thread (libmoar.so + 0x84ed6c)
+                #3  0x00007f12de098042 n/a (libc.so.6 + 0x98042)
+                #4  0x00007f12de12072c n/a (libc.so.6 + 0x12072c)
+                
+                Stack trace of thread 3697240:
+                #0  0x00007f12de0a08f2 n/a (libc.so.6 + 0xa08f2)
+                #1  0x00007f12de0e4aad clock_nanosleep (libc.so.6 + 0xe4aad)
+                #2  0x00007f12de0f0ee7 __nanosleep (libc.so.6 + 0xf0ee7)
+                #3  0x00007f12dec16ecb platform.time.sleepLoop (libmoar.so + 0x816ecb)
+                #4  0x00007f12dec16e9c platform.time.MVM_platform_nanosleep (libmoar.so + 0x816e9c)
+                #5  0x00007f12dedbfcd1 MVM_vm_destroy_instance (libmoar.so + 0x9bfcd1)
+                #6  0x0000000001002ce2 main (moar + 0x2ce2)
+                #7  0x00007f12de027781 n/a (libc.so.6 + 0x27781)
+                #8  0x00007f12de0278b9 __libc_start_main (libc.so.6 + 0x278b9)
+                #9  0x00000000010028a5 _start (moar + 0x28a5)
+                ELF object binary architecture: AMD x86-64

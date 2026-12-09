@@ -1,0 +1,3 @@
+JIT dumps (MVM_JIT_DUMP_BYTECODE=1), scanned for 8-byte call slots at any offset whose low 21 bits match a libmoar symbol (nm of the build):
+fixed (ob13-ampfix, blocked-amp.nqp):     moar-jit-0038.bin 1952 bytes {'MVM_thread_sleep': 1}  (no slot of MVM_gc_mark_thread_blocked, MVM_platform_sleep)
+unfixed (ob13-zs, blocked-stress.nqp):    moar-jit-0035.bin 1323 bytes {'MVM_gc_mark_thread_blocked': 1, 'MVM_platform_sleep': 1, 'MVM_gc_mark_thread_unblocked': 1}

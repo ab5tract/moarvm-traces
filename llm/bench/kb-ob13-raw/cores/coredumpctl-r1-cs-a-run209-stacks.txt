@@ -1,0 +1,18 @@
+                Stack trace of thread 3626876:
+                #0  0x00007f25e2b58093 n/a (n/a + 0x0)
+                #1  0x00007f25e4e39640 MVM_jit_code_enter (libmoar.so + 0x839640)
+                #2  0x00007f25e4e4ed6c start_thread (libmoar.so + 0x84ed6c)
+                #3  0x00007f25e4298042 n/a (libc.so.6 + 0x98042)
+                #4  0x00007f25e432072c n/a (libc.so.6 + 0x12072c)
+                
+                Stack trace of thread 3626866:
+                #0  0x00007f25e4f082d7 cleanup_entry (libmoar.so + 0x9082d7)
+                #1  0x00007f25e4eb9725 MVM_disp_inline_cache_destroy (libmoar.so + 0x8b9725)
+                #2  0x00007f25e4e7b88f MVM_gc_collect_free_gen2_unmarked (libmoar.so + 0x87b88f)
+                #3  0x00007f25e4e74d1b MVM_gc_global_destruction (libmoar.so + 0x874d1b)
+                #4  0x00007f25e4fbfcd1 MVM_vm_destroy_instance (libmoar.so + 0x9bfcd1)
+                #5  0x0000000001002ce2 main (moar + 0x2ce2)
+                #6  0x00007f25e4227781 n/a (libc.so.6 + 0x27781)
+                #7  0x00007f25e42278b9 __libc_start_main (libc.so.6 + 0x278b9)
+                #8  0x00000000010028a5 _start (moar + 0x28a5)
+                ELF object binary architecture: AMD x86-64
