@@ -166,6 +166,8 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB143 | after E2 any throw in a lazy demand frees the reader, and `sc_working` (sc.c 199-202) loads `sr` and then `sr->working` without the lock from the fast paths of `MVM_sc_get_*` on any thread and from the specialiser thread: another thread can read the freed reader | 6model/sc.c 199-202; spesh/facts.c 124-132; spesh/inline.c 438 | read (a race, not reproduced) | a read of freed memory | threads using a context after a failed lazy demand | shared C; widened by E2 |
 | OB150 | after P6's fix a build over a body read from a precompiled module still leaks one read body's `sym_name`, `arg_types` and `arg_info` | core/nativecall.c, 6model/reprs/NativeCall.c (cause not found) | reproduced under LeakSanitizer (`precomp-native`: 3,594 bytes in 65 allocations, 3,608 in 68 before) | a leak per load | from Raku: a precompiled module with a native sub | shared C |
 | OB151 | Q1g (i-b)'s tail: a file's last STable row is followed by 1 to 7 zero bytes of padding; a zero first byte is the 9-byte form of `MVM_serialization_read_int`, so a file written before the fix whose last STable row is a CStruct or CPPStruct with an inlined array fails to load ("Read past end of serialization data buffer") when the STables data is not a multiple of 8 bytes (corrected by the review of the fix, 2026-12-09: not "dimensions of 0") | 6model/reprs/CStruct.c, CPPStruct.c readers (the tail) | reproduced (`review-fix/ob151-sc.sh`: written by `kbe-zz`, read by `kbn-zz`, 6 of 8 pads refused); in every compiled unit tried the last row was Uninstantiable or P6opaque | an old file refused at load | a precompiled file written before the fix with such a last row | shared C; fix: count a dimension only if its encoded integer ends before the row's end |
+| OB152 | a write through the view of an inlined member of a CUnion, or rule 7's take-over inside a union, leaves the other members' cached children stale (they still own what they wrap) | 6model/reprs/CUnion.c | read (review of Task 4's fix, m4) | a stale answer, not unsafe | from Raku | shared C |
+| OB153 | `free_unbuilt_body` can free a read body's names while another thread is in `restore_library` → `setup` on the same body | core/nativecall.c | read (review of Task 4's fix, m5) | use after free | nqp code that builds and calls a native sub without a lock (Rakudo's `$setup-lock` prevents it) | shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -334,9 +336,11 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB140 | open; not in a task | found by the E wave, 2026-12-09; `kb-ewave.md` |
 | OB141 | open; not in a task | the same |
 | OB142 | open; not in a task | found by the review of the E wave, 2026-12-09; `ob-repro/KB2-repossession/review-ewave/` |
-| OB143 | open; a follow-up of the E wave (free the reader with `MVM_free_at_safepoint`), after Task 4 | the same (m1, m2); read only |
+| OB143 | fixed on `zig-known-bugs` (`7a6a9b1a3`: the reader struct freed at the next safepoint, open entries of the thread that hold it cleared; `kb-ewave.md` 13), review and evidence pending | found by the review of the E wave, 2026-12-09; read only |
 | OB150 | open; found by Task 4's fix (P6 not fully met) | `kb-nativecall.md`, 2026-12-09 |
 | OB151 | open; fixed in Task 4's fix wave (the review's I1), no question needed | the same; `kb-reviews.md` "Task 4, the fix" |
+| OB152 | open; not in a task | found by the review of Task 4's fix, 2026-12-09; read only |
+| OB153 | open; not in a task | the same |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
