@@ -364,3 +364,134 @@ m1 (another thread's `sc_working` can read a freed reader, now after any throw: 
 `MVM_free_at_safepoint`, which also closes m2), m3 (a failure in one context inside a demand of another
 removes the other's reader too: a consequence of the ruling, noted here), m5 (naming a context without a
 description by its handle: put to the owner), m6 (OB142).
+
+## 13. OB143: the removed reader freed at the next safe point (2026-12-09)
+
+The follow-up of the review's m1 and m2 (`kb-reviews.md`, "The E wave, reviewed 2026-12-09"; register OB143).
+
+**Commit** `7a6a9b1a3` "A removed serialization reader is freed at the next safe point (OB143)":
+`src/6model/serialization.c`, `src/6model/serialization.h` (a comment of the entry record),
+`src/zig/6model/test/serialization_unwind_test.zig`. `free_reader` takes the thread context and
+
+- gives the reader's own block to `MVM_free_at_safepoint`; the blocks the reader owns (`data` when
+  `data_needs_free`, `contexts`, `root.dependent_scs`, both work lists' index arrays) are freed at once,
+  as before;
+- sets `reader` to NULL in every entry of this thread's list (`tc->serialization_reader_entries`, the
+  entries further out: the unwinder has already taken the current one off) that has this reader.
+
+**Is the fix right** [read]:
+
+- **What `MVM_free_at_safepoint` guarantees** (`src/core/alloc.h` 79-87, 109-120): the block is pushed on
+  the instance's list by a CAS (with one `MVM_malloc` for the list entry: no collectable allocation, no
+  safe point, no lock); `MVM_alloc_safepoint` frees the list, called only by the coordinator of a
+  collection after the in-trays are settled (`src/gc/orchestrate.c` 192, `src/zig/gc/orchestrate.zig`
+  373; every collection, nursery or full) and at instance destruction (`src/moar.c` 861). In a collection
+  every thread is either stopped at a safe point inside the collection or marked blocked (outside VM
+  code). It does not need the freeing thread to reach a safe point; it needs a collection, i.e. the
+  next one any thread starts. Until then the block stays allocated (one reader per failed
+  entry: the exception path only).
+- **`sc_working`** (`sc.c` 199-202) loads `sc->body->sr`, then `sr->working`, with no safe point between
+  (no allocation, no call). A thread that loaded the reader before the removal reads the count from a
+  block that cannot have been freed: a collection cannot finish its free list while that thread is
+  between the two loads, as it has not joined it. The read is of a removed reader (a stale count),
+  which the callers treat as "working" or not: either answer then goes through the lookup's slow path or
+  returns the slot's value, as before E2 for a context whose reader was freed.
+- **From the unwinder inside `MVM_exception_throw_adhoc_free_va`** (`exceptions.c`, before the
+  `longjmp`) and **from `fail_deserialize`** (before the throw): `MVM_free_at_safepoint` only mallocs and
+  CASes; both are safe there. The spesh and event-loop threads do not reach either (an exception there
+  is an oops, `exceptions.c` 946-957).
+- **Which blocks need it.** The unlocked readers of a reader's fields, outside the entries into the
+  reader [read: `grep -rn '\bsr\b\|->sr\b' src`]: `sc_working` (the struct's `working` only, any thread
+  and the specialiser's); SCRef's `gc_mark`, `describe_refs` (heap snapshot) and `gc_free`
+  (`SCRef.c` 89-108, 134-141, 212-225): inside a collection, and they reach a reader only through
+  `sc->body->sr`, which is cleared before `free_reader` runs. The reader's arrays are read only by an
+  entry into the reader (under the context's mutex for a demand, by the loading thread for a load); a
+  demand on another thread during a load stays unsupported (the unwinder's comment), and the arrays are
+  freed at once as before. So the struct only.
+- **m2 (ABA).** The deferred free alone closes the unwinder's own case (an inner entry removes the
+  reader, the outer compares in the same loop, no safe point between). It does not close the case where
+  `fail_deserialize` freed the reader: between it and the unwinder `MVM_exception_throw_adhoc_free_va`
+  allocates the exception and its message and runs `run_handler`, a safe point can come, the
+  collection frees the block, and another thread's `MVM_serialization_deserialize` of the same context
+  (OB76's misuse) could get it as its reader. Clearing the reader in the open entries that share it (the
+  reviewer's second suggestion) closes that one too, whatever a collection does; both are in the commit.
+  `entry->reader` is read only by the unwinder's comparison (`enter_reader` writes it).
+
+**Test** [ran]. `serialization_unwind_test.zig`:
+
+- "entries one inside the other ..." (changed): the queue of the boot is freed first
+  (`MVM_alloc_safepoint`); after the unwinder the outer entry of A has no reader, each reader is in the
+  instance's safe-point list once (`queuedForSafepoint`), and after `MVM_alloc_safepoint` the VM
+  allocator's live bytes are what they were before the readers were made.
+- "a removed reader is freed at the next collection, the blocks it owns at once" (new): a load and a
+  demand of one reader (no mutex), the unwinder; then the outer entry has no reader, the reader is queued
+  once, its work list is not, its `working` (set to 2) still reads 2, the live bytes are above what they
+  were before the reader; after `MVM_gc_enter_from_allocator` the reader is no longer queued. Its bytes
+  are not compared after the collection: on `-Dzig-reprs=false` the first version of the test found the
+  collection's own blocks 10,624 bytes more (`ob143/unit-first/test-none.log`), so the byte comparison
+  stays across `MVM_alloc_safepoint` alone, in the first test.
+
+Failing first [ran]: the final test with the C of `3faa38759` (the commit before), default selection:
+`repr-test` 160 pass, 2 fail, both tests above (`kb-ewave-raw/ob143/unit-dev/unit-ob143-without.log`;
+`-first` is the same with the test's first version). What it shows is the deferral (queued once, outer
+entry cleared), not the race itself: a read of a freed block shows only under AddressSanitizer, and the
+race needs a second thread between two loads; the test reads `working` after the removal, which in the
+old C is a read of freed memory (not reached there: the queue check fails first).
+
+**Unit tests** [ran] (`pb-evidence-raw/task7/unit.sh`, `kb-ewave-raw/ob143/unit/`, at `7a6a9b1a3`):
+
+| selection | exit | tests | `repr-test` | `shim-test` |
+|---|---|---|---|---|
+| default | 0 | 340 of 352 passed, 12 skipped | 162 of 162 | 13 of 13 |
+| `-Dzig-reprs=VMArray` | 0 | 340 of 352 passed, 12 skipped | 162 of 162 | 13 of 13 |
+| `-Dzig-reprs=false` | 0 | 340 of 352 passed, 12 skipped | 162 of 162 | 13 of 13 |
+
+`zig fmt --check src/zig build.zig build/zig tools/zig`: exit 0. One test more than section 6 (the new
+one). `ob143/unit-first/` is the run of the test's first version (`-Dzig-reprs=false` failed on the
+byte comparison after the collection, above).
+
+**Rows** [ran]. Prefixes `kbh-zz` (default) and `kbh-a4` (`-Dzig-reprs=false -Dasan=true`), built by
+`pb-base-raw/build.sh` at `7a6a9b1a3` (`.superpowers/pb/builds/builds.tsv`, 09:50 and 09:52; a first
+pair at the commit before the test's amendment, same C, was replaced). `kb-ewave-raw/ob143/rows.sh`:
+KB2 `run-part2.sh` on `kbh-zz`, and on `kbh-a4` with the runner and ASan options of
+`kb-ewave-raw/rows.sh` (plain and leak pass), each compared with `kb-ewave-raw/rows/` by
+`compare-rows.py` (`ob143/rows/compare-*.txt`):
+
+| rows | pairs compared | the same | changed |
+|---|---|---|---|
+| KB2 `run-part2.sh`, `kbh-zz` against `kbe-zz` | 26 | 26 | 0 |
+| KB2 `run-part2.sh`, `kbh-a4` against `kbe-a4`, plain and leak | 52 | 52 | 0 |
+
+No sanitizer report in any output (`grep -rl 'LeakSanitizer\|AddressSanitizer'`: none): the reader
+queued at the exception is freed by a later collection or by the instance's destruction, or reachable
+from the instance's list at exit.
+
+**Register note for OB143** (not entered): fixed by `7a6a9b1a3`: `free_reader` gives the reader's
+block to `MVM_free_at_safepoint` (freed by the next collection's coordinator; `sc_working` cannot span
+one) and clears the reader in the open entries of the thread that share it (m2, including the
+`fail_deserialize` path that the deferral alone leaves open). Unit tests only (the race is not
+reproduced); the part-2 rows unchanged on `kbh-zz` and `kbh-a4`.
+
+**Unsure**
+
+- The race itself is not reproduced, before or after; the fix rests on the reading above (no safe point
+  between the two loads of `sc_working`; the arrays have no unlocked reader). A stress program with a
+  second thread looking up a context whose demands throw, under AddressSanitizer, could show the before;
+  not written.
+- A stale `working` read from a removed reader (between its removal and the next collection) answers
+  "working" or "not" from a reader that no longer exists. Both answers lead to the slot's value or to the
+  demand, which takes the mutex and finds no reader (E1). I found no caller for which the stale answer
+  is worse than the answer for a removed reader; the specialiser's (`facts.c`, `inline.c`) only decide
+  whether to use a filled slot.
+- `MVM_alloc_safepoint` runs on the coordinator after the in-trays are settled; I relied on every
+  collection reaching it (C and Zig orchestrate both do, read), not on a run that shows the block freed
+  by a collection on more than one thread.
+- The deferred blocks are held until the next collection: memory, not correctness; on the exception path
+  only.
+- The commit was amended once (the test's byte comparison after a collection, above) before the
+  prefixes were rebuilt and the final unit and rows runs; nothing ran on the amended commit's
+  predecessor `0ed251c27` but the first unit run (`ob143/unit-first/`).
+
+Files: `src/6model/serialization.c`, `src/6model/serialization.h`,
+`src/zig/6model/test/serialization_unwind_test.zig`; traces `kb-ewave.md` (this section),
+`kb-ewave-raw/ob143/` (`rows.sh`, `rows/`, `unit/`, `unit-first/`, `unit-dev/`).
