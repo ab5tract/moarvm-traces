@@ -1,0 +1,42 @@
+mode unbox-slot-equal: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 3
+mode unbox-slot-past: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 4
+--- throw: a new STable, damage none: KB3_AFTER=nothing use-unbox.nqp
+loaded without an exception
+end
+exit: 0
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 582 of the serialized data, 1 -> 127
+--- throw: a new STable, damage auto-viv-ref: KB3_AFTER=nothing use-unbox.nqp
+caught: Serialization Error: Unimplemented case of read_ref
+end
+exit: 0
+mode name-count: the number of attributes of the name map's first class at byte 610 of the serialized data, 0 -> 126
+--- throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp
+caught: Serialization error: P6opaque's number of attributes of a class out of range (126).
+end
+exit: 0
+mode count-negative: the number of attributes at byte 575 of the serialized data, 3 -> -1
+--- throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp
+caught: Serialization error: P6opaque's number of attributes out of range (-1).
+end
+exit: 0
+--- throw: a repossessed STable, damage none: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+before: 41 + 1 = 42
+loaded without an exception
+41 + 41 = 82
+end
+exit: 0
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 514 of the serialized data, 1 -> 127
+--- throw: a repossessed STable, damage auto-viv-ref: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+before: 41 + 1 = 42
+caught: Serialization Error: Unimplemented case of read_ref
+end
+exit: 0
+mode name-count: the number of attributes of the name map's first class at byte 542 of the serialized data, 0 -> 126
+--- throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+before: 41 + 1 = 42
+caught: Serialization error: P6opaque's number of attributes of a class out of range (126).
+end
+exit: 0
+mode box-slot-past: the integer box slot at byte 593 of the serialized data, 0 -> 6
+mode name-slot-past: the slot of the last name of the name map's first class that has names at byte 622 of the serialized data, 2 -> 6
+mode delegate-past: the positional delegate slot at byte 708 of the serialized data, 1 -> 7

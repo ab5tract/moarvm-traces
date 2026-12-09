@@ -1,0 +1,15 @@
+prefix	setting	case	exit	output
+kbe-a4	spesh	throw: a new STable, damage none: KB3_AFTER=nothing use-unbox.nqp	0	loaded without an exception | end
+kbe-a4	spesh	throw: a new STable, damage auto-viv-ref: KB3_AFTER=nothing use-unbox.nqp	0	caught: Serialization Error: Unimplemented case of read_ref | end
+kbe-a4	spesh	throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp	0	caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+kbe-a4	spesh	throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp	0	caught: Serialization error: P6opaque's number of attributes out of range (-1). | end
+kbe-a4	spesh	throw: a repossessed STable, damage none: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp	0	before: 41 + 1 = 42 | loaded without an exception | 41 + 41 = 82 | end
+kbe-a4	spesh	throw: a repossessed STable, damage auto-viv-ref: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp	0	before: 41 + 1 = 42 | caught: Serialization Error: Unimplemented case of read_ref | end
+kbe-a4	spesh	throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp	0	before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+kbe-a4	nospesh	throw: a new STable, damage none: KB3_AFTER=nothing use-unbox.nqp	0	loaded without an exception | end
+kbe-a4	nospesh	throw: a new STable, damage auto-viv-ref: KB3_AFTER=nothing use-unbox.nqp	0	caught: Serialization Error: Unimplemented case of read_ref | end
+kbe-a4	nospesh	throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp	0	caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+kbe-a4	nospesh	throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp	0	caught: Serialization error: P6opaque's number of attributes out of range (-1). | end
+kbe-a4	nospesh	throw: a repossessed STable, damage none: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp	0	before: 41 + 1 = 42 | loaded without an exception | 41 + 41 = 82 | end
+kbe-a4	nospesh	throw: a repossessed STable, damage auto-viv-ref: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp	0	before: 41 + 1 = 42 | caught: Serialization Error: Unimplemented case of read_ref | end
+kbe-a4	nospesh	throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp	0	before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end

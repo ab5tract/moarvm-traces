@@ -277,10 +277,10 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB75 | open; not in a task | the same; read only |
 | OB76 | open; not in a task | the same; read only |
 | OB77 | open; not in a task | the same; read only |
-| OB78 | open; waits for the owner's answer (Q2) | the same; read only |
+| OB78 | open, narrowed (the review of the E wave, `kb-reviews.md` 2026-12-09): since E2 (`3a656277e`) no reader reads on after a throw, so "never read again" is now the rule for every throw, as the owner ruled; but the half-read object stays in its slot (`stub_object` stores it before the work loop reads its body) and later lookups return it without an exception, as after `fail_deserialize`. Not moot | the same; read only |
 | OB79 | open; not in a task | found by "the other known bugs", Task 3's fix, 2026-12-08; read only |
 | OB80 | open; not in a task | the same; read only |
-| OB81 | open; waits for the owner's answer to Q2 of the second part of Task 2 | found by the wave after Task 3, 2026-12-09; read only |
+| OB81 | open; not moot after E2 (`3a656277e`; the review of the E wave, `kb-reviews.md` 2026-12-09, agreeing with `kb-ewave.md` 9): the removal of the reader leaves the stubbed, sized STable without REPR data in its slot, as `fail_deserialize` did, and a later unit can still repossess it; the remaining fix is the refusal in the exchange. Not in a task | found by the wave after Task 3, 2026-12-09; read only |
 | OB82 | fixed on `zig-known-bugs`, review and evidence pending (`kb-ewave.md`: `ab8bcec29`: `compose` refuses an alignment of 0, E4, the owner 2026-12-09) | the same; read only |
 | OB83 | open; fix proposed (P3 of `kb-nativecall-proposal.md`) | found by "the other known bugs", Task 4 Step 0, 2026-12-09; `ob-repro/KB4-nativecall/` |
 | OB84 | open; fix proposed (P7) | the same |

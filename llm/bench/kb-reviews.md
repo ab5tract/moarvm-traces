@@ -961,3 +961,154 @@ Clang before version 8 (m3) not available. No real C library with a NULL `malloc
 wrappers that tests a result for NULL (I read the ones named above, not all 501 computed-size lines). The Zig
 `gc/allocation.zig` 96-98 claim. What heap snapshot tools (moarperf, Rakudo's heap analyzer) do with the new
 type and references. The cost of W2/W2' in instructions.
+
+## The E wave, reviewed 2026-12-09
+
+Commits `542683e4d` (E1, OB72), `3a656277e` (E2), `1002953da` (E3), `ab8bcec29` (E4, OB82), read with
+`git show` (the working tree's `src/` is another agent's). Rulings: `kb-repossession-part2.md` 9 Q1/Q2,
+`kb-p6opaque.md` 6 Q1 and 10.8 Q3. Record: `kb-ewave.md`. Probes and outputs:
+`ob-repro/KB2-repossession/review-ewave/`.
+
+**Verdict: accept.** The code does what the four rulings say, with the texts word for word; no double free,
+no mutex left held, no reader left after a throw that leaves it. One record claim is wrong (I1, OB78 is not
+moot); the register rows of OB78 and OB81 are updated by this review. The Minor findings are follow-ups, none
+blocks the merge.
+
+### Findings
+
+**Critical:** none.
+
+**Important**
+
+- **I1. `kb-ewave.md` 9 calls N9 (OB78) moot; it is not.** Where: `kb-ewave.md` 9, fourth bullet; the
+  register's OB78 row said "moot if every throw removes the reader". What: `stub_object` stores the stub in
+  the context's slot (`MVM_sc_set_object`, `serialization.c` 2306 at `ab8bcec29`) before the work loop reads
+  its body; a throw in the REPR's `deserialize` of that body leaves the half-read object in the slot. After
+  E2 the reader is gone, `sc_working` is false, and `MVM_sc_get_object` returns `roots[idx]` without a demand:
+  the half-read object is in use, with no exception. What E2 makes moot is only "read on later": no reader
+  reads on. How I know: read (the lines above); the STable side shows the opposite case only — my probe
+  `half-read/` (the `demand` row's damaged unit, `box` called twice) gives on `kb5-c4` exit 139 at the
+  second call and on `kbe-c4`/`kbe-zz` E1's "No object at index 3 ..." at the second call (the type object's
+  slot was never filled: the STable demand threw inside `stub_object`), so E2 turned that crash into an
+  exception; an object whose body throws was not built (no damage mode for an object body). What I would do:
+  correct the record's bullet; the register row says it now (edited by this review).
+
+**Minor**
+
+- **m1. Other threads read a removed reader without the lock; E2 widens the window from `fail_deserialize` to
+  every throw.** Where: `sc.c:sc_working` (199-202), called by the fast paths of `MVM_sc_get_object`,
+  `_get_stable`, `_get_code` on any thread, and by the specialiser's thread through
+  `MVM_sc_is_object_immediately_available` and `MVM_sc_try_get_object` (`spesh/facts.c` 124-132,
+  `spesh/inline.c` 438). It loads `sc->body->sr` and then `sr->working` with no lock: a demand on another
+  thread that throws frees the reader between the two loads (a use after free, a read of one word). Before
+  E2 only the reader's own refusal freed it; since E2 any throw inside a lazy demand does. That is the
+  ordinary multi-threaded case (lazy demands after a load, the specialiser always running), not the
+  "demand during a load" the record calls unsupported. Reach: a throw inside a lazy demand (a damaged or
+  mismatched precompiled file) while another thread or the specialiser looks at the same context; tiny
+  window. How I know: read, not reproduced. What I would do: free the reader's struct with
+  `MVM_free_at_safepoint` in `free_reader` (the blocks it owns can stay immediate: `sc_working` touches only
+  the struct); that also closes m2.
+- **m2. ABA in the unwinder for two entries of one reader.** Where: `MVM_serialization_unwind_reader_entries`,
+  `sc_body->sr == entry->reader` for the outer entry after the inner one freed the reader. The record's
+  argument ("the unwinder allocates nothing") holds for this thread; another thread's
+  `MVM_serialization_deserialize` on the same context (it takes no mutex) could get the freed block as its new
+  reader and store it, and the outer entry would then free that live reader. Reach: two loads of one context
+  at once (OB76's misuse; not from Raku). How I know: read. What I would do: m1's deferred free, or clear
+  `reader` in the outer entries that share it when one entry frees it.
+- **m3. A failure in one context now kills the reader of another.** Where: the unwinder removes every entry's
+  reader. E1's exception (or a version-skew text) from a lookup of a dead context Y inside a lazy demand of a
+  healthy context X removes X's reader too, on whatever thread made the demand; X's unread slots then throw
+  for good. That is what "every exception that leaves the reader removes it" says, so it is the ruling, but
+  neither the ruling's text nor `kb-ewave.md` names the cascade. How I know: read. What I would do: one
+  sentence in the record (and in the evidence job's expectations for Rakudo: a damaged dependency now makes
+  its dependents' later lookups throw rather than read on).
+- **m4. OB81 is not moot (agreeing with the implementer's note).** `stub_stable` stores the sized STable in its
+  slot (2232) before its REPR data is read; after a throw the reader is removed and the slot keeps the STable
+  without REPR data; a later unit's repossession gets it through `MVM_sc_get_stable` (slot filled, no demand)
+  and reaches the exchange. Read only. Register row updated.
+- **m5. The handle for a context without a description is the implementer's choice.** The ruling's `%s` is
+  the description. The neighbour that meets a null description (`resolve_dependencies`, 2191-2197, "Missing
+  or wrong version of dependency ... (from '%s')") prints `<unknown>`; no text in `serialization.c` or `sc.c`
+  names a context by its handle. The handle is the more useful name (the `fresh` row shows
+  `kbp2-a-context-that-was-never-read`); for the owner to confirm, as `kb-ewave.md` 10 already says.
+- **m6. Candidate OB142 (not this wave's): `MVM_sc_disclaim` writes into the header of every object slot
+  without testing for null.** Where: `sc.c` 397-409 (the loop; the write at 409 at `ab8bcec29`). A context with a hole among its
+  objects (every context whose load failed has them) makes `nqp::scdisclaim` write through null. Reproduced:
+  `review-ewave/disclaim-object-hole.nqp`, exit 139 on `kb5-c4`, `kbe-c4`, `kbe-zz`; `kbe-a4`:
+  AddressSanitizer "SEGV on unknown address 0x000000000000 ... WRITE", `#0 MVM_sc_disclaim sc.c:409:37`.
+  Nqp only (Rakudo has no `scdisclaim`). Not entered in the register (the caller's choice of number).
+- **m7. E2's unit test cannot see a double free** in a build without AddressSanitizer (as `kb-ewave.md` 10
+  says); the second test's stack reader would make an unconditional free fail loudly under mimalloc, which
+  covers the likelier regression. The live-bytes equality held in the three selections and is sound as
+  written: nothing between the two measurements allocates from mimalloc (the mutexes are made before, and the
+  unwinder allocates nothing). No change asked.
+
+### Per point of the brief
+
+- **`free_reader` against the old `fail_deserialize`.** The same blocks in the same conditions: `data` when
+  `data_needs_free && data`, `contexts` when set, `root.dependent_scs` when set, both work lists' `indexes`
+  (free of NULL is fine), the reader. It matches `SCRef.c` `gc_free` (134-141) too, which no longer sees the
+  reader (sr is NULL). Nothing else is owned by the reader: the only allocations stored into it are
+  `dependent_scs` (2181), `contexts` (3736), the work lists (3082) and `data` (2016-2020); `contexts` holds
+  frame pointers that are only marked, so freeing the array drops nothing else. `fail_deserialize` still
+  clears `sr` before the free; its arguments are evaluated before the call, so no format argument points into
+  the freed reader (checked at 2198 and 3065).
+- **The unwinder's order.** Count, lookup entry, removal, unlock: the lookup array is the context's, not the
+  reader's, so putting it back before the free is safe; the free before the unlock means a demand waiting on
+  the mutex sees `sr == NULL` (E1). The mutex is released by the thread that took it (every entry with
+  `holds_sc_mutex` was made by this thread under its own lock; reentrant counts balance). Nothing else holds
+  the reader: `git grep` over `src/` at `ab8bcec29` finds the reader only in `serialization.c`, `SCRef.c`
+  (mark, free, heap snapshot, all through `sc->body->sr`), `sc.c:sc_working` (m1) and the REPRs'
+  `deserialize*` arguments (call-scoped); no `tc` field but the entry list. The removed record fields are read
+  nowhere else (C or Zig; only the rewritten test filled them).
+- **A second thread inside a demand of the same context.** Inside a *demand*: impossible, the mutex
+  serializes them and the waiter gets E1 (my probe `disclaim-hole.nqp` shows a second thread taking the mutex
+  after the first thread's E1 throw). Inside a demand during a *load* (no mutex): reachable only if another
+  thread calls a lookup of a context that is being loaded. Rakudo serializes loads of one unit
+  (`PrecompilationRepository` `!get-already-loaded`, one promise per unit) and loads dependencies first, so
+  the plain module paths do not do it; a repossession that exposes the loading unit's code to a running thread
+  (an `augment` of a type that another thread uses) could, by reading. Pre-existing, unchanged in reach by E2.
+  The new exposure is m1, after the load.
+- **E1.** The three texts are the ruling's word for word (one format with "object", "STable", "code object").
+  The mutex is released before every throw (`locks held 0` in the unit test, and the `disclaim-hole` probe's
+  second thread). The code demand's `root_codes` check: `MVM_sc_get_code` has already called
+  `MVM_repr_elems`/`at_pos_o` on the same object outside the lock, so they do not throw under it; `root_codes`
+  NULL after a completed disclaim is guarded. Before E1, `nqp::scdisclaim` with a code hole crashed in
+  `enter_reader` from `MVM_serialization_demand_code` (`kb5-a4`, `review-ewave/kb5-a4-disclaim-hole-frames.txt`);
+  after, it throws the code-object text. A disclaim that throws leaves the context half disclaimed
+  (`num_objects` and `num_stables` 0, `root_codes` kept): acceptable for an nqp-only op.
+- **Exceptions that leave the reader without removing it.** Verified: the only `longjmp` in `src/` is
+  `exceptions.c` 1024, preceded by the unwinder (1021); `MVM_exception_throwobj`, `_throwcat`, `_throwpayload`,
+  `_die` are called only from `interp.c` (1288-1334, 4943-4951) and the JIT, never from the reader's C. A throw
+  with no handler panics (the process ends). So every exception that leaves an entry removes its reader. What
+  the record lists as not removing (oops on the specialiser or event-loop thread, a nested runloop) is right.
+- **E3.** The text is the ruling's; it replaces the class-count text only (1364); the type's two counts (1146,
+  1294) keep theirs; the second pass re-reads the checked count. The `name-count` rows show it (below).
+- **E4.** The text is the ruling's; placed in the first pass where the spec of a flattened type is read
+  (846-848), before anything is allocated; the number is `cur_slot` as in the "Duplicate box_target" texts;
+  the test expects attribute 2 (a parent's slot 0 before it), so it checks `cur_slot`, not `i`. No Zig P6opaque
+  exists, nothing to mirror.
+- **The tests.** E1: forked children, exact messages, `locks held 0`; failing first (SIGSEGV,
+  `unit-dev/unit-e1-without.log`). E2: fails first (`unit-dev/unit-e2-without.log`: the nested-entries test
+  fails); see m7. E3/E4: failing first (`unit-dev/unit-e3e4-without.log`: old text, SIGFPE). Not rerun by me
+  (no builds).
+- **The changed rows.** The exit statuses are what the rulings mean: the programs do not catch the lookups
+  that now throw (exit 1), the `fresh` program catches (exit 0), and no row ends in a signal any more.
+
+### Runs [ran]
+
+- `run-part2.sh` on `kbe-c4` (`review-ewave/part2-c4/`) and on `kbe-a4` with the leak pass
+  (`part2-a4/`): compared with `kb-ewave-raw/rows/kb2-part2*/` by `compare-rows.py`: 26 of 26 and 52 of 52
+  the same; no sanitizer report. On `kb5-c4` (`part2-kb5-c4/`), compared with `kbe-c4`: 14 the same, 12
+  changed, exactly the record's six cases in both settings (139 -> 1 for the three refusal rows, 0 -> 1 for
+  the two E2 rows, 139 -> 0 for `fresh`).
+- KB3 `run.sh` with `KB3_ONLY=throw` on `kbe-c4` and `kbe-a4` (leak pass): 14 of 14 the same as the
+  record's; the two `name-count` cases carry the new text.
+- Probes (`review-ewave/run-probes.sh`, `probes.tsv`; `half-read/run.sh`): see E1, m6 and I1.
+
+### Not checked by the reviewer
+
+No build and no unit test run (the record's logs read). The kb2 `run.sh` rows and the full KB3 set not
+rerun (the record compares them; only the throw cases rerun). `kbe-zz` rows not rerun but for the probes.
+m1 and m2 not reproduced (races). An object whose body throws (I1's object half) not built. Rakudo's suites
+and the spectest (the evidence job's). The `augment` route in the threads point, by reading only.

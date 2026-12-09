@@ -1,0 +1,5 @@
+==3208129==ERROR: AddressSanitizer: SEGV on unknown address 0x0000000000e8 (pc 0x7ff426054432 bp 0x7ffc0314b510 sp 0x7ffc0314b3e0 T0)
+    #0 0x7ff426054432 in enter_reader ./src/6model/serialization.c:3173:44
+    #1 0x7ff426054432 in MVM_serialization_demand_code ./src/6model/serialization.c:3418:5
+    #2 0x7ff426030c25 in MVM_sc_disclaim ./src/6model/sc.c:429:19
+    #3 0x7ff425e9efd6 in MVM_interp_run ./src/core/interp.c:4491:17
