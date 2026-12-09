@@ -168,6 +168,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB151 | Q1g (i-b)'s tail: a file's last STable row is followed by 1 to 7 zero bytes of padding; a zero first byte is the 9-byte form of `MVM_serialization_read_int`, so a file written before the fix whose last STable row is a CStruct or CPPStruct with an inlined array fails to load ("Read past end of serialization data buffer") when the STables data is not a multiple of 8 bytes (corrected by the review of the fix, 2026-12-09: not "dimensions of 0") | 6model/reprs/CStruct.c, CPPStruct.c readers (the tail) | reproduced (`review-fix/ob151-sc.sh`: written by `kbe-zz`, read by `kbn-zz`, 6 of 8 pads refused); in every compiled unit tried the last row was Uninstantiable or P6opaque | an old file refused at load | a precompiled file written before the fix with such a last row | shared C; fix: count a dimension only if its encoded integer ends before the row's end |
 | OB152 | a write through the view of an inlined member of a CUnion, or rule 7's take-over inside a union, leaves the other members' cached children stale (they still own what they wrap) | 6model/reprs/CUnion.c | read (review of Task 4's fix, m4) | a stale answer, not unsafe | from Raku | shared C |
 | OB153 | `free_unbuilt_body` can free a read body's names while another thread is in `restore_library` → `setup` on the same body | core/nativecall.c | read (review of Task 4's fix, m5) | use after free | nqp code that builds and calls a native sub without a lock (Rakudo's `$setup-lock` prevents it) | shared C |
+| OB160 | a bind over a string element of a managed CArray does not free the old string | 6model/reprs/CArray.c (bind_pos, string arm) | reproduced for a clone (`fix-dimensions.raku` with leaks on: 6 bytes from CArray.c 153); any managed array by reading | a leak per overwritten element | from Raku | shared C; near OB109 |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -338,9 +339,10 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB142 | open; not in a task | found by the review of the E wave, 2026-12-09; `ob-repro/KB2-repossession/review-ewave/` |
 | OB143 | fixed on `zig-known-bugs` (`7a6a9b1a3`: the reader struct freed at the next safepoint, open entries of the thread that hold it cleared; `kb-ewave.md` 13), review and evidence pending | found by the review of the E wave, 2026-12-09; read only |
 | OB150 | open; found by Task 4's fix (P6 not fully met) | `kb-nativecall.md`, 2026-12-09 |
-| OB151 | open; fixed in Task 4's fix wave (the review's I1), no question needed | the same; `kb-reviews.md` "Task 4, the fix" |
+| OB151 | fixed on `zig-known-bugs` (`7baac6c47`: a dimension counts only if its integer ends before the row's end and does not start the 9-byte form; `kb-nativecall.md` 9), evidence pending | found by Task 4's fix and corrected by its review, 2026-12-09 |
 | OB152 | open; not in a task | found by the review of Task 4's fix, 2026-12-09; read only |
 | OB153 | open; not in a task | the same |
+| OB160 | open; not in a task | found by Task 4's fix wave, 2026-12-09; `kb-nativecall.md` 9 |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
