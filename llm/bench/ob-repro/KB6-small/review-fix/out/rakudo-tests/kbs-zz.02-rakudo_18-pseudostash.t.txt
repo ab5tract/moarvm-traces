@@ -1,0 +1,26 @@
+1..10
+# Subtest: CLIENT:: doesn't fail on NQP packages for 6.c
+    1..3
+    ok 1 - STDOUT
+    ok 2 - STDERR
+    ok 3 - Exit code
+ok 1 - CLIENT:: doesn't fail on NQP packages for 6.c
+# Subtest: CLIENT:: doesn't fail on NQP packages for 6.d
+    1..3
+    ok 1 - STDOUT
+    ok 2 - STDERR
+    ok 3 - Exit code
+ok 2 - CLIENT:: doesn't fail on NQP packages for 6.d
+# Subtest: CLIENT:: doesn't fail on NQP packages for 6.e.PREVIEW
+    1..3
+    ok 1 - STDOUT
+    ok 2 - STDERR
+    ok 3 - Exit code
+ok 3 - CLIENT:: doesn't fail on NQP packages for 6.e.PREVIEW
+ok 4 - did not hang
+ok 5 - indirect lookup through a runtime lexical type with a hash-index key
+ok 6 - indirect lookup through a runtime lexical type with a literal key
+ok 7 - call qualified by a runtime lexical package
+ok 8 - CALLERS in the right operand of //= starts at the routine's caller
+ok 9 - $?CALLER::PACKAGE compiles and resolves through the CALLER pseudo-package
+ok 10 - $?PACKAGE through an unknown package is Any

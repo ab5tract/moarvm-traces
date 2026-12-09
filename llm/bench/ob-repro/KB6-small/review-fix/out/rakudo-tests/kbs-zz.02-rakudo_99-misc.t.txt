@@ -1,0 +1,116 @@
+1..14
+# Subtest: IO::Handle.raku.EVAL roundtrips
+    1..7
+    ok 1 - type object
+    ok 2 - instance
+    ok 3 - path
+    ok 4 - chomp
+    ok 5 - nl-in
+    ok 6 - nl-out
+    ok 7 - encoding
+ok 1 - IO::Handle.raku.EVAL roundtrips
+# Subtest: profiler does not crash
+    1..3
+    ok 1 - STDOUT
+    ok 2 - STDERR
+    ok 3 - Exit code
+ok 2 - profiler does not crash
+ok 3 - no crash when defining multiple routines with tightnes
+ok 4 - parametarization of a DefiniteHOW does not complain about complex coercers
+# Subtest: postfix-to-prefix-inc-dec opt does not rewrite custom ops
+    1..5
+    # Subtest: custom classes
+        1..2
+        ok 1 - postfix increment
+        ok 2 - postfix decrement
+    ok 1 - custom classes
+    # Subtest: core types (Int)
+        1..2
+        ok 1 - postfix increment
+        ok 2 - postfix decrement
+    ok 2 - core types (Int)
+    # Subtest: core types (Num)
+        1..2
+        ok 1 - postfix increment
+        ok 2 - postfix decrement
+    ok 3 - core types (Num)
+    # Subtest: core types (native int)
+        1..2
+        ok 1 - postfix increment
+        ok 2 - postfix decrement
+    ok 4 - core types (native int)
+    # Subtest: core types (native num)
+        1..2
+        ok 1 - postfix increment
+        ok 2 - postfix decrement
+    ok 5 - core types (native num)
+ok 5 - postfix-to-prefix-inc-dec opt does not rewrite custom ops
+ok 6 - regex blocks update their lexical variables right
+# Subtest: collation experiment
+    1..2
+    # Subtest: $*COLLATION.set no longer requires experimental pragma
+        1..3
+        ok 1 - STDOUT
+        ok 2 - STDERR
+        ok 3 - Exit code
+    ok 1 - $*COLLATION.set no longer requires experimental pragma
+    # Subtest: we can still use the pragma (to support old code)
+        1..3
+        ok 1 - STDOUT
+        ok 2 - STDERR
+        ok 3 - Exit code
+    ok 2 - we can still use the pragma (to support old code)
+ok 7 - collation experiment
+# Subtest: Distribution::Resource can be stringified
+    ok 1 - Can use .raku
+Use of uninitialized value of type Distribution::Resource in string context.
+Methods .^name, .raku, .gist, or .say can be used to stringify it to something meaningful.
+  in block  at t/02-rakudo/99-misc.t line 141
+    ok 2 - Can use .Str
+    ok 3 - Can use .gist
+    1..3
+ok 8 - Distribution::Resource can be stringified
+ok 9 - Subclassing of Parameter works
+ok 10 - Parameter takes by-name parameters itself
+# Subtest: Temporal
+    not ok 1 - .from-posix-nanos vs .from-posix # TODO Needs more time or expertise
+    # Failed test '.from-posix-nanos vs .from-posix'
+    # at t/02-rakudo/99-misc.t line 155
+    # expected: 'Instant:915148832.999999999'
+    #      got: 'Instant:915148800.999999999'
+    1..1
+ok 11 - Temporal
+# Subtest: DOC use loads only when compiling documentation
+    1..2
+    # Subtest: a DOC-prefixed use is inert without --doc
+        1..3
+        ok 1 - STDOUT
+        ok 2 - STDERR
+        ok 3 - Exit code
+    ok 1 - a DOC-prefixed use is inert without --doc
+    # Subtest: a DOC-prefixed use loads the module under --doc
+        1..3
+        ok 1 - STDOUT
+        ok 2 - STDERR
+        ok 3 - Exit code
+    ok 2 - a DOC-prefixed use loads the module under --doc
+ok 12 - DOC use loads only when compiling documentation
+# Subtest: trailing paren declarator doc directly after a block
+    1..1
+    ok 1 - the doc attaches without a separating semicolon
+ok 13 - trailing paren declarator doc directly after a block
+# Subtest: a stash reference used as a compile-time value is the stash
+    1..4
+    ok 1 - a trailing :: on a class name gives its stash
+    ok 2 - the stash holds the nested package
+    ok 3 - a trailing :: on GLOBAL gives a stash
+    ok 4 - a name without a trailing :: keeps its own value
+ok 14 - a stash reference used as a compile-time value is the stash
+Saw 1 occurrence of deprecated code.
+================================================================================
+Method perl (from Mu) seen at:
+  t/02-rakudo/99-misc.t, line 150
+Please use raku instead.
+--------------------------------------------------------------------------------
+Please contact the author to have these occurrences of deprecated code
+adapted, so that this message will disappear!

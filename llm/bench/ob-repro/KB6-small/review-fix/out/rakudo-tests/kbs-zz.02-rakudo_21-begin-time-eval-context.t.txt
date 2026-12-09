@@ -1,0 +1,16 @@
+1..15
+ok 1 - BEGIN-time string EVAL sees the caller $/
+ok 2 - BEGIN-time string EVAL sees the caller $!
+ok 3 - BEGIN-time string EVAL sees the caller $_
+ok 4 - BEGIN-time string EVAL writes through to the caller $_
+ok 5 - BEGIN-time string EVAL sees a lexical of the calling block
+ok 6 - BEGIN-time string EVAL sees the caller $?PACKAGE
+ok 7 - our-scoped variable EVALed at BEGIN time lands in the caller package
+ok 8 - our-scoped variable EVALed at BEGIN time does not leak into GLOBAL
+ok 9 - our-scoped sub EVALed at BEGIN time lands in the caller package
+ok 10 - BEGIN-time string EVAL with the CORE:: context resolves a call
+ok 11 - our-scoped sub EVALed at BEGIN time with the CORE:: context lands in GLOBAL
+ok 12 - our-scoped variable EVALed at BEGIN time with the CORE:: context lands in GLOBAL
+ok 13 - our-scoped variable EVALed at BEGIN time with the CORE:: context lands in the caller package
+ok 14 - class EVALed at BEGIN time with the CORE:: context lands in the caller package
+ok 15 - class EVALed at BEGIN time with the CORE:: context does not leak into GLOBAL

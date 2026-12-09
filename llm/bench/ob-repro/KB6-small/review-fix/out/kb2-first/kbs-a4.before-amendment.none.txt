@@ -1,0 +1,7 @@
+the first context: Representation for KBFirst must be composed before it can be serialized
+before: create: P6opaque: must compose KBFirst before allocating
+refused: STable repossession slot 0 targets an STable that is not in the old generation
+after : create: P6opaque: must compose KBFirst before allocating
+objects made: 0; of 0 kept, 0 read back
+survived gc
+exit 0

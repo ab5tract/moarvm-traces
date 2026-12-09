@@ -1473,3 +1473,147 @@ are in the register (OB152, OB153); m6 in `q1g.sh`. E5 is as ruled. The one chan
   holds references the collector does not see: the same as before the wave, not changed by it.
 - The other readers (CArray, MultiDimArray, NativeRef, NativeCall) were not reread; their texts were checked
   only against the unit test.
+
+## Task 6, the fix, reviewed 2026-12-09
+
+Reviewer: Opus. Reviewed: MoarVM `3d570cf61` (OB25), `7f2ba3cc4` (OB35), `bf4c75589` (OB42 + OB120),
+`56a479c10` (OB24 strike + OB121), `bcf8e4a22` (OB122), read with `git show` (sources at `bcf8e4a22`; the
+working tree's `src/` is another agent's); traces `57fd1d0` (`kb-small.md`) and `c0882cb` (the KB2 `first`
+amendment). Against the owner's rulings (`kb-small-proposal.md`, "The owner's answers (2026-12-09)") and the
+proposal's review above (I1-I6, m1-m10). No build, no edit under `src/`. Probes and outputs:
+`ob-repro/KB6-small/review-fix/` (`out/` holds every run named below).
+
+**Verdict: accept.** Each commit does what its ruling says, the two refusal texts word for word, and the
+review's findings are applied. No Critical, no Important; six Minor, none blocking. The KB2 amendment is the
+right reading, and I found no path by which Rakudo's own module loading meets the refusal (by reading, and
+by a probe of augment / BEGIN-time changes / run-time `require` on `kbs-zz`, `kbs-d4` and `kbm-zz`).
+
+### Findings
+
+**Critical:** none. **Important:** none.
+
+**Minor**
+
+- **m1. OB25's retry is inlined at every call site (cold path only).** `MVM_malloc`/`MVM_calloc` retry by
+  calling themselves; the compiler inlines that call once more, so each site whose size is not a nonzero
+  constant gets a second allocator call and a second panic call. Measured on the stripped libraries
+  (objdump, Task 6 as a whole, `kbm-c4` against `kbs-c4`): calls to `MVM_panic_allocation_failed@plt` 1068
+  to 1243, to `mi_malloc@plt` 6 to 15, `libmoar.so` 11 397 976 to 11 441 064 bytes. The success path is
+  unchanged by reading (the new code sits under the existing `if (!ptr)`), and the wrappers stayed inline
+  (the panic sites grew rather than collapsed). If code size matters, a `MVM_NO_INLINE` cold helper for the
+  zero-size retry keeps every site as before. Optional.
+- **m2. The refusal pass reads another context's slots without its mutex** (`kb-small.md` 6 says so for a
+  slot filled concurrently). Two more consequences, both needing two threads mutating one context while a
+  unit that repossesses from it loads (nqp only, the class of OB76): a concurrent `MVM_sc_set_object` that
+  grows `root_objects` (`MVM_recalloc`) can leave the pass reading the freed array, as
+  `MVM_sc_get_object`'s fast path can today; and a `nqp::scsetobj` of a young object between the pass and
+  `repossess` (the STable loop can block in a demand, which opens that window) gets past the refusal, and a
+  Debug build then aborts on the new assertion. Read only. No change asked; one sentence in the record.
+- **m3. A dependency's slot can hold a young parameterization** (read). The lazy demand installs the
+  parameterization `MVM_6model_parametric_try_find_parameterization` finds (`serialization.c` 3393-3407),
+  which can be a type the program made at run time; a later unit that repossesses that slot would now be
+  refused or not by timing. Not reachable from Rakudo as far as I could make it: Rakudo refuses to
+  precompile a module that changes another module's parameterization at BEGIN ("Serialization error:
+  parameterized type to intern not in current SC", `review-fix/rakudo-augment/lib/KB6P.rakumod`, the same on
+  `kbm-zz`, `kbs-zz`, `kbs-d4`); and an STable row of such a type was refused before too ("STable conflict",
+  the found STable not being the dependency's). Record only.
+- **m4. "Exit handler result" is a snapshot text the owner did not see word for word.** It is harmless: the
+  snapshot interns description strings, the format is unchanged, a reader shows the text as it is; it sits
+  beside "Dynamic lexical cache name" in the same item, and the review's m7 proposed exactly this text, which
+  the rulings' last line ("The review's findings ... are applied by the implementer") covers. Mention it to
+  the owner as a fact; no change.
+- **m5. `kb-small.md` 4 and 6 are out of date after `c0882cb`.** They say the KB2 program was not edited and
+  leave the amendment to the owner or controller; `c0882cb` amended `first/use-first.nqp` (two
+  `nqp::force_gc()`), and the KB2 `first` rows in `kb-small-raw/fix/kb2/` are the unamended program's. One
+  line in the record.
+- **m6. OB171 (the panic names 0 bytes for a wrapping product)** is entered; agreed it is misleading only
+  and outside W2'.
+
+### Per point of the brief
+
+1. **W2' (`3d570cf61`).** Exactly the ruling: `MVM_malloc` retries `MVM_malloc(1)` only when the allocator
+   gave NULL and `size == 0`; `MVM_calloc` retries `MVM_calloc(1, 1)` only on NULL with
+   `num == 0 || size == 0` and never tests the product (I1: `MVM_calloc(2**63, 2)` still panics, the unit
+   test checks it in a forked child, both sides); `MVM_realloc` and `MVM_recalloc` ask for
+   `size ? size : 1` and panic on any NULL; `recalloc` still zeroes only `size > old_size`. Zig callers: the
+   unit test calls each wrapper as the C compiler compiles it (new probes in `layout_probe.c`) and as
+   translate-c translates it (`c.MVM_*`), with `doNotOptimizeAway` on the result (the record's LLVM note);
+   the record's grep finds no Zig caller that discards a result. Cost: none on the success path of malloc
+   and calloc (read), one select per realloc as ruled; code size m1. The shim rows rerun **[ran]**
+   (`out/shim/`): `kbs-nb` panics at start-up in all four programs ("could not allocate 0 bytes", 1 NULL
+   given), `kbs-nm` runs all four (1269 to 5788 NULLs absorbed).
+2. **OB35 (`7f2ba3cc4`).** `ALIGNOF` is `_Alignof` under `__GNUC__` or C11; the HAVE_ALIGNOF and MSVC
+   branches are unchanged, the null-pointer form stays for other compilers. The eleven checked types are
+   exactly the eleven `src/` applies `ALIGNOF` to (`git grep` at `bcf8e4a22`: `void *` (23 with `void*`),
+   `MVMObject *`, `MVMint64/32/16/8`, `MVMnum64/32`, `AO_t`, `MVMNativeCallBody`, `MVMP6bigintBody`).
+   Values unchanged: each `_Static_assert` compares `_Alignof(t)` with the padding before `t` in a named
+   struct (the old macro's value, without the undefined behaviour), so a build where they differ fails;
+   `src/moar.c` is in `build/sources.list`, so every GCC/Clang/zig cc build compiles them (not MSVC, whose
+   branch did not change). The unit test adds `@alignOf` against the same probes.
+3. **Snapshots (`bf4c75589`).** Line by line against `gc_mark`: SpeshCandidate's `describe_refs` follows
+   its `gc_mark` (type tuple `type` and `decont_type` for `i < cs->flag_count` when `type_tuple` is set;
+   spesh slots; inlines' `sf`), now named in the REPR table (it was NULL, so the snapshot used `gc_mark`
+   without texts); StaticFrameSpesh's follows its `gc_mark` (statistics; the guard through
+   `MVM_spesh_arg_guard_gc_describe`, whose STABLE_CONC/STABLE_TYPE cases are `gc_mark`'s, by index as m6
+   allowed; each candidate). The frame item now matches `MVM_gc_root_add_frame_roots_to_worklist` for
+   `spesh_cand` and `extra->exit_handler_result` (roots.c 420, 427); NULLs are skipped by
+   `MVM_profile_heap_add_collectable_rel_const_cstr`. Labels: the owner's three, word for word, and m4.
+   The snapshot is taken with the world stopped, so the guard and candidate arrays the specialiser swaps
+   are stable while described.
+4. **OB121 (`56a479c10`).** `refuse_young_repossession_targets` runs after `collect_param_interns` and
+   before the STable loop, so before any `repossess` or demand-time install (I2); a refusal goes through
+   `fail_deserialize` (the reader removed, the gen2 counter restored by the unwinder entry). It covers
+   object rows (`root_objects[orig_idx]`) and STable rows (`root_stables[orig_idx]`) (I3); rows it cannot
+   place (dependency 0, an index out of range, an empty slot) are left to `repossess` and the demand, which
+   allocates old. Texts word for word: "Object repossession slot %u targets an object that is not in the old
+   generation", "STable repossession slot %u targets an STable that is not in the old generation". Unlocked
+   reads: m2; the pass itself neither allocates nor blocks, so no collection runs during it on this thread
+   and an object seen old stays old. Deterministic tests **[ran]** (`out/ob121/`, `out/ob121-repeat/`):
+   on `kbs-c4`, `kbs-a4`, `kbs-d4`, `kbs-zz` the young object and young STable rows are refused with the
+   texts and the slot keeps the fresh box untouched, the old rows load; repeated 8 times on c4, zz and d4:
+   24/24 refused, 24/24 loaded, no ASan report.
+5. **The Debug assertion (m9 of the proposal's review).** Compiled into `kbs-d4` only (the expression text
+   is in its `libmoar.so`, not in c4's or zz's). By reading, every object `deserialize_object` gets is a
+   stub allocated with `allocate_in_gen2` raised or a repossessed original the pass found old; the only way
+   past it is m2's concurrent misuse. Not hit **[ran]**: the ob121 rows on `kbs-d4`, nqp's
+   `t/serialization/*.t` and `t/moar/*.t` on `kbs-d4` and `kbs-a4` (20 files each, 2770 ok, no not ok, no
+   assertion, no sanitizer report; `out/nqp-tests/`), and the Rakudo probe on `kbs-d4`.
+6. **OB122 (`bcf8e4a22`).** `MVM_ASSIGN_REF(tc, &(root->header), body->fates, ...)` is the barrier every
+   other reader uses; still needed under ruling B (a reference, not a repossession, can lead to a young
+   object a program put into another context). The test reads a row whose fates are a young object into an
+   NFA allocated old and checks `MVM_CF_IN_GEN2_ROOT_LIST`; the record shows it failing without the change.
+   NativeCall's three stores are `MVM_ASSIGN_REF` since `09c79e33e` (read).
+7. **The KB2 `first` amendment (traces `c0882cb`): the right reading.** The program makes a fresh P6opaque
+   type into a hand-made context and loads a unit that repossesses its STable: OB121's STable case, which
+   ruling B refuses by design. Its subject is P9's first layout, which needs an old target; two
+   `nqp::force_gc()` promote the type (a nursery object is promoted on its second survival). **[ran]**
+   (`review-fix/kb2-first.sh`, `out/kb2-first/`): the program before the amendment on `kbs-c4` and
+   `kbs-a4` gives "refused: STable repossession slot 0 targets an STable that is not in the old
+   generation" in both settings; the amended program gives, on `kbs-c4`, `kbs-a4` and `kbm-c4`, the old
+   output line for line ("loaded without an exception", 200 of 200 read back).
+8. **Ruling B's timing and Rakudo.** By reading: a repossession target is a slot of a dependency context,
+   found by handle among loaded contexts; Rakudo fills such slots only through the reader (old: every
+   reader entry raises `allocate_in_gen2`), and the core SC `__6MODEL_CORE__` is built during bootstrap
+   under `allocate_in_gen2` (`moar.c` 257-574). Rakudo and nqp call `nqp::scsetobj` only on the context
+   they are compiling (`HLL::World` `add_object`, RakuAST `ensure-sc`, the regex compiler's label arrays),
+   which no precompiled unit can name as a dependency. The one young source I found is m3, which Rakudo's
+   serializer refuses earlier. **[ran]** `review-fix/rakudo-augment/` (modules copied to a temporary
+   directory, so the precompilations are made there): augment of a module's class twice (by two modules),
+   augment of `Str` and `Int`, a store into another module's `our` hash at BEGIN, with fresh objects made
+   at BEGIN before each `use`, and a run-time `require` of a fifth repossessing module after fresh
+   allocations; first run (precompile and load) and second (load) on `kbs-zz`, `kbs-d4` and `kbm-zz`: all
+   load, every augmented method is there, no refusal text. Rakudo tests **[ran]** in a temporary copy
+   (`review-fix/rakudo-tests.sh`, `t/packages` and `lib/` copied without `.precomp`, `-Ilib`), on `kbs-zz`:
+   `t/02-rakudo/` `begin-time-eval-own-export`, `begin-method-before-compose`, `16-begin-time-eval`,
+   `19-begin-time-eval-sub`, `21-begin-time-eval-context`, `18-pseudostash`, `99-misc`,
+   `begin-time-method-call`: exit 0 each, no "old generation" line; one `not ok` in `99-misc` is a TODO
+   (".from-posix-nanos vs .from-posix"), the same on `kbm-zz`.
+
+### Not checked by the reviewer
+
+No build, so the unit tests (including the translate-c side and the safe build's OB35 trap) were not
+rerun; the record's logs were read. The `ob42-snapshot` row was not rerun. No `-Dmimalloc=false` C-REPR
+pair (the record's `kbs-nm` is default REPRs). No 32-bit or pre-GCC-8 build for OB35. No instruction counts
+(m1 is call-site counts on stripped libraries). No full nqp or Rakudo suite, no roast (in particular not
+roast's `augment` tests), no valgrind. m2 and m3 not reproduced. Rakudo's CompUnit code between loads
+(how much it allocates in the nursery) was not measured; the conclusion of point 8 does not depend on it.
