@@ -1,0 +1,26 @@
+1..10
+ok 1 - closed promise is kept for every closed channel drained by poll
+ok 2 - await on every drained closed channel returns
+ok 3 - closed promise is kept for every closed channel drained by receive
+ok 4 - closed promise is broken with the failure for every failed channel drained by poll
+ok 5 - closed promise is broken with the failure for every failed channel drained by receive
+ok 6 - poll on an open empty channel returns Nil
+ok 7 - poll on an open empty channel leaves the closed promise planned
+ok 8 - closed promise is broken when a fail comes before a close
+ok 9 - closed promise carries the failure when a fail comes before a close
+ok 10 - closed promise is kept when a fail comes after a close
+
+=================================================================
+==3175617==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 87680 byte(s) in 2192 object(s) allocated from:
+    #0 0x7f0bb691d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7f0bb5ce7145 in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7f0bb5ce7145 in MVM_frame_extra <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1752:20
+    #3 0x7f0bb5c72407 in run_handler <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:400:36
+    #4 0x7f0bb5c7470e in MVM_exception_throwobj <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:812:5
+    #5 0x7f0bb5ca36d0 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #6 0x7f0bb5cf761c in start_thread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:101:5
+    #7 0x7f0bb691a6a6 in asan_thread_start /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:306:28
+
+SUMMARY: AddressSanitizer: 87680 byte(s) leaked in 2192 allocation(s).

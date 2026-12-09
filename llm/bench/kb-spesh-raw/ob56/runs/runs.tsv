@@ -1,0 +1,51 @@
+prefix	run	exit	last test line	OB56 lines	totals or summary
+kbt-ob56	1	0	ok 10 - closed promise is kept when a fail comes after a close	61	NULL stores into a heap frame's extra 534050 (by a thread that does not own the frame 0); frames walked by run_handler 1950332, of them owned by another thread 379904, of those being left by their thread at that moment 1963; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 2533 
+kbt-ob56	2	0	ok 10 - closed promise is kept when a fail comes after a close	61	NULL stores into a heap frame's extra 516932 (by a thread that does not own the frame 0); frames walked by run_handler 1931700, of them owned by another thread 376264, of those being left by their thread at that moment 1244; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 2299 
+kbt-ob56	3	0	ok 10 - closed promise is kept when a fail comes after a close	61	NULL stores into a heap frame's extra 584512 (by a thread that does not own the frame 0); frames walked by run_handler 2016695, of them owned by another thread 371483, of those being left by their thread at that moment 1338; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 2481 
+kbt-ob56	4	0	ok 10 - closed promise is kept when a fail comes after a close	61	NULL stores into a heap frame's extra 601126 (by a thread that does not own the frame 0); frames walked by run_handler 2036771, of them owned by another thread 370538, of those being left by their thread at that moment 1625; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 2745 
+kbt-ob56	5	0	ok 10 - closed promise is kept when a fail comes after a close	61	NULL stores into a heap frame's extra 641880 (by a thread that does not own the frame 0); frames walked by run_handler 2068333, of them owned by another thread 371112, of those being left by their thread at that moment 1250; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 2404 
+kbt-ob56	6	0	ok 10 - closed promise is kept when a fail comes after a close	61	NULL stores into a heap frame's extra 697925 (by a thread that does not own the frame 0); frames walked by run_handler 2127862, of them owned by another thread 377048, of those being left by their thread at that moment 1379; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 2329 
+kbt-ob56	7	0	ok 10 - closed promise is kept when a fail comes after a close	61	NULL stores into a heap frame's extra 595622 (by a thread that does not own the frame 0); frames walked by run_handler 2031564, of them owned by another thread 370377, of those being left by their thread at that moment 1599; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 2849 
+kbt-ob56	8	0	ok 10 - closed promise is kept when a fail comes after a close	61	NULL stores into a heap frame's extra 558567 (by a thread that does not own the frame 0); frames walked by run_handler 1988764, of them owned by another thread 381633, of those being left by their thread at that moment 1312; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 2097 
+kbt-ob56	9	0	ok 10 - closed promise is kept when a fail comes after a close	61	NULL stores into a heap frame's extra 529706 (by a thread that does not own the frame 0); frames walked by run_handler 1950871, of them owned by another thread 383572, of those being left by their thread at that moment 1307; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 1907 
+kbt-ob56	10	0	ok 10 - closed promise is kept when a fail comes after a close	61	NULL stores into a heap frame's extra 429280 (by a thread that does not own the frame 0); frames walked by run_handler 1782870, of them owned by another thread 351138, of those being left by their thread at that moment 319; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 489 
+kb5-c4	1	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-c4	2	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-c4	3	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-c4	4	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-c4	5	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-c4	6	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-c4	7	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-c4	8	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-c4	9	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-c4	10	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-zz	1	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-zz	2	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-zz	3	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-zz	4	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-zz	5	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-zz	6	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-zz	7	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-zz	8	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-zz	9	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-zz	10	0	ok 10 - closed promise is kept when a fail comes after a close	0	
+kb5-d4	1	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kb5-d4	2	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kb5-d4	3	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kb5-d4	4	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kb5-d4	5	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kb5-d4	6	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kb5-d4	7	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kb5-d4	8	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kb5-d4	9	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kb5-d4	10	139	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	
+kb5-a4	1	1	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39 in run_handler 
+kb5-a4	2	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 93040 byte(s) leaked in 2326 allocation(s). 
+kb5-a4	3	1	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39 in run_handler 
+kb5-a4	4	1	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39 in run_handler 
+kb5-a4	5	1	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39 in run_handler 
+kb5-az	1	1	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39 in run_handler 
+kb5-az	2	1	ok 10 - closed promise is kept when a fail comes after a close	0	SUMMARY: AddressSanitizer: 87680 byte(s) leaked in 2192 allocation(s). 
+kb5-az	3	1	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39 in run_handler 
+kb5-az	4	1	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39 in run_handler 
+kb5-az	5	1	ok 4 - closed promise is broken with the failure for every failed channel drained by poll	0	SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39 in run_handler 

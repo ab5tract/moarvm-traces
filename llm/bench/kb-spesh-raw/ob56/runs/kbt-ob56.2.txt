@@ -1,0 +1,72 @@
+1..10
+ok 1 - closed promise is kept for every closed channel drained by poll
+ok 2 - await on every drained closed channel returns
+ok 3 - closed promise is kept for every closed channel drained by receive
+ok 4 - closed promise is broken with the failure for every failed channel drained by poll
+OB56: thread 21 walks a frame owned by thread 20 (extra NULL)
+OB56: thread 21 walks a frame owned by thread 20 (extra NULL)
+OB56: thread 21 walks a frame owned by thread 20 (extra NULL)
+OB56: thread 21 walks a frame owned by thread 20 (extra NULL)
+OB56: thread 22 walks a frame owned by thread 20 (extra set)
+OB56: thread 22 walks a frame owned by thread 20 (extra set)
+OB56: thread 22 walks a frame owned by thread 20 (extra set)
+OB56: thread 22 walks a frame owned by thread 20 (extra set)
+OB56: thread 22 walks a frame owned by thread 20 (extra NULL)
+OB56: thread 22 walks a frame owned by thread 20 (extra set)
+OB56: thread 22 walks a frame owned by thread 20 (extra set)
+OB56: thread 21 walks a frame owned by thread 20 (extra NULL)
+OB56: thread 21 walks a frame owned by thread 20 (extra set)
+OB56: thread 21 walks a frame owned by thread 20 (extra set)
+OB56: thread 22 walks a frame owned by thread 20 (extra set)
+OB56: thread 21 walks a frame owned by thread 20 (extra NULL)
+OB56: thread 21 walks a frame owned by thread 20 (extra NULL)
+OB56: thread 21 walks a frame owned by thread 20 (extra NULL)
+OB56: thread 22 walks a frame owned by thread 20 (extra set)
+OB56: thread 23 walks a frame owned by thread 20 (extra set)
+OB56: thread 21 walks a frame that thread 20 is leaving at this moment
+OB56: extra of a frame owned by thread 20 changed while thread 21 walked it: before set, returned set, after the same
+OB56: thread 23 walks a frame that thread 20 is leaving at this moment
+OB56: extra of a frame owned by thread 20 changed while thread 23 walked it: before set, returned set, after the same
+OB56: thread 21 walks a frame that thread 20 is leaving at this moment
+OB56: extra of a frame owned by thread 20 changed while thread 21 walked it: before set, returned set, after the same
+OB56: thread 23 walks a frame that thread 21 is leaving at this moment
+OB56: extra of a frame owned by thread 21 changed while thread 23 walked it: before set, returned set, after the same
+OB56: thread 20 walks a frame that thread 21 is leaving at this moment
+OB56: extra of a frame owned by thread 21 changed while thread 20 walked it: before set, returned set, after the same
+OB56: thread 22 walks a frame that thread 21 is leaving at this moment
+OB56: extra of a frame owned by thread 21 changed while thread 22 walked it: before set, returned set, after the same
+OB56: extra of a frame owned by thread 20 changed while thread 23 walked it: before set, returned set, after the same
+OB56: thread 22 walks a frame that thread 21 is leaving at this moment
+OB56: extra of a frame owned by thread 21 changed while thread 22 walked it: before set, returned set, after the same
+OB56: thread 23 walks a frame that thread 21 is leaving at this moment
+OB56: extra of a frame owned by thread 21 changed while thread 23 walked it: before set, returned set, after the same
+OB56: thread 20 walks a frame that thread 22 is leaving at this moment
+OB56: thread 21 walks a frame that thread 22 is leaving at this moment
+OB56: thread 23 walks a frame that thread 22 is leaving at this moment
+OB56: extra of a frame owned by thread 22 changed while thread 23 walked it: before set, returned set, after the same
+OB56: thread 20 walks a frame that thread 22 is leaving at this moment
+OB56: extra of a frame owned by thread 22 changed while thread 20 walked it: before set, returned set, after the same
+OB56: extra of a frame owned by thread 20 changed while thread 22 walked it: before set, returned set, after the same
+OB56: thread 22 walks a frame that thread 20 is leaving at this moment
+OB56: extra of a frame owned by thread 20 changed while thread 22 walked it: before set, returned set, after the same
+OB56: thread 22 walks a frame that thread 20 is leaving at this moment
+OB56: extra of a frame owned by thread 22 changed while thread 20 walked it: before set, returned set, after the same
+OB56: extra of a frame owned by thread 22 changed while thread 20 walked it: before set, returned set, after the same
+OB56: thread 20 walks a frame that thread 22 is leaving at this moment
+OB56: extra of a frame owned by thread 22 changed while thread 20 walked it: before set, returned set, after the same
+OB56: extra of a frame owned by thread 22 changed while thread 20 walked it: before set, returned set, after the same
+OB56: extra of a frame owned by thread 22 changed while thread 20 walked it: before set, returned set, after the same
+OB56: extra of a frame owned by thread 20 changed while thread 22 walked it: before set, returned set, after the same
+OB56: thread 20 walks a frame that thread 22 is leaving at this moment
+OB56: extra of a frame owned by thread 22 changed while thread 20 walked it: before set, returned set, after the same
+OB56: thread 20 walks a frame that thread 22 is leaving at this moment
+OB56: thread 20 walks a frame that thread 22 is leaving at this moment
+OB56: thread 22 walks a frame that thread 20 is leaving at this moment
+OB56: thread 22 walks a frame that thread 20 is leaving at this moment
+ok 5 - closed promise is broken with the failure for every failed channel drained by receive
+ok 6 - poll on an open empty channel returns Nil
+ok 7 - poll on an open empty channel leaves the closed promise planned
+ok 8 - closed promise is broken when a fail comes before a close
+ok 9 - closed promise carries the failure when a fail comes before a close
+ok 10 - closed promise is kept when a fail comes after a close
+OB56: totals: NULL stores into a heap frame's extra 516932 (by a thread that does not own the frame 0); frames walked by run_handler 1931700, of them owned by another thread 376264, of those being left by their thread at that moment 1244; MVM_frame_extra gave NULL 0; extra changed between two reads in the walk 2299
