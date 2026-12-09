@@ -165,7 +165,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB142 | `MVM_sc_disclaim` writes through null for a hole among a context's object slots (every context whose load failed has such holes) | 6model/sc.c 397-409 | reproduced (`review-ewave/disclaim-object-hole.nqp`): exit 139 on `kb5-c4`, `kbe-c4`, `kbe-zz`; AddressSanitizer SEGV WRITE at `MVM_sc_disclaim` sc.c 409 | a crash | nqp | shared C |
 | OB143 | after E2 any throw in a lazy demand frees the reader, and `sc_working` (sc.c 199-202) loads `sr` and then `sr->working` without the lock from the fast paths of `MVM_sc_get_*` on any thread and from the specialiser thread: another thread can read the freed reader | 6model/sc.c 199-202; spesh/facts.c 124-132; spesh/inline.c 438 | read (a race, not reproduced) | a read of freed memory | threads using a context after a failed lazy demand | shared C; widened by E2 |
 | OB150 | after P6's fix a build over a body read from a precompiled module still leaks one read body's `sym_name`, `arg_types` and `arg_info` | core/nativecall.c, 6model/reprs/NativeCall.c (cause not found) | reproduced under LeakSanitizer (`precomp-native`: 3,594 bytes in 65 allocations, 3,608 in 68 before) | a leak per load | from Raku: a precompiled module with a native sub | shared C |
-| OB151 | Q1g (i-b)'s tail: a file's last row is followed by 1 to 7 bytes of padding, so an old file whose last row is a struct with inlined arrays reads that padding as dimensions 0 and those views become unchecked | 6model/reprs/CStruct.c, CPPStruct.c readers (the tail) | shown by the condition probe (11 last rows padded of 5,394 rows) | unchecked views for such old files | a precompiled file written before the fix whose last row is such a struct | shared C; the owner's question |
+| OB151 | Q1g (i-b)'s tail: a file's last STable row is followed by 1 to 7 zero bytes of padding; a zero first byte is the 9-byte form of `MVM_serialization_read_int`, so a file written before the fix whose last STable row is a CStruct or CPPStruct with an inlined array fails to load ("Read past end of serialization data buffer") when the STables data is not a multiple of 8 bytes (corrected by the review of the fix, 2026-12-09: not "dimensions of 0") | 6model/reprs/CStruct.c, CPPStruct.c readers (the tail) | reproduced (`review-fix/ob151-sc.sh`: written by `kbe-zz`, read by `kbn-zz`, 6 of 8 pads refused); in every compiled unit tried the last row was Uninstantiable or P6opaque | an old file refused at load | a precompiled file written before the fix with such a last row | shared C; fix: count a dimension only if its encoded integer ends before the row's end |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -336,7 +336,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB142 | open; not in a task | found by the review of the E wave, 2026-12-09; `ob-repro/KB2-repossession/review-ewave/` |
 | OB143 | open; a follow-up of the E wave (free the reader with `MVM_free_at_safepoint`), after Task 4 | the same (m1, m2); read only |
 | OB150 | open; found by Task 4's fix (P6 not fully met) | `kb-nativecall.md`, 2026-12-09 |
-| OB151 | open; question to the owner | the same |
+| OB151 | open; fixed in Task 4's fix wave (the review's I1), no question needed | the same; `kb-reviews.md` "Task 4, the fix" |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
