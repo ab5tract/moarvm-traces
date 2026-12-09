@@ -1,0 +1,53 @@
+== nqp-build.tsv
+  processes: 25; without their counts at exit: 0
+ P5 (OB31): dispatcher-track-attr, by kind of attribute (events, processes)
+          5877     25  TRACKATTR repr=object bits=64
+  refused by P5 (a native attribute narrower than 64 bits): 0 events
+ Q5 (OB23): a type object at a counted MVM_repr_* function (events, processes)
+          6634  MVM_repr_at_key_o from jit
+  would throw under Q5 (ii) (a function other than at_pos_o, at_key_o): 0 events
+  from a C caller (any function): 0 events
+  distinct type-object keys: 1
+== nqp-test.tsv
+  processes: 152; without their counts at exit: 0
+ P5 (OB31): dispatcher-track-attr, by kind of attribute (events, processes)
+         26735    152  TRACKATTR repr=object bits=64
+  refused by P5 (a native attribute narrower than 64 bits): 0 events
+ Q5 (OB23): a type object at a counted MVM_repr_* function (events, processes)
+           120  MVM_repr_at_key_o from jit
+  would throw under Q5 (ii) (a function other than at_pos_o, at_key_o): 0 events
+  from a C caller (any function): 0 events
+  distinct type-object keys: 1
+== rakudo-build.tsv
+  processes: 66; without their counts at exit: 0
+ P5 (OB31): dispatcher-track-attr, by kind of attribute (events, processes)
+        249012     66  TRACKATTR repr=object bits=64
+  refused by P5 (a native attribute narrower than 64 bits): 0 events
+ Q5 (OB23): a type object at a counted MVM_repr_* function (events, processes)
+        330597  MVM_repr_at_key_o from jit
+          7833  MVM_repr_at_pos_o from jit
+  would throw under Q5 (ii) (a function other than at_pos_o, at_key_o): 0 events
+  from a C caller (any function): 0 events
+  distinct type-object keys: 31
+== rakudo-test.tsv
+  processes: 1425; without their counts at exit: 0
+ P5 (OB31): dispatcher-track-attr, by kind of attribute (events, processes)
+       4354022   1425  TRACKATTR repr=object bits=64
+  refused by P5 (a native attribute narrower than 64 bits): 0 events
+ Q5 (OB23): a type object at a counted MVM_repr_* function (events, processes)
+         90459  MVM_repr_at_key_o from jit
+            19  MVM_repr_at_pos_o from jit
+  would throw under Q5 (ii) (a function other than at_pos_o, at_key_o): 0 events
+  from a C caller (any function): 0 events
+  distinct type-object keys: 5
+== all logs
+  processes: 1668; without their counts at exit: 0
+ P5 (OB31): dispatcher-track-attr, by kind of attribute (events, processes)
+       4635646   1668  TRACKATTR repr=object bits=64
+  refused by P5 (a native attribute narrower than 64 bits): 0 events
+ Q5 (OB23): a type object at a counted MVM_repr_* function (events, processes)
+        427810  MVM_repr_at_key_o from jit
+          7852  MVM_repr_at_pos_o from jit
+  would throw under Q5 (ii) (a function other than at_pos_o, at_key_o): 0 events
+  from a C caller (any function): 0 events
+  distinct type-object keys: 34

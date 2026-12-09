@@ -1,0 +1,8 @@
+Test Summary Report
+-------------------
+t/04-nativecall/02-simple-args.t                              (Wstat: 512 (exited 2) Tests: 24 Failed: 2)
+  Failed tests:  17-18
+  Non-zero exit status: 2
+Files=600, Tests=11182, 141 wallclock secs ( 3.54 usr  1.03 sys + 912.29 cusr 175.79 csys = 1092.65 CPU)
+Result: FAIL
+make: *** [Makefile:1198: m-coretest5] Error 1

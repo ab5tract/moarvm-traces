@@ -5,7 +5,8 @@
 # perf stat -e instructions:u, -r 5 (-r 10 for a start), on the prefixes
 # <MoarVM>/.superpowers/pb/BEFORE_PREFIX (kb5-c4 or kb5-zz, built at
 # 240095695) and AFTER_PREFIX (the same selection, built after the fixes).
-# Written by Step 0, not run by it. Each row says which fix it is for.
+# Written by Step 0, not run by it. Each row says which fix it is for. Two
+# rows added after the review of the proposal (m8, I4), not run either.
 before_name=$1
 after_name=$2
 out_file=$3
@@ -39,6 +40,10 @@ count() { # LIBRARY_DIR REPEATS VARIABLE=VALUE|- COMMAND...
     done
     echo "== P3 (D9) box_u through MVM_repr_box_uint, $name"
     count "$library_dir" 5 - "$nqp_runner" "$cost_dir/cost-box-u.nqp"
+    echo "== P3 (D9) box_u in specialised, JIT-compiled code (sp_fastbox_u_ic in the lego JIT; added after the review, m8), $name"
+    count "$library_dir" 5 - "$nqp_runner" "$repro_dir/review/d9-jit-fastbox-u-ic.nqp"
+    echo "== P8 (OB113) a Raku sub --> uint taken into a scalar, 200,000 calls (added after the review, I4), $name"
+    ( cd "$rakudo_dir" && count "$library_dir" 5 - ./rakudo-m "$repro_dir/review/ob111-sibling-return-u.raku" )
     echo "== P8 (OB111) 100,000 native calls returning an unsigned long into an object, $name"
     ( cd "$rakudo_dir" && count "$library_dir" 5 - ./rakudo-m -Ilib "$repro_dir/ob111-native-uint-return.raku" )
     echo "== P9 (OB56) 200,000 throws at depth 8 and 200,000 rethrows, $name"

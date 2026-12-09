@@ -1,0 +1,16 @@
+# Revision probes, KB5 Step 0 after the review, run 2026-12-09 at MoarVM 240095695 prefixes
+## ob56-goto-then-rethrow.nqp (run-goto.sh)
+kb5-c4 spesh: goto then rethrow: caught; backtrace after exit: origin_frame level_two level_three level_four <mainline> eval evalfiles command_eval command_line MAIN <mainline> <main> <entry> | goto only: returned; backtrace after exit: origin_frame
+kb5-c4 nospesh: goto then rethrow: caught; backtrace after exit: origin_frame level_two level_three level_four <mainline> eval evalfiles command_eval command_line MAIN <mainline> <main> <entry> | goto only: returned; backtrace after exit: origin_frame
+kb5-zz spesh: goto then rethrow: caught; backtrace after exit: origin_frame level_two level_three level_four <mainline> eval evalfiles command_eval command_line MAIN <mainline> <main> <entry> | goto only: returned; backtrace after exit: origin_frame
+kb5-zz nospesh: goto then rethrow: caught; backtrace after exit: origin_frame level_two level_three level_four <mainline> eval evalfiles command_eval command_line MAIN <mainline> <main> <entry> | goto only: returned; backtrace after exit: origin_frame
+## dynlex-foreign-cache.raku (rakudo-m -Ilib from the Rakudo checkout; kb5-a4/kb5-az with kba-zz/bin/rakudo-m and ASAN_OPTIONS=detect_leaks=0); transcribed from the runs
+kb5-c4 2000 rounds: 2000 of 2000, exit 0
+kb5-d4 20000 rounds, 3 runs: 20000 of 20000 each, exit 0
+kb5-a4 5000 rounds, 3 runs: 5000 of 5000 each, exit 0, no AddressSanitizer report
+kb5-az 5000 rounds, 3 runs: 5000 of 5000 each, exit 0, no AddressSanitizer report
+## dynlex-shared-cache.raku 200000; transcribed from the runs
+kb5-c4 2 runs, kb5-zz 2 runs: main thread: 0 wrong of 800000; pool threads: 0 wrong of 800000; exit 0
+## ob56-rethrow-backtrace.raku: out-ob56-rethrow-backtrace.txt
+## box-u-into-int.raku: out-box-u-into-int.txt
+## atkey-u-typeobj.nqp (MVM_SPESH_DISABLE=1): out-atkey-u-typeobj.txt

@@ -11,9 +11,9 @@
 #
 #   TRACKATTR repr=<P6int|P6num|P6str|object> bits=<n>
 #       every MVM_p6opaque_attr_offset_and_arg_type (the only caller is
-#       MVM_disp_program_record_track_attr): P3 (OB31) refuses a native
+#       MVM_disp_program_record_track_attr): P5 (OB31) refuses a native
 #       attribute narrower than 64 bits there.
-#   TYPEOBJ <function> repr=<REPR name> type=<debug name>
+#   TYPEOBJ <function> repr=<REPR name> type=<debug name> caller=<where>
 #       a type object reaching one of the reprconv.c functions that the
 #       lego JIT calls for OB23's ops (MVM_repr_at_pos_*, bind_pos_*,
 #       push_*, unshift_*, pop_*, shift_*, at_key_*, bind_key_*,
@@ -21,6 +21,12 @@
 #       exists_pos, pos_slice, without the multidim, 2d and 3d forms). Today
 #       every one but at_pos_o and at_key_o hands a type object to the REPR;
 #       option (ii) of Q5 would make them all throw, for every C caller.
+#       caller= tells a C caller from JIT-compiled code (added after the
+#       review of the proposal, m9 and point 4): the return address of the
+#       MVM_repr_* function is given to dladdr; "jit" when it lies in no
+#       loaded object (JIT code is in anonymous memory), else
+#       "<object basename>+0x<offset>:<nearest exported symbol>", the offset
+#       resolved with addr2line against the prefix's libmoar.so afterwards.
 #
 # With MVM_KB5_CENSUS naming a file every process appends to it (O_APPEND,
 # one write(2) per line), each line starting with <pid>.<start time>:
@@ -38,6 +44,7 @@ CENSUS_C = r'''
 #include <fcntl.h>
 #include <unistd.h>
 #include <time.h>
+#include <dlfcn.h>
 #define KB5_CENSUS_KEYS 512
 static uv_mutex_t kb5_census_mutex;
 static int kb5_census_state; /* 0 not set up, 1 on, -1 off */
@@ -112,11 +119,23 @@ void MVM_kb5_census(const char *key) {
         kb5_census_count[key_index]++;
     uv_mutex_unlock(&kb5_census_mutex);
 }
-static void kb5_census_type_object(MVMThreadContext *tc, const char *function_name, MVMObject *obj) {
-    char key[400];
+static void kb5_census_type_object(MVMThreadContext *tc, const char *function_name, MVMObject *obj,
+        void *return_address) {
+    char key[500];
+    char caller[200];
     if (obj && !IS_CONCRETE(obj)) {
-        snprintf(key, sizeof(key), "TYPEOBJ %s repr=%s type=%s", function_name,
-            REPR(obj)->name, MVM_6model_get_debug_name(tc, obj));
+        Dl_info caller_info;
+        if (dladdr(return_address, &caller_info) && caller_info.dli_fname) {
+            const char *object_name = strrchr(caller_info.dli_fname, '/');
+            snprintf(caller, sizeof(caller), "%s+0x%lx:%s", object_name ? object_name + 1 : caller_info.dli_fname,
+                (unsigned long)((char *)return_address - (char *)caller_info.dli_fbase),
+                caller_info.dli_sname ? caller_info.dli_sname : "?");
+        }
+        else {
+            snprintf(caller, sizeof(caller), "jit");
+        }
+        snprintf(key, sizeof(key), "TYPEOBJ %s repr=%s type=%s caller=%s", function_name,
+            REPR(obj)->name, MVM_6model_get_debug_name(tc, obj), caller);
         MVM_kb5_census(key);
     }
 }
@@ -179,7 +198,7 @@ def apply(export_dir):
             name = line[line.index('MVM_repr_'):line.index('(')]
             argument = line.split('(MVMThreadContext *tc, MVMObject *', 1)[1].split(',')[0].split(')')[0]
             if counted(name):
-                output.append('    kb5_census_type_object(tc, "%s", %s); %s' % (name, argument, MARK))
+                output.append('    kb5_census_type_object(tc, "%s", %s, __builtin_return_address(0)); %s' % (name, argument, MARK))
                 counted_count += 1
     reprconv.write_text('\n'.join(output))
     text = p6opaque.read_text()
