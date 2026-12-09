@@ -836,3 +836,128 @@ Rakudo files above, and roast; the ecosystem (how often `HAS` arrays of pointers
 or writes through a bound struct after the bind occur); I2's use-after-free by run (there is no code of the
 rule); the NativeCall reader's two passes by run; I3 by run (it needs a damaged name map); a second thread in
 any window.
+
+## Task 6, the proposal before the owner's rulings, reviewed 2026-12-09
+
+Reviewer: Opus. Reviewed: `kb-small-proposal.md` (traces `22a8937`), with its programs (`ob-repro/KB6-small/`)
+and outputs (`kb-small-raw/`), against `src/core/alloc.h`, `src/moar.h`, `src/core/{bytecode,frame}.c`,
+`src/spesh/{inline,stats,arg_guard}.c`, `src/strings/shiftjis.c`, `src/6model/reprs/{MVMSpeshCandidate,
+MVMStaticFrameSpesh,MVMStaticFrame,ReentrantMutex}.c`, `src/6model/{serialization,sc,parametric}.c`,
+`src/gc/{allocation.h,allocation.c,roots.c}`, `src/profiler/heapsnapshot.c` and the Zig allocator users
+(`moar.zig`, `vmarray/storage.zig`, `core/hash/`, `gc/`) at MoarVM `240095695` (read with `git show`), E2's commit
+`3a656277e` (after the proposal's base), mimalloc `1ed67b515` and Zig std 0.17.1 (`/usr/lib/zig`). No build, no
+edit under `src/`. Runs: `ob42/candidate-snapshot.nqp` once more on `kb5-zz` (the same: 0 SpeshCandidate, 1033
+StaticFrameSpesh); two compile-only probes kept in `ob-repro/KB6-small/review/` (each file says how to run it and
+what it gave). The code was read before the proposal's argument for each point.
+
+Verdict: no Critical, six Important, ten Minor. Not ready for the owner as written: Q1's W2 is worded so that it
+would turn an overflowing `calloc` into a one-byte block (I1); Q2's option B places the refusal where things are
+already half-installed (I2), misses the STable half of OB121 (I3) and does not tell the owner that the refusal
+depends on collection timing (I4); and two fixes the spec reserves for the owner's word are "decided by me" (I5).
+With Q1 and Q2 reworded and one question added (below), it is ready. The facts of sections 1 and 2 hold where I
+checked them, with the corrections below; the OB24 argument (every path to `deserialize_object` raises
+`allocate_in_gen2`; the object read is in `root_objects`; a collection can run only while the thread is marked
+blocked in `MVM_reentrantmutex_lock`) holds by my reading, and OB121 is real by reading.
+
+### Findings
+
+| # | Finding | Evidence | What I would do |
+|---|---|---|---|
+| I1 (Important) | P1 (W2) says `MVM_calloc(num, size)` "with `num * size == 0` asks for `calloc(1, 1)`". A product that wraps is 0 too: `calloc(2**33, 2**31)` returns NULL today and `MVM_calloc` panics; W2 as worded would return a one-byte block for a 2**64-byte request, a heap overflow at the caller's first write. mimalloc's `mi_calloc` checks the product the same way | run: `review/calloc-wrap.c` (glibc: "num * size = 0; calloc(num, size) = NULL"); read: alloc.h 14-25 | word P1 and Q1 as "`num == 0 \|\| size == 0`", never the product; add `MVM_calloc(SIZE_MAX, 2)` (panics) to P1's unit test |
+| I2 (Important) | R1's placement (P4: `repossess`'s object branch "after the slot holds `orig_obj`" and `install_object_repos`, "before anything is freed or changed") cannot be had. When the slot holds `orig_obj`, `install_object_repos` has already pushed a backup and `orig_obj` onto the conflicts list, stored `orig_obj` in this unit's slot and set its context and index to this unit's (3145-3161). And the rows before it in the loop are already done: every STable row (taken over, `being_repossessed` set, 3557-3566) and every earlier object row, whose body `repossess` has freed with `gc_free` and zeroed (3509-3514). Under E2 (`3a656277e`) a refused load stays as it was ("What the reader had stubbed or begun to read stays in the context's slots as it was"), so a refusal there leaves objects the program holds emptied and owned by a context whose load failed | read: serialization.c 3130-3163, 3478-3566, 3727-3730; `git show 3a656277e` | put the check in a pass of its own in `MVM_serialization_deserialize`, after `collect_param_interns` and before the STable loop at 3727: for every repossession row, locate the original (`locate_sc`, `MVM_sc_get_object` / `MVM_sc_get_stable`) and refuse a young one. Nothing is changed before it, and the lazy demand's install (3279-3283) runs only inside the loops after it. Note in the register that the existing "already held an unexpected object" refusal (3504) has the earlier-rows half of this problem |
+| I3 (Important) | OB121 and R1 cover objects only; a young STable is the same hole. `MVM_gc_allocate_stable` takes the nursery unless the flag is raised (allocation.c 58); `nqp::scsetobj` of a fresh type object also pushes its STable into the hand-made context (`MVM_sc_set_object_op`, sc.c 250-255). A unit that repossesses an STable of that context (3532-3566) queues it, and `deserialize_stable` holds `st` in a C local across `deserialize_how_lazy`, `read_obj_ref` and `MVM_serialization_read_ref` (2861-2866), which can block in a demand | read | widen OB121 (and the register row, already committed in `66cd62d`) to "a repossessed object or STable"; the pass of I2 checks both; a second text, beside the STable neighbours (below) |
+| I4 (Important) | The refusal depends on collection timing, which Q2 does not say. An object is young until it has survived two nursery collections, so the same program (make the context, `nqp::scsetobj` a fresh object, load the unit) is refused or loads depending on how many collections ran between the two, which the program's allocations, the nursery size and `MVM_GC_DEBUG` decide. Q2's "no program loses anything it could rely on" is true; "one test" is deterministic only if it puts the fresh object in the slot right before the load and the load does not collect twice first | read (MoarVM promotes on the second survival); not run | state it as a fact in Q2; make B's test allocate the object immediately before the load and assert the refusal, and a second case that forces two collections first (`nqp::force_gc` twice) and loads; the owner may prefer a deterministic criterion (refuse a repossession from a context that no reader filled), which is a different option, not B |
+| I5 (Important) | The spec (Non-goals, last item) says defects found on the way "are fixed here only when they lie in the lines a listed fix rewrites, or by the owner's word". OB120 (MVMStaticFrameSpesh.c, not OB42's lines) and OB122 (NFA.c, NativeCall.c) are "decided by me" (section 5, 6.3: "no question asked"). OB120 is needed for OB42 to change anything, so its answer is clear, but it is still the owner's | read: spec lines 44-47 | add a question (Q4 below) |
+| I6 (Important) | Goal 2 of the spec asks each fix to be shown before and after on a C-REPR build and the default build. P1's only test that fails first is the gdb census on `kb5-d4` (Debug, C REPRs) after a rebuild of that configuration; the forced rows are tied to the base's instructions; the unit test does not fail first. So OB25 has no before/after on the default build | read: P1 Tests, section 7 | add a real reproduction: a pair of builds with `-Dmimalloc=false` (C REPRs and default) and an `LD_PRELOAD` shim whose `malloc(0)`/`calloc(n, 0)`/`calloc(0, n)` return NULL: before, both panic at start-up (`bytecode.c` 712); after, both run `ob25/*.nqp` and `.raku`. That also checks the census's claim that start-up panics, which is by reading today |
+| m1 | Section 2.1's evidence for mimalloc is the padding branch: alloc.c 209 (`xsize == 0` becomes one word) is under `#if (MI_PADDING)`, which is on only for debug, secure, valgrind or ASan tracking builds (types.h 144-149). The conclusion holds for the release builds by run (the fast path's block was non-NULL at +149 in the forced rows) | read | cite the run, and the padding line only for Debug |
+| m2 | W2's cost and a zero-cost variant are not in Q1. The four wrappers are inline at every call; `size ? size : 1` is one more test per allocation on every path (the spec's non-goal asks a hot-path fix to report instruction counts). For `malloc` and `calloc` the same contract costs nothing on the success path: on a NULL result, retry with one byte when the size is 0, else panic. Only `realloc` must change its argument, since `realloc(p, 0)` itself is what C23 leaves undefined | read | offer W2' (retry on NULL for malloc/calloc, `max(size, 1)` for realloc/recalloc) beside W2 in Q1 |
+| m3 | Section 2.2: `_Alignof` equals the padding form "everywhere" holds on the compilers here and on 32-bit x86, and the `-Wnull-pointer-subtraction` statement "from memory" is right: Clang and zig cc warn under `-Wextra` at every padding use, GCC does not. The "since GCC 8 and Clang 8" statement stays from memory: an older GCC's `_Alignof(long long)` on i386 gave 8. P3's `_Static_assert`s in `layout_probe.c` run only where the unit tests run (x86-64), so they would not catch that | run: `review/alignof-forms.c` (GCC 16.2.1, Clang 23.1.5, zig cc 0.16.0; x86-64 all 8; i386 padding 4, `_Alignof` 4, `__alignof__` 8 for `long long` and `double`; Clang/zig cc warn three times) | record the run in 2.2; put the compile-time checks in a C file every build compiles, with named probe structs (`struct mvm_align_probe_int64 { char c; MVMint64 h; };` and `offsetof` on it: defined in every C standard, unlike a struct defined in `offsetof`'s argument), so an old compiler fails the build rather than changing layouts |
+| m4 | Section 4 says "`fail_deserialize` puts its usual prefix in front of each": it puts none (it passes the format to `MVM_exception_throw_adhoc_free_va` as it is, 1506-1523 at the base, the same after E2) | read | drop the sentence |
+| m5 | P2's change to snapshots is larger than Q3 says. SpeshCandidate has an `unmanaged_size` (its bytecode, handlers, spesh slots...), so every snapshot's unmanaged total grows by all candidates; objects reached only through candidates (spesh slots, inlined static frames) appear for the first time; the type `SpeshCandidate` appears in type summaries. The format does not change (new strings only) | read: MVMSpeshCandidate.c table (`unmanaged_size`), heapsnapshot.c 474-482 | say so in Q3 (not measured: how much larger a Rakudo snapshot gets) |
+| m6 | The argument guard's references through `MVM_spesh_arg_guard_gc_describe` are index-kind (`MVM_profile_heap_add_collectable_rel_idx(..., i)`, arg_guard.c 632): a reader sees `[n]` from a StaticFrameSpesh to an STable, not a text; the proposal calls it "its existing texts: the node index" | read | either keep and say "by node index, without a text", or give them a text ("Spesh argument guard STable"); the function has no caller, so changing it costs nothing. One more choice for Q3 |
+| m7 | The frame item misses one more reference than `spesh_cand`: `extra->exit_handler_result`, which `MVM_gc_root_add_frame_roots_to_worklist` marks (roots.c 421-425) and the frame item does not describe (it names only the dynamic lexical cache name). It lies in the lines P2's third item rewrites | read | add it with the frame item ("Exit handler result"), or record it |
+| m8 | The OB24 strike text (6.1) says "every object deserialization allocates is old and stays marked through its context's `root_objects`". Objects the reader allocates that are not in `root_objects` (the arrays and hashes of `read_array_var` / `read_hash_str_var`, `read_aside_st`, the repossession backup) are kept by `MVMROOT` / temp roots (1822, 1850, 2858-2860, 3150), not by `root_objects` | read | "every object `deserialize_object` reads is old and in its context's `root_objects`; what the reader allocates beside them is rooted where it is held" |
+| m9 | Q2's A keeps P4's debug assertion (`flags2 & MVM_CF_SECOND_GEN`) while OB121 stays open: OB121's program then aborts a Debug build, which is a crash reachable from nqp; under B the assertion is unreachable | read | say so in Q2's A |
+| m10 | Paths: P2's test names `../PB-F-heap-snapshot-refs.py`; relative to `traces/llm/bench/` (the base the proposal declares) it is `ob-repro/PB-F-heap-snapshot-refs.py` | run (the stated path does not exist) | fix the path |
+
+### Per point of the brief
+
+1. **OB25.** The reproduction is sound as a simulation: the gdb script prints the three instructions it relies
+   on (the size into `%r12` at +88, the two `test %r15,%r15`), both builds match, and the panic is the wrapper's
+   (it prints the requested size, 0); the control `.chars` does not enter the function. The census is a lower
+   bound, as it says. The site list matches the census files. W2 changes nothing a caller relies on: on mimalloc
+   and glibc `malloc(0)`/`calloc` already give a block, so a NULL test on such a result (I read the ones on
+   `static_env`/`static_env_flags`, MVMStaticFrame.c 148, 298, frame.c 61: all guard a loop over the count) sees
+   the same; the only change is glibc's `realloc(p, 0)`, which I found used through computed sizes only
+   (`inline.c` 997, 1007; `shiftjis.c` 322; no literal `MVM_realloc(..., 0)` in `src/`), each storing the result
+   and freeing it later. No C caller treats `realloc(p, 0)` as a free. Zig: `std.mem.Allocator` 0.17.1 also
+   short-circuits zero lengths (Allocator.zig 320, 345, 385, 437); VMArray's `storage.alloc` and `grow` never
+   pass 0; the collector and the hash engine pass fixed sizes. W2 also removes a latent trap in `mvmRemap`
+   (`MVM_realloc(p, 0)` freeing `p` and returning NULL, which `remap` reads as "failed, still valid"), unreached
+   today because std never remaps to 0. Upstream's wrappers are the same file; CStruct, CPPStruct and CUnion
+   already use the "at least one byte" form with plain `calloc` (CStruct.c 426), a precedent for W2. W1 is as
+   described, except that its NULLs reach `memcpy(dest, NULL, 0)` (frame.c 199, MVMStaticFrame.c 90), undefined
+   before C2y. Corrections: I1, m1, m2, I6.
+2. **OB35.** By run: `_Alignof` gives the padding form's value for every type tried on x86-64 and i386 with
+   GCC 16, Clang 23 and zig cc 0.16, and `__alignof__` gives 8 for `long long` and `double` on i386 where both
+   give 4; so the trick gives the ABI alignment and `_Alignof` is its twin. The use count (39 in 13 REPR files,
+   plus `moar.h` 121) checks. No C++ in the tree includes `moar.h`, so `_Alignof` under `__GNUC__` (which g++
+   also defines) is not a problem today. The check: m3.
+3. **OB42/OB120.** P2's candidate `describe_refs` matches `gc_mark` line for line (type tuple's `type` and
+   `decont_type` for `i < cs->flag_count` when `type_tuple` is set; spesh slots; inlines' `sf`), and
+   StaticFrameSpesh's matches its `gc_mark` (statistics, guard, candidates). NULLs are skipped by
+   `MVM_profile_heap_add_collectable_rel_const_cstr`. The labels sit well beside the neighbours ("Spesh slot
+   entry", "Spesh inlined static frame"; the statistics' "type tuple type" / "type tuple deconted type",
+   stats.c 763, 765; the frame item's "Code reference", "Static frame"). The rerun on `kb5-zz` gives the same
+   0 / 1033. What readers would notice: m5, m6, m7.
+4. **OB24/OB121/OB122.** Every `deserialize_object` call is in `work_loop` (3103), whose four callers raise the
+   counter (3319, 3385, 3427, 3683); the counter is a count (`allocate_in_gen2++`/`--`, allocation.h), so a nested
+   demand's clear does not drop the outer one; the demand's install raises it (3279). The object is
+   `root_objects[i]` of the rooted context. Another thread's collection can run: `MVM_reentrantmutex_lock` marks
+   the thread blocked around `uv_mutex_lock` whenever the thread does not already hold the mutex, contended or
+   not, and roots `rm` itself because it may move (ReentrantMutex.c 145-149). OB121 is real by reading:
+   `resolve_dependencies` finds the context by handle only (2176), so a hand-made context with that handle is
+   used, and `install_object_repos` takes whatever is in its slot. I did not verify that no nqp or Rakudo load
+   repossesses a young object beyond the reading in the proposal. Option B: I2, I3, I4. The parameterization path
+   (3299-3313) runs before the counter is raised, but it adds no object to be read and
+   `MVM_6model_parametric_try_find_parameterization` does not allocate.
+5. **Questions:** below. Raku-visible "decided by me": none left once Q3 carries m5-m7 and Q4 is added (P3's
+   `_Alignof` and the `allocation.zig` comment are not visible and have one answer).
+
+### The questions of section 5, in the light of this
+
+- **Q1: reword.** "OB25: the wrappers and a zero size. W2: the four wrappers ask for at least one byte when a
+  size or a count is 0 (`num == 0 || size == 0`, never the product, which can wrap); `realloc(p, 0)` asks for
+  one byte. W2': the same contract at no cost on success: `malloc`/`calloc` retry with one byte only when the
+  allocator returns NULL for a zero size; `realloc`/`recalloc` as W2. W1: the wrappers accept NULL for a zero
+  size. C: fix the callers (open-ended: every frame without lexicals asks for 0 today). W2 and W2' change
+  nothing on mimalloc and glibc but `realloc(p, 0)` on glibc (a block instead of a free and NULL, which every
+  caller found stores and frees). Recommendation: W2' (or W2 if the owner prefers one form)."
+- **Q2: reword.** "OB24 and OB121: a repossession target, object or STable, that is still young. A: strike OB24
+  with the comment and an assertion, OB121 open (a Debug build then aborts on OB121's program). B: A, and a load
+  whose repossession table names a young object or STable is refused before any repossession is made (a pass
+  over the table before the STable loop), with R1 or R1s. The refusal depends on timing: a fresh object is young
+  until it has survived two collections, so the same program loads or is refused by how much it allocated
+  between making the object and loading the unit. C: root the object and re-derive the body pointers in every
+  REPR's `deserialize` (C and four Zig), with OB122's barriers. Recommendation: B."
+- **Q3: put,** with m5 (what grows in a snapshot), m6 (the guard's references: by index or with a text) and m7
+  (the exit handler result with the frame item) added as facts or sub-choices.
+- **Add Q4 (I5):** "Two defects found on the way, outside OB42's and OB24's lines: OB120 (StaticFrameSpesh
+  describes no candidate and no guard; without it OB42's fix changes no snapshot) and OB122 (four plain stores in
+  NFA.c and NativeCall.c readers; unreachable under Q2's B). Fix them in this task? Recommendation: OB120 yes;
+  OB122 yes (one `MVM_ASSIGN_REF` each, a no-op for old values)."
+- **Texts.** R1 as written reads well beside "Invalid object repossession slot %u encountered" and "Object
+  repossession slot %u already held an unexpected object"; "which this unit cannot repossess" names a unit the
+  neighbours do not, and "young" is collector jargon, which the neighbours (developer texts) can carry. Proposed:
+  "Object repossession slot %u targets an object that is not in the old generation" and, for I3, beside "STable
+  conflict detected during deserialization.": "STable repossession slot %u targets an STable that is not in the
+  old generation". Section 4's "usual prefix" sentence goes (m4).
+
+### Not checked by the reviewer
+
+No build: P1, P2, P3, P4 were not tried. The census and the forced gdb rows were not rerun (their outputs read);
+one OB42 row was rerun. OB121 and I3 not reproduced (no units compiled); I4's timing by reading only. GCC and
+Clang before version 8 (m3) not available. No real C library with a NULL `malloc(0)`. Every caller of the
+wrappers that tests a result for NULL (I read the ones named above, not all 501 computed-size lines). The Zig
+`gc/allocation.zig` 96-98 claim. What heap snapshot tools (moarperf, Rakudo's heap analyzer) do with the new
+type and references. The cost of W2/W2' in instructions.
