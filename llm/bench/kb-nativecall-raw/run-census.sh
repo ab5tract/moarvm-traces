@@ -23,6 +23,13 @@
 # line in WORK_DIR/log/stages.log. Before each stage the 1-minute load must
 # be under 2.0. Every stage runs under MemoryMax=10G. Stops at the first
 # stage that fails.
+#
+# The log of a stage is one file for all its processes: every process
+# appends, each line starts with the process's tag, and the process's first
+# line names its command line (the second census, written after the review
+# of the proposal; summarise-census.py beside this file reads it). `make
+# test` of nqp runs t/nativecall, that of Rakudo t/04-nativecall; roast is
+# not run by any stage.
 library_dir=$1; work_dir=$2
 [ $# -ge 2 ] || { echo "usage: run-census.sh LIBMOAR_DIR WORK_DIR [STAGE...]" >&2; exit 64; }
 shift 2
