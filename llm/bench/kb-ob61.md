@@ -361,3 +361,196 @@ Not every hit is at a page end (sa: in-page 0xe60).
 `.superpowers/ob61/` is 5.5 GB (2.5 GB before this round): seven prefixes of 57-60 MB, seven
 sources of 57 MB, the shared zig-cache at 3.8 GB, round2/ at 49 MB (two perf data files of 216 KB
 and 521 KB among them). Nothing was deleted.
+
+## Third round (2026-12-09)
+
+```
+Tip:       c72a59a64 (zig-known-bugs); the new build is a `git archive` export of it under
+           <MoarVM>/.superpowers/ob61/src/ob61-r3-w/MoarVM, prefix <MoarVM>/.superpowers/ob61/ob61-r3-w
+             ob61-r3-w  -Dasan=true -Dzig-gc=false + round 2's v4 + v8 (built 19:47, 19:50), then
+                        + v9 (20:33, 21:13); the prefix was rebuilt in place, so v8 is gone
+           and, run only: round 2's ob61-sh (3b7c7aca3, v4) for the spesh-off, JIT-off, control,
+           solo and second-lane rows
+Runner:    as round 2 (.superpowers/pb/kba-zz/bin/rakudo-m, the build's lib/ first in
+           LD_LIBRARY_PATH); test file a copy under .superpowers/ob61/round3/t, cwd round3
+Options:   ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66:handle_abort=1:disable_coredump=1;
+           each run under `systemd-run --user --scope -q -p MemoryMax=10G`, started at a 1-minute
+           load under 4.0 (solo rows under 2.0, second lane under 3.0); timeout 1800 s (v9: 2700 s);
+           at most 2 jobs of mine at a time
+Raw files: kb-ob61-raw/round3/ (patches/ob61-r3-v8.patch and ob61-r3-v9.patch, against c72a59a64
+           with v4 included; scripts/; tools/; reports/ (positive controls); runs/<tag>/rate.tsv,
+           runs/sh-solo/out-2.txt (the hit), runs/killed.tsv, runs/mvbk/ (standalone tests))
+Machine:   as round 2; perf_event_paranoid 1; THP enabled "always", defrag "madvise"; kernel
+           CONFIG_PREEMPT=y, CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y; glibc's non-temporal and rep-movsb
+           thresholds both 0x1800000 (24 MiB); another agent's jobs alongside (1-minute load 1.0-9.8)
+```
+
+### R3.1 In short
+
+- **The watchpoint works, and caught nothing** [ran]. `perf_event_open` breakpoints on every thread
+  are allowed here without root (paranoid 1), kernel writes included; the positive control (a
+  stray 4-byte store into a watched record) was caught with the writer's tid, IP and stack. No run
+  of the watchpoint builds (v8, v9) reached a corruption: 0 reports in 5 completed runs (v9), one
+  more timed out (v8).
+- **Spesh off, JIT off: no hits, and no answer** [ran]. ob61-sh (v4), `MVM_SPESH_DISABLE=1`: 0 in 4;
+  `MVM_JIT_DISABLE=1`: 0 in 4. But the same build with no option, under the same conditions, gave
+  0 in 3 (control), where round 2 had 3 in 4; with no option it hit 1 in 8 this round in all
+  (solo lane 1 in 2, second lane 0 in 3). So the zeros say the rate fell this evening, not that
+  the spesh worker or the JIT is the cause.
+- **The one hit has round 2's shape** [ran, runs/sh-solo/out-2.txt]: gc_seq 26, the scan before the
+  gen2 drain, a record pushed by `VMArray_gc_mark` for the big array; two low dwords 16 bytes apart
+  replaced, here by the low dwords 16 bytes further on.
+- **A reading of all eight reports (seven of round 2, this one)** [read]: the replaced pair always
+  starts at in-page offset 0xe60-0xfe0 and at offset 0x20 of a 64-byte cache line (the upper half
+  of the line), and the new values are the low dwords 16, 32 or 48 bytes further on. With v4's
+  watermark the record's page is read-only from zero to five pushes after its push until the
+  scan, so a user-space store in that window would have faulted; what is left is the push itself, the resize
+  copy (glibc `memcpy` into a fresh block, which then is protected), or a writer that does not go
+  through the user mapping (the kernel through its own mapping, or the hardware).
+- **The copy, without MoarVM, does not corrupt** [ran]: glibc's `memcpy` into fresh mappings with
+  the same alignment (backward AVX2 loop), 4 KiB faults, on each of the 24 CPUs in turn, and
+  AddressSanitizer's `realloc` growing a list as `presize_for` does: 2.4 TB copied in all, 0
+  wrong words.
+- **Not found: the writer.** No fix is proposed.
+
+### R3.2 The instrument (v8, v9; patches/ob61-r3-v8.patch, ob61-r3-v9.patch)
+
+Round 2's v4 (records, scan, watermark protection, free/realloc hook) plus:
+
+1. Watchpoints (v8): at each worklist create, every thread of `/proc/self/task` gets four perf
+   breakpoint events (`PERF_TYPE_BREAKPOINT`, `HW_BREAKPOINT_W`, 8 bytes, `exclude_kernel=0`,
+   `sigtrap=1`, `remove_on_exec=1`); the SIGTRAP handler prints the writing thread's tid and name,
+   the address, the IP after the store, sixteen stack words, a frame-pointer walk from the
+   interrupted RBP and `backtrace()`. In the gen2-roots adding phase, a push whose record word 0
+   lies at in-page offset 0xd00 or above moves the oldest of the four slots there, on every thread
+   (`PERF_EVENT_IOC_MODIFY_ATTRIBUTES`); all slots are parked on a static word before a record block
+   is freed and at each scan (the drain's pushes rewrite records).
+2. Verify at protection (v8): when a push's watermark makes pages read-only, every entry in them
+   is compared with its record first.
+3. The spesh worker's kernel tid is recorded with `gettid()` at its start (worker.c); a report
+   sends SIGUSR2 to every other thread, whose handler prints its stack the same way, and prints
+   the smaps entries of the list and the records, the watch slots and the last resize.
+4. Copy check (v9): each resize copy (list and records) is compared word by word with its source
+   before the source is freed; a difference prints each wrong word, its in-page offset and the
+   nearby source word whose low dword it holds, repeats the copy into a fresh block and compares
+   both again. `OB61_COPY=1` copies by a plain forward word loop instead of `memcpy` (not run).
+
+Positive controls [ran, reports/]: tools/wptest.c (user store, kernel `read()` into the word, a
+moved address, another thread: all four caught); `OB61_SELFTEST=4` (a stray store into a watched
+record after 20000 moves: watchpoint hit in `MVM_ob61_push` with its stack, then the
+verify-at-protection report, the spesh worker's stack from SIGUSR2: blocked in `uv_cond_wait` under
+`MVM_repr_shift_o`); `OB61_SELFTEST=5` (a bit flipped in the 31st checked copy: the copy check's
+report, the repeated copy clean). Cost: a v8/v9 run of subtests 17-18 took 1656-2163 s against
+741-1046 s for v4; `perf` puts 54-64 % of it in the kernel's `clear_page_erms` (page faults of the
+fresh blocks) and 12-17 % in the compare.
+
+### R3.3 Runs (subtests 17-18; killed runs are not counted)
+
+| tag | build | option | lane | completed | hit | clean run time |
+|---|---|---|---|---|---|---|
+| sh-nospesh | ob61-sh (v4) | `MVM_SPESH_DISABLE=1` | two jobs | 4 | 0 | 741-909 s |
+| sh-nojit | ob61-sh (v4) | `MVM_JIT_DISABLE=1` | two jobs | 4 | 0 | 844-1046 s |
+| sh-ctl | ob61-sh (v4) | none (control) | two jobs | 3 | 0 | 860-916 s |
+| sh-solo | ob61-sh (v4) | none | one job | 2 | 1 (run 2, 296 s) | 820 s |
+| sh-p2 | ob61-sh (v4) | none | beside w9s | 3 | 0 | 759-905 s |
+| w8 | ob61-r3-w (v8) | none | two jobs | 0 (run 1 timed out at 1800 s after 8 `ok`s; run 2 killed) | 0 | - |
+| w9, w9b | ob61-r3-w (v9) | none | two jobs | 3 | 0 | 2042-2163 s |
+| w9s | ob61-r3-w (v9) | none | one job, then beside sh-p2 | 2 | 0 | 1656, 1937 s |
+
+The sh-solo hit ran while tools/rgrow-asan (below) ran beside it, so "one job" is not a clean
+condition either. Round 2's v4 rows were 3 in 4 at load about 1.0, one job at a time; this round's
+v4 rows are 1 in 16 (with no option: 1 in 8). At round 2's 3 in 4, 0 in 11 (the two-job v4 rows)
+has probability 2e-7; at this round's rate the spesh-off and JIT-off zeros mean nothing.
+
+### R3.4 The hit [ran, runs/sh-solo/out-2.txt]
+
+gc_seq 26 (as sa and sh4b in round 2), list items 146510 alloc 292816 (sa: 146462/292716; sh4b:
+146501/292792), record 8290 at 0x7beee0c7dea0 (in-page 0xea0), pushed by VMArray.c:98 (push
+#14964) while marking the big array (elems 0x1ad7e, ssize 0x1b000). Words 0 (entry) and 2 (root)
+of the record: low dwords `f24fa3a8` and `0482e8d0` became `0482e8d0` and `00000000`, the low
+dwords of words 2 and 4 (16 bytes further on); the list entry is right (0x7beef24fa3a8).
+
+### R3.5 What the eight reports share [read]
+
+| hit | pair at in-page | offset in its cache line | new values from |
+|---|---|---|---|
+| sh v1 | 0xfe0, 0xff0 | 0x20 | (zeros) |
+| sh4 | 0xfe0, 0xff0 | 0x20 | (zeros) |
+| sh4b | 0xfe0, 0xff0 | 0x20 | +48 bytes |
+| sa | 0xe60, 0xe70 | 0x20 | +32 |
+| sh4c, s6, s7 | 0xee0, 0xef0 | 0x20 | +32 |
+| sh-solo 2 | 0xea0, 0xeb0 | 0x20 | +16 |
+
+Records are 80 bytes and page-aligned blocks, so a record word lies at a 16-byte boundary: under a
+uniform placement, eight of eight at offset 0x20 of a line has probability (1/4)^8, and eight of
+eight in the last 0x1a0 bytes of a page about (0x1a0/0x1000)^8. Neither is chance. What writes
+there:
+
+- v4 makes a record page read-only once a push's record ends past it (for the pairs above, zero
+  to five pushes after the record's own push) and keeps it so until the scan, except during a
+  resize, which copies the records into a fresh block and protects the copy at once (round 2's
+  self-tests 1-3 showed a stray store into a protected page faults). The corrupted records were
+  far below the last push (index 8290 of 146510). So a user-space store other than the push and
+  the copy would have faulted, and none did. For the solo hit a copy did come after the push: the
+  last resize was the doubling at 146408 items (alloc 292816); for round 2's hits it is not
+  known whether one did.
+- The resize copy is glibc's `memcpy` (through AddressSanitizer's interceptor) between two
+  page-aligned blocks, so `dst - src = 0 mod 4096` and, below 24 MiB, glibc runs its four-vector
+  AVX2 loop backward (the hot loop in `perf`: `vmovdqu 0x60/0x40/0x20/0(%rsi)` then `vmovdqa` to
+  `0x60/0x40/0x20/0(%rcx)`, libc+0x1765a0); the destination is a fresh mapping, so the copy faults
+  each 4 KiB page from its end (smaps of the blocks: AnonHugePages 0 kB). The pairs above are all
+  in the first 0x1a0 bytes such a copy writes into a page. In the uninstrumented runs the same kind
+  of copy happens: `presize_for` grows the list through `realloc`, which under AddressSanitizer
+  allocates, copies with `memcpy` and frees (ordinary builds use mimalloc, whose large blocks are
+  reused, not freshly faulted). This fits; it is not shown: no hit came from the v9 copy check.
+- The new values are the low dwords of the same block 16, 32 or 48 bytes further on, which a copy
+  of the block had in its registers or had just stored; no gc_mark function reached in this phase
+  stores at all [read, round 2's script scan], and nothing else holds a pointer into the record
+  block.
+
+### R3.6 Without MoarVM [ran, tools/, reports/]
+
+| test | what | copied | wrong words |
+|---|---|---|---|
+| mvbk-1 | glibc `memcpy`, reused page-aligned source into a fresh mapping, 0.5-12 MiB, 2 threads, 180 s | 85,513 copies, 559 GB | 0 |
+| mvbk-2 | as mvbk-1, 1 thread, `MADV_NOHUGEPAGE` (4 KiB faults), a touched header page before the block, sizes in 80-byte multiples, 150 s | 38,466, 243 GB | 0 |
+| percore-1 | mvbk-2's case pinned to each of the 24 logical CPUs in turn, 15 s each | 97,834, 617 GB | 0 on every CPU |
+| rgrow-1 | AddressSanitizer's `realloc` growing an 8-byte list to exactly `items + n` (as `presize_for`), every entry checked after every realloc, a second thread waiting on a condition variable, 600 s | 451,718 reallocs, 1.02 TB | 0 |
+
+mvbk-1 ran the first version of tools/mvbk.c (sizes in whole KiB, no nohuge or header argument);
+the file kept is the last version. So a backward AVX2 copy into freshly faulted pages is not
+enough on this machine, on any CPU; what else the MoarVM process adds is not known.
+
+### R3.7 Ruled out or tested
+
+- The spesh worker as a running writer: at the self-test 4 report its stack (SIGUSR2 to its kernel
+  tid) is `uv_cond_wait` under `MVM_repr_shift_o` [ran]; at the hit (v4) no stack was taken.
+- A user-space store into a record page between its protection and the scan: v4's protection
+  would have faulted [read, with round 2's self-tests].
+- glibc's memcpy alone (on every CPU) and AddressSanitizer's realloc alone as corrupters [ran, R3.6].
+- Spesh off or JIT off as cures: not tested in effect, the control did not hit (R3.3).
+
+### R3.8 Still open
+
+1. Whether the copy writes the bad dwords (v9's copy check with a hit), or the kernel or the
+   hardware does after it (a v9 hit with a clean copy check, then rr or a kernel-side trace).
+2. Why v4's rate this evening is 1 in 16 where round 2's was 3 in 4.
+3. What the MoarVM process adds to the copy that the standalone tests lack (the JIT's use of the
+   vector registers, signal or page-protection traffic, the ASan allocator's mapping layout).
+
+### R3.9 What a next attempt needs
+
+- v9 (copy check, watchpoints) in the solo lane, at round 2's load (about 1.0, one job), for as
+  long as it takes to get two or three hits: about 1650 s per clean run. A hit with a copy-check
+  report says the copy; a scan report with the copy check silent says something after it.
+- Then `OB61_COPY=1` (word-loop copies, no vector registers) against the default, for the rate.
+- If the copy is it: `tools/mvbk.c` with the MoarVM process's other traffic added (JIT-like vector
+  register use, `mprotect` of neighbouring pages, a second thread's page faults) to get a
+  reproduction without MoarVM; and a look at the machine (BIOS curve optimizer / PBO settings,
+  `mcelog`/`rasdaemon`), which is the owner's.
+- rr (the owner's Zen workaround) only if the copy check stays silent.
+
+### R3.10 Builds left
+
+`.superpowers/ob61/` is 6.0 GB: one new prefix (ob61-r3-w, 60 MB, v9) and its source (57 MB), the
+shared zig-cache at 4.2 GB (3.8 GB before this round), round3/ at 5.6 MB. Nothing was deleted.

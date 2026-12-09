@@ -1,0 +1,201 @@
+OB61: round 3 v8: watchpoints 1 (min in-page 0xd00), nohuge 0, pid 4014884
+OB61: watchpoints on tid 4014884 (rakudo-m): fds 4 5 6 7, kernel writes included
+OB61: watchpoints on tid 4014885 (spesh optimizer): fds 8 9 10 11, kernel writes included
+OB61: self-test 4 on index 24601
+1..2
+# Subtest: An operator name that holds a double angle
+OB61: self-test 4: a stray store into 0x7bdd929b3e80
+OB61: ==== WATCHPOINT hit 1: tid 4014884 (rakudo-m), si_code 6, addr 0x7bdd929b3e80, slot 0 (watching 0x7bdd929b3e80, push #277175), word now 00007bdd00000000, phase 7, spesh tid 4014885
+OB61:   watched record (from its word 0) 0x7bdd929b3e80: 00007bdd00000000 00007bdd9a557f10 00007e5da4a7f078 0000000000017c09 0000000000000000 0000000000018000 00007bdd98bba800 00007fdda6119fc0 0000000700000062 0000000000043ab7
+OB61:   the 64 bytes before it 0x7bdd929b3e40: 00007e5da4a7f078 0000000000017c09 0000000000000000 0000000000018000 00007bdd98bba800 00007fdda6119fc0 0000000700000062 0000000000043ab6
+OB61:     ip 0x7fdda6b5cd75 sp 0x7ffd04378580 bp 0x7ffd04378680
+OB61:     sp+00: 00000000000099c8 00007c4da47c08a0 00007c4da47c0880 00007fdda75135a0
+OB61:     sp+20: 00007bdd929b3e80 00000f89b48f8114 00000f7bb25367d9 00007bdd00000062
+OB61:     sp+40: 00007fdda6119fc0 00000f7bb4678a00 00007bdda33c5000 00000f89b48f8110
+OB61:     sp+60: 00000000000099c9 00000000b48f8117 00007c4da47c0888 00000f7bb25367d0
+OB61:     fp#0 ret 0x7fdda6bd1417 (bp 0x7ffd04378680)
+OB61:     fp#1 ret 0x7fdda6b69610 (bp 0x7ffd043786c0)
+OB61:     fp#2 ret 0x7fdda6b6b190 (bp 0x7ffd04378750)
+OB61:     fp#3 ret 0x7fdda6b5864a (bp 0x7ffd043787f0)
+OB61:     fp#4 ret 0x7fdda6b5a4d6 (bp 0x7ffd04378890)
+OB61:     fp#5 ret 0x7fdda6b5beba (bp 0x7ffd04378930)
+OB61:     fp#6 ret 0x7fdda6af714b (bp 0x7ffd043789f0)
+OB61:     fp#7 ret 0x7bdd9c78d121 (bp 0x7ffd04378aa0)
+OB61:     fp#8 ret 0x7fdda6accf87 (bp 0x7ffd04378bb0)
+OB61:     fp#9 ret 0x10033c5 (bp 0x7ffd04379370)
+OB61:     fp#10 ret 0x7fdda5427781 (bp 0x7ffd04379450)
+OB61:     fp#11 ret 0x7fdda54278b9 (bp 0x7ffd04379500)
+OB61:     fp#12 ret 0x1002945 (bp 0x7ffd04379560)
+OB61:     backtrace():
+/usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.so(___interceptor_backtrace+0x4c) [0x7fdda76b9d8c]
+../ob61-r3-w/lib/libmoar.so(+0x1363298) [0x7fdda6b63298]
+../ob61-r3-w/lib/libmoar.so(+0x1362992) [0x7fdda6b62992]
+/usr/lib/libc.so.6(+0x3e6f0) [0x7fdda543e6f0]
+../ob61-r3-w/lib/libmoar.so(MVM_ob61_push+0x985) [0x7fdda6b5cd75]
+../ob61-r3-w/lib/libmoar.so(+0x13d1417) [0x7fdda6bd1417]
+../ob61-r3-w/lib/libmoar.so(MVM_gc_root_add_gen2s_to_worklist+0x1c0) [0x7fdda6b69610]
+../ob61-r3-w/lib/libmoar.so(MVM_gc_collect+0x750) [0x7fdda6b6b190]
+../ob61-r3-w/lib/libmoar.so(+0x135864a) [0x7fdda6b5864a]
+../ob61-r3-w/lib/libmoar.so(MVM_gc_enter_from_allocator+0x8e6) [0x7fdda6b5a4d6]
+../ob61-r3-w/lib/libmoar.so(MVM_gc_allocate_object+0x47a) [0x7fdda6b5beba]
+../ob61-r3-w/lib/libmoar.so(MVM_frame_takeclosure+0x1eb) [0x7fdda6af714b]
+[0x7bdd9c78d121]
+OB61: ==== verify at protection (record pages, entries 39321..39372, at push of index 39372): an entry differs from its record while its page was still writable
+OB61:   thread 1 (tc 0x7d5da43e0080, OS thread of tc 0x7d5da43e0080), gc_seq 5, phase now 7 (gen2 roots (adding))
+OB61:   nursery tospace 0x7bdd9a412800 alloc 0x7bdd9a875638 limit 0x7bdd9b412800 fromspace 0x7bdda15ff800 size 16777216
+OB61:   worklist 0x7c4da47c0880: list 0x7bdd97a85000 items 39372 alloc 104797 include_gen2 0; copies list 0x7bdd97a85000 items 39372 alloc 104797; pushes 277179; frees checked 876
+OB61:   records 0x7bdd926b3000..0x7bdd92eb1d10 (alloc 104797), raw words of records 39365..39371:
+OB61:   rec[39365] 0x7bdd929b3d90: 00007bdd98c5ee88 00007bdd9a558018 00007e5da4a7f078 0000000000017c09 0000000000000000 0000000000018000 00007bdd98bba800 00007fdda6119fc0 0000000700000062 0000000000043ab4
+OB61:   rec[39366] 0x7bdd929b3de0: 00007bdd98c5ee90 00007bdd9a557fc0 00007e5da4a7f078 0000000000017c09 0000000000000000 0000000000018000 00007bdd98bba800 00007fdda6119fc0 0000000700000062 0000000000043ab5
+OB61:   rec[39367] 0x7bdd929b3e30: 00007bdd98c5ee98 00007bdd9a557f68 00007e5da4a7f078 0000000000017c09 0000000000000000 0000000000018000 00007bdd98bba800 00007fdda6119fc0 0000000700000062 0000000000043ab6
+OB61:   rec[39368] 0x7bdd929b3e80: 00007bdd00000000 00007bdd9a557f10 00007e5da4a7f078 0000000000017c09 0000000000000000 0000000000018000 00007bdd98bba800 00007fdda6119fc0 0000000700000062 0000000000043ab7
+OB61:   rec[39369] 0x7bdd929b3ed0: 00007bdd98c5eea8 00007bdd9a557e98 00007e5da4a7f078 0000000000017c09 0000000000000000 0000000000018000 00007bdd98bba800 00007fdda6119fc0 0000000700000062 0000000000043ab8
+OB61:   rec[39370] 0x7bdd929b3f20: 00007bdd98c5eeb0 00007bdd9a557e40 00007e5da4a7f078 0000000000017c09 0000000000000000 0000000000018000 00007bdd98bba800 00007fdda6119fc0 0000000700000062 0000000000043ab9
+OB61:   rec[39371] 0x7bdd929b3f70: 00007bdd98c5eeb8 00007bdd9a557de8 00007e5da4a7f078 0000000000017c09 0000000000000000 0000000000018000 00007bdd98bba800 00007fdda6119fc0 0000000700000062 0000000000043aba
+OB61:   list words 39365..39371:
+OB61:   list 0x7bdd97ad1e28: 00007bdd98c5ee88 00007bdd98c5ee90 00007bdd98c5ee98 00007bdd98c5eea0 00007bdd98c5eea8 00007bdd98c5eeb0 00007bdd98c5eeb8
+OB61:   index 39368: entry in list 0x7bdd98c5eea0
+OB61:   record: entry 0x7bdd00000000 value-at-push 0x7bdd9a557f10 root 0x7e5da4a7f078 phase 7 (gen2 roots (adding)) adder ./src/6model/reprs/VMArray.c:98 push #277175
+OB61:   record: root body at push: 0x17c09 (nil) 0x18000 0x7bdd98bba800
+OB61:   root 0x7e5da4a7f078: flags1 0x0 flags2 0x6 owner 1 size 56
+OB61:   root REPR VMArray (id 1), st 0x7ebda43e2578
+OB61:   root body now: 0x17c09 (nil) 0x18000 0x7bdd98bba800
+OB61:   describe the recorded entry 0x7bdd00000000:
+AddressSanitizer can not describe address in more detail (wild memory access suspected).
+OB61:   describe the list's entry 0x7bdd98c5eea0:
+0x7bdd98c5eea0 is located 673440 bytes inside of 786432-byte region [0x7bdd98bba800,0x7bdd98c7a800)
+allocated by thread T0 here:
+    #0 0x7fdda771d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7fdda6bd2985 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/src/core/alloc.h:65:17
+    #2 0x7fdda6bd2985 in set_size_internal_with <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/6model/reprs/VMArray.c:515:15
+    #3 0x7fdda6bcc240 in set_size_internal_caller_writes <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/6model/reprs/VMArray.c:543:5
+    #4 0x7fdda6bcc240 in MVM_VMArray_push <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/6model/reprs/VMArray.c:716:5
+    #5 0x7bdd9c790715  (<unknown module>)
+    #6 0x7fdda6accf86 in MVM_jit_code_enter <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/jit/interface.c:12:5
+    #7 0x7fdda6accf86 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/core/interp.c:6536:17
+    #8 0x0000010033c4 in main /tmp/kbasan.FNGtjo/suites/rakudo/src/vm/moar/runner/main.c:517:5
+    #9 0x7fdda5427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7fdda54278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x000001002944 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/rakudo-m+0x1002944)
+
+OB61:   describe root body word 3 at push 0x7bdd98bba800:
+0x7bdd98bba800 is located 0 bytes inside of 786432-byte region [0x7bdd98bba800,0x7bdd98c7a800)
+allocated by thread T0 here:
+    #0 0x7fdda771d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7fdda6bd2985 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/src/core/alloc.h:65:17
+    #2 0x7fdda6bd2985 in set_size_internal_with <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/6model/reprs/VMArray.c:515:15
+    #3 0x7fdda6bcc240 in set_size_internal_caller_writes <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/6model/reprs/VMArray.c:543:5
+    #4 0x7fdda6bcc240 in MVM_VMArray_push <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/6model/reprs/VMArray.c:716:5
+    #5 0x7bdd9c790715  (<unknown module>)
+    #6 0x7fdda6accf86 in MVM_jit_code_enter <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/jit/interface.c:12:5
+    #7 0x7fdda6accf86 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/core/interp.c:6536:17
+    #8 0x0000010033c4 in main /tmp/kbasan.FNGtjo/suites/rakudo/src/vm/moar/runner/main.c:517:5
+    #9 0x7fdda5427780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7fdda54278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x000001002944 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/rakudo-m+0x1002944)
+
+OB61:   the record below:
+OB61:   record: entry 0x7bdd98c5ee98 value-at-push 0x7bdd9a557f68 root 0x7e5da4a7f078 phase 7 (gen2 roots (adding)) adder ./src/6model/reprs/VMArray.c:98 push #277174
+OB61:   record: root body at push: 0x17c09 (nil) 0x18000 0x7bdd98bba800
+OB61:   the record above (stale or taken):
+OB61:   record: entry 0x7bdd98c5eea8 value-at-push 0x7bdd9a557e98 root 0x7e5da4a7f078 phase 7 (gen2 roots (adding)) adder ./src/6model/reprs/VMArray.c:98 push #277176
+OB61:   record: root body at push: 0x17c09 (nil) 0x18000 0x7bdd98bba800
+OB61:   stack:
+    #0 0x7fdda77286b6 in __sanitizer_print_stack_trace /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_stack.cpp:87:3
+    #1 0x7fdda6b5dbdc in ob61_report <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/worklist.c:568:5
+    #2 0x7fdda6b5ceab in MVM_ob61_push <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/worklist.c
+    #3 0x7fdda6bd1416 in VMArray_gc_mark <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/6model/reprs/VMArray.c:98:21
+    #4 0x7fdda6b6960f in MVM_gc_root_add_gen2s_to_worklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/roots.c:353:9
+    #5 0x7fdda6b6b18f in MVM_gc_collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/collect.c:149:13
+    #6 0x7fdda6b58649 in run_gc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/orchestrate.c:495:9
+    #7 0x7fdda6b5a4d5 in MVM_gc_enter_from_allocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/orchestrate.c:651:9
+    #8 0x7fdda6b5beb9 in MVM_gc_allocate_nursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/allocation.c:37:13
+    #9 0x7fdda6b5beb9 in MVM_gc_allocate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/src/gc/allocation.h:15:11
+    #10 0x7fdda6b5beb9 in MVM_gc_allocate_zeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/src/gc/allocation.h:21:12
+    #11 0x7fdda6b5beb9 in MVM_gc_allocate_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/allocation.c:87:29
+    #12 0x7fdda6af714a in MVM_frame_takeclosure <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/core/frame.c:1202:30
+    #13 0x7bdd9c78d120  (<unknown module>)
+
+OB61:   round 3: this tid 4014884, spesh tid 4014885, watch hits 1, watch moves 20004, pages verified at protection 15547
+OB61:   watch slot 0: 0x7bdd929b3e80 push #277175
+OB61:   watch slot 1: 0x7bdd929b3ed0 push #277176
+OB61:   watch slot 2: 0x7bdd929b3f20 push #277177
+OB61:   watch slot 3: 0x7bdd929b3f70 push #277178
+OB61:   resizes of this worklist 39, the last at push #245314
+OB61:   the reported record 0x7bdd929b3e80 (in-page 0xe80), its list word 0x7bdd97ad1e40 (in-page 0xe40)
+OB61:   smaps of the records 0x7bdd926b3000:
+OB61:     7bdd926b3000-7bdd929b4000 r--p 00000000 00:00 0 
+OB61:     Size:               3076 kB
+OB61:     Rss:                3076 kB
+OB61:     AnonHugePages:         0 kB
+OB61:     THPeligible:           0
+OB61:     VmFlags: rd mr mw me ac sd 
+OB61:   smaps of the list 0x7bdd97a85000:
+OB61:     7bdd97a85000-7bdd97ad1000 r--p 00000000 00:00 0 
+OB61:     Size:                304 kB
+OB61:     Rss:                 304 kB
+OB61:     AnonHugePages:         0 kB
+OB61:     THPeligible:           0
+OB61:     VmFlags: rd mr mw me ac sd 
+OB61:   stack of tid 4014885 (spesh optimizer):
+OB61:     ip 0x7fdda54a08f0 sp 0x7bdda15bc0f8 bp 0x7bdda15bc130
+OB61:     sp+00: 00007fdda5494c79 00007bdda15fd9c8 00000000ffffffff 00007c0da516cfa0
+OB61:     sp+20: 00007bdda15fd6c0 00007bdda15bc210 00007fdda6d628c2 00007bdda15bc1e0
+OB61:     sp+40: 00007fdda54974ec 00007cbda43e116c 00007cbda43e116c 00000001a47c0188
+OB61:     sp+60: 0000000000000041 00007fdda5497320 00007bdda15bc180 0000000000000000
+OB61:     fp#0 ret 0x7fdda54974ec (bp 0x7bdda15bc130)
+OB61:     fp#1 ret 0x7fdda69751e9 (bp 0x7bdda15bc1e0)
+OB61:     fp#2 ret 0x7fdda6c36a0c (bp 0x7bdda15bc1f0)
+OB61:     fp#3 ret 0x7fdda6bbaec6 (bp 0x7bdda15bc2b0)
+OB61:     fp#4 ret 0x7fdda6d5956f (bp 0x7bdda15bc330)
+OB61:     fp#5 ret 0x7fdda6b0de1b (bp 0x7bdda15bc470)
+OB61:     fp#6 ret 0x7fdda6a88842 (bp 0x7bdda15bc4d0)
+OB61:     fp#7 ret 0x7fdda6b0db4d (bp 0x7bdda15bcc90)
+OB61:     fp#8 ret 0x7fdda771a6a7 (bp 0x7bdda15bccd0)
+OB61:     fp#9 ret 0x58b480875010099 (bp 0x7fdda772aaa0)
+OB61:     backtrace():
+/usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.so(___interceptor_backtrace+0x4c) [0x7fdda76b9d8c]
+../ob61-r3-w/lib/libmoar.so(+0x1363298) [0x7fdda6b63298]
+../ob61-r3-w/lib/libmoar.so(+0x1362c14) [0x7fdda6b62c14]
+/usr/lib/libc.so.6(+0x3e6f0) [0x7fdda543e6f0]
+/usr/lib/libc.so.6(+0xa08f0) [0x7fdda54a08f0]
+/usr/lib/libc.so.6(+0x94c79) [0x7fdda5494c79]
+/usr/lib/libc.so.6(pthread_cond_wait+0x13c) [0x7fdda54974ec]
+../ob61-r3-w/lib/libmoar.so(uv_cond_wait+0x9) [0x7fdda69751e9]
+../ob61-r3-w/lib/libmoar.so(+0x1436a0c) [0x7fdda6c36a0c]
+../ob61-r3-w/lib/libmoar.so(MVM_repr_shift_o+0x126) [0x7fdda6bbaec6]
+../ob61-r3-w/lib/libmoar.so(+0x155956f) [0x7fdda6d5956f]
+../ob61-r3-w/lib/libmoar.so(+0x130de1b) [0x7fdda6b0de1b]
+../ob61-r3-w/lib/libmoar.so(MVM_interp_run+0x1d2) [0x7fdda6a88842]
+../ob61-r3-w/lib/libmoar.so(+0x130db4d) [0x7fdda6b0db4d]
+/usr/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.asan.so(+0x11a6a7) [0x7fdda771a6a7]
+/usr/lib/libc.so.6(+0x98042) [0x7fdda5498042]
+/usr/lib/libc.so.6(+0x12072c) [0x7fdda552072c]
+OB61:   stacks asked 1, printed 1
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==4014884==ERROR: AddressSanitizer: ABRT on unknown address 0x03e8003d4324 (pc 0x7fdda549a11c bp 0x7ffd04378490 sp 0x7ffd04378460 T0)
+    #0 0x7fdda549a11c  (/usr/lib/libc.so.6+0x9a11c) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #1 0x7fdda543e5cf in raise (/usr/lib/libc.so.6+0x3e5cf) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #2 0x7fdda5425684 in abort (/usr/lib/libc.so.6+0x25684) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7fdda6b5ceb5 in MVM_ob61_push <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/worklist.c
+    #4 0x7fdda6bd1416 in VMArray_gc_mark <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/6model/reprs/VMArray.c:98:21
+    #5 0x7fdda6b6960f in MVM_gc_root_add_gen2s_to_worklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/roots.c:353:9
+    #6 0x7fdda6b6b18f in MVM_gc_collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/collect.c:149:13
+    #7 0x7fdda6b58649 in run_gc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/orchestrate.c:495:9
+    #8 0x7fdda6b5a4d5 in MVM_gc_enter_from_allocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/orchestrate.c:651:9
+    #9 0x7fdda6b5beb9 in MVM_gc_allocate_nursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/allocation.c:37:13
+    #10 0x7fdda6b5beb9 in MVM_gc_allocate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/src/gc/allocation.h:15:11
+    #11 0x7fdda6b5beb9 in MVM_gc_allocate_zeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/src/gc/allocation.h:21:12
+    #12 0x7fdda6b5beb9 in MVM_gc_allocate_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/gc/allocation.c:87:29
+    #13 0x7fdda6af714a in MVM_frame_takeclosure <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-r3-w/MoarVM/./src/core/frame.c:1202:30
+    #14 0x7bdd9c78d120  (<unknown module>)
+
+==4014884==Register values:
+rax = 0x0000000000000000  rbx = 0x00000000003d4324  rcx = 0x00007fdda549a11c  rdx = 0x0000000000000006  
+rdi = 0x00000000003d4324  rsi = 0x00000000003d4324  rbp = 0x00007ffd04378490  rsp = 0x00007ffd04378460  
+ r8 = 0x00007fdda80c2ec0   r9 = 0x00007fffffffff01  r10 = 0x00007fffffffff01  r11 = 0x0000000000000246  
+r12 = 0x00000000000099c8  r13 = 0x00007bdd929b4008  r14 = 0x0000000000000006  r15 = 0x0000000000000301  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: ABRT (/usr/lib/libc.so.6+0x9a11c) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b) 
+==4014884==ABORTING

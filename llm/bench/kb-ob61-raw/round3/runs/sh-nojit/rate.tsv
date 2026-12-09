@@ -1,0 +1,6 @@
+# 2026-12-09 20:35:36 lib=../ob61-sh/lib file=t/sub-17-18.rakutest env=MVM_JIT_DISABLE=1 asan_extra=
+sh-nojit	1	exit 0	969s	load 2.83/4.74	ob61 0
+sh-nojit	2	exit 0	1046s	load 3.25/2.27	ob61 0
+sh-nojit	3	exit 0	844s	load 2.27/2.02	ob61 0
+sh-nojit	4	exit 0	885s	load 2.02/2.11	ob61 0
+done

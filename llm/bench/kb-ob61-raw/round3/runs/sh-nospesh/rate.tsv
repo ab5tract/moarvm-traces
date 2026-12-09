@@ -1,0 +1,6 @@
+# 2026-12-09 19:39:17 lib=../ob61-sh/lib file=t/sub-17-18.rakutest env=MVM_SPESH_DISABLE=1 asan_extra=
+sh-nospesh	1	exit 0	741s	load 3.04/3.04	ob61 0
+sh-nospesh	2	exit 0	864s	load 3.04/2.14	ob61 0
+sh-nospesh	3	exit 0	852s	load 2.14/3.12	ob61 0
+sh-nospesh	4	exit 0	909s	load 3.12/2.98	ob61 0
+done
