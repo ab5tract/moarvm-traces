@@ -1,0 +1,78 @@
+Rakudo make test on the Debug build kb5-d4 (240095695, -Doptimize=debug -Dzig-reprs=false), 2026-12-09 02:35:41 CET:
+t/02-rakudo/26-channel-closed-promise-race.t, SIGSEGV after 4 of its 10 tests. Stacks from the core (coredumpctl info), the crashing thread first.
+
+Stack trace of thread 3068633:
+#0  0x00007f06a455b8cf run_handler (libmoar.so + 0x95b8cf)
+#1  0x00007f06a455bdb4 MVM_exception_throwobj (libmoar.so + 0x95bdb4)
+#2  0x00007f06a45659b8 MVM_interp_run (libmoar.so + 0x9659b8)
+#3  0x00007f06a45a4e7f start_thread (libmoar.so + 0x9a4e7f)
+#4  0x00007f06a3898042 n/a (libc.so.6 + 0x98042)
+#5  0x00007f06a392072c n/a (libc.so.6 + 0x12072c)
+
+Stack trace of thread 3068632:
+#0  0x00007f06a47cf39f mi_theap_zalloc (libmoar.so + 0xbcf39f)
+#1  0x00007f06a47d02c2 mi_theap_calloc (libmoar.so + 0xbd02c2)
+#2  0x00007f06a47d0315 mi_calloc (libmoar.so + 0xbd0315)
+#3  0x00007f06a4595c7d MVM_calloc (libmoar.so + 0x995c7d)
+#4  0x00007f06a4597423 allocate_specialized_frame (libmoar.so + 0x997423)
+#5  0x00007f06a459659c MVM_frame_dispatch (libmoar.so + 0x99659c)
+#6  0x00007f069bfca68c n/a (n/a + 0x0)
+#7  0x00007f06a4793e40 MVM_jit_code_enter (libmoar.so + 0xb93e40)
+#8  0x00007f06a458b494 MVM_interp_run (libmoar.so + 0x98b494)
+#9  0x00007f06a45a4e7f start_thread (libmoar.so + 0x9a4e7f)
+#10 0x00007f06a3898042 n/a (libc.so.6 + 0x98042)
+#11 0x00007f06a392072c n/a (libc.so.6 + 0x12072c)
+
+Stack trace of thread 3068635:
+#0  0x00007f06a47e2ea0 mi_theap_tls_auth (libmoar.so + 0xbe2ea0)
+#1  0x00007f06a47bc4e5 _mi_theap_default (libmoar.so + 0xbbc4e5)
+#2  0x00007f06a47d0305 mi_calloc (libmoar.so + 0xbd0305)
+#3  0x00007f06a4595c7d MVM_calloc (libmoar.so + 0x995c7d)
+#4  0x00007f06a4597618 allocate_unspecialized_frame (libmoar.so + 0x997618)
+#5  0x00007f06a4596732 MVM_frame_dispatch (libmoar.so + 0x996732)
+#6  0x00007f06a4677f43 MVM_disp_program_run (libmoar.so + 0xa77f43)
+#7  0x00007f06a466be15 dispatch_monomorphic (libmoar.so + 0xa6be15)
+#8  0x00007f06a4585188 MVM_interp_run (libmoar.so + 0x985188)
+#9  0x00007f06a45a4e7f start_thread (libmoar.so + 0x9a4e7f)
+#10 0x00007f06a3898042 n/a (libc.so.6 + 0x98042)
+#11 0x00007f06a392072c n/a (libc.so.6 + 0x12072c)
+
+Stack trace of thread 3068634:
+#0  0x00007f06a466bdf5 dispatch_monomorphic (libmoar.so + 0xa6bdf5)
+#1  0x00007f06a4585188 MVM_interp_run (libmoar.so + 0x985188)
+#2  0x00007f06a45a4e7f start_thread (libmoar.so + 0x9a4e7f)
+#3  0x00007f06a3898042 n/a (libc.so.6 + 0x98042)
+#4  0x00007f06a392072c n/a (libc.so.6 + 0x12072c)
+
+Stack trace of thread 3068507:
+#0  0x00007f06a38a08f2 n/a (libc.so.6 + 0xa08f2)
+#1  0x00007f06a39209eb epoll_pwait (libc.so.6 + 0x1209eb)
+#2  0x00007f06a454b982 uv__io_poll (libmoar.so + 0x94b982)
+#3  0x00007f06a4528ad8 uv_run (libmoar.so + 0x928ad8)
+#4  0x00007f06a45d9b2c enter_loop (libmoar.so + 0x9d9b2c)
+#5  0x00007f06a45a5d16 thread_initial_invoke (libmoar.so + 0x9a5d16)
+#6  0x00007f06a455e4cc MVM_interp_run (libmoar.so + 0x95e4cc)
+#7  0x00007f06a45a4e7f start_thread (libmoar.so + 0x9a4e7f)
+#8  0x00007f06a3898042 n/a (libc.so.6 + 0x98042)
+#9  0x00007f06a392072c n/a (libc.so.6 + 0x12072c)
+
+Stack trace of thread 3068505:
+#0  0x00007f06a38a08f2 n/a (libc.so.6 + 0xa08f2)
+#1  0x00007f06a38e4aad clock_nanosleep (libc.so.6 + 0xe4aad)
+#2  0x00007f06a38f0ee7 __nanosleep (libc.so.6 + 0xf0ee7)
+#3  0x00007f06a45276d0 platform.time.sleepLoop (libmoar.so + 0x9276d0)
+#4  0x00007f06a45278e8 MVM_platform_sleep (libmoar.so + 0x9278e8)
+#5  0x00007f06a457660b MVM_interp_run (libmoar.so + 0x97660b)
+#6  0x00007f06a45a4e7f start_thread (libmoar.so + 0x9a4e7f)
+#7  0x00007f06a3898042 n/a (libc.so.6 + 0x98042)
+#8  0x00007f06a392072c n/a (libc.so.6 + 0x12072c)
+
+Stack trace of thread 3068506:
+#0  0x00007f06a38a08f2 n/a (libc.so.6 + 0xa08f2)
+#1  0x00007f06a3894c79 n/a (libc.so.6 + 0x94c79)
+#2  0x00007f06a38974ec pthread_cond_wait (libc.so.6 + 0x974ec)
+#3  0x00007f06a4545d2d uv_cond_wait (libmoar.so + 0x945d2d)
+#4  0x00007f06a463dbb3 shift (libmoar.so + 0xa3dbb3)
+#5  0x00007f06a456d459 MVM_interp_run (libmoar.so + 0x96d459)
+#6  0x00007f06a45a4e7f start_thread (libmoar.so + 0x9a4e7f)
+#7  0x00007f06a3898042 n/a (libc.so.6 + 0x98042)
