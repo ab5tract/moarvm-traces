@@ -1,0 +1,47 @@
+--- second-carray-union-elements.raku KB4_ELEMENT=CUnion
+bound element 0 of a CArray[AUnion]
+Unknown element type in CArray
+  in block  at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-nativecall-raw/repro-raku-second/work-kb5-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358
+  in block <unit> at second-carray-union-elements.raku line 13
+exit: 1
+--- second-carray-union-elements.raku KB4_ELEMENT=CPPStruct
+bound element 0 of a CArray[AStruct]
+Unknown element type in CArray
+  in block  at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-nativecall-raw/repro-raku-second/work-kb5-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358
+  in block <unit> at second-carray-union-elements.raku line 13
+exit: 1
+--- second-inline-struct-pointer-owner.raku
+case: refresh
+structs whose inner.arr no longer reads 11,22,33,44: 20000 of 20000; the first reads 0,0,938859520,0
+exit: 0
+--- second-inline-struct-pointer-owner.raku KB4_CASE=norefresh
+case: norefresh
+structs whose inner.arr no longer reads 11,22,33,44: 0 of 20000; the first reads 11,22,33,44
+exit: 0
+--- second-refresh-jit-carray.raku
+calls whose array still answered the child from before the call: 0 of 200000
+exit: 0
+--- second-refresh-jit-carray.raku MVM_JIT_DISABLE=1
+calls whose array still answered the child from before the call: 0 of 200000
+exit: 0
+--- second-refresh-union.raku
+struct after C cleared it: pointer in C = 0; arr is the type object
+union after C cleared it:  pointer in C = 0; arr is still the array bound before the call, [0] = 11
+union after Raku wrote 0 to the overlapping member: pointer in C = 0; arr is still the array bound before, [0] = 11
+exit: 0
+--- second-refresh-cycle.raku
+an array of arrays whose element 0 is the array itself
+timeout: the monitored command dumped core
+exit: 139
+--- second-refresh-cycle.raku KB4_CASE=norefresh
+an array of arrays whose element 0 is the array itself
+survived: norefresh
+exit: 0
+--- second-member-after-refresh.raku
+before: arr.elems = 2; arr[0], arr[1] = 1, 2
+after:  arr is the array that was bound: False; arr.elems = DIES: Don't know how many elements a C array returned from a library; arr[0], arr[1] = 1, 2
+exit: 0
+--- second-inline-array-index-three.raku
+c = 7; b.elems = 0
+after b[3] = 99 (one past the three declared): c = 99; b.elems = 4
+exit: 0

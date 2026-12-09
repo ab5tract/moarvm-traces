@@ -1,0 +1,5 @@
+prefix	setting	case	exit	output
+kb5-a4	spesh	second-inline-struct-pointer-owner.raku	1	case: refresh | ==PID=============================================================== | ==PID==ERROR: AddressSanitizer: heap-buffer-overflow on address ADDRESS at pc ADDRESS bp ADDRESS sp ADDRESS | READ of size 4 at ADDRESS |     in MVMP6int_get_int P6int.c:101 |     in at_pos CArray.c:276 | ADDRESS is located 20 bytes after 12-byte region [ADDRESS,ADDRESS) | SUMMARY: AddressSanitizer: heap-buffer-overflow /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6int.c:101:55 in MVMP6int_get_int | ==PID==ABORTING
+kb5-a4	spesh	second-inline-struct-pointer-owner.raku KB4_CASE=norefresh	0	case: norefresh | structs whose inner.arr no longer reads 11,22,33,44: 0 of 20000; the first reads 11,22,33,44
+kb5-az	spesh	second-inline-struct-pointer-owner.raku	0	case: refresh | structs whose inner.arr no longer reads 11,22,33,44: 20000 of 20000; the first reads 99,98,97,96
+kb5-az	spesh	second-inline-struct-pointer-owner.raku KB4_CASE=norefresh	0	case: norefresh | structs whose inner.arr no longer reads 11,22,33,44: 0 of 20000; the first reads 11,22,33,44

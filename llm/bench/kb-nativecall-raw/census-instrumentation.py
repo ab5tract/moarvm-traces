@@ -58,6 +58,9 @@
 #   SETUP_FAILED <library|symbol> <name>
 #   BINDTYPE member=<type> value=<type>
 #       a bind of a value that is not of the member's own type.
+#   ADDRESSES_FULL
+#       once per process, when the table of rooms and slots below is full
+#       (32768 addresses): from then on the events that rest on it undercount.
 #
 # Counted events (the key is one field, its parts separated by spaces):
 #   GET owner= kind= inlined= <cached|uncached>     get_attribute of an object member
@@ -81,6 +84,55 @@
 #   VARIADIC <P6int bits= unsigned=|register int|register uint>
 #   SETDIM <ok|cas-failed>, MDCLONE source_storage= destination_dimensions_block=
 #   READ <CArray|MultiDimArray|NativeRef|NativeCall> <fields>
+#
+# Added by the second revision of the proposal (the re-review's I4): the
+# Raku-visible changes of P7 that are not refusals. They rest on a table of
+# addresses: the room of every inlined member that was bound or got (with the
+# room's bytes and, where this process composed the struct, the declared
+# dimension of an inlined array), and the slot of every member whose cached
+# child a refresh dropped. An address is never taken out of the table, so C
+# memory that is freed and given out again can make an event fire for another
+# object; the struct blocks Raku makes are never freed (OB99). In MEMBER the
+# field dimensions_positional= is added: 1 for a concrete "dimensions" object
+# that is a VMArray or a P6opaque with a positional delegate, 0 for any other
+# concrete object (P8 refuses it, or its own REPR does), - for a type object
+# or none. Counted:
+#   ARRAY_ROOM op=<at_pos|bind_pos|elems> managed= elem_kind= dimension=<n|
+#        none|?> room_elems= index=<n|64+|negative|-> <inside|in-padding|
+#        past-room|negative|->
+#       an access to a CArray whose storage is the room of an inlined member:
+#       managed=1 is the array bound into a struct made by Raku (CStruct
+#       re-points it at the room), managed=0 a view. "in-padding" is an index
+#       at or past the declared dimension and inside the room; "past-room"
+#       one past the room (the next member, or past the block). dimension=?
+#       is a struct type this process did not compose (read from a file).
+#   ACCESS_AFTER_BIND owner= op=<get|bind>
+#       get_attribute / bind_attribute (any kind) on a struct object whose C
+#       memory is a room into which a struct value was bound by CStruct (the
+#       one combination that copies and re-points today). The bound value
+#       and what the member answers are ONE object today, so a write through
+#       the kept value (the aliasing P7 ends) and a write through
+#       $outer.member (which P7 keeps) cannot be told apart here: this is an
+#       upper bound of the first.
+#   GET_TYPEOBJECT owner= kind= inlined=1
+#       a get of an inlined member that answers a type object (CPPStruct
+#       reads the room's first 8 bytes as a pointer; P7 answers a view).
+#   BIND_INLINED_ARRAY owner= element_kind= managed= counted_elements=<n|64+>
+#        room_elems= dimension=
+#       a bind of a concrete CArray to an inlined array member (I2, Q1d, m4).
+#   BIND_INLINED_STRUCT owner= kind= value_children=<n>
+#       a bind of a concrete struct or union to an inlined member, with the
+#       number of concrete child objects the VALUE holds (what its pointer
+#       members point at and it alone owns).
+#   REFRESH_DROP owner= child_repr= inlined= child_managed=<0|1|-> <unchanged|
+#        changed|room-same|room-other|typeobject>
+#       a cached child dropped by MVM_nativecall_refresh. "unchanged": the
+#       slot still holds the child's pointer (OB101: the drop the fix ends);
+#       "room-same": the child is a view or a re-pointed value of the room.
+#       A string child has no pointer to compare, so its verdict is
+#       "changed" whenever the slot holds a string (child_repr tells).
+#   GET_AFTER_DROP owner= kind= inlined= dropped=<the verdict of the drop>
+#       the first get of a member after a refresh dropped its child.
 import sys
 
 prototypes = r'''#include "moar.h"
@@ -88,16 +140,24 @@ prototypes = r'''#include "moar.h"
 void kb4_census_log(const char *format, ...);
 void kb4_census_count(const char *format, ...);
 void kb4_census_member(MVMThreadContext *tc, const char *owner_repr, MVMSTable *owner_st,
-    MVMObject *member_type, MVMint64 inlined, MVMint32 bits, MVMint32 align,
+    MVMint32 attribute_index, MVMObject *member_type, MVMint64 inlined, MVMint32 bits, MVMint32 align,
     MVMObject *dimensions, MVMint64 num_dimensions);
 void kb4_census_element(MVMThreadContext *tc, const char *owner_repr, const char *site,
     MVMObject *element_type);
 void kb4_census_p6_compose(MVMThreadContext *tc, const char *repr_name, MVMSTable *st,
     int new_bits, int new_is_unsigned, int composed);
 void kb4_census_get(MVMThreadContext *tc, const char *owner_repr, MVMObject *member_type,
-    int cached, int inlined, void *room);
+    int cached, int inlined, void *room, MVMSTable *owner_st, MVMint64 attribute_index,
+    MVMint64 room_bytes, int answers_type_object);
 void kb4_census_bind(MVMThreadContext *tc, const char *owner_repr, MVMObject *value,
-    MVMObject *member_type, int inlined, void *room);
+    MVMObject *member_type, int inlined, void *room, MVMSTable *owner_st, MVMint64 attribute_index,
+    MVMint64 room_bytes);
+void kb4_census_struct_access(MVMThreadContext *tc, const char *owner_repr, const char *operation,
+    void *c_memory);
+void kb4_census_carray_access(MVMThreadContext *tc, const char *operation, MVMSTable *st, void *data,
+    MVMint64 index);
+void kb4_census_refresh_drop(MVMThreadContext *tc, const char *owner_repr, int inlined, MVMObject *child,
+    void *slot_address);
 void kb4_census_unsigned_argument(MVMThreadContext *tc, const char *target, MVMObject *value);
 /* The attribute kinds and the shift are the same numbers in the three struct
  * REPRs for what these two macros use: 0 is "in the struct", the slot of a
@@ -172,8 +232,22 @@ static unsigned long kb4_census_key_counts[KB4_CENSUS_KEYS];
 static int kb4_census_key_count;
 static struct { void *stable; int bits; int is_unsigned; const char *owner_repr; } kb4_census_layouts[KB4_CENSUS_LAYOUTS];
 static int kb4_census_layout_count;
-static void *kb4_census_rooms[KB4_CENSUS_ROOMS];
-static int kb4_census_room_count;
+#define KB4_CENSUS_DIMENSIONS 4096
+/* One table for the rooms of inlined members and for the slots of members
+ * whose cached child a refresh dropped. */
+static struct {
+    void *address;
+    MVMint64 room_bytes;       /* of a room; 0 when not known */
+    MVMint64 dimension;        /* of an inlined array: >= 0; -2 no shape; -1 not known */
+    unsigned char is_room;
+    unsigned char value_bound; /* a struct value was bound into this room by CStruct */
+    unsigned char dropped;     /* 0 none, else 1 + index into kb4_census_drop_verdicts */
+} kb4_census_addresses[KB4_CENSUS_ROOMS];
+static int kb4_census_address_count;
+static int kb4_census_addresses_full_logged;
+static const char *kb4_census_drop_verdicts[] = { "unchanged", "changed", "room-same", "room-other", "typeobject" };
+static struct { void *owner_stable; MVMint32 attribute_index; MVMint64 dimension; } kb4_census_dimensions[KB4_CENSUS_DIMENSIONS];
+static int kb4_census_dimension_count;
 
 static void kb4_census_write(const char *text, int length) {
     if (write(kb4_census_fd, text, length) < 0)
@@ -288,44 +362,109 @@ static void kb4_census_note_layout(void *member_stable, int bits, int is_unsigne
     }
     pthread_mutex_unlock(&kb4_census_mutex);
 }
-/* The addresses of the rooms of inlined members that were bound or got. */
-static unsigned kb4_census_room_slot(void *room) {
-    return (unsigned)(((uintptr_t)room >> 3) * 2654435761u) % KB4_CENSUS_ROOMS;
+/* The addresses of the rooms of inlined members that were bound or got, and
+ * of the slots whose child a refresh dropped. Callers hold the mutex. */
+static unsigned kb4_census_address_slot(void *address) {
+    return (unsigned)(((uintptr_t)address >> 3) * 2654435761u) % KB4_CENSUS_ROOMS;
+}
+/* The entry of an address, or -1. */
+static int kb4_census_find_address_locked(void *address) {
+    unsigned table_slot = kb4_census_address_slot(address);
+    int probes;
+    if (!address)
+        return -1;
+    for (probes = 0; probes < KB4_CENSUS_ROOMS && kb4_census_addresses[table_slot].address; probes++) {
+        if (kb4_census_addresses[table_slot].address == address)
+            return (int)table_slot;
+        table_slot = (table_slot + 1) % KB4_CENSUS_ROOMS;
+    }
+    return -1;
+}
+/* The entry of an address, made if it is not there; -1 when the table is full. */
+static int kb4_census_enter_address_locked(void *address, int *table_is_full) {
+    unsigned table_slot = kb4_census_address_slot(address);
+    int probes;
+    *table_is_full = 0;
+    if (!address)
+        return -1;
+    for (probes = 0; probes < KB4_CENSUS_ROOMS && kb4_census_addresses[table_slot].address; probes++) {
+        if (kb4_census_addresses[table_slot].address == address)
+            return (int)table_slot;
+        table_slot = (table_slot + 1) % KB4_CENSUS_ROOMS;
+    }
+    if (kb4_census_address_count >= KB4_CENSUS_ROOMS / 2) {
+        if (!kb4_census_addresses_full_logged) {
+            kb4_census_addresses_full_logged = 1;
+            *table_is_full = 1;
+        }
+        return -1;
+    }
+    kb4_census_addresses[table_slot].address    = address;
+    kb4_census_addresses[table_slot].room_bytes = 0;
+    kb4_census_addresses[table_slot].dimension  = -1;
+    kb4_census_address_count++;
+    return (int)table_slot;
 }
 static int kb4_census_is_room(void *address) {
-    unsigned room_slot = kb4_census_room_slot(address);
-    int found = 0, probes;
-    if (!address)
+    int entry, found;
+    if (!address || !kb4_census_address_count)
         return 0;
     pthread_mutex_lock(&kb4_census_mutex);
-    for (probes = 0; probes < KB4_CENSUS_ROOMS && kb4_census_rooms[room_slot]; probes++) {
-        if (kb4_census_rooms[room_slot] == address) {
-            found = 1;
-            break;
-        }
-        room_slot = (room_slot + 1) % KB4_CENSUS_ROOMS;
-    }
+    entry = kb4_census_find_address_locked(address);
+    found = entry >= 0 && kb4_census_addresses[entry].is_room;
     pthread_mutex_unlock(&kb4_census_mutex);
     return found;
 }
-static void kb4_census_note_room(void *room) {
-    unsigned room_slot = kb4_census_room_slot(room);
-    int probes;
+static void kb4_census_note_room(void *room, MVMint64 room_bytes, MVMint64 dimension, int value_bound) {
+    int entry, table_is_full;
     if (!room)
         return;
     pthread_mutex_lock(&kb4_census_mutex);
-    if (kb4_census_room_count < KB4_CENSUS_ROOMS / 2) {
-        for (probes = 0; probes < KB4_CENSUS_ROOMS && kb4_census_rooms[room_slot]; probes++) {
-            if (kb4_census_rooms[room_slot] == room)
-                break;
-            room_slot = (room_slot + 1) % KB4_CENSUS_ROOMS;
-        }
-        if (!kb4_census_rooms[room_slot]) {
-            kb4_census_rooms[room_slot] = room;
-            kb4_census_room_count++;
-        }
+    entry = kb4_census_enter_address_locked(room, &table_is_full);
+    if (entry >= 0) {
+        kb4_census_addresses[entry].is_room    = 1;
+        kb4_census_addresses[entry].room_bytes = room_bytes;
+        kb4_census_addresses[entry].dimension  = dimension;
+        if (value_bound)
+            kb4_census_addresses[entry].value_bound = 1;
     }
     pthread_mutex_unlock(&kb4_census_mutex);
+    if (table_is_full)
+        kb4_census_log("ADDRESSES_FULL\n");
+}
+/* The declared dimension of the inlined array at an attribute of a struct
+ * type this process composed: >= 0, -2 for an array without a shape, -1 when
+ * not known. */
+static void kb4_census_note_dimension(void *owner_stable, MVMint32 attribute_index, MVMint64 dimension) {
+    int dimension_index;
+    if (!owner_stable)
+        return;
+    pthread_mutex_lock(&kb4_census_mutex);
+    for (dimension_index = 0; dimension_index < kb4_census_dimension_count; dimension_index++)
+        if (kb4_census_dimensions[dimension_index].owner_stable == owner_stable
+                && kb4_census_dimensions[dimension_index].attribute_index == attribute_index)
+            break;
+    if (dimension_index < KB4_CENSUS_DIMENSIONS) {
+        kb4_census_dimensions[dimension_index].owner_stable    = owner_stable;
+        kb4_census_dimensions[dimension_index].attribute_index = attribute_index;
+        kb4_census_dimensions[dimension_index].dimension       = dimension;
+        if (dimension_index == kb4_census_dimension_count)
+            kb4_census_dimension_count++;
+    }
+    pthread_mutex_unlock(&kb4_census_mutex);
+}
+static MVMint64 kb4_census_dimension_of(void *owner_stable, MVMint64 attribute_index) {
+    MVMint64 dimension = -1;
+    int dimension_index;
+    pthread_mutex_lock(&kb4_census_mutex);
+    for (dimension_index = 0; dimension_index < kb4_census_dimension_count; dimension_index++)
+        if (kb4_census_dimensions[dimension_index].owner_stable == owner_stable
+                && kb4_census_dimensions[dimension_index].attribute_index == attribute_index) {
+            dimension = kb4_census_dimensions[dimension_index].dimension;
+            break;
+        }
+    pthread_mutex_unlock(&kb4_census_mutex);
+    return dimension;
 }
 static int kb4_census_composed(MVMObject *type) {
     switch (REPR(type)->ID) {
@@ -343,11 +482,12 @@ static int kb4_census_composed(MVMObject *type) {
     }
 }
 void kb4_census_member(MVMThreadContext *tc, const char *owner_repr, MVMSTable *owner_st,
-        MVMObject *member_type, MVMint64 inlined, MVMint32 bits, MVMint32 align,
+        MVMint32 attribute_index, MVMObject *member_type, MVMint64 inlined, MVMint32 bits, MVMint32 align,
         MVMObject *dimensions, MVMint64 num_dimensions) {
     const MVMStorageSpec *spec;
     const char *member_kind = "reference";
     const char *dimensions_repr = "none";
+    const char *dimensions_positional = "-";
     const char *element_name = "-";
     int dimensions_concrete = 0, element_composed = -1;
     MVMint32 member_repr_id;
@@ -382,16 +522,24 @@ void kb4_census_member(MVMThreadContext *tc, const char *owner_repr, MVMSTable *
             if (num_dimensions > 0)
                 dim_one = MVM_repr_at_pos_i(tc, dimensions, 0);
         }
+        if (member_repr_id == MVM_REPR_ID_MVMCArray)
+            kb4_census_note_dimension(owner_st, attribute_index, num_dimensions > 0 ? dim_one : -2);
     }
     if (dimensions && !MVM_is_null(tc, dimensions)) {
         dimensions_repr     = REPR(dimensions)->name;
         dimensions_concrete = IS_CONCRETE(dimensions) ? 1 : 0;
+        if (dimensions_concrete)
+            dimensions_positional = REPR(dimensions)->ID == MVM_REPR_ID_VMArray
+                    || (REPR(dimensions)->ID == MVM_REPR_ID_P6opaque && STABLE(dimensions)->REPR_data
+                        && ((MVMP6opaqueREPRData *)STABLE(dimensions)->REPR_data)->pos_del_slot >= 0)
+                ? "1" : "0";
     }
-    kb4_census_log("MEMBER\t%s\t%s\t%s\t%s\t%s\tbits=%d\talign=%d\tcomposed=%d\tused=%d\tdimensions=%s:%d\tnum_dimensions=%ld\tdim_one=%ld\telement=%s:%d\n",
+    kb4_census_log("MEMBER\t%s\t%s\t%s\t%s\t%s\tbits=%d\talign=%d\tcomposed=%d\tused=%d\tdimensions=%s:%d\tnum_dimensions=%ld\tdim_one=%ld\telement=%s:%d\tdimensions_positional=%s\n",
         owner_repr, owner_st ? MVM_6model_get_stable_debug_name(tc, owner_st) : "?",
         MVM_6model_get_debug_name(tc, member_type), REPR(member_type)->name, member_kind,
         (int)bits, (int)align, kb4_census_composed(member_type), (int)STABLE(member_type)->type_has_been_used,
-        dimensions_repr, dimensions_concrete, (long)num_dimensions, (long)dim_one, element_name, element_composed);
+        dimensions_repr, dimensions_concrete, (long)num_dimensions, (long)dim_one, element_name, element_composed,
+        dimensions_positional);
 }
 void kb4_census_element(MVMThreadContext *tc, const char *owner_repr, const char *site,
         MVMObject *element_type) {
@@ -441,6 +589,36 @@ static void * kb4_census_c_memory(MVMObject *value) {
         default:                       return NULL;
     }
 }
+/* The number of concrete child objects a struct or union value holds. */
+static int kb4_census_value_children(MVMObject *value) {
+    MVMObject **child_objs = NULL;
+    MVMint32 num_child_objs = 0, child_index;
+    int children = 0;
+    if (!STABLE(value)->REPR_data)
+        return 0;
+    switch (REPR(value)->ID) {
+        case MVM_REPR_ID_MVMCStruct:
+            child_objs     = ((MVMCStruct *)value)->body.child_objs;
+            num_child_objs = ((MVMCStructREPRData *)STABLE(value)->REPR_data)->num_child_objs;
+            break;
+        case MVM_REPR_ID_MVMCPPStruct:
+            child_objs     = ((MVMCPPStruct *)value)->body.child_objs;
+            num_child_objs = ((MVMCPPStructREPRData *)STABLE(value)->REPR_data)->num_child_objs;
+            break;
+        case MVM_REPR_ID_MVMCUnion:
+            child_objs     = ((MVMCUnion *)value)->body.child_objs;
+            num_child_objs = ((MVMCUnionREPRData *)STABLE(value)->REPR_data)->num_child_objs;
+            break;
+        default:
+            return 0;
+    }
+    if (!child_objs)
+        return 0;
+    for (child_index = 0; child_index < num_child_objs; child_index++)
+        if (child_objs[child_index] && IS_CONCRETE(child_objs[child_index]))
+            children++;
+    return children;
+}
 static MVMint64 kb4_census_struct_size(MVMObject *type) {
     if (!STABLE(type)->REPR_data)
         return -1;
@@ -452,20 +630,84 @@ static MVMint64 kb4_census_struct_size(MVMObject *type) {
     }
 }
 void kb4_census_get(MVMThreadContext *tc, const char *owner_repr, MVMObject *member_type,
-        int cached, int inlined, void *room) {
+        int cached, int inlined, void *room, MVMSTable *owner_st, MVMint64 attribute_index,
+        MVMint64 room_bytes, int answers_type_object) {
+    int dropped = 0;
     if (!kb4_census_ready())
         return;
     kb4_census_count("GET owner=%s kind=%s inlined=%d %s", owner_repr,
         member_type ? REPR(member_type)->name : "?", inlined, cached ? "cached" : "uncached");
+    if (answers_type_object)
+        kb4_census_count("GET_TYPEOBJECT owner=%s kind=%s inlined=%d", owner_repr,
+            member_type ? REPR(member_type)->name : "?", inlined);
+    /* The first get after a refresh dropped this member's child. */
+    if (kb4_census_address_count) {
+        int entry;
+        pthread_mutex_lock(&kb4_census_mutex);
+        entry = kb4_census_find_address_locked(room);
+        if (entry >= 0) {
+            dropped = kb4_census_addresses[entry].dropped;
+            kb4_census_addresses[entry].dropped = 0;
+        }
+        pthread_mutex_unlock(&kb4_census_mutex);
+    }
+    if (dropped)
+        kb4_census_count("GET_AFTER_DROP owner=%s kind=%s inlined=%d dropped=%s", owner_repr,
+            member_type ? REPR(member_type)->name : "?", inlined, kb4_census_drop_verdicts[dropped - 1]);
     if (inlined)
-        kb4_census_note_room(room);
+        kb4_census_note_room(room, room_bytes,
+            member_type && REPR(member_type)->ID == MVM_REPR_ID_MVMCArray
+                ? kb4_census_dimension_of(owner_st, attribute_index) : -1, 0);
 }
 void kb4_census_bind(MVMThreadContext *tc, const char *owner_repr, MVMObject *value,
-        MVMObject *member_type, int inlined, void *room) {
+        MVMObject *member_type, int inlined, void *room, MVMSTable *owner_st, MVMint64 attribute_index,
+        MVMint64 room_bytes) {
     const char *value_state = "typeobject", *type_verdict = "-", *memory_verdict = "none";
     char size_verdict[32] = "-";
+    MVMint64 dimension = -1;
+    int value_bound = 0;
     if (!kb4_census_ready())
         return;
+    if (inlined && member_type && REPR(member_type)->ID == MVM_REPR_ID_MVMCArray)
+        dimension = kb4_census_dimension_of(owner_st, attribute_index);
+    /* A bind ends the wait for the first get after a dropped child. */
+    if (kb4_census_address_count) {
+        int entry;
+        pthread_mutex_lock(&kb4_census_mutex);
+        entry = kb4_census_find_address_locked(room);
+        if (entry >= 0)
+            kb4_census_addresses[entry].dropped = 0;
+        pthread_mutex_unlock(&kb4_census_mutex);
+    }
+    if (inlined && value && IS_CONCRETE(value) && member_type && REPR(value)->ID == REPR(member_type)->ID) {
+        if (REPR(value)->ID == MVM_REPR_ID_MVMCArray) {
+            MVMCArrayREPRData *value_repr_data = (MVMCArrayREPRData *)STABLE(value)->REPR_data;
+            MVMCArrayBody *value_body = &((MVMCArray *)value)->body;
+            MVMint64 element_size = value_repr_data && value_repr_data->elem_size > 0 ? value_repr_data->elem_size : 1;
+            char counted_text[32], dimension_text[32];
+            if (!value_body->managed)
+                snprintf(counted_text, sizeof(counted_text), "unknown");
+            else if (value_body->elems < 64)
+                snprintf(counted_text, sizeof(counted_text), "%d", (int)value_body->elems);
+            else
+                snprintf(counted_text, sizeof(counted_text), "64+");
+            if (dimension >= 0)
+                snprintf(dimension_text, sizeof(dimension_text), "%ld", (long)dimension);
+            else
+                snprintf(dimension_text, sizeof(dimension_text), "%s", dimension == -2 ? "none" : "?");
+            kb4_census_count("BIND_INLINED_ARRAY owner=%s element_kind=%d managed=%d counted_elements=%s room_elems=%ld dimension=%s",
+                owner_repr, value_repr_data ? (int)value_repr_data->elem_kind : 0, (int)value_body->managed,
+                counted_text, (long)(room_bytes / element_size), dimension_text);
+        }
+        else {
+            kb4_census_count("BIND_INLINED_STRUCT owner=%s kind=%s value_children=%d", owner_repr,
+                REPR(value)->name, kb4_census_value_children(value));
+            /* CStruct copies a CStruct value into the room and re-points the
+             * value at it: from here on the value and the member are one. */
+            if (strcmp(owner_repr, "CStruct") == 0 && REPR(value)->ID == MVM_REPR_ID_MVMCStruct)
+                value_bound = 1;
+        }
+    }
     if (value && IS_CONCRETE(value)) {
         void *value_memory = kb4_census_c_memory(value);
         value_state = "concrete";
@@ -498,7 +740,101 @@ void kb4_census_bind(MVMThreadContext *tc, const char *owner_repr, MVMObject *va
         member_type ? REPR(member_type)->name : "?", inlined, value_state, type_verdict, size_verdict,
         memory_verdict);
     if (inlined)
-        kb4_census_note_room(room);
+        kb4_census_note_room(room, room_bytes, dimension, value_bound);
+}
+/* get_attribute / bind_attribute on a struct object whose C memory is a room
+ * a struct value was bound into (the value and the member are one object). */
+void kb4_census_struct_access(MVMThreadContext *tc, const char *owner_repr, const char *operation,
+        void *c_memory) {
+    int value_bound = 0, entry;
+    if (!kb4_census_ready() || !kb4_census_address_count || !c_memory)
+        return;
+    pthread_mutex_lock(&kb4_census_mutex);
+    entry = kb4_census_find_address_locked(c_memory);
+    if (entry >= 0)
+        value_bound = kb4_census_addresses[entry].is_room && kb4_census_addresses[entry].value_bound;
+    pthread_mutex_unlock(&kb4_census_mutex);
+    if (value_bound)
+        kb4_census_count("ACCESS_AFTER_BIND owner=%s op=%s", owner_repr, operation);
+}
+/* at_pos, bind_pos and elems of a CArray whose storage is the room of an
+ * inlined member. */
+void kb4_census_carray_access(MVMThreadContext *tc, const char *operation, MVMSTable *st, void *data,
+        MVMint64 index) {
+    MVMCArrayBody     *body      = (MVMCArrayBody *)data;
+    MVMCArrayREPRData *repr_data = (MVMCArrayREPRData *)st->REPR_data;
+    MVMint64 room_bytes = 0, dimension = -1, element_size;
+    char index_text[32], dimension_text[32];
+    const char *verdict = "-";
+    int entry, is_room = 0;
+    if (!kb4_census_ready() || !kb4_census_address_count || !repr_data || !body->storage)
+        return;
+    pthread_mutex_lock(&kb4_census_mutex);
+    entry = kb4_census_find_address_locked(body->storage);
+    if (entry >= 0 && kb4_census_addresses[entry].is_room) {
+        is_room    = 1;
+        room_bytes = kb4_census_addresses[entry].room_bytes;
+        dimension  = kb4_census_addresses[entry].dimension;
+    }
+    pthread_mutex_unlock(&kb4_census_mutex);
+    if (!is_room)
+        return;
+    element_size = repr_data->elem_size > 0 ? repr_data->elem_size : 1;
+    if (dimension >= 0)
+        snprintf(dimension_text, sizeof(dimension_text), "%ld", (long)dimension);
+    else
+        snprintf(dimension_text, sizeof(dimension_text), "%s", dimension == -2 ? "none" : "?");
+    if (strcmp(operation, "elems") == 0)
+        snprintf(index_text, sizeof(index_text), "-");
+    else if (index < 0) {
+        snprintf(index_text, sizeof(index_text), "negative");
+        verdict = "negative";
+    }
+    else {
+        if (index < 64)
+            snprintf(index_text, sizeof(index_text), "%d", (int)index);
+        else
+            snprintf(index_text, sizeof(index_text), "64+");
+        if (index >= room_bytes / element_size)
+            verdict = "past-room";
+        else if (dimension >= 0 && index >= dimension)
+            verdict = "in-padding";
+        else
+            verdict = "inside";
+    }
+    kb4_census_count("ARRAY_ROOM op=%s managed=%d elem_kind=%d dimension=%s room_elems=%ld index=%s %s", operation,
+        (int)body->managed, (int)repr_data->elem_kind, dimension_text, (long)(room_bytes / element_size),
+        index_text, verdict);
+}
+/* A cached child that MVM_nativecall_refresh is about to drop. slot_address
+ * is where the member (or the array element) is in the C memory. */
+void kb4_census_refresh_drop(MVMThreadContext *tc, const char *owner_repr, int inlined, MVMObject *child,
+        void *slot_address) {
+    int verdict_index, entry, table_is_full = 0;
+    const char *child_managed = "-";
+    if (!kb4_census_ready() || !child)
+        return;
+    if (!IS_CONCRETE(child))
+        verdict_index = 4;
+    else {
+        void *child_pointer = REPR(child)->ID == MVM_REPR_ID_MVMCPointer
+            ? ((MVMCPointer *)child)->body.ptr : kb4_census_c_memory(child);
+        if (REPR(child)->ID == MVM_REPR_ID_MVMCArray)
+            child_managed = ((MVMCArray *)child)->body.managed ? "1" : "0";
+        if (inlined)
+            verdict_index = slot_address == child_pointer ? 2 : 3;
+        else
+            verdict_index = *(void **)slot_address == child_pointer ? 0 : 1;
+    }
+    kb4_census_count("REFRESH_DROP owner=%s child_repr=%s inlined=%d child_managed=%s %s", owner_repr,
+        REPR(child)->name, inlined, child_managed, kb4_census_drop_verdicts[verdict_index]);
+    pthread_mutex_lock(&kb4_census_mutex);
+    entry = kb4_census_enter_address_locked(slot_address, &table_is_full);
+    if (entry >= 0)
+        kb4_census_addresses[entry].dropped = (unsigned char)(1 + verdict_index);
+    pthread_mutex_unlock(&kb4_census_mutex);
+    if (table_is_full)
+        kb4_census_log("ADDRESSES_FULL\n");
 }
 void kb4_census_unsigned_argument(MVMThreadContext *tc, const char *target, MVMObject *value) {
     const MVMStorageSpec *spec;
@@ -516,10 +852,21 @@ void kb4_census_unsigned_argument(MVMThreadContext *tc, const char *target, MVMO
 '''
 
 def struct_pieces(repr_name, body_field, has_owner_and_dimensions):
-    member_arguments = ('tc, "%s", st, type, inlined, bits, align, dimensions, num_dimensions' % repr_name
+    member_arguments = ('tc, "%s", st, i, type, inlined, bits, align, dimensions, num_dimensions' % repr_name
                         if has_owner_and_dimensions
-                        else 'tc, "%s", NULL, type, inlined, bits, align, NULL, 0' % repr_name)
+                        else 'tc, "%s", NULL, i, type, inlined, bits, align, NULL, 0' % repr_name)
     room = '(char *)body->%s + repr_data->struct_offsets[slot]' % body_field
+    # The room of an inlined member as P7 defines it for an array: up to the
+    # next member's offset, or to the end of the struct (and in a union).
+    room_bytes = ('repr_data->struct_size' if repr_name == 'CUnion' else
+                  '(slot + 1 < repr_data->num_attributes ? repr_data->struct_offsets[slot + 1]'
+                  ' : repr_data->struct_size) - repr_data->struct_offsets[slot]')
+    # CPPStruct reads the room of an inlined member as a pointer and answers
+    # the type object when it is NULL (the read the code makes next).
+    answers_type_object = ('(repr_data->attribute_locations[slot] & 8) != 0 && (obj ? !IS_CONCRETE(obj)'
+                           ' : get_ptr_at_offset(body->cppstruct, repr_data->struct_offsets[slot]) == NULL)'
+                           if repr_name == 'CPPStruct' else '0')
+    attr_mask = 'MVM_%s_ATTR_MASK' % repr_name.upper()
     return [
     ('#include "moar.h"\n', prototypes),
     ('            if (bits % 8) {\n',
@@ -539,6 +886,24 @@ def struct_pieces(repr_name, body_field, has_owner_and_dimensions):
      '    KB4_CENSUS_STRUCT_READ("%s");\n'
      '    /* KB4-CENSUS end */\n'
      '    st->REPR_data = repr_data;\n}\n' % repr_name),
+    ('        switch (kind) {\n'
+     '        case MVM_reg_obj: {\n'
+     '            MVMint32 type      = repr_data->attribute_locations[slot] & %s;\n' % attr_mask,
+     '        /* KB4-CENSUS begin */\n'
+     '        kb4_census_struct_access(tc, "%s", "get", body->%s);\n'
+     '        /* KB4-CENSUS end */\n'
+     '        switch (kind) {\n'
+     '        case MVM_reg_obj: {\n'
+     '            MVMint32 type      = repr_data->attribute_locations[slot] & %s;\n' % (repr_name, body_field, attr_mask)),
+    ('        switch (kind) {\n'
+     '        case MVM_reg_obj: {\n'
+     '            MVMObject *value = value_reg.o;\n',
+     '        /* KB4-CENSUS begin */\n'
+     '        kb4_census_struct_access(tc, "%s", "bind", body->%s);\n'
+     '        /* KB4-CENSUS end */\n'
+     '        switch (kind) {\n'
+     '        case MVM_reg_obj: {\n'
+     '            MVMObject *value = value_reg.o;\n' % (repr_name, body_field)),
     ('                MVMObject *typeobj = repr_data->member_types[slot];\n'
      '                MVMObject *obj     = body->child_objs[real_slot];\n'
      '                if (!obj) {\n',
@@ -546,15 +911,18 @@ def struct_pieces(repr_name, body_field, has_owner_and_dimensions):
      '                MVMObject *obj     = body->child_objs[real_slot];\n'
      '                /* KB4-CENSUS begin */\n'
      '                kb4_census_get(tc, "%s", typeobj, obj != NULL,\n'
-     '                    (repr_data->attribute_locations[slot] & 8) != 0, %s);\n'
+     '                    (repr_data->attribute_locations[slot] & 8) != 0, %s, st, slot,\n'
+     '                    %s,\n'
+     '                    %s);\n'
      '                /* KB4-CENSUS end */\n'
-     '                if (!obj) {\n' % (repr_name, room)),
+     '                if (!obj) {\n' % (repr_name, room, room_bytes, answers_type_object)),
     ('                if (IS_CONCRETE(value)) {\n                    void *cobj       = NULL;\n',
      '                /* KB4-CENSUS begin */\n'
      '                kb4_census_bind(tc, "%s", value, repr_data->member_types[slot],\n'
-     '                    (repr_data->attribute_locations[slot] & 8) != 0, %s);\n'
+     '                    (repr_data->attribute_locations[slot] & 8) != 0, %s, st, slot,\n'
+     '                    %s);\n'
      '                /* KB4-CENSUS end */\n'
-     '                if (IS_CONCRETE(value)) {\n                    void *cobj       = NULL;\n' % (repr_name, room)),
+     '                if (IS_CONCRETE(value)) {\n                    void *cobj       = NULL;\n' % (repr_name, room, room_bytes)),
     ]
 
 carray_pieces = [
@@ -589,6 +957,34 @@ carray_pieces = [
     }
     else {
         MVM_exception_throw_adhoc(tc, "CArray representation requires a typed array");
+'''),
+('''    void              *ptr       = ((char *)body->storage) + index * repr_data->elem_size;
+''', '''    void              *ptr       = ((char *)body->storage) + index * repr_data->elem_size;
+    /* KB4-CENSUS begin */
+    kb4_census_carray_access(tc, "at_pos", st, data, index);
+    /* KB4-CENSUS end */
+'''),
+('''    void *ptr;
+
+    if (body->managed && index >= body->allocated)
+''', '''    void *ptr;
+
+    /* KB4-CENSUS begin */
+    kb4_census_carray_access(tc, "bind_pos", st, data, index);
+    /* KB4-CENSUS end */
+    if (body->managed && index >= body->allocated)
+'''),
+('''    MVMCArrayBody *body = (MVMCArrayBody *)data;
+
+    if (body->managed)
+        return body->elems;
+''', '''    MVMCArrayBody *body = (MVMCArrayBody *)data;
+
+    /* KB4-CENSUS begin */
+    kb4_census_carray_access(tc, "elems", st, data, 0);
+    /* KB4-CENSUS end */
+    if (body->managed)
+        return body->elems;
 '''),
 ('''    repr_data->elem_kind = MVM_serialization_read_int(tc, reader);
 
@@ -856,6 +1252,55 @@ unsigned_unmarshal_piece('unsigned long long', 'ulonglong'),
                 STABLE(target_type)->REPR_data ? 1 : 0);
     }
     /* KB4-CENSUS end */
+'''),
+(r'''            if (objptr != cptr)
+                body->child_objs[i] = NULL;
+''', r'''            /* KB4-CENSUS begin */
+            if (objptr != cptr)
+                kb4_census_refresh_drop(tc, "CArray", 0, body->child_objs[i], (void *)&storage[i]);
+            /* KB4-CENSUS end */
+            if (objptr != cptr)
+                body->child_objs[i] = NULL;
+'''),
+(r'''            if (objptr != cptr)
+                body->child_objs[slot] = NULL;
+            else
+                MVM_nativecall_refresh(tc, body->child_objs[slot]);
+        }
+    }
+    else if (REPR(cthingy)->ID == MVM_REPR_ID_MVMCPPStruct) {
+''', r'''            /* KB4-CENSUS begin */
+            if (objptr != cptr)
+                kb4_census_refresh_drop(tc, "CStruct", (repr_data->attribute_locations[i] & 8) != 0,
+                    body->child_objs[slot], cptr);
+            /* KB4-CENSUS end */
+            if (objptr != cptr)
+                body->child_objs[slot] = NULL;
+            else
+                MVM_nativecall_refresh(tc, body->child_objs[slot]);
+        }
+    }
+    else if (REPR(cthingy)->ID == MVM_REPR_ID_MVMCPPStruct) {
+'''),
+(r'''            if (objptr != cptr)
+                body->child_objs[slot] = NULL;
+            else
+                MVM_nativecall_refresh(tc, body->child_objs[slot]);
+        }
+    }
+}
+''', r'''            /* KB4-CENSUS begin */
+            if (objptr != cptr)
+                kb4_census_refresh_drop(tc, "CPPStruct", (repr_data->attribute_locations[i] & 8) != 0,
+                    body->child_objs[slot], cptr);
+            /* KB4-CENSUS end */
+            if (objptr != cptr)
+                body->child_objs[slot] = NULL;
+            else
+                MVM_nativecall_refresh(tc, body->child_objs[slot]);
+        }
+    }
+}
 '''),
 (r'''MVMint64 MVM_nativecall_sizeof(MVMThreadContext *tc, MVMObject *obj) {
 ''', r'''MVMint64 MVM_nativecall_sizeof(MVMThreadContext *tc, MVMObject *obj) {

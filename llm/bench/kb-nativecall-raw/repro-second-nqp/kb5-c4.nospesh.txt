@@ -1,0 +1,5 @@
+--- second/str-arg-at-int-parameter.nqp
+labs(-5) through the dispatcher: 5
+MoarVM oops: Internal error: unhandled dyncall argument type for str 8
+   at traces/llm/bench/ob-repro/KB4-nativecall/second/str-arg-at-int-parameter.nqp:16  (<ephemeral file>:<mainline>)
+exit: 1

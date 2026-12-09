@@ -6,7 +6,14 @@
 #   <process tag> <event> <fields...>
 # and the events are described at the head of census-instrumentation.py.
 # Where a figure should be zero for a fix to change nothing that works
-# today, the programs that make it non-zero are listed (the first 20).
+# today, the programs that make it non-zero are listed (the first 20), and
+# every such figure is repeated in one list at the end of each summary
+# ("figures that must be zero"). The events of the second revision of the
+# proposal (ARRAY_ROOM, ACCESS_AFTER_BIND, GET_TYPEOBJECT, BIND_INLINED_ARRAY,
+# BIND_INLINED_STRUCT, REFRESH_DROP, GET_AFTER_DROP, the MEMBER field
+# dimensions_positional) are absent from a log of the earlier
+# instrumentation; their figures are then 0 and the summary says that the
+# log has none of them.
 import collections
 import os
 import re
@@ -58,6 +65,8 @@ def summarise(title, lines):
     setup_failures = []
     bind_types = collections.Counter()
     uncounted = 0
+    addresses_full = 0
+    zero_figures = []
     for line in lines:
         fields = line.rstrip('\n').split('\t')
         if len(fields) < 2:
@@ -86,6 +95,8 @@ def summarise(title, lines):
             setup_failures.append((tag, ' '.join(rest)))
         elif event == 'BINDTYPE':
             bind_types[' '.join(rest)] += 1
+        elif event == 'ADDRESSES_FULL':
+            addresses_full += 1
 
     def program(tag):
         command = programs.get(tag, '?')
@@ -126,6 +137,8 @@ def summarise(title, lines):
         element_counts)
     would_refuse = [entry for entry in p6_composes if entry[3] == 'would-refuse']
     same_width = [entry for entry in p6_composes if entry[3] == 'same']
+    zero_figures.append(('P1: flattened members laid out from a type that was not composed', sum(1 for member in flattened if member[6].get('composed') == '0')))
+    zero_figures.append(('P1: composes P1 would refuse', len(would_refuse)))
     print_listed('composes P1 would refuse (a type composed to another width after a layout was taken from it)',
         ['%s %s laid out by %s at %s bits, composed to %s: %s' % (entry[1], entry[2], entry[4].get('laid-out-by'),
             entry[4].get('laid_bits'), entry[4].get('new_bits'), program(entry[0])) for entry in would_refuse])
@@ -139,20 +152,24 @@ def summarise(title, lines):
                for key, count in counted_with('COMPOSE').items()), collections.Counter()))
     print_listed('second composes', ['%s %s %s: %s' % (entry[1], entry[2], entry[4], program(entry[0]))
         for entry in composes if entry[3] == 'second'])
+    zero_figures.append(('P2: second composes', sum(1 for entry in composes if entry[3] == 'second')))
 
     print(' P3 (D12, OB83, OB88): nativesizeof and nativecast')
     sizeof_counts = counted_with('SIZEOF')
     cast_counts = counted_with('CAST')
     print_counter('nativesizeof by REPR, bits of the spec, has REPR data', sizeof_counts)
     print_counter('nativecast by target REPR, bits, signedness', cast_counts)
-    print('  nativesizeof of a type of 1, 2 or 4 bits: %d; nativecast to one: %d'
-          % (sum(count for key, count in sizeof_counts.items() if key_map(key).get('bits') in ('1', '2', '4')
-                 and key_map(key).get('repr') in ('P6int', 'P6num')),
-             sum(count for key, count in cast_counts.items() if key_map(key).get('bits') in ('1', '2', '4'))))
-    print('  nativesizeof / nativecast of a struct type without REPR data (OB88): %d'
-          % sum(count for key, count in list(sizeof_counts.items()) + list(cast_counts.items())
-                if key_map(key).get('composed') == '0'
-                and (key_map(key).get('repr') or key_map(key).get('target_repr')) in ('CStruct', 'CPPStruct', 'CUnion')))
+    narrow_sizeofs = sum(count for key, count in sizeof_counts.items() if key_map(key).get('bits') in ('1', '2', '4')
+                         and key_map(key).get('repr') in ('P6int', 'P6num'))
+    narrow_casts = sum(count for key, count in cast_counts.items() if key_map(key).get('bits') in ('1', '2', '4'))
+    uncomposed_struct_uses = sum(count for key, count in list(sizeof_counts.items()) + list(cast_counts.items())
+                                 if key_map(key).get('composed') == '0'
+                                 and (key_map(key).get('repr') or key_map(key).get('target_repr')) in ('CStruct', 'CPPStruct', 'CUnion'))
+    print('  nativesizeof of a type of 1, 2 or 4 bits: %d; nativecast to one: %d' % (narrow_sizeofs, narrow_casts))
+    print('  nativesizeof / nativecast of a struct type without REPR data (OB88): %d' % uncomposed_struct_uses)
+    zero_figures.append(('P3 (Q2): nativesizeof of a type of 1, 2 or 4 bits', narrow_sizeofs))
+    zero_figures.append(('P3 (Q2): nativecast to a type of 1, 2 or 4 bits', narrow_casts))
+    zero_figures.append(('P9: nativesizeof / nativecast of a struct type without REPR data', uncomposed_struct_uses))
 
     print(' P5 (OB34): unsigned arguments passed as objects')
     print_counter('by C type, REPR, bits, signedness of the box, negative value', counted_with('UNSIGNED_ARG'))
@@ -166,6 +183,8 @@ def summarise(title, lines):
     print_listed('builds of a body that was built (the refusal of P6)',
         ['%s sym=%s previous_sym=%s: %s' % (entry[2], entry[3].get('sym'), entry[3].get('previous_sym'), program(entry[0]))
          for entry in builds if entry[1] == 'built'])
+    zero_figures.append(("P6 (Q4): builds of a body that was built (nqp's t/nativecall/01-basic.t makes one)",
+        sum(1 for entry in builds if entry[1] == 'built')))
     print_listed('builds over a body with data and no library handle that differ from it',
         ['sym=%s previous_sym=%s: %s' % (entry[3].get('sym'), entry[3].get('previous_sym'), program(entry[0]))
          for entry in builds if entry[1] == 'unset-with-data' and entry[2] != 'identical'])
@@ -189,6 +208,18 @@ def summarise(title, lines):
     print('  largest member width in bits: %d; widths not positive: %d'
           % (max([as_int(member[6].get('bits')) for member in members] or [0]),
              sum(1 for member in members if as_int(member[6].get('bits')) <= 0)))
+    zero_figures.append(('P8: inlined arrays with a dimension below 0', sum(1 for dimension in dimensions if dimension < 0)))
+    zero_figures.append(('P8: members whose width is not positive', sum(1 for member in members if as_int(member[6].get('bits')) <= 0)))
+    zero_figures.append(('P7 (Q1e): HAS arrays declared in a CUnion',
+        sum(1 for member in inlined_arrays if member[1] == 'CUnion')))
+    not_positional = [member for member in members
+                      if member[6].get('dimensions', '').endswith(':1') and member[6].get('dimensions_positional') == '0']
+    has_positional_field = any('dimensions_positional' in member[6] for member in members)
+    print_listed('concrete "dimensions" objects that are not positional (the refusal P8 adds for row 8)%s'
+        % ('' if has_positional_field or not members else ' [this log has no dimensions_positional field]'),
+        ['%s %s member %s dimensions=%s: %s' % (member[1], member[2], member[3], member[6].get('dimensions'), program(member[0]))
+         for member in not_positional])
+    zero_figures.append(('P8 (row 8): concrete "dimensions" objects that are not positional', len(not_positional)))
     print_counter('the object under the "dimensions" key, by owner REPR, its REPR and concreteness (row 8)',
         collections.Counter('%s dimensions=%s' % (member[1], member[6].get('dimensions')) for member in members))
     bind_counts = counted_with('BIND')
@@ -202,6 +233,82 @@ def summarise(title, lines):
                  and key_map(key).get('memory') == 'another-room')))
     print_counter('binds of a value that is not of the member\'s own type (inlined or not): member, value', bind_types)
     print_counter('gets of object members', counted_with('GET'))
+    inlined_binds = {key: count for key, count in bind_counts.items() if key_map(key).get('inlined') == '1'}
+    zero_figures.append(('P7 (Q1c): binds of a type object to an inlined member',
+        sum(count for key, count in inlined_binds.items() if key_map(key).get('value') == 'typeobject')))
+    zero_figures.append(("P7 (Q1b): binds to an inlined member of a value not of the member's own type",
+        sum(count for key, count in inlined_binds.items() if key_map(key).get('type') in ('same-repr-other-type', 'other-repr'))))
+    zero_figures.append(("P7: binds to an inlined member of a value whose memory is another inlined member's room",
+        sum(count for key, count in inlined_binds.items() if key_map(key).get('memory') == 'another-room')))
+    zero_figures.append(('P7 (Q1d): binds of an array of unknown length to an inlined array',
+        sum(count for key, count in inlined_binds.items() if key_map(key).get('size') == 'managed=0')))
+
+    print(' P7, the changes that are not refusals (the events of the second revision)')
+    array_rooms = counted_with('ARRAY_ROOM')
+    after_binds = counted_with('ACCESS_AFTER_BIND')
+    type_object_gets = counted_with('GET_TYPEOBJECT')
+    array_binds = counted_with('BIND_INLINED_ARRAY')
+    struct_binds = counted_with('BIND_INLINED_STRUCT')
+    refresh_drops = counted_with('REFRESH_DROP')
+    gets_after_drop = counted_with('GET_AFTER_DROP')
+    has_second_events = bool(array_rooms or after_binds or type_object_gets or array_binds or struct_binds
+                             or refresh_drops or gets_after_drop or has_positional_field)
+    if not has_second_events:
+        print('  (this log has none of these events: it is of the earlier instrumentation, or nothing fired)')
+    print('  ADDRESSES_FULL lines (the events below undercount in such a process): %d' % addresses_full)
+    print_counter('accesses to a CArray whose storage is an inlined member\'s room (managed=1: the array bound into a struct made by Raku; managed=0: a view)',
+        array_rooms)
+    def array_room_sum(test):
+        return sum(count for key, count in array_rooms.items() if test(key_map(key), key))
+    elems_managed = array_room_sum(lambda values, key: values.get('op') == 'elems' and values.get('managed') == '1')
+    elems_view = array_room_sum(lambda values, key: values.get('op') == 'elems' and values.get('managed') == '0')
+    in_padding = array_room_sum(lambda values, key: key.endswith(' in-padding'))
+    past_room = array_room_sum(lambda values, key: key.endswith(' past-room'))
+    negative_index = array_room_sum(lambda values, key: key.endswith(' negative'))
+    print('  .elems on such an array: of a struct made by Raku (answers a count today) %d, of a view (dies today) %d; '
+          'indexes in the padding %d, past the room %d, negative %d'
+          % (elems_managed, elems_view, in_padding, past_room, negative_index))
+    zero_figures.append(("P7 (Q1g): .elems on the inlined array of a struct made by Raku (its answer changes)", elems_managed))
+    zero_figures.append(('P7 (Q1g): indexes at or past the declared dimension, in the padding (refused under Q1g (i))', in_padding))
+    zero_figures.append(('P7 (Q1g): indexes past the room of an inlined array (refused under Q1g (i) and (ii))', past_room))
+    zero_figures.append(('OB91: negative indexes into an inlined array', negative_index))
+    print_counter('gets and binds through a struct object whose memory is a room a struct value was bound into (an upper bound of the aliasing P7 ends: the bound value and the member are one object today)',
+        after_binds)
+    zero_figures.append(('P7 (Q1a): accesses through a struct object after it was bound into an inlined member (upper bound of the aliasing)',
+        sum(after_binds.values())))
+    print_counter('gets of an inlined member that answer a type object (CPPStruct; P7 answers a view)', type_object_gets)
+    zero_figures.append(('P7 (Q1a): CPPStruct gets of an inlined member that answer a type object', sum(type_object_gets.values())))
+    print_counter('binds of a CArray to an inlined array, by element kind (1 numeric, 2 string, 3 CPointer, 4 CArray, 5 CStruct, 6 CUnion, 7 CPPStruct), managed, counted elements, room, dimension',
+        array_binds)
+    def array_bind_sum(test):
+        return sum(count for key, count in array_binds.items() if test(key_map(key)))
+    def counted_elements(values):
+        text = values.get('counted_elements', '0')
+        return 64 if text == '64+' else as_int(text, 0)
+    pointer_elements_counted = array_bind_sum(lambda values: values.get('element_kind') != '1'
+                                              and values.get('counted_elements') not in ('0', None))
+    longer_than_room = array_bind_sum(lambda values: values.get('managed') == '1'
+                                      and counted_elements(values) > as_int(values.get('room_elems')))
+    shorter_than_room = array_bind_sum(lambda values: values.get('managed') == '1'
+                                       and 0 < counted_elements(values) < as_int(values.get('room_elems')))
+    print('  of pointer elements with counted elements (or of unknown length): %d; with more counted elements than the room holds: %d; '
+          'with fewer, and not none (the tail of the room, Q1d): %d'
+          % (pointer_elements_counted, longer_than_room, shorter_than_room))
+    zero_figures.append(('P7 (Q1h): binds to an inlined array of pointer elements of an array with counted elements', pointer_elements_counted))
+    zero_figures.append(('P7 (Q1d): binds to an inlined array of an array with more counted elements than the room holds', longer_than_room))
+    print_counter('binds of a struct or union to an inlined member, by the number of concrete child objects the value holds',
+        struct_binds)
+    print('  of a value that holds child objects (what its pointer members point at; Q1h): %d'
+          % sum(count for key, count in struct_binds.items() if key_map(key).get('value_children') not in ('0', None)))
+    print_counter('cached children dropped by the refresh after a native call', refresh_drops)
+    wrong_drops = {key: count for key, count in refresh_drops.items() if key.endswith(' unchanged') or key.endswith(' room-same')}
+    print('  drops of a child whose pointer C had not changed, or of a view of the room (OB101; the fix keeps these): %d; of those a managed array (the owner of its storage): %d'
+          % (sum(wrong_drops.values()),
+             sum(count for key, count in wrong_drops.items() if key_map(key).get('child_managed') == '1')))
+    print_counter('first gets of a member after a refresh dropped its child', gets_after_drop)
+    print('  of those after a drop the fix does not make (today the get answers a new object; with the fix the object from before the call): %d'
+          % sum(count for key, count in gets_after_drop.items()
+                if key_map(key).get('dropped') in ('unchanged', 'room-same')))
 
     print(' P4 (OB48, OB55, OB59): rows read')
     for repr_name in ('CStruct', 'CPPStruct', 'CUnion'):
@@ -218,6 +325,10 @@ def summarise(title, lines):
         print('  %s rows: %d; smallest num_attributes %d; largest %s' % (repr_name, len(rows), smallest_attributes,
             ', '.join('%s %d' % item for item in largest.items())))
     print_counter('rows of the other readers', counted_with('READ'))
+
+    print(' figures that must be zero for the fixes to change nothing that works today')
+    for name, value in zero_figures:
+        print('    %8d  %s' % (value, name))
     return lines
 
 all_lines = []

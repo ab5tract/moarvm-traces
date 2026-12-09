@@ -1,0 +1,8 @@
+--- second-inline-struct-pointer-owner.raku
+case: refresh
+structs whose inner.arr no longer reads 11,22,33,44: 20000 of 20000; the first reads 99,98,97,96
+exit: 0
+--- second-inline-struct-pointer-owner.raku KB4_CASE=norefresh
+case: norefresh
+structs whose inner.arr no longer reads 11,22,33,44: 0 of 20000; the first reads 11,22,33,44
+exit: 0
