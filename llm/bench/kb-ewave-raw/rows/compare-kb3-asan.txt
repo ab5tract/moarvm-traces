@@ -1,0 +1,23 @@
+before: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-p6opaque-raw/tip/rows/kb3-asan.summary.tsv (314 rows)
+after:  <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbe/rows/kb3-asan/summary.tsv (157 rows)
+in both: 157; the same: 149; changed: 8; only after: 0; only before, among the prefixes of after: 0
+
+throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 0: caught: Serialization error: P6opaque's number of attributes out of range (126). | end
+  after:  exit 0: caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+leak throw: a new STable, damage name-count: KB3_AFTER=nothing ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 use-unbox.nqp
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 0: caught: Serialization error: P6opaque's number of attributes out of range (126). | end
+  after:  exit 0: caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 0: before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes out of range (126). | end
+  after:  exit 0: before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+leak throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 use-unbox.nqp
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 0: before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes out of range (126). | end
+  after:  exit 0: before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end

@@ -1,0 +1,18 @@
+before: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-p6opaque-raw/tip/rows/kb3.summary.tsv (258 rows)
+after:  <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbe/rows/kb3/summary.tsv (258 rows)
+in both: 258; the same: 249; changed: 9; only after: 0; only before, among the prefixes of after: 0
+
+throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp
+  changed in 4 of 4 (prefix, setting) pairs; shown: c4 spesh
+  before: exit 0: caught: Serialization error: P6opaque's number of attributes out of range (126). | end
+  after:  exit 0: caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+  changed in 4 of 4 (prefix, setting) pairs; shown: c4 spesh
+  before: exit 0: before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes out of range (126). | end
+  after:  exit 0: before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+big: 4200 object attributes, slot 4150 probed:  big-4200.nqp
+  changed in 1 of 4 (prefix, setting) pairs; shown: zz spesh
+  before: exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: some gave something else than the bound string
+  after:  exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed

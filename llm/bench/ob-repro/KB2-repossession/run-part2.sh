@@ -29,7 +29,13 @@
 #           damaged at its start (damage-own.py row-start), so that the
 #           reader itself refuses it inside the demand, with the context's
 #           mutex held. The refusal removes the reader, and the program's
-#           next lookup in that context is the "fresh" case below
+#           next lookup in that context is the "fresh" case below.
+#           Since the owner's rulings E1 and E2 (2026-12-09; kb-ewave.md)
+#           both throws remove the reader, and the later lookups of thing
+#           (caught) and other (on the second thread, not caught: exit 1)
+#           throw "No object at index ... the context has no reader"; until
+#           E1 the refusal's row ended with a segmentation fault (139), and
+#           until E2 the REPR's throw left the reader to read on (exit 0)
 #   load    part2/use-load.nqp: a load that fails and a program that goes on
 #           (OB53; the row the re-review of Task 2 asked for, m3; OB68 under
 #           LeakSanitizer). The control; a REPR's own throw inside
@@ -37,10 +43,18 @@
 #           reader's refusal of a damaged row (who) and of another layout
 #           (the unit compiled against another width of the type). Each
 #           with every object slot of the failed load's context asked for
-#           afterwards (KB2_DEMAND=1), and the two refusals also without
+#           afterwards (KB2_DEMAND=1), and the two refusals also without.
+#           Since E1 and E2 every failed load removes the reader, the REPR's
+#           throw too (E2), and the first empty slot asked for throws "No
+#           object at index 0 ... the context has no reader" (not caught by
+#           the program: exit 1); until E1 the refusals' rows ended with a
+#           segmentation fault (139), and until E2 the REPR's throw left the
+#           reader to read the slots (exit 0)
 #   fresh   part2/use-fresh.nqp: a slot that nothing was stored in, of a
 #           context that was made by the program and never read (what a
-#           demand does when the context has no reader)
+#           demand does when the context has no reader). Since E1 the
+#           program catches "No object at index 1 ... the context has no
+#           reader"; until then a segmentation fault (139)
 # With KB2_ONLY=<a word> only the cases whose name starts with that word
 # run. KB2_EXTRA_ENV holds assignments that are given to every run.
 # With KB2_LEAK_ASAN_OPTIONS=<options> every case runs a second time, named
