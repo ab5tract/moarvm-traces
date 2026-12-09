@@ -1,0 +1,36 @@
+Function "MVM_unicode_string_to_codepoints" not defined.
+Breakpoint 1 (MVM_unicode_string_to_codepoints) pending.
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.archlinux.org>
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+process <n> is executing new program: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/moar
+warning: File "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb5-c4/lib/libmoar.so-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb5-c4/lib/libmoar.so-gdb.py
+line to your configuration file "<home>/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "<home>/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+[New Thread 0x<a> (LWP <n><n>) (id 2)]
+ENTERED MVM_unicode_string_to_codepoints
+   0x<a> <MVM_unicode_string_to_codepoints+88>:	lea    0x0(,%r13,4),%r12
+   0x<a> <MVM_unicode_string_to_codepoints+149>:	test   %r15,%r15
+   0x<a> <MVM_unicode_string_to_codepoints+1346>:	test   %r15,%r15
+Breakpoint 2 at 0x<a>
+Breakpoint 3 at 0x<a>
+FORCED the block of MVM_malloc(0) (fast path) to NULL
+FORCED the block of MVM_malloc(0) (slow path) to NULL
+MoarVM panic: Memory allocation failed; could not allocate 0 bytes
+[Thread 0x<a> (LWP <n><n>) (id 1) exited]
+[Thread 0x<a> (LWP <n><n>) (id 2) exited]
+[New process <n> (id 3)]
+[Inferior 1 (process <n>) exited with code 01]
