@@ -124,6 +124,12 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB83 | `nativecast` to a type of 1, 2 or 4 bits reads 8 bytes (the default arm of the switch on the width) from a source that may be one byte long | core/nativecall.c 696 | reproduced from Raku on `kb5-az`: heap-buffer-overflow, READ of size 8 (`ob-repro/KB4-nativecall/`) | a read past the source | from Raku: `nativecast` with a sub-byte native type | shared C |
 | OB84 | binding a value of a wider subclass to an inlined CStruct member copies the value's `struct_size` into the member's room: the check compares the REPR id only | 6model/reprs/CStruct.c 640-642 | reproduced from Raku on `kb5-az`: heap-buffer-overflow, WRITE of size 40 | a write past the member, into the next members or past the struct | from Raku: an `HAS` member bound to an object of a subclass with more members | shared C; CPPStruct and CUnion to be checked for the same |
 | OB85 | a second compose that CArray refuses frees the type's REPR data and nulls the pointer before it throws: an array that exists segfaults at its next use | 6model/reprs/CArray.c:compose | reproduced: exit 139 (`ob-repro/KB4-nativecall/recompose/`) | a crash | a second `compose_type` of a CArray type with an element type it refuses | shared C |
+| OB86 | CStruct's `bind_attribute` has an inlined arm for CStruct members only: for an inlined CArray member it re-points the bound array at the member's room and then writes that room's address, 8 bytes, into the room; for an inlined CUnion or CPPStruct member it writes the value's pointer into the room; a type object writes 8 bytes of NULL. CPPStruct and CUnion have no inlined arm at all | 6model/reprs/CStruct.c:bind_attribute 640-676 (and the same function of CPPStruct.c, CUnion.c) | reproduced from ordinary Raku on `kb5-az`: `HAS int8 @.a[4] is CArray; Small.new` is a heap-buffer-overflow, WRITE of size 8 at 672, on every construction; on ordinary builds the first 8 bytes of an `HAS` array hold the struct's own address, a bound array's elements are not copied in (`ob-repro/KB4-nativecall/review/`) | a write past a small member or struct; wrong contents of every inlined array; by reading, `free` or `realloc` of an interior pointer when the re-pointed array is freed or grown | from Raku: any struct with an `HAS` array, union or C++ struct member | shared C |
+| OB87 | the inlined CStruct arm of `bind_attribute` points the bound value object at the member's room: a value of a wider subclass then reads and writes the outer struct's next members at its own layout, and one object bound into two structs aliases both (OB84 is the copy that precedes it) | 6model/reprs/CStruct.c:bind_attribute 643 | reproduced on `kb5-zz`: writes through a wider bound value changed the next two members; `first.inner.a = 42` changed `second.inner.a` | silent corruption of neighbouring members; aliasing between structs | from Raku: an `HAS` struct member bound to an existing object | shared C |
+| OB88 | `nativesizeof` and `nativecast` read a struct type's REPR data without testing that the type is composed | core/nativecall.c:MVM_nativecall_sizeof, MVM_nativecall_make_cstruct (and the union and C++ struct twins) | reproduced: a stubbed CStruct used in a BEGIN block exits 139 on `kb5-zz`, `kb5-c4`; SEGV under AddressSanitizer in both functions | a crash at compile time | from Raku: `nativesizeof` or `nativecast` of a struct type whose declaration is not closed yet | shared C |
+| OB89 | the width of an inlined array member is computed in 32 bits from a dimension nothing checks: a negative dimension gives a struct of size 0 or overlapping members, a large one wraps | 6model/reprs/CStruct.c:compose (and CPPStruct.c, CUnion.c) | reproduced: `@.a[-4]` struct size 0 and a WRITE of size 8 on `kb5-az`; `@.a[-1]` two members overlap; `@.a[2**29]` of int8 size 8 where 536870920 is meant | writes past the struct; a struct smaller than its members | from Raku: an `HAS` array with such a dimension | shared C; the part of OB41 that is real for the struct REPRs |
+| OB90 | a native call that throws leaves its `dcNewCallVM` (8 KB) and, for a variadic call, its argument type list | core/nativecall_dyncall.c | read | a leak per throwing call | from Raku: a native call whose argument marshalling throws | shared C; the libffi backend was not read |
+| OB91 | a negative index into a CArray reads memory before the array | 6model/reprs/CArray.c:at_pos | reproduced on `kb5-zz` (a non-element value read); the one AddressSanitizer run reported nothing | a wild read | from Raku: `$carray[-1]` | shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -253,6 +259,12 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB83 | open; fix proposed (P3 of `kb-nativecall-proposal.md`) | found by "the other known bugs", Task 4 Step 0, 2026-12-09; `ob-repro/KB4-nativecall/` |
 | OB84 | open; fix proposed (P7) | the same |
 | OB85 | open; fix proposed (P2) | the same |
+| OB86 | open; the proposal is being revised for it (review finding C1) | found by the review of the native-call proposal, 2026-12-09; `kb-reviews.md` |
+| OB87 | open; the proposal is being revised for it (C2: P7 as proposed does not close it) | the same |
+| OB88 | open; proposed for Task 4 (I2) | the same |
+| OB89 | open; proposed for Task 4 (I3) | the same |
+| OB90 | open; not in a task yet (m6) | the same; read only |
+| OB91 | open; not in a task yet (m7) | the same |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
@@ -3196,6 +3208,21 @@ Raku: a shaped array cloned, a native sub rebuilt). Read only: OB55's CArray and
 OB59. **Proposed to strike: the member half of OB41** (the three struct REPRs refuse a member of 1, 2 or
 4 bits at compose, "only supports native types that are a multiple of 8 bits wide", so none reaches
 `bits / 8`); the owner rules. New: OB83, OB84, OB85 in the table above.
+
+## What the review of the native-call proposal changes (added 2026-12-09)
+
+`kb-reviews.md`, "Task 4, the proposal before the owner's rulings" (two Critical, six Important, eight
+Minor). Besides OB86 to OB91 above: **OB39 is reachable from plain Raku** (a native type stubbed with
+`{...}`, used in a CStruct, then declared with `nativesize(8)`: `nativesizeof` gives 16 where C gives 2,
+and 300 stored reads back as 44; run on `kb5-zz` and `kb5-c4`), so marking the type as used turns that
+order of declarations into a compile-time refusal; **OB41's member half** is struck only as "a member of
+1, 2 or 4 bits gets no room" (the compose guard holds on every path), its real remainder is OB89;
+**OB48, OB55, OB59**: bounding the counts is not enough (offsets, child-slot indices and
+`initialize_slots` indices are unchecked too, the counts are narrowed to 32 bits before any comparison,
+the NativeCall REPR's own reader narrows `num_args` to 16 bits unchecked), and MultiDimArray's reader
+already uses the barrier for its element type; **OB57**: freeing the arrays of a native-call body on a
+rebuild is not safe by reading (a concurrent call uses them across the blocking C call, and the JIT bakes
+the entry point and argument kinds into specialised code).
 
 ## Not verified in this pass
 
