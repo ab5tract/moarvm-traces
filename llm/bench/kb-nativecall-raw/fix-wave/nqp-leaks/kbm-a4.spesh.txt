@@ -1,0 +1,10 @@
+--- leaks: setdimensions-twice
+second setdimensions threw: MultiDimArray: can only set dimensions once
+done
+exit: 0
+--- leaks: clone-multidim
+cloned, b(0,0)=10
+exit: 0
+--- leaks: build-twice
+built three times on one body
+exit: 0

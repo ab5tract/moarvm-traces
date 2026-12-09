@@ -1,0 +1,7 @@
+prefix	setting	case	exit	output
+kbm-a4	spesh	leaks: setdimensions-twice	0	second setdimensions threw: MultiDimArray: can only set dimensions once | done
+kbm-a4	spesh	leaks: clone-multidim	0	cloned, b(0,0)=10
+kbm-a4	spesh	leaks: build-twice	0	built three times on one body
+kbm-a4	nospesh	leaks: setdimensions-twice	0	second setdimensions threw: MultiDimArray: can only set dimensions once | done
+kbm-a4	nospesh	leaks: clone-multidim	0	cloned, b(0,0)=10
+kbm-a4	nospesh	leaks: build-twice	0	built three times on one body

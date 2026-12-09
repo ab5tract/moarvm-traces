@@ -24,7 +24,10 @@
 #   rows       rows/: KBStructA.moarvm damaged by struct-row.py (count
 #              -negative: an unchecked number of attributes; member-ref
 #              -throw: a read that throws after the arrays were allocated),
-#              then used (OB48)
+#              then used (OB48); since the review of Task 4's fix also
+#              second-member-ref-throw (m1) and one damage for each of
+#              P4's texts that a one-number change of the file reaches
+#              (struct-row.py lists them)
 #   leaks      leaks/: setdimensions twice, clone of a MultiDimArray, and
 #              three builds of one native-call body (OB57); only under
 #              KB4_LEAK_ASAN_OPTIONS (an AddressSanitizer prefix with leak
@@ -133,7 +136,9 @@ for prefix_name in "$@"; do
         # damaged copy is loaded through KBStructLoaded? no: the module is
         # damaged in place and `use`d, as KB2 does.
         case "rows" in "$only_cases"*)
-            for damage in none count-negative member-ref-throw; do
+            for damage in none count-negative member-ref-throw second-member-ref-throw \
+                    struct-size-negative align-negative child-count-negative child-count-short \
+                    kind-unknown inlined-string child-slot width offset-outside offset-before; do
                 compile_unit KBStructA
                 [ "$damage" = none ] || python3 "$script_dir/rows/struct-row.py" "$work_dir/KBStructA.moarvm" "$damage" > /dev/null 2>&1
                 run_case "rows: damage $damage, then use the type" use-struct.nqp

@@ -1,0 +1,245 @@
+--- subbyte: CStruct: KB4_SUBBYTE=CStruct subbyte-members.nqp
+CStruct with a member of 1 bits and one of 8: refused: CStruct only supports native types that are a multiple of 8 bits wide (was passed: 1)
+CStruct with a member of 2 bits and one of 8: refused: CStruct only supports native types that are a multiple of 8 bits wide (was passed: 2)
+CStruct with a member of 4 bits and one of 8: refused: CStruct only supports native types that are a multiple of 8 bits wide (was passed: 4)
+CStruct with a member of 8 bits and one of 8: composed, size 2; next bound to 85, then narrow to 1: next reads 85
+exit: 0
+--- subbyte: CUnion: KB4_SUBBYTE=CUnion subbyte-members.nqp
+CUnion with a member of 1 bits and one of 8: refused: CUnion only supports native types that are a multiple of 8 bits wide (was passed: 1)
+CUnion with a member of 2 bits and one of 8: refused: CUnion only supports native types that are a multiple of 8 bits wide (was passed: 2)
+CUnion with a member of 4 bits and one of 8: refused: CUnion only supports native types that are a multiple of 8 bits wide (was passed: 4)
+CUnion with a member of 8 bits and one of 8: composed, size 1; next bound to 85, then narrow to 1: next reads 1
+exit: 0
+--- subbyte: sizeof: KB4_SUBBYTE=sizeof subbyte-members.nqp
+nativecallsizeof of a P6int type of 1 bits: 1
+nativecallsizeof of a P6int type of 2 bits: 1
+nativecallsizeof of a P6int type of 4 bits: 1
+nativecallsizeof of a P6int type of 8 bits: 1
+nativecallsizeof of a P6int type of 16 bits: 2
+nativecallsizeof of a P6num type of 32 bits: 4
+exit: 0
+--- layout: CStruct: KB4_LATE=CStruct late-compose.nqp
+before: size 8, a=72623859790382856
+the type the layout was taken from is composed to 8 bits: refused: MVMP6int: Type kb_late is already in use and cannot be composed with another width or signedness
+after:  size 8, a=72623859790382856
+after a bind of -1 to a, the 8 bytes of a as a 64-bit integer: -1
+exit: 0
+--- layout: CPPStruct: KB4_LATE=CPPStruct late-compose.nqp
+before: size 8, a=72623859790382856
+the type the layout was taken from is composed to 8 bits: refused: MVMP6int: Type kb_late is already in use and cannot be composed with another width or signedness
+after:  size 8, a=72623859790382856
+after a bind of -1 to a, the 8 bytes of a as a 64-bit integer: -1
+exit: 0
+--- layout: CUnion: KB4_LATE=CUnion late-compose.nqp
+before: size 8, a=72623859790382856
+the type the layout was taken from is composed to 8 bits: refused: MVMP6int: Type kb_late is already in use and cannot be composed with another width or signedness
+after:  size 8, a=72623859790382856
+after a bind of -1 to a, the 8 bytes of a as a 64-bit integer: -1
+exit: 0
+--- layout: CArray: KB4_LATE=CArray late-compose.nqp
+before: elements 72623859790382856,2,3
+the type the layout was taken from is composed to 8 bits: refused: MVMP6int: Type kb_late is already in use and cannot be composed with another width or signedness
+after:  elements 72623859790382856,2,3
+after a bind of -1 to element 1, the 8 bytes of element 1 as a 64-bit integer: -1
+exit: 0
+--- recompose: CArray other: KB4_RECOMPOSE=CArray KB4_SECOND=other recompose.nqp
+before: elements 1,2,3
+the second compose (other), 1 times: accepted 0, refused 1: CArray: Type KBCArray is already composed with another element type
+after:  elements 1,2,3
+a new object can be made
+exit: 0
+--- recompose: CArray same: KB4_RECOMPOSE=CArray KB4_SECOND=same recompose.nqp
+before: elements 1,2,3
+the second compose (same), 1 times: accepted 1, refused 0
+after:  elements 1,2,3
+a new object can be made
+exit: 0
+--- recompose: CArray fails: KB4_RECOMPOSE=CArray KB4_SECOND=fails recompose.nqp
+before: elements 1,2,3
+the second compose (fails), 1 times: accepted 0, refused 1: CArray representation can only have 8, 16, 32 or 64 bit integer elements
+after:  elements 1,2,3
+a new object can be made
+exit: 0
+--- recompose: MultiDimArray other: KB4_RECOMPOSE=MultiDimArray KB4_SECOND=other recompose.nqp
+before: dimensions 2, element (1,3) 7
+the second compose (other), 1 times: accepted 0, refused 1: MultiDimArray: Type KBMultiDimArray is already composed with another element type or number of dimensions
+after:  dimensions 2, element (1,3) 7
+a new object can be made
+exit: 0
+--- recompose: MultiDimArray same: KB4_RECOMPOSE=MultiDimArray KB4_SECOND=same recompose.nqp
+before: dimensions 2, element (1,3) 7
+the second compose (same), 1 times: accepted 1, refused 0
+after:  dimensions 2, element (1,3) 7
+a new object can be made
+exit: 0
+--- recompose: MultiDimArray fails: KB4_RECOMPOSE=MultiDimArray KB4_SECOND=fails recompose.nqp
+before: dimensions 2, element (1,3) 7
+the second compose (fails), 1 times: accepted 0, refused 1: MultiDimArray REPR must be composed with at least 1 dimension
+after:  dimensions 2, element (1,3) 7
+a new object can be made
+exit: 0
+--- recompose: NativeRef other: KB4_RECOMPOSE=NativeRef KB4_SECOND=other recompose.nqp
+before: no object (a reference is made by the lexical reference ops for the type the HLL names)
+the second compose (other), 1 times: accepted 0, refused 1: NativeRef: Type KBNativeRef is already composed with another referent type or reference kind
+after:  no object (a reference is made by the lexical reference ops for the type the HLL names)
+exit: 0
+--- recompose: NativeRef same: KB4_RECOMPOSE=NativeRef KB4_SECOND=same recompose.nqp
+before: no object (a reference is made by the lexical reference ops for the type the HLL names)
+the second compose (same), 1 times: accepted 1, refused 0
+after:  no object (a reference is made by the lexical reference ops for the type the HLL names)
+exit: 0
+--- recompose: NativeRef fails: KB4_RECOMPOSE=NativeRef KB4_SECOND=fails recompose.nqp
+before: no object (a reference is made by the lexical reference ops for the type the HLL names)
+the second compose (fails), 1 times: accepted 0, refused 1: NativeRef: invalid refkind in compose
+after:  no object (a reference is made by the lexical reference ops for the type the HLL names)
+exit: 0
+--- recompose: CStruct other: KB4_RECOMPOSE=CStruct KB4_SECOND=other recompose.nqp
+before: size 16, a=72623859790382856 b=5
+the second compose (other), 1 times: accepted 0, refused 1: CStruct: Type KBCStruct is already composed
+after:  size 16, a=72623859790382856 b=5
+a new object can be made
+exit: 0
+--- recompose: CStruct same: KB4_RECOMPOSE=CStruct KB4_SECOND=same recompose.nqp
+before: size 16, a=72623859790382856 b=5
+the second compose (same), 1 times: accepted 0, refused 1: CStruct: Type KBCStruct is already composed
+after:  size 16, a=72623859790382856 b=5
+a new object can be made
+exit: 0
+--- recompose: CStruct fails: KB4_RECOMPOSE=CStruct KB4_SECOND=fails recompose.nqp
+before: size 16, a=72623859790382856 b=5
+the second compose (fails), 1 times: accepted 0, refused 1: CStruct: Type KBCStruct is already composed
+after:  size 16, a=72623859790382856 b=5
+a new object can be made
+exit: 0
+--- recompose: CPPStruct other: KB4_RECOMPOSE=CPPStruct KB4_SECOND=other recompose.nqp
+before: size 16, a=72623859790382856 b=5
+the second compose (other), 1 times: accepted 0, refused 1: CPPStruct: Type KBCPPStruct is already composed
+after:  size 16, a=72623859790382856 b=5
+a new object can be made
+exit: 0
+--- recompose: CPPStruct same: KB4_RECOMPOSE=CPPStruct KB4_SECOND=same recompose.nqp
+before: size 16, a=72623859790382856 b=5
+the second compose (same), 1 times: accepted 0, refused 1: CPPStruct: Type KBCPPStruct is already composed
+after:  size 16, a=72623859790382856 b=5
+a new object can be made
+exit: 0
+--- recompose: CPPStruct fails: KB4_RECOMPOSE=CPPStruct KB4_SECOND=fails recompose.nqp
+before: size 16, a=72623859790382856 b=5
+the second compose (fails), 1 times: accepted 0, refused 1: CPPStruct: Type KBCPPStruct is already composed
+after:  size 16, a=72623859790382856 b=5
+a new object can be made
+exit: 0
+--- recompose: CUnion other: KB4_RECOMPOSE=CUnion KB4_SECOND=other recompose.nqp
+before: size 8, a=72623859790382853 b=5
+the second compose (other), 1 times: accepted 0, refused 1: CUnion: Type KBCUnion is already composed
+after:  size 8, a=72623859790382853 b=5
+a new object can be made
+exit: 0
+--- recompose: CUnion same: KB4_RECOMPOSE=CUnion KB4_SECOND=same recompose.nqp
+before: size 8, a=72623859790382853 b=5
+the second compose (same), 1 times: accepted 0, refused 1: CUnion: Type KBCUnion is already composed
+after:  size 8, a=72623859790382853 b=5
+a new object can be made
+exit: 0
+--- recompose: CUnion fails: KB4_RECOMPOSE=CUnion KB4_SECOND=fails recompose.nqp
+before: size 8, a=72623859790382853 b=5
+the second compose (fails), 1 times: accepted 0, refused 1: CUnion: Type KBCUnion is already composed
+after:  size 8, a=72623859790382853 b=5
+a new object can be made
+exit: 0
+--- dimensions: CStruct absent: KB4_DIMENSIONS_REPR=CStruct KB4_DIMENSIONS=absent dimensions-objects.nqp
+CStruct, dimensions absent: composed, size 8 (16 with three elements inline, 8 with one)
+exit: 0
+--- dimensions: CStruct list_i: KB4_DIMENSIONS_REPR=CStruct KB4_DIMENSIONS=list_i dimensions-objects.nqp
+CStruct, dimensions list_i: composed, size 16 (16 with three elements inline, 8 with one)
+exit: 0
+--- dimensions: CStruct list: KB4_DIMENSIONS_REPR=CStruct KB4_DIMENSIONS=list dimensions-objects.nqp
+CStruct, dimensions list: refused: MVMArray: atpos expected object register
+exit: 0
+--- dimensions: CStruct delegate: KB4_DIMENSIONS_REPR=CStruct KB4_DIMENSIONS=delegate dimensions-objects.nqp
+CStruct, dimensions delegate: refused: MVMArray: atpos expected object register
+exit: 0
+--- dimensions: CStruct opaque: KB4_DIMENSIONS_REPR=CStruct KB4_DIMENSIONS=opaque dimensions-objects.nqp
+CStruct, dimensions opaque: refused: This type (KBHolder) does not support elems
+exit: 0
+--- dimensions: CStruct int-box: KB4_DIMENSIONS_REPR=CStruct KB4_DIMENSIONS=int-box dimensions-objects.nqp
+CStruct, dimensions int-box: refused: This representation (P6int) does not support elems (for type kb_int32)
+exit: 0
+--- dimensions: CStruct num-box: KB4_DIMENSIONS_REPR=CStruct KB4_DIMENSIONS=num-box dimensions-objects.nqp
+CStruct, dimensions num-box: refused: This representation (P6num) does not support elems (for type kb_num64)
+exit: 0
+--- dimensions: CStruct hash: KB4_DIMENSIONS_REPR=CStruct KB4_DIMENSIONS=hash dimensions-objects.nqp
+CStruct, dimensions hash: composed, size 8 (16 with three elements inline, 8 with one)
+exit: 0
+--- dimensions: CStruct multidim: KB4_DIMENSIONS_REPR=CStruct KB4_DIMENSIONS=multidim dimensions-objects.nqp
+CStruct, dimensions multidim: refused: Only one dimensions supported in CStruct attribute
+exit: 0
+--- dimensions: CPPStruct absent: KB4_DIMENSIONS_REPR=CPPStruct KB4_DIMENSIONS=absent dimensions-objects.nqp
+CPPStruct, dimensions absent: composed, size 8 (16 with three elements inline, 8 with one)
+exit: 0
+--- dimensions: CPPStruct list_i: KB4_DIMENSIONS_REPR=CPPStruct KB4_DIMENSIONS=list_i dimensions-objects.nqp
+CPPStruct, dimensions list_i: composed, size 16 (16 with three elements inline, 8 with one)
+exit: 0
+--- dimensions: CPPStruct list: KB4_DIMENSIONS_REPR=CPPStruct KB4_DIMENSIONS=list dimensions-objects.nqp
+CPPStruct, dimensions list: refused: MVMArray: atpos expected object register
+exit: 0
+--- dimensions: CPPStruct delegate: KB4_DIMENSIONS_REPR=CPPStruct KB4_DIMENSIONS=delegate dimensions-objects.nqp
+CPPStruct, dimensions delegate: refused: MVMArray: atpos expected object register
+exit: 0
+--- dimensions: CPPStruct opaque: KB4_DIMENSIONS_REPR=CPPStruct KB4_DIMENSIONS=opaque dimensions-objects.nqp
+CPPStruct, dimensions opaque: refused: This type (KBHolder) does not support elems
+exit: 0
+--- dimensions: CPPStruct int-box: KB4_DIMENSIONS_REPR=CPPStruct KB4_DIMENSIONS=int-box dimensions-objects.nqp
+CPPStruct, dimensions int-box: refused: This representation (P6int) does not support elems (for type kb_int32)
+exit: 0
+--- dimensions: CPPStruct num-box: KB4_DIMENSIONS_REPR=CPPStruct KB4_DIMENSIONS=num-box dimensions-objects.nqp
+CPPStruct, dimensions num-box: refused: This representation (P6num) does not support elems (for type kb_num64)
+exit: 0
+--- dimensions: CPPStruct hash: KB4_DIMENSIONS_REPR=CPPStruct KB4_DIMENSIONS=hash dimensions-objects.nqp
+CPPStruct, dimensions hash: composed, size 8 (16 with three elements inline, 8 with one)
+exit: 0
+--- dimensions: CPPStruct multidim: KB4_DIMENSIONS_REPR=CPPStruct KB4_DIMENSIONS=multidim dimensions-objects.nqp
+CPPStruct, dimensions multidim: refused: Only one dimensions supported in CPPStruct attribute
+exit: 0
+--- rows: damage none, then use the type:  use-struct.nqp
+used: a=7
+exit: 0
+--- rows: damage count-negative, then use the type:  use-struct.nqp
+Serialization error: CStruct's number of attributes out of range (-1).
+exit: 1
+--- rows: damage member-ref-throw, then use the type:  use-struct.nqp
+Serialization Error: Unimplemented case of read_ref
+exit: 1
+--- rows: damage second-member-ref-throw, then use the type:  use-struct.nqp
+Serialization Error: Unimplemented case of read_ref
+exit: 1
+--- rows: damage struct-size-negative, then use the type:  use-struct.nqp
+Serialization error: CStruct's struct size out of range (-1 bytes).
+exit: 1
+--- rows: damage align-negative, then use the type:  use-struct.nqp
+Serialization error: CStruct's struct alignment out of range (-1).
+exit: 1
+--- rows: damage child-count-negative, then use the type:  use-struct.nqp
+Serialization error: CStruct's number of child objects out of range (-1).
+exit: 1
+--- rows: damage child-count-short, then use the type:  use-struct.nqp
+Serialization error: CStruct's number of child objects (0) is not the number its attributes need (1).
+exit: 1
+--- rows: damage kind-unknown, then use the type:  use-struct.nqp
+Serialization error: CStruct's attribute 2 has an unknown kind (7).
+exit: 1
+--- rows: damage inlined-string, then use the type:  use-struct.nqp
+Serialization error: CStruct's attribute 2 is marked inlined with a kind that cannot be (4).
+exit: 1
+--- rows: damage child-slot, then use the type:  use-struct.nqp
+Serialization error: CStruct's attribute 2 has child object slot 1 where slot 0 is expected.
+exit: 1
+--- rows: damage width, then use the type:  use-struct.nqp
+Serialization error: CStruct's attribute 0 has a width that is not its type's (16 bits).
+exit: 1
+--- rows: damage offset-outside, then use the type:  use-struct.nqp
+Serialization error: CStruct's attribute 1 lies outside the struct (offset 100, struct size 16).
+exit: 1
+--- rows: damage offset-before, then use the type:  use-struct.nqp
+Serialization error: CStruct's attribute 2 lies before the attribute before it (offset 2 after 4).
+exit: 1

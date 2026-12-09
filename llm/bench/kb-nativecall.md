@@ -412,3 +412,139 @@ This task did not run the following; the evidence job should.
 - Zig unit tests in the form of e8c4fe554 for `try_get_slot` and the readers, if wanted. The
   native-call REPRs are C in every build, so `zig build test` exercises them only through the
   shim.
+
+## 9. After the review
+
+The fix wave after the review of the fix (`kb-reviews.md`, "Task 4, the fix, reviewed 2026-12-09":
+I1, m1-m6), with the owner's ruling E5 added by the controller.
+
+```
+Date:      2026-12-09
+Branch:    zig-known-bugs (MoarVM), from c1e98b539
+Builds:    <MoarVM>/.superpowers/pb/  kbm-c4 kbm-zz kbm-a4, all three at eff2c4952 (the last C commit)
+           c4: -Dzig-reprs=false, zz: the default, a4: -Dzig-reprs=false -Dasan=true
+           run only: kbe-zz (before Task 4), kbn-zz and kbn-a4 (Task 4, 6c60d4c6e)
+Raw files: kb-nativecall-raw/fix-wave/ (kbm-run.sh and suite.sh; outputs, <home> for the home
+           directory; unit-dev/ holds the `zig build unit-test` runs before and after each item,
+           e.g. unit-m1-before.log and unit-m1.log; unit-before.log is item 1's before),
+           ob-repro/KB4-nativecall/fix-wave/ob151-sc-rows.sh
+```
+
+### 9.1 Per item
+
+| # | Item | Commit | Test | Fails before? |
+|---|---|---|---|---|
+| 1 | I1, OB151: the padding after a last row written without a tail | 7baac6c47 | unit (`nativecall_rows_test.zig`, a new file of repr-test): a row without a tail followed by 0-7 zero bytes loads with no dimensions, and with a tail with its dimensions; an integer of the tail that would end past the row's end is no tail. Row: `fix-wave/ob151-sc-rows.sh` (the review's `sc-tail.nqp` pair) | yes: "Read past end of serialization data buffer" at pad 1; the cut integer read as dimension 200. The row: kbn-zz refuses pads 0, 2, 3, 4, 6, 7 of kbe-zz's files; kbm-zz loads them all |
+| 2 | m1: the first pass allocated its arrays | fd7cd09f2 | unit: rows of 8,000 attributes throwing at the last attribute's reference, at its offset, at a read past the end, at an initialize slot and at a dimension leave no block. Rows: nqp `rows` case `second-member-ref-throw` under LeakSanitizer | yes: 128 KiB left (unit); 48 bytes at nativecall.c 760/761 on kbn-a4 (row), none on kbm-a4 |
+| 3 | m2: `case 64: default:` in the P6opaque arm of the cast | af27d16a8 | unit: a cast to a box whose integer spec is 24 bits (signed and unsigned) is "Internal error: unhandled target type" | yes: the 8 bytes were read and boxed (the box then refused: "P6opaque: must compose  before allocating") |
+| 4 | m3: an inlined array of no element size | 0915c55d7 | unit: a tail 4, 2 over an uncomposed array type and a composed one gives no dimensions; both composed give 4, 2 | yes: dimensions -1, 4 |
+| 5 | the missing tests: P4's texts, the twins, OB103 | 3ed479aca (tests only) | unit: each of P4's struct texts once (27 rows, plus CPPStruct's and CUnion's names and a CUnion row whose offsets go down); CArray (7), MultiDimArray (3), NativeRef (6), NativeCall body (9); OB103 for the three struct REPRs. nqp `rows`: 10 more one-number damages of `KBStructA.moarvm` (`struct-row.py`) | OB103: yes, with 4383f9474 reverted ("CStruct: invalid native get of object attribute": the hint 2 was taken as a slot). The text rows: not run before (the texts came with 09c79e33e) |
+| 6 | m6: `fix/q1g/q1g.sh` wrote into Rakudo's `lib/.precomp` | traces | `q1g.sh` copies NativeCall into its work directory, as `run-raku.sh` does; the run checks `lib/.precomp` before and after: unchanged | not run before (the review saw the directory) |
+| E5 | the owner's ruling: an empty slot's refusal names a context without a description `<unknown>` | eff2c4952 | E1's unit test (`serialization_demand_test.zig`), its three rows without a description | yes: they printed the handle |
+
+What changed in the reader (`MVM_nativecall_deserialize_struct_repr_data`), [read]:
+- The first pass allocates nothing. It keeps two counts: the inlined arrays, and whether one of
+  them has a type without an element size (m3: then the row has no tail).
+- The tail is measured in the first pass (`tail_integer_length`: an integer counts only when it ends
+  at or before the row's end, `min(stables_row_end, the end of the buffer)`, and its first byte does
+  not start the 9-byte form) and read in the second.
+- The two checks that need the tables run after the second pass on the complete block, which is
+  freed before the throw (`free_read_struct_repr_data`): an initialize slot naming an attribute
+  without an STable, and a dimension outside its array's room (compared as the 64-bit value read;
+  the first such is refused).
+- P1's marks of the members' types come after those checks, so a refused row marks nothing.
+- One order changes, for a row with more than one damage only: every initialize slot is checked
+  for its range before any is checked for its STable.
+
+m2: only the two integer switches of the P6opaque arm changed; P6int's arm already had the
+default. The num switches of the P6opaque and P6num arms still read 8 bytes in `default` (P3 named
+the integer switches; P6num's compose accepts 32 and 64 only).
+
+The section 6 bullet "Q1g, the end of a file" is wrong, as the review found: padding was not read
+as dimensions 0 but ran the read past the end (I1). Now padding is no tail. The bullet "Q1g, the
+room" is now true of the code (m3).
+
+### 9.2 Rows
+
+[ran] `kb-nativecall-raw/fix-wave/kbm-run.sh`, compared case by case with the kept outputs of
+`kb-nativecall-raw/fix/rows-after/` by `fix/cmp-rows.py`.
+
+| Rows | Prefixes | Against the kept | Changed |
+|---|---|---|---|
+| nqp `run.sh`, spesh and nospesh | kbm-c4, kbm-zz (kept: kbn-c4, kbn-zz) | 46 cases kept, 57 now | 0 changed; 11 new (the `rows` damages below) |
+| nqp `run.sh` under ASan, leaks off | kbm-a4 (kept: kbn-a4) | the same | 0 changed; the same 11 new |
+| nqp `rows` under ASan with `detect_leaks=1` | kbm-a4 and kbn-a4 | (new) | kbn-a4: `second-member-ref-throw` leaks 48 bytes in 2 allocations (nativecall.c 760, 761), both settings; kbm-a4: no case reports a leak |
+| nqp `leaks` (`KB4_LEAK_ASAN_OPTIONS=detect_leaks=1`) | kbm-a4 | as section 4 | the three exit 0, no leak |
+| Raku `fix/run-fix.sh`, spesh and nospesh | kbm-c4, kbm-zz (kept: kbn-c4, kbn-zz) | 85 cases | 0 changed |
+| Raku under ASan, leaks off as Task 4 ran it | kbm-a4 (kept: kbn-a4) | 85 cases | 1 changed: `variadic-throw` with `detect_leaks=1`, where LeakSanitizer now calls one 8,352-byte block of the same leak "indirect" and not "direct"; the total is the same, 41,800 bytes in 10 allocations (OB90). Not an intended change; the order of a leak report |
+| Raku under ASan with `detect_leaks=1` for every case | kbm-a4 and kbn-a4 | (new) | the same 7 cases report leaks on both: `embedded-after-call` (CUnion.c 406), `fix-inline-rules` and both `second-inline-struct-pointer-owner` (CStruct.c 524: OB99), `precomp-native` (OB150, 3,594 bytes both), `variadic-throw` (OB90), `fix-dimensions` (6 bytes, CArray.c 153, below). 3 differ only in the number of struct blocks left (OB99: how many the collector had freed) |
+| `fix-wave/ob151-sc-rows.sh` | written by kbe-zz, kbm-zz; read by kbe-zz, kbn-zz, kbm-zz | (new) | kbm-zz loads every file of both writers with elems 3; kbn-zz refuses kbe-zz's pads 0, 2, 3, 4, 6, 7 ("Read past end of serialization data buffer"), as in the review |
+| `fix/q1g/q1g.sh`, four pairs | kbm-zz, kbe-zz | as section 2's table | the same lengths as there (3 and 5; 0 and 0; 4 and 8; 0 and 0); Rakudo's `lib/.precomp` unchanged |
+| KB2 `run-part2.sh` `fresh` (E5) | kbm-c4, kbm-zz | `kb-ewave-raw/rows/kb2-part2` (kbe-c4, kbe-zz) | the text names the context `'<unknown>'` where it named `'kbp2-a-context-that-was-never-read'`, in all four (prefix, setting) pairs; nothing else in the row changes |
+
+The nqp `rows` damages, each refused on kbm-c4, kbm-zz and kbm-a4 under both settings with
+exit 1 (`struct-row.py` modes; KBStructA is `int32 $!a, int32 $!b, str $!c`):
+
+| Damage | Text |
+|---|---|
+| second-member-ref-throw | Serialization Error: Unimplemented case of read_ref |
+| struct-size-negative | Serialization error: CStruct's struct size out of range (-1 bytes). |
+| align-negative | Serialization error: CStruct's struct alignment out of range (-1). |
+| child-count-negative | Serialization error: CStruct's number of child objects out of range (-1). |
+| child-count-short | Serialization error: CStruct's number of child objects (0) is not the number its attributes need (1). |
+| kind-unknown | Serialization error: CStruct's attribute 2 has an unknown kind (7). |
+| inlined-string | Serialization error: CStruct's attribute 2 is marked inlined with a kind that cannot be (4). |
+| child-slot | Serialization error: CStruct's attribute 2 has child object slot 1 where slot 0 is expected. |
+| width | Serialization error: CStruct's attribute 0 has a width that is not its type's (16 bits). |
+| offset-outside | Serialization error: CStruct's attribute 1 lies outside the struct (offset 100, struct size 16). |
+| offset-before | Serialization error: CStruct's attribute 2 lies before the attribute before it (offset 2 after 4). |
+
+The texts a one-number change of that file cannot reach (the number of classes and of initialize
+slots, an initialize slot, a dimension, an inlined type not composed, a flattened number without
+an STable) and those of the four other readers are reached by the unit tests only. No damaged file
+of a CArray, MultiDimArray, NativeRef or NativeCall row was made: their rows in a compiled unit
+would need a parser of their own in `struct-row.py`'s form, and the unit test writes each damage
+directly.
+
+### 9.3 Suites and unit
+
+| Run | kbm-zz | kbm-a4 (kba-zz's runners) |
+|---|---|---|
+| Rakudo `t/04-nativecall`, 31 files, 518 tests (`fix-wave/suite.sh`) | 02-simple-args.t 17-18 fail (OB15a, known); all else passes | leaks off (as Task 4): the same, no ASan report. Leaks on: 00-misc.t (1 failed: a subprocess's output holds the report), 02-simple-args.t 17-18, and 06-struct.t, 07-writebarrier.t, 08-callbacks.t, 26-varargs.t exit 1 with no test failed; kbn-a4 with leaks on gives the same six |
+| nqp `t/nativecall/01-basic.t` | passes, 3 tests | passes, 3 tests |
+| unit stage (`pb-evidence-raw/task7/unit.sh`, run directly, output dir `fix-wave/unit/`) | test-default, test-vmarray, test-none at eff2c4952: exit 0 each, 350/362 tests passed (12 skipped), repr-test 172/172 (162 at c1e98b539: 10 new tests of the native-call readers, the cast and OB103 in `nativecall_rows_test.zig`), shim-test 13/13; `zig fmt --check` exit 0 | (not per prefix) |
+
+### 9.4 Register notes
+
+For the register's keeper; the register itself is not edited here.
+
+| Entry | State |
+|---|---|
+| OB151 | fixed (7baac6c47). The text to correct, as the review says: a load failure ("Read past end of serialization data buffer"), not dimensions 0 |
+| OB48, OB55 (the native-call part) | the struct reader's first pass now allocates nothing (fd7cd09f2): a throw after the first attribute leaked 48 bytes before (m1) |
+| OB83, P3 | the P6opaque integer arms' default is the internal error (af27d16a8) |
+| OB103 | a unit test now runs against it (3ed479aca) |
+| E1 / E5 | the empty-slot texts name a context without a description `<unknown>` (eff2c4952) |
+
+New entry proposed (which row is a bug is the owner's ruling):
+- **OB160.** A string element of a managed CArray that a bind overwrites is not freed. [ran] With
+  leaks on, `fix-dimensions.raku` leaks 6 bytes allocated at CArray.c 153 (`copy_to`, Q7e's copy of
+  the clone's strings): check 14 binds `'gamma'` at index 0 of the clone, and the copy of
+  `'alpha'` is not freed. The same on kbn-a4. [read] `bind_pos` stores the new string through
+  `bind_wrapper_and_ptr` and frees nothing; so the same should hold for any managed array, not only
+  a clone (not run). Near OB109, which names the unmanaged case.
+
+### 9.5 What I am unsure about
+
+- **The 9-byte form as "no tail".** A sound writer writes a dimension of at most 2^31-1, so never
+  the 9-byte form; a damaged tail that uses it is now "no tail" (the views take the room) instead of
+  a refusal. That trades a refusal for a quiet fallback on a damaged file; the review proposed it.
+- **The order of two refusals.** A row with an initialize slot out of range after one without an
+  STable is now refused for the range; before, for the STable. Only a row with two damages sees it.
+- **m2 and the num switches.** Left as they were (section 9.1).
+- **Leaks on in the Raku rows and the a4 suite.** Task 4 ran them with leaks off; I ran both and
+  compared with kbn-a4 rather than with a kept output. The leak reports are the same cases on both
+  (OB90, OB99, OB150 and OB160); their sizes vary with the collector for OB99.
+- **No damaged files for the four other readers** (section 9.2); the unit tests are the only runs of
+  their texts.
+- **libffi** was not compiled, as in Task 4.

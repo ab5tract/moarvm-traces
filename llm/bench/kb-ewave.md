@@ -502,3 +502,9 @@ Files: `src/6model/serialization.c`, `src/6model/serialization.h`,
 Verbatim, 2026-12-09: "E5 = <unknown>; the rest with your recommendations". E1's three texts name a context that has no description `<unknown>`, as
 `resolve_dependencies` does, not by its handle. Applied by the Task 4 fix wave (it is the one editing
 `src/` now).
+
+Applied in eff2c4952 (MoarVM, the Task 4 fix wave): `throw_empty_slot_without_reader` prints
+`<unknown>` for a context without a description; E1's unit test expects it in its three rows
+without a description (they failed against the handle before). KB2 `run-part2.sh` `fresh` prints
+`... serialization context '<unknown>' ...` where it printed the context's handle
+(`kbp2-a-context-that-was-never-read`); the rows are in `kb-nativecall.md`, "After the review".
