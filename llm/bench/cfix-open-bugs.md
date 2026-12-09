@@ -148,6 +148,9 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB107 | CUnion's compose and reader store member types and a string member's STable by plain assignment where CStruct and CPPStruct use `MVM_ASSIGN_REF` | 6model/reprs/CUnion.c 165, 166, 178, 184, 202, 220, 238, 796 | read | a missing write barrier | a CUnion type composed or read once its STable is in the old generation | shared C |
 | OB108 | the string branch of `MVM_nativecall_dispatch` calls `MVM_oops` when the parameter is not a string type, where the integer and number branches throw | core/nativecall_dyncall.c 1135, nativecall_libffi.c 1145 | reproduced from nqp (`second/str-arg-at-int-parameter.nqp`): "MoarVM oops: Internal error: unhandled dyncall argument type for str 8", exit 1, not caught by `try`, on `kb5-c4` and `kb5-zz`; from Raku not tried | the process ends | a string passed where the native sub's signature says otherwise | shared C |
 | OB109 | the C string a `Str` member is encoded into at bind is never freed; the same for a string set through an unmanaged CArray | 6model/reprs/CStruct.c 669 (and the twins), CArray.c 393-397 | read | a leak per bind | from Raku | shared C; with OB99 |
+| OB120 | `MVMStaticFrameSpesh`'s `describe_refs` omits its candidates and its argument guard: a heap snapshot holds no specialisation candidate; `MVM_spesh_arg_guard_gc_describe` is never called; a frame's `spesh_cand` is no reference in a snapshot either | 6model/reprs/MVMStaticFrameSpesh.c 72-76 (against `gc_mark` 26-36); spesh/arg_guard.c 623-637; gc/roots.c 420 | reproduced (`KB6-small` `ob42-snapshot`: 0 objects of type SpeshCandidate, 56 specialisations made, all four prefixes) | heap snapshots miss every specialisation | from Raku: any heap snapshot | shared C |
+| OB121 | a repossession target that is still young is read through unrooted locals: `repossess`/`install_object_repos` queue the original object of another context without checking its generation | 6model/serialization.c 3130-, 3478- | read, not reproduced (needs a collection by another thread while the reader waits for a mutex) | stale `obj`, `root` and body pointers | nqp only: a context made by hand (`nqp::createsc` with the handle a unit depends on, `nqp::scsetobj` of a fresh object), then the unit loaded | shared C; the Zig REPRs' `deserialize` are called by it |
+| OB122 | NFA.c and NativeCall.c store references read during deserialization without a write barrier | 6model/reprs/NFA.c:deserialize, NativeCall.c:deserialize | read | an old object pointing at a young one with no remembered-set entry, only with a young value (OB121's case) | as OB121 | shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -301,6 +304,9 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB107 | open; proposed for Task 4 (P4) | the same; read only |
 | OB108 | open; the owner's question Q7h (proposed in) | the same |
 | OB109 | open; the owner's question Q7i (proposed out) | the same; read only |
+| OB120 | open; proposed for Task 6 with OB42 (P2 of `kb-small-proposal.md`) | found by Task 6 Step 0, 2026-12-09; `ob-repro/KB6-small/` |
+| OB121 | open; the owner's question 2 of `kb-small-proposal.md` | the same; read only |
+| OB122 | open; with OB121 (question 2) | the same; read only |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
