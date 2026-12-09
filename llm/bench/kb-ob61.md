@@ -198,3 +198,166 @@ Proposed replacement of the entry's "Not known" and "Next step" paragraphs:
   objdump]), not for every gc_mark the gen2-roots walk reaches; whether the port's C changes (VMArray.c's interlude, the hash engine) are involved:
   allc keeps the C changes, so only upstream's C would clear them; why the Zig collector did not
   crash this session while it gave 5 in 25 the same afternoon.
+
+## Second round (Task 9, 2026-12-09)
+
+```
+Tip:       3b7c7aca3 (zig-known-bugs); every build below is a `git archive` export of it under
+           <MoarVM>/.superpowers/ob61/src/<name>/MoarVM, prefix <MoarVM>/.superpowers/ob61/<name>
+             ob61-tz  -Dasan=true                     (Zig collector; step 0)
+             ob61-tc  -Dasan=true -Dzig-gc=false      (C collector; step 0)
+             ob61-sh  -Dasan=true -Dzig-gc=false      + the shadow instrument (v1 to v4; left at v4)
+             ob61-s5  -Dasan=true -Dzig-gc=false      + v5
+             ob61-sa  -Dasan=true -Dzig-impl=false    + v4 (no Zig at all)
+             ob61-s6  -Dasan=true -Dzig-gc=false      + v6
+             ob61-s7  -Dasan=true -Dzig-gc=false      + v7
+Runner:    .superpowers/pb/kba-zz/bin/rakudo-m (69e71d642's Rakudo), the build's lib/ first in
+           LD_LIBRARY_PATH (the version line shows 3b7c7aca3; between 69e71d642 and the tip the
+           oplist changed only sp_* operand types, no new op, no serialization version change [read]);
+           test files copied to round2/t (cwd round2), never run inside the Rakudo checkout
+Options:   ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66:handle_abort=1:log_path=...;
+           each run under `systemd-run --user --scope -p MemoryMax=10G`, after a 1-minute load < 2.0
+Raw files: kb-ob61-raw/round2/ (scripts/, patches/ob61-r2-v1..v7.patch, reports/, runs/<tag>/,
+           tools/); the v1-v4 patches were taken against the current worklist.h, which has the
+           `ob61_slot` field and the typedef that v1 and v2 lacked
+Machine:   AMD Ryzen 9 5900X (Zen 3, not affected by Zenbleed), Linux 6.12.117, glibc 2.44, clang
+           23.1.5's ASan runtime, THP "always"; load about 1.0 during the runs (one job at a time)
+```
+
+### R2.1 In short
+
+- **Step 0: it still reproduces at the tip** [ran]. ob61-tz (Zig collector), full `sub.rakutest`:
+  **1 in 25** (2 clean, then 23 with one hit: second series run 2, 82 s, exit 66, ASan SEGV on
+  `0x7c1c00000000` in `gc.collect.processWorklist` from `gc.collect.drain`, the original symptom;
+  runs/tz-full/report-2.3588586). Clean runs 138-155 s. ob61-tc (C collector): **0 in 25**, clean
+  runs 138-142 s. At 1 in 25, 0 in 25 has probability 0.36: it does not separate the collectors.
+  The second tz series reused the out-N file names, so the first series' two (clean) outputs were
+  overwritten; their rows are kept.
+- **The shadow instrument fires, and what it catches is not a worklist bug** [ran]. In every hit the
+  pending list entry is right (it is `&slots[i]` of the gen2 VMArray being marked, and that slot
+  holds the value the push read); what changed is the instrument's own record of the push, in a
+  large block the instrument allocated during the collection. The change is always the same shape:
+  **two 4-byte stores into the low halves of two 8-byte words 16 bytes apart**, the high halves
+  untouched. That is the shape of the original symptom (SEGV on `0x7c1c00000000`, `0x7ca700000000`:
+  an entry whose low half is zero; prot run 23's entry with a replaced low half), moved from the
+  list to whichever large block was hit.
+- **The all-C build shows it too** [ran]: ob61-sa (`-Dzig-impl=false`, v4) fired 1 in 1 completed
+  run. So no Zig code is the writer, not even the hash engine.
+- **Not found: the writer.** What it is not, and what is still open, in R2.5 and R2.6.
+- **No fix is proposed.** Nothing found is local.
+
+### R2.2 The instrument
+
+All in the export's `src/gc` and `src/core/alloc.h` (patches/ob61-r2-v*.patch); nothing in the checkout.
+
+1. Each worklist gets a record block parallel to its list: per push, the entry, the value read at
+   push, the root being marked, the root's first four body words, the adder's file and line, the
+   phase, a push number (80 bytes). `MVM_OB61_PUSH` is in the four non-debug adders of worklist.h.
+2. `MVM_gc_worklist_get` compares the taken entry with its record; `MVM_ob61_scan` compares every
+   pending entry with its record before each `process_worklist` in collect.c (phases 1 to 9: the
+   in-tray, finalizing, permanents, instance roots, thread roots, temps, gen2 adding, gen2 drain).
+3. The root being marked is set around `MVM_gc_mark_collectable` and around each gen2 root in
+   `MVM_gc_root_add_gen2s_to_worklist`.
+4. alloc.h: while a worklist is live, `MVM_free`, `MVM_realloc` and `MVM_recalloc` check that the
+   block freed or moved holds no pending entry.
+5. Versions: v1 page-aligned list, pages below `items` read-only; v2 both blocks read-only except
+   around each store, a safe readability probe and raw word dumps; v3 a watermark (pages wholly
+   below the last push read-only, a push below the mark lowers it; self-tests 1-3 verified the
+   protection traps a stray store); v4 v3 without the memset of the records; v5 v4 plus a check
+   that each resize copy equals its source and that the previous push's record and entry are
+   unchanged at the next push; v6 v4 plus a snapshot of the root's body at the start of its mark,
+   compared at every push of that mark, and a list of every thread at a report; v7 v6 plus a
+   check, at the start of each mark of a VMArray, that `start + elems <= ssize`.
+6. A death callback prints the last take's record when ASan stops the process.
+
+### R2.3 Runs (subtests 17-18, `t/sub-17-18.rakutest`; killed runs are not counted)
+
+| build | completed | fired | time of a clean run | notes |
+|---|---|---|---|---|
+| sh v1 | 1 | 1 | - | scan in the gen2 drain, gc_seq 36 (reports/sh-1718-v1.txt) |
+| sh v2 | 1 | 0 | 918 s | mprotect at every push |
+| sh v3 | 1 | 0 | 761 s | |
+| sh v4 | 4 | 3 | 729 s | sh4 run 1 (20 s, gc_seq 6), sh4b run 1 (291 s, gc_seq 26), sh4c run 1 (226 s, gc_seq 29) |
+| sa v4 (no Zig) | 1 | 1 | - | 292 s, gc_seq 26; sa2's only run was killed at 80 s to stop the queue |
+| s5 v5 | 2 | 0 | 1236 s, 838 s | the second with a word compare in place of `memcmp` (compiler_rt's byte `bcmp` took 41%) |
+| s6 v6 | 1 | 1 | - | 49 s, gc_seq 16; the root-body check did not fire |
+| s6 v6, THP off | 0 | 0 | - | `prctl(PR_SET_THP_DISABLE)`; timed out at 1800 s after 8 `ok`s: inconclusive |
+| s7 v7 | 1 | 1 | - | 584 s, gc_seq 55; the VMArray check did not fire |
+
+Every hit is the scan before the gen2-roots drain (phase 8), and the bad record is one pushed in
+the gen2-roots adding phase (7) by `VMArray_gc_mark` (VMArray.c 98) while it marked the one large
+gen2 VMArray of these subtests (elems 0x1ad7e, ssize 0x1b000, an 884736-byte slots buffer that
+`MVM_VMArray_push` reallocated from JIT code on the main thread). The instruments that did not fire
+(v2, v3, v5, THP off) are the slow ones: 6 completed runs, 0 hits, against 7 in 8 for v1, v4, v6, v7.
+
+### R2.4 What was overwritten [ran]
+
+Words are those of the 80-byte record (0 entry, 1 value, 2 root, 3-6 the root's body: elems,
+start, ssize, slots; 7 file; 8 line 98 and phase 7; 9 push number).
+
+| hit | where in the record block | old low halves -> new |
+|---|---|---|
+| sh v1 | record words 0 and 2, in-page 0xfe0 and 0xff0 | entry, root -> 0, 0 |
+| sh4 run 1 | word 8 of one record and word 0 of the next, block offset 0x186fe0 and 0x186ff0 | line 98 -> 0; entry -> 0 |
+| sh4b run 1 | words 0 and 2, block offset 0x6ffe0 and 0x6fff0 | entry -> low half of `slots`; root -> 0x62 |
+| sa run 1 | words 0 and 2, block offset 0xfe60 (in-page 0xe60) | entry -> 0; root -> low half of `slots` |
+| sh4c run 1 | words 0 and 2, in-page 0xee0 and 0xef0 | entry -> 0; root -> low half of `slots` |
+| s6 run 1 | words 0 and 2, in-page 0xee0 and 0xef0 | entry -> 0; root -> low half of `slots` |
+| s7 run 1 | words 0 and 2, in-page 0xee0 and 0xef0 | entry -> 0; root -> low half of `slots` |
+
+The new values are all values the same record holds elsewhere: 0 is the low half of `start` (word
+4), the low half of `slots` is word 6, 0x62 is the line (word 8). In four hits the pair (0, `slots`)
+is words 4 and 6 of the record moved 32 bytes down; in sh4b the pair (`slots`, 0x62) is words 6 and
+8 moved 48 bytes down. It reads as a copy of dwords at a 16-byte stride from a little further on in
+the same block, not as a value from outside it. Observation only: no code that does this was found.
+Not every hit is at a page end (sa: in-page 0xe60).
+
+### R2.5 Ruled out or tested
+
+- Zig code, the hash engine included, as the writer: the all-C sa build fired [ran].
+- A freed or moved block that still holds a pending entry: the alloc.h hook checked every free and
+  realloc during collections (thousands per collection) and never fired [ran].
+- The root's body changing during its mark (v6) and a VMArray whose `start + elems` exceeds `ssize`
+  at its mark (v7): neither check fired in the hits [ran].
+- glibc's `memcpy` on large fresh mappings, alone: tools/mct.c, 300 rounds, 0 bad words [ran]. The
+  instrument's memory pattern (page-aligned blocks, exact presizes, the watermark mprotect, an
+  884736-byte slots buffer) without MoarVM: tools/wlstress.c, 100 collections under ASan, 0 bad
+  records (tools/wlstress-asan-1.txt) [ran].
+- A write in a mark function: none of the gc_mark functions reached in this phase stores [read,
+  script scan].
+- Zenbleed: the CPU is Zen 3, not affected [read].
+- The other thread: at each report the only other MoarVM thread is the spesh worker, with
+  `gc_status` 3 (its work stolen: blocked, not running) [ran, v6/v7 thread lists]. Its stack was
+  not printed: the instrument sent SIGUSR2 to `native_thread_id`, which holds a pthread handle,
+  not a kernel thread id, so the signal went nowhere. The kernel log has no machine-check or
+  memory error for the day [ran, journalctl].
+
+### R2.6 Still open
+
+1. A concurrent writer: the spesh worker looks idle, but `MVM_SPESH_DISABLE=1` was not run.
+2. A store through a stale pointer into a large block that was freed and whose address range a
+   later large allocation reused; a stale store after reuse is invisible to ASan. The hit blocks
+   are all large and allocated during the collection. Not checked: which block held these
+   addresses before.
+3. A kernel or hardware effect (the hits need the fast instruments; THP-off runs were too slow to
+   tell).
+
+### R2.7 What a next attempt needs
+
+- A writer caught in the act: a hardware write watchpoint set by the process on itself
+  (`perf_event_open` with `PERF_TYPE_BREAKPOINT`, `HW_BREAKPOINT_W`, len 8, on all threads) on the
+  records at in-page 0xee0/0xef0 of the big array's pushes, which four of seven hits share; it
+  costs nothing until it fires. rr would also do it but needs the owner's Zen workaround and was
+  not tried.
+- v4 runs with `MVM_SPESH_DISABLE=1`, then `MVM_JIT_DISABLE=1` (about 4 runs each at 3 in 4: an
+  hour each).
+- The spesh worker's stack at a report: send the signal to the kernel tid (record it with
+  `gettid()` at thread start).
+- An ASan option run: `ASAN_OPTIONS=...:quarantine_size_mb=1024:thread_local_quarantine_size_kb=...`
+  and a run with the secondary allocator's chunks kept mapped, to test open point 2.
+
+### R2.8 Builds left
+
+`.superpowers/ob61/` is 5.5 GB (2.5 GB before this round): seven prefixes of 57-60 MB, seven
+sources of 57 MB, the shared zig-cache at 3.8 GB, round2/ at 49 MB (two perf data files of 216 KB
+and 521 KB among them). Nothing was deleted.

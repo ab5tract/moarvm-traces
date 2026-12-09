@@ -1,0 +1,120 @@
+1..2
+# Subtest: An operator name that holds a double angle
+    # sub infix:«>>=» ($a, $b) {
+    #     $a ~ "=" ~ $b
+    # }
+    # 1 >>= 2
+    ok 1 - deparse
+    ok 2 - the deparse parses back to itself
+OB61: ==== scan: a pending entry differs from its record
+OB61:   thread 1 (tc 0x7cc6fa9e0080, OS thread of tc 0x7cc6fa9e0080), gc_seq 26, phase now 8 (gen2 roots (drain))
+OB61:   nursery tospace 0x7b46f7bff800 alloc 0x7b46f7c40830 limit 0x7b46f8bff800 fromspace 0x7b46f0b1b800 size 16777216
+OB61:   worklist 0x7bb6fb500220: list 0x7b46ef443000 items 146501 alloc 292792 include_gen2 0; copies list 0x7b46ef443000 items 146501 alloc 292792; pushes 153095; frees checked 7501
+OB61:   records 0x7b46d9f0d000..0x7b46db563980 (alloc 292792), raw words of records 5731..5737:
+OB61:   rec[5731] 0x7b46d9f7cef0: 00007b46ee1139b0 00007b46f0d3e140 00007dc6fdc20678 000000000001ad7e 0000000000000000 000000000001b000 00007b46ee0b2800 00007f46fc717cc0 0000000700000062 0000000000003026
+OB61:   rec[5732] 0x7b46d9f7cf40: 00007b46ee1139b8 00007b46f0d3e178 00007dc6fdc20678 000000000001ad7e 0000000000000000 000000000001b000 00007b46ee0b2800 00007f46fc717cc0 0000000700000062 0000000000003027
+OB61:   rec[5733] 0x7b46d9f7cf90: 00007b46ee1139c0 00007b46f10967e8 00007dc6fdc20678 000000000001ad7e 0000000000000000 000000000001b000 00007b46ee0b2800 00007f46fc717cc0 0000000700000062 0000000000003028
+OB61:   rec[5734] 0x7b46d9f7cfe0: 00007b46ee0b2800 00007b46f0d3e1d0 00007dc600000062 000000000001ad7e 0000000000000000 000000000001b000 00007b46ee0b2800 00007f46fc717cc0 0000000700000062 0000000000003029
+OB61:   rec[5735] 0x7b46d9f7d030: 00007b46ee1139d0 00007b46f0d3e208 00007dc6fdc20678 000000000001ad7e 0000000000000000 000000000001b000 00007b46ee0b2800 00007f46fc717cc0 0000000700000062 000000000000302a
+OB61:   rec[5736] 0x7b46d9f7d080: 00007b46ee1139d8 00007b46f1096820 00007dc6fdc20678 000000000001ad7e 0000000000000000 000000000001b000 00007b46ee0b2800 00007f46fc717cc0 0000000700000062 000000000000302b
+OB61:   rec[5737] 0x7b46d9f7d0d0: 00007b46ee1139e0 00007b46f0d3e260 00007dc6fdc20678 000000000001ad7e 0000000000000000 000000000001b000 00007b46ee0b2800 00007f46fc717cc0 0000000700000062 000000000000302c
+OB61:   list words 5731..5737:
+OB61:   list 0x7b46ef44e318: 00007b46ee1139b0 00007b46ee1139b8 00007b46ee1139c0 00007b46ee1139c8 00007b46ee1139d0 00007b46ee1139d8 00007b46ee1139e0
+OB61:   index 5734: entry in list 0x7b46ee1139c8
+OB61:   record: entry 0x7b46ee0b2800 value-at-push 0x7b46f0d3e1d0 root 0x7dc600000062 phase 7 (gen2 roots (adding)) adder ./src/6model/reprs/VMArray.c:98 push #12329
+OB61:   record: root body at push: 0x1ad7e (nil) 0x1b000 0x7b46ee0b2800
+OB61:   root 0x7dc600000062: not readable (unmapped or poisoned)
+OB61:   root 0x7dc600000062: not mapped
+OB61:   describe the recorded entry 0x7b46ee0b2800:
+0x7b46ee0b2800 is located 0 bytes inside of 884736-byte region [0x7b46ee0b2800,0x7b46ee18a800)
+allocated by thread T0 here:
+    #0 0x7f46fdd1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f46fd1cca05 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/src/core/alloc.h:65:17
+    #2 0x7f46fd1cca05 in set_size_internal_with <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprs/VMArray.c:515:15
+    #3 0x7f46fd1c62c0 in set_size_internal_caller_writes <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprs/VMArray.c:543:5
+    #4 0x7f46fd1c62c0 in MVM_VMArray_push <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprs/VMArray.c:716:5
+    #5 0x7f46faf52481  (<unknown module>)
+    #6 0x7f46fd0caaf6 in MVM_jit_code_enter <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/jit/interface.c:12:5
+    #7 0x7f46fd0caaf6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/core/interp.c:6538:17
+    #8 0x0000010033c4 in main /tmp/kbasan.FNGtjo/suites/rakudo/src/vm/moar/runner/main.c:517:5
+    #9 0x7f46fba27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7f46fba278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x000001002944 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/rakudo-m+0x1002944)
+
+OB61:   describe the list's entry 0x7b46ee1139c8:
+0x7b46ee1139c8 is located 397768 bytes inside of 884736-byte region [0x7b46ee0b2800,0x7b46ee18a800)
+allocated by thread T0 here:
+    #0 0x7f46fdd1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f46fd1cca05 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/src/core/alloc.h:65:17
+    #2 0x7f46fd1cca05 in set_size_internal_with <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprs/VMArray.c:515:15
+    #3 0x7f46fd1c62c0 in set_size_internal_caller_writes <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprs/VMArray.c:543:5
+    #4 0x7f46fd1c62c0 in MVM_VMArray_push <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprs/VMArray.c:716:5
+    #5 0x7f46faf52481  (<unknown module>)
+    #6 0x7f46fd0caaf6 in MVM_jit_code_enter <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/jit/interface.c:12:5
+    #7 0x7f46fd0caaf6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/core/interp.c:6538:17
+    #8 0x0000010033c4 in main /tmp/kbasan.FNGtjo/suites/rakudo/src/vm/moar/runner/main.c:517:5
+    #9 0x7f46fba27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7f46fba278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x000001002944 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/rakudo-m+0x1002944)
+
+OB61:   describe root body word 3 at push 0x7b46ee0b2800:
+0x7b46ee0b2800 is located 0 bytes inside of 884736-byte region [0x7b46ee0b2800,0x7b46ee18a800)
+allocated by thread T0 here:
+    #0 0x7f46fdd1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f46fd1cca05 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/src/core/alloc.h:65:17
+    #2 0x7f46fd1cca05 in set_size_internal_with <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprs/VMArray.c:515:15
+    #3 0x7f46fd1c62c0 in set_size_internal_caller_writes <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprs/VMArray.c:543:5
+    #4 0x7f46fd1c62c0 in MVM_VMArray_push <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprs/VMArray.c:716:5
+    #5 0x7f46faf52481  (<unknown module>)
+    #6 0x7f46fd0caaf6 in MVM_jit_code_enter <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/jit/interface.c:12:5
+    #7 0x7f46fd0caaf6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/core/interp.c:6538:17
+    #8 0x0000010033c4 in main /tmp/kbasan.FNGtjo/suites/rakudo/src/vm/moar/runner/main.c:517:5
+    #9 0x7f46fba27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7f46fba278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x000001002944 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/rakudo-m+0x1002944)
+
+OB61:   the record below:
+OB61:   record: entry 0x7b46ee1139c0 value-at-push 0x7b46f10967e8 root 0x7dc6fdc20678 phase 7 (gen2 roots (adding)) adder ./src/6model/reprs/VMArray.c:98 push #12328
+OB61:   record: root body at push: 0x1ad7e (nil) 0x1b000 0x7b46ee0b2800
+OB61:   the record above (stale or taken):
+OB61:   record: entry 0x7b46ee1139d0 value-at-push 0x7b46f0d3e208 root 0x7dc6fdc20678 phase 7 (gen2 roots (adding)) adder ./src/6model/reprs/VMArray.c:98 push #12330
+OB61:   record: root body at push: 0x1ad7e (nil) 0x1b000 0x7b46ee0b2800
+OB61:   stack:
+    #0 0x7f46fdd286b6 in __sanitizer_print_stack_trace /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_stack.cpp:87:3
+    #1 0x7f46fd15b09f in ob61_report <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/worklist.c:188:5
+    #2 0x7f46fd15ca9d in MVM_ob61_scan <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/worklist.c
+    #3 0x7f46fd16521f in MVM_gc_collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/collect.c:151:13
+    #4 0x7f46fd156189 in run_gc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/orchestrate.c:495:9
+    #5 0x7f46fd158015 in MVM_gc_enter_from_allocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/orchestrate.c:651:9
+    #6 0x7f46fd1599f9 in MVM_gc_allocate_nursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/allocation.c:37:13
+    #7 0x7f46fd1599f9 in MVM_gc_allocate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/src/gc/allocation.h:15:11
+    #8 0x7f46fd1599f9 in MVM_gc_allocate_zeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/src/gc/allocation.h:21:12
+    #9 0x7f46fd1599f9 in MVM_gc_allocate_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/allocation.c:87:29
+    #10 0x7f46fd1adce1 in MVM_repr_clone <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprconv.c:43:15
+    #11 0x7f46faf55766  (<unknown module>)
+
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==3553961==ERROR: AddressSanitizer: ABRT on unknown address 0x03e800363aa9 (pc 0x7f46fba9a11c bp 0x7fff160a5ed0 sp 0x7fff160a5ea0 T0)
+    #0 0x7f46fba9a11c  (/usr/lib/libc.so.6+0x9a11c) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #1 0x7f46fba3e5cf in raise (/usr/lib/libc.so.6+0x3e5cf) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #2 0x7f46fba25684 in abort (/usr/lib/libc.so.6+0x25684) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 0x7f46fd15caa7 in MVM_ob61_scan <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/worklist.c
+    #4 0x7f46fd16521f in MVM_gc_collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/collect.c:151:13
+    #5 0x7f46fd156189 in run_gc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/orchestrate.c:495:9
+    #6 0x7f46fd158015 in MVM_gc_enter_from_allocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/orchestrate.c:651:9
+    #7 0x7f46fd1599f9 in MVM_gc_allocate_nursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/allocation.c:37:13
+    #8 0x7f46fd1599f9 in MVM_gc_allocate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/src/gc/allocation.h:15:11
+    #9 0x7f46fd1599f9 in MVM_gc_allocate_zeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/src/gc/allocation.h:21:12
+    #10 0x7f46fd1599f9 in MVM_gc_allocate_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/allocation.c:87:29
+    #11 0x7f46fd1adce1 in MVM_repr_clone <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprconv.c:43:15
+    #12 0x7f46faf55766  (<unknown module>)
+
+==3553961==Register values:
+rax = 0x0000000000000000  rbx = 0x0000000000363aa9  rcx = 0x00007f46fba9a11c  rdx = 0x0000000000000006  
+rdi = 0x0000000000363aa9  rsi = 0x0000000000363aa9  rbp = 0x00007fff160a5ed0  rsp = 0x00007fff160a5ea0  
+ r8 = 0x00007f46fe6c2ec0   r9 = 0x00007fffffffff01  r10 = 0x00007fffffffff01  r11 = 0x0000000000000246  
+r12 = 0x00007f46fbcc6788  r13 = 0x00007bb6fb500220  r14 = 0x0000000000000006  r15 = 0x0000000000000008  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: ABRT (/usr/lib/libc.so.6+0x9a11c) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b) 
+==3553961==ABORTING

@@ -1,0 +1,30 @@
+=================================================================
+==3588586==ERROR: AddressSanitizer: SEGV on unknown address 0x7c1c00000000 (pc 0x7fac0c5ef026 bp 0x7ffd2950adf0 sp 0x7ffd2950ad90 T0)
+==3588586==The signal is caused by a READ memory access.
+    #0 0x7fac0c5ef026 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/collect.zig:406:9
+    #1 0x7fac0c5ede71 in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/collect.zig:281:20
+    #2 0x7fac0c5ede71 in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/collect.zig:382:14
+    #3 0x7fac0c5ede71 in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/collect.zig:310:24
+    #4 0x7fac0c5ed1a6 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/orchestrate.zig:718:24
+    #5 0x7fac0c5ecf66 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #6 0x7fac0c5ec3d7 in gc.allocation.allocateNursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/allocation.zig:82:43
+    #7 0x7fac0c5ec3d7 in gc.allocation.allocateNurseryExport <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/allocation.zig:166:27
+    #8 0x7fac0c5ec3d7 in moar_c.MVM_gc_allocate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/zig-cache/o/31cd0cb9741ad67c9acec2cf9104c506/moar_c.zig:14932:128
+    #9 0x7fac0c5ec3d7 in moar_c.MVM_gc_allocate_zeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/zig-cache/o/31cd0cb9741ad67c9acec2cf9104c506/moar_c.zig:14939:27
+    #10 0x7fac0c5ec3d7 in gc.allocation.allocateZeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/allocation.zig:98:47
+    #11 0x7fac0c5ec3d7 in gc.allocation.allocateObject <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/allocation.zig:144:45
+    #12 0x7fac0c6eab11 in MVM_frame_takeclosure <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/./src/core/frame.c:1202:30
+    #13 0x7fac0c680174 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/./src/core/interp.c:1240:40
+    #14 0x0000010033c4 in main /tmp/kbasan.FNGtjo/suites/rakudo/src/vm/moar/runner/main.c:517:5
+    #15 0x7fac0b027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7fac0b0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x000001002944 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/rakudo-m+0x1002944)
+
+==3588586==Register values:
+rax = 0x00007babf936a800  rbx = 0x000000000001bacf  rcx = 0x0000000000000002  rdx = 0x00007dfc0ebee6a0  
+rdi = 0x00007d2c09fe0080  rsi = 0x00007e8c09fe05f8  rbp = 0x00007ffd2950adf0  rsp = 0x00007ffd2950ad90  
+ r8 = 0x000000000002bf9c   r9 = 0x00000000000000a9  r10 = 0x00007dec0a8a6000  r11 = 0x3f60a3964da80b01  
+r12 = 0x00007d2c09fe0080  r13 = 0x00007dfc0ebee6a0  r14 = 0x00007c1c00000000  r15 = 0x00007bdc0b320350  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-tz/MoarVM/src/zig/gc/collect.zig:406:9 in gc.collect.processWorklist
+==3588586==ABORTING

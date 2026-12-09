@@ -1,0 +1,47 @@
+1..2
+# Subtest: An operator name that holds a double angle
+    # sub infix:«>>=» ($a, $b) {
+    #     $a ~ "=" ~ $b
+    # }
+    # 1 >>= 2
+    ok 1 - deparse
+    ok 2 - the deparse parses back to itself
+    ok 3 - AST
+    ok 4 - Str
+    ok 5 - Raku
+    1..5
+ok 1 - An operator name that holds a double angle
+# Subtest: An operator name that holds a double open angle
+OB61: ==== scan: a pending entry differs from its record
+OB61:   thread 1 (tc 0x7d615c7e0080, OS thread of tc 0x7d615c7e0080), gc_seq 36, phase now 8 (gen2 roots (drain))
+OB61:   nursery tospace 0x7be1599ff800 alloc 0x7be159a25f28 limit 0x7be15a9ff800 fromspace 0x7be1528eb800 size 16777216
+OB61:   worklist 0x7c515d68ba50: list 0x7be15240c000 items 128466 alloc 128497 include_gen2 0; copies list 0x7be15240c000 items 128466 alloc 128497; pushes 132249; frees checked 10574
+OB61:   index 79334: entry in list 0x7be1526c55a0
+OB61:   record: entry 0x7be100000000 value-at-push 0x7be15367d030 root 0x7e6100000000 phase 7 (gen2 roots (adding)) adder ./src/6model/reprs/VMArray.c:98 push #83118
+OB61:   record: root body at push: 0x1ad7e (nil) 0x1b000 0x7be152607800
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==3540267==ERROR: AddressSanitizer: SEGV on unknown address 0x7e610000000c (pc 0x7fe15ef5a9f6 bp 0x7ffc46b996c0 sp 0x7ffc46b99670 T0)
+==3540267==The signal is caused by a READ memory access.
+    #0 0x7fe15ef5a9f6 in ob61_print_root <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/worklist.c:68:29
+    #1 0x7fe15ef5a224 in ob61_report <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/worklist.c:118:9
+    #2 0x7fe15ef5b36d in MVM_ob61_scan <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/worklist.c
+    #3 0x7fe15ef6360f in MVM_gc_collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/collect.c:151:13
+    #4 0x7fe15ef55aa9 in run_gc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/orchestrate.c:495:9
+    #5 0x7fe15ef57935 in MVM_gc_enter_from_allocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/orchestrate.c:651:9
+    #6 0x7fe15ef59319 in MVM_gc_allocate_nursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/allocation.c:37:13
+    #7 0x7fe15ef59319 in MVM_gc_allocate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/src/gc/allocation.h:15:11
+    #8 0x7fe15ef59319 in MVM_gc_allocate_zeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/src/gc/allocation.h:21:12
+    #9 0x7fe15ef59319 in MVM_gc_allocate_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/allocation.c:87:29
+    #10 0x7fe15efac0d1 in MVM_repr_clone <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/6model/reprconv.c:43:15
+    #11 0x7be1585f4766  (<unknown module>)
+
+==3540267==Register values:
+rax = 0x0000000000000000  rbx = 0x00007e6100000000  rcx = 0x0000000000000000  rdx = 0x0000000000000000  
+rdi = 0x00007fe15da1a4a0  rsi = 0x00007e610000000c  rbp = 0x00007ffc46b996c0  rsp = 0x00007ffc46b99670  
+ r8 = 0x0000000000000048   r9 = 0x0000000000000000  r10 = 0x00000fcc20000001  r11 = 0x0000000000000246  
+r12 = 0x00000f8a2bad174a  r13 = 0x00000ffc2bb434cc  r14 = 0x00007c515d68ba50  r15 = 0x00007fe15da1a660  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/ob61-sh/MoarVM/./src/gc/worklist.c:68:29 in ob61_print_root
+==3540267==ABORTING
+exit 1 342s

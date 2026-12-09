@@ -1,0 +1,811 @@
+--- a/src/gc/worklist.h	2026-12-09 13:12:12.387774970 +0100
++++ b/src/gc/worklist.h	2026-12-09 13:46:11.820472227 +0100
+@@ -26,7 +26,34 @@
+ 
+     /* Whether we should include gen2 entries. */
+     MVMuint8 include_gen2;
++
++    /* OB61 scratch: a record of every push (same index as list), and
++     * copies of list/items/alloc that only the worklist code writes. */
++    struct MVMOb61Rec *ob61_rec;
++    MVMCollectable ***ob61_list;
++    MVMuint64 ob61_items;
++    MVMuint64 ob61_alloc;
++    MVMuint64 ob61_seq;
++    int ob61_slot;
++};
++
++/* OB61 scratch: one record per pushed entry. */
++typedef struct MVMOb61Rec MVMOb61Rec;
++struct MVMOb61Rec {
++    MVMCollectable **entry;      /* the entry pushed */
++    MVMCollectable  *value;      /* *entry at the push */
++    MVMCollectable  *root;       /* the collectable being marked at the push, or NULL */
++    void            *root_body[4]; /* the 4 words after root's MVMObject header, at the push */
++    const char      *file;
++    MVMuint32        line;
++    MVMuint32        phase;
++    MVMuint64        seq;        /* this worklist's push number */
+ };
++MVM_PUBLIC void MVM_ob61_push(MVMGCWorklist *worklist, MVMCollectable **entry, const char *file, MVMuint32 line);
++MVM_PUBLIC MVMCollectable ** MVM_ob61_get(MVMThreadContext *tc, MVMGCWorklist *worklist);
++MVM_PUBLIC void MVM_ob61_scan(MVMThreadContext *tc, MVMGCWorklist *worklist, MVMuint32 phase);
++MVM_PUBLIC void MVM_ob61_set_root(MVMCollectable *root, MVMuint32 phase);
++#define MVM_OB61_PUSH(worklist, value) MVM_ob61_push((worklist), (MVMCollectable **)(value), __FILE__, __LINE__)
+ 
+ /* Some macros for doing stuff fast with worklists, defined to look like
+  * functions since perhaps they become them in the future if needed. */
+@@ -73,7 +100,7 @@
+             if (worklist->items == worklist->alloc) \
+                 MVM_gc_worklist_add_slow(tc, worklist, item_to_add); \
+             else \
+-                worklist->list[worklist->items++] = item_to_add; \
++                MVM_OB61_PUSH(worklist, item_to_add); \
+         } \
+     } while (0)
+ /* Assumes worklist->include_gen2 is True. Also assumes there is enough space
+@@ -82,7 +109,7 @@
+  * is True before calling this macro. */
+ #define MVM_gc_worklist_add_include_gen2_nocheck(tc, worklist, item) \
+ do { \
+-    worklist->list[worklist->items++] = (MVMCollectable**)item; \
++    MVM_OB61_PUSH(worklist, (MVMCollectable**)item); \
+ } while (0)
+ /* Assumes worklist->include_gen2 is False. Also assumes there is enough space
+  * in worklist->items.
+@@ -91,20 +118,20 @@
+ #define MVM_gc_worklist_add_no_include_gen2_nocheck(tc, worklist, item) \
+ do { \
+     if (*item && !( (*(MVMCollectable**)item)->flags2 & MVM_CF_SECOND_GEN)) { \
+-        worklist->list[worklist->items++] = (MVMCollectable**)item; \
++        MVM_OB61_PUSH(worklist, (MVMCollectable**)item); \
+     } \
+ } while (0)
+ #define MVM_gc_worklist_add_object_no_include_gen2_nocheck(tc, worklist, object) \
+ do { \
+     if (*object && !( (*object)->header.flags2 & MVM_CF_SECOND_GEN)) { \
+-        worklist->list[worklist->items++] = (MVMCollectable**)object; \
++        MVM_OB61_PUSH(worklist, (MVMCollectable**)object); \
+     } \
+ } while (0)
+ #endif
+ 
+ #define MVM_gc_worklist_get(tc, worklist) \
+     (worklist->items ? \
+-        worklist->list[--worklist->items] : \
++        MVM_ob61_get(tc, worklist) : \
+         NULL)
+ 
+ /* Various functions for worklist manipulation. */
+--- a/src/gc/collect.c	2026-12-09 13:12:12.387774970 +0100
++++ b/src/gc/collect.c	2026-12-09 13:15:20.486752152 +0100
+@@ -61,16 +61,20 @@
+     /* See what we need to work on this time. */
+     if (what_to_do == MVMGCWhatToDo_InTray) {
+         /* We just need to process anything in the in-tray. */
++        MVM_ob61_set_root(NULL, 1);
+         add_in_tray_to_worklist(tc, worklist);
+         GCDEBUG_LOG(tc, MVM_GC_DEBUG_COLLECT, "Thread %d run %d : processing %"PRIu64" items from in tray \n", worklist->items);
++        MVM_ob61_scan(tc, worklist, 1);
+         process_worklist(tc, worklist, &wtp, gen);
+     }
+     else if (what_to_do == MVMGCWhatToDo_Finalizing) {
+         /* Need to process the finalizing queue. */
+         MVMuint32 i;
++        MVM_ob61_set_root(NULL, 2);
+         for (i = 0; i < tc->num_finalizing; i++)
+             MVM_gc_worklist_add(tc, worklist, &(tc->finalizing[i]));
+         GCDEBUG_LOG(tc, MVM_GC_DEBUG_COLLECT, "Thread %d run %d : processing %"PRIu64" items from finalizing \n", worklist->items);
++        MVM_ob61_scan(tc, worklist, 2);
+         process_worklist(tc, worklist, &wtp, gen);
+     }
+     else {
+@@ -109,22 +113,30 @@
+         /* Add permanent roots and process them; only one thread will do
+         * this, since they are instance-wide. */
+         if (what_to_do != MVMGCWhatToDo_NoInstance) {
++            MVM_ob61_set_root(NULL, 3);
+             MVM_gc_root_add_permanents_to_worklist(tc, worklist, NULL);
+             GCDEBUG_LOG(tc, MVM_GC_DEBUG_COLLECT, "Thread %d run %d : processing %"PRIu64" items from instance permanents\n", worklist->items);
++            MVM_ob61_scan(tc, worklist, 3);
+             process_worklist(tc, worklist, &wtp, gen);
++            MVM_ob61_set_root(NULL, 4);
+             MVM_gc_root_add_instance_roots_to_worklist(tc, worklist, NULL);
+             GCDEBUG_LOG(tc, MVM_GC_DEBUG_COLLECT, "Thread %d run %d : processing %"PRIu64" items from instance roots\n", worklist->items);
++            MVM_ob61_scan(tc, worklist, 4);
+             process_worklist(tc, worklist, &wtp, gen);
+         }
+ 
+         /* Add per-thread state to worklist and process it. */
++        MVM_ob61_set_root(NULL, 5);
+         MVM_gc_root_add_tc_roots_to_worklist(tc, worklist, NULL);
+         GCDEBUG_LOG(tc, MVM_GC_DEBUG_COLLECT, "Thread %d run %d : processing %"PRIu64" items from TC objects\n", worklist->items);
++        MVM_ob61_scan(tc, worklist, 5);
+         process_worklist(tc, worklist, &wtp, gen);
+ 
+         /* Add temporary roots and process them (these are per-thread). */
++        MVM_ob61_set_root(NULL, 6);
+         MVM_gc_root_add_temps_to_worklist(tc, worklist, NULL);
+         GCDEBUG_LOG(tc, MVM_GC_DEBUG_COLLECT, "Thread %d run %d : processing %"PRIu64" items from thread temps\n", worklist->items);
++        MVM_ob61_scan(tc, worklist, 6);
+         process_worklist(tc, worklist, &wtp, gen);
+ 
+         /* Add things that are roots for the first generation because they are
+@@ -133,14 +145,18 @@
+         * collection anyway (in fact, we must not for correctness, otherwise
+         * the gen2 rooting keeps them alive forever). */
+         if (gen == MVMGCGenerations_Nursery) {
++            MVM_ob61_set_root(NULL, 7);
+             MVM_gc_root_add_gen2s_to_worklist(tc, worklist);
+             GCDEBUG_LOG(tc, MVM_GC_DEBUG_COLLECT, "Thread %d run %d : processing %"PRIu64" items from gen2 \n", worklist->items);
++            MVM_ob61_scan(tc, worklist, 8);
+             process_worklist(tc, worklist, &wtp, gen);
+         }
+ 
+         /* Process anything in the in-tray. */
++        MVM_ob61_set_root(NULL, 9);
+         add_in_tray_to_worklist(tc, worklist);
+         GCDEBUG_LOG(tc, MVM_GC_DEBUG_COLLECT, "Thread %d run %d : processing %"PRIu64" items from in tray \n", worklist->items);
++        MVM_ob61_scan(tc, worklist, 9);
+         process_worklist(tc, worklist, &wtp, gen);
+ 
+         /* At this point, we have probably done most of the work we will
+@@ -328,7 +344,9 @@
+          * to write barrier them post-move to uphold the generational
+          * invariant. */
+         gen2count = worklist->items;
++        MVM_ob61_set_root(new_addr, 0);
+         MVM_gc_mark_collectable(tc, worklist, new_addr);
++        MVM_ob61_set_root(NULL, 0);
+ 
+         /* In moving an object to generation 2, we may have left it pointing
+          * to nursery objects. If so, make sure it's in the gen2 roots. */
+--- a/src/gc/roots.c	2026-12-09 13:12:12.387774970 +0100
++++ b/src/gc/roots.c	2026-12-09 13:15:20.486752152 +0100
+@@ -349,7 +349,9 @@
+          * be set not to include gen2 things, only nursery things will make it
+          * in. */
+         assert(!(gen2roots[i]->flags2 & MVM_CF_FORWARDER_VALID));
++        MVM_ob61_set_root(gen2roots[i], 0);
+         MVM_gc_mark_collectable(tc, worklist, gen2roots[i]);
++        MVM_ob61_set_root(NULL, 0);
+ 
+         /* If we added any nursery objects, or if we are a frame with ->work
+          * area, keep in this list. */
+--- a/src/core/alloc.h	2026-12-09 13:12:12.387774970 +0100
++++ b/src/core/alloc.h	2026-12-09 13:13:39.390341074 +0100
+@@ -23,6 +23,13 @@
+ MVM_PUBLIC void * MVM_malloc_after_null(size_t size) MVM_ALLOC_COLD;
+ MVM_PUBLIC void * MVM_calloc_after_null(size_t num, size_t size) MVM_ALLOC_COLD;
+ 
++/* OB61 scratch: while a GC worklist exists, every MVM_free and every
++ * MVM_realloc/MVM_recalloc that moves a block checks that no pending
++ * worklist entry lies inside the block given back (worklist.c). */
++MVM_PUBLIC extern volatile int MVM_ob61_active;
++MVM_PUBLIC void MVM_ob61_freed(void *p, size_t bytes, const char *what);
++MVM_PUBLIC size_t MVM_ob61_usable(void *p);
++
+ MVM_STATIC_INLINE void * MVM_malloc(size_t size) {
+ #ifdef MVM_USE_MIMALLOC
+     void *ptr = mi_malloc(size);
+@@ -51,11 +58,14 @@
+ 
+ MVM_STATIC_INLINE void * MVM_realloc(void *p, size_t size) {
+     size_t request_size = size ? size : 1;
++    size_t ob61_old = (MVM_ob61_active && p) ? MVM_ob61_usable(p) : 0;
+ #ifdef MVM_USE_MIMALLOC
+     void *ptr = mi_realloc(p, request_size);
+ #else
+     void *ptr = realloc(p, request_size);
+ #endif
++    if (ob61_old && ptr != p)
++        MVM_ob61_freed(p, ob61_old, "MVM_realloc");
+ 
+     if (!ptr)
+         MVM_panic_allocation_failed(request_size);
+@@ -65,11 +75,14 @@
+ 
+ MVM_STATIC_INLINE void * MVM_recalloc(void *p, size_t old_size, size_t size) {
+     size_t request_size = size ? size : 1;
++    size_t ob61_old = (MVM_ob61_active && p) ? MVM_ob61_usable(p) : 0;
+ #ifdef MVM_USE_MIMALLOC
+     void *ptr = mi_realloc(p, request_size);
+ #else
+     void *ptr = realloc(p, request_size);
+ #endif
++    if (ob61_old && ptr != p)
++        MVM_ob61_freed(p, ob61_old, "MVM_recalloc");
+ 
+     if (!ptr)
+         MVM_panic_allocation_failed(request_size);
+@@ -81,6 +94,8 @@
+ }
+ 
+ MVM_STATIC_INLINE void MVM_free(void *p) {
++    if (MVM_ob61_active && p)
++        MVM_ob61_freed(p, MVM_ob61_usable(p), "MVM_free");
+ #ifdef MVM_USE_MIMALLOC
+     mi_free(p);
+ #else
+--- a/src/gc/worklist.c	2026-12-09 13:12:12.387774970 +0100
++++ b/src/gc/worklist.c	2026-12-09 14:56:02.925063983 +0100
+@@ -1,12 +1,540 @@
+ #include "moar.h"
++#include <sys/mman.h>
++#include <sys/uio.h>
++
++/* OB61 scratch instrument (round 2). Not for the tree.
++ *
++ * 1. A record of every push (MVMOb61Rec, same index as the list): the
++ *    entry, *entry at the push, the collectable being marked and four words
++ *    of its body, the adder's file and line, the phase.
++ * 2. Every take compares the entry with its record and the worklist's
++ *    list/items/alloc with copies only this file writes.
++ * 3. A scan of every pending entry against its record before each
++ *    process_worklist (collect.c).
++ * 4. The list and the records are page-aligned blocks whose pages wholly
++ *    below the last push are read-only (v3: a watermark per block; a push
++ *    below it lowers it), so a stray store into them faults in the storer.
++ *    The page of the last push is not watched.
++ * 5. While any worklist exists, MVM_free and a moving MVM_realloc check no
++ *    pending entry of any live worklist lies inside the block given back.
++ * 7. (v5) A resize compares the new blocks with the old after the copy;
++ *    every push compares the record and list entry it wrote last time
++ *    (same worklist, same block) with a private copy.
++ * 6. AddressSanitizer's death callback prints the last take's record, so a
++ *    SEGV or an ASan report in process_worklist names its entry.
++ * Any finding prints "OB61:" lines on stderr and aborts. */
++
++void __asan_describe_address(void *addr);
++void *__asan_region_is_poisoned(void *beg, size_t size);
++void __asan_set_death_callback(void (*callback)(void));
++void __sanitizer_print_stack_trace(void);
++size_t __sanitizer_get_allocated_size(const volatile void *p);
++int __sanitizer_get_ownership(const volatile void *p);
++
++#define OB61_PAGE 4096
++#define OB61_PER_PAGE 512
++#define OB61_MAX_LIVE 16
++
++volatile int MVM_ob61_active = 0;
++static uv_mutex_t ob61_live_mutex;
++static int ob61_initialized = 0;
++static MVMGCWorklist *ob61_live[OB61_MAX_LIVE];
++
++static __thread MVMCollectable *ob61_cur_root = NULL;
++static __thread MVMuint32 ob61_phase = 0;
++static __thread MVMGCWorklist *ob61_last_worklist = NULL;
++static __thread MVMuint64 ob61_last_index = 0;
++static __thread MVMCollectable **ob61_last_entry = NULL;
++static __thread int ob61_reporting = 0;
++static __thread MVMGCWorklist *ob61_prev_worklist = NULL;
++static __thread MVMOb61Rec *ob61_prev_block = NULL;
++static __thread MVMuint64 ob61_prev_index = 0;
++static __thread MVMOb61Rec ob61_prev_rec;
++static __thread MVMCollectable **ob61_prev_entry = NULL;
++static MVMuint64 ob61_frees_checked = 0;
++
++static const char *ob61_phase_name(MVMuint32 phase) {
++    switch (phase) {
++        case 0: return "none";
++        case 1: return "in-tray at start";
++        case 2: return "finalizing";
++        case 3: return "permanents";
++        case 4: return "instance roots";
++        case 5: return "tc roots";
++        case 6: return "temps";
++        case 7: return "gen2 roots (adding)";
++        case 8: return "gen2 roots (drain)";
++        case 9: return "in-tray";
++        case 10: return "drain (marking a copied object)";
++        default: return "?";
++    }
++}
++
++static int ob61_readable(const void *p, size_t n) {
++    char buf[256];
++    struct iovec local, remote;
++    if (n > sizeof(buf))
++        n = sizeof(buf);
++    local.iov_base = buf; local.iov_len = n;
++    remote.iov_base = (void *)p; remote.iov_len = n;
++    return p && process_vm_readv(getpid(), &local, 1, &remote, 1, 0) == (ssize_t)n
++        && !__asan_region_is_poisoned((void *)p, n);
++}
++
++static void ob61_print_words(const char *label, const void *p, int words) {
++    MVMuint64 buf[32];
++    struct iovec local, remote;
++    int i;
++    if (words > 32)
++        words = 32;
++    local.iov_base = buf; local.iov_len = words * 8;
++    remote.iov_base = (void *)p; remote.iov_len = words * 8;
++    if (process_vm_readv(getpid(), &local, 1, &remote, 1, 0) != (ssize_t)(words * 8)) {
++        fprintf(stderr, "OB61:   %s %p: not mapped\n", label, p);
++        return;
++    }
++    fprintf(stderr, "OB61:   %s %p:", label, p);
++    for (i = 0; i < words; i++)
++        fprintf(stderr, " %016"PRIx64, buf[i]);
++    fprintf(stderr, "\n");
++}
++
++static void ob61_print_root(const char *label, MVMCollectable *root) {
++    if (!root) {
++        fprintf(stderr, "OB61:   %s: none\n", label);
++        return;
++    }
++    if (!ob61_readable(root, sizeof(MVMObject) + 4 * sizeof(void *))) {
++        fprintf(stderr, "OB61:   %s %p: not readable (unmapped or poisoned)\n", label, (void *)root);
++        ob61_print_words(label, root, 8);
++        return;
++    }
++    fprintf(stderr, "OB61:   %s %p: flags1 0x%x flags2 0x%x owner %u size %u%s%s%s\n", label,
++        (void *)root, root->flags1, root->flags2, (unsigned)root->owner, (unsigned)root->size,
++        root->flags1 & MVM_CF_STABLE ? " STABLE" : "",
++        root->flags1 & MVM_CF_FRAME ? " FRAME" : "",
++        root->flags1 & MVM_CF_TYPE_OBJECT ? " TYPE_OBJECT" : "");
++    if (!(root->flags1 & (MVM_CF_STABLE | MVM_CF_FRAME))) {
++        MVMObject *obj = (MVMObject *)root;
++        if (ob61_readable(obj->st, sizeof(MVMSTable)) && obj->st->REPR && ob61_readable(obj->st->REPR, sizeof(MVMREPROps)))
++            fprintf(stderr, "OB61:   %s REPR %s (id %u), st %p\n", label, obj->st->REPR->name,
++                (unsigned)obj->st->REPR->ID, (void *)obj->st);
++        if (root->size >= sizeof(MVMObject) + 4 * sizeof(void *)) {
++            void **body = (void **)((char *)root + sizeof(MVMObject));
++            fprintf(stderr, "OB61:   %s body now: %p %p %p %p\n", label, body[0], body[1], body[2], body[3]);
++        }
++    }
++    if (root->flags1 & MVM_CF_FRAME) {
++        MVMFrame *frame = (MVMFrame *)root;
++        fprintf(stderr, "OB61:   %s frame work %p env %p static_info %p\n", label,
++            (void *)frame->work, (void *)frame->env, (void *)frame->static_info);
++    }
++}
++
++static void ob61_print_rec(MVMOb61Rec *rec) {
++    fprintf(stderr, "OB61:   record: entry %p value-at-push %p root %p phase %u (%s) adder %s:%u push #%"PRIu64"\n",
++        (void *)rec->entry, (void *)rec->value, (void *)rec->root, rec->phase, ob61_phase_name(rec->phase),
++        rec->file ? rec->file : "(none)", rec->line, rec->seq);
++    fprintf(stderr, "OB61:   record: root body at push: %p %p %p %p\n",
++        rec->root_body[0], rec->root_body[1], rec->root_body[2], rec->root_body[3]);
++}
++
++static void ob61_print_diff(const char *label, const void *want, const void *got, size_t bytes) {
++    const MVMuint64 *w = want, *g = got;
++    size_t i;
++    for (i = 0; i < bytes / 8; i++)
++        if (w[i] != g[i])
++            fprintf(stderr, "OB61:   %s: word %zu at %p (in-page 0x%03lx): want %016"PRIx64" got %016"PRIx64"\n",
++                label, i, (void *)&g[i], (unsigned long)((uintptr_t)&g[i] & 0xfff), w[i], g[i]);
++}
++
++/* A word compare (memcmp binds to compiler_rt's byte bcmp here). */
++static int ob61_differs(const void *a, const void *b, size_t bytes) {
++    const MVMuint64 *x = a, *y = b;
++    MVMuint64 acc = 0;
++    size_t i, n = bytes / 8;
++    for (i = 0; i < n; i++)
++        acc |= x[i] ^ y[i];
++    return acc != 0;
++}
++
++static void ob61_report(MVMThreadContext *tc, MVMGCWorklist *worklist, MVMuint64 index, const char *why) {
++    MVMOb61Rec *rec;
++    if (ob61_reporting)
++        return;
++    ob61_reporting = 1;
++    fprintf(stderr, "OB61: ==== %s\n", why);
++    fprintf(stderr, "OB61:   thread %u (tc %p, OS thread of tc %p), gc_seq %"PRIu64", phase now %u (%s)\n",
++        tc ? (unsigned)tc->thread_id : 0, (void *)tc, (void *)MVM_get_running_threads_context(),
++        tc ? (MVMuint64)MVM_load(&tc->instance->gc_seq_number) : 0, ob61_phase, ob61_phase_name(ob61_phase));
++    if (tc)
++        fprintf(stderr, "OB61:   nursery tospace %p alloc %p limit %p fromspace %p size %u\n",
++            tc->nursery_tospace, tc->nursery_alloc, tc->nursery_alloc_limit, tc->nursery_fromspace,
++            (unsigned)tc->nursery_fromspace_size);
++    fprintf(stderr, "OB61:   worklist %p: list %p items %"PRIu64" alloc %"PRIu64" include_gen2 %u; copies list %p items %"PRIu64" alloc %"PRIu64"; pushes %"PRIu64"; frees checked %"PRIu64"\n",
++        (void *)worklist, (void *)worklist->list, worklist->items, worklist->alloc, worklist->include_gen2,
++        (void *)worklist->ob61_list, worklist->ob61_items, worklist->ob61_alloc, worklist->ob61_seq,
++        ob61_frees_checked);
++    if (index < worklist->ob61_alloc) {
++        MVMuint64 k, lo = index >= 3 ? index - 3 : 0, hi = index + 4 < worklist->ob61_alloc ? index + 4 : worklist->ob61_alloc;
++        fprintf(stderr, "OB61:   records %p..%p (alloc %"PRIu64"), raw words of records %"PRIu64"..%"PRIu64":\n",
++            (void *)worklist->ob61_rec, (void *)(worklist->ob61_rec + worklist->ob61_alloc), worklist->ob61_alloc, lo, hi - 1);
++        for (k = lo; k < hi; k++) {
++            char label[64];
++            snprintf(label, sizeof(label), "rec[%"PRIu64"]", k);
++            ob61_print_words(label, &worklist->ob61_rec[k], sizeof(MVMOb61Rec) / 8);
++        }
++        fprintf(stderr, "OB61:   list words %"PRIu64"..%"PRIu64":\n", lo, hi - 1);
++        ob61_print_words("list", &worklist->list[lo], (int)(hi - lo));
++        rec = &worklist->ob61_rec[index];
++        fprintf(stderr, "OB61:   index %"PRIu64": entry in list %p\n", index, (void *)worklist->list[index]);
++        ob61_print_rec(rec);
++        ob61_print_root("root", rec->root);
++        if (rec->entry) {
++            fprintf(stderr, "OB61:   describe the recorded entry %p:\n", (void *)rec->entry);
++            __asan_describe_address(rec->entry);
++        }
++        if (worklist->list[index] && worklist->list[index] != rec->entry) {
++            fprintf(stderr, "OB61:   describe the list's entry %p:\n", (void *)worklist->list[index]);
++            __asan_describe_address(worklist->list[index]);
++        }
++        if (rec->root_body[3]) {
++            fprintf(stderr, "OB61:   describe root body word 3 at push %p:\n", rec->root_body[3]);
++            __asan_describe_address(rec->root_body[3]);
++        }
++        if (index > 0) {
++            fprintf(stderr, "OB61:   the record below:\n");
++            ob61_print_rec(&worklist->ob61_rec[index - 1]);
++        }
++        if (index + 1 < worklist->ob61_alloc && worklist->ob61_rec[index + 1].entry) {
++            fprintf(stderr, "OB61:   the record above (stale or taken):\n");
++            ob61_print_rec(&worklist->ob61_rec[index + 1]);
++        }
++    }
++    fprintf(stderr, "OB61:   stack:\n");
++    __sanitizer_print_stack_trace();
++    fflush(stderr);
++}
++
++static void ob61_death_callback(void) {
++    if (ob61_last_worklist && !ob61_reporting) {
++        fprintf(stderr, "OB61: death callback; the last take: worklist %p index %"PRIu64" entry %p\n",
++            (void *)ob61_last_worklist, ob61_last_index, (void *)ob61_last_entry);
++        ob61_report(NULL, ob61_last_worklist, ob61_last_index, "AddressSanitizer is stopping; the last take on this thread");
++    }
++}
++
++static void ob61_init(void) {
++    if (!ob61_initialized) {
++        uv_mutex_init(&ob61_live_mutex);
++        __asan_set_death_callback(ob61_death_callback);
++        ob61_initialized = 1;
++    }
++}
++
++static MVMCollectable *** ob61_alloc_list(MVMuint64 entries) {
++    void *block = NULL;
++    size_t bytes = ((entries * sizeof(MVMCollectable **) + OB61_PAGE - 1) / OB61_PAGE) * OB61_PAGE;
++    if (bytes == 0)
++        bytes = OB61_PAGE;
++    if (posix_memalign(&block, OB61_PAGE, bytes) != 0 || !block) {
++        fprintf(stderr, "OB61: posix_memalign of %zu bytes failed\n", bytes);
++        abort();
++    }
++    return block;
++}
++
++static size_t ob61_bytes(size_t bytes) {
++    bytes = ((bytes + OB61_PAGE - 1) / OB61_PAGE) * OB61_PAGE;
++    return bytes ? bytes : OB61_PAGE;
++}
++
++static MVMOb61Rec * ob61_alloc_rec(MVMuint64 entries) {
++    void *block = NULL;
++    size_t bytes = ob61_bytes(entries * sizeof(MVMOb61Rec));
++    if (posix_memalign(&block, OB61_PAGE, bytes) != 0 || !block) {
++        fprintf(stderr, "OB61: posix_memalign of %zu bytes failed\n", bytes);
++        abort();
++    }
++    /* v4: not zeroed (v3 zeroed it: most of the run's time went into the
++     * page faults). Records at or above the copied count are written by a
++     * push before any take or scan reads them. */
++    return block;
++}
++
++static void ob61_mprotect(void *start, size_t bytes, int prot) {
++    if (mprotect(start, bytes, prot) != 0) {
++        perror("OB61 mprotect");
++        abort();
++    }
++}
++
++/* Watermarks (pages [0, wm) read-only) of the list and the records, kept
++ * beside the live-worklist table. */
++static MVMuint64 ob61_list_wm[OB61_MAX_LIVE], ob61_rec_wm[OB61_MAX_LIVE];
++static int ob61_slot_of(MVMGCWorklist *worklist) {
++    int i;
++    for (i = 0; i < OB61_MAX_LIVE; i++)
++        if (ob61_live[i] == worklist)
++            return i;
++    return -1;
++}
++
++/* Before a store of bytes [offset, offset + size) of block `base` with
++ * watermark *wm: unprotect from the store's page up to the watermark. */
++static void ob61_before_store(void *base, MVMuint64 *wm, MVMuint64 offset) {
++    MVMuint64 page = offset / OB61_PAGE;
++    if (page < *wm) {
++        ob61_mprotect((char *)base + page * OB61_PAGE, (*wm - page) * OB61_PAGE, PROT_READ | PROT_WRITE);
++        *wm = page;
++    }
++}
++/* After it: protect the pages wholly below the store's end. */
++static void ob61_after_store(void *base, MVMuint64 *wm, MVMuint64 end) {
++    MVMuint64 full = end / OB61_PAGE;
++    if (full > *wm) {
++        ob61_mprotect((char *)base + *wm * OB61_PAGE, (full - *wm) * OB61_PAGE, PROT_READ);
++        *wm = full;
++    }
++}
++
++/* Whole blocks: list and records of `entries` entries. */
++static void ob61_protect_blocks(MVMCollectable ***list, MVMOb61Rec *rec, MVMuint64 entries, int prot) {
++    ob61_mprotect(list, ob61_bytes(entries * sizeof(MVMCollectable **)), prot);
++    ob61_mprotect(rec, ob61_bytes(entries * sizeof(MVMOb61Rec)), prot);
++}
++
++/* The pages that hold [start, start + bytes). */
++static void ob61_protect_span(void *start, size_t bytes, int prot) {
++    uintptr_t first = (uintptr_t)start & ~(uintptr_t)(OB61_PAGE - 1);
++    uintptr_t end = ((uintptr_t)start + bytes + OB61_PAGE - 1) & ~(uintptr_t)(OB61_PAGE - 1);
++    ob61_mprotect((void *)first, end - first, prot);
++}
++
++/* Called with the new alloc already in worklist->alloc. */
++static void ob61_resize(MVMGCWorklist *worklist) {
++    MVMCollectable ***new_list = ob61_alloc_list(worklist->alloc);
++    MVMOb61Rec *new_rec = ob61_alloc_rec(worklist->alloc);
++    MVMuint64 keep = worklist->items < worklist->ob61_alloc ? worklist->items : worklist->ob61_alloc;
++    uv_mutex_lock(&ob61_live_mutex);
++    int slot = ob61_slot_of(worklist);
++    memcpy(new_list, worklist->list, worklist->items * sizeof(MVMCollectable **));
++    memcpy(new_rec, worklist->ob61_rec, keep * sizeof(MVMOb61Rec));
++    if (ob61_differs(new_list, worklist->list, worklist->items * sizeof(MVMCollectable **)) ||
++            ob61_differs(new_rec, worklist->ob61_rec, keep * sizeof(MVMOb61Rec))) {
++        uv_mutex_unlock(&ob61_live_mutex);
++        fprintf(stderr, "OB61: ==== resize: the copy differs from the old block (list %p -> %p, %"PRIu64" entries; records %p -> %p, %"PRIu64")\n",
++            (void *)worklist->list, (void *)new_list, worklist->items, (void *)worklist->ob61_rec, (void *)new_rec, keep);
++        ob61_print_diff("list copy", worklist->list, new_list, worklist->items * sizeof(MVMCollectable **));
++        ob61_print_diff("records copy", worklist->ob61_rec, new_rec, keep * sizeof(MVMOb61Rec));
++        __sanitizer_print_stack_trace();
++        abort();
++    }
++    ob61_protect_blocks(worklist->list, worklist->ob61_rec, worklist->ob61_alloc, PROT_READ | PROT_WRITE);
++    free(worklist->list);
++    free(worklist->ob61_rec);
++    worklist->list = new_list;
++    worklist->ob61_rec = new_rec;
++    worklist->ob61_list = new_list;
++    worklist->ob61_alloc = worklist->alloc;
++    ob61_list_wm[slot] = 0;
++    ob61_rec_wm[slot] = 0;
++    ob61_after_store(new_list, &ob61_list_wm[slot], worklist->items * sizeof(MVMCollectable **));
++    ob61_after_store(new_rec, &ob61_rec_wm[slot], keep * sizeof(MVMOb61Rec));
++    uv_mutex_unlock(&ob61_live_mutex);
++}
++
++void MVM_ob61_set_root(MVMCollectable *root, MVMuint32 phase) {
++    ob61_cur_root = root;
++    if (phase)
++        ob61_phase = phase;
++}
++
++void MVM_ob61_push(MVMGCWorklist *worklist, MVMCollectable **entry, const char *file, MVMuint32 line) {
++    MVMuint64 index = worklist->items;
++    MVMOb61Rec *rec;
++    int slot;
++    if (worklist->list != worklist->ob61_list || worklist->items != worklist->ob61_items ||
++            worklist->alloc != worklist->ob61_alloc) {
++        ob61_report(MVM_get_running_threads_context(), worklist, index, "push: the worklist struct changed outside the worklist code");
++        abort();
++    }
++    if (index >= worklist->alloc) {
++        ob61_report(MVM_get_running_threads_context(), worklist, index ? index - 1 : 0, "push: no room (a nocheck add past alloc)");
++        abort();
++    }
++    if (ob61_prev_worklist == worklist && ob61_prev_block == worklist->ob61_rec &&
++            ob61_prev_index < worklist->items) {
++        MVMOb61Rec *prev = &worklist->ob61_rec[ob61_prev_index];
++        if (ob61_differs(prev, &ob61_prev_rec, sizeof(MVMOb61Rec)) ||
++                worklist->list[ob61_prev_index] != ob61_prev_entry) {
++            fprintf(stderr, "OB61: ==== push: the record or list entry the last push wrote (index %"PRIu64") changed before this push (index %"PRIu64")\n",
++                ob61_prev_index, index);
++            ob61_print_diff("record", &ob61_prev_rec, prev, sizeof(MVMOb61Rec));
++            ob61_print_diff("list entry", &ob61_prev_entry, &worklist->list[ob61_prev_index], 8);
++            ob61_report(MVM_get_running_threads_context(), worklist, ob61_prev_index, "push: previous push's data changed");
++            abort();
++        }
++    }
++    rec = &worklist->ob61_rec[index];
++    slot = worklist->ob61_slot;
++    ob61_before_store(worklist->list, &ob61_list_wm[slot], index * sizeof(MVMCollectable **));
++    worklist->list[index] = entry;
++    ob61_after_store(worklist->list, &ob61_list_wm[slot], (index + 1) * sizeof(MVMCollectable **));
++    ob61_before_store(worklist->ob61_rec, &ob61_rec_wm[slot], index * sizeof(MVMOb61Rec));
++    rec->entry = entry;
++    rec->value = entry ? *entry : NULL;
++    rec->root = ob61_cur_root;
++    if (ob61_cur_root && ob61_cur_root->size >= sizeof(MVMObject) + 4 * sizeof(void *)) {
++        memcpy(rec->root_body, (char *)ob61_cur_root + sizeof(MVMObject), 4 * sizeof(void *));
++    }
++    else {
++        rec->root_body[0] = rec->root_body[1] = rec->root_body[2] = rec->root_body[3] = NULL;
++    }
++    rec->file = file;
++    rec->line = line;
++    rec->phase = ob61_phase;
++    rec->seq = ++worklist->ob61_seq;
++    ob61_after_store(worklist->ob61_rec, &ob61_rec_wm[slot], (index + 1) * sizeof(MVMOb61Rec));
++    ob61_prev_worklist = worklist;
++    ob61_prev_block = worklist->ob61_rec;
++    ob61_prev_index = index;
++    ob61_prev_entry = entry;
++    memcpy(&ob61_prev_rec, rec, sizeof(MVMOb61Rec));
++    worklist->items = index + 1;
++    worklist->ob61_items = index + 1;
++}
++
++MVMCollectable ** MVM_ob61_get(MVMThreadContext *tc, MVMGCWorklist *worklist) {
++    MVMuint64 index;
++    MVMCollectable **entry;
++    if (worklist->list != worklist->ob61_list || worklist->items != worklist->ob61_items ||
++            worklist->alloc != worklist->ob61_alloc) {
++        ob61_report(tc, worklist, worklist->items ? worklist->items - 1 : 0, "take: the worklist struct changed outside the worklist code");
++        abort();
++    }
++    index = --worklist->items;
++    worklist->ob61_items = index;
++    entry = worklist->list[index];
++    ob61_last_worklist = worklist;
++    ob61_last_index = index;
++    ob61_last_entry = entry;
++    if (entry != worklist->ob61_rec[index].entry) {
++        ob61_report(tc, worklist, index, "take: the entry differs from its record (changed after the push, or no push wrote it)");
++        abort();
++    }
++    if (((uintptr_t)entry & (sizeof(void *) - 1)) != 0) {
++        ob61_report(tc, worklist, index, "take: the entry is misaligned");
++        abort();
++    }
++    if (entry && __asan_region_is_poisoned(entry, sizeof(MVMCollectable *))) {
++        ob61_report(tc, worklist, index, "take: the entry's slot is poisoned (freed or a red zone) now");
++        abort();
++    }
++    return entry;
++}
++
++static int ob61_selftest = -1;
++void MVM_ob61_scan(MVMThreadContext *tc, MVMGCWorklist *worklist, MVMuint32 phase) {
++    MVMuint64 i;
++    ob61_phase = phase;
++    ob61_cur_root = NULL;
++    if (ob61_selftest < 0) {
++        const char *v = getenv("OB61_SELFTEST");
++        ob61_selftest = v ? atoi(v) : 0;
++    }
++    /* Positive controls: 1 = a stray 4-byte store into a protected record
++     * (expect a SEGV in MVM_ob61_scan); 2 = the same into the list; 3 = a
++     * change of a record with its page made writable (expect the scan's
++     * report). Only at the gen2 drain with more than 8192 items. */
++    if (ob61_selftest && phase == 8 && worklist->items > 8192) {
++        MVMuint64 victim = worklist->items / 2;
++        fprintf(stderr, "OB61: self-test %d on index %"PRIu64"\n", ob61_selftest, victim);
++        if (ob61_selftest == 1)
++            *(volatile MVMuint32 *)&worklist->ob61_rec[victim].entry = 0;
++        else if (ob61_selftest == 2)
++            *(volatile MVMuint32 *)&worklist->list[victim] = 0;
++        else if (ob61_selftest == 3) {
++            mprotect((void *)((uintptr_t)&worklist->ob61_rec[victim] & ~(uintptr_t)(OB61_PAGE - 1)), 2 * OB61_PAGE, PROT_READ | PROT_WRITE);
++            *(volatile MVMuint32 *)&worklist->ob61_rec[victim].entry = 0;
++        }
++        ob61_selftest = 0;
++    }
++    if (worklist->list != worklist->ob61_list || worklist->items != worklist->ob61_items ||
++            worklist->alloc != worklist->ob61_alloc) {
++        ob61_report(tc, worklist, worklist->items ? worklist->items - 1 : 0, "scan: the worklist struct changed outside the worklist code");
++        abort();
++    }
++    for (i = 0; i < worklist->items; i++) {
++        if (worklist->list[i] != worklist->ob61_rec[i].entry) {
++            ob61_report(tc, worklist, i, "scan: a pending entry differs from its record");
++            abort();
++        }
++    }
++}
++
++size_t MVM_ob61_usable(void *p) {
++    return __sanitizer_get_ownership(p) ? __sanitizer_get_allocated_size(p) : 0;
++}
++
++void MVM_ob61_freed(void *p, size_t bytes, const char *what) {
++    int i;
++    char *start = (char *)p, *end = (char *)p + bytes;
++    if (!ob61_initialized || bytes == 0)
++        return;
++    uv_mutex_lock(&ob61_live_mutex);
++    ob61_frees_checked++;
++    for (i = 0; i < OB61_MAX_LIVE; i++) {
++        MVMGCWorklist *worklist = ob61_live[i];
++        MVMuint64 j, items;
++        if (!worklist)
++            continue;
++        items = worklist->items;
++        for (j = 0; j < items; j++) {
++            char *entry = (char *)worklist->list[j];
++            if (entry >= start && entry < end) {
++                char why[160];
++                snprintf(why, sizeof(why), "%s gives back the block [%p, %p) that holds pending entry %"PRIu64" of a live worklist",
++                    what, (void *)start, (void *)end, j);
++                uv_mutex_unlock(&ob61_live_mutex);
++                ob61_report(MVM_get_running_threads_context(), worklist, j, why);
++                abort();
++            }
++        }
++    }
++    uv_mutex_unlock(&ob61_live_mutex);
++}
+ 
+ /* Allocates a new GC worklist. */
+ MVMGCWorklist * MVM_gc_worklist_create(MVMThreadContext *tc, MVMuint8 include_gen2) {
+     MVMGCWorklist *worklist = MVM_malloc(sizeof(MVMGCWorklist));
++    int i;
++    ob61_init();
+     worklist->items = 0;
+     worklist->alloc = MVM_GC_WORKLIST_START_SIZE;
+-    worklist->list  = MVM_malloc(worklist->alloc * sizeof(MVMCollectable **));
++    worklist->list  = ob61_alloc_list(worklist->alloc);
+     worklist->include_gen2 = include_gen2;
++    worklist->ob61_rec = ob61_alloc_rec(worklist->alloc);
++    worklist->ob61_list = worklist->list;
++    worklist->ob61_items = 0;
++    worklist->ob61_alloc = worklist->alloc;
++    worklist->ob61_seq = 0;
++    uv_mutex_lock(&ob61_live_mutex);
++    for (i = 0; i < OB61_MAX_LIVE; i++) {
++        if (!ob61_live[i]) {
++            ob61_live[i] = worklist;
++            worklist->ob61_slot = i;
++            ob61_list_wm[i] = 0;
++            ob61_rec_wm[i] = 0;
++            break;
++        }
++    }
++    if (i == OB61_MAX_LIVE) {
++        fprintf(stderr, "OB61: more than %d live worklists\n", OB61_MAX_LIVE);
++        abort();
++    }
++    MVM_ob61_active++;
++    uv_mutex_unlock(&ob61_live_mutex);
+     return worklist;
+ }
+ 
+@@ -14,9 +542,9 @@
+ void MVM_gc_worklist_add_slow(MVMThreadContext *tc, MVMGCWorklist *worklist, MVMCollectable **item) {
+     if (worklist->items == worklist->alloc) {
+         worklist->alloc *= 2;
+-        worklist->list = MVM_realloc(worklist->list, worklist->alloc * sizeof(MVMCollectable **));
++        ob61_resize(worklist);
+     }
+-    worklist->list[worklist->items++] = item;
++    MVM_ob61_push(worklist, item, "worklist.c add_slow", 0);
+ }
+ 
+ /* Pre-sizes the worklist in expectation a certain number of items is about to be
+@@ -24,12 +552,23 @@
+ void MVM_gc_worklist_presize_for(MVMThreadContext *tc, MVMGCWorklist *worklist, MVMuint64 items) {
+     if (worklist->items + items >= worklist->alloc) {
+         worklist->alloc = worklist->items + items;
+-        worklist->list = MVM_realloc(worklist->list, worklist->alloc * sizeof(MVMCollectable **));
++        ob61_resize(worklist);
+     }
+ }
+ 
+ /* Free a worklist. */
+ void MVM_gc_worklist_destroy(MVMThreadContext *tc, MVMGCWorklist *worklist) {
+-    MVM_free(worklist->list);
++    int i;
++    if (ob61_prev_worklist == worklist)
++        ob61_prev_worklist = NULL;
++    uv_mutex_lock(&ob61_live_mutex);
++    for (i = 0; i < OB61_MAX_LIVE; i++)
++        if (ob61_live[i] == worklist)
++            ob61_live[i] = NULL;
++    MVM_ob61_active--;
++    uv_mutex_unlock(&ob61_live_mutex);
++    ob61_protect_blocks(worklist->list, worklist->ob61_rec, worklist->ob61_alloc, PROT_READ | PROT_WRITE);
++    free(worklist->list);
++    free(worklist->ob61_rec);
+     MVM_free(worklist);
+ }
