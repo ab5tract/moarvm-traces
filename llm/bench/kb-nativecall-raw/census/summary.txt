@@ -1,0 +1,513 @@
+== nqp-build.tsv
+  processes: 2; without their counts at exit (each counted event of theirs counts once): 0; UNCOUNTED lines: 0
+ P1 (OB39): types a layout is taken from
+  flattened int/num members of struct composes, by owner REPR, member REPR, composed, used
+    (none)
+  flattened members whose type was not composed when laid out (the stub order of I1): 0
+  element / referent types (CArray, MultiDimArray, NativeRef), by owner, site, REPR, composed, used
+    (none)
+  composes P1 would refuse (a type composed to another width after a layout was taken from it): 0
+  composes of a laid-out type to the width laid out (accepted by P1): 0
+  other P6int / P6num composes with an integer / float key
+          16  P6COMPOSE repr=P6int not-laid-out composed=0 used=0 changes=1
+           2  P6COMPOSE repr=P6int not-laid-out composed=0 used=0 changes=0
+           2  P6COMPOSE repr=P6num not-laid-out composed=0 used=0 changes=0
+           2  P6COMPOSE repr=P6num not-laid-out composed=0 used=0 changes=1
+ P2 (OB58): composes
+  by REPR, first or second, verdict
+    (none)
+  second composes: 0
+ P3 (D12, OB83, OB88): nativesizeof and nativecast
+  nativesizeof by REPR, bits of the spec, has REPR data
+    (none)
+  nativecast by target REPR, bits, signedness
+    (none)
+  nativesizeof of a type of 1, 2 or 4 bits: 0; nativecast to one: 0
+  nativesizeof / nativecast of a struct type without REPR data (OB88): 0
+ P5 (OB34): unsigned arguments passed as objects
+  by C type, REPR, bits, signedness of the box, negative value
+    (none)
+  variadic arguments
+    (none)
+ P6 (OB57): set_dimensions, clones, native-call builds
+  set_dimensions
+    (none)
+  MultiDimArray clones
+    (none)
+  builds by the state of the body on entry and verdict
+    (none)
+  builds of a body that was built (the refusal of P6): 0
+  builds over a body with data and no library handle that differ from it: 0
+  largest number of arguments built: 0; setups that failed: 0
+ P7 (OB84, OB86, OB87, OB89, row 8): inlined members
+  inlined members of struct composes, by owner REPR and member REPR
+    (none)
+  inlined arrays by the REPR of the element type (where this process composed the array type)
+    (none)
+  inlined arrays with a dimension: 0 (smallest -, largest -; below 0: 0; 0: 0); without one: 0; with more than one: 0
+  largest member width in bits: 0; widths not positive: 0
+  the object under the "dimensions" key, by owner REPR, its REPR and concreteness (row 8)
+    (none)
+  binds of object members
+    (none)
+  binds to an inlined member: 0; of a type object: 0; of a value not of the member's own type: 0; of a value whose memory is another inlined member's room: 0
+  binds of a value that is not of the member's own type (inlined or not): member, value
+    (none)
+  gets of object members
+    (none)
+ P4 (OB48, OB55, OB59): rows read
+  CStruct rows: 0
+  CPPStruct rows: 0
+  CUnion rows: 0
+  rows of the other readers
+    (none)
+== nqp-test.tsv
+  processes: 4; without their counts at exit (each counted event of theirs counts once): 0; UNCOUNTED lines: 0
+ P1 (OB39): types a layout is taken from
+  flattened int/num members of struct composes, by owner REPR, member REPR, composed, used
+    (none)
+  flattened members whose type was not composed when laid out (the stub order of I1): 0
+  element / referent types (CArray, MultiDimArray, NativeRef), by owner, site, REPR, composed, used
+           7  NativeRef compose repr=P6str composed=-1 used=1
+           6  NativeRef compose repr=P6int composed=1 used=1
+           6  NativeRef compose repr=P6num composed=1 used=1
+           4  MultiDimArray compose repr=P6int composed=1 used=1
+           2  MultiDimArray compose repr=P6num composed=1 used=1
+           2  MultiDimArray compose repr=P6opaque composed=-1 used=0
+           2  MultiDimArray compose repr=P6str composed=-1 used=1
+  composes P1 would refuse (a type composed to another width after a layout was taken from it): 0
+  composes of a laid-out type to the width laid out (accepted by P1): 0
+  other P6int / P6num composes with an integer / float key
+    (none)
+ P2 (OB58): composes
+  by REPR, first or second, verdict
+          19  NativeRef first -
+          15  MultiDimArray first -
+  second composes: 0
+ P3 (D12, OB83, OB88): nativesizeof and nativecast
+  nativesizeof by REPR, bits of the spec, has REPR data
+    (none)
+  nativecast by target REPR, bits, signedness
+    (none)
+  nativesizeof of a type of 1, 2 or 4 bits: 0; nativecast to one: 0
+  nativesizeof / nativecast of a struct type without REPR data (OB88): 0
+ P5 (OB34): unsigned arguments passed as objects
+  by C type, REPR, bits, signedness of the box, negative value
+    (none)
+  variadic arguments
+    (none)
+ P6 (OB57): set_dimensions, clones, native-call builds
+  set_dimensions
+          28  SETDIM ok
+           3  SETDIM cas-failed
+  MultiDimArray clones
+           1  MDCLONE source_storage=1 destination_dimensions_block=1
+  builds by the state of the body on entry and verdict
+           2  empty -
+           1  built differs
+  builds of a body that was built (the refusal of P6): 1
+    differs sym=printf previous_sym=printf: t/nativecall/01-basic.t
+  builds over a body with data and no library handle that differ from it: 0
+  largest number of arguments built: 1; setups that failed: 0
+ P7 (OB84, OB86, OB87, OB89, row 8): inlined members
+  inlined members of struct composes, by owner REPR and member REPR
+    (none)
+  inlined arrays by the REPR of the element type (where this process composed the array type)
+    (none)
+  inlined arrays with a dimension: 0 (smallest -, largest -; below 0: 0; 0: 0); without one: 0; with more than one: 0
+  largest member width in bits: 0; widths not positive: 0
+  the object under the "dimensions" key, by owner REPR, its REPR and concreteness (row 8)
+    (none)
+  binds of object members
+    (none)
+  binds to an inlined member: 0; of a type object: 0; of a value not of the member's own type: 0; of a value whose memory is another inlined member's room: 0
+  binds of a value that is not of the member's own type (inlined or not): member, value
+    (none)
+  gets of object members
+    (none)
+ P4 (OB48, OB55, OB59): rows read
+  CStruct rows: 0
+  CPPStruct rows: 0
+  CUnion rows: 0
+  rows of the other readers
+           1  READ MultiDimArray num_dimensions=0
+           1  READ MultiDimArray num_dimensions=2
+== rakudo-build.tsv
+  processes: 4; without their counts at exit (each counted event of theirs counts once): 0; UNCOUNTED lines: 0
+ P1 (OB39): types a layout is taken from
+  flattened int/num members of struct composes, by owner REPR, member REPR, composed, used
+    (none)
+  flattened members whose type was not composed when laid out (the stub order of I1): 0
+  element / referent types (CArray, MultiDimArray, NativeRef), by owner, site, REPR, composed, used
+           8  NativeRef compose repr=P6int composed=1 used=1
+           4  NativeRef compose repr=P6num composed=1 used=1
+           4  NativeRef compose repr=P6str composed=-1 used=1
+  composes P1 would refuse (a type composed to another width after a layout was taken from it): 0
+  composes of a laid-out type to the width laid out (accepted by P1): 0
+  other P6int / P6num composes with an integer / float key
+           9  P6COMPOSE repr=P6int not-laid-out composed=0 used=0 changes=1
+           2  P6COMPOSE repr=P6int not-laid-out composed=0 used=0 changes=0
+           1  P6COMPOSE repr=P6num not-laid-out composed=0 used=0 changes=0
+           1  P6COMPOSE repr=P6num not-laid-out composed=0 used=0 changes=1
+ P2 (OB58): composes
+  by REPR, first or second, verdict
+          16  NativeRef first -
+  second composes: 0
+ P3 (D12, OB83, OB88): nativesizeof and nativecast
+  nativesizeof by REPR, bits of the spec, has REPR data
+    (none)
+  nativecast by target REPR, bits, signedness
+    (none)
+  nativesizeof of a type of 1, 2 or 4 bits: 0; nativecast to one: 0
+  nativesizeof / nativecast of a struct type without REPR data (OB88): 0
+ P5 (OB34): unsigned arguments passed as objects
+  by C type, REPR, bits, signedness of the box, negative value
+    (none)
+  variadic arguments
+    (none)
+ P6 (OB57): set_dimensions, clones, native-call builds
+  set_dimensions
+    (none)
+  MultiDimArray clones
+    (none)
+  builds by the state of the body on entry and verdict
+    (none)
+  builds of a body that was built (the refusal of P6): 0
+  builds over a body with data and no library handle that differ from it: 0
+  largest number of arguments built: 0; setups that failed: 0
+ P7 (OB84, OB86, OB87, OB89, row 8): inlined members
+  inlined members of struct composes, by owner REPR and member REPR
+    (none)
+  inlined arrays by the REPR of the element type (where this process composed the array type)
+    (none)
+  inlined arrays with a dimension: 0 (smallest -, largest -; below 0: 0; 0: 0); without one: 0; with more than one: 0
+  largest member width in bits: 0; widths not positive: 0
+  the object under the "dimensions" key, by owner REPR, its REPR and concreteness (row 8)
+    (none)
+  binds of object members
+    (none)
+  binds to an inlined member: 0; of a type object: 0; of a value not of the member's own type: 0; of a value whose memory is another inlined member's room: 0
+  binds of a value that is not of the member's own type (inlined or not): member, value
+    (none)
+  gets of object members
+    (none)
+ P4 (OB48, OB55, OB59): rows read
+  CStruct rows: 0
+  CPPStruct rows: 0
+  CUnion rows: 0
+  rows of the other readers
+           5  READ NativeRef primitive_type=1 ref_kind=1 is_unsigned=0
+           5  READ NativeRef primitive_type=1 ref_kind=2 is_unsigned=0
+           5  READ NativeRef primitive_type=1 ref_kind=3 is_unsigned=0
+           5  READ NativeRef primitive_type=10 ref_kind=1 is_unsigned=1
+           5  READ NativeRef primitive_type=10 ref_kind=2 is_unsigned=1
+           5  READ NativeRef primitive_type=10 ref_kind=3 is_unsigned=1
+           5  READ NativeRef primitive_type=2 ref_kind=1 is_unsigned=0
+           5  READ NativeRef primitive_type=2 ref_kind=2 is_unsigned=0
+           5  READ NativeRef primitive_type=2 ref_kind=3 is_unsigned=0
+           5  READ NativeRef primitive_type=3 ref_kind=1 is_unsigned=0
+           5  READ NativeRef primitive_type=3 ref_kind=2 is_unsigned=0
+           5  READ NativeRef primitive_type=3 ref_kind=3 is_unsigned=0
+           3  READ NativeRef primitive_type=1 ref_kind=4 is_unsigned=0
+           3  READ NativeRef primitive_type=10 ref_kind=4 is_unsigned=1
+           3  READ NativeRef primitive_type=2 ref_kind=4 is_unsigned=0
+           3  READ NativeRef primitive_type=3 ref_kind=4 is_unsigned=0
+== rakudo-test.tsv
+  processes: 1425; without their counts at exit (each counted event of theirs counts once): 0; UNCOUNTED lines: 0
+ P1 (OB39): types a layout is taken from
+  flattened int/num members of struct composes, by owner REPR, member REPR, composed, used
+          93  CStruct P6int composed=1 used=1
+          17  CStruct P6num composed=1 used=1
+           9  CPPStruct P6int composed=1 used=1
+           6  CUnion P6int composed=1 used=1
+           4  CPPStruct P6num composed=1 used=1
+           1  CUnion P6num composed=1 used=1
+  flattened members whose type was not composed when laid out (the stub order of I1): 0
+  element / referent types (CArray, MultiDimArray, NativeRef), by owner, site, REPR, composed, used
+          21  MultiDimArray compose repr=P6opaque composed=-1 used=0
+          18  CArray compose repr=P6int composed=1 used=1
+          12  MultiDimArray compose repr=P6int composed=1 used=1
+           7  CArray compose repr=CPointer composed=-1 used=0
+           5  CArray compose repr=P6num composed=1 used=1
+           3  MultiDimArray compose repr=P6str composed=-1 used=1
+           2  CArray compose repr=CStruct composed=1 used=0
+           2  CArray compose repr=P6opaque composed=-1 used=0
+           2  MultiDimArray compose repr=P6num composed=1 used=1
+           1  CArray compose repr=CArray composed=1 used=0
+  composes P1 would refuse (a type composed to another width after a layout was taken from it): 0
+  composes of a laid-out type to the width laid out (accepted by P1): 0
+  other P6int / P6num composes with an integer / float key
+          19  P6COMPOSE repr=P6int not-laid-out composed=0 used=0 changes=1
+          12  P6COMPOSE repr=P6int not-laid-out composed=0 used=0 changes=0
+ P2 (OB58): composes
+  by REPR, first or second, verdict
+          66  CStruct first -
+          38  MultiDimArray first -
+          35  CArray first -
+           4  CPPStruct first -
+           4  CUnion first -
+  second composes: 0
+ P3 (D12, OB83, OB88): nativesizeof and nativecast
+  nativesizeof by REPR, bits of the spec, has REPR data
+          18  SIZEOF repr=CStruct bits=64 composed=1
+          13  SIZEOF repr=P6int bits=64 composed=1
+          11  SIZEOF repr=P6int bits=8 composed=1
+          10  SIZEOF repr=P6int bits=32 composed=1
+           2  SIZEOF repr=CPPStruct bits=64 composed=1
+           2  SIZEOF repr=CUnion bits=64 composed=1
+           1  SIZEOF repr=CPointer bits=64 composed=0
+  nativecast by target REPR, bits, signedness
+          16  CAST target_repr=P6opaque bits=32 unsigned=0 can_box=1 composed=-
+           7  CAST target_repr=P6str bits=- unsigned=- can_box=- composed=0
+           4  CAST target_repr=CPointer bits=- unsigned=- can_box=- composed=0
+           3  CAST target_repr=P6opaque bits=16 unsigned=0 can_box=1 composed=-
+           3  CAST target_repr=P6opaque bits=32 unsigned=0 can_box=2 composed=-
+           3  CAST target_repr=P6opaque bits=64 unsigned=0 can_box=2 composed=-
+           3  CAST target_repr=P6opaque bits=8 unsigned=0 can_box=1 composed=-
+           1  CAST target_repr=CArray bits=- unsigned=- can_box=- composed=1
+           1  CAST target_repr=CStruct bits=- unsigned=- can_box=- composed=1
+  nativesizeof of a type of 1, 2 or 4 bits: 0; nativecast to one: 0
+  nativesizeof / nativecast of a struct type without REPR data (OB88): 0
+ P5 (OB34): unsigned arguments passed as objects
+  by C type, REPR, bits, signedness of the box, negative value
+    (none)
+  variadic arguments
+           7  VARIADIC register int
+           4  VARIADIC register uint
+ P6 (OB57): set_dimensions, clones, native-call builds
+  set_dimensions
+         330  SETDIM ok
+  MultiDimArray clones
+    (none)
+  builds by the state of the body on entry and verdict
+         231  empty -
+           1  unset-with-data identical
+  builds of a body that was built (the refusal of P6): 0
+  builds over a body with data and no library handle that differ from it: 0
+  largest number of arguments built: 7; setups that failed: 0
+ P7 (OB84, OB86, OB87, OB89, row 8): inlined members
+  inlined members of struct composes, by owner REPR and member REPR
+           7  CStruct CArray
+           6  CStruct CStruct
+           2  CStruct CUnion
+           2  CUnion CStruct
+  inlined arrays by the REPR of the element type (where this process composed the array type)
+           7  CStruct element repr=P6int
+  inlined arrays with a dimension: 7 (smallest 3, largest 4; below 0: 0; 0: 0); without one: 0; with more than one: 0
+  largest member width in bits: 320; widths not positive: 0
+  the object under the "dimensions" key, by owner REPR, its REPR and concreteness (row 8)
+         150  CStruct dimensions=P6opaque:0
+          16  CPPStruct dimensions=P6opaque:0
+           9  CUnion dimensions=none:0
+           7  CStruct dimensions=VMArray:1
+  binds of object members
+           3  BIND owner=CStruct kind=P6opaque inlined=0 value=concrete type=exact size=- memory=none
+           2  BIND owner=CStruct kind=CArray inlined=1 value=concrete type=exact size=managed=1 memory=own
+           2  BIND owner=CStruct kind=CStruct inlined=0 value=concrete type=exact size=same memory=own
+           1  BIND owner=CStruct kind=CArray inlined=0 value=concrete type=exact size=managed=1 memory=own
+           1  BIND owner=CStruct kind=CArray inlined=0 value=concrete type=same-repr-other-type size=managed=1 memory=own
+           1  BIND owner=CStruct kind=CArray inlined=0 value=typeobject type=- size=- memory=none
+           1  BIND owner=CStruct kind=CPointer inlined=0 value=concrete type=exact size=- memory=none
+           1  BIND owner=CStruct kind=CUnion inlined=1 value=concrete type=exact size=same memory=own
+  binds to an inlined member: 3; of a type object: 0; of a value not of the member's own type: 0; of a value whose memory is another inlined member's room: 0
+  binds of a value that is not of the member's own type (inlined or not): member, value
+           1  member=NativeCall::Types::CArray value=NativeCall::Types::CArray[NativeCall::Types::long]
+  gets of object members
+           7  GET owner=CStruct kind=CArray inlined=1 cached
+           4  GET owner=CStruct kind=CUnion inlined=1 uncached
+           3  GET owner=CStruct kind=CArray inlined=0 cached
+           3  GET owner=CStruct kind=CPointer inlined=0 uncached
+           3  GET owner=CStruct kind=P6opaque inlined=0 uncached
+           2  GET owner=CStruct kind=CStruct inlined=0 cached
+           2  GET owner=CStruct kind=CStruct inlined=0 uncached
+           2  GET owner=CUnion kind=CStruct inlined=1 cached
+           2  GET owner=CUnion kind=CStruct inlined=1 uncached
+           1  GET owner=CPPStruct kind=CPointer inlined=0 uncached
+           1  GET owner=CStruct kind=CArray inlined=0 uncached
+           1  GET owner=CStruct kind=CArray inlined=1 uncached
+           1  GET owner=CStruct kind=CPointer inlined=0 cached
+           1  GET owner=CStruct kind=CStruct inlined=1 cached
+           1  GET owner=CStruct kind=CStruct inlined=1 uncached
+           1  GET owner=CStruct kind=CUnion inlined=0 uncached
+           1  GET owner=CStruct kind=CUnion inlined=1 cached
+ P4 (OB48, OB55, OB59): rows read
+  CStruct rows: 6; smallest num_attributes 3; largest struct_size 168, struct_align 8, num_attributes 21, num_child_objs 8, num_classes 3, num_slots 3, largest_offset 160, largest_child_slot 7, largest_initialize_slot 17, inlined_members 0, flattened_without_stable 0
+  CPPStruct rows: 0
+  CUnion rows: 0
+  rows of the other readers
+        2850  READ NativeRef primitive_type=1 ref_kind=1 is_unsigned=0
+        2850  READ NativeRef primitive_type=1 ref_kind=2 is_unsigned=0
+        2850  READ NativeRef primitive_type=1 ref_kind=3 is_unsigned=0
+        2850  READ NativeRef primitive_type=10 ref_kind=1 is_unsigned=1
+        2850  READ NativeRef primitive_type=10 ref_kind=2 is_unsigned=1
+        2850  READ NativeRef primitive_type=10 ref_kind=3 is_unsigned=1
+        2850  READ NativeRef primitive_type=2 ref_kind=1 is_unsigned=0
+        2850  READ NativeRef primitive_type=2 ref_kind=2 is_unsigned=0
+        2850  READ NativeRef primitive_type=2 ref_kind=3 is_unsigned=0
+        2850  READ NativeRef primitive_type=3 ref_kind=1 is_unsigned=0
+        2850  READ NativeRef primitive_type=3 ref_kind=2 is_unsigned=0
+        2850  READ NativeRef primitive_type=3 ref_kind=3 is_unsigned=0
+        1425  READ NativeRef primitive_type=1 ref_kind=4 is_unsigned=0
+        1425  READ NativeRef primitive_type=10 ref_kind=4 is_unsigned=1
+        1425  READ NativeRef primitive_type=2 ref_kind=4 is_unsigned=0
+        1425  READ NativeRef primitive_type=3 ref_kind=4 is_unsigned=0
+        1110  READ NativeCall num_args=0 variadic=0
+          56  READ CArray elem_size=8 elem_kind=3
+           2  READ CArray elem_size=8 elem_kind=2
+           2  READ CArray elem_size=8 elem_kind=5
+           2  READ NativeCall num_args=1 variadic=0
+== TOTAL
+  processes: 1435; without their counts at exit (each counted event of theirs counts once): 0; UNCOUNTED lines: 0
+ P1 (OB39): types a layout is taken from
+  flattened int/num members of struct composes, by owner REPR, member REPR, composed, used
+          93  CStruct P6int composed=1 used=1
+          17  CStruct P6num composed=1 used=1
+           9  CPPStruct P6int composed=1 used=1
+           6  CUnion P6int composed=1 used=1
+           4  CPPStruct P6num composed=1 used=1
+           1  CUnion P6num composed=1 used=1
+  flattened members whose type was not composed when laid out (the stub order of I1): 0
+  element / referent types (CArray, MultiDimArray, NativeRef), by owner, site, REPR, composed, used
+          23  MultiDimArray compose repr=P6opaque composed=-1 used=0
+          18  CArray compose repr=P6int composed=1 used=1
+          16  MultiDimArray compose repr=P6int composed=1 used=1
+          14  NativeRef compose repr=P6int composed=1 used=1
+          11  NativeRef compose repr=P6str composed=-1 used=1
+          10  NativeRef compose repr=P6num composed=1 used=1
+           7  CArray compose repr=CPointer composed=-1 used=0
+           5  CArray compose repr=P6num composed=1 used=1
+           5  MultiDimArray compose repr=P6str composed=-1 used=1
+           4  MultiDimArray compose repr=P6num composed=1 used=1
+           2  CArray compose repr=CStruct composed=1 used=0
+           2  CArray compose repr=P6opaque composed=-1 used=0
+           1  CArray compose repr=CArray composed=1 used=0
+  composes P1 would refuse (a type composed to another width after a layout was taken from it): 0
+  composes of a laid-out type to the width laid out (accepted by P1): 0
+  other P6int / P6num composes with an integer / float key
+          44  P6COMPOSE repr=P6int not-laid-out composed=0 used=0 changes=1
+          16  P6COMPOSE repr=P6int not-laid-out composed=0 used=0 changes=0
+           3  P6COMPOSE repr=P6num not-laid-out composed=0 used=0 changes=0
+           3  P6COMPOSE repr=P6num not-laid-out composed=0 used=0 changes=1
+ P2 (OB58): composes
+  by REPR, first or second, verdict
+          66  CStruct first -
+          53  MultiDimArray first -
+          35  CArray first -
+          35  NativeRef first -
+           4  CPPStruct first -
+           4  CUnion first -
+  second composes: 0
+ P3 (D12, OB83, OB88): nativesizeof and nativecast
+  nativesizeof by REPR, bits of the spec, has REPR data
+          18  SIZEOF repr=CStruct bits=64 composed=1
+          13  SIZEOF repr=P6int bits=64 composed=1
+          11  SIZEOF repr=P6int bits=8 composed=1
+          10  SIZEOF repr=P6int bits=32 composed=1
+           2  SIZEOF repr=CPPStruct bits=64 composed=1
+           2  SIZEOF repr=CUnion bits=64 composed=1
+           1  SIZEOF repr=CPointer bits=64 composed=0
+  nativecast by target REPR, bits, signedness
+          16  CAST target_repr=P6opaque bits=32 unsigned=0 can_box=1 composed=-
+           7  CAST target_repr=P6str bits=- unsigned=- can_box=- composed=0
+           4  CAST target_repr=CPointer bits=- unsigned=- can_box=- composed=0
+           3  CAST target_repr=P6opaque bits=16 unsigned=0 can_box=1 composed=-
+           3  CAST target_repr=P6opaque bits=32 unsigned=0 can_box=2 composed=-
+           3  CAST target_repr=P6opaque bits=64 unsigned=0 can_box=2 composed=-
+           3  CAST target_repr=P6opaque bits=8 unsigned=0 can_box=1 composed=-
+           1  CAST target_repr=CArray bits=- unsigned=- can_box=- composed=1
+           1  CAST target_repr=CStruct bits=- unsigned=- can_box=- composed=1
+  nativesizeof of a type of 1, 2 or 4 bits: 0; nativecast to one: 0
+  nativesizeof / nativecast of a struct type without REPR data (OB88): 0
+ P5 (OB34): unsigned arguments passed as objects
+  by C type, REPR, bits, signedness of the box, negative value
+    (none)
+  variadic arguments
+           7  VARIADIC register int
+           4  VARIADIC register uint
+ P6 (OB57): set_dimensions, clones, native-call builds
+  set_dimensions
+         358  SETDIM ok
+           3  SETDIM cas-failed
+  MultiDimArray clones
+           1  MDCLONE source_storage=1 destination_dimensions_block=1
+  builds by the state of the body on entry and verdict
+         233  empty -
+           1  built differs
+           1  unset-with-data identical
+  builds of a body that was built (the refusal of P6): 1
+    differs sym=printf previous_sym=printf: t/nativecall/01-basic.t
+  builds over a body with data and no library handle that differ from it: 0
+  largest number of arguments built: 7; setups that failed: 0
+ P7 (OB84, OB86, OB87, OB89, row 8): inlined members
+  inlined members of struct composes, by owner REPR and member REPR
+           7  CStruct CArray
+           6  CStruct CStruct
+           2  CStruct CUnion
+           2  CUnion CStruct
+  inlined arrays by the REPR of the element type (where this process composed the array type)
+           7  CStruct element repr=P6int
+  inlined arrays with a dimension: 7 (smallest 3, largest 4; below 0: 0; 0: 0); without one: 0; with more than one: 0
+  largest member width in bits: 320; widths not positive: 0
+  the object under the "dimensions" key, by owner REPR, its REPR and concreteness (row 8)
+         150  CStruct dimensions=P6opaque:0
+          16  CPPStruct dimensions=P6opaque:0
+           9  CUnion dimensions=none:0
+           7  CStruct dimensions=VMArray:1
+  binds of object members
+           3  BIND owner=CStruct kind=P6opaque inlined=0 value=concrete type=exact size=- memory=none
+           2  BIND owner=CStruct kind=CArray inlined=1 value=concrete type=exact size=managed=1 memory=own
+           2  BIND owner=CStruct kind=CStruct inlined=0 value=concrete type=exact size=same memory=own
+           1  BIND owner=CStruct kind=CArray inlined=0 value=concrete type=exact size=managed=1 memory=own
+           1  BIND owner=CStruct kind=CArray inlined=0 value=concrete type=same-repr-other-type size=managed=1 memory=own
+           1  BIND owner=CStruct kind=CArray inlined=0 value=typeobject type=- size=- memory=none
+           1  BIND owner=CStruct kind=CPointer inlined=0 value=concrete type=exact size=- memory=none
+           1  BIND owner=CStruct kind=CUnion inlined=1 value=concrete type=exact size=same memory=own
+  binds to an inlined member: 3; of a type object: 0; of a value not of the member's own type: 0; of a value whose memory is another inlined member's room: 0
+  binds of a value that is not of the member's own type (inlined or not): member, value
+           1  member=NativeCall::Types::CArray value=NativeCall::Types::CArray[NativeCall::Types::long]
+  gets of object members
+           7  GET owner=CStruct kind=CArray inlined=1 cached
+           4  GET owner=CStruct kind=CUnion inlined=1 uncached
+           3  GET owner=CStruct kind=CArray inlined=0 cached
+           3  GET owner=CStruct kind=CPointer inlined=0 uncached
+           3  GET owner=CStruct kind=P6opaque inlined=0 uncached
+           2  GET owner=CStruct kind=CStruct inlined=0 cached
+           2  GET owner=CStruct kind=CStruct inlined=0 uncached
+           2  GET owner=CUnion kind=CStruct inlined=1 cached
+           2  GET owner=CUnion kind=CStruct inlined=1 uncached
+           1  GET owner=CPPStruct kind=CPointer inlined=0 uncached
+           1  GET owner=CStruct kind=CArray inlined=0 uncached
+           1  GET owner=CStruct kind=CArray inlined=1 uncached
+           1  GET owner=CStruct kind=CPointer inlined=0 cached
+           1  GET owner=CStruct kind=CStruct inlined=1 cached
+           1  GET owner=CStruct kind=CStruct inlined=1 uncached
+           1  GET owner=CStruct kind=CUnion inlined=0 uncached
+           1  GET owner=CStruct kind=CUnion inlined=1 cached
+ P4 (OB48, OB55, OB59): rows read
+  CStruct rows: 6; smallest num_attributes 3; largest struct_size 168, struct_align 8, num_attributes 21, num_child_objs 8, num_classes 3, num_slots 3, largest_offset 160, largest_child_slot 7, largest_initialize_slot 17, inlined_members 0, flattened_without_stable 0
+  CPPStruct rows: 0
+  CUnion rows: 0
+  rows of the other readers
+        2855  READ NativeRef primitive_type=1 ref_kind=1 is_unsigned=0
+        2855  READ NativeRef primitive_type=1 ref_kind=2 is_unsigned=0
+        2855  READ NativeRef primitive_type=1 ref_kind=3 is_unsigned=0
+        2855  READ NativeRef primitive_type=10 ref_kind=1 is_unsigned=1
+        2855  READ NativeRef primitive_type=10 ref_kind=2 is_unsigned=1
+        2855  READ NativeRef primitive_type=10 ref_kind=3 is_unsigned=1
+        2855  READ NativeRef primitive_type=2 ref_kind=1 is_unsigned=0
+        2855  READ NativeRef primitive_type=2 ref_kind=2 is_unsigned=0
+        2855  READ NativeRef primitive_type=2 ref_kind=3 is_unsigned=0
+        2855  READ NativeRef primitive_type=3 ref_kind=1 is_unsigned=0
+        2855  READ NativeRef primitive_type=3 ref_kind=2 is_unsigned=0
+        2855  READ NativeRef primitive_type=3 ref_kind=3 is_unsigned=0
+        1428  READ NativeRef primitive_type=1 ref_kind=4 is_unsigned=0
+        1428  READ NativeRef primitive_type=10 ref_kind=4 is_unsigned=1
+        1428  READ NativeRef primitive_type=2 ref_kind=4 is_unsigned=0
+        1428  READ NativeRef primitive_type=3 ref_kind=4 is_unsigned=0
+        1110  READ NativeCall num_args=0 variadic=0
+          56  READ CArray elem_size=8 elem_kind=3
+           2  READ CArray elem_size=8 elem_kind=2
+           2  READ CArray elem_size=8 elem_kind=5
+           2  READ NativeCall num_args=1 variadic=0
+           1  READ MultiDimArray num_dimensions=0
+           1  READ MultiDimArray num_dimensions=2

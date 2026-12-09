@@ -1,0 +1,13 @@
+2026-12-09T02:14:21 CET
+cd13a4cf836339444be1660f32fe90a0e3edcf06
+apply exit 0
+2026-12-09 02:15:06 CET	kbt-census	exit 0	45s	load 1.19	opts -Dzig-reprs=false	This is MoarVM version 2026.11-565-gcd13a4cf8 built with JIT support	cd13a4cf8
+build exit 0
+remove exit 0
+ M traces
+?? .superpowers/
+?? tools/lib/MAST/Ops.rakumod
+2026-12-09T02:15:07 CET
+run-census exit 1
+summarise exit 0
+2026-12-09T02:22:46 CET
