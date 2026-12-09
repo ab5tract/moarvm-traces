@@ -1,0 +1,26 @@
+--- leaks: setdimensions-twice
+second setdimensions threw: MultiDimArray: can only set dimensions once
+done
+==PID==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    in set_dimensions MultiDimArray.c:700
+SUMMARY: AddressSanitizer: 32 byte(s) leaked in 1 allocation(s).
+exit: 1
+--- leaks: clone-multidim
+cloned, b(0,0)=10
+==PID==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    in allocate MultiDimArray.c:62
+SUMMARY: AddressSanitizer: 16 byte(s) leaked in 1 allocation(s).
+exit: 1
+--- leaks: build-twice
+built three times on one body
+==PID==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 16 byte(s) in 2 object(s) allocated from:
+    in MVM_nativecall_build nativecall.c:622
+Direct leak of 4 byte(s) in 2 object(s) allocated from:
+    in MVM_nativecall_build nativecall.c:621
+Direct leak of 2 byte(s) in 2 object(s) allocated from:
+    in MVM_nativecall_build nativecall.c:571
+SUMMARY: AddressSanitizer: 22 byte(s) leaked in 6 allocation(s).
+exit: 1

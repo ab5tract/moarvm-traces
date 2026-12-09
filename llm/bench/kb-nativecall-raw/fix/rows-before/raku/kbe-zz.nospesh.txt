@@ -1,0 +1,510 @@
+--- big-offset.raku KB4_PAD=30000
+pad 30000: the far member at offset 30008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+exit: 0
+--- big-offset.raku KB4_PAD=40000
+pad 40000: the far member at offset 40008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+exit: 0
+--- big-offset.raku KB4_PAD=40000 MVM_JIT_DISABLE=1
+pad 40000: the far member at offset 40008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+exit: 0
+--- big-offset.raku KB4_PAD=70000
+pad 70000: the far member at offset 70008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+exit: 0
+--- big-offset.raku KB4_PAD=70000 MVM_JIT_DISABLE=1
+pad 70000: the far member at offset 70008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+exit: 0
+--- carray-negative-index.raku
+CArray[int64].new(1,2,3)[-2] read: 32368
+wrote 99 at -2; [0] is 1
+exit: 0
+--- carray-recompose.raku
+before: 1,2,3
+CArray[int64] composed again with int8 elements
+after:  1,0,0
+exit: 0
+--- embedded-after-call.raku
+before a call: out.nested.integer = 17; the struct's 8 bytes as C reads them: not 17 (a pointer)
+after a call:  out.nested.integer = not 17; out.nested is the object it was before the call: False
+exit: 0
+--- fix-carray-negative-index.raku
+not ok 1 - a read at -2 of a managed array is refused: 0
+not ok 2 - a write at -1 of a managed array is refused: accepted
+ok 3 - the array is as it was
+not ok 4 - a read at -1 of a managed array of strings is refused
+ok 5 - a read at -1 of an array that came from C is C's to allow (1)
+exit: 0
+--- fix-dimensions.raku
+Use of uninitialized value $negative of type NegativeCStruct in string context.
+Methods .^name, .raku, .gist, or .say can be used to stringify it to something meaningful.
+not ok 1 - CStruct: a negative dimension is refused: 
+timeout: the monitored command dumped core
+exit: 139
+--- fix-inline-members.raku KB4_OUTER=CStruct KB4_INNER=CStruct
+ok 1 - the declaration composes
+ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+ok 4 - writes through the view reach the room
+ok 5 - after the bind the room holds the value's bytes (5 6)
+not ok 6 - the member is not the bound value
+ok 7 - the member reads the value's bytes
+not ok 8 - writes through the bound value leave the room
+ok 9 - writes through the member reach the room
+not ok 10 - and leave the value
+ok 11 - the members around the room are untouched
+exit: 0
+--- fix-inline-members.raku KB4_OUTER=CStruct KB4_INNER=CPPStruct
+ok 1 - the declaration composes
+ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+ok 4 - writes through the view reach the room
+not ok 5 - after the bind the room holds the value's bytes (832162336 42)
+not ok 6 - the member is not the bound value
+ok 7 - the member reads the value's bytes
+not ok 8 - writes through the bound value leave the room
+not ok 9 - writes through the member reach the room
+not ok 10 - and leave the value
+ok 11 - the members around the room are untouched
+exit: 0
+--- fix-inline-members.raku KB4_OUTER=CStruct KB4_INNER=CUnion
+ok 1 - the declaration composes
+ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+ok 4 - writes through the view reach the room
+not ok 5 - after the bind the room holds the value's bytes (581695824)
+not ok 6 - the member is not the bound value
+ok 7 - the member reads the value's bytes
+not ok 8 - writes through the bound value leave the room
+not ok 9 - writes through the member reach the room
+not ok 10 - and leave the value
+ok 11 - the members around the room are untouched
+exit: 0
+--- fix-inline-members.raku KB4_OUTER=CStruct KB4_INNER=CArray
+ok 1 - the declaration composes
+ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+ok 4 - writes through the view reach the room
+not ok 5 - after the bind the room holds the value's bytes (523984856 42)
+not ok 6 - the member is not the bound value
+not ok 7 - the member reads the value's bytes
+not ok 8 - writes through the bound value leave the room
+ok 9 - writes through the member reach the room
+not ok 10 - and leave the value
+ok 11 - the members around the room are untouched
+exit: 0
+--- fix-inline-members.raku KB4_OUTER=CPPStruct KB4_INNER=CStruct
+ok 1 - the declaration composes
+Cannot bind attributes in a Inner type object. Did you forget a '.new'?
+  in sub write-member at fix-inline-members.raku line 54
+  in block <unit> at fix-inline-members.raku line 61
+not ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+exit: 1
+--- fix-inline-members.raku KB4_OUTER=CPPStruct KB4_INNER=CPPStruct
+ok 1 - the declaration composes
+Cannot bind attributes in a Inner type object. Did you forget a '.new'?
+  in sub write-member at fix-inline-members.raku line 54
+  in block <unit> at fix-inline-members.raku line 61
+not ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+exit: 1
+--- fix-inline-members.raku KB4_OUTER=CPPStruct KB4_INNER=CUnion
+ok 1 - the declaration composes
+Cannot bind attributes in a Inner type object. Did you forget a '.new'?
+  in sub write-member at fix-inline-members.raku line 53
+  in block <unit> at fix-inline-members.raku line 61
+not ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+exit: 1
+--- fix-inline-members.raku KB4_OUTER=CPPStruct KB4_INNER=CArray
+ok 1 - the declaration composes
+ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+not ok 4 - writes through the view reach the room
+not ok 5 - after the bind the room holds the value's bytes (213487536 0)
+not ok 6 - the member is not the bound value
+ok 7 - the member reads the value's bytes
+not ok 8 - writes through the bound value leave the room
+not ok 9 - writes through the member reach the room
+not ok 10 - and leave the value
+ok 11 - the members around the room are untouched
+exit: 0
+--- fix-inline-members.raku KB4_OUTER=CUnion KB4_INNER=CStruct
+ok 1 - the declaration composes
+ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+ok 4 - writes through the view reach the room
+not ok 5 - after the bind the room holds the value's bytes (523340112 42)
+not ok 6 - the member is not the bound value
+ok 7 - the member reads the value's bytes
+not ok 8 - writes through the bound value leave the room
+not ok 9 - writes through the member reach the room
+not ok 10 - and leave the value
+exit: 0
+--- fix-inline-members.raku KB4_OUTER=CUnion KB4_INNER=CPPStruct
+ok 1 - the declaration composes
+ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+ok 4 - writes through the view reach the room
+not ok 5 - after the bind the room holds the value's bytes (0 42)
+not ok 6 - the member is not the bound value
+ok 7 - the member reads the value's bytes
+not ok 8 - writes through the bound value leave the room
+not ok 9 - writes through the member reach the room
+not ok 10 - and leave the value
+exit: 0
+--- fix-inline-members.raku KB4_OUTER=CUnion KB4_INNER=CUnion
+ok 1 - the declaration composes
+ok 2 - a get before any bind answers a view, not the type object
+ok 3 - a second get is the same view
+ok 4 - writes through the view reach the room
+not ok 5 - after the bind the room holds the value's bytes (0)
+not ok 6 - the member is not the bound value
+ok 7 - the member reads the value's bytes
+not ok 8 - writes through the bound value leave the room
+not ok 9 - writes through the member reach the room
+not ok 10 - and leave the value
+exit: 0
+--- fix-inline-members.raku KB4_OUTER=CUnion KB4_INNER=CArray
+not ok 1 - a HAS array in a CUnion is refused at compose: accepted
+exit: 0
+--- fix-inline-rules.raku
+not ok 1 - Q1b: a subclass instance is refused: accepted
+realloc(): invalid pointer
+timeout: the monitored command dumped core
+exit: 134
+--- fix-refresh.raku
+not ok 1 - a bound array is the same object after the refresh
+timeout: the monitored command dumped core
+exit: 139
+--- has-array-collect.raku
+free(): invalid pointer
+timeout: the monitored command dumped core
+exit: 134
+--- has-array-construct.raku
+struct at 0x35093A20; its first 8 bytes after W.new, as C reads them: 0x35093A20
+a[0..3] as Raku reads them: 0,0,0,0
+byte 2 set to 42 through a cast of the struct; a[2] as Raku reads it: 0
+exit: 0
+--- has-array-grow.raku
+nativesizeof 48; writing b[0..7]
+realloc(): invalid pointer
+timeout: the monitored command dumped core
+exit: 134
+--- inline-array-negative.raku
+nativesizeof(Negative) = 0 (two int64 members and an array of -4)
+before = 1, after = 2 (1, 2 stored)
+exit: 0
+--- inline-array-overflow.raku
+nativesizeof(Wrapped) = 8 (C: 536870920)
+after = 140555384363736 (7 before the writes to a[0], a[8], a[64])
+exit: 0
+--- inline-array-zero.raku
+a struct ending in an array of dimension 0: nativesizeof 8
+count = 3
+exit: 0
+--- inline-bind-alias.raku
+1. bound into first then second; first.inner.a = 42 -> first.inner.a: 42, second.inner.a: 42 (an independent copy would give 42, 1)
+2. after the bind: t1 = 2, t2 = 3 (7, 8 before)
+   after $wide.b = 1234, $wide.c = 5678: t1 = 1234, t2 = 5678
+exit: 0
+--- inline-bind-refused.raku
+refused: Can only store CStruct attribute in CStruct slot in CStruct
+the member after the refused bind is the refused value: True; it reads a = 5 while the member's own bytes hold 0
+exit: 0
+--- inline-bind-wider.raku
+nativesizeof: Outer 16, Inner 8, Bigger 40
+tail after binding a Bigger to the inlined Inner: 0 (7 before)
+exit: 0
+--- inline-carray-bind.raku
+after binding CArray[int32].new(10,20,30,40): outer.arr[0..3] = 62934,0,-1360839331,-979125406, tail = 7
+the bound array now reads: 62934,0,-1360839331,-979125406
+survived the collections
+exit: 0
+--- inline-carray-bind.raku ASAN_OPTIONS=detect_leaks=1
+after binding CArray[int32].new(10,20,30,40): outer.arr[0..3] = 13612,0,-278807364,-42497839, tail = 7
+the bound array now reads: 13612,0,-278807364,-42497839
+survived the collections
+exit: 0
+--- inline-layout.raku
+char x; char a[3] (C: 4, as a union 3): CStruct 4, CPPStruct 16, CUnion 8
+HAS int32 @.a is CArray with no shape, between two int8: CStruct 16
+an inlined array of two 16-byte structs, then an int64: CStruct 40
+exit: 0
+--- inline-members.raku KB4_OUTER=CStruct KB4_INNER=CStruct
+outer CStruct, inlined CStruct: nativesizeof 32
+1. after Outer.new:                      1 0 0 9
+2. get before any bind by this program:  Inner object; a second get is the same object: True
+3. 41, 42 written through the got object: 1 41 42 9; got reads (a=41,b=42)
+4. after binding a value holding 5, 6:   1 5 6 9
+5. get after the bind: is the bound value: True; is the object got before: False; reads (a=5,b=6)
+6. 71, 72 written through the bound value: 1 71 72 9
+7. 81, 82 written through outer.inner:    1 81 82 9; the value reads (a=81,b=82)
+exit: 0
+--- inline-members.raku KB4_OUTER=CStruct KB4_INNER=CPPStruct
+outer CStruct, inlined CPPStruct: nativesizeof 32
+1. after Outer.new:                      1 0 0 9
+2. get before any bind by this program:  Inner object; a second get is the same object: True
+3. 41, 42 written through the got object: 1 41 42 9; got reads (a=41,b=42)
+4. after binding a value holding 5, 6:   1 VALUE 42 9
+5. get after the bind: is the bound value: True; is the object got before: False; reads (a=5,b=6)
+6. 71, 72 written through the bound value: 1 VALUE 42 9
+7. 81, 82 written through outer.inner:    1 VALUE 42 9; the value reads (a=81,b=82)
+exit: 0
+--- inline-members.raku KB4_OUTER=CStruct KB4_INNER=CUnion
+outer CStruct, inlined CUnion: nativesizeof 24
+1. after Outer.new:                      1 0 9
+2. get before any bind by this program:  Inner object; a second get is the same object: True
+3. 41, 42 written through the got object: 1 41 9; got reads (a=41)
+4. after binding a value holding 5, 6:   1 VALUE 9
+5. get after the bind: is the bound value: True; is the object got before: False; reads (a=5)
+6. 71, 72 written through the bound value: 1 VALUE 9
+7. 81, 82 written through outer.inner:    1 VALUE 9; the value reads (a=81)
+exit: 0
+--- inline-members.raku KB4_OUTER=CStruct KB4_INNER=CArray
+outer CStruct, inlined CArray: nativesizeof 32
+1. after Outer.new:                      1 OUTER+8 0 9
+2. get before any bind by this program:  NativeCall::Types::CArray[int64] object; a second get is the same object: True
+3. 41, 42 written through the got object: 1 41 42 9; got reads [41,42]
+4. after binding a value holding 5, 6:   1 OUTER+8 42 9
+5. get after the bind: is the bound value: True; is the object got before: False; reads [17691000,42]
+6. 71, 72 written through the bound value: 1 71 72 9
+7. 81, 82 written through outer.inner:    1 81 82 9; the value reads [81,82]
+exit: 0
+--- inline-members.raku KB4_OUTER=CPPStruct KB4_INNER=CStruct
+outer CPPStruct, inlined CStruct: nativesizeof 32
+1. after Outer.new:                      1 0 0 9
+2. get before any bind by this program:  Inner TYPE OBJECT; a second get is the same object: True
+4. after binding a value holding 5, 6:   1 VALUE 0 9
+5. get after the bind: is the bound value: True; is the object got before: False; reads (a=5,b=6)
+6. 71, 72 written through the bound value: 1 VALUE 0 9
+7. 81, 82 written through outer.inner:    1 VALUE 0 9; the value reads (a=81,b=82)
+exit: 0
+--- inline-members.raku KB4_OUTER=CPPStruct KB4_INNER=CPPStruct
+outer CPPStruct, inlined CPPStruct: nativesizeof 32
+1. after Outer.new:                      1 0 0 9
+2. get before any bind by this program:  Inner TYPE OBJECT; a second get is the same object: True
+4. after binding a value holding 5, 6:   1 VALUE 0 9
+5. get after the bind: is the bound value: True; is the object got before: False; reads (a=5,b=6)
+6. 71, 72 written through the bound value: 1 VALUE 0 9
+7. 81, 82 written through outer.inner:    1 VALUE 0 9; the value reads (a=81,b=82)
+exit: 0
+--- inline-members.raku KB4_OUTER=CPPStruct KB4_INNER=CUnion
+outer CPPStruct, inlined CUnion: nativesizeof 24
+1. after Outer.new:                      1 0 9
+2. get before any bind by this program:  Inner TYPE OBJECT; a second get is the same object: True
+4. after binding a value holding 5, 6:   1 VALUE 9
+5. get after the bind: is the bound value: True; is the object got before: False; reads (a=5)
+6. 71, 72 written through the bound value: 1 VALUE 9
+7. 81, 82 written through outer.inner:    1 VALUE 9; the value reads (a=81)
+exit: 0
+--- inline-members.raku KB4_OUTER=CPPStruct KB4_INNER=CArray
+outer CPPStruct, inlined CArray: nativesizeof 32
+1. after Outer.new:                      1 986570624 0 9
+2. get before any bind by this program:  NativeCall::Types::CArray[int64] object; a second get is the same object: True
+3. 41, 42 written through the got object: 1 986570624 0 9; got reads [41,42]
+4. after binding a value holding 5, 6:   1 VALUE 0 9
+5. get after the bind: is the bound value: True; is the object got before: False; reads [5,6]
+6. 71, 72 written through the bound value: 1 VALUE 0 9
+7. 81, 82 written through outer.inner:    1 VALUE 0 9; the value reads [81,82]
+exit: 0
+--- inline-members.raku KB4_OUTER=CUnion KB4_INNER=CStruct
+outer CUnion, inlined CStruct: nativesizeof 16
+1. after Outer.new:                      0 0
+2. get before any bind by this program:  Inner object; a second get is the same object: True
+3. 41, 42 written through the got object: 41 42; got reads (a=41,b=42)
+4. after binding a value holding 5, 6:   VALUE 42
+5. get after the bind: is the bound value: True; is the object got before: False; reads (a=5,b=6)
+6. 71, 72 written through the bound value: VALUE 42
+7. 81, 82 written through outer.inner:    VALUE 42; the value reads (a=81,b=82)
+exit: 0
+--- inline-members.raku KB4_OUTER=CUnion KB4_INNER=CPPStruct
+outer CUnion, inlined CPPStruct: nativesizeof 16
+1. after Outer.new:                      0 0
+2. get before any bind by this program:  Inner object; a second get is the same object: True
+3. 41, 42 written through the got object: 41 42; got reads (a=41,b=42)
+4. after binding a value holding 5, 6:   0 42
+5. get after the bind: is the bound value: True; is the object got before: False; reads (a=5,b=6)
+6. 71, 72 written through the bound value: 0 42
+7. 81, 82 written through outer.inner:    0 42; the value reads (a=81,b=82)
+exit: 0
+--- inline-members.raku KB4_OUTER=CUnion KB4_INNER=CUnion
+outer CUnion, inlined CUnion: nativesizeof 8
+1. after Outer.new:                      0
+2. get before any bind by this program:  Inner object; a second get is the same object: True
+3. 41, 42 written through the got object: 41; got reads (a=41)
+4. after binding a value holding 5, 6:   0
+5. get after the bind: is the bound value: True; is the object got before: False; reads (a=5)
+6. 71, 72 written through the bound value: 0
+7. 81, 82 written through outer.inner:    0; the value reads (a=81)
+exit: 0
+--- inline-members.raku KB4_OUTER=CUnion KB4_INNER=CArray
+outer CUnion, inlined CArray: nativesizeof 8
+1. after Outer.new:                      746749776
+2. get before any bind by this program:  NativeCall::Types::CArray[int64] object; a second get is the same object: True
+3. 41, 42 written through the got object: 746749776; got reads [41,42]
+4. after binding a value holding 5, 6:   VALUE
+5. get after the bind: is the bound value: True; is the object got before: False; reads [5,6]
+6. 71, 72 written through the bound value: VALUE
+7. 81, 82 written through outer.inner:    VALUE; the value reads [81,82]
+exit: 0
+--- inline-small-array-new.raku
+nativesizeof(Small) = 4
+Small.new made; a[0] = 0
+exit: 0
+--- inline-struct-array.raku
+nativesizeof(Holder) = 40 (two structs of 16 bytes and an int64: 40 in C)
+timeout: the monitored command dumped core
+exit: 139
+--- inline-union-bind.raku
+nativesizeof(Holder) = 1
+bound a OneByte with x = 5; holder.u.x = 5
+exit: 0
+--- nativecast-subbyte-p6int.raku
+nativecast(OwnNibble, <one byte 7>) made a OwnNibble
+exit: 0
+--- nativecast-subbyte.raku
+nativecast(nibble, <one byte 7>): 7
+exit: 0
+--- nativesizeof.raku
+nativesizeof(nibble, 4 bits): 0
+nativesizeof(byte, 8 bits):   1
+Pointer[nibble].add(2) moves by 0 bytes (8 expected for a byte)
+exit: 0
+--- precomp-native.raku ASAN_OPTIONS=detect_leaks=1
+abs: 5 labs: 6
+exit: 0
+--- rr-carray-clone-strings.raku
+Cannot look up attributes in a VMNull type object. Did you forget a '.new'?
+mimalloc: error: thread 0x7FA7509BC780: corrupted local-free list (possibly due to a double free)
+exit: 1
+--- rr-carray-type-identity.raku
+same file: declared =:= CArray[int32]: True; CArray[int32] =:= CArray[int32]: True
+the value construction binds (the container initializer's): NativeCall::Types::CArray[int32]; its type =:= the declared type: True; =:= CArray[int32]: True
+declared and CArray[int32]: names NativeCall::Types::CArray[int32] / NativeCall::Types::CArray[int32]; ~~ each other: True / True
+module: its declared =:= its CArray[int32]: True
+module's declared =:= this file's CArray[int32]: True
+module's CArray[int32] =:= this file's: True
+the module's container initializer value =:= its declared type: True
+exit: 0
+--- rr-census-bind-type.raku
+made: NativeCall::Types::CArray[int32] Inner
+exit: 0
+--- rr-has-defaults.raku
+assign default: inner I object a=0
+exit: 0
+--- rr-inline-array-view-bounds.raku
+nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4)
+b = 7
+after a[3] = 1 (the padding byte): b = 7; buffer[0] = 16777216
+after a[4] = 1 (past the room): b = 1
+.elems of the view: DIES: Don't know how many elements a C array returned from a library
+writing a[16] (the first byte past the 16-byte block)
+written; a[16] reads 1
+exit: 0
+--- rr-inline-pointer-array.raku
+nativesizeof: WithStrings 32, WithArrays 32, WithPointers 32
+exit: 0
+--- rr-refresh-pointer-member.raku
+case: refresh
+structs whose arr no longer reads 11,22,33,44: 20000 of 20000; the first reads 0,0,789164848,0
+exit: 0
+--- rr-refresh-pointer-member.raku RR_CASE=norefresh
+case: norefresh
+structs whose arr no longer reads 11,22,33,44: 0 of 20000; the first reads 11,22,33,44
+exit: 0
+--- rr-view-refresh-owner.raku
+case: refresh
+first struct before the churn: inner.arr[0..3] = 494230169,0,1870191770,1122391872
+structs whose inner.arr no longer reads 11,22,33,44: 20000 of 20000; the first reads 99,98,97,96
+exit: 0
+--- rr-view-refresh-owner.raku RR_CASE=norefresh
+case: norefresh
+first struct before the churn: inner.arr[0..3] = 11,22,33,44
+structs whose inner.arr no longer reads 11,22,33,44: 0 of 20000; the first reads 11,22,33,44
+exit: 0
+--- second-carray-union-elements.raku KB4_ELEMENT=CUnion
+bound element 0 of a CArray[AUnion]
+Unknown element type in CArray
+  in block  at /tmp/kbn-work.oS6ynI/before2/raku/work-kbe-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358
+  in block <unit> at second-carray-union-elements.raku line 13
+exit: 1
+--- second-carray-union-elements.raku KB4_ELEMENT=CPPStruct
+bound element 0 of a CArray[AStruct]
+Unknown element type in CArray
+  in block  at /tmp/kbn-work.oS6ynI/before2/raku/work-kbe-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358
+  in block <unit> at second-carray-union-elements.raku line 13
+exit: 1
+--- second-inline-array-index-three.raku
+c = 7; b.elems = 0
+after b[3] = 99 (one past the three declared): c = 99; b.elems = 4
+exit: 0
+--- second-inline-struct-pointer-owner.raku
+case: refresh
+structs whose inner.arr no longer reads 11,22,33,44: 20000 of 20000; the first reads 0,0,342990336,0
+exit: 0
+--- second-inline-struct-pointer-owner.raku KB4_CASE=norefresh
+case: norefresh
+structs whose inner.arr no longer reads 11,22,33,44: 0 of 20000; the first reads 11,22,33,44
+exit: 0
+--- second-member-after-refresh.raku
+before: arr.elems = 2; arr[0], arr[1] = 1, 2
+after:  arr is the array that was bound: False; arr.elems = DIES: Don't know how many elements a C array returned from a library; arr[0], arr[1] = 1, 2
+exit: 0
+--- second-refresh-cycle.raku
+an array of arrays whose element 0 is the array itself
+timeout: the monitored command dumped core
+exit: 139
+--- second-refresh-cycle.raku KB4_CASE=norefresh
+an array of arrays whose element 0 is the array itself
+survived: norefresh
+exit: 0
+--- second-refresh-jit-carray.raku
+calls whose array still answered the child from before the call: 0 of 200000
+exit: 0
+--- second-refresh-jit-carray.raku MVM_JIT_DISABLE=1
+calls whose array still answered the child from before the call: 0 of 200000
+exit: 0
+--- second-refresh-union.raku
+struct after C cleared it: pointer in C = 0; arr is the type object
+union after C cleared it:  pointer in C = 0; arr is still the array bound before the call, [0] = 11
+union after Raku wrote 0 to the overlapping member: pointer in C = 0; arr is still the array bound before, [0] = 11
+exit: 0
+--- stub-native-member.raku
+nativesizeof(S) = 16 (C gives 2 for a struct of two int8_t: the member was laid out at 64 bits)
+m = 300 stored, read back: 44 (an 8-bit member gives 44)
+exit: 0
+--- stub-native-p6opaque.raku
+Holder is composed while byte8 is a stub
+===SORRY!=== Error while compiling stub-native-p6opaque.raku
+MVMP6int: Type byte8 is already in use and cannot be composed with another width or signedness
+at stub-native-p6opaque.raku:8
+------> my native <HERE>byte8 is nativesize(8) { }
+exit: 1
+--- stub-struct-array-member.raku
+timeout: the monitored command dumped core
+exit: 139
+--- stub-struct-new.raku
+making an object of the stubbed struct type
+timeout: the monitored command dumped core
+exit: 139
+--- stub-struct-sizeof.raku
+timeout: the monitored command dumped core
+exit: 139
+--- stub-struct-sizeof.raku KB4R_CASE=cast
+timeout: the monitored command dumped core
+exit: 139
+--- union-pointer-bind.raku
+after binding a CStruct value to a pointer member of a CUnion, the union holds: a pointer
+after binding a CUnion value:    NULL
+after binding a CPPStruct value: NULL
+exit: 0
+--- variadic-throw.raku ASAN_OPTIONS=detect_leaks=1
+Incompatible high level Raku object seen when processing argument 3
+variadic calls that threw: 5
+exit: 0
+--- variadic-unsigned.raku
+unsigned box is a OwnUnsigned8, Int: False
+snprintf("%lu", <uint8 box of 255>): 18446744073709551615
+snprintf("%ld", <int8 box of 0xFF>): -1
+snprintf("%lu", <uint8 variable 255>): 255
+exit: 0

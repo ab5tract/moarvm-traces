@@ -1,0 +1,43 @@
+--- /tmp/kbn-work.oS6ynI/serialization.c.clean	2026-12-09 08:56:07.270618482 +0100
++++ /tmp/kbn-work.oS6ynI/serialization.c.probe	2026-12-09 08:57:38.473425652 +0100
+@@ -2829,6 +2829,7 @@
+ }
+ 
+ /* Deserializes a single STable, along with its REPR data. */
++static int kbn_probe_forced = 0;
+ static void deserialize_stable(MVMThreadContext *tc, MVMSerializationReader *reader, MVMint32 i, MVMSTable *st) {
+     /* Save last read positions. */
+     MVMint32   orig_stables_data_offset = reader->stables_data_offset;
+@@ -3003,6 +3004,21 @@
+     if (st->REPR->deserialize_repr_data)
+         st->REPR->deserialize_repr_data(tc, read_into_st, reader);
+ 
++    /* KBN probe (not committed): does the row end where the next begins? */
++    if (getenv("KBN_ROW_PROBE")) {
++        MVMint32 row_index = (MVMint32)((st_table_row - reader->root.stables_table) / STABLES_TABLE_ENTRY_SIZE);
++        MVMint64 row_end = *(reader->cur_read_offset);
++        MVMint64 next_start = (MVMuint32)row_index + 1 < reader->root.num_stables
++            ? (MVMint64)read_int32(st_table_row + STABLES_TABLE_ENTRY_SIZE, 4)
++            : (MVMint64)(reader->stables_data_end - reader->root.stables_data);
++        fprintf(stderr, "KBN-ROW %s %s %s %s\n", st->REPR->name,
++            kbn_probe_forced ? "forced" : "worklist",
++            read_aside_st ? "repossessed" : "plain",
++            row_end == next_start ? "ends-at-next" : "GAP");
++        if (row_end != next_start)
++            fprintf(stderr, "KBN-ROW-GAP %s row %d of %d end %"PRId64" next %"PRId64"\n", st->REPR->name, row_index, (int)reader->root.num_stables, row_end, next_start);
++    }
++
+     /* Everything a repossessed STable's row holds has been read. A row with
+      * another layout than the STable has is refused; the STable keeps its
+      * REPR data, type check cache, boolification spec, debug name and
+@@ -3510,8 +3526,10 @@
+             if (!found) {
+                 if (sr->root.sc->body->root_stables[index] == st) {
+                     /* Found it; finish deserialize. */
++                    kbn_probe_forced++;
+                     deserialize_stable(tc, sr, index,
+                         sr->root.sc->body->root_stables[index]);
++                    kbn_probe_forced--;
+                     found = 1;
+                 }
+             }

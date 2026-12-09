@@ -1,0 +1,28 @@
+== written by kbn-zz, read by kbn-zz
+first run (precompiles) exit 0
+elems of the view of @.a[3] (room 4): 3
+index 3: refused: CArray: Index out of bounds
+t after: 77
+elems of the view of @.b[5] (last row candidate): 5
+second run exit 0
+== written by kbn-zz, read by kbe-zz
+first run (precompiles) exit 0
+elems of the view of @.a[3] (room 4): 0
+index 3: stored
+t after: 77
+elems of the view of @.b[5] (last row candidate): 0
+second run exit 0
+== written by kbe-zz, read by kbn-zz
+first run (precompiles) exit 0
+elems of the view of @.a[3] (room 4): 4
+index 3: stored
+t after: 77
+elems of the view of @.b[5] (last row candidate): 8
+second run exit 0
+== written by kbe-zz, read by kbe-zz
+first run (precompiles) exit 0
+elems of the view of @.a[3] (room 4): 0
+index 3: stored
+t after: 77
+elems of the view of @.b[5] (last row candidate): 0
+second run exit 0

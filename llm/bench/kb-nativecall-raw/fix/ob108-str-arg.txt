@@ -1,0 +1,9 @@
+second/str-arg-at-int-parameter.nqp, nqp-m of tune-zig-prefix with each prefix's libmoar
+== kbe-zz (before): exit 1
+labs(-5) through the dispatcher: 5
+MoarVM oops: Internal error: unhandled dyncall argument type for str 8
+   at str-arg-at-int-parameter.nqp:16  (<ephemeral file>:<mainline>)
+== kbn-zz (after): exit 0
+labs(-5) through the dispatcher: 5
+threw: Internal error: unhandled dyncall argument type 8 processing str argument 0 in MVM_nativecall_dispatch
+survived, by a throw
