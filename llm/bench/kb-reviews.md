@@ -533,3 +533,142 @@ the Zig sources beyond a search for comments that mirror the changed behaviour (
 `debugserver.c`'s and PEA's readers of the REPR data beyond seeing that they read no field whose meaning changed;
 stale objects (an object smaller or larger than its type) in `change_type` beyond what the code before already
 did.
+
+## Task 4, the proposal before the owner's rulings, reviewed 2026-12-09
+
+Reviewer: Opus. Reviewed: `kb-nativecall-proposal.md` (traces `2bb6db7`, unchanged at `0686263`), against
+`src/6model/reprs/{CStruct,CPPStruct,CUnion,CArray,CPointer,CStr,MultiDimArray,NativeRef,NativeCall,P6int,P6num}.c`,
+`src/core/nativecall{,_dyncall,_libffi}.c`, `serialization.c` and `src/jit/graph.c` at MoarVM `240095695` (read with
+`git show`), nqp `0a9a097f8`, Rakudo `96e42c25eb` (`lib/NativeCall*.rakumod`, `src/Raku/Metamodel/`). A reading
+review: no build, no edit under `src/`. The kb5 prefixes are libmoar `dyncall` builds (`dcNewCallVM` exported), so
+the runs say nothing about the libffi file. Probes are kept in `ob-repro/KB4-nativecall/review/` with `probe.sh`
+(each file says how to run it); every one is plain Raku with no `nqp::` op, run for seconds on `kb5-zz` and
+`kb5-c4` and, where named, on `kb5-az` with `kba-zz`'s `rakudo-m`. `run.sh` with `KB4_ONLY=subbyte` was rerun on
+`kb5-c4` (the guard of 2.5 reproduces). The census instrumentation was applied to copies of the two files: it
+applies cleanly (its asserts hold); it was not compiled. The code was read before the proposal's argument for
+each point.
+
+Verdict: two Critical, six Important, eight Minor. The strike of OB41's member half holds only in the words "a
+member of 1, 2 or 4 bits": a member can still get no room, or less than none, through an inlined array's width
+(I3). P1 holds with conditions, but its "Raku reach: none" does not hold (I1), so it adds a refusal real code can
+meet. P2 holds with a condition, P3 and P5 hold with conditions, P4 does not hold as written (I6), P6 holds for
+MultiDimArray and not for the rebuilt native-call body (I4), P7 does not hold (C2). Both Critical findings are in
+CStruct's `bind_attribute`, the function P7 touches: its inlined arms other than the CStruct one write a pointer
+into the member's room (C1, on every construction of a struct with a small `HAS` array), and its CStruct arm,
+fixed as P7 proposes, still leaves the bound value reading and writing over the member's room at its own layout
+(C2).
+
+### Findings
+
+| # | Finding | Evidence | What I would do |
+|---|---|---|---|
+| C1 (Critical) | CStruct's `bind_attribute` has an inlined arm for a CStruct member only (640-645). An inlined CArray member (627-632) re-points the bound array object's storage at the member's room, leaves the object "managed" with its own counts, and then the general store at 672 writes the room's own address, 8 bytes, into the room; an inlined CUnion or CPPStruct member (653, 659) gets the value's C pointer, 8 bytes, written into its room and the value's bytes are not copied; a type object takes 676 and writes 8 bytes of NULL. A room narrower than a pointer is overflowed. Rakudo's construction of a struct binds its `HAS` array members through this arm, so `class Small is repr('CStruct') { HAS int8 @.a[4] is CArray }; Small.new` writes past the struct every time. CPPStruct's and CUnion's own `bind_attribute` (641/645, 579/583) have no inlined arm at all. Neither OB84 nor P7 names any of this (P7: "the matching CPPStruct/CUnion arms if present") | run: `inline-small-array-new.raku` on `kb5-az`: heap-buffer-overflow, WRITE of size 8 in `set_ptr_at_offset` from `bind_attribute` CStruct.c:672, "0 bytes after 4-byte region" (the struct, `calloc`'d), at `Small.new`. `inline-union-bind.raku` on `kb5-az`: the same WRITE of size 8 at 672, "0 bytes after 1-byte region", binding a one-byte CUnion to `HAS OneByte $.u`. `has-array-construct.raku` on `kb5-zz` and `kb5-c4`: after `W.new` the first 8 bytes of a 16-byte `HAS int8 @.a[16]` hold the struct's own address (C reads that as a[0..7]) while Raku reads 0,0,0,0, and a byte written through another view of the struct reads back 0 through `$w.a`. `inline-carray-bind.raku` on `kb5-zz`: an array of 10,20,30,40 bound to `HAS int32 @.arr[4]` then reads the room's address and 0,0,0 (its elements are not copied). Read, not run: the re-pointed array is still managed, so its `gc_free` `free()`s an interior pointer and its `expand` `realloc()`s one (CArray.c 159, 228) | a new register entry (or OB84 widened to "every inlined arm of the three structs' `bind_attribute`"); P7 to cover every inlined kind in all three REPRs, by one rule (C2); a test that constructs a struct with `HAS int8 @.a[4]` under AddressSanitizer and one that reads back through `$s.a` what C wrote |
+| C2 (Critical) | P7 (and Q5's recommendation "copy the member's size — it is memory-safe") does not close OB84. After the `memcpy` the arm sets `((MVMCStruct *)value)->body.cstruct` to the member's room (643): the bound value object then reads and writes over the room at the value's own type's layout, so a wider value writes past the member whatever size the copy took; and an object bound into a second struct is re-pointed there while the first struct's `child_objs` still returns it, so the first struct's member aliases the second's. Copying `min(value size, member size)` changes neither; a narrower or unrelated CStruct type is accepted too (the check is the REPR id), and `get_attribute` then answers an object of that type for the member | run: `inline-bind-alias.raku` on `kb5-zz`: (1) an `Inner` bound into `$first` then into `$second`; `$first.inner.a = 42` gives `$second.inner.a` 42 as well; (2) a `Bigger is Inner` of 24 bytes bound to the 8-byte `HAS Inner $.inner` of a 24-byte struct: the bind's copy is in bounds and clobbers t1, t2 (7, 8 become 2, 3); after restoring them, `$wide.b = 1234; $wide.c = 5678` sets t1 = 1234, t2 = 5678, i.e. the writes through the value land in the next members; with a struct only 8 bytes long the same writes leave the block | put Q5 again (see below): copy semantics (copy the member's bytes from a value of the member's exact type, never re-point the value; the member's wrapper is made from the room as `get_attribute` makes it) against today's aliasing; refuse a value that is not of the member's type. The same rule for the CArray, CPPStruct and CUnion arms (C1) |
+| I1 (Important) | OB39 is reachable from plain Raku, against 2.1's "Raku reach: none" and P1's "No nqp or Rakudo path composes a member/element type after the enclosing type". A native type stubbed with `{...}` exists with P6int's default 64-bit spec until its full declaration composes it (`NativeHOW.compose`, `src/Raku/Metamodel/NativeHOW.nqp` 34-54, composes only then); a struct declared in between lays its member out at 64 bits. With P1 the full declaration is then refused at compile time ("MVMP6int: Type byte8 is already in use ..."): a new refusal real code can meet (rare), which the census cannot see (I5) | run: `stub-native-member.raku` on `kb5-zz` and `kb5-c4`: `my native byte8 is repr('P6int') is Int {...}`, a CStruct `{ has byte8 $.m; has int8 $.after }`, then `my native byte8 is nativesize(8) { }`: `nativesizeof` 16 (C gives 2), 300 stored reads back 44 | correct 2.1, P1's Callers and section 6 (OB39 reach: Raku, by a stubbed native type); tell the owner the refusal P1 brings (question below); a test of the stub order with P1's text |
+| I2 (Important) | `MVM_nativecall_sizeof` (867-868, and the CPPStruct and CUnion lines) and `MVM_nativecall_make_cstruct` (285-291, and `make_cunion`, `make_cppstruct`) read a struct type's REPR data without testing it: a struct type that is not composed is a NULL dereference. A stubbed CStruct and a BEGIN block reach it from Raku. CStruct's compose reads an inlined `CArray[Elem]`'s element struct's REPR data unchecked too (243-244; read) | run: `stub-struct-sizeof.raku` on `kb5-zz`, `kb5-c4`: exit 139 for `nativesizeof(S)` and for `nativecast(S, ...)` at BEGIN between `class S is repr('CStruct') is Any {...}` and its definition; on `kb5-az`: "SEGV on unknown address 0x000000000000 ... in MVM_nativecall_sizeof" and "SEGV ... 0x00000000000c ... in MVM_nativecall_make_cstruct ... nativecall_cast" | a register entry; refuse with the existing "must compose ... before" kind of text (CStruct's "CStruct: must compose before using get_attribute"); in P3's file, so in Task 4 |
+| I3 (Important) | An inlined array member's width is computed in an `MVMint32` (`bits`, CStruct.c 170) as `elem_size * 8 * dim_one` or `struct_size * 8 * dim_one` (244-253; CPPStruct.c 233-244 alike) from a dimension taken unchecked: a negative dimension gives the member negative room and lays the members after it before it; 2**29 one-byte elements wrap to 0 bits. Both pass the "multiple of 8 bits" guard, so "no member reaches `bits / 8 == 0` room" (2.5) is not true of members in general | run: `inline-array-negative.raku` (`HAS int64 @.a[-4]` between two `int64`): `nativesizeof` 0, and on `kb5-az` a heap-buffer-overflow WRITE of size 8 at CStruct.c:672 at `.new`, "7 bytes after 1-byte region"; with `@.a[-1]` on `kb5-zz` the two members share their bytes (1, 2 stored read 2, 2). `inline-array-overflow.raku` (`HAS int8 @.a[536870912]`): `nativesizeof` 8 (C: 536870920), and the member after it reads garbage after writes to the array | strike OB41's member half in the words "a member of 1, 2 or 4 bits gets no room" only; register the inlined-array width as its own entry; fix: refuse a dimension below 0 (or 0, the owner's call) and compute the width in 64 bits with a limit (the struct's size is an `MVMint32`), with a text in the file's style |
+| I4 (Important) | Q4's recommendation (free and rebuild a built native-call body, "changes no behaviour and is the safe default") is neither. (a) `MVM_nativecall_dispatch` copies `body->arg_types` and `arg_info` into locals and uses them through the whole call, including while the thread is blocked in the C function (dyncall 902-931, then 938-1330); no lock is taken on the body; a rebuild that frees them while another thread calls is a use-after-free that today's leak hides. (b) The JIT bakes `body->entry_point`, `ret_type` and the argument kinds into the code of a specialised `sp_runnativecall_*` (graph.c 3915-3980), so after a rebuild specialised code keeps the old function and marshalling. (c) Today a rebuild keeps the old `entry_point` (`if (!body->entry_point)`, nativecall.c 605); P6's "reset entry_point" makes the interpreter call the new symbol: a behaviour change. Also not in P6's list: `ffi_arg_types` (libffi builds), and the library handle `MVM_nativecall_setup` opens again | read; Rakudo builds a body once (`!setup` under `$setup-lock`, returns if `$!call` is set, `lib/NativeCall.rakumod` 337-341); the only rebuild known is nqp's `t/nativecall/01-basic.t` 86-89, which rebuilds `$printf` with another argument type (utf8str to cpointer) and relies on the new types | recommend a refusal of a second build of a body that was built (entry point and library handle set; a first build that threw stays retryable), with the nqp test corrected first to build `$ptrprint`; or match-or-refuse (a rebuild with the same inputs is a no-op that frees what it made), which still needs the test fixed |
+| I5 (Important) | The census does not count what section 7 says it answers. It has four events: `SIZEOF` of P6int/P6num, `BUILD` first/rebuild, CStruct `COMPOSE` first/recompose and CStruct `READ`. Nothing counts OB39 (no event at any layout-taking site, none in P6int/P6num compose, so "how many first composes a mark would then refuse" cannot be answered: P1's one claim that needs a count), no recompose of CArray, MultiDimArray, NativeRef, CPPStruct or CUnion (CArray is the Raku-reachable one), no `nativecast`, no variadic unsigned argument (OB34), no `set_dimensions` CAS failure or MultiDimArray `copy_to` (OB57), no `dimensions` object (row 8), no reader but CStruct's. Its own header says the other REPRs and OB34 "are left to reading" | read (`kb-nativecall-raw/census-instrumentation.py`); applied to copies of the files at `240095695`: both asserts hold; not compiled | before the census is run: an event at each P1 site (member type, its `composed` flag) and in P6int/P6num `compose` when a type so laid out is composed to another width (the would-be refusal); recompose events in the five other composes; events for `nativecall_cast` of a sub-byte type, the unsigned unmarshal of a narrow unsigned box, `set_dimensions`'s CAS failure and `copy_to`; or narrow section 7 to what is counted |
+| I6 (Important) | P4 as written does not make the readers sound. (a) "Compare every count" leaves the indices and offsets the row also holds: `struct_offsets[i]` against `struct_size`, the child-object slot in `attribute_locations` against `num_child_objs`, `initialize_slots[i]` against `num_attributes` (`initialize` indexes `flattened_stables` with it), the kind bits, a NULL flattened STable for an in-struct member; CArray's `elem_size`/`elem_kind` are named but not what they are checked against. (b) The counts are stored into `MVMint32` fields straight from the 64-bit read (CStruct.h 46-54; CArray.h 41, 48): they must be compared as read, before the store (the P6opaque reader's rule, P6opaque.c 1283-1287). (c) "Allocate and fill so that a throw frees what was allocated" cannot be done in C around a nested read that throws; the P6opaque model is two passes (the first allocates nothing and makes every read that can throw, the second fills) and P4 should say that. (d) The NativeCall REPR's `deserialize` (NativeCall.c 110-129: `num_args` into `MVMint16`, unchecked, sizes two arrays; `arg_info` stored without a barrier) is the same defect and is in neither P4 nor the register. (e) 2.9's MultiDimArray is not as described: its reader reads no slot type (it recomputes it from the element type's spec, 457-459, which can throw after the `MVM_malloc`) and already stores `elem_type` with `MVM_ASSIGN_REF` (455); P4(c) should not list it | read | rewrite P4 on the P6opaque model: two passes; every number compared as the 64-bit value read; bounds for offsets (offset plus the member's width within `struct_size`), slots and indices; the NativeCall reader added. Sound files that must stay readable: `num_attributes` 0 with `num_classes` 0 (a compose with an empty MRO, CStruct.c 126-128), an offset equal to `struct_size` (an inlined array of dimension 0 last), `initialize_slots` count 0. Reuse P6opaque's texts with the REPR's name ("Serialization error: CStruct's number of attributes out of range (%"PRId64").", "... slot out of range ..."), not the new "%s REPR data of type %s has an out-of-range count" |
+| m1 | P5 changes two things P5 says it does not. `MVM_repr_get_uint` of a *signed* P6int box zero-extends (P6int.c 77-85 ignores `is_unsigned`), so an `int8` box of -1 passed to an `unsigned long` parameter goes from 2**64-1 (C's conversion) to 255; and P6bigint's `get_uint` throws for a negative big integer (P6bigint.c 140-147) where `get_int` wrapped. Both need an object argument at a declared unsigned parameter, which Rakudo does not pass (its dispatcher deconts `Int`-typed arguments to native registers, NativeCall.rakumod 411-418); nqp's `nativecall` op and the variadic path do. The variadic path is the one where the defect shows (`determine_type_from_arg` picks ULONG only for an unsigned box); the fixed-arity paths share the functions; the JIT bails on object integer arguments (graph.c 3937-3960), so it does not share it. Only `ulong`/`ulonglong` are wrong today (the narrow three truncate the same bits) | read | change `MVM_nativecall_unmarshal_ulong` and `_ulonglong` only, reading with `get_uint` when the value's storage spec is unsigned and `get_int` otherwise |
+| m2 | P1's marks on an inlined struct member's type (CStruct.c 258-311) change nothing: the struct REPRs' `compose` never reads `type_has_been_used`; P2's guard is what fixes such a type. And a struct compose that throws after marking leaves its member types marked, so a later compose of those types to another width is refused though nothing laid out survives | read | drop the struct-member marks or say they are for the record only; mark after the last check of `compute_allocation_strategy`, or accept the over-refusal in words |
+| m3 | P6's alternative for `set_dimensions` ("or test `slots.any` before allocating") still leaks in the race the CAS is there for; only the free on a failed CAS closes it. That free is safe: the block was never published. `copy_to`'s free is safe too (the clone is not yet visible to another thread) | read (MultiDimArray.c 691-707, 244-256) | keep the free on CAS failure; the early test only as an addition |
+| m4 | P2's "identical" is not defined. `serialization.c`'s `repossessed_layout_differs` already defines a layout for each of these REPRs (CArray: kind, size, element type by identity; MultiDimArray: dimensions, slot type, element size; NativeRef: primitive type, kind, signedness; 2662-2683) | read | define P2's "the same layout" as that function's comparison, and call it |
+| m5 | Sub-byte types elsewhere, for point 4: CArray refuses them at compose; MultiDimArray composes them with `elem_size` 0 and every access throws in the `default` arms (MultiDimArray.c 93-103, 366, 425, 574, 667); the struct REPRs refuse them; the JIT, callbacks and `MVM_nativecall_refresh` do not switch on a P6int width; `nativecall_cast` has the 8-byte default in both the P6opaque arm (680-699) and the P6int arm (724-757), and `MVM_nativecall_global` (cglobal) and `Pointer.deref` go through it. So P3 covers OB83 if both arms change. But "one byte" for `nativesizeof` makes the one native-call operation that gives a sub-byte type a size while every storage REPR of the layer refuses or cannot use it | read | put the `nativesizeof` answer into Q3 with the cast (see below) |
+| m6 | `MVM_nativecall_dispatch` makes a `dcNewCallVM(8192)` (dyncall 912) and, for a variadic call, an `arg_types` block (925), and frees them only on the normal return (1330-1342): any throw after them (an argument of the wrong REPR, "Incompatible high level Raku object", a rw mismatch) leaks both; `MVM_nativecall_invoke` (489) the same for its call VM | read; not run | a register entry (OB57's kind); not Task 4's unless the owner says so |
+| m7 | CArray's `at_pos` and `bind_pos` test a managed array's index only from above (CArray.c 265-290, 367-376): a negative index reads and writes before the block | run: `carray-negative-index.raku` on `kb5-zz`: `CArray[int64].new(1,2,3)[-2]` gives 32368 (no element); `kb5-az` reported nothing in the one run, so memory unsafety is by reading | a register entry |
+| m8 | The OB84 reproduction is not kept: no program with `Bigger` is under `ob-repro/KB4-nativecall/` and the ASan output 2.10 quotes is not in `kb-nativecall-raw/repro-raku-asan/` (four programs, none of them the bind) | read | keep the program and its output with the others (`inline-bind-alias.raku` here can stand in for the alias half) |
+
+### Per point of the brief
+
+1. **OB41's member half: holds with a condition (I3).** For a member of 1, 2 or 4 bits the refusal is on every
+   compose path: a flattened int/uint/num member's `bits` comes from its type's spec and meets the guard in all
+   three (CStruct.c 334, CPPStruct.c 325, CUnion.c 256), `bool` and unsigned types included (BP_UINT64 takes the
+   same arm); P6int composes only 1, 2, 4, 8, 16, 32, 64 and P6num 32, 64, so 12 or 24 cannot occur; an inlined
+   CArray's `elem_size` is whole bytes because CArray refuses other widths (CArray.c 33-41, 44-52), an inlined
+   struct's `struct_size` is whole bytes. A member type composed after the struct (OB39, or I1's stub) can only
+   narrow, so the member has more room than it reads, never less. A repossession cannot change a P6int's width
+   (`repossessed_layout_differs`, P6int row). The readers recompute nothing: offsets and the size come from the
+   row, so a crafted file can carry any room, and that is P4's to bound (I6). MultiDimArray composes a sub-byte
+   element type with `elem_size` 0 and refuses every access; CArray refuses it. But a member can still get no
+   room, or negative room, through an inlined array's width (I3), so strike only the sub-byte wording.
+2. **P1: holds with conditions (I1, I5, m2).** The sites in 2.1 are complete for the five REPRs and NativeRef,
+   with MultiDimArray's reader (which recomputes its slot kind from the element spec) among the readers.
+   `nativecall.c` takes no width from a storage spec when it records a native sub: `MVM_nativecall_build` and the
+   callback tables take type *names* (`MVM_nativecall_get_arg_type`), which Rakudo's `type_code_for` chooses by
+   type name (`$type_map`); `get_refresh_flag` reads a CArray's `elem_kind`, which P2 protects;
+   `nativecall_cast`, `MVM_nativecall_sizeof` and `determine_type_from_arg` read the spec at each call and store
+   nothing. What the refusal stops that works today: the stub-then-define order (I1); nothing else found. In
+   Rakudo `NativeHOW` composes once and only in the type's declaration (`is_composed` guard), `CArray[T]` is a
+   mixin composed once per element type with `T` already composed (`Types.rakumod` 409-422), shaped native
+   arrays' MultiDimArray types are made and composed once per key (`Rakudo/Internals.rakumod` 518-526), and a
+   precompiled type is read, not composed (its P6int marks itself in its own reader). Not checked: the ecosystem.
+3. **P2: holds with a condition (m4).** `st->REPR_data` is non-NULL exactly when a compose succeeded or a reader
+   or a repossession installed it, for all six: CStruct, CPPStruct and CUnion store it after
+   `compute_allocation_strategy`, whose every throw frees its own block first; NativeRef and MultiDimArray store
+   it last (a MultiDimArray whose `spec_to_repr_data` throws leaks its block, Minor, not listed); CArray's failed
+   *first* compose leaves NULL (OB85 is only the second). No nqp or Rakudo path composes twice: Rakudo's
+   `REPRComposeProtocol` (`$!composed_repr`), `NativeHOW` (`is_composed`), `NativeRefHOW` (`$!repr_composed`);
+   `augment` recomposes the HOW, not the REPR; a mixin is a new type (and the struct REPRs have no
+   `change_type`, so a mixin into a struct object fails before any compose); a precompiled type keeps its HOW's
+   flag. Only `Metamodel::Primitives.compose_type` and `nqp::composetype` reach a second compose. Not checked:
+   the ecosystem.
+4. **P3: holds with conditions (m5).** The `/ 8` and 8-byte defaults that matter are the two arms of
+   `nativecall_cast` and `MVM_nativecall_sizeof`; nothing else in the listed files switches on a P6int width with
+   an 8-byte default where a sub-byte type can arrive (m5). The JIT's native call passes native registers whole
+   and bails on object arguments. "One byte" is right for the cast's read and for Pointer arithmetic over it;
+   whether `nativesizeof` should answer at all is the owner's (Q3).
+5. **P4: does not hold as written (I6).** Sound files: CStruct's writer always writes `num_attributes` entries,
+   `num_classes` entries and `num_slots` entries ending at -1, so count checks refuse none if 0 is allowed;
+   offset bounds must allow an offset equal to `struct_size`. Narrowing: all three struct counts and CArray's two
+   fields are narrowed before any comparison could be made; NativeCall's `num_args` too. On a throw nothing is
+   installed on the STable (every reader stores `st->REPR_data` last; a repossessed STable is read aside and
+   keeps its own); what leaks is the reader's malloc'd blocks, and, from a nested read, objects already stored in
+   them (gen2, garbage). Barriers: the STable is the right owner (`gc_mark_repr_data` is reached through it);
+   deserialization allocates in the second generation, so OB59's case needs an object from elsewhere, as the
+   proposal says. The text: reuse P6opaque's (I6).
+6. **P5: holds with a condition (m1).** P6int, P6bigint, P6opaque (by its unbox slots) and CPointer implement
+   `get_uint`; a REPR without one throws through the default. In Rakudo only the variadic path brings a narrow
+   unsigned box as an object; `t/04-nativecall/02-simple-args.t` passes positive values to `uint8`/`uint16`/
+   `uint32` as native registers, which P5 does not touch.
+7. **P6: holds for `set_dimensions` and `copy_to` (m3), does not hold for the rebuild (I4). P7: does not hold
+   (C1, C2).** Copying the member's size is right for the memory the copy writes and wrong for everything the
+   re-pointed value does afterwards; for a narrower value (a superclass instance) the copy leaves the member's
+   tail stale and the member answers an object of the narrower type. C would copy the value's bytes into the
+   member and keep the value a separate object; that is what the alias breaks.
+8. **The five questions: see below.** Missing: the inlined-member semantics (C1, C2), the stub refusal (I1), the
+   inlined-array width (I3), the uncomposed-struct crash (I2).
+9. **Anything else:** C1, I2, I3, m6, m7 above; in passing, CPPStruct.c 230 sets `MVM_CSTRUCT_ATTR_INLINED`
+   where its neighbours use `MVM_CPPSTRUCT_ATTR_INLINED` (the same value, 8; harmless). The census: I5.
+
+### The questions for the owner, in the light of this
+
+- **Q1 (OB41).** Strike only "a member of 1, 2 or 4 bits gets no room": the guard forecloses it on every compose
+  path. Register the inlined array's width (negative or wrapping dimension, I3) as its own entry, with the
+  question: refuse a negative dimension, and a zero one too?
+- **Q2 (second compose).** As proposed, with "the same layout" defined by `repossessed_layout_differs` (m4); and
+  say that the change is observable only through `Metamodel::Primitives.compose_type` and `nqp::composetype`.
+- **Q3 (sub-byte).** One question for `nativesizeof` and `nativecast` together: answer one byte and read one byte
+  (Pointer arithmetic works; the layer then sizes a type that every storage REPR of it refuses), or refuse both
+  (the struct REPRs' and CArray's existing stance; `Pointer[nibble]` stops working rather than being wrong).
+- **Q4 (rebuilt body).** Put with I4's facts: free-and-rebuild is a use-after-free under a concurrent call and
+  leaves specialised code on the old function; recommend refusing a second build of a built body (or
+  match-or-refuse), with nqp's `01-basic.t` corrected first. Not "no behaviour change".
+- **Q5 (inlined bind).** Replace by: should binding a value to an inlined member copy its bytes into the member
+  (C semantics; the value is not re-pointed; a value not of the member's type refused), for all four inlined
+  kinds in all three REPRs, given that today's alias is what makes OB84 and C1 memory-unsafe? Copy-the-member's-
+  size is not memory-safe (C2).
+- **New: P1's refusal from Raku.** A native type stubbed with `{...}`, used in a struct or CArray, then defined,
+  will be refused at compile time with P6int's "already in use" text. Accept (a refusal instead of a silently
+  wrong layout), or refuse earlier, at the struct's compose, for a member type that is not composed?
+- **New: the uncomposed struct (I2).** Refuse `nativesizeof`/`nativecast` of a struct type that is not composed,
+  in Task 4?
+
+### Not checked by the reviewer
+
+The libffi file by run (the prefixes are dyncall builds); `MVM_nativecall_refresh` and callbacks beyond the width
+question; the census by compile or run; any suite or roast run; the ecosystem's use of `compose_type` and of
+stub-then-define native types; a second thread in any window (I4 is by reading); the OB48 counts of
+`num_classes`/`num_slots` by run; OB59 by run; the Zig sources (the native-call REPRs are shared C); how Rakudo's
+construction picks the array object it binds to an `HAS` array member (C1 shows what the VM then does with it,
+not where Rakudo makes it); the free of the interior pointer of C1 by run.
