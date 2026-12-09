@@ -331,3 +331,55 @@ What a next step needs: the owner's decision on the diff; if taken, the port's s
 commit on the branch (C files; the Zig mirror has nothing to change), and upstream as its own PR
 when upstream PRs open again (user 2026-12-07: none for now). A regression test cannot reproduce
 the window without a delay in global destruction; the amplifier is a diagnostic only.
+
+## 10. The fix, committed (2026-12-09)
+
+`c0c9064c5` "The sleep op unblocks in C before it returns to JIT code (OB13)": `patches/ob13-fix.patch`
+as is (`patch -p1 --dry-run` clean; `git diff 3b7c7aca3 833c4593f` is empty for the four files, so the
+patch's base equals the tree it was applied to). Followed by `b40c6b0e6` (K21, exceptions.c; see
+`kb-spesh.md`, "After the review"). Outputs: `kb-ob13-raw/fix/`.
+
+Checked in the patch before applying it **[read]**:
+
+- The one JIT call, `(tc, double)`: arguments `{ MVM_JIT_INTERP_VAR, MVM_JIT_INTERP_TC }` then
+  `{ MVM_JIT_REG_VAL_F, time }`, the same kinds and order as `coerce_nI` (graph.c 2657-2661: TC, an object
+  register, a `REG_VAL_F`) and `coerce_ns` (TC, then `args[1]` as `REG_VAL_F`, 2647-2650); `op_to_func`'s
+  `MVM_OP_sleep` row is changed to `MVM_thread_sleep` in the same patch, so the call and the table agree.
+- No other emitter of `sleep`: `grep -rn sleep src/jit` finds only graph.c (the table row and the case);
+  `core_templates.expr`, `macro.expr`, `unsafe.expr` and `x64/tile_pattern.tile` have no `sleep`, so the
+  expression JIT falls back to the graph builder's call.
+- `platform/time.h` in threads.c: `moar.h` does not include it, interp.c's own use was already
+  covered; `MVM_platform_sleep` is Zig (`src/zig/platform/time.zig`, `export fn`) in the default builds and
+  C (`src/platform/posix/time.c`) otherwise, the same symbol either way.
+
+Runs **[ran]**, at `b40c6b0e6` unless said:
+
+| what | prefix (options) | result | file |
+|---|---|---|---|
+| builds | `kbo-c4` (`-Dzig-reprs=false`), `kbo-zz`, `kbo-a4` (`-Dzig-reprs=false -Dasan=true`), `pb-base-raw/build.sh`, `PB_BUILD_MAX_LOAD=12` | exit 0, 45 s, 38 s, 106 s | `fix/builds-kbo.tsv` |
+| unit tests | `unit.sh fix/unit` | test-default, test-vmarray, test-none exit 0, 359/371 (12 skipped), repr-test 181/181, shim-test 13/13; `zig fmt --check` exit 0 | `fix/unit/` |
+| nqp suite | `pb-maketest-driver.sh fix/suites nqp:kbo-zz` | `Files=150, Tests=13746`, `Result: PASS` | `fix/suites/nqp-kbo-zz.*` |
+| Rakudo `make test` | `rakudo:kbo-zz` | `Files=600, Tests=11182`, FAIL: only `t/04-nativecall/02-simple-args.t` 17-18 (OB15a, the known failure) | `fix/suites/rakudo-kbo-zz.*` |
+| amplifier with the fix | `ob13-kboamp`: export of `b40c6b0e6` + `patches/ob13-amp.patch`, `-Dgc-debug=1 -Dnursery-size=524288 -Dstrip=false -Dzig-gc=false` | `blocked-amp.nqp` 50 of 50 clean (exit 0, `main returning`) | `fix/ampfix-kbo/` |
+| OB181 (K21's path) | `kbo-a4`, `kba-zz`'s `rakudo-m`, `review-fix/run-ob181-parts.sh` | `fail-receive` 5 of 5 exit 0, 0 leak records | `fix/ob181-fail-receive-kbo-a4.txt` |
+| OB56 | `kbo-a4`, `kba-zz`'s `rakudo-m`, `kb-spesh-raw/ob56/run-ob56.sh` | 3 of 3 exit 0, `ok 10`, no sanitizer, oops or panic line | `fix/ob56/` |
+| rate-loop prefixes, smoke | `ob13-kbo` (Zig collector), `ob13-kboc` (`-Dzig-gc=false`), both `-Dgc-debug=1 -Dnursery-size=524288 -Dstrip=false`, exports of `b40c6b0e6` | 3 of 3 clean each (not a rate) | `fix/builds-ob13-kbo.tsv`, `fix/smoke/` |
+
+The amplifier and smoke runs used `scripts/rate.sh` with `ulimit -c 0` in place of `unlimited` (core
+dumps off); no run failed, so nothing would have been fetched. No unfixed control of the amplifier was
+built at this commit (section 5's 20 of 20 is at `3b7c7aca3`). The Rakudo checkout's `lib/.precomp` has no
+file newer than the runs.
+
+Not run here: the long rate loop (left to the evidence job), spectest, valgrind. The command, from the
+MoarVM checkout, one loop per collector (each about 20 minutes for 5,000 runs):
+
+```
+sed "s|<home>|$HOME|g" traces/llm/bench/kb-ob13-raw/scripts/rate.sh > /tmp/claude-1000/kbo-scripts/rate.sh
+setsid nohup systemd-run --user --scope -q -p MemoryMax=10G \
+  bash /tmp/claude-1000/kbo-scripts/rate.sh kbo-rate-zs .superpowers/ob13/ob13-kbo 5000
+setsid nohup systemd-run --user --scope -q -p MemoryMax=10G \
+  bash /tmp/claude-1000/kbo-scripts/rate.sh kbo-rate-cs .superpowers/ob13/ob13-kboc 5000
+```
+
+(outputs in `.superpowers/ob13/runs/kbo-rate-{zs,cs}/`; `rate.sh` sets `ulimit -c unlimited` for the
+loop, which is how section 2's cores were taken.)

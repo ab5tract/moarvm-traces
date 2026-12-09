@@ -320,3 +320,16 @@ Outputs: `kb-spesh-raw/followup/`.
 - The unit tests, the nqp suite and the other rows of the wave ran at `3b7c7aca3` and are in `kb-small.md`,
   "Follow-up after the reviews". Not run: Rakudo's suite, roast, valgrind, a test of two threads racing on
   the swap other than the Raku programs above.
+- **K21, after the follow-up wave's review (m1, n1)** **[ran]**: the sentence above ("at most the exception
+  sits in the remembered set once more") was wrong. Run before the swap, the barrier of an old exception and
+  a young frame (`MVM_gc_write_barrier_hit_by`) also set `MVM_CF_REF_FROM_GEN2` on the loser's own frame,
+  which the next nursery collection then promoted though nothing old referred to it (harmless: only in the
+  race; freed by the next full collection). `b40c6b0e6` runs the barrier only after a won swap (no
+  safepoint between the two, so no collection sees the store first) and keeps `MVM_ASSIGN_REF`'s
+  `MVM_GC_DEBUG` checks (owner 0, `MVM_ASSERT_NOT_FROMSPACE`) before the swap; the code comment says so.
+  Checked: `gcc -fsyntax-only` of exceptions.c with `MVM_GC_DEBUG` 0 and 1; on `kbo-a4` (`kba-zz`'s
+  `rakudo-m`) `ob181-parts.raku fail-receive` 5 of 5 exit 0 with 0 leak records, `run-ob56.sh` 3 of 3
+  `ok 10`, no sanitizer line; the unit tests and the suites with OB13's fix (`kb-ob13.md` section 10,
+  outputs `kb-ob13-raw/fix/`). Not run: a `-Dgc-debug` build of this commit's prefixes beyond the ob13
+  exports (`ob13-kbo*` are `-Dgc-debug=1`, so the checks compile there; whether their runs threw through
+  `throwobj` was not looked at), a race test of the swap.
