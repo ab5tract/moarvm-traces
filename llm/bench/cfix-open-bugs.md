@@ -172,7 +172,10 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB170 | a refusal inside `repossess` after the first row leaves the earlier rows repossessed | 6model/serialization.c:repossess | read (review of Task 6's proposal, I2 note) | a half-repossessed context after a refused load | a damaged or inconsistent unit | shared C |
 | OB171 | `MVM_calloc`'s panic for a count times size that wraps says "could not allocate 0 bytes" | core/alloc.h | read | a misleading panic text | - | shared C |
 | OB180 | `sub f(--> uint)` returning an Int of 2^63 or more into a scalar gives a negative value | Rakudo / MoarVM return path (not placed) | reproduced, before and after Task 5 | a wrong value | from Raku | not placed |
-| OB181 | the origin walk in `run_handler` (exceptions.c 408, from `throwobj` on a worker thread) leaks `MVMFrameExtra` blocks: 44 to 142 per OB56 run on the fixed ASan build (2,326 before, in the one unfixed run that did not crash) | core/exceptions.c | reproduced (`kb-spesh-raw/fix/ob56`) | a leak per throw that walks | threads that throw | shared C; cause not looked into |
+| OB181 | the origin walk in `run_handler` (exceptions.c 408, from `throwobj` on a worker thread) leaks `MVMFrameExtra` blocks: 44 to 142 per OB56 run on the fixed ASan build (2,326 before, in the one unfixed run that did not crash) | core/exceptions.c | reproduced (`kb-spesh-raw/fix/ob56`) | a leak per throw that walks | threads that throw | shared C; cause (review of Task 5's fix, I1): two threads throwing one exception object for the first time both set `origin` and both walk, one over the other's chain (`Channel.fail` + several `receive`); pre-existing; fix in the follow-up wave |
+| OB182 | `MVM_coerce_u_s` prints unsigned values as signed (`i64toa_jeaiii` for `u64toa_jeaiii`): 2^64-1 prints "-1" | core/coerce.c:199 | reproduced (`review-fix/out-coerce-us.txt`) | a wrong string from `nqp::coerce_us`, JIT `coerce_us`, OB32's `dispatch_s` translation; Rakudo `uintarray.unique`/`.repeated` (hash keys only, results unchanged) | from nqp; upstream the same | shared C, no Zig twin; one word |
+| OB183 | `elems` on a type object returns 0 once specialised: VMArray's spesh hook rewrites it into `sp_get_i64` without a concreteness check (the interpreter refuses) | 6model/reprs/VMArray.c spesh; Zig twin `vmarray/spesh.zig` 52-63 | reproduced (`review-fix/out-elems-typeobj-hot.txt`: 949 refusals then 199,051 zeros), before and after Task 5 | a silent 0 instead of an exception | from nqp | C and Zig |
+| OB184 | a uint dispatch result into a str register: the interpreter throws "from int NYI" (no STR arm in `MVM_args_set_dispatch_result_uint`), specialised code converts with `coerce_us` (OB182) | core/args.c; spesh dispatch translation | read (not reachable from nqp) | interpreter and specialiser disagree | - | shared C; the int arm splits the same way (OB118) |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -350,7 +353,10 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB170 | open; not in a task | found by Task 6, 2026-12-09; `kb-small.md` |
 | OB171 | open; not in a task | the same |
 | OB180 | open; not in a task | found by Task 5, 2026-12-09; `kb-spesh.md` |
-| OB181 | open; not in a task | the same |
+| OB181 | open; fix in the follow-up wave (within ruling Q1 (b)) | found by Task 5, cause by its review, 2026-12-09 |
+| OB182 | open; question to the owner | found by the review of Task 5's fix, 2026-12-09 |
+| OB183 | open; question to the owner | the same |
+| OB184 | open; not in a task | the same |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
