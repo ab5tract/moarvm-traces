@@ -1,0 +1,7 @@
+# backtrace-late.raku, rakudo-m of the Rakudo checkout, LD_LIBRARY_PATH at the prefix, spesh on
+== kbf-c4
+die:252 die:252 :5 :5 <unit>:6
+die:252 die:252 :7 :7 <unit>:8
+== kbs-c4
+die:252 die:252 :5 :5 <unit>:6
+die:252 die:252 :7 :7 <unit>:8

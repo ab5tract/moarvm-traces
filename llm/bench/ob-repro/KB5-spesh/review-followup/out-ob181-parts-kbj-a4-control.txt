@@ -1,0 +1,16 @@
+== kbj-a4 fail-receive exit=1
+done fail-receive
+SUMMARY: AddressSanitizer: 1080 byte(s) leaked in 27 allocation(s).
+direct leak records: 1
+      1     #5   (<unknown module>)
+      1     #4  in MVM_exception_throwobj <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:822:5
+      1     #3  in run_handler <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:408:36
+      1     #2  in MVM_frame_extra <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1752:20
+== kbj-a4 fail-receive exit=1
+done fail-receive
+SUMMARY: AddressSanitizer: 2160 byte(s) leaked in 54 allocation(s).
+direct leak records: 1
+      1     #5   (<unknown module>)
+      1     #4  in MVM_exception_throwobj <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:822:5
+      1     #3  in run_handler <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:408:36
+      1     #2  in MVM_frame_extra <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1752:20

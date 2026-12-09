@@ -1,0 +1,7 @@
+# awk -f failure-blocks.awk on objdump -d --no-show-raw-insn of each stripped libmoar.so
+== kbm-c4
+MVM_panic_allocation_failed@plt> sites=1068 branches_into=901 blocks_with_2plus=142 max=39 merged_away=477
+== kbf-c4
+MVM_malloc_after_null@plt> sites=634 branches_into=92 blocks_with_2plus=0 max=1 merged_away=0
+MVM_calloc_after_null@plt> sites=294 branches_into=0 blocks_with_2plus=0 max=0 merged_away=0
+MVM_panic_allocation_failed@plt> sites=401 branches_into=942 blocks_with_2plus=123 max=90 merged_away=561

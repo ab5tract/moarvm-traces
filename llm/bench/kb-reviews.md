@@ -1772,3 +1772,163 @@ time at once, and that is the cause of OB181 (found, below). Five Minor, record 
 - m2 was not tried from Raku. m3's num and str translations were read, not run.
 - I1's mechanism rests on the one-thread/four-thread split and on reading (`calloc` race in
   `MVM_frame_extra`). It was not traced with an instrumented build.
+
+## The follow-up wave, reviewed 2026-12-09
+
+Reviewer: Opus. Reviewed: MoarVM `fb1712ed7..3b7c7aca3`, four commits (`bf75537bf` P3's num switches,
+`670251bf2` the leak test, `c294d9bb7` OB25's cold path, `3b7c7aca3` OB56/OB181), read with `git show` (sources
+at `3b7c7aca3`: `exceptions.c`, `alloc.h`, `nativecall.c`, `wb.h`, `wb.c`, `collect.c`), against the findings
+they answer ("Task 4, the fix wave" m1 and m2, "Task 6, the fix" m1, "Task 5, the fix" I1), the rulings (P3,
+W2', Q1 (b)) and the records (`kb-small.md` "Follow-up after the reviews", `kb-spesh.md` "After the review",
+`kb-small-raw/followup/`, `kb-spesh-raw/followup/`). No build, no edit under `src/`. Probes and outputs:
+`ob-repro/KB5-spesh/review-followup/`.
+
+**Verdict: accept.** Each commit does what its finding asked, within its ruling. No Critical, no Important;
+one Minor (a sentence of the record and the commit message), five notes. OB181 is gone on `kbf-a4` (17 of 17
+runs of the parts clean, against a control of 2 of 2 leaking on `kbj-a4`), and the backtraces of the
+single-thread cases are the same as before Task 5.
+
+### Findings
+
+**Critical:** none. **Important:** none.
+
+**Minor**
+
+- **m1. A throw that loses the swap does more than put the exception in the remembered set.** `throwobj`
+  calls `MVM_gc_write_barrier` before `MVM_trycas`. When the exception is old and the frame young, that is
+  `MVM_gc_write_barrier_hit_by` (wb.c 14-18), which also sets `MVM_CF_REF_FROM_GEN2` on the *referenced*
+  object, the loser's own current frame. At the next nursery collection that frame is promoted to gen2
+  directly (collect.c 253-257; `collect.zig` 477 the same), though nothing old refers to it. The commit
+  message and `kb-spesh.md` ("at most the exception sits in the remembered set once more") leave that out.
+  It is harmless: it happens only in the race, and the frame is freed by the next full collection. **[read]**
+  Either fix the sentence, or call the barrier only when the swap wins, after it. Nothing on this thread can
+  reach a safepoint between the swap and the barrier, so no collection can see the store first. The order
+  of `MVM_ASSIGN_REF` is not needed here.
+
+**Notes**
+
+- **n1. The `MVM_GC_DEBUG` checks of `MVM_ASSIGN_REF` are not on the new path** (wb.h 23-31: the panic for
+  an `owner == 0` referent, `MVM_ASSERT_NOT_FROMSPACE`). The frame was forced to the heap at the top of
+  `throwobj` and `tc->cur_frame` is read again at 828, so neither check would fire. Only a debugging aid is
+  lost. **[read]** Optional: `MVM_ASSERT_NOT_FROMSPACE(tc, cur_frame)` before the barrier.
+- **n2. The winner writes `throw_address` after the swap.** A loser whose handler reads the backtrace at once
+  can see the origin set and `throw_address` still NULL. The backtrace's top line is then wrong
+  (`MVM_exception_backtrace_line` resolves an offset from NULL). No fault: the annotation lookup is bounded.
+  Before, both threads wrote both fields with no atomic, origin first, so the window was there already and
+  is not wider. **[read]** Record only.
+- **n3. The MSVC fallback of `MVM_ALLOC_COLD` is empty.** Under `/LTCG` MSVC may inline the helpers again.
+  The meaning does not change, only the code size. `__declspec(noinline)` would have to go before the
+  declarator, so a second macro would be needed. **[read]** Record only.
+- **n4. Under spesh, a hot `die` loses its inlined subs from the backtrace, on every prefix.**
+  `backtrace.raku`'s loop gives the full `inner-die middle-die outer-die` chain 20,000 of 20,000 times with
+  spesh off. With spesh on it gives it 198 to 202 times. After that the chain is `die:252 die:252 :5 :5
+  <unit>:6` (`out-backtrace-late.txt`). The counts are the same on `kbs-c4` (before Task 5), `kbj-c4`,
+  `kbf-c4` and `kbf-zz` (`out-backtrace.txt`), so this wave did not cause it, nor did Task 5. **[ran]** It may
+  be upstream's long-standing handling of inlined frames in backtraces; I did not look into it. A candidate
+  for the register, if the owner wants it.
+- **n5. The test's `slots_without_stable` block (64 KB from `page_allocator`) is never freed.** The leak
+  measure is taken inside the child, so it does not see this block. Trivial.
+
+### Per point of the brief
+
+- **OB56 / OB181 (`3b7c7aca3`).**
+  - *The swap.* `MVM_trycas` is `AO_compare_and_swap_full` (moar.h 162/164), which is a full barrier. The
+    test before it (`!ex->body.origin`) is a plain read, but it only filters: a stale NULL leads to a failed
+    swap, and a non-NULL value is never stale, because the origin is never cleared on this path. Only the
+    winner sets `throw_address` and gets `walk_from = cur_frame`. The barrier: see m1 and n1.
+  - *Every caller of `run_handler`* (there are four, `git grep`):
+    - `throwcat` and `throwpayload` pass NULL. They never set an origin, before or now; the lexotic return
+      is `throwcat`'s `MVM_EX_CAT_RETURN`, and its exception, if any, is made inside `run_handler` with no
+      origin.
+    - `throwobj` passes its own frame, and only when it wins the swap. A rethrow (the `rethrow` op, a Raku
+      `.rethrow`, a channel's or a promise's stored exception) finds the origin set and passes NULL.
+    - `throw_adhoc_free_va` passes `ex->body.origin` of the exception it has just made: `tc->cur_frame`, or
+      NULL when there is no frame. No other thread can have that object yet.
+
+    `MVM_exception_resume` reads the origin as its target and walks nothing (`in_caller_chain` refuses
+    another thread's frame). `invoke_lexical_handler_hll_error` and the panics return before any origin is
+    set, as before. `MVMContext.c` 277's walk is not an exception path and is unchanged.
+  - *Can thread B walk an origin thread A set?* No. A walk starts only at `walk_from`, which is always the
+    walking thread's own `tc->cur_frame`: in `throwobj` the frame it swapped in, in the ad hoc path the
+    frame of an exception no other thread has seen. The `caller` chain of a thread's current frame is that
+    thread's own. A continuation taken on A and invoked on B is spliced into B's chain and run by B, so it
+    is B's from then on. Nothing allocates between the choice of `walk_from` and the walk, so the frame
+    cannot move. In the ad hoc path, `search_for_handler_from` sits between the two, as it did before Task 5,
+    when `run_handler` read `ex->body.origin` at the same point.
+  - *Runs* **[ran]**, with `kba-zz`'s `rakudo-m`:
+    - `review-fix/run-ob181-parts.sh` on `kbf-a4` (`out-ob181-parts-kbf-a4.txt`): `fail-receive` 10 of 10,
+      `fail-receive-1` 3 of 3, `close-await` 2 of 2, and `close-receive`, `fail-poll`, `close-poll` once
+      each. All exit 0, with 0 leak records.
+    - The control on `kbj-a4` (`out-ob181-parts-kbj-a4-control.txt`): `fail-receive` exit 1 in 2 of 2 runs,
+      27 and 54 blocks, at the record's stack (`MVM_frame_extra` <- `run_handler` 408 <-
+      `MVM_exception_throwobj` 822).
+    - `kb-spesh-raw/ob56/run-ob56.sh` (`ob56/runs.tsv`): 3 runs on `kbf-a4` and 2 on `kbf-d4` (the Rakudo
+      checkout's `rakudo-m`). All exit 0, `ok 10`, and no sanitizer, oops or panic line in any output. The
+      runs wrote nothing into the Rakudo checkout's `lib/.precomp` (no file there newer than the runs).
+
+    So the OB181 test fails before the fix and passes after it.
+  - *Backtraces* **[ran]** (`run-backtrace.sh`, `backtrace.raku`, `backtrace.nqp`; `out-backtrace.txt`):
+    - The cases: a `die` three subs deep, a VM ad hoc throw (`atpos` on a hash) two subs deep, and a
+      `.rethrow` from a `CATCH` two frames up. Each backtrace is read after the throwing frames have
+      returned. The nqp program adds `nqp::rethrow` of a caught exception.
+    - The prefixes: `kbf-c4`, `kbf-zz`, `kbj-c4` (Task 5, before this commit) and `kbs-c4` (before Task 5,
+      when every throw walked), each with spesh on and off.
+    - The result: the frames and the lines are identical on all four prefixes. The rethrow keeps the first
+      throw's chain plus the `CATCH`'s frames, and the nqp rethrow keeps `inner middle`. The one difference
+      is spesh on against spesh off, and it is the same on all four (n4).
+  - *Zig.* The Zig port has no twin of `run_handler`, `throwobj`, `throw_adhoc`, the walk or `MVM_frame_extra`
+    (`git grep` in `src/zig`: no `origin`, no `caller_info_needed`; `roots.zig` 571 only marks
+    `frame.extra`). The write barrier and the promotion are Zig under `-Dzig-gc` and behave as the C does
+    (m1 applies to both alike). So no detected bug is left in a Zig twin.
+- **OB25's cold path (`c294d9bb7`).**
+  - *W2'.* The helpers do exactly what the inline code did. `MVM_malloc_after_null(0)` returns
+    `MVM_malloc(1)`, and a NULL from that comes back with 1 and panics with 1. `MVM_calloc_after_null` tests
+    `num == 0 || size == 0`, never the product, and retries `MVM_calloc(1, 1)`. Any other request panics
+    with `size` or `num * size`, as before (OB171 is unchanged). `MVM_realloc` and `MVM_recalloc` are
+    untouched. Both helpers end in a `MVM_NO_RETURN` call, so falling off the end raises no warning.
+  - *Names.* `MVM_malloc_after_null` and `MVM_calloc_after_null` are `MVM_PUBLIC` and follow
+    `MVM_panic_allocation_failed` beside them, so they fit MoarVM's naming. Zig reaches them through the
+    translate-c'd wrappers, and the record's unit runs cover both sides.
+  - *Success path* **[ran]** (objdump of `kbf-c4`, three sites sampled). The helper call follows the
+    `test`/`jne` after `_mi_malloc_generic`, which is mimalloc's slow path. The inlined fast path never
+    returns NULL, so the success path is as before.
+  - *Why 401 + 928 exceeds the 1068 of before Task 6* **[ran]** (`failure-blocks.awk`,
+    `out-failure-blocks.txt`). The answer is tail merging.
+    - In `kbm-c4`, 142 of the panic blocks are each entered by two or more branches (up to 39), and 477
+      branches go into a block another site shares.
+    - `MVM_panic_allocation_failed` does not return, so the compiler can share one `mov`/`call` block
+      among every site of one function that panics with the same register.
+    - The helpers return a value to their own site, so their blocks cannot be shared: in `kbf-c4` none of
+      the 928 helper calls is shared.
+    - The 401 panic calls that are left (realloc's, recalloc's and the direct callers) are still merged: 123
+      shared blocks, 561 branches.
+
+    So the count of call instructions overstates the cost against `kbm-c4`. Every extra block sits in a
+    cold region, and the library is 20 KB smaller than Task 6's.
+- **P3's num switches (`bf75537bf`).**
+  - Both num switches (the P6opaque arm at 1110-1119 and the P6num arm at 1178-1187) now have
+    `case 64: ...; break;` and a `default` with the existing "Internal error: unhandled target type".
+    That is the same text and place as the integer switches, and every `switch` of the cast now has such
+    a `default` (a grep finds no `case 64:` next to a `default:` left).
+  - The throw comes before any allocation, inside the `MVMROOT2` as the other throws are.
+  - NativeCall is C in every selection; there is no Zig twin.
+  - The test fails before the fix in both arms (`kb-small-raw/followup/unit-dev/item1-before-default.log`:
+    "arm P6opaque", "arm P6num") and passes after it. It is deterministic: a forked child and hand-made
+    STables.
+- **The leak test (`670251bf2`).**
+  - The initialize-slot case now has 8,000 classes and 8,000 initialize slots, so a missed free shows as
+    16 bytes × 8,000 = 128 KiB for the name map and 4 bytes × 8,000 = 32 KiB for the slots. Those are
+    exactly the logs' 131,168 and 32,864 bytes (`item2-no-map-free.log`, `item2-no-slots-free.log`).
+  - The old test passes with both frees taken out (`item2-old-test-no-both-frees.log`). So the test fails
+    without the fix, and the old one did not.
+  - The other four cases are unchanged. See n5.
+
+### Not checked by the reviewer
+
+- No build, so no unit test was rerun (the record's logs were read). No suite, no roast, no valgrind.
+- No instrumented two-thread race of the swap beyond the Raku programs. The ASan runs cannot show that the
+  loser's `REF_FROM_GEN2` promotion (m1) happens; that is by reading.
+- Cross-thread reads of another thread's frames by a backtrace of a shared exception (reads only, as before
+  Task 5) were not probed.
+- `kbf-nm` was not run (the record's shim rows were read). No MSVC build (n3).
+- The cause of n4 was not looked into.

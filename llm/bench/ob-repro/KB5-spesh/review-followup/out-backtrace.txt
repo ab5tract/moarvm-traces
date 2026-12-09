@@ -1,0 +1,96 @@
+== kbf-c4 spesh raku
+die:     inner-die:5 middle-die:6 outer-die:7
+adhoc:   inner-adhoc:8 middle-adhoc:9 | This representation (VMHash) does not support positional access (for type BOOTHash)
+rethrow: inner-die:5 middle-die:6 outer-die:7 catch-rethrow:10 wrap-rethrow:11
+again:   thrower-again:12 (same object: True)
+loop:    199 of 20000
+exit=0
+== kbf-c4 spesh nqp
+die:   inner middle
+adhoc: adhoc-inner adhoc-middle
+again: inner middle
+exit=0
+== kbf-c4 nospesh raku
+die:     inner-die:5 middle-die:6 outer-die:7
+adhoc:   inner-adhoc:8 middle-adhoc:9 | This representation (VMHash) does not support positional access (for type BOOTHash)
+rethrow: inner-die:5 middle-die:6 outer-die:7 catch-rethrow:10 wrap-rethrow:11
+again:   thrower-again:12 (same object: True)
+loop:    20000 of 20000
+exit=0
+== kbf-c4 nospesh nqp
+die:   inner middle
+adhoc: adhoc-inner adhoc-middle
+again: inner middle
+exit=0
+== kbj-c4 spesh raku
+die:     inner-die:5 middle-die:6 outer-die:7
+adhoc:   inner-adhoc:8 middle-adhoc:9 | This representation (VMHash) does not support positional access (for type BOOTHash)
+rethrow: inner-die:5 middle-die:6 outer-die:7 catch-rethrow:10 wrap-rethrow:11
+again:   thrower-again:12 (same object: True)
+loop:    198 of 20000
+exit=0
+== kbj-c4 spesh nqp
+die:   inner middle
+adhoc: adhoc-inner adhoc-middle
+again: inner middle
+exit=0
+== kbj-c4 nospesh raku
+die:     inner-die:5 middle-die:6 outer-die:7
+adhoc:   inner-adhoc:8 middle-adhoc:9 | This representation (VMHash) does not support positional access (for type BOOTHash)
+rethrow: inner-die:5 middle-die:6 outer-die:7 catch-rethrow:10 wrap-rethrow:11
+again:   thrower-again:12 (same object: True)
+loop:    20000 of 20000
+exit=0
+== kbj-c4 nospesh nqp
+die:   inner middle
+adhoc: adhoc-inner adhoc-middle
+again: inner middle
+exit=0
+== kbs-c4 spesh raku
+die:     inner-die:5 middle-die:6 outer-die:7
+adhoc:   inner-adhoc:8 middle-adhoc:9 | This representation (VMHash) does not support positional access (for type BOOTHash)
+rethrow: inner-die:5 middle-die:6 outer-die:7 catch-rethrow:10 wrap-rethrow:11
+again:   thrower-again:12 (same object: True)
+loop:    202 of 20000
+exit=0
+== kbs-c4 spesh nqp
+die:   inner middle
+adhoc: adhoc-inner adhoc-middle
+again: inner middle
+exit=0
+== kbs-c4 nospesh raku
+die:     inner-die:5 middle-die:6 outer-die:7
+adhoc:   inner-adhoc:8 middle-adhoc:9 | This representation (VMHash) does not support positional access (for type BOOTHash)
+rethrow: inner-die:5 middle-die:6 outer-die:7 catch-rethrow:10 wrap-rethrow:11
+again:   thrower-again:12 (same object: True)
+loop:    20000 of 20000
+exit=0
+== kbs-c4 nospesh nqp
+die:   inner middle
+adhoc: adhoc-inner adhoc-middle
+again: inner middle
+exit=0
+== kbf-zz spesh raku
+die:     inner-die:5 middle-die:6 outer-die:7
+adhoc:   inner-adhoc:8 middle-adhoc:9 | This representation (VMHash) does not support positional access (for type BOOTHash)
+rethrow: inner-die:5 middle-die:6 outer-die:7 catch-rethrow:10 wrap-rethrow:11
+again:   thrower-again:12 (same object: True)
+loop:    199 of 20000
+exit=0
+== kbf-zz spesh nqp
+die:   inner middle
+adhoc: adhoc-inner adhoc-middle
+again: inner middle
+exit=0
+== kbf-zz nospesh raku
+die:     inner-die:5 middle-die:6 outer-die:7
+adhoc:   inner-adhoc:8 middle-adhoc:9 | This representation (VMHash) does not support positional access (for type BOOTHash)
+rethrow: inner-die:5 middle-die:6 outer-die:7 catch-rethrow:10 wrap-rethrow:11
+again:   thrower-again:12 (same object: True)
+loop:    20000 of 20000
+exit=0
+== kbf-zz nospesh nqp
+die:   inner middle
+adhoc: adhoc-inner adhoc-middle
+again: inner middle
+exit=0
