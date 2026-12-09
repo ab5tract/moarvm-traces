@@ -169,6 +169,8 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB152 | a write through the view of an inlined member of a CUnion, or rule 7's take-over inside a union, leaves the other members' cached children stale (they still own what they wrap) | 6model/reprs/CUnion.c | read (review of Task 4's fix, m4) | a stale answer, not unsafe | from Raku | shared C |
 | OB153 | `free_unbuilt_body` can free a read body's names while another thread is in `restore_library` → `setup` on the same body | core/nativecall.c | read (review of Task 4's fix, m5) | use after free | nqp code that builds and calls a native sub without a lock (Rakudo's `$setup-lock` prevents it) | shared C |
 | OB160 | a bind over a string element of a managed CArray does not free the old string | 6model/reprs/CArray.c (bind_pos, string arm) | reproduced for a clone (`fix-dimensions.raku` with leaks on: 6 bytes from CArray.c 153); any managed array by reading | a leak per overwritten element | from Raku | shared C; near OB109 |
+| OB170 | a refusal inside `repossess` after the first row leaves the earlier rows repossessed | 6model/serialization.c:repossess | read (review of Task 6's proposal, I2 note) | a half-repossessed context after a refused load | a damaged or inconsistent unit | shared C |
+| OB171 | `MVM_calloc`'s panic for a count times size that wraps says "could not allocate 0 bytes" | core/alloc.h | read | a misleading panic text | - | shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -236,8 +238,8 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB21 | fixed in the port | ob-fixes, 2026-11-24 |
 | OB22 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `cb918374b`: `nqp::slice` of an object with a positional delegate is refused, the owner 2026-12-08) | - |
 | OB23 | open (the read_buf/write_buf pair is fixed under OB3) | - |
-| OB24 | open | - |
-| OB25 | open | - |
+| OB24 | struck: not a defect as registered (the object read is old and rooted on every path; comment and Debug assertion `56a479c10`); its one hole is OB121 (`kb-small.md`) | - |
+| OB25 | fixed on `zig-known-bugs` (`3d570cf61`, S1 W2': the wrappers retry with one byte when the allocator returns NULL for a zero size; `kb-small.md`), review and evidence pending | - |
 | OB26 | fixed in the port (branch `zig-safe-build`) | stage B, 2026-12-04 |
 | OB27 | open (Debug only; not investigated) | - |
 | OB28 | **fixed in the port** (shared C: P6opaque.c) | ported-bugs interlude, area E, 2026-12-07: `bacb2bd5e` (one function, no change), `3431d45ce` (the fix); the same division in the native-call REPRs is OB41 |
@@ -247,14 +249,14 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB32 | open | - |
 | OB33 | open | - |
 | OB34 | open | - |
-| OB35 | open | - |
+| OB35 | fixed on `zig-known-bugs` (`7f2ba3cc4`, `_Alignof` on GCC and Clang, `_Static_assert`s in `moar.c`; `kb-small.md`), review and evidence pending | - |
 | OB36 | **fixed in the port** | ported-bugs interlude, area C in area A's commits, 2026-12-07: `06da51ea0` (C), `0f59bb09c` (Zig) |
 | OB37 | **kept as a known limit by the owner's ruling of 2026-12-06** (spec of the interlude, amendment 5): the refusals of areas D and G are not airtight between threads; recorded with its windows, not closed | - |
 | OB38 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P1 `44e05a5fb`: the row of a repossessed STable is read into a second STable and exchanged when it is whole; `kb-repossession.md`. Found by the interlude, 2026-12-07 |
 | OB39 | VMArray's row **fixed in the port**; CStruct, CPPStruct, CUnion, CArray and MultiDimArray open (shared C) | ported-bugs interlude, Task 4, 2026-12-07: `de0fa8faa` (C), `784eddebf` (Zig) |
 | OB40 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P2 `1bb6296c7`: a row with another width or signedness is refused; `kb-repossession.md`. Found by the interlude, 2026-12-07 |
 | OB41 | open (shared C: CStruct, CPPStruct, CUnion, `nativecallsizeof`; with D12 of `p6-differences.md`) | found by the interlude, 2026-12-07 |
-| OB42 | open (shared C) | found by the interlude, 2026-12-07 |
+| OB42 | fixed on `zig-known-bugs` (`bf4c75589`, with OB120; `kb-small.md`), review and evidence pending | found by the interlude, 2026-12-07 |
 | OB43 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `4e2dafe1c`) | found by the interlude, 2026-12-07 |
 | OB44 | **fixed in the port** (state after the interlude; in P6int and P6num, where the stub's answer is given, not in P6opaque) | "the other known bugs", Task 1, 2026-12-07: `5284efcb0` (C), `8e0013c8c` (Zig); `kb-ob44.md`. Open at the interlude's end (a segfault from nqp and from Rakudo: `pb-evidence.md`) |
 | OB45 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P2 `1bb6296c7`: a row with another slot type or element size is refused; `kb-repossession.md`. Found by the interlude, 2026-12-07 |
@@ -322,9 +324,9 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB107 | open; proposed for Task 4 (P4) | the same; read only |
 | OB108 | open; the owner's question Q7h (proposed in) | the same |
 | OB109 | open; the owner's question Q7i (proposed out) | the same; read only |
-| OB120 | open; proposed for Task 6 with OB42 (P2 of `kb-small-proposal.md`) | found by Task 6 Step 0, 2026-12-09; `ob-repro/KB6-small/` |
-| OB121 | open; the owner's question 2 of `kb-small-proposal.md` | the same; read only |
-| OB122 | open; with OB121 (question 2) | the same; read only |
+| OB120 | fixed on `zig-known-bugs` (`bf4c75589`, S4), review and evidence pending | found by Task 6 Step 0, 2026-12-09; `ob-repro/KB6-small/` |
+| OB121 | fixed on `zig-known-bugs` (`56a479c10`, S2 B: a load whose repossession table names a young object or STable is refused before any repossession), review and evidence pending | the same; read only |
+| OB122 | fixed on `zig-known-bugs` (`bcf8e4a22` for NFA.c; NativeCall.c already by Task 4's `09c79e33e`), review and evidence pending | the same; read only |
 | OB110 | open; proposed for Task 5 (`kb-spesh-proposal.md`) | found by Task 5 Step 0, 2026-12-09; `ob-repro/KB5-spesh/` |
 | OB111 | open; the owner's question Q6 of `kb-spesh-proposal.md` | the same |
 | OB112 | open (candidate) | the same |
@@ -343,6 +345,8 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB152 | open; not in a task | found by the review of Task 4's fix, 2026-12-09; read only |
 | OB153 | open; not in a task | the same |
 | OB160 | open; not in a task | found by Task 4's fix wave, 2026-12-09; `kb-nativecall.md` 9 |
+| OB170 | open; not in a task | found by Task 6, 2026-12-09; `kb-small.md` |
+| OB171 | open; not in a task | the same |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 

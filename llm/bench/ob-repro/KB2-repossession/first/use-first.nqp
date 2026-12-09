@@ -55,6 +55,11 @@ my @lines := nqp::split("\n", slurp('KBFirstB.serialized'));
 my $serialized_b := nqp::shift(@lines);
 my $heap_b := nqp::list_s(nqp::null_s());
 for @lines { nqp::push_s($heap_b, $_); }
+# Two collections first, so the types made above are in the old generation: since OB121's
+# refusal (Task 6, ruling S2 B) a load that repossesses a young STable is refused, and this
+# program is about P9's layout check, not about young targets (amended 2026-12-09).
+nqp::force_gc();
+nqp::force_gc();
 my $context_b := nqp::createsc('kb2-first-layout-b');
 try {
     nqp::deserialize($serialized_b, $context_b, $heap_b, nqp::list(), nqp::null());
