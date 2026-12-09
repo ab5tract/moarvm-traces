@@ -1360,3 +1360,116 @@ object) leaves `MVM_gc_allocate_gen2_default` set and the REPR data allocated, l
 - Whether `MVM_string_utf8_c8_encode_C_string` can trigger a collection between `get_nc_body` and the build's
   stores. That would be a pre-existing stale-pointer pattern, not this task's.
 - The CPPStruct and CUnion composes were read by diff against CStruct's, not line by line.
+
+## Task 4, the fix wave, reviewed 2026-12-09
+
+Reviewer: Opus. Reviewed: MoarVM `c1e98b539..eff2c4952` (six commits: `7baac6c47` OB151's tail, `fd7cd09f2`
+the first pass, `af27d16a8` the cast's default, `0915c55d7` the unsized array, `3ed479aca` the tests,
+`eff2c4952` E5), sources read at `eff2c4952` with `git show` (`nativecall.c`, `serialization.c`,
+`nativecall_rows_test.zig`, `serialization_demand_test.zig`), against the review "Task 4, the fix,
+reviewed 2026-12-09" (I1, m1-m6), the proposal (P3, P4, 5.1, section 4), E5 (`kb-ewave.md` 14) and the
+record (`kb-nativecall.md` 9, `kb-nativecall-raw/fix-wave/`). No build, no edit under `src/`. Runs [ran] on
+`kbm-c4`, `kbm-zz`, `kbm-a4` (through `kba-zz`'s runners), with `kbn-zz`, `kbn-a4` and `kbe-zz` beside them;
+probes and outputs in `ob-repro/KB4-nativecall/review-wave/` (README there).
+
+Verdict: **accept.** No Critical, no Important, two Minor, three notes. Every finding of the review is
+answered: I1 correctly and with a test that fails before; m1, m2, m3 as the review proposed; m4 and m5
+are in the register (OB152, OB153); m6 in `q1g.sh`. E5 is as ruled. The one changed row
+(`variadic-throw`) is noise, shown below.
+
+### Findings
+
+| # | Where | What | How I know | What I would do |
+|---|---|---|---|---|
+| m1 (Minor) | nativecall.c 1100-1108 (P6opaque, num arm), 1176-1182 (P6num arm) | P3 says "the `default` arm of each `switch` stops being 'anything else is 8 bytes'". The wave changed the two integer switches of the P6opaque arm only; the two num switches still have `case 64: default:`. Unreachable today: P6num composes 32 and 64 only, and a P6opaque box's num spec is its boxed attribute's. The record says so (9.1, 9.5) | [read] | The owner's call: split the two `default`s off with the same text, or note in P3 that the num switches are left |
+| m2 (Minor) | `nativecall_rows_test.zig` 430-472 | The m1 test measures what a throw leaves in units of 16 KiB. With 8,000 attributes that sees every per-attribute block, but not `name_to_index_mapping` (16 bytes per class) or `initialize_slots` (4 bytes per slot), so a missed free of either in `free_read_struct_repr_data` would pass. By reading both are freed. LeakSanitizer covers the dimension refusal after the second pass (my probe below, clean on `kbm-a4`); no LeakSanitizer run reaches the initialize-slot refusal (a one-number change of `KBStructA.moarvm` cannot) | [read]; [ran] `tail-byte-a4-leak.txt` | Optional: give that case 8,000 initialize slots, or one class per attribute, so that the two blocks show |
+| n1 (note) | nativecall.c 615-621 (comment) | "the 9-byte form, which holds values above 2^59": the writer uses it for `abs_val > 0x07FFFFFFFFFFFFFF`, so 2^59 itself and values below -2^59 too. The code is right; the words are loose | [read] serialization.c 331-387 | A word, if the comment is touched again |
+| n2 (note) | the OB151 unit test | It covers a first byte of 0x00 only. The other first bytes of the 9-byte form (0x01-0x0F) are covered by my probe, not by a test | [ran] `tail-byte.txt` | None needed |
+| n3 (note) | `review-wave/tail-byte.txt`, tail `20` | A tail of 0 (here `20 00 00`, a 3-byte 0) is accepted as a dimension 0, and nqp's `elems` of the view then dies "Don't know how many elements a C array returned from a library". The same on `kbn-zz`: not this wave's | [ran] | None for this wave |
+
+### Per point of the brief
+
+- **I1, the tail rule.** `tail_integer_length` follows `MVM_serialization_read_int` exactly: top bit set is
+  1 byte; otherwise `need = first >> 4` bytes follow, and `need == 0` is the 9-byte form. So "starts the
+  9-byte form" is any first byte 0x00-0x0F, not only 0x00, and the code tests `buffer[offset] >> 4 == 0`,
+  which is that set. The writer (`MVM_serialization_write_int`) emits a 1-8 byte form whose first byte is
+  `(rest << 4) | nybble` with `rest` 1-7, or `0x80 | ...`, so a sound integer never starts with 0x00-0x0F
+  unless it needs 9 bytes (`abs_val > 2^59 - 1`); a sound dimension is at most 2^31-1 (5 bytes). The REPR
+  data is the last thing in a row (`serialize_stable`), and `stables_row_end` is the next row's data start
+  or the end of the STables data, clamped to `cur_read_end`, so a sound tail always ends at or before it.
+  A sound dimension is therefore never read as "no tail". The one sound tail that is dropped is m3's (a
+  reader whose CArray type has no element size), as intended. Integers are counted in the first pass and
+  the second reads exactly one per inlined array with an element size, the same set (the first pass
+  counts `inlined && kind == CARRAY`; the second tests the same bits of the location). A partial tail (the
+  first k integers fit, the next does not) is no tail at all.
+  - What a damaged tail does now [ran] `tail-byte.sh` (kbm-zz's file, pad 1, room 3, tail byte 0x84 = 3,
+    replaced): `82` and `1001` (1, in the 1- and 2-byte forms) give elems 1 on all readers; `85` (4) is
+    refused "attribute 0 has an inlined array dimension out of range (4)" on all; `00`, `05`, `0f` (the
+    9-byte form with 7 bytes left) are refused "Read past end of serialization data buffer" by `kbn-zz`
+    and load with elems 3 (the room) on `kbm-c4` and `kbm-zz`. So a damaged 9-byte tail is now a quiet
+    fallback to the room, never past it: the trade the record names in 9.5, and the one the review
+    proposed.
+  - The review's pair [ran] `ob151-sc-rows.txt`: `kbe-zz`'s files at pads 0, 2, 3, 4, 6, 7 are refused by
+    `kbn-zz` and load with elems 3 on `kbm-c4` and `kbm-zz`; `kbm-zz`'s files load everywhere with elems 3.
+    As in the record.
+  - The unit tests (padding 0-7 with and without the tail; a 2-byte 200 cut by the row's end) fail
+    before (`unit-dev/unit-before.log`: "Read past end" at padding 1; dimension 200) and are deterministic:
+    hand-written rows, no file, no collector timing.
+- **m1, the reader's order.** [read] The first pass now allocates nothing: only counts
+  (`row_num_inlined_arrays`, `row_has_unsized_array`) and the tail measure; every throw in it is a bare
+  `MVM_exception_throw_adhoc`. The second pass re-reads the same bytes (nothing in it can throw: the reads
+  and refs were made by the first pass, `inlined_array_elem_size` does not throw). The two checks that need
+  the tables (an initialize slot without an STable, a dimension outside its room) run after the last read
+  and call `free_read_struct_repr_data` first, which frees all seven blocks the second pass allocated
+  (`attribute_locations`, `struct_offsets`, `flattened_stables`, `member_types`, `name_to_index_mapping`,
+  `initialize_slots`, the dimensions) and the REPR data. The `MVM_ASSIGN_REF`s of the second pass only
+  run barriers on `st`; `st->REPR_data` stays NULL, so the freed block was never seen by the collector.
+  The slot index is bounded in the first pass before `flattened_stables[slot]` is read. P1's marks are a
+  loop after both checks, then the dimensions are installed (only when non-NULL, so CUnion's shorter REPR
+  data is never written past), then `st->REPR_data`: nothing is marked or installed when a check throws.
+  The refusal order is unchanged except the one the record names (a slot's range before another slot's
+  STable). [ran] `rows-a4-leak/`: the 14 `rows` damages on `kbm-a4` with `detect_leaks=1`, both settings,
+  no LeakSanitizer or AddressSanitizer report; `second-member-ref-throw` included. `tail-byte-a4-leak.txt`:
+  the dimension refusal after the second pass (`85`) is leak-free on `kbm-a4`; `kbn-a4` leaks 16 bytes on
+  each read-past-end form (the old first-pass arrays, m1 again).
+- **m2, the cast.** The two integer switches of the P6opaque arm have `case 64: ... break;` and a
+  `default` with the existing text "Internal error: unhandled target type", in the same place as the P6int
+  arm's and the arm's own `else`. It throws before any allocation, inside `MVMROOT2` as the existing throws
+  of this function do. The test makes a P6int type whose STable answers a 24-bit spec, signed and unsigned,
+  and fails before (`unit-m2-before.log`: the 8 bytes were read and the box refused). The num switches: m1.
+- **m3, the unsized array.** The first pass sets `row_has_unsized_array` for any inlined array whose type
+  has no CArray REPR data (or is concrete, or NULL), and then no tail is read: every view takes its room.
+  The record's section 6 bullet is now true. The test (an uncomposed and a composed array, tail 4, 2: no
+  dimensions; both composed: 4 2) fails before (`unit-m3-before.log`: -1 4).
+- **The new tests (`3ed479aca`).** Each child is a fork with hand-written bytes, so they are deterministic.
+  P4's struct texts (27 rows plus CPPStruct, CUnion), CArray (7 + 2 sound), MultiDimArray, NativeRef,
+  NativeCall body (9) and OB103 (three REPRs, three slots, hints 1, 2, -1) are checked word for word against
+  the texts in the code; each also checks that the STable or site is left empty. OB103's fails with
+  `4383f9474` reverted (the record; `unit-ob103-before.log`); the text rows came with the texts and have no
+  before, as the record says. Only m2 above limits them.
+- **E5.** `throw_empty_slot_without_reader` prints `<unknown>` when the description is NULL or not
+  concrete, the same word as `resolve_dependencies` (serialization.c 2218). The waste list is then
+  `{ NULL, NULL }`, so nothing is freed and nothing leaks. The unit test's three rows expect it and failed
+  before (`unit-e5-before.log`: the handle). The KB2 `fresh` row changes only that word (the record).
+- **m4, m5, m6.** m4 and m5 are OB152 and OB153 in the register (traces `428ec29`). `q1g.sh` copies
+  NativeCall into its work directory and runs with `-I$work_dir/lib`; the run checks `lib/.precomp` before
+  and after ("unchanged").
+- **The changed row, `variadic-throw`.** Harmless. [ran] `variadic-repeat/`, the case three times on each
+  prefix: LeakSanitizer's split of the 8,352-byte blocks (`nativecall_dyncall.c` 912, OB90's call VM) moves
+  between direct and indirect, and even the total moves (41,800, 33,448 and 40 bytes), on `kbm-a4` and on
+  `kbn-a4` alike. The wave did not touch `nativecall_dyncall.c` or the call path. It is the order of the
+  collector and the stack at exit, not a code change.
+- **Cheap rows.** [ran] `rows-c4/`: the 14 `rows` damages on `kbm-c4`, both settings: the sound row exit 0
+  ("used: a=7"), each damage exit 1 with the record's text (the 11 new ones as in 9.2's table).
+
+### Not checked by the reviewer
+
+- No build: the unit tests were not run (the record's `fix-wave/unit/` and `unit-dev/` logs were read).
+- The Raku rows (`run-fix.sh`), the suites, the KB2 `fresh` row and `q1g.sh` were not rerun; only
+  `variadic-throw` of the Raku rows.
+- `kbm-zz` was not run under the nqp `rows` (only `kbm-c4`, `kbm-a4`); it read the OB151 and tail files.
+- No valgrind, no libffi.
+- Whether the second pass's `MVM_serialization_read_ref`s can allocate (and so collect) while the REPR data
+  holds references the collector does not see: the same as before the wave, not changed by it.
+- The other readers (CArray, MultiDimArray, NativeRef, NativeCall) were not reread; their texts were checked
+  only against the unit test.

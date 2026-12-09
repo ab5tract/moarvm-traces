@@ -1,0 +1,23 @@
+--- variadic-throw.raku ASAN_OPTIONS=detect_leaks=1
+Incompatible high level Raku object seen when processing argument 3
+variadic calls that threw: 5
+==PID===============================================================
+==PID==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 16704 byte(s) in 2 object(s) allocated from:
+    in MVM_nativecall_dispatch nativecall_dyncall.c:912
+Direct leak of 32 byte(s) in 4 object(s) allocated from:
+    in MVM_nativecall_dispatch nativecall_dyncall.c:922
+Direct leak of 8 byte(s) in 1 object(s) allocated from:
+    in MVM_nativecall_dispatch nativecall_dyncall.c:922
+Indirect leak of 16704 byte(s) in 2 object(s) allocated from:
+    in MVM_nativecall_dispatch nativecall_dyncall.c:912
+Indirect leak of 8352 byte(s) in 1 object(s) allocated from:
+    in MVM_nativecall_dispatch nativecall_dyncall.c:912
+SUMMARY: AddressSanitizer: 41800 byte(s) leaked in 10 allocation(s).
+exit: 1
+--- variadic-unsigned.raku
+unsigned box is a OwnUnsigned8, Int: False
+snprintf("%lu", <uint8 box of 255>): 255
+snprintf("%ld", <int8 box of 0xFF>): -1
+snprintf("%lu", <uint8 variable 255>): 255
+exit: 0

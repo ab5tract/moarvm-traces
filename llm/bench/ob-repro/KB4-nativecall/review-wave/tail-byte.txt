@@ -1,0 +1,32 @@
+tail 84:
+    read by kbn-zz: read; size 4 elems 3 
+    read by kbm-c4: read; size 4 elems 3 
+    read by kbm-zz: read; size 4 elems 3 
+tail 82:
+    read by kbn-zz: read; size 4 elems 1 
+    read by kbm-c4: read; size 4 elems 1 
+    read by kbm-zz: read; size 4 elems 1 
+tail 1001:
+    read by kbn-zz: read; size 4 elems 1 
+    read by kbm-c4: read; size 4 elems 1 
+    read by kbm-zz: read; size 4 elems 1 
+tail 85:
+    read by kbn-zz: refused: Serialization error: CStruct's attribute 0 has an inlined array dimension out of range (4). 
+    read by kbm-c4: refused: Serialization error: CStruct's attribute 0 has an inlined array dimension out of range (4). 
+    read by kbm-zz: refused: Serialization error: CStruct's attribute 0 has an inlined array dimension out of range (4). 
+tail 00:
+    read by kbn-zz: refused: Read past end of serialization data buffer 
+    read by kbm-c4: read; size 4 elems 3 
+    read by kbm-zz: read; size 4 elems 3 
+tail 05:
+    read by kbn-zz: refused: Read past end of serialization data buffer 
+    read by kbm-c4: read; size 4 elems 3 
+    read by kbm-zz: read; size 4 elems 3 
+tail 0f:
+    read by kbn-zz: refused: Read past end of serialization data buffer 
+    read by kbm-c4: read; size 4 elems 3 
+    read by kbm-zz: read; size 4 elems 3 
+tail 20:
+    read by kbn-zz: read; size 4 refused: Don't know how many elements a C array returned from a library 
+    read by kbm-c4: read; size 4 refused: Don't know how many elements a C array returned from a library 
+    read by kbm-zz: read; size 4 refused: Don't know how many elements a C array returned from a library 

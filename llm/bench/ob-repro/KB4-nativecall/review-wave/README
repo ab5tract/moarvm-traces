@@ -1,0 +1,23 @@
+The review of Task 4's fix wave (MoarVM c1e98b539..eff2c4952), 2026-12-09.
+kb-reviews.md, "Task 4, the fix wave, reviewed 2026-12-09". Run only; the
+prefixes are <MoarVM>/.superpowers/pb/kbm-* (eff2c4952), kbn-* (6c60d4c6e)
+and kbe-* (before Task 4). <home> stands for the home directory.
+
+tail-byte.sh, tail-byte.py
+    The review-fix sc-tail.nqp file written by kbm-zz with KBR_PAD=1, its
+    one-byte tail (0x84, dimension 3, room 3) replaced by another first
+    byte or integer, read by each prefix. tail-byte.txt: kbn-zz, kbm-c4,
+    kbm-zz. tail-byte-a4-leak.txt: kbm-a4 and kbn-a4 through kba-zz's
+    nqp-m, ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1.
+ob151-sc-rows.txt
+    ../fix-wave/ob151-sc-rows.sh "kbe-zz kbm-zz" "kbn-zz kbm-c4 kbm-zz".
+rows-c4/, rows-a4-leak/ (and the .log beside each)
+    ../run.sh with KB4_ONLY=rows on kbm-c4; and on kbm-a4 with
+    ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1 and
+    KB4_NQP_BIN=<pb>/kba-zz/bin/nqp-m.
+variadic-repeat/run1..3/
+    ../fix/run-fix.sh with KB4_ONLY=variadic KB4_SETTINGS=spesh
+    ASAN_OPTIONS=detect_leaks=0 (the case sets detect_leaks=1 itself),
+    KB4_RAKUDO_BIN=<pb>/kba-zz/bin/rakudo-m, kbm-a4 then kbn-a4, three
+    times: whether LeakSanitizer's direct/indirect split of variadic-throw
+    is stable on either prefix.
