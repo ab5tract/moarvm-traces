@@ -1,0 +1,12 @@
+#!/bin/sh
+# timeout, for the reproduction scripts inside the container (kbv-rows.sh
+# with KBV_CASE_TIMEOUT=<seconds>): the scripts start each case with
+# `timeout -k 5 120 ...`; under valgrind a case that takes a few seconds on
+# an ordinary build can take more than 120. The duration that follows
+# "-k 5" is replaced by $KBV_CASE_TIMEOUT; any other call is passed on
+# unchanged to /usr/bin/timeout.
+if [ -n "$KBV_CASE_TIMEOUT" ] && [ "$1" = -k ] && [ $# -ge 3 ]; then
+    kill_after=$2; shift 3
+    exec /usr/bin/timeout -k "$kill_after" "$KBV_CASE_TIMEOUT" "$@"
+fi
+exec /usr/bin/timeout "$@"

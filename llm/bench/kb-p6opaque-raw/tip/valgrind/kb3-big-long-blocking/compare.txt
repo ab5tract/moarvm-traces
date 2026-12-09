@@ -1,0 +1,6 @@
+differs	kbx-zz	spesh	big: 4200 object attributes, slot 4150 probed:  big-4200.nqp	valgrind exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed	reference exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: some gave something else than the bound string
+differs	kbx-c4	spesh	big: 4200 object attributes, slot 4150 probed:  big-4200.nqp	valgrind exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed	reference exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: some gave something else than the bound string
+kbx-c4 nospesh: same 0, differs 0, not run 7, no reference 0
+kbx-c4 spesh: same 7, differs 1, not run 0, no reference 0
+kbx-zz nospesh: same 0, differs 0, not run 7, no reference 0
+kbx-zz spesh: same 7, differs 1, not run 0, no reference 0

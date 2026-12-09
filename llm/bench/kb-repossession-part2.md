@@ -603,3 +603,4 @@ For this part: the 13 rows of `run-part2.sh` are the same as the kept outputs on
 of 78), the AddressSanitizer builds (104 of 104) and the Debug build (26 of 26); the unit tests pass; the
 differentials at `777ad9baa` (`kb4` against `kb3`, and C against Zig) and at the tip are identical; the
 suites give the base's verdicts but for OB56's file on the Debug build. Not run: valgrind on these rows.
+Valgrind on these rows, run afterwards (2026-12-09, `kb-p6opaque.md` 11.3, `kbx-zz`/`kbx-c4` at `b367d1693`): 52 runs and 26 blocking, all with the ordinary build's exit and output; the only reports are OB72's four rows (24 runs, the null read in `enter_reader`), which report on `kbw-*` too; 0 errors elsewhere.

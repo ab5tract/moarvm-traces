@@ -1,0 +1,9 @@
+2026-12-09 03:25:17 CET	kbx-zz	exit 0	66s	load 1.23	b367d1693	opts -Dmimalloc=false -Dstrip=false 	patches none	This is MoarVM version 2026.11-567-gb367d1693 built with JIT support
+build kbx-zz exit 0
+2026-12-09 03:25:40 CET	kbx-zz	exit 0	22s	load 1.80	nqp 0a9a097f8	opts --with-moar=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/kbx-zz/bin/moar --prefix=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/kbx-zz
+nqp kbx-zz exit 0
+2026-12-09 03:27:47 CET	kbx-c4	exit 0	67s	load 1.56	b367d1693	opts -Dmimalloc=false -Dstrip=false -Dzig-reprs=false	patches none	This is MoarVM version 2026.11-567-gb367d1693 built with JIT support
+build kbx-c4 exit 0
+2026-12-09 03:33:09 CET	kbx-c4	exit 0	22s	load 1.12	nqp 0a9a097f8	opts --with-moar=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/kbx-c4/bin/moar --prefix=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/kbv/kbx-c4
+nqp kbx-c4 exit 0
+done

@@ -819,5 +819,131 @@ between types of one layout.
 
 ### 11.2 Not run
 
-Valgrind in the container on the rows at this commit (its last run is at `d38ddd6d8`); the spectest
-(Task 8, on the latest roast); the full-cleanup runs (Task 8).
+The spectest (Task 8, on the latest roast); the full-cleanup runs (Task 8). Valgrind on the rows at this
+commit was run afterwards: 11.3.
+
+### 11.3 Valgrind on the rows (2026-12-09)
+
+Run by an agent on 2026-12-09, 03:24 to 07:02 CET, with the container recipe of `kb-valgrind.md` (image
+`localhost/kbv-ubuntu2404`, not rebuilt; valgrind 3.22.0; the command line of its section 5, `-q` for a
+case, every compilation plain). Everything here is **[ran]**. Outputs, the home directory written
+`<home>`: `kb-p6opaque-raw/tip/valgrind/` (one directory per set below with the scripts' report files,
+`summary.tsv`, `reports.tsv` from `kbv-summarise.py`, `compare.txt`, `times.tsv` and the logs; the drivers
+`build.sh`, `runs.sh`, `runs2.sh`, `runs3.sh`, `collect.sh` and their outputs).
+
+**Result: no valgrind report outside two known open entries, OB72 and OB63.** Every run of every other
+row has 0 errors, among them every row that ends in a refusal (the reader's, the compose limits,
+`change_type`'s, the delegates', the `layout`/`width`/`kind` rows of Task 2). Each row that reports does
+so on `kbw-*` (`d38ddd6d8`) too: nothing is new.
+
+**Builds** (`builds.tsv`): `kbx-zz` (default options) and `kbx-c4` (`-Dzig-reprs=false`) under
+`.superpowers/kbv/`, `./kbv-build.sh kbx-zz b367d1693` and `./kbv-build.sh kbx-c4 b367d1693
+-Dzig-reprs=false`, then `./kbv-nqp.sh` for each (nqp `0a9a097f8`): exit 0, 66 and 67 s, nqp 22 s each.
+`moar --version` of both: "This is MoarVM version 2026.11-567-gb367d1693 built with JIT support".
+`b367d1693` has the code of `240095695` (`git diff --stat 240095695 b367d1693`: the `traces` pointer only).
+
+**The reproductions**: `git archive` of traces `0f53500` (`.superpowers/kbv/repro/0f53500/`). Task 2's
+`run.sh` through `kbv-kb2.sh`; `run-part2.sh` and `KB3-p6opaque/run.sh` through `kb-valgrind-raw/kbv-rows.sh`,
+new: `kbv-kb2.sh` for any script of that form (its runner variable `KB2_NQP_BIN`/`KB3_NQP_BIN`, the
+selectors, the extra environment), with `KBV_CASE_TIMEOUT` to replace the scripts' per-case limit of 120 s
+through `kb2-shims-timeout/timeout`. `kbv-rows-compare.py`, new, compares a set's `summary.tsv` with the
+ordinary build's kept summary (`kb-p6opaque-raw/tip/rows/*.summary.tsv`, `kbx-zz` against `kb5-zz`,
+`kbx-c4` against `kb5-c4`); `--without-valgrind` leaves valgrind's own lines and the line "Segmentation
+fault (core dumped)" out of the valgrind side (the shim starts valgrind as a child when it times a case,
+and its shell reports the child's signal). The commands:
+
+    cd traces/llm/bench/kb-valgrind-raw; export KBV_TRACES_COMMIT=0f53500
+    ./kbv-kb2.sh kbx kbx-zz kbx-c4
+    ./kbv-rows.sh kbx-part2 KB2-repossession/run-part2.sh kbx-zz kbx-c4
+    ./kbv-rows.sh kbx-kb3 KB3-p6opaque/run.sh kbx-zz kbx-c4
+    KBV_KB2_EXTRA_ENV=MVM_SPESH_BLOCKING=1 KBV_KB2_SPESH_ONLY=1 ./kbv-kb2.sh kbx-blocking kbx-zz kbx-c4
+    KBV_ROWS_EXTRA_ENV=MVM_SPESH_BLOCKING=1 KBV_KB2_SPESH_ONLY=1 ./kbv-rows.sh kbx-part2-blocking KB2-repossession/run-part2.sh kbx-zz kbx-c4
+    KBV_ROWS_EXTRA_ENV=MVM_SPESH_BLOCKING=1 KBV_KB2_SPESH_ONLY=1 ./kbv-rows.sh kbx-kb3-blocking KB3-p6opaque/run.sh kbx-zz kbx-c4
+    KBV_ROWS_ONLY=big KBV_CASE_TIMEOUT=1800 ./kbv-rows.sh kbx-kb3-big-long KB3-p6opaque/run.sh kbx-zz kbx-c4
+    (the same with MVM_SPESH_BLOCKING=1 and KBV_KB2_SPESH_ONLY=1: kbx-kb3-big-long-blocking)
+    ./kbv-rows.sh kbw-part2 KB2-repossession/run-part2.sh kbw-zz kbw-c4
+    KBV_ROWS_ONLY=big KBV_CASE_TIMEOUT=1800 ./kbv-rows.sh kbw-kb3-big-long KB3-p6opaque/run.sh kbw-zz kbw-c4
+    [KBV_ENV=MVM_SPESH_BLOCKING=1] KBV_TIMEOUT=1800 ./kbv-run.sh PREFIX nqp-m big-4200.nqp   # whole output, four prefixes
+
+| set (directory) | runs under valgrind | same exit and output as the ordinary build | valgrind errors | wall |
+|---|---|---|---|---|
+| Task 2 `run.sh`, 81 rows, both settings (`kb2/`) | 324 (162 a prefix) | 324 of 324 | 0 in 324. The 78 rows of the last run (312 runs, as on `kbw-*`): 0; the three `first` rows (12 runs): 0; the 60 runs that end in a refusal (exit 1): 0 | 391 + 392 s |
+| the same, specialiser on, `MVM_SPESH_BLOCKING=1` (`kb2-blocking/`) | 162 | 162 of 162 | 0 | 250 + 251 s |
+| `run-part2.sh`, 13 rows, both settings (`part2/`) | 52 | 52 of 52 apart from valgrind's report | 16 runs report, all OB72; 36 runs 0 | 101 + 101 s |
+| the same, blocking (`part2-blocking/`) | 26 | 26 of 26 apart from valgrind's report | 8 runs report, OB72; 18 runs 0 | 59 + 59 s |
+| `KB3-p6opaque/run.sh`, 129 rows a prefix, both settings (`kb3/`) | 250 (258 rows; the 8 `unbox: the list ...` rows are `p6opaque-row.py`, no VM) | 247 of 258 | 2 runs report, OB63 (`big-4200`, specialiser on, both prefixes: exit 99); 248 runs 0 | 1290 + 1299 s |
+| the same, blocking (`kb3-blocking/`) | 126 (130 rows with the specialiser on, 4 of them `p6opaque-row.py`) | 128 of 130 (and the 4 `p6opaque-row.py` rows of the other setting) | 2 runs report, OB63 (`big-4200`, both prefixes: exit 139 as on the ordinary build, one line of output fewer) | 370 + 370 s |
+| KB3's `big` rows again, case limit 1800 s (`kb3-big-long/`) | 30 | 26 of 30 | 3 runs report, OB63 (`big-8187` both prefixes, exit 139; `big-4200` on `kbx-c4`, exit 99); `big-4200` on `kbx-zz` exit 0 without a report | 1531 + 1550 s |
+| the same, blocking (`kb3-big-long-blocking/`) | 16 | 14 of 16 | 2 runs report, OB63 (`big-4200`) | 193 + 193 s |
+
+The 11 KB3 rows that differ in `kb3/`: 9 ended at `run.sh`'s limit of 120 s under valgrind (exit 124:
+`big-8187` in all four prefix-settings, `big-8188` in three, `big-8200` in two); with 1800 s every one of
+them gives the ordinary build's exit and output and 0 errors (`kb3-big-long/`; the slowest, `big-8187`
+without the specialiser, 307 s). The other 2 are OB63's. So **every KB3 row other than OB63's two gives
+the ordinary build's verdict under valgrind, with 0 errors**; none was left out.
+
+**The reports.**
+
+- **OB72** (the null reader; `cfix-open-bugs.md`, open), the four rows "demand: the reader's own refusal
+  inside a demand", "load: the reader refuses a damaged row, then the context's slots", "load: the reader
+  refuses another layout, then the context's slots", "fresh: an empty slot of a context that was never
+  read", in both settings, on both prefixes, with and without blocking (24 runs): `Invalid read of size
+  8` at `enter_reader (serialization.c:3173)` < `MVM_serialization_demand_object (serialization.c:3259)` <
+  `MVM_sc_get_sc_object (sc.h:36)` / `sc.c:222` < `MVM_interp_run` (`interp.c:3020` for the first row,
+  `2927` for the others) < `main`, "Address 0xe8 is not stack'd, malloc'd or (recently) free'd", then
+  SIGSEGV; exit 139 and the program's lines as on the ordinary build. **On `kbw-*` the same four rows
+  report the same read** (16 runs, `kbw-part2/`), one function earlier: `MVM_serialization_demand_object
+  (serialization.c:3129)`, as the register says (the read moved into `enter_reader` with `76fdc99f5`). Not
+  new. The full output is in the scripts' report files (`part2/kbx-*.txt`: `run-part2.sh` keeps valgrind's
+  lines whole).
+- **OB63** (the JIT's signed 16-bit offset; open, Task 5), the `big` rows of 4,200 and 8,187 object
+  attributes with the specialiser on, both prefixes; never with the JIT off (`big-4200 ..., the JIT off`:
+  exit 0, 0 errors in every run) or the specialiser off. What valgrind sees depends on when the
+  specialiser's thread is done, which differs from run to run:
+  - without blocking, `big-4200`: in `kb3/` both prefixes exit 99, an `Invalid read of size 8` and an
+    `Invalid write of size 8` in JIT code (`???` < `MVM_interp_run (interp.c:6537)`), the address "16 bytes
+    after a block of size 32 free'd" (`kbx-zz`, an `MVMCapture`'s) or "112 bytes inside an unallocated
+    block of size 1,136" (`kbx-c4`); the program goes on and prints "slot 4150 something that is no
+    string". In `kb3-big-long/` `kbx-c4` reports the same, `kbx-zz` prints the same wrong value without a
+    report (the access fell inside a valid block). Run alone (`big-4200-whole/*.spesh.txt`) on all four
+    prefixes the JIT-compiled code was not reached: right values, "ERROR SUMMARY: 0 errors".
+  - with blocking, `big-4200`, and without, `big-8187` (`kb3-big-long/`): the wrong value read through the
+    bad offset is passed on as an object: `Invalid read of size 8` at `MVM_spesh_log_return_type
+    (log.c:198)` < `MVM_args_set_result_obj (args.c:671)` < `???` < `MVM_interp_run (interp.c:6537)`, a
+    general protection fault, exit 139. The whole output, without `-q`, for `big-4200` with blocking on
+    all four prefixes (`big-4200-whole/*.spesh-blocking.txt`): the same stack on each, address
+    `0x28000000000011`, "ERROR SUMMARY: 1 errors from 1 contexts", exit 139. With blocking `big-8187`
+    exits 0 with OB63's wrong reads, as on the ordinary build, and no report.
+  - **On `kbw-*` the same rows report the same** (`kbw-kb3-big-long/`, `big-4200-whole/kbw-*`): not new.
+- **Before the fix, for comparison** (`kbw-kb3-big-long/`): `big-8188` and `big-8200` (objects past
+  65,535 bytes, row 10) crash on `kbw-*` in all eight runs with reports (`markCollectable
+  (gc/collect.zig:581)`, `MVM_spesh_log_type (log.c:154)`, `MVM_interp_run (interp.c:2873)`); at this
+  commit they are the compose refusal "Object too large", exit 1, 0 errors. The other rows that differ on
+  `kbw-*` from this commit's ordinary output (`kbw-part2/compare.txt`: the `cont` damaged row, the two
+  REPR throws inside a demand and a load; `big: 32768 attributes`) are the code before these tasks' fixes
+  and have 0 errors.
+
+**Leaks**: the recipe checks leaks only on request (`--leak-check=full` with the runner's
+`--full-cleanup`, `kb-valgrind.md` section 5); for the reproduction rows it does not, and a case runs with
+`-q` and valgrind's default leak summary, which is no error. So the refusal rows show 0 errors and no leak
+check; one was not run here.
+
+**What a set does not see** **[read]**: `write-first.nqp` (Task 2's `first` rows) and `print-handle.nqp`
+(`run-part2.sh`) run through the shim under valgrind but are not cases: a failure of the first would be a
+line "write-first.nqp failed" in the report (none), and the second's standard error is thrown away by the
+script (its handle was printed in each of the 6 runs that ran it, `the handle of KBP2LoadB's context`).
+`KB3-p6opaque/run.sh` writes valgrind's "==<pid>==" as "==PID==" and long addresses as "ADDRESS"; for
+`reports.tsv` of the KB3 sets `collect.sh` puts the marker back and gives each such frame a made-up address,
+so frames inlined at one address are listed one by one there. `kbv-summarise.py` counts a fatal signal as
+two blocks (the invalid read and "Process terminating"); valgrind's own summary says 1 error.
+
+**Wall time**: the builds 03:24 to 03:33; the sets on `kbx-*` 03:35 to 04:57 and 04:59 to 05:57; on `kbw-*`
+05:57 to 06:53; the whole-output runs 06:53 to 07:02. About 2 h 20 min of valgrind on `kbx-*`.
+
+**Not run**: a leak check of any row; the rows from Raku (`KB3-p6opaque/run-raku.sh`) under valgrind (Rakudo
+is installed in `kbv-zz` only); `run.sh` of Task 2 on `kbw-*` again (its last run, `kb-repossession.md`
+13, had 0 errors in 312 and 156).
+
+**Unsure**: whether OB63's rows report under valgrind is a matter of the specialiser thread's timing: the
+same row gave exit 99, 0 and 139 in different runs on one prefix. The scripts added here (`kbv-rows.sh`,
+`kbv-rows-compare.py`, `kb2-shims-timeout/`) are not yet in `kb-valgrind.md`'s table of scripts.

@@ -1,0 +1,141 @@
+--- big: 100 object attributes, slot 50 probed:  big-100.nqp
+an object of 100 attributes
+after the binds: slot 0 first, slot 50 probed
+300,000 reads of slot 50 through a method: all gave the bound string
+after a collection: slot 0 first, slot 50 probed
+end
+exit: 0
+--- big: 4200 object attributes, slot 4150 probed:  big-4200.nqp
+an object of 4200 attributes
+after the binds: slot 0 first, slot 4150 probed
+300,000 reads of slot 4150 through a method: all gave the bound string
+==PID== Invalid read of size 8
+==PID==    at 0xDF0505F: ???
+==PID==    by 0x507B887: UnknownInlinedFun (interface.c:12)
+==PID==    by 0x507B887: MVM_interp_run (interp.c:6537)
+==PID==    by ADDRESS: main (main.c:369)
+==PID==  Address ADDRESS is 3,024 bytes inside an unallocated block of size 5,216 in arena "client"
+==PID== 
+==PID== Invalid write of size 8
+==PID==    at 0xDF05076: ???
+==PID==    by 0x507B887: UnknownInlinedFun (interface.c:12)
+==PID==    by 0x507B887: MVM_interp_run (interp.c:6537)
+==PID==    by ADDRESS: main (main.c:369)
+==PID==  Address ADDRESS is 3,024 bytes inside an unallocated block of size 5,216 in arena "client"
+==PID== 
+after a collection: slot 0 first, slot 4150 something that is no string
+end
+exit: 99
+--- big: 4200 object attributes, slot 4150 probed, the JIT off: MVM_JIT_DISABLE=1 big-4200.nqp
+an object of 4200 attributes
+after the binds: slot 0 first, slot 4150 probed
+300,000 reads of slot 4150 through a method: all gave the bound string
+after a collection: slot 0 first, slot 4150 probed
+end
+exit: 0
+--- big: 8187 object attributes, slot 8186 probed:  big-8187.nqp
+an object of 8187 attributes
+after the binds: slot 0 first, slot 8186 probed
+300,000 reads of slot 8186 through a method: all gave the bound string
+==PID== Invalid read of size 8
+==PID==    at 0x51522D3: MVM_spesh_log_return_type (log.c:198)
+==PID==    by 0x50602CA: MVM_args_set_result_obj (args.c:671)
+==PID==    by 0xFFBE096: ???
+==PID==    by 0x507B887: UnknownInlinedFun (interface.c:12)
+==PID==    by 0x507B887: MVM_interp_run (interp.c:6537)
+==PID==    by ADDRESS: main (main.c:369)
+==PID==  Address ADDRESS is not stack'd, malloc'd or (recently) free'd
+==PID== 
+==PID== 
+==PID== Process terminating with default action of signal 11 (SIGSEGV)
+==PID==  Access not within mapped region at address ADDRESS
+==PID==    at 0x51522D3: MVM_spesh_log_return_type (log.c:198)
+==PID==    by 0x50602CA: MVM_args_set_result_obj (args.c:671)
+==PID==    by 0xFFBE096: ???
+==PID==    by 0x507B887: UnknownInlinedFun (interface.c:12)
+==PID==    by 0x507B887: MVM_interp_run (interp.c:6537)
+==PID==    by ADDRESS: main (main.c:369)
+==PID==  If you believe this happened as a result of a stack
+==PID==  overflow in your program's main thread (unlikely but
+==PID==  possible), you can try to increase the size of the
+==PID==  main thread stack using the --main-stacksize= flag.
+==PID==  The main thread stack size used in this run was 8388608.
+Segmentation fault (core dumped)
+exit: 139
+--- big: 8188 object attributes, slot 8187 probed:  big-8188.nqp
+an object of 8188 attributes
+after the binds: slot 0 first, slot 8187 probed
+300,000 reads of slot 8187 through a method: all gave the bound string
+==PID== Invalid read of size 8
+==PID==    at 0x4FF2778: worklistAdd (src/zig/moar.zig:198)
+==PID==    by 0x4FF2778: gc.collect.markCollectable (src/zig/gc/collect.zig:581)
+==PID==    by 0x4FF07F9: gc.collect.processWorklist (src/zig/gc/collect.zig:557)
+==PID==    by 0x4FEEE71: drain (src/zig/gc/collect.zig:281)
+==PID==    by 0x4FEEE71: mainRun (src/zig/gc/collect.zig:369)
+==PID==    by 0x4FEEE71: gc.collect.collect (src/zig/gc/collect.zig:310)
+==PID==    by 0x4FEE37A: gc.orchestrate.runGc (src/zig/gc/orchestrate.zig:718)
+==PID==    by 0x4FEDD25: gc.orchestrate.enterFromAllocator (src/zig/gc/orchestrate.zig:897)
+==PID==    by 0x5073CFA: UnknownInlinedFun (orchestrate.zig:1177)
+==PID==    by 0x5073CFA: MVM_interp_run (interp.c:4240)
+==PID==    by ADDRESS: main (main.c:369)
+==PID==  Address 0x80 is not stack'd, malloc'd or (recently) free'd
+==PID== 
+==PID== 
+==PID== Process terminating with default action of signal 11 (SIGSEGV)
+==PID==  Access not within mapped region at address 0x80
+==PID==    at 0x4FF2778: worklistAdd (src/zig/moar.zig:198)
+==PID==    by 0x4FF2778: gc.collect.markCollectable (src/zig/gc/collect.zig:581)
+==PID==    by 0x4FF07F9: gc.collect.processWorklist (src/zig/gc/collect.zig:557)
+==PID==    by 0x4FEEE71: drain (src/zig/gc/collect.zig:281)
+==PID==    by 0x4FEEE71: mainRun (src/zig/gc/collect.zig:369)
+==PID==    by 0x4FEEE71: gc.collect.collect (src/zig/gc/collect.zig:310)
+==PID==    by 0x4FEE37A: gc.orchestrate.runGc (src/zig/gc/orchestrate.zig:718)
+==PID==    by 0x4FEDD25: gc.orchestrate.enterFromAllocator (src/zig/gc/orchestrate.zig:897)
+==PID==    by 0x5073CFA: UnknownInlinedFun (orchestrate.zig:1177)
+==PID==    by 0x5073CFA: MVM_interp_run (interp.c:4240)
+==PID==    by ADDRESS: main (main.c:369)
+==PID==  If you believe this happened as a result of a stack
+==PID==  overflow in your program's main thread (unlikely but
+==PID==  possible), you can try to increase the size of the
+==PID==  main thread stack using the --main-stacksize= flag.
+==PID==  The main thread stack size used in this run was 8388608.
+Segmentation fault (core dumped)
+exit: 139
+--- big: 8200 object attributes, slot 8191 probed:  big-8200.nqp
+an object of 8200 attributes
+==PID== Invalid read of size 8
+==PID==    at ADDRESSA: MVM_spesh_log_type (log.c:154)
+==PID==    by 0x506C3DB: MVM_interp_run (interp.c:2012)
+==PID==    by ADDRESS: main (main.c:369)
+==PID==  Address ADDRESS is not stack'd, malloc'd or (recently) free'd
+==PID== 
+==PID== 
+==PID== Process terminating with default action of signal 11 (SIGSEGV)
+==PID==  General Protection Fault
+==PID==    at ADDRESSA: MVM_spesh_log_type (log.c:154)
+==PID==    by 0x506C3DB: MVM_interp_run (interp.c:2012)
+==PID==    by ADDRESS: main (main.c:369)
+Segmentation fault (core dumped)
+exit: 139
+--- big: 32767 attributes of 8 bits, then a str attribute: KB3_NARROW_SLOTS=32767 many-slots.nqp
+composed with 32767 attributes of 8 bits and a str attribute in slot 32767
+before a collection: a text made at run time
+after two collections: a text made at run time
+end
+exit: 0
+--- big: 32768 attributes of 8 bits, then a str attribute: KB3_NARROW_SLOTS=32768 many-slots.nqp
+composed with 32768 attributes of 8 bits and a str attribute in slot 32768
+before a collection: a text made at run time
+after two collections: not the text any more
+end
+exit: 0
+mode unbox-slot-equal: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 3
+mode unbox-slot-past: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 4
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 582 of the serialized data, 1 -> 127
+mode name-count: the number of attributes of the name map's first class at byte 610 of the serialized data, 0 -> 126
+mode count-negative: the number of attributes at byte 575 of the serialized data, 3 -> -1
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 514 of the serialized data, 1 -> 127
+mode name-count: the number of attributes of the name map's first class at byte 542 of the serialized data, 0 -> 126
+mode box-slot-past: the integer box slot at byte 593 of the serialized data, 0 -> 6
+mode name-slot-past: the slot of the last name of the name map's first class that has names at byte 622 of the serialized data, 2 -> 6
+mode delegate-past: the positional delegate slot at byte 708 of the serialized data, 1 -> 7

@@ -1,0 +1,31 @@
+--- big: 100 object attributes, slot 50 probed:  big-100.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- big: 4200 object attributes, slot 4150 probed:  big-4200.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- big: 8187 object attributes, slot 8186 probed:  big-8187.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- big: 8188 object attributes, slot 8187 probed:  big-8188.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- big: 8200 object attributes, slot 8191 probed:  big-8200.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- big: 32767 attributes of 8 bits, then a str attribute: KB3_NARROW_SLOTS=32767 many-slots.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+--- big: 32768 attributes of 8 bits, then a str attribute: KB3_NARROW_SLOTS=32768 many-slots.nqp
+not run (KBV_KB2_SPESH_ONLY)
+exit: 0
+mode unbox-slot-equal: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 3
+mode unbox-slot-past: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 4
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 582 of the serialized data, 1 -> 127
+mode name-count: the number of attributes of the name map's first class at byte 610 of the serialized data, 0 -> 126
+mode count-negative: the number of attributes at byte 575 of the serialized data, 3 -> -1
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 514 of the serialized data, 1 -> 127
+mode name-count: the number of attributes of the name map's first class at byte 542 of the serialized data, 0 -> 126
+mode box-slot-past: the integer box slot at byte 593 of the serialized data, 0 -> 6
+mode name-slot-past: the slot of the last name of the name map's first class that has names at byte 622 of the serialized data, 2 -> 6
+mode delegate-past: the positional delegate slot at byte 708 of the serialized data, 1 -> 7

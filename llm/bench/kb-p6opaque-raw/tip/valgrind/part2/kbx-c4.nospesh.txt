@@ -1,0 +1,204 @@
+--- cont: control, the unit undamaged:  use-cont.nqp
+before: iscont 1, decont kept
+loaded without an exception
+after:  iscont 1, the attribute kept
+after:  decont kept
+survived gc
+exit: 0
+KBP2ContLoaded.moarvm: serialized data at 3944, 1360 bytes, version 24, 9 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 5 of dependency 2
+mode attributes: byte 540 of the serialized data, 131 -> 255
+--- cont: the row damaged behind the container spec:  use-cont.nqp
+before: iscont 1, decont kept
+caught: Invalid dependencies table index encountered (index 1280)
+after:  iscont 1, the attribute kept
+after:  decont kept
+survived gc
+exit: 0
+--- pair: a code_pair container type is repossessed:  use-pair.nqp
+before: iscont 1, the attribute kept
+after:  iscont 1, the attribute kept
+survived gc
+exit: 0
+--- demand: control, the unit undamaged:  use-lazy.nqp
+before: locks held 0, collections while 300,000 strings are made: some
+box: 5
+after : locks held 0, collections while 300,000 strings are made: some
+thing: seven
+the second thread: other: other
+another unit: good
+end   : locks held 0, collections while 300,000 strings are made: some
+exit: 0
+KBP2LazyLoaded.moarvm: 15 STables, 0 of them repossessed
+STable 3 (P6int), mode repr-data: byte 593 of the serialized data, 145 -> 132
+--- demand: a REPR's throw inside a demand:  use-lazy.nqp
+before: locks held 0, collections while 300,000 strings are made: some
+caught: MVMP6int: Unsupported int size (3bit)
+after : locks held 0, collections while 300,000 strings are made: some
+thing: seven
+the second thread: other: other
+another unit: good
+end   : locks held 0, collections while 300,000 strings are made: some
+exit: 0
+KBP2LazyLoaded.moarvm: 15 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 568 of the serialized data, 151 -> 0
+--- demand: the reader's own refusal inside a demand:  use-lazy.nqp
+before: locks held 0, collections while 300,000 strings are made: some
+caught: Invalid dependencies table index encountered (index 24)
+after : locks held 0, collections while 300,000 strings are made: some
+==299== Invalid read of size 8
+==299==    at 0x5112F4A: enter_reader (serialization.c:3173)
+==299==    by 0x5112F4A: MVM_serialization_demand_object (serialization.c:3259)
+==299==    by 0x50700DA: UnknownInlinedFun (sc.c:222)
+==299==    by 0x50700DA: MVM_sc_get_sc_object (sc.h:36)
+==299==    by 0x50700DA: MVM_interp_run (interp.c:3020)
+==299==    by 0x1002365: main (main.c:369)
+==299==  Address 0xe8 is not stack'd, malloc'd or (recently) free'd
+==299== 
+==299== 
+==299== Process terminating with default action of signal 11 (SIGSEGV)
+==299==  Access not within mapped region at address 0xE8
+==299==    at 0x5112F4A: enter_reader (serialization.c:3173)
+==299==    by 0x5112F4A: MVM_serialization_demand_object (serialization.c:3259)
+==299==    by 0x50700DA: UnknownInlinedFun (sc.c:222)
+==299==    by 0x50700DA: MVM_sc_get_sc_object (sc.h:36)
+==299==    by 0x50700DA: MVM_interp_run (interp.c:3020)
+==299==    by 0x1002365: main (main.c:369)
+==299==  If you believe this happened as a result of a stack
+==299==  overflow in your program's main thread (unlikely but
+==299==  possible), you can try to increase the size of the
+==299==  main thread stack using the --main-stacksize= flag.
+==299==  The main thread stack size used in this run was 8388608.
+Segmentation fault (core dumped)
+exit: 139
+the handle of KBP2LoadB's context: 68AD364DDD96B9B7FD62CAD28B40815CD79D22A3-0
+--- load: control, the unit undamaged, then its slots: KB2_DEMAND=1 KB2_SC_HANDLE=68AD364DDD96B9B7FD62CAD28B40815CD79D22A3-0 use-load.nqp
+before: locks held 0, collections while 300,000 strings are made: some
+loaded without an exception
+after : locks held 0, collections while 300,000 strings are made: some
+after:  width 8, box=7, a new box: 9
+another unit: good
+survived gc
+the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing
+end
+exit: 0
+KBP2LoadLoaded.moarvm: serialized data at 4408, 1752 bytes, version 24, 11 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode repr-data: byte 539 of the serialized data, 137 -> 132
+--- load: a REPR's throw inside the load, then the context's slots: KB2_DEMAND=1 KB2_SC_HANDLE=68AD364DDD96B9B7FD62CAD28B40815CD79D22A3-0 use-load.nqp
+before: locks held 0, collections while 300,000 strings are made: some
+caught: MVMP6int: Unsupported int size (3bit)
+after : locks held 0, collections while 300,000 strings are made: some
+after:  width 8, box=7, a new box: 9
+another unit: good
+survived gc
+the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing
+end
+exit: 0
+KBP2LoadLoaded.moarvm: serialized data at 4408, 1752 bytes, version 24, 11 STables, 1 repossessions
+repossession 0: an STable, slot 3 here, STable 3 of dependency 2
+mode who: byte 516 of the serialized data, 10 -> 127
+--- load: the reader refuses a damaged row:  use-load.nqp
+before: locks held 0, collections while 300,000 strings are made: some
+caught: Serialization Error: Unimplemented case of read_ref
+after : locks held 0, collections while 300,000 strings are made: some
+after:  width 8, box=7, a new box: 9
+another unit: good
+survived gc
+end
+exit: 0
+--- load: the reader refuses a damaged row, then the context's slots: KB2_DEMAND=1 KB2_SC_HANDLE=68AD364DDD96B9B7FD62CAD28B40815CD79D22A3-0 use-load.nqp
+before: locks held 0, collections while 300,000 strings are made: some
+caught: Serialization Error: Unimplemented case of read_ref
+after : locks held 0, collections while 300,000 strings are made: some
+after:  width 8, box=7, a new box: 9
+another unit: good
+survived gc
+==349== Invalid read of size 8
+==349==    at 0x5112F4A: enter_reader (serialization.c:3173)
+==349==    by 0x5112F4A: MVM_serialization_demand_object (serialization.c:3259)
+==349==    by 0x506FB26: UnknownInlinedFun (sc.c:222)
+==349==    by 0x506FB26: MVM_interp_run (interp.c:2927)
+==349==    by 0x1002365: main (main.c:369)
+==349==  Address 0xe8 is not stack'd, malloc'd or (recently) free'd
+==349== 
+==349== 
+==349== Process terminating with default action of signal 11 (SIGSEGV)
+==349==  Access not within mapped region at address 0xE8
+==349==    at 0x5112F4A: enter_reader (serialization.c:3173)
+==349==    by 0x5112F4A: MVM_serialization_demand_object (serialization.c:3259)
+==349==    by 0x506FB26: UnknownInlinedFun (sc.c:222)
+==349==    by 0x506FB26: MVM_interp_run (interp.c:2927)
+==349==    by 0x1002365: main (main.c:369)
+==349==  If you believe this happened as a result of a stack
+==349==  overflow in your program's main thread (unlikely but
+==349==  possible), you can try to increase the size of the
+==349==  main thread stack using the --main-stacksize= flag.
+==349==  The main thread stack size used in this run was 8388608.
+Segmentation fault (core dumped)
+exit: 139
+--- load: the reader refuses another layout:  use-load.nqp
+before: locks held 0, collections while 300,000 strings are made: some
+caught: STable layout conflict detected during deserialization of ty
+after : locks held 0, collections while 300,000 strings are made: some
+after:  width 8, box=7, a new box: 9
+another unit: good
+survived gc
+end
+exit: 0
+--- load: the reader refuses another layout, then the context's slots: KB2_DEMAND=1 KB2_SC_HANDLE=68AD364DDD96B9B7FD62CAD28B40815CD79D22A3-0 use-load.nqp
+before: locks held 0, collections while 300,000 strings are made: some
+caught: STable layout conflict detected during deserialization of ty
+after : locks held 0, collections while 300,000 strings are made: some
+after:  width 8, box=7, a new box: 9
+another unit: good
+survived gc
+==376== Invalid read of size 8
+==376==    at 0x5112F4A: enter_reader (serialization.c:3173)
+==376==    by 0x5112F4A: MVM_serialization_demand_object (serialization.c:3259)
+==376==    by 0x506FB26: UnknownInlinedFun (sc.c:222)
+==376==    by 0x506FB26: MVM_interp_run (interp.c:2927)
+==376==    by 0x1002365: main (main.c:369)
+==376==  Address 0xe8 is not stack'd, malloc'd or (recently) free'd
+==376== 
+==376== 
+==376== Process terminating with default action of signal 11 (SIGSEGV)
+==376==  Access not within mapped region at address 0xE8
+==376==    at 0x5112F4A: enter_reader (serialization.c:3173)
+==376==    by 0x5112F4A: MVM_serialization_demand_object (serialization.c:3259)
+==376==    by 0x506FB26: UnknownInlinedFun (sc.c:222)
+==376==    by 0x506FB26: MVM_interp_run (interp.c:2927)
+==376==    by 0x1002365: main (main.c:369)
+==376==  If you believe this happened as a result of a stack
+==376==  overflow in your program's main thread (unlikely but
+==376==  possible), you can try to increase the size of the
+==376==  main thread stack using the --main-stacksize= flag.
+==376==  The main thread stack size used in this run was 8388608.
+Segmentation fault (core dumped)
+exit: 139
+--- fresh: an empty slot of a context that was never read:  use-fresh.nqp
+slots: 4
+slot 3: the object
+==386== Invalid read of size 8
+==386==    at 0x5112F4A: enter_reader (serialization.c:3173)
+==386==    by 0x5112F4A: MVM_serialization_demand_object (serialization.c:3259)
+==386==    by 0x506FB26: UnknownInlinedFun (sc.c:222)
+==386==    by 0x506FB26: MVM_interp_run (interp.c:2927)
+==386==    by 0x1002365: main (main.c:369)
+==386==  Address 0xe8 is not stack'd, malloc'd or (recently) free'd
+==386== 
+==386== 
+==386== Process terminating with default action of signal 11 (SIGSEGV)
+==386==  Access not within mapped region at address 0xE8
+==386==    at 0x5112F4A: enter_reader (serialization.c:3173)
+==386==    by 0x5112F4A: MVM_serialization_demand_object (serialization.c:3259)
+==386==    by 0x506FB26: UnknownInlinedFun (sc.c:222)
+==386==    by 0x506FB26: MVM_interp_run (interp.c:2927)
+==386==    by 0x1002365: main (main.c:369)
+==386==  If you believe this happened as a result of a stack
+==386==  overflow in your program's main thread (unlikely but
+==386==  possible), you can try to increase the size of the
+==386==  main thread stack using the --main-stacksize= flag.
+==386==  The main thread stack size used in this run was 8388608.
+Segmentation fault (core dumped)
+exit: 139
