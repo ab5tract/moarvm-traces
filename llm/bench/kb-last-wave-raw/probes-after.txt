@@ -1,0 +1,1126 @@
+## ob182-coerce-us.nqp
+kbw2-c4 nospesh 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-c4 blocking 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-c4 nojit 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-c4 expr 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-zz nospesh 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-zz blocking 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-zz nojit 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-zz expr 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-a4 nospesh 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-a4 blocking 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-a4 nojit 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbw2-a4 expr 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+## ob32-contexts.nqp (the review's, OB32's uint outcome into five register kinds)
+kbw2-c4 nospesh 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-c4 blocking 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-c4 nojit 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-c4 expr 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-zz nospesh 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-zz blocking 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-zz nojit 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-zz expr 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-a4 nospesh 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-a4 blocking 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-a4 nojit 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+kbw2-a4 expr 0: obj: first -1; after 20000 calls -1 | int: first -1; after 20000 calls -1 | uint: first -1; after 20000 calls -1 | num: first -1; after 20000 calls -1 | str: first -1; after 20000 calls -1
+## elems-typeobj-hot.nqp (the review's)
+kbw2-c4 nospesh 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-c4 blocking 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-c4 nojit 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-c4 expr 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-zz nospesh 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-zz blocking 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-zz nojit 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-zz expr 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-a4 nospesh 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-a4 blocking 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-a4 nojit 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbw2-a4 expr 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+## elems-concrete-hot.nqp
+kbw2-c4 nospesh 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-c4 blocking 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-c4 nojit 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-c4 expr 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-zz nospesh 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-zz blocking 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-zz nojit 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-zz expr 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-a4 nospesh 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-a4 blocking 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-a4 nojit 0: elems of a concrete array of 3: total 600000 of 600000
+kbw2-a4 expr 0: elems of a concrete array of 3: total 600000 of 600000
+## unbox-typeobj-hot.nqp KBW_OP=unbox_i
+kbw2-c4 nospesh KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-c4 blocking KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-c4 nojit KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-c4 expr KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-zz nospesh KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-zz blocking KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-zz nojit KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-zz expr KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-a4 nospesh KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-a4 blocking KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-a4 nojit KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-a4 expr KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbw2-c4 nospesh KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 blocking KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 nojit KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 expr KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nospesh KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz blocking KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nojit KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz expr KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nospesh KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 blocking KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nojit KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 expr KBW_OP=unbox_i KBW_CONCRETE=1 0: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+## unbox-typeobj-hot.nqp KBW_OP=decont_i
+kbw2-c4 nospesh KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-c4 blocking KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-c4 nojit KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-c4 expr KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-zz nospesh KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-zz blocking KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-zz nojit KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-zz expr KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-a4 nospesh KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-a4 blocking KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-a4 nojit KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-a4 expr KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbw2-c4 nospesh KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 blocking KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 nojit KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 expr KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nospesh KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz blocking KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nojit KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz expr KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nospesh KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 blocking KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nojit KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 expr KBW_OP=decont_i KBW_CONCRETE=1 0: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+## unbox-typeobj-hot.nqp KBW_OP=unbox_u
+kbw2-c4 nospesh KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-c4 blocking KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-c4 nojit KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-c4 expr KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-zz nospesh KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-zz blocking KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-zz nojit KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-zz expr KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-a4 nospesh KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-a4 blocking KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-a4 nojit KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-a4 expr KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbw2-c4 nospesh KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 blocking KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 nojit KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 expr KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nospesh KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz blocking KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nojit KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz expr KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nospesh KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 blocking KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nojit KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 expr KBW_OP=unbox_u KBW_CONCRETE=1 0: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+## unbox-typeobj-hot.nqp KBW_OP=decont_u
+kbw2-c4 nospesh KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-c4 blocking KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-c4 nojit KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-c4 expr KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-zz nospesh KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-zz blocking KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-zz nojit KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-zz expr KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-a4 nospesh KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-a4 blocking KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-a4 nojit KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-a4 expr KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbw2-c4 nospesh KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 blocking KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 nojit KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 expr KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nospesh KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz blocking KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nojit KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz expr KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nospesh KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 blocking KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nojit KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 expr KBW_OP=decont_u KBW_CONCRETE=1 0: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+## unbox-typeobj-hot.nqp KBW_OP=unbox_n
+kbw2-c4 nospesh KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-c4 blocking KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-c4 nojit KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-c4 expr KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-zz nospesh KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-zz blocking KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-zz nojit KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-zz expr KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-a4 nospesh KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-a4 blocking KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-a4 nojit KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-a4 expr KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-c4 nospesh KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 blocking KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 nojit KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 expr KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nospesh KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz blocking KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nojit KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz expr KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nospesh KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 blocking KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nojit KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 expr KBW_OP=unbox_n KBW_CONCRETE=1 0: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+## unbox-typeobj-hot.nqp KBW_OP=decont_n
+kbw2-c4 nospesh KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-c4 blocking KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-c4 nojit KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-c4 expr KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-zz nospesh KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-zz blocking KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-zz nojit KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-zz expr KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-a4 nospesh KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-a4 blocking KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-a4 nojit KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-a4 expr KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbw2-c4 nospesh KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 blocking KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 nojit KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 expr KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nospesh KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz blocking KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nojit KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz expr KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nospesh KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 blocking KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nojit KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 expr KBW_OP=decont_n KBW_CONCRETE=1 0: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+## unbox-typeobj-hot.nqp KBW_OP=unbox_s
+kbw2-c4 nospesh KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-c4 blocking KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-c4 nojit KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-c4 expr KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-zz nospesh KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-zz blocking KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-zz nojit KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-zz expr KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-a4 nospesh KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-a4 blocking KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-a4 nojit KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-a4 expr KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-c4 nospesh KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 blocking KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 nojit KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 expr KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nospesh KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz blocking KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nojit KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz expr KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nospesh KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 blocking KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nojit KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 expr KBW_OP=unbox_s KBW_CONCRETE=1 0: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+## unbox-typeobj-hot.nqp KBW_OP=decont_s
+kbw2-c4 nospesh KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-c4 blocking KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-c4 nojit KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-c4 expr KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-zz nospesh KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-zz blocking KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-zz nojit KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-zz expr KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-a4 nospesh KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-a4 blocking KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-a4 nojit KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-a4 expr KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbw2-c4 nospesh KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 blocking KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 nojit KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-c4 expr KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nospesh KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz blocking KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz nojit KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-zz expr KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nospesh KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 blocking KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 nojit KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+kbw2-a4 expr KBW_OP=decont_s KBW_CONCRETE=1 0: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+## spesh log: elems_of on a concrete array
+== kbw2-c4: elems of a concrete array of 3: total 600000 of 600000
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          sp_get_i64        r1(1),   r0(2), litui16(24)  # [000] specialized from elems on VMArray
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, flags=0    
+    JIT was successful and compilation took 26us
+== kbw2-zz: elems of a concrete array of 3: total 600000 of 600000
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          sp_get_i64        r1(1),   r0(2), litui16(24)  # [000] specialized from elems on VMArray
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, flags=0    
+    JIT was successful and compilation took 26us
+== kbw2-a4: elems of a concrete array of 3: total 600000 of 600000
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          sp_get_i64        r1(1),   r0(2), litui16(24)  # [000] specialized from elems on VMArray
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, flags=0    
+    JIT was successful and compilation took 74us
+## spesh log: elems_of on a type object
+== kbw2-c4: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          elems             r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, flags=0    
+    JIT was successful and compilation took 20us
+== kbw2-zz: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          elems             r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, flags=0    
+    JIT was successful and compilation took 15us
+== kbw2-a4: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          elems             r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, flags=0    
+    JIT was successful and compilation took 57us
+## spesh log: unbox_i on a boxed value
+== kbw2-c4 KBW_OP=unbox_i KBW_CONCRETE=1: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 35)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_i64        r2(1),   r1(2), litui16(24)  # [001] unbox_i from a 
+          return_i          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 46us
+== kbw2-zz KBW_OP=unbox_i KBW_CONCRETE=1: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 35)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_i64        r2(1),   r1(2), litui16(24)  # [001] unbox_i from a 
+          return_i          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 29us
+== kbw2-a4 KBW_OP=unbox_i KBW_CONCRETE=1: unbox_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 35)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_i64        r2(1),   r1(2), litui16(24)  # [001] unbox_i from a 
+          return_i          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 54us
+## spesh log: unbox_i on a type object
+== kbw2-c4 KBW_OP=unbox_i: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 35)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_i           r2(1),   r1(2)
+          return_i          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 13us
+== kbw2-zz KBW_OP=unbox_i: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 35)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_i           r2(1),   r1(2)
+          return_i          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 13us
+== kbw2-a4 KBW_OP=unbox_i: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 35)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_i           r2(1),   r1(2)
+          return_i          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 55us
+## spesh log: decont_i on a boxed value
+== kbw2-c4 KBW_OP=decont_i KBW_CONCRETE=1: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 36)]
+          sp_get_i64        r1(1),   r0(2), litui16(24)  # [000] decont_i from a 
+      BB 2 :
+        Instructions:
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 38us
+== kbw2-zz KBW_OP=decont_i KBW_CONCRETE=1: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 36)]
+          sp_get_i64        r1(1),   r0(2), litui16(24)  # [000] decont_i from a 
+      BB 2 :
+        Instructions:
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 125us
+== kbw2-a4 KBW_OP=decont_i KBW_CONCRETE=1: decont_i of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 36)]
+          sp_get_i64        r1(1),   r0(2), litui16(24)  # [000] decont_i from a 
+      BB 2 :
+        Instructions:
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 189us
+## spesh log: decont_i on a type object
+== kbw2-c4 KBW_OP=decont_i: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 36)]
+          decont_i          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 21us
+== kbw2-zz KBW_OP=decont_i: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 36)]
+          decont_i          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 17us
+== kbw2-a4 KBW_OP=decont_i: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 36)]
+          decont_i          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_i          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 94us
+## spesh log: unbox_u on a boxed value
+== kbw2-c4 KBW_OP=unbox_u KBW_CONCRETE=1: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 37)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_u64        r2(1),   r1(2), litui16(24)  # [001] unbox_u from a 
+          return_u          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 33us
+== kbw2-zz KBW_OP=unbox_u KBW_CONCRETE=1: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 37)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_u64        r2(1),   r1(2), litui16(24)  # [001] unbox_u from a 
+          return_u          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 38us
+== kbw2-a4 KBW_OP=unbox_u KBW_CONCRETE=1: unbox_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 37)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_u64        r2(1),   r1(2), litui16(24)  # [001] unbox_u from a 
+          return_u          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 99us
+## spesh log: unbox_u on a type object
+== kbw2-c4 KBW_OP=unbox_u: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 37)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_u           r2(1),   r1(2)
+          return_u          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 18us
+== kbw2-zz KBW_OP=unbox_u: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 37)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_u           r2(1),   r1(2)
+          return_u          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 14us
+== kbw2-a4 KBW_OP=unbox_u: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 37)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_u           r2(1),   r1(2)
+          return_u          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 82us
+## spesh log: decont_u on a boxed value
+== kbw2-c4 KBW_OP=decont_u KBW_CONCRETE=1: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 38)]
+          sp_get_u64        r1(1),   r0(2), litui16(24)  # [000] decont_u from a 
+      BB 2 :
+        Instructions:
+          return_u          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 37us
+== kbw2-zz KBW_OP=decont_u KBW_CONCRETE=1: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 38)]
+          sp_get_u64        r1(1),   r0(2), litui16(24)  # [000] decont_u from a 
+      BB 2 :
+        Instructions:
+          return_u          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 44us
+== kbw2-a4 KBW_OP=decont_u KBW_CONCRETE=1: decont_u of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 38)]
+          sp_get_u64        r1(1),   r0(2), litui16(24)  # [000] decont_u from a 
+      BB 2 :
+        Instructions:
+          return_u          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 129us
+## spesh log: decont_u on a type object
+== kbw2-c4 KBW_OP=decont_u: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 38)]
+          decont_u          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_u          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 18us
+== kbw2-zz KBW_OP=decont_u: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 38)]
+          decont_u          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_u          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 17us
+== kbw2-a4 KBW_OP=decont_u: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 38)]
+          decont_u          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_u          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 158us
+## spesh log: unbox_n on a boxed value
+== kbw2-c4 KBW_OP=unbox_n KBW_CONCRETE=1: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 39)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_n          r2(1),   r1(2), litui16(24)  # [001] unbox_n from a 
+          return_n          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 47us
+== kbw2-zz KBW_OP=unbox_n KBW_CONCRETE=1: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 39)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_n          r2(1),   r1(2), litui16(24)  # [001] unbox_n from a 
+          return_n          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 34us
+== kbw2-a4 KBW_OP=unbox_n KBW_CONCRETE=1: unbox_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 39)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_n          r2(1),   r1(2), litui16(24)  # [001] unbox_n from a 
+          return_n          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 198us
+## spesh log: unbox_n on a type object
+== kbw2-c4 KBW_OP=unbox_n: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 39)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_n           r2(1),   r1(2)
+          return_n          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 15us
+== kbw2-zz KBW_OP=unbox_n: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 39)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_n           r2(1),   r1(2)
+          return_n          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 15us
+== kbw2-a4 KBW_OP=unbox_n: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 39)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_n           r2(1),   r1(2)
+          return_n          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 72us
+## spesh log: decont_n on a boxed value
+== kbw2-c4 KBW_OP=decont_n KBW_CONCRETE=1: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 40)]
+          sp_get_n          r1(1),   r0(2), litui16(24)  # [000] decont_n from a 
+      BB 2 :
+        Instructions:
+          return_n          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 74us
+== kbw2-zz KBW_OP=decont_n KBW_CONCRETE=1: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 40)]
+          sp_get_n          r1(1),   r0(2), litui16(24)  # [000] decont_n from a 
+      BB 2 :
+        Instructions:
+          return_n          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 73us
+== kbw2-a4 KBW_OP=decont_n KBW_CONCRETE=1: decont_n of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 40)]
+          sp_get_n          r1(1),   r0(2), litui16(24)  # [000] decont_n from a 
+      BB 2 :
+        Instructions:
+          return_n          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 145us
+## spesh log: decont_n on a type object
+== kbw2-c4 KBW_OP=decont_n: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 40)]
+          decont_n          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_n          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 19us
+== kbw2-zz KBW_OP=decont_n: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 40)]
+          decont_n          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_n          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 20us
+== kbw2-a4 KBW_OP=decont_n: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 40)]
+          decont_n          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_n          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 106us
+## spesh log: unbox_s on a boxed value
+== kbw2-c4 KBW_OP=unbox_s KBW_CONCRETE=1: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 41)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_s          r2(1),   r1(2), litui16(24)  # [001] unbox_s from a 
+          return_s          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 36us
+== kbw2-zz KBW_OP=unbox_s KBW_CONCRETE=1: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 41)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_s          r2(1),   r1(2), litui16(24)  # [001] unbox_s from a 
+          return_s          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 52us
+== kbw2-a4 KBW_OP=unbox_s KBW_CONCRETE=1: unbox_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 41)]
+          sp_getarg_o       r1(2), liti16(0)
+          sp_get_s          r2(1),   r1(2), litui16(24)  # [001] unbox_s from a 
+          return_s          r2(1)
+    Facts:
+          r1(2): usages=1, flags=9     KnTyp Concr (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 116us
+## spesh log: unbox_s on a type object
+== kbw2-c4 KBW_OP=unbox_s: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 41)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_s           r2(1),   r1(2)
+          return_s          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 24us
+== kbw2-zz KBW_OP=unbox_s: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 41)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_s           r2(1),   r1(2)
+          return_s          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 20us
+== kbw2-a4 KBW_OP=unbox_s: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          [Annotation: INS Deopt One After Instruction (idx 0 -> pc 20; line 41)]
+          sp_getarg_o       r1(2), liti16(0)
+          unbox_s           r2(1),   r1(2)
+          return_s          r2(1)
+    Facts:
+          r1(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r2(1): usages=1, flags=0    
+    Spesh slots:
+        0 = STable ()
+    JIT was successful and compilation took 84us
+## spesh log: decont_s on a boxed value
+== kbw2-c4 KBW_OP=decont_s KBW_CONCRETE=1: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 42)]
+          sp_get_s          r1(1),   r0(2), litui16(24)  # [000] decont_s from a 
+      BB 2 :
+        Instructions:
+          return_s          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 42us
+== kbw2-zz KBW_OP=decont_s KBW_CONCRETE=1: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 42)]
+          sp_get_s          r1(1),   r0(2), litui16(24)  # [000] decont_s from a 
+      BB 2 :
+        Instructions:
+          return_s          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 57us
+== kbw2-a4 KBW_OP=decont_s KBW_CONCRETE=1: decont_s of a boxed value: died 0, returned 200000, last result 7, last message [none]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 42)]
+          sp_get_s          r1(1),   r0(2), litui16(24)  # [000] decont_s from a 
+      BB 2 :
+        Instructions:
+          return_s          r1(1)
+    Facts:
+          r0(2): usages=1, flags=9     KnTyp Concr (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 166us
+## spesh log: decont_s on a type object
+== kbw2-c4 KBW_OP=decont_s: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 42)]
+          decont_s          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_s          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 17us
+== kbw2-zz KBW_OP=decont_s: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 42)]
+          decont_s          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_s          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 23us
+== kbw2-a4 KBW_OP=decont_s: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+      BB 0 :
+        Instructions:
+          no_op           
+      BB 1 :
+        Instructions:
+          sp_getarg_o       r0(2), liti16(0)
+          [Annotation: INS Deopt All (idx 0 -> pc 20; line 42)]
+          decont_s          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
+      BB 2 :
+        Instructions:
+          return_s          r1(1)
+    Facts:
+          r0(2): usages=1, flags=17    KnTyp TyObj (type: )
+          r1(1): usages=1, deopt=0, flags=0    
+    JIT was successful and compilation took 100us
+## ob188 (run-ob188.sh)
+kbw2-c4 damage: mode inlined-array-string: the location of the string member at byte 1206, 4 -> 10 (1 bytes)
+kbw2-c4 get 0: get refused: Internal error: an inlined member of a P6str
+kbw2-c4 bind 0: bind refused: Internal error: an inlined member of a P6str
+kbw2-zz damage: mode inlined-array-string: the location of the string member at byte 1206, 4 -> 10 (1 bytes)
+kbw2-zz get 0: get refused: Internal error: an inlined member of a P6str
+kbw2-zz bind 0: bind refused: Internal error: an inlined member of a P6str
+kbw2-a4 damage: mode inlined-array-string: the location of the string member at byte 1206, 4 -> 10 (1 bytes)
+kbw2-a4 get 0: get refused: Internal error: an inlined member of a P6str
+kbw2-a4 bind 0: bind refused: Internal error: an inlined member of a P6str

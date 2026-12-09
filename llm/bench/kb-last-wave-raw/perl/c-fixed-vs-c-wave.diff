@@ -1,0 +1,10 @@
+6,14d5
+< src/6model/serialization.c: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘MVMint32’ {aka ‘int’} [-Wsign-compare]
+< src/core/nativecall.c: warning: ‘parts.attribute_locations’ may be used uninitialized [-Wmaybe-uninitialized]
+< src/core/nativecall.c: warning: ‘parts.child_objs’ may be used uninitialized [-Wmaybe-uninitialized]
+< src/core/nativecall.c: warning: ‘parts.inlined_array_dimensions’ may be used uninitialized [-Wmaybe-uninitialized]
+< src/core/nativecall.c: warning: ‘parts.member_types’ may be used uninitialized [-Wmaybe-uninitialized]
+< src/core/nativecall.c: warning: ‘parts.memory’ may be used uninitialized [-Wmaybe-uninitialized]
+< src/core/nativecall.c: warning: ‘parts.num_attributes’ may be used uninitialized [-Wmaybe-uninitialized]
+< src/core/nativecall.c: warning: ‘parts.struct_offsets’ may be used uninitialized [-Wmaybe-uninitialized]
+< src/core/nativecall.c: warning: ‘parts.struct_size’ may be used uninitialized [-Wmaybe-uninitialized]
