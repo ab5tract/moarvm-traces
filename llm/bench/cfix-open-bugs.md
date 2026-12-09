@@ -179,6 +179,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB185 | with spesh on, a hot `die` loses its inlined subs from the backtrace: the full chain in 198 to 202 of 20,000 throws (20,000 of 20,000 with spesh off) | spesh inlining / backtrace (not placed) | reproduced (`ob-repro/KB5-spesh/review-followup/`), the same before and after Task 5 | an incomplete backtrace | from Raku | not placed; may be a known limit of inlining (the owner's ruling) |
 | OB186 | a thread asked to suspend while running that then enters a blocking call gets UNABLE+SUSPENDED and is counted as settled by global destruction; when it unblocks it spins in `MVM_gc_mark_thread_unblocked` reading `tc->instance`, which `MVM_vm_destroy_instance` frees last | core/threads.c, gc/orchestrate (C and Zig) | read (OB13's diagnosis, `kb-ob13.md`) | a use after free at exit | `--full-cleanup` with threads | shared; OB13's family |
 | OB187 | threads blocked on a mutex, condition variable or queue owned by an object wait on memory the gen2 sweep of global destruction frees | 6model/reprs (ReentrantMutex, ConditionVariable, ConcBlockingQueue) | read (the same) | a use after free at exit | `--full-cleanup` with threads | shared; OB13's family |
+| OB188 | `MVM_nativecall_inlined_get`, `MVM_nativecall_inlined_bind` and the bind's struct branch ignore what `native_struct_parts` returns (gcc: 8 × `-Wmaybe-uninitialized`); the 0 return looks unreachable from the callers, not proven | core/nativecall.c (from Task 4's `d3d614cb2`) | read (gcc warnings of the Perl build, `kb-task7.md`) | uninitialised reads if reachable | - | this campaign's code; checked in the OB182/OB183 wave |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -235,7 +236,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB13 | fixed on `zig-known-bugs` (`c0c9064c5`: `MVM_thread_sleep` unblocks in C; cause in `kb-ob13.md`; upstream's bug), rate at the committed tip in the evidence job | found 2026-11-17; diagnosed by "the other known bugs", 2026-12-09 |
 | OB14 | fixed in the port (branch `zig-safe-build`, merged into `zig-hash-engine` 2026-12-04) | stage B, 2026-12-04 |
 | OB15a | explained: the known clang and dyncall failure, not a defect of the port's code; it is the one failing file of Rakudo's `make test` on every prefix but the Debug build `kb5-d4`, where tests 17-18 pass (2026-12-09) | 2026-12-04 |
-| OB15b | open (the Perl build path of the port's change was never exercised) | - |
+| OB15b | exercised and fixed on `zig-known-bugs` (`14690dead`: `build/Makefile.in` HEADERS lacked `hash_internal_strategies.h`); Configure.pl plain, `--zig`, `--zig --cc=zig`: build, install and nqp `make test` pass (`kb-task7.md`) | - |
 | OB15c | **the C side closed in the port** (`-Dasan`, prefixes `kba-c4` and `kba-zz`); **the Zig side has an instrument** (valgrind 3.22 in a podman container, `kb-valgrind.md`, prefixes `kbv-zz` and `kbv-c4`); open for memory inside the collector's own blocks, which neither instrument watches | "the other known bugs", Task 7 first item, 2026-12-08: `69e71d642`, `d38ddd6d8`; `kb-asan.md`, `kb-valgrind.md` |
 | OB15d | gone with area K | ob-fixes, 2026-11-24 |
 | OB16 | fixed in the port (the message) | ob-fixes, 2026-11-24 |
@@ -249,7 +250,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB24 | struck: not a defect as registered (the object read is old and rooted on every path; comment and Debug assertion `56a479c10`); its one hole is OB121 (`kb-small.md`) | - |
 | OB25 | fixed on `zig-known-bugs` (`3d570cf61`, S1 W2': the wrappers retry with one byte when the allocator returns NULL for a zero size; `kb-small.md`), review and evidence pending | - |
 | OB26 | fixed in the port (branch `zig-safe-build`) | stage B, 2026-12-04 |
-| OB27 | open (Debug only; not investigated) | - |
+| OB27 | fixed on `zig-known-bugs` (`d47a6874e`: Zig 0.17.1's self-hosted x86_64 backend, used for Debug test binaries, writes a libmoar.so thread-local as if local, with no TPOFF relocation; the shim tests now use LLVM; `kb-task7.md`) | - |
 | OB28 | **fixed in the port** (shared C: P6opaque.c) | ported-bugs interlude, area E, 2026-12-07: `bacb2bd5e` (one function, no change), `3431d45ce` (the fix); the same division in the native-call REPRs is OB41 |
 | OB29 | fixed on `zig-known-bugs` (`5ca80115c`; `kb-spesh.md`), review and evidence pending | - |
 | OB30 | **fixed in the port** | ported-bugs interlude, area A, 2026-12-07: `06da51ea0` (C), `0f59bb09c` (Zig) |
@@ -363,6 +364,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB185 | open; not in a task | found by the review of the follow-up wave, 2026-12-09 |
 | OB186 | open; not in a task | found by OB13's diagnosis, 2026-12-09; read only |
 | OB187 | open; not in a task | the same |
+| OB188 | open; checked in the OB182/OB183 wave | found by Task 7 (OB15b), 2026-12-09 |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
