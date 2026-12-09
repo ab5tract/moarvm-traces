@@ -307,6 +307,9 @@ of the `throw: ... name-count` rows. Recommended: keep it, or approve "P6opaque'
 attributes of a class out of range (%PRId64)." for a later commit. The alternative of the brief, leaving
 the case as today, would keep an unchecked allocation size in the lines that were rewritten.
 
+**Ruled by the owner, 2026-12-09 ("E1-E4: yes", E3 being this Q1): the text "Serialization error:
+P6opaque's number of attributes of a class out of range (%PRId64)." for this case.**
+
 **Q2. P9** (section 4): to be applied by the wave that next edits `serialization.c`, or by me when that
 file is free. Recommended: the wave's agent applies `fix/p9/p6opaque-half.patch` and steps 1 and 3 as two
 commits (`serialization.c` first), then runs `KB2-repossession/run.sh` with `KB2_ONLY=layout` on a
@@ -661,6 +664,9 @@ as the release builds. The rest of KB3's `run.sh` was not run on the Debug build
 is the attribute's slot, as in the "Duplicate box_target" messages). The check would stand in the first
 pass, where the spec of a flattened type is read. Nothing reaches it today; it would make `compose`
 agree with the two readers. Recommended: approve the text, or rule that `compose` needs none.
+
+**Ruled by the owner, 2026-12-09 ("E1-E4: yes", E4 being this Q3): the check in `compose`'s first pass,
+with the text above.**
 
 ### 10.9 Candidates for the register (texts for OB81 on; nothing is entered)
 

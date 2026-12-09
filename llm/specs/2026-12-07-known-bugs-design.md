@@ -252,6 +252,11 @@ commit, outside the working tree, so that it can run beside a task that changes 
 
 ## Rulings asked of the owner
 
+- 2026-12-09, Task 4 and the open texts of Tasks 2 and 3 (verbatim): "Q1a-Q7i: your recommendation; T: yes;
+  E1-E4: yes". Task 4's rulings in `bench/kb-nativecall-proposal.md` 5.1; E1 and E2 (OB72's exception;
+  every exception that leaves the reader removes it) in `bench/kb-repossession-part2.md`; E3 (the class
+  name count text) and E4 (`compose` refuses an alignment of 0, OB82) in `bench/kb-p6opaque.md`.
+
 Answered by the owner on 2026-12-07: "1. yes; 2. all are in; 3. add the layout check". The questions as
 they were asked:
 

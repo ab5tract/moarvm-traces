@@ -1910,6 +1910,43 @@ strike any:
 | Q7h | OB108, `MVM_oops` on a string argument | in; out | in |
 | Q7i | OB109, strings never freed | in; out | out |
 
+### 5.1 The owner's answers (2026-12-09)
+
+Verbatim: "Q1a-Q7i: your recommendation; T: yes; E1-E4: yes". So:
+
+| | Ruled |
+|---|---|
+| Q1a | copy |
+| Q1b | (i) refuse a value not of the member's own type |
+| Q1c | (i) refuse a type object |
+| Q1d | (ii) a value of known length only, its counted elements copied, the rest of the room zeroed; and, as the controller recommended to the owner beside the table ("a value with more elements than the member is cut silently under all three options; I would refuse it instead"), a value with more counted elements than the member has is **refused**, text below |
+| Q1e | (i) refuse a `HAS` array in a CUnion at compose |
+| Q1f | (ii) keep the layout of an inlined array of structs or unions; refuse get, bind accepts only an array with no counted element |
+| Q1g | (i-b) the declared dimension, kept as a tail of the row, the format version unchanged; **on the condition** the controller put to the owner: the fix first proves the two writer properties it rests on (REPR data written last; rows contiguous, in index order; repossessed rows and rows read through `MVM_serialization_force_stable` included) with a test; if they do not hold, the question goes back to the owner rather than falling back on its own |
+| Q1h | (i) an inlined array of pointer elements accepts only a bind of an array with no counted element |
+| Q1i | (i) the view takes over the bound struct value's cached children |
+| Q2 | (a) one byte for both `nativesizeof` and `nativecast` |
+| Q3a | (i) accept a dimension of 0; a negative one is refused |
+| Q3b | (i) 2,147,483,647 bytes; the specialiser leaves an access alone whose offset does not fit its 16-bit operand |
+| Q4 | (a) refuse a second build of a built body; a read body (no handle) is freed and built; nqp's `t/nativecall/01-basic.t` line 86 is changed to build `$ptrprint` (an nqp commit on `zig-hash-strategies`) |
+| Q5 | (a) P1 as it is: P6int's existing refusal at the declaration |
+| Q7a | OB91 in |
+| Q7b | OB90 out |
+| Q7c | OB92 in |
+| Q7d | OB95 out |
+| Q7e | OB102 in |
+| Q7f | OB106 in |
+| Q7g | OB105 out |
+| Q7h | OB108 in |
+| Q7i | OB109 out |
+| T | the texts of section 4 as proposed |
+
+The text for Q1d's refusal of a longer value, not in section 4 and so not covered by T (the controller's,
+in the form of its neighbours; the owner can change it):
+`Cannot store a CArray of %"PRIu64" elements in an inlined CArray slot of %"PRId64" elements in CStruct`
+
+Everything under "Decided by the author" stands.
+
 ## 6. For the register (revised after the re-review)
 
 Notes per entry (the register is not edited here):

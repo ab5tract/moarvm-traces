@@ -385,6 +385,9 @@ No STable at index %PRId64 of serialization context '%s': the slot is empty and 
 No code object at index %PRId64 of serialization context '%s': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
 ```
 
+**Ruled by the owner, 2026-12-09 ("E1-E4: yes", E1 being this Q1): an exception, from the three
+demands, with the three texts above.**
+
 ### Q2. Should every exception that leaves the reader remove it, as the reader's own refusal does?
 
 Today, and after this part: `fail_deserialize` removes the reader, so the context is dead (and Q1's case
@@ -411,6 +414,9 @@ Removing the reader on every throw would make the two kinds of failure one: a lo
 whole. It changes what a program sees after such a throw (lookups in that context then meet Q1's answer
 where they get objects today), so it is the owner's. Recommendation: yes, once Q1 has an answer; before
 that it would trade stubs for crashes.
+
+**Ruled by the owner, 2026-12-09 ("E1-E4: yes", E2 being this Q2): yes, every exception that leaves the
+reader removes it, together with Q1's exception.**
 
 ## 10. Callers, the format, and reach from Raku
 
