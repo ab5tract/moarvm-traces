@@ -180,6 +180,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB186 | a thread asked to suspend while running that then enters a blocking call gets UNABLE+SUSPENDED and is counted as settled by global destruction; when it unblocks it spins in `MVM_gc_mark_thread_unblocked` reading `tc->instance`, which `MVM_vm_destroy_instance` frees last | core/threads.c, gc/orchestrate (C and Zig) | read (OB13's diagnosis, `kb-ob13.md`) | a use after free at exit | `--full-cleanup` with threads | shared; OB13's family |
 | OB187 | threads blocked on a mutex, condition variable or queue owned by an object wait on memory the gen2 sweep of global destruction frees | 6model/reprs (ReentrantMutex, ConditionVariable, ConcBlockingQueue) | read (the same) | a use after free at exit | `--full-cleanup` with threads | shared; OB13's family |
 | OB188 | `MVM_nativecall_inlined_get`, `MVM_nativecall_inlined_bind` and the bind's struct branch ignore what `native_struct_parts` returns (gcc: 8 × `-Wmaybe-uninitialized`); the 0 return looks unreachable from the callers, not proven | core/nativecall.c (from Task 4's `d3d614cb2`) | read (gcc warnings of the Perl build, `kb-task7.md`) | uninitialised reads if reachable | - | this campaign's code; checked in the OB182/OB183 wave |
+| OB189 | the P6 family's spesh lowering (P6int `unbox_i`/`decont_i`/`unbox_u`/`decont_u`, P6num `unbox_n`/`decont_n`, P6str `unbox_s`/`decont_s`) rewrites to `sp_get_*` without a concreteness fact: on a type object specialised code returns 0, a denormal, or a null string where the interpreter refuses | 6model/reprs/P6int.c, P6num.c, P6str.c; Zig `p6/shared.zig` `lowerToDirectRead` | reproduced (`kb-last-wave-raw/`) | a silent wrong value | from nqp | C and Zig; OB183's sibling |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -358,13 +359,14 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB171 | open; not in a task | the same |
 | OB180 | open; not in a task | found by Task 5, 2026-12-09; `kb-spesh.md` |
 | OB181 | fixed on `zig-known-bugs` (`3b7c7aca3`: `run_handler` walks from the frame this throw set, origin set by CAS; `kb-spesh.md` "After the review"), review and evidence pending | found by Task 5, cause by its review, 2026-12-09 |
-| OB182 | open; in the campaign by the owner's ruling of 2026-12-09 ("yes") | found by the review of Task 5's fix, 2026-12-09 |
-| OB183 | open; in the campaign by the owner's ruling of 2026-12-09 ("yes") | found by the review of Task 5's fix, 2026-12-09 |
+| OB182 | fixed on `zig-known-bugs` (`0602263cd`, `u64toa_jeaiii`; `kb-last-wave.md`), review and evidence pending | found by the review of Task 5's fix, 2026-12-09 |
+| OB183 | fixed on `zig-known-bugs` (`ee7efb9a4`, C and Zig: rewrite only on a concrete fact; siblings OB189), review and evidence pending | found by the review of Task 5's fix, 2026-12-09 |
 | OB184 | open; not in a task | the same |
 | OB185 | open; not in a task | found by the review of the follow-up wave, 2026-12-09 |
 | OB186 | open; not in a task | found by OB13's diagnosis, 2026-12-09; read only |
 | OB187 | open; not in a task | the same |
-| OB188 | open; checked in the OB182/OB183 wave | found by Task 7 (OB15b), 2026-12-09 |
+| OB188 | partly fixed (`619ec4a51`): the outer calls are unreachable and now `MVM_oops`; the value parts are reachable from a damaged row (an inlined member of kind CArray whose type is another REPR: SIGSEGV before), now refused with the get's text; whether the reader should refuse such a row is a question to the owner | found by Task 7 (OB15b), 2026-12-09 |
+| OB189 | fixed on `zig-known-bugs` (`1d24998c6`, C and Zig), review and evidence pending | found by the OB183 sibling check, 2026-12-09 |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
