@@ -213,7 +213,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB19 | fixed in the port for pop and shift | ob-fixes, 2026-11-24 |
 | OB20 | gone with area K | ob-fixes, 2026-11-24 |
 | OB21 | fixed in the port | ob-fixes, 2026-11-24 |
-| OB22 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `cb918374b`: `nqp::slice` of an object with a positional delegate is refused, the owner 2026-12-08) | - |
+| OB22 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `cb918374b`: `nqp::slice` of an object with a positional delegate is refused, the owner 2026-12-08) | - |
 | OB23 | open (the read_buf/write_buf pair is fixed under OB3) | - |
 | OB24 | open | - |
 | OB25 | open | - |
@@ -234,7 +234,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB40 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P2 `1bb6296c7`: a row with another width or signedness is refused; `kb-repossession.md`. Found by the interlude, 2026-12-07 |
 | OB41 | open (shared C: CStruct, CPPStruct, CUnion, `nativecallsizeof`; with D12 of `p6-differences.md`) | found by the interlude, 2026-12-07 |
 | OB42 | open (shared C) | found by the interlude, 2026-12-07 |
-| OB43 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `4e2dafe1c`) | found by the interlude, 2026-12-07 |
+| OB43 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `4e2dafe1c`) | found by the interlude, 2026-12-07 |
 | OB44 | **fixed in the port** (state after the interlude; in P6int and P6num, where the stub's answer is given, not in P6opaque) | "the other known bugs", Task 1, 2026-12-07: `5284efcb0` (C), `8e0013c8c` (Zig); `kb-ob44.md`. Open at the interlude's end (a segfault from nqp and from Rakudo: `pb-evidence.md`) |
 | OB45 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P2 `1bb6296c7`: a row with another slot type or element size is refused; `kb-repossession.md`. Found by the interlude, 2026-12-07 |
 | OB46 | open (shared C: the specialiser; older than the interlude, the same at its start and its tip) | found by the interlude's final review, 2026-12-07 |
@@ -244,8 +244,8 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB50 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P2 `1bb6296c7`: a row with another layout is refused, for P6opaque and the six other REPRs; one limit for the struct REPRs in the entry's status line; `kb-repossession.md`. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB51 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P3 `bfdd27f90`, completed after the review by `8a5bb530d` (a row whose REPR name is no REPR's, or missing, is refused as a conflict too, without a lookup that throws): the slot and the row's REPR are checked where the entry is read; `kb-repossession.md` sections 5 and 12.1. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB52 | **fixed in the port** (shared C) | "the other known bugs", Task 2, 2026-12-08: P4 `3bd9ddd23`: the copy takes what the source holds and the new block takes; `kb-repossession.md`. Found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
-| OB53 | fixed on `zig-known-bugs`, evidence and review pending (`76fdc99f5`, `39ab3df93`: an exception puts back the gen2 count, the working count, the read position and the mutex; `kb-repossession-part2.md`) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
-| OB54 | fixed on `zig-known-bugs`, evidence and review pending (`17447ad80`: the container spec and data are read aside and exchanged with the row) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
+| OB53 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (`76fdc99f5`, `39ab3df93`: an exception puts back the gen2 count, the working count, the read position and the mutex; `kb-repossession-part2.md`) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
+| OB54 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (`17447ad80`: the container spec and data are read aside and exchanged with the row) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB55 | open (shared C: CArray, P6opaque; read only but one throw). Its MultiDimArray item no longer happens since Task 2's fix, 2026-12-08 (`kb-repossession.md` section 11) | found by "the other known bugs", Task 2 Step 0, 2026-12-07 |
 | OB56 | open (shared C: `exceptions.c`, `frame.c`, `callstack.c`; run on the AddressSanitizer builds, not fixed; **seen on an ordinary Debug build too, 2026-12-09**: Rakudo's `make test` on `kb5-d4` (`-Doptimize=debug -Dzig-reprs=false`, `240095695`), the same file, SIGSEGV after 4 of its 10 tests, the crashing thread in `run_handler` from `MVM_exception_throwobj`; stacks in `kb-p6opaque-raw/tip/debug-suite-crash-26-channel.txt`) | found by "the other known bugs", the AddressSanitizer build's suites, 2026-12-08; `kb-asan.md` section 8.1 |
 | OB57 | open (shared C: MultiDimArray, `nativecall.c`; run once with leak detection on, not triaged, not fixed) | found by "the other known bugs", the AddressSanitizer build's leak trial, 2026-12-08; `kb-asan.md` section 8.2 |
@@ -253,16 +253,16 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB59 | open (shared C: CStruct, CPPStruct, CUnion; read only) | found by "the other known bugs", Task 2's fix, 2026-12-08; `kb-repossession.md` section 11 |
 | OB60 | open (shared C: the specialiser; no effect known; kept out of valgrind's reports by `kb-valgrind-raw/kbv.supp`) | found by "the other known bugs", the valgrind container runs, 2026-12-08; `kb-valgrind.md` sections 8 and 14 |
 | OB61 | open (cause unknown; not Task 2's fix; not the Zig collector: the C collector has it, 1 in 25; the entry is changed after it is pushed, by what is not known) | found by "the other known bugs", the AddressSanitizer suite of Task 2's final evidence, 2026-12-08; `kb-repossession.md` section 13.1, `kb-ob61.md`, `ob-repro/OB61-collector-worklist/` |
-| OB62 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `e8211b6d7`) | found by "the other known bugs", Task 3 Step 0, 2026-12-08; `ob-repro/KB3-p6opaque/` |
+| OB62 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `e8211b6d7`) | found by "the other known bugs", Task 3 Step 0, 2026-12-08; `ob-repro/KB3-p6opaque/` |
 | OB63 | open; the owner 2026-12-08: fixed in the JIT in Task 5 (the offset operands and the size operand of `sp_fastcreate`) | the same |
-| OB64 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `cb06d49bf`) | the same |
-| OB65 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `972308381`; the limits are refusals: 65,528 bytes, 32,768 attributes, 65,535 classes) | the same |
-| OB66 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `d56ae135b`) | the same; read only |
+| OB64 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `cb06d49bf`) | the same |
+| OB65 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `972308381`; the limits are refusals: 65,528 bytes, 32,768 attributes, 65,535 classes) | the same |
+| OB66 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `d56ae135b`) | the same; read only |
 | OB67 | open; not in Task 3 | the same; read only |
-| OB68 | fixed on `zig-known-bugs`, evidence and review pending (`9d4b3f891`) | the same |
-| OB69 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `6e44154e1`) | found by the review of the P6opaque proposal, 2026-12-08; `kb-reviews.md` |
-| OB70 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `81ae10fdf`) | the same |
-| OB71 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `b5b4d711c`) | the same |
+| OB68 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (`9d4b3f891`) | the same |
+| OB69 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `6e44154e1`) | found by the review of the P6opaque proposal, 2026-12-08; `kb-reviews.md` |
+| OB70 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `81ae10fdf`) | the same |
+| OB71 | fixed on `zig-known-bugs`, reviewed, evidence at the tip 2026-12-09 (`kb-p6opaque.md` 11; valgrind and the spectest still to run) (Task 3, `kb-p6opaque.md`: `b5b4d711c`) | the same |
 | OB72 | open; waits for the owner's answer (Q1 of `kb-repossession-part2.md`: an exception text) | found by "the other known bugs", Task 2 second part, 2026-12-08 |
 | OB73 | open; not in a task | the same; read only |
 | OB74 | open; not in a task | the same; read only |

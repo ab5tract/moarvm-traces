@@ -1,0 +1,8 @@
+before: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-p6opaque-raw/fix/p9/final/kb3/summary.tsv (258 rows)
+after:  <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb5/rows/kb3/summary.tsv (258 rows)
+in both: 258; the same: 257; changed: 1; only after: 0; only before, among the prefixes of after: 0
+
+big: 4200 object attributes, slot 4150 probed:  big-4200.nqp
+  changed in 1 of 4 (prefix, setting) pairs; shown: c4 spesh
+  before: exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed
+  after:  exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: some gave something else than the bound string

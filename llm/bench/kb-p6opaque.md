@@ -774,3 +774,50 @@ Not run by me. Prefixes at `e8c4fe554` are called W-c4, W-c3, W-zz, W-a4, W-az, 
   `final-rows.sh` and the comparisons). `p6opaque-half.patch` and the two `unit-*.txt` beside them are
   the fix agent's.
 
+
+## 11. Evidence at the tip (2026-12-09)
+
+One job, `kb-repossession-raw/evidence-tip.sh`, at `240095695` (the code of Task 2's second part, Task 3
+and the wave; no `src/` commit after it), 2026-12-09 00:30 to 03:20 CET. Prefixes `kb5-c4`
+(`-Dzig-reprs=false`), `kb5-c3`, `kb5-zz`, AddressSanitizer `kb5-a4` and `kb5-az`, Debug `kb5-d4`
+(`-Doptimize=debug -Dzig-reprs=false`). Outputs, the home directory replaced: `kb-p6opaque-raw/tip/`.
+Everything here is **[run]**. It covers Task 2's second part as well (`kb-repossession-part2.md` 15).
+
+| Stage | Result |
+|---|---|
+| build, six prefixes | exit 0 |
+| unit tests, three configurations (`-Dzig-reprs` default, `VMArray`, `false`) | 337 of 349 pass, 12 skipped, each; `repr-test` 159 of 159 |
+| reproduction rows of Task 2 (`KB2-repossession/run.sh`) | ordinary 486 of 486, AddressSanitizer 324 of 324, Debug 162 of 162 the same as the kept outputs |
+| rows of Task 2's second part (`run-part2.sh`) | ordinary 78 of 78, AddressSanitizer 104 of 104, Debug 26 of 26 the same |
+| rows of Task 3 (`KB3-p6opaque/run.sh`) | AddressSanitizer 314 of 314 the same; ordinary 257 of 258: `big-4200.nqp` on `kb5-c4` with spesh exits 139 before and after and printed one line more before it (OB63, the JIT's signed offset, Task 5); Debug 129 rows, each equal to `kb5-c4`'s |
+| rows of Task 3 from Raku (`run-raku.sh`) | 26 of 26 the same |
+| OB44's reproductions (`ob-repro/OB44-*`, three runners) | every row exit 0, as after its fix |
+| start of `rakudo-m -e ''`, 60 runs | median 94.4 ms (`kb3-zz` 94.1, `kb4-zz` 93.8); peak RSS medians within 70 KiB |
+| instruction counts | `tip/cost/`: section 11.1 |
+| differential C against Zig (`kb5-c4`, `kb5-zz`), and each against `kb4`'s | identical, three runs a side, both settings, both directions of the serialization read; exit 0 each |
+| the same three for `kb4` (Task 2's second part alone; base `kb3`) | identical, exit 0 each |
+| nqp `make test` | PASS on `kb5-c4`, `kb5-zz`, `kb5-d4` (150 files, 13,746 tests) |
+| Rakudo `make test`, `kb5-c4` and `kb5-zz` | the base's verdict lists (`pb0-zz`): OB15a's file only |
+| Rakudo `make test`, Debug `kb5-d4` | two files differ from the base's list: `t/04-nativecall/02-simple-args.t` passes there (OB15a does not show on a Debug build), and `t/02-rakudo/26-channel-closed-promise-race.t` is a SIGSEGV after 4 of its 10 tests, the crashing thread in `run_handler` from `MVM_exception_throwobj`: OB56's race (`tip/debug-suite-crash-26-channel.txt`), not a path of this campaign's fixes |
+| the new refusal texts in the suites' outputs | 0 lines each ("P6opaque's layout needs an object of", "missing attribute name", "changed while the type was composed", "Incompatible attribute layouts", "out of range") |
+| AddressSanitizer suites (`kb5-az`: nqp build, test, install; Rakudo build, test) | nqp PASS, no report; Rakudo: one report, OB56's (`run_handler`, exceptions.c 401, `tip/asan-suites/report-26-channel.txt`), and OB15a's file; the verdict lists equal those of Task 2's final evidence but for `t/12-rakuast/sub.rakutest`, which passed this time (OB61, 1 run) |
+
+The two stage exits that are not 0 in `tip/evidence.log`: `rows` (the job asked for the Raku reference
+under the wrong file name, `summary.tsv` for `summary-raku.tsv`; compared by hand afterwards,
+`tip/rows/compare-kb3-raku.txt`, with the Debug comparison `compare-kb3-debug-with-c4.txt`; and the one
+OB63 row above) and `suites` (the Debug build's list, above).
+
+### 11.1 Cost, `kb4-c4` to `kb5-c4`, user instructions
+
+A rebless (`change_type`) in a loop of 500,000, the two types with distinct name objects: 1 attribute
+1,206.9M to 1,293.7M (+174 a rebless); 8 attributes 1,249.3M to 1,788.0M (+1,077); 64 attributes
+1,367.3M to 5,679.6M (+8,625, about 135 an attribute: the comparison of the names as strings). With the
+same name objects (`rebless/rebless-loop-same-names.nqp`): +46, +262, +1,768 (about 27 an attribute).
+200,000 `42 but R` in Raku: 50,335M to 50,393M (+0.12%, about 290 a mixin). `rakudo-m -e ''`: 822.7M to
+832.3M (+1.2%). The census before the fix saw 123,462 `change_type` calls in the builds and suites, all
+between types of one layout.
+
+### 11.2 Not run
+
+Valgrind in the container on the rows at this commit (its last run is at `d38ddd6d8`); the spectest
+(Task 8, on the latest roast); the full-cleanup runs (Task 8).

@@ -595,3 +595,11 @@ its three new ones: `kb-p6opaque.md` 10.6.
 Not run in the wave: section 12's suites, the spectest, valgrind, cost. What the evidence job should run
 for the wave is in `kb-p6opaque.md` 10.10.
 
+
+## 15. Evidence at the tip (2026-12-09)
+
+Run with Task 3's, one job at `240095695`: `kb-p6opaque.md` section 11, outputs `kb-p6opaque-raw/tip/`.
+For this part: the 13 rows of `run-part2.sh` are the same as the kept outputs on the ordinary builds (78
+of 78), the AddressSanitizer builds (104 of 104) and the Debug build (26 of 26); the unit tests pass; the
+differentials at `777ad9baa` (`kb4` against `kb3`, and C against Zig) and at the tip are identical; the
+suites give the base's verdicts but for OB56's file on the Debug build. Not run: valgrind on these rows.

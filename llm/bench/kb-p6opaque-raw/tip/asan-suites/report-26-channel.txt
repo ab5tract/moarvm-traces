@@ -1,0 +1,31 @@
+=================================================================
+==3080396==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7fc68f07241e bp 0x7bc683aa54d0 sp 0x7bc683aa5420 T18)
+==3080396==The signal is caused by a WRITE memory access.
+==3080396==HINT: address points to the zero page.
+    #0 0x7fc68f07241e in run_handler <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39
+    #1 0x7fc68f07470e in MVM_exception_throwobj <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:812:5
+    #2 0x7fc68f0a36d0 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #3 0x7fc68f0f761c in start_thread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:101:5
+    #4 0x7fc68fd1a6a6 in asan_thread_start /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:306:28
+    #5 0x7fc68da98041  (/usr/lib/libc.so.6+0x98041) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7fc68db2072b  (/usr/lib/libc.so.6+0x12072b) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+
+==3080396==Register values:
+rax = 0x0000000000000012  rbx = 0x00007bc683aa5420  rcx = 0x0000000000000000  rdx = 0x0000000000000028  
+rdi = 0x00007c068cfb1f50  rsi = 0x00007bc66afa6b08  rbp = 0x00007bc683aa54d0  rsp = 0x00007bc683aa5420  
+ r8 = 0x0000000000000000   r9 = 0x00007fffffffff01  r10 = 0x00007fffffffff01  r11 = 0x230ffc45365a3301  
+r12 = 0x00007bc67af97628  r13 = 0x00007bc67af97600  r14 = 0x00007bc66afa6a68  r15 = 0x00007bc66ac93c70  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/exceptions.c:401:39 in run_handler
+Thread T18 created by T0 here:
+    #0 0x7fc68fcff838 in pthread_create /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:317:3
+    #1 0x7fc68ef87cad in uv_thread_create_ex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libuv/src/unix/thread.c:181:9
+    #2 0x7fc68ef87a75 in uv_thread_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libuv/src/unix/thread.c:129:10
+    #3 0x7fc68f0f71bf in MVM_thread_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:185:18
+    #4 0x7fc68f088803 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3879:17
+    #5 0x000001003931 in main <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #6 0x7fc68da27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7fc68da278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x000001003294 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb5-az/bin/moar+0x1003294)
+
+==3080396==ABORTING
