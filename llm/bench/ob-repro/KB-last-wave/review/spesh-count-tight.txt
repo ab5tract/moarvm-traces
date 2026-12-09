@@ -1,0 +1,64 @@
+== kbo-c4: 4000030000000
+    sp_get_i64                               117
+    sp_get_[iun][0-9]* \|sp_get_s            158
+    sp_p6oget_[ins]                          85
+    specialized from elems on VMArray        34
+     from a                                  115
+    ^ *elems                                 39
+    ^ *unbox_[insu]                          2
+    ^ *decont_[insu]                         0
+      1     raw-elems:       sp_get_i64        r4(2),   r3(4), litui16(24)  # [006] specialized from elems on VMArray
+      1     p6-round:       sp_decont        r18(3),  r13(2)
+      1     p6-round:       sp_p6oget_n      r14(1),  r10(1), litui16(8)
+      1     p6-round:       sp_p6oget_n      r14(2),  r10(1), litui16(8)
+      1     p6-unbox:       sp_get_i64        r3(1),   r2(4), litui16(24)  # [004] unbox_i from a int
+      1     p6-unbox:       sp_get_o          r2(5),   r1(3), litui16(40)
+      1     p6-unbox:       sp_get_o          r2(6),   r1(3), litui16(40)
+== kbw2-c4: 4000030000000
+    sp_get_i64                               117
+    sp_get_[iun][0-9]* \|sp_get_s            158
+    sp_p6oget_[ins]                          85
+    specialized from elems on VMArray        34
+     from a                                  115
+    ^ *elems                                 39
+    ^ *unbox_[insu]                          2
+    ^ *decont_[insu]                         0
+      1     raw-elems:       sp_get_i64        r4(2),   r3(4), litui16(24)  # [006] specialized from elems on VMArray
+      1     p6-round:       sp_decont        r18(3),  r13(2)
+      1     p6-round:       sp_p6oget_n      r14(1),  r10(1), litui16(8)
+      1     p6-round:       sp_p6oget_n      r14(2),  r10(1), litui16(8)
+      1     p6-unbox:       sp_get_i64        r3(1),   r2(4), litui16(24)  # [004] unbox_i from a int
+      1     p6-unbox:       sp_get_o          r2(5),   r1(3), litui16(40)
+      1     p6-unbox:       sp_get_o          r2(6),   r1(3), litui16(40)
+== kb7-zz: 4000030000000
+    sp_get_i64                               117
+    sp_get_[iun][0-9]* \|sp_get_s            158
+    sp_p6oget_[ins]                          85
+    specialized from elems on VMArray        34
+     from a                                  115
+    ^ *elems                                 39
+    ^ *unbox_[insu]                          2
+    ^ *decont_[insu]                         0
+      1     raw-elems:       sp_get_i64        r4(2),   r3(4), litui16(24)  # [006] specialized from elems on VMArray
+      1     p6-round:       sp_decont        r18(3),  r13(2)
+      1     p6-round:       sp_p6oget_n      r14(1),  r10(1), litui16(8)
+      1     p6-round:       sp_p6oget_n      r14(2),  r10(1), litui16(8)
+      1     p6-unbox:       sp_get_i64        r3(1),   r2(4), litui16(24)  # [004] unbox_i from a int
+      1     p6-unbox:       sp_get_o          r2(5),   r1(3), litui16(40)
+      1     p6-unbox:       sp_get_o          r2(6),   r1(3), litui16(40)
+== kbw2-zz: 4000030000000
+    sp_get_i64                               117
+    sp_get_[iun][0-9]* \|sp_get_s            158
+    sp_p6oget_[ins]                          85
+    specialized from elems on VMArray        34
+     from a                                  115
+    ^ *elems                                 39
+    ^ *unbox_[insu]                          2
+    ^ *decont_[insu]                         0
+      1     raw-elems:       sp_get_i64        r4(2),   r3(4), litui16(24)  # [006] specialized from elems on VMArray
+      1     p6-round:       sp_decont        r18(3),  r13(2)
+      1     p6-round:       sp_p6oget_n      r14(1),  r10(1), litui16(8)
+      1     p6-round:       sp_p6oget_n      r14(2),  r10(1), litui16(8)
+      1     p6-unbox:       sp_get_i64        r3(1),   r2(4), litui16(24)  # [004] unbox_i from a int
+      1     p6-unbox:       sp_get_o          r2(5),   r1(3), litui16(40)
+      1     p6-unbox:       sp_get_o          r2(6),   r1(3), litui16(40)

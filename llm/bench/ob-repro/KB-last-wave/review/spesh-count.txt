@@ -1,0 +1,80 @@
+== kbo-c4: 240250000
+    sp_get_i64                               117
+    sp_get_[iun][0-9]* \|sp_get_s            159
+    sp_p6oget_[ins]                          93
+    specialized from elems on VMArray        34
+     from a                                  112
+    ^ *elems                                 42
+    ^ *unbox_[insu]                          3
+    ^ *decont_[insu]                         0
+      1     count-elems:     12 = Instance (BOOTStaticFrame) - 'elems' (6980)
+      1     count-elems:     6 = Instance (BOOTCode) - 'elems' (6980)
+      1     count-elems:       const_s           r6(6), lits(elems)
+      1     count-elems:       set              r18(1),   r0(6)  # [009] inline of 'elems' (6980) candidate 0
+      1     count-elems:       sp_decont         r9(7),   r0(4)
+      1     count-elems:       sp_get_i64       r31(2),  r25(4), litui16(24)
+      1     count-elems:       sp_p6oget_bi     r11(4),  r7(12), litui16(8)  # [017] decont_i a Int
+      1     raw-elems:       sp_get_i64        r4(2),   r3(4), litui16(24)  # [006] specialized from elems on VMArray
+      1     unbox-int:       sp_p6oget_bi      r3(1),   r2(4), litui16(8)  # [006] unbox_i a Int
+      1     unbox-num:       sp_p6oget_n       r3(1),   r2(4), litui16(8)  # [006] unbox_n a Num
+      1     unbox-str:       sp_p6oget_s       r3(1),   r2(4), litui16(8)  # [006] unbox_s a Str
+== kbw2-c4: 240250000
+    sp_get_i64                               117
+    sp_get_[iun][0-9]* \|sp_get_s            159
+    sp_p6oget_[ins]                          93
+    specialized from elems on VMArray        34
+     from a                                  112
+    ^ *elems                                 42
+    ^ *unbox_[insu]                          3
+    ^ *decont_[insu]                         0
+      1     count-elems:     12 = Instance (BOOTStaticFrame) - 'elems' (6980)
+      1     count-elems:     6 = Instance (BOOTCode) - 'elems' (6980)
+      1     count-elems:       const_s           r6(6), lits(elems)
+      1     count-elems:       set              r18(1),   r0(6)  # [009] inline of 'elems' (6980) candidate 0
+      1     count-elems:       sp_decont         r9(7),   r0(4)
+      1     count-elems:       sp_get_i64       r31(2),  r25(4), litui16(24)
+      1     count-elems:       sp_p6oget_bi     r11(4),  r7(12), litui16(8)  # [017] decont_i a Int
+      1     raw-elems:       sp_get_i64        r4(2),   r3(4), litui16(24)  # [006] specialized from elems on VMArray
+      1     unbox-int:       sp_p6oget_bi      r3(1),   r2(4), litui16(8)  # [006] unbox_i a Int
+      1     unbox-num:       sp_p6oget_n       r3(1),   r2(4), litui16(8)  # [006] unbox_n a Num
+      1     unbox-str:       sp_p6oget_s       r3(1),   r2(4), litui16(8)  # [006] unbox_s a Str
+== kb7-zz: 240250000
+    sp_get_i64                               117
+    sp_get_[iun][0-9]* \|sp_get_s            159
+    sp_p6oget_[ins]                          93
+    specialized from elems on VMArray        34
+     from a                                  112
+    ^ *elems                                 42
+    ^ *unbox_[insu]                          3
+    ^ *decont_[insu]                         0
+      1     count-elems:     12 = Instance (BOOTStaticFrame) - 'elems' (6980)
+      1     count-elems:     6 = Instance (BOOTCode) - 'elems' (6980)
+      1     count-elems:       const_s           r6(6), lits(elems)
+      1     count-elems:       set              r18(1),   r0(6)  # [009] inline of 'elems' (6980) candidate 0
+      1     count-elems:       sp_decont         r9(7),   r0(4)
+      1     count-elems:       sp_get_i64       r31(2),  r25(4), litui16(24)
+      1     count-elems:       sp_p6oget_bi     r11(4),  r7(12), litui16(8)  # [017] decont_i a Int
+      1     raw-elems:       sp_get_i64        r4(2),   r3(4), litui16(24)  # [006] specialized from elems on VMArray
+      1     unbox-int:       sp_p6oget_bi      r3(1),   r2(4), litui16(8)  # [006] unbox_i a Int
+      1     unbox-num:       sp_p6oget_n       r3(1),   r2(4), litui16(8)  # [006] unbox_n a Num
+      1     unbox-str:       sp_p6oget_s       r3(1),   r2(4), litui16(8)  # [006] unbox_s a Str
+== kbw2-zz: 240250000
+    sp_get_i64                               117
+    sp_get_[iun][0-9]* \|sp_get_s            159
+    sp_p6oget_[ins]                          93
+    specialized from elems on VMArray        34
+     from a                                  112
+    ^ *elems                                 42
+    ^ *unbox_[insu]                          3
+    ^ *decont_[insu]                         0
+      1     count-elems:     12 = Instance (BOOTStaticFrame) - 'elems' (6980)
+      1     count-elems:     6 = Instance (BOOTCode) - 'elems' (6980)
+      1     count-elems:       const_s           r6(6), lits(elems)
+      1     count-elems:       set              r18(1),   r0(6)  # [009] inline of 'elems' (6980) candidate 0
+      1     count-elems:       sp_decont         r9(7),   r0(4)
+      1     count-elems:       sp_get_i64       r31(2),  r25(4), litui16(24)
+      1     count-elems:       sp_p6oget_bi     r11(4),  r7(12), litui16(8)  # [017] decont_i a Int
+      1     raw-elems:       sp_get_i64        r4(2),   r3(4), litui16(24)  # [006] specialized from elems on VMArray
+      1     unbox-int:       sp_p6oget_bi      r3(1),   r2(4), litui16(8)  # [006] unbox_i a Int
+      1     unbox-num:       sp_p6oget_n       r3(1),   r2(4), litui16(8)  # [006] unbox_n a Num
+      1     unbox-str:       sp_p6oget_s       r3(1),   r2(4), litui16(8)  # [006] unbox_s a Str

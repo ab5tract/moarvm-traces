@@ -1932,3 +1932,136 @@ single-thread cases are the same as before Task 5.
   Task 5) were not probed.
 - `kbf-nm` was not run (the record's shim rows were read). No MSVC build (n3).
 - The cause of n4 was not looked into.
+
+## The last wave and Task 7, reviewed 2026-12-09
+
+Reviewed: `0602263cd` (OB182), `ee7efb9a4` (OB183), `1d24998c6` (OB189, OB183's siblings), `619ec4a51` (OB188),
+and Task 7's `d47a6874e` (OB27) and `14690dead` (OB15b), read with `git show` at `619ec4a51`. Records read:
+`kb-last-wave.md`, `kb-task7.md` and their raw directories. The prefixes `kbw2-c4`, `kbw2-zz`, `kbw2-a4` (at
+`619ec4a51`) and `kbo-c4`, `kb7-zz` (before) were run only, never built. Probes and outputs are in
+`ob-repro/KB-last-wave/review/`.
+
+**Verdict: accept.** There is no blocking or important finding. There are two nits and three observations.
+
+### Findings
+
+- **n1 (nit). Stale C line references in the P6 Zig twins' doc comments.** `p6/int.zig` cites "P6int.c 314-336
+  and 337-359" for the unbox rewrite, "254-361" for `spesh` and "257-285 and 286-313" for the box rewrite.
+  `p6/num.zig` cites "P6num.c 193-248" for `spesh`. At `619ec4a51`, P6int's `spesh` is lines 288-399 (`unbox_i`
+  at 348, `unbox_u` at 373) and P6num's starts at 229 (`unbox_n` at 266). The drift is older than this
+  wave, but `1d24998c6` edited these same doc blocks. In the same commit, `shared.zig` (348-371, 373-396,
+  266-284, 102-120) and `str.zig` (72-123) were updated and are right. `vmarray/spesh.zig`'s new references
+  (1722-1763, 1810, 1835, 1856-1896) are right [read].
+- **n2 (nit). OB188's refusal says "Internal error" for what is a damaged file.** The record already says so
+  under "Unsure". The text is the get's own, so the two paths agree. Whether the reader should refuse the row
+  is the owner's question, and it is already open in the OB188 row.
+- **o1 (observation, Rakudo, not MoarVM). `uintarray.join` and `.Str` still print 2**64-1 as `-1`.** Rakudo's
+  `src/core.c/native_array.rakumod:2060-2066` boxes `nqp::atpos_u` with `nqp::p6box_i`. After OB182,
+  `nqp::coerce_us` and `"$u"` are right, but `my uint @a = 2**64-1, 2**63; @a.Str` gives
+  `-1 -9223372036854775808` on `kbo-c4`, `kbw2-c4` and `kbw2-zz` alike [ran, `raku-coerce-us.txt`]. This is
+  another path besides the `.unique`/`.repeated` hash keys that the OB182 row names. It is a candidate row
+  for the owner, on the Rakudo side.
+- **o2 (observation). Using the fact has no cost here.** `MVM_spesh_get_and_use_facts` against
+  `MVM_spesh_get_facts` makes no difference in either path, and no new deopt is pinned:
+  - `elems` reaches the hook through `optimize_repr_op` (optimize.c:964-969), which has already used the
+    whole facts record of the operand, before and after the hook.
+  - The P6 hooks for `unbox_*`/`decont_*` run in `post_inline_pass` (optimize.c:2720-2737), and that pass
+    reads the type with `get_facts`. It runs after `eliminate_unused_log_guards` (2911 before 2929), so using
+    the facts there is a no-op. This is sound, though: the first pass already used the whole record of every
+    `unbox_*`/`decont_*` operand of a known type (optimize.c:2239-2252). `MVM_spesh_use_facts` marks every
+    log guard of the record, so the guard behind `CONCRETE` (`sp_guardconc` sets both flags) is kept. The
+    concreteness fact therefore relies only on guards that were kept, and "must not add new fact
+    dependencies" holds.
+  - The Zig twins match the C exactly:
+    - VMArray `elems` uses the fact unconditionally.
+    - P6int uses it only when `directReadOpFor` gives an op (the C's `op > 0 &&`).
+    - P6num uses it only at 64 bits (the C's `bits == 64 &&`).
+    - P6str always uses it.
+
+  [read]
+- **o3 (observation, upstream). Other headers are missing from `build/Makefile.in` HEADERS.**
+  `core/nativecall_dyncall.h`, `core/nativecall_libffi.h`, `spesh/dead_bb_elimination.h`,
+  `strings/shiftjis.h` and `strings/unicode_ops.h` are included by `src/moar.h` but not listed. The port added
+  none of them: the only header the port adds under `src/` besides the Zig-only `moar_c.h` is
+  `hash_internal_strategies.h`, which OB15b adds [ran, `comm` of the includes against the list]. Upstream's,
+  out of scope.
+
+### Checks
+
+- **OB182.**
+  - `u64toa_jeaiii` writes exactly the digit count: `W` writes pairs inside the digits, `S` one digit, and
+    there is no terminator. The buffer is `mag[msb] + 1`, with `mag[64] = 20`, the length of 2**64-1, so
+    nothing is written past it. A value under 2**23 fits the in-situ 8 bytes.
+  - The cache is shared with `MVM_coerce_i_s`, but it holds only 0 to SIZE-1, which print the same either
+    way. The refusal's `PRIu64` matches the argument [read].
+  - The record's probe, rerun, gives 0 wrong rounds of 200,000 in all four settings on `kbw2-c4` and
+    `kbw2-zz` [ran, `rerun-probes.txt`]. From Raku, `nqp::coerce_us` gives `-1` before (`kbo-c4`) and
+    `18446744073709551615` after [ran].
+- **OB183 and OB189, behaviour.** The record's type-object probes for `unbox_i`, `decont_u`, `unbox_n`,
+  `decont_s` and `elems` refuse 200,000 of 200,000 in all four settings on `kbw2-c4` and `kbw2-zz` [ran,
+  `rerun-probes.txt`].
+- **No lost rewrite in Rakudo code.** `run-spesh-count.sh` counts the rewritten instructions in every
+  "After:" graph of a `MVM_SPESH_BLOCKING=1` log. `elems-unbox-loop.raku` covers `@a.elems` in a loop, a raw
+  `nqp::elems` of `$!reified`, and unboxes of Int, Num and Str. `tight-loop.raku` adds a P6int, P6num and P6str
+  box/unbox and an unbox of a boxed `int` passed as a parameter.
+  - Every count is identical on `kbo-c4`, `kbw2-c4`, `kb7-zz` and `kbw2-zz`. The counts cover the setting's
+    specialised code too: 117 `sp_get_i64`, 34 "specialized from elems on VMArray", 112 or 115 P6-family
+    "<op> from a", 39 or 42 `elems` left, and 2 or 3 `unbox_*` left [ran, `spesh-count.txt`,
+    `spesh-count-tight.txt`].
+  - The facts are there: `raw-elems` keeps `sp_get_i64 ... # specialized from elems on VMArray` (the
+    attribute read's `sp_guardconc` gives the fact). `p6-unbox` keeps `sp_get_i64 ... # unbox_i from a int`,
+    with the fact from the parameter guard.
+- **Cost.** `perf stat -r 5 -e instructions:u,task-clock` of `tight-loop.raku` (2,000,000 rounds) [ran,
+  `perf-summary.txt`]:
+
+  | Prefix | Instructions | Task clock |
+  |---|---|---|
+  | `kbo-c4` | 13,919,997,724 | 2332 ms |
+  | `kbw2-c4` | 13,925,051,841 | 2320 ms |
+  | `kb7-zz` | 13,916,887,375 | 2284 ms |
+  | `kbw2-zz` | 13,910,567,905 | 2277 ms |
+
+  Before and after are within 0.05% on each side. Each component alone (`split-loop.raku`, `perf-split.txt`)
+  is equal on `kbw2-c4` and `kbw2-zz` to within 0.7%.
+
+  (A first pass read `%*ENV` in the loop condition of the Zig pair only and showed a false 2x; that pass was
+  discarded and all four were rerun on the corrected program.)
+- **OB189 is plainly OB183's defect.** It has the same code shape: a REPR spesh hook turns a read of a
+  known-type object's body into `sp_get_*` and checks `KNOWN_TYPE` but not `CONCRETE`. It has the same
+  consequence, a value where the interpreter refuses, and the same fix and fact. Fixing it under the OB183
+  ruling ("yes") is within that ruling, in the reviewer's reading. One difference worth telling the owner:
+  P6str's case gives a null string, which fails later ("concatenate requires a concrete string") instead of
+  returning a quiet wrong value. The sibling table was checked against the hooks of CPointer, P6opaque and
+  CStruct (each asks for the fact) [read].
+- **OB188.**
+  - The callers are the only six, at CStruct.c:591/703, CPPStruct.c:578/690 and CUnion.c:473/604 [read,
+    `git grep`]. Each comes after that REPR's own "must compose before using ..." refusal (571/683, 558/670,
+    453/584), so the outer 0 is unreachable and `MVM_oops` fits.
+  - The value branch's refusal comes before any write. `room` is only computed, and the memmove, the view and
+    `MVM_ASSIGN_REF` come after it.
+  - Rerun: `kbo-c4` bind exit 139. `kbw2-c4`, `kbw2-zz` and `kbw2-a4` give "bind refused: Internal error: an
+    inlined member of a P6str", exit 0, with no AddressSanitizer report [ran, `rerun-ob188.txt`].
+  - No Zig twin: nativecall is C in every selection.
+  - The `-Wsign-compare` casts are the conversion the comparison already did.
+- **OB27.**
+  - `.use_llvm = true` sits only in `addShimTests` (zigimpl.zig:235). Those are the four libmoar-linked test
+    roots (shim-test, hash-str-test, gc-test, repr-test; build.zig:157-171). The build-helper tests
+    (build.zig:137), libmoar's Zig object (zigimpl.zig:91) and the executables are unchanged.
+  - The reasoning holds. The disassembly in the record shows a local-exec sequence against an `UND TLS`
+    symbol with no relocation, and the 20-line repro without MoarVM separates the code generator from the
+    linker. `src/zig` writes the thread-local only at allocation_test.zig:182 and orchestrate_test.zig:192
+    [read, `git grep`].
+  - The residual hazard is already in the record: Zig code inside libmoar that touched the variable in Debug
+    would need the same treatment.
+- **OB15b.** `hash_internal_strategies.h` is included at `src/moar.h:186`, and the HEADERS list now names it
+  [read].
+
+### Not checked by the reviewer
+
+- No build and no unit test run. The unit test of OB182 and its "fails before" log were read, not rerun.
+- No suite, roast or KB rows rerun; the record's were read.
+- OB32's uint-into-str `coerce_us` translation is not exercised, as the record says.
+- No ASan rerun of the unbox and elems probes (`kbw2-a4` ran only OB188).
+- The Debug unit-test runs of OB27 and the `make -n` count of OB15b were not repeated.
+- The cost check is one Raku loop. No benchmark of NQP's own compiler, where P6-family boxes are more
+  common.
