@@ -99,7 +99,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB58 | CArray, MultiDimArray, NativeRef, CStruct, CPPStruct and CUnion accept a second compose with another layout while objects of the type exist, and store the new REPR data over the old without freeing it | reprs/CArray.c compose 25-31; MultiDimArray.c compose 235; NativeRef.c compose 125-129; CStruct.c compose 413-417 (CPPStruct.c, CUnion.c alike) | run for the first four (`ob-repro/OB58-recompose/`); CPPStruct, CUnion and the leak read | objects laid out for one layout read by another; the old REPR data leaks | `nqp::composetype` twice on one type; nqp's and Rakudo's meta-objects compose a REPR once | not in a port: shared C (the port refuses it for P6int, P6num and VMArray) |
 | OB59 | CStruct's, CPPStruct's and CUnion's `deserialize_repr_data` store the member types and the name map's class keys and maps without the write barrier | reprs/CStruct.c 906, 912-913; CPPStruct.c 858, 864-865; CUnion.c 796, 802-803 | read | a second-generation STable referring to a nursery object the collector was not told of | a struct type read while one of those objects is in the nursery; deserialization allocates in the second generation, so the objects it makes are not | not in a port: shared C |
 | OB60 | the specialiser's `merge_graph` grows the inliner's `local_types` and `lexical_types` with a `realloc` of 0 bytes when neither frame has locals (lexicals) | spesh/inline.c 996, 1007 | reproduced (valgrind, 71 of 72 specialiser-on rows of `KB2-repossession`) | none with glibc or mimalloc (the pointer alternates between a 0-byte block and NULL; nothing reads while the count is 0); implementation-defined in C17, undefined in C23 | any program the specialiser inlines in | not in a port: shared C |
-| OB61 | under AddressSanitizer on the default build, Rakudo's `t/12-rakuast/sub.rakutest` ends in a segmentation fault in the collector's `processWorklist` (a worklist entry that names no slot), once in a "Heap corruption detected: pointer to past fromspace" panic | zig/gc/collect.zig:processWorklist 406, in a nursery collection entered from `MVM_frame_move_to_heap` (core/frame.c 674); what puts the entry on the worklist is not known | reproduced: 5 of 25 runs on `kba-zz`, 1 of 25 on `kb3-az`, 1 of 1 suite run on `kb3-az`; passes on record on every ordinary build | the collector follows a pointer that is not a slot's address: a crash, or a panic; whether an ordinary build can corrupt its heap silently is not known | from Raku: the test file as it is | not known whether the C collector has it (every run was on the Zig collector) |
+| OB61 | under AddressSanitizer on the default build, Rakudo's `t/12-rakuast/sub.rakutest` ends in a segmentation fault in the collector's `processWorklist` (a worklist entry that names no slot), once in a "Heap corruption detected: pointer to past fromspace" panic | zig/gc/collect.zig:processWorklist 406, in a nursery collection entered from `MVM_frame_move_to_heap` (core/frame.c 674); what puts the entry on the worklist is not known | reproduced: 5 of 25 runs on `kba-zz`, 1 of 25 on `kb3-az`, 1 of 1 suite run on `kb3-az`; passes on record on every ordinary build | the collector follows a pointer that is not a slot's address: a crash, or a panic; whether an ordinary build can corrupt its heap silently is not known | from Raku: the test file as it is | the C collector with the C REPRs has it too (1 in 25 under AddressSanitizer): not the port's collector |
 | OB62 | `MVM_p6opaque_attr_offset` reads the REPR data of any type as a composed P6opaque's: a type that is not composed gives a NULL dereference, a type of another REPR has its data read as `MVMP6opaqueREPRData`, a missing name indexes with slot -1 | 6model/reprs/P6opaque.c:MVM_p6opaque_attr_offset 2347-2352 | reproduced: `container` rows, exit 139; AddressSanitizer: heap-buffer-overflow READ at 2350 and 2351 | a crash, or a container that reads at a wrong offset | `nqp::setcontspec(type, 'value_desc_cont', ...)` on such a type, or a serialized STable whose spec names a missing attribute; not from Raku without `nqp::` | shared C |
 | OB63 | the JIT reads the 16-bit offset operand of a specialised attribute access as a signed number, the interpreter as unsigned: an attribute at an object offset of 32,768 or more (slot 4,092 and later of a class of object attributes) is read and written 65,536 bytes lower by JIT-compiled code | jit/x64/emit.dasc (`MVMint16 offset = ...lit_i16`: 781, 890, 918, 927, 941, 980 and others), jit/expr.c 234-236 | reproduced: `big` row of 4,200 attributes, wrong reads and exit 139; right with `MVM_JIT_DISABLE=1` | silent wrong reads and writes outside the object | from Raku: a class of more than 4,092 attributes in hot code | shared C (`src/jit` is not changed by the port); whether upstream has it was not checked |
 | OB64 | slot numbers of a P6opaque row are used unchecked: the four box slots, every slot of the name map and the two delegate slots index `attribute_offsets` and `flattened_stables` later without a comparison with the number of attributes | 6model/reprs/P6opaque.c:deserialize_repr_data 1206-1212, 1250, 1259-1260 | reproduced: `slots` rows, each damaged file loads and gives exit 139 at first use | a crash or a wild read at first use | a damaged or hostile precompiled file | shared C |
@@ -234,7 +234,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB58 | open (shared C: CArray, MultiDimArray, NativeRef, CStruct, CPPStruct, CUnion; run for four, not fixed) | found by "the other known bugs", Task 2's fix, 2026-12-08; `kb-repossession.md` section 11 |
 | OB59 | open (shared C: CStruct, CPPStruct, CUnion; read only) | found by "the other known bugs", Task 2's fix, 2026-12-08; `kb-repossession.md` section 11 |
 | OB60 | open (shared C: the specialiser; no effect known; kept out of valgrind's reports by `kb-valgrind-raw/kbv.supp`) | found by "the other known bugs", the valgrind container runs, 2026-12-08; `kb-valgrind.md` sections 8 and 14 |
-| OB61 | open (cause unknown; not Task 2's fix: the build before the fix has it) | found by "the other known bugs", the AddressSanitizer suite of Task 2's final evidence, 2026-12-08; `kb-repossession.md` section 13.1, `ob-repro/OB61-collector-worklist/` |
+| OB61 | open (cause unknown; not Task 2's fix; not the Zig collector: the C collector has it, 1 in 25; the entry is changed after it is pushed, by what is not known) | found by "the other known bugs", the AddressSanitizer suite of Task 2's final evidence, 2026-12-08; `kb-repossession.md` section 13.1, `kb-ob61.md`, `ob-repro/OB61-collector-worklist/` |
 | OB62 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `e8211b6d7`) | found by "the other known bugs", Task 3 Step 0, 2026-12-08; `ob-repro/KB3-p6opaque/` |
 | OB63 | open; the owner 2026-12-08: fixed in the JIT in Task 5 (the offset operands and the size operand of `sp_fastcreate`) | the same |
 | OB64 | fixed on `zig-known-bugs`, evidence and review pending (Task 3, `kb-p6opaque.md`: `cb06d49bf`) | the same |
@@ -3154,20 +3154,31 @@ collector's own check, `collect.zig` 452).
 file once each; `kb3-az`'s suite failed it once. On the ordinary builds every suite on record passes the
 file. Task 2's fix is therefore not its cause.
 
-**Not known.** Whether an ordinary build has it and passes by luck of layout, or cannot have it; whether
-the C collector (`-Dzig-gc=false`) and upstream have it; what puts the entry on the worklist (a root added
-with a stale address, a frame's register or argument that is read with the wrong callsite or the wrong
-size while the frame is being moved, a worklist block read after it was handed on); whether it needs the
-instrument's timing or its allocator (blocks are never reused soon under AddressSanitizer, which turns a
-silent reuse into a fault).
+**Diagnosis, 2026-12-09** (`kb-ob61.md`, outputs `kb-ob61-raw/`) [ran unless marked]. Not the Zig
+collector and not the Zig VMArray: the C collector with the C REPRs (AddressSanitizer, `d38ddd6d8`,
+`-Dzig-gc=false`) crashes the same way, 1 run in 25, and 1 in 25 in a variant that makes the full pages
+of the worklist read-only (no stray store was caught). Both crashes, like the six on the Zig collector,
+are in the drain of the gen2 roots of a nursery collection during subtests 17 and 18 of the file. In the
+second, the instrument names the entry: a read in the red zone 128 bytes past an 8-slot VMArray buffer
+that was allocated before the collection. Every C adder reads the slot before it pushes it, and under the
+instrument that read would have stopped in the adder; so the entry was changed after the push, or taken
+from a list slot no push wrote [read, an argument; the instrumentation of the adders was checked for
+`VMArray_gc_mark` only]. Rates of this session: the Zig collector 0 in 54 (28 of them instrumented; it
+gave 5 in 25 the same afternoon, why the difference is not known), a build with no Zig at all 0 in 14
+(which at 1 in 25 settles nothing), ordinary builds with `-Dgc-debug=1` and a 512 KiB nursery 0 in 80,
+valgrind 0 errors in 2. No cheaper reproduction was found.
 
-**Reach.** From Raku, without `nqp::` ops: the test file as it stands.
+**Not known.** What changes the entry: a store into the list's top, partly filled page (the read-only
+variant does not watch it), a take of a list slot that no push wrote, or the worklist's own fields being
+overwritten. Whether upstream's C has it: the port's C collector differs from upstream in log formats,
+counters, 64-bit worklist counts and two root fixes, and VMArray.c carries the interlude's changes; only
+upstream's own C under its `--asan` would clear those.
 
-**Next step.** A diagnosis before any fix: the rate on a build with `-Dgc-debug=1` and a small nursery, on
-an AddressSanitizer build with the C collector, and on upstream's C built with its own `--asan`; then the
-entry's origin (the worklist's adders record who added what, in a scratch build).
+**Next step.** The entry shadow of `kb-ob61.md` section 4a in the C collector together with the read-only
+pages, each entry compared with its shadow when it is taken; about one hit an hour is to be expected.
+With OB13 in Task 9. The builds are kept under `.superpowers/ob61/` (2.5 GB).
 
-**Zig port.** Not known: every run so far was on the Zig collector.
+**Zig port.** Not the port's collector: the C collector has it.
 
 ## OB62 to OB68. Found by Step 0 of the P6opaque task (added 2026-12-08)
 
