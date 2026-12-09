@@ -1,0 +1,166 @@
+load 1.77 2026-12-09 19:38:04 zig build unit-test --summary all -Doptimize=debug --cache-dir <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-tls/cache-debug-after
+Build Summary: 93/93 steps succeeded; 576/592 tests passed (16 skipped)
+unit-test success
++- run test 23 pass (23 total) 10ms MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:178M
+|     +- options success
++- run test 5 pass (5 total) 9ms MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:170M
+|     +- options (reused)
++- run test 3 pass (3 total) 8ms MaxRSS:15M
+|  +- compile test debug native success 1s MaxRSS:176M
+|     +- options (reused)
++- run test 1 pass (1 total) 11ms MaxRSS:15M
+|  +- compile test debug native success 1s MaxRSS:170M
+|     +- options (reused)
++- run test 3 pass (3 total) 10ms MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:173M
+|     +- options (reused)
++- run test 26 pass (26 total) 9ms MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:171M
+|     +- options (reused)
++- run test 3 pass (3 total) 11ms MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:174M
+|     +- options (reused)
++- run test 1 pass (1 total) 8ms MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:174M
+|     +- options (reused)
++- run test 1 pass (1 total) 7ms MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:176M
+|     +- options (reused)
++- run test 16 pass (16 total) 10ms MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:180M
+|     +- options (reused)
++- run test 8 pass (8 total) 26ms MaxRSS:15M
+|  +- compile test debug native success 1s MaxRSS:186M
+|     +- options (reused)
++- run test 7 pass, 1 skip (8 total) 9ms MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:161M
+|     +- options (reused)
++- run test 54 pass, 1 skip (55 total) 17s MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:181M
+|     +- options (reused)
++- run test 54 pass, 1 skip (55 total) 17s MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:184M
+|     +- options (reused)
++- run test 3 pass, 1 skip (4 total) 9ms MaxRSS:15M
+|  +- compile test debug native success 1s MaxRSS:167M
+|     +- options (reused)
++- run test 9 pass (9 total) 6ms MaxRSS:16M
+|  +- compile test debug native success 1s MaxRSS:164M
+|     +- options (reused)
++- run test shim-test 13 pass (13 total) 156ms MaxRSS:55M
+|  +- compile test shim-test debug native-native success 2s MaxRSS:375M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h success
+|     +- WriteFile moar success
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- compile lib moar debug native-native success 3s MaxRSS:260M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile jit/core_templates.h success
+|     |  |  +- run exe expr_template_compiler (core_templates.h) success 7ms
+|     |  |  |  +- compile exe expr_template_compiler safe native success 15s MaxRSS:567M
+|     |  |  +- run exe tiler_table_generator (tile_pattern.h) success 30ms
+|     |  |     +- compile exe tiler_table_generator safe native success 17s MaxRSS:593M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile obj moar_zig debug native-native success 728ms MaxRSS:204M
+|     |  |  +- options success
+|     |  |  +- translate-c moar_c success 1s
+|     |  |  |  +- compile exe translate-c debug native success 3s MaxRSS:348M
+|     |  |  |  |  +- options success
+|     |  |  |  |  +- options success
+|     |  |  |  |  +- options success
+|     |  |  |  |  +- run exe generate-def (aarch64.zig) success 27ms
+|     |  |  |  |  |  +- compile exe generate-def debug native success 872ms MaxRSS:166M
+|     |  |  |  |  +- run exe generate-def (amdgcn.zig) success 113ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (arm.zig) success 26ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (bpf.zig) success 2ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (common.zig) success 121ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (hexagon.zig) success 151ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (loongarch.zig) success 98ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (mips.zig) success 48ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (neon.zig) success 106ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (nvptx.zig) success 84ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (powerpc.zig) success 55ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (riscv.zig) success 12ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (s390x.zig) success 21ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (ve.zig) success 97ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (wasm.zig) success 22ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86_64.zig) success 30ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86.zig) success 190ms
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (xcore.zig) success 1ms
+|     |  |  |  |     +- compile exe generate-def debug native (reused)
+|     |  |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile lib uv debug native-native success 508ms MaxRSS:90M
+|     |  +- WriteFile success
+|     |  +- compile lib tommath debug native-native success 797ms MaxRSS:73M
+|     |  +- WriteFile cached
+|     |  +- compile lib dyncall debug native-native success 275ms MaxRSS:73M
+|     |  +- WriteFile cached
+|     |  +- compile lib sha1 debug native-native success 225ms MaxRSS:73M
+|     |  +- WriteFile cached
+|     |  +- compile lib cmp debug native-native success 285ms MaxRSS:80M
+|     |  +- run exe minilua (emit.c) success 47ms
+|     |  |  +- compile exe minilua fast native success 3s MaxRSS:205M
+|     |  +- run exe fill_prefix (config.c) success 8ms
+|     |  |  +- compile exe fill_prefix debug native success 970ms MaxRSS:161M
+|     |  |  +- WriteFile config.c.in success
+|     |  +- compile obj moar_zig debug native-native (+3 more reused dependencies)
+|     |  +- compile lib uv debug native-native (reused)
+|     |  +- compile lib tommath debug native-native (reused)
+|     |  +- compile lib dyncall debug native-native (reused)
+|     |  +- compile lib sha1 debug native-native (reused)
+|     |  +- compile lib cmp debug native-native (reused)
+|     +- compile lib moar debug native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
++- run test hash-str-test 103 pass, 7 skip (110 total) 19s MaxRSS:62M
+|  +- compile test hash-str-test debug native-native success 4s MaxRSS:591M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar debug native-native (+24 more reused dependencies)
+|     +- compile lib moar debug native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options success
+|     +- options (reused)
++- run test gc-test 62 pass, 5 skip (67 total) 1s MaxRSS:61M
+|  +- compile test gc-test debug native-native success 3s MaxRSS:439M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar debug native-native (+24 more reused dependencies)
+|     +- compile lib moar debug native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options (reused)
++- run test repr-test 181 pass (181 total) 5s MaxRSS:65M
+   +- compile test repr-test debug native-native success 6s MaxRSS:698M
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- WriteFile moar (+2 more reused dependencies)
+      +- compile lib moar debug native-native (+24 more reused dependencies)
+      +- compile lib moar debug native-native (+24 more reused dependencies)
+      +- translate-c moar_c (+2 more reused dependencies)
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- options (reused)
+
+exit 0 19:38:51

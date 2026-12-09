@@ -1,0 +1,622 @@
+exported: 3rdparty/cmp 3c5a72eb57bf662c5f9e353d5a3856185a82a35e
+exported: 3rdparty/dynasm 847ea5d910c706cc7b69bffe0a5f0567fd2b15bd
+exported: 3rdparty/dyncall 463573e7aa6ef3a9c361106463fad07c41861af3
+exported: 3rdparty/ffc.h 7e85c6d11a0289d5eead7c1404de8203c52f8cf8
+exported: 3rdparty/libatomicops 6210090ba8b0d8efcb4b532cc05cb3375ec7ad2e
+exported: 3rdparty/libtommath 87c5876fb11071acc17e012e98becb9cf2b5165b
+exported: 3rdparty/libuv dcd3a3f417b1d7dc3a5180c63c47d9e0e3819560
+exported: 3rdparty/mimalloc 1ed67b5156a763441d2ec3c20221a7b3cd866129
+exported: 3rdparty/rapidhash bc4b4baa48a15ff52ff4725e1ccdcda62815221c
+exported: 3rdparty/zmij d1682cb47e67474319ed146d3ca2c0e1a70f9429
+left out: traces
+commit:  d47a6874ebf3b5d291b1ef4593c1db2cdfdc9d49 (2026.11-632-gd47a6874e)
+options: --prefix=<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc --zig=/usr/bin/zig --cc=zig
+load:    5.48 2026-12-09 19:53:48
+Welcome to MoarVM!
+
+Configuring native build environment ................... 
+    trying to compile a simple C program ............... YES
+    Testing pkgconfig .................................. 3.0.10
+    probing stdatomic .................................. YES
+Defaulting to mimalloc because you have <stdatomic.h>
+OK
+
+    probing whether your compiler thinks that it is gcc  YES
+    probing how your compiler does static inline ....... static __inline__
+    probing if your compiler offers thread local storage  _Thread_local
+    probing if your pow() handles NaN and Inf corner cases  YES
+    probing if your log() returns NaN for negative values  YES
+    probing if your log10() returns NaN for negative values  YES
+    probing if your asin() returns NaN for negative values  YES
+    probing if your acos() returns NaN for negative values  YES
+    probing if you have isnan .......................... YES
+    probing if you have isinf .......................... YES
+    probing if you have signbit ........................ YES
+    your CPU can read unaligned values for all of int32 int64 num64
+    probing the size of pointers ....................... 8
+    probing C type support for booleans ................ _Bool
+    probing computed goto support ...................... YES
+    probing pthread_yield support ...................... NO
+    probing pthread_setname_np support (optional) ...... YES
+    probing existance of optional malloc_trim() ........ YES
+    probing support of rdtscp intrinsic ................ YES
+
+        make: make
+     compile: zig cc -march=x86_64_v3 -fwrapv -optimize=ReleaseFast -fno-omit-frame-pointer -fno-optimize-sibling-calls -O3 -DNDEBUG -Wno-logical-op-parentheses -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC  -DMVM_HEAPSNAPSHOT_FORMAT=3 -D_GNU_SOURCE -flto
+    includes:   -I3rdparty/libuv/include -I3rdparty/libuv/src -I3rdparty/libtommath -I3rdparty/dyncall/dynload -I3rdparty/dyncall/dyncall -I3rdparty/dyncall/dyncallback -I3rdparty/mimalloc/include -I3rdparty/mimalloc/src -I3rdparty/zmij/ -I3rdparty/ffc.h/
+        link: zig cc  -O3 -DNDEBUG -Wl,-rpath,"/@libdir@" -flto
+        libs:  -lm -lpthread -lrt -ldl -lzstd 
+
+  byte order: little endian
+
+Checking perl5 modules ................................. OK
+Configuring 3rdparty libs .............................. OK
+
+  3rdparty: 3rdparty/cmp/libcmp.a
+            3rdparty/dyncall/dyncall/libdyncall_s.a
+            3rdparty/dyncall/dyncallback/libdyncallback_s.a
+            3rdparty/dyncall/dynload/libdynload_s.a
+            3rdparty/libtommath/libtommath.a
+            3rdparty/libuv/libuv.a
+            3rdparty/sha1/libsha1.a
+
+Generating src/gen/config.c ............................ OK
+Generating src/gen/config.h ............................ OK
+Generating Makefile .................................... OK
+Generating tools/check.mk .............................. OK
+Generating build/mk-moar-pc.pl ......................... OK
+
+Configuration SUCCESS.
+
+Type 'make' to build and 'make help' to see a list of
+available make targets.
+compiling src/main.o
+compiling src/core/callsite.o
+compiling src/core/args.o
+compiling src/core/exceptions.o
+compiling src/core/interp.o
+compiling src/core/threadcontext.o
+compiling src/core/compunit.o
+compiling src/core/bytecode.o
+compiling src/core/frame.o
+compiling src/core/callstack.o
+compiling src/core/validation.o
+compiling src/core/bytecodedump.o
+compiling src/core/threads.o
+compiling src/core/ops.o
+compiling src/core/hll.o
+compiling src/core/loadbytecode.o
+compiling src/core/coerce.o
+compiling src/core/dll.o
+compiling src/core/ext.o
+compiling src/core/nativecall.o
+compiling src/core/nativecall_dyncall.o
+compiling src/core/continuation.o
+compiling src/core/regionalloc.o
+compiling src/debug/debugserver.o
+compiling src/gen/config.o
+compiling src/io/io.o
+compiling src/io/eventloop.o
+compiling src/io/syncfile.o
+compiling src/io/syncsocket.o
+compiling src/io/fileops.o
+compiling src/io/dirops.o
+compiling src/io/procops.o
+compiling src/io/timers.o
+compiling src/io/filewatchers.o
+compiling src/io/signals.o
+compiling src/io/asyncsocket.o
+compiling src/io/asyncsocketudp.o
+compiling src/6model/reprs.o
+compiling src/6model/reprconv.o
+compiling src/6model/containers.o
+compiling src/6model/parametric.o
+compiling src/6model/reprs/MVMString.o
+compiling src/6model/reprs/MVMHash.o
+compiling src/6model/reprs/MVMCFunction.o
+compiling src/6model/reprs/KnowHOWREPR.o
+compiling src/6model/reprs/KnowHOWAttributeREPR.o
+compiling src/6model/reprs/P6opaque.o
+compiling src/6model/reprs/MVMCode.o
+compiling src/6model/reprs/MVMOSHandle.o
+compiling src/6model/reprs/MVMCompUnit.o
+compiling src/6model/reprs/MVMStaticFrame.o
+compiling src/6model/reprs/Uninstantiable.o
+compiling src/6model/reprs/HashAttrStore.o
+compiling src/6model/reprs/MVMThread.o
+compiling src/6model/reprs/MVMIter.o
+compiling src/6model/reprs/MVMContext.o
+compiling src/6model/reprs/SCRef.o
+compiling src/6model/reprs/P6bigint.o
+compiling src/6model/reprs/NFA.o
+compiling src/6model/reprs/MVMException.o
+compiling src/6model/reprs/MVMDLLSym.o
+compiling src/6model/reprs/MVMContinuation.o
+compiling src/6model/reprs/NativeCall.o
+compiling src/6model/reprs/CPointer.o
+compiling src/6model/reprs/CStr.o
+compiling src/6model/reprs/CArray.o
+compiling src/6model/reprs/CStruct.o
+compiling src/6model/reprs/CUnion.o
+compiling src/6model/reprs/ReentrantMutex.o
+compiling src/6model/reprs/ConditionVariable.o
+compiling src/6model/reprs/Semaphore.o
+compiling src/6model/reprs/ConcBlockingQueue.o
+compiling src/6model/reprs/MVMAsyncTask.o
+compiling src/6model/reprs/MVMNull.o
+compiling src/6model/reprs/CPPStruct.o
+compiling src/6model/reprs/NativeRef.o
+compiling src/6model/reprs/MultiDimArray.o
+compiling src/6model/reprs/Decoder.o
+compiling src/6model/reprs/MVMSpeshLog.o
+compiling src/6model/reprs/MVMStaticFrameSpesh.o
+compiling src/6model/reprs/MVMCapture.o
+compiling src/6model/reprs/MVMTracked.o
+compiling src/6model/reprs/MVMStat.o
+compiling src/6model/6model.o
+compiling src/6model/bootstrap.o
+compiling src/6model/sc.o
+compiling src/6model/serialization.o
+compiling src/disp/boot.o
+compiling src/disp/registry.o
+compiling src/disp/inline_cache.o
+compiling src/disp/program.o
+compiling src/disp/syscall.o
+compiling src/disp/resume.o
+compiling src/spesh/dump.o
+compiling src/spesh/graph.o
+compiling src/spesh/codegen.o
+compiling src/spesh/manipulate.o
+compiling src/spesh/args.o
+compiling src/spesh/usages.o
+compiling src/spesh/facts.o
+compiling src/spesh/optimize.o
+compiling src/spesh/dead_bb_elimination.o
+compiling src/spesh/dead_ins_elimination.o
+compiling src/spesh/deopt.o
+compiling src/spesh/log.o
+compiling src/spesh/threshold.o
+compiling src/spesh/inline.o
+compiling src/spesh/osr.o
+compiling src/spesh/lookup.o
+compiling src/spesh/iterator.o
+compiling src/spesh/worker.o
+compiling src/spesh/debug.o
+compiling src/spesh/stats.o
+compiling src/spesh/plan.o
+compiling src/spesh/arg_guard.o
+compiling src/spesh/frame_walker.o
+compiling src/spesh/pea.o
+compiling src/6model/reprs/MVMSpeshCandidate.o
+compiling src/spesh/disp.o
+compiling src/strings/decode_stream.o
+compiling src/strings/ascii.o
+compiling src/strings/parse_num.o
+compiling src/strings/utf8.o
+compiling src/strings/utf8_c8.o
+compiling src/strings/nfg.o
+compiling src/strings/ops.o
+compiling src/strings/unicode.o
+compiling src/strings/normalize.o
+compiling src/strings/latin1.o
+compiling src/strings/utf16.o
+compiling src/strings/windows1252.o
+compiling src/strings/shiftjis.o
+compiling src/strings/gb2312.o
+compiling src/strings/gb18030.o
+compiling src/math/bigintops.o
+compiling src/profiler/instrument.o
+compiling src/profiler/log.o
+compiling src/profiler/profile.o
+compiling src/profiler/heapsnapshot.o
+compiling src/profiler/telemeh.o
+compiling src/profiler/configuration.o
+compiling src/instrument/crossthreadwrite.o
+compiling src/instrument/line_coverage.o
+compiling src/platform/sys.o
+compiling src/platform/random.o
+compiling src/platform/memmem32.o
+compiling src/platform/malloc_trim.o
+compiling src/moar.o
+compiling 3rdparty/freebsd/memmem.o
+src/strings/ops.c:2495:13: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+ 2495 |             while (spos_l < s->body.num_graphs)
+      |             ^
+src/strings/ops.c:2478:9: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+ 2478 |         while (spos_l < s->body.num_graphs)
+      |         ^
+compiling 3rdparty/zmij/zmij.o
+compiling 3rdparty/mimalloc/src/static.o
+compiling src/platform/posix/mmap.o
+compiling src/platform/posix/io.o
+compiling src/platform/posix/fork.o
+compiling src/jit/graph.o
+compiling src/jit/label.o
+compiling src/jit/compile.o
+compiling src/jit/dump.o
+2 warnings generated.
+Precompiling templates from src/jit/core_templates.expr
+Building tile tables from src/jit/x64/tile_pattern.tile
+compiling src/jit/linear_scan.o
+compiling src/jit/interface.o
+zig cc -fno-sanitize=undefined 3rdparty/dynasm/minilua.c -lm -o 3rdparty/dynasm/minilua
+compiling src/jit/x64/arch.o
+building the Zig implementations with zig
+compiling 3rdparty/cmp/cmp.o
+building dyncall...
+compiling 3rdparty/sha1/sha1.o
+compiling 3rdparty/libtommath/bn_cutoffs.o
+Configuration written to Makefile.config
+compiling 3rdparty/libtommath/bn_deprecated.o
+compiling 3rdparty/libtommath/bn_mp_2expt.o
+compiling 3rdparty/libtommath/bn_mp_abs.o
+compiling 3rdparty/libtommath/bn_mp_add.o
+compiling 3rdparty/libtommath/bn_mp_add_d.o
+compiling 3rdparty/libtommath/bn_mp_addmod.o
+compiling 3rdparty/libtommath/bn_mp_and.o
+compiling 3rdparty/libtommath/bn_mp_clamp.o
+ar: creating libdyncallback_s.a
+compiling 3rdparty/libtommath/bn_mp_clear.o
+compiling 3rdparty/libtommath/bn_mp_clear_multi.o
+compiling 3rdparty/libtommath/bn_mp_cmp.o
+compiling 3rdparty/libtommath/bn_mp_cmp_d.o
+compiling 3rdparty/libtommath/bn_mp_cmp_mag.o
+compiling 3rdparty/libtommath/bn_mp_cnt_lsb.o
+compiling 3rdparty/libtommath/bn_mp_complement.o
+ar: creating libdynload_s.a
+compiling 3rdparty/libtommath/bn_mp_copy.o
+ar: creating libdyncall_s.a
+done.
+compiling 3rdparty/libtommath/bn_mp_count_bits.o
+compiling 3rdparty/libtommath/bn_mp_decr.o
+compiling 3rdparty/libtommath/bn_mp_div.o
+compiling 3rdparty/libtommath/bn_mp_div_2.o
+compiling 3rdparty/libtommath/bn_mp_div_2d.o
+compiling 3rdparty/libtommath/bn_mp_div_d.o
+compiling 3rdparty/libtommath/bn_mp_dr_is_modulus.o
+compiling 3rdparty/libtommath/bn_mp_dr_reduce.o
+compiling 3rdparty/libtommath/bn_mp_dr_setup.o
+compiling 3rdparty/libtommath/bn_mp_error_to_string.o
+compiling 3rdparty/libtommath/bn_mp_exch.o
+compiling 3rdparty/libtommath/bn_mp_expt_n.o
+compiling 3rdparty/libtommath/bn_mp_exptmod.o
+compiling 3rdparty/libtommath/bn_mp_exteuclid.o
+compiling 3rdparty/libtommath/bn_mp_fread.o
+compiling 3rdparty/libtommath/bn_mp_from_sbin.o
+compiling 3rdparty/libtommath/bn_mp_from_ubin.o
+compiling 3rdparty/libtommath/bn_mp_fwrite.o
+compiling 3rdparty/libtommath/bn_mp_gcd.o
+compiling 3rdparty/libtommath/bn_mp_get_double.o
+compiling 3rdparty/libtommath/bn_mp_get_i32.o
+compiling 3rdparty/libtommath/bn_mp_get_i64.o
+compiling 3rdparty/libtommath/bn_mp_get_l.o
+compiling 3rdparty/libtommath/bn_mp_get_mag_u32.o
+compiling 3rdparty/libtommath/bn_mp_get_mag_u64.o
+compiling 3rdparty/libtommath/bn_mp_get_mag_ul.o
+compiling 3rdparty/libtommath/bn_mp_grow.o
+compiling 3rdparty/libtommath/bn_mp_incr.o
+compiling 3rdparty/libtommath/bn_mp_init.o
+compiling 3rdparty/libtommath/bn_mp_init_copy.o
+compiling 3rdparty/libtommath/bn_mp_init_i32.o
+compiling 3rdparty/libtommath/bn_mp_init_i64.o
+compiling 3rdparty/libtommath/bn_mp_init_l.o
+compiling 3rdparty/libtommath/bn_mp_init_multi.o
+compiling 3rdparty/libtommath/bn_mp_init_set.o
+compiling 3rdparty/libtommath/bn_mp_init_size.o
+compiling 3rdparty/libtommath/bn_mp_init_u32.o
+compiling 3rdparty/libtommath/bn_mp_init_u64.o
+compiling 3rdparty/libtommath/bn_mp_init_ul.o
+compiling 3rdparty/libtommath/bn_mp_invmod.o
+compiling 3rdparty/libtommath/bn_mp_is_square.o
+compiling 3rdparty/libtommath/bn_mp_iseven.o
+compiling 3rdparty/libtommath/bn_mp_isodd.o
+compiling 3rdparty/libtommath/bn_mp_kronecker.o
+compiling 3rdparty/libtommath/bn_mp_lcm.o
+compiling 3rdparty/libtommath/bn_mp_log_n.o
+compiling 3rdparty/libtommath/bn_mp_lshd.o
+compiling 3rdparty/libtommath/bn_mp_mod.o
+compiling 3rdparty/libtommath/bn_mp_mod_2d.o
+compiling 3rdparty/libtommath/bn_mp_mod_d.o
+compiling 3rdparty/libtommath/bn_mp_montgomery_calc_normalization.o
+compiling 3rdparty/libtommath/bn_mp_montgomery_reduce.o
+compiling 3rdparty/libtommath/bn_mp_montgomery_setup.o
+compiling 3rdparty/libtommath/bn_mp_mul.o
+compiling 3rdparty/libtommath/bn_mp_mul_2.o
+compiling 3rdparty/libtommath/bn_mp_mul_2d.o
+compiling 3rdparty/libtommath/bn_mp_mul_d.o
+compiling 3rdparty/libtommath/bn_mp_mulmod.o
+compiling 3rdparty/libtommath/bn_mp_neg.o
+compiling 3rdparty/libtommath/bn_mp_or.o
+compiling 3rdparty/libtommath/bn_mp_pack.o
+compiling 3rdparty/libtommath/bn_mp_pack_count.o
+compiling 3rdparty/libtommath/bn_mp_prime_fermat.o
+compiling 3rdparty/libtommath/bn_mp_prime_frobenius_underwood.o
+compiling 3rdparty/libtommath/bn_mp_prime_is_prime.o
+compiling 3rdparty/libtommath/bn_mp_prime_miller_rabin.o
+compiling 3rdparty/libtommath/bn_mp_prime_next_prime.o
+compiling 3rdparty/libtommath/bn_mp_prime_rabin_miller_trials.o
+compiling 3rdparty/libtommath/bn_mp_prime_rand.o
+compiling 3rdparty/libtommath/bn_mp_prime_strong_lucas_selfridge.o
+compiling 3rdparty/libtommath/bn_mp_radix_size.o
+compiling 3rdparty/libtommath/bn_mp_radix_smap.o
+compiling 3rdparty/libtommath/bn_mp_rand.o
+compiling 3rdparty/libtommath/bn_mp_read_radix.o
+compiling 3rdparty/libtommath/bn_mp_reduce.o
+compiling 3rdparty/libtommath/bn_mp_reduce_2k.o
+compiling 3rdparty/libtommath/bn_mp_reduce_2k_l.o
+compiling 3rdparty/libtommath/bn_mp_reduce_2k_setup.o
+compiling 3rdparty/libtommath/bn_mp_reduce_2k_setup_l.o
+compiling 3rdparty/libtommath/bn_mp_reduce_is_2k.o
+compiling 3rdparty/libtommath/bn_mp_reduce_is_2k_l.o
+compiling 3rdparty/libtommath/bn_mp_reduce_setup.o
+compiling 3rdparty/libtommath/bn_mp_root_n.o
+compiling 3rdparty/libtommath/bn_mp_rshd.o
+compiling 3rdparty/libtommath/bn_mp_sbin_size.o
+compiling 3rdparty/libtommath/bn_mp_set.o
+compiling 3rdparty/libtommath/bn_mp_set_double.o
+compiling 3rdparty/libtommath/bn_mp_set_i32.o
+compiling 3rdparty/libtommath/bn_mp_set_i64.o
+compiling 3rdparty/libtommath/bn_mp_set_l.o
+compiling 3rdparty/libtommath/bn_mp_set_u32.o
+compiling 3rdparty/libtommath/bn_mp_set_u64.o
+compiling 3rdparty/libtommath/bn_mp_set_ul.o
+compiling 3rdparty/libtommath/bn_mp_shrink.o
+compiling 3rdparty/libtommath/bn_mp_signed_rsh.o
+compiling 3rdparty/libtommath/bn_mp_sqr.o
+compiling 3rdparty/libtommath/bn_mp_sqrmod.o
+compiling 3rdparty/libtommath/bn_mp_sqrt.o
+compiling 3rdparty/libtommath/bn_mp_sqrtmod_prime.o
+compiling 3rdparty/libtommath/bn_mp_sub.o
+compiling 3rdparty/libtommath/bn_mp_sub_d.o
+compiling 3rdparty/libtommath/bn_mp_submod.o
+compiling 3rdparty/libtommath/bn_mp_to_radix.o
+compiling 3rdparty/libtommath/bn_mp_to_sbin.o
+compiling 3rdparty/libtommath/bn_mp_to_ubin.o
+compiling 3rdparty/libtommath/bn_mp_ubin_size.o
+compiling 3rdparty/libtommath/bn_mp_unpack.o
+compiling 3rdparty/libtommath/bn_mp_xor.o
+compiling 3rdparty/libtommath/bn_mp_zero.o
+compiling 3rdparty/libtommath/bn_prime_tab.o
+compiling 3rdparty/libtommath/bn_s_mp_add.o
+compiling 3rdparty/libtommath/bn_s_mp_balance_mul.o
+compiling 3rdparty/libtommath/bn_s_mp_div_3.o
+compiling 3rdparty/libtommath/bn_s_mp_exptmod.o
+compiling 3rdparty/libtommath/bn_s_mp_exptmod_fast.o
+compiling 3rdparty/libtommath/bn_s_mp_get_bit.o
+compiling 3rdparty/libtommath/bn_s_mp_invmod_fast.o
+compiling 3rdparty/libtommath/bn_s_mp_invmod_slow.o
+compiling 3rdparty/libtommath/bn_s_mp_karatsuba_mul.o
+compiling 3rdparty/libtommath/bn_s_mp_karatsuba_sqr.o
+compiling 3rdparty/libtommath/bn_s_mp_log.o
+compiling 3rdparty/libtommath/bn_s_mp_log_2expt.o
+compiling 3rdparty/libtommath/bn_s_mp_log_d.o
+compiling 3rdparty/libtommath/bn_s_mp_montgomery_reduce_fast.o
+compiling 3rdparty/libtommath/bn_s_mp_mul_digs.o
+compiling 3rdparty/libtommath/bn_s_mp_mul_digs_fast.o
+compiling 3rdparty/libtommath/bn_s_mp_mul_high_digs.o
+compiling 3rdparty/libtommath/bn_s_mp_mul_high_digs_fast.o
+compiling 3rdparty/libtommath/bn_s_mp_prime_is_divisible.o
+compiling 3rdparty/libtommath/bn_s_mp_rand_jenkins.o
+compiling 3rdparty/libtommath/bn_s_mp_rand_platform.o
+compiling 3rdparty/libtommath/bn_s_mp_reverse.o
+compiling 3rdparty/libtommath/bn_s_mp_sqr.o
+compiling 3rdparty/libtommath/bn_s_mp_sqr_fast.o
+compiling 3rdparty/libtommath/bn_s_mp_sub.o
+compiling 3rdparty/libtommath/bn_s_mp_toom_mul.o
+compiling 3rdparty/libtommath/bn_s_mp_toom_sqr.o
+compiling 3rdparty/libuv/src/unix/linux.o
+compiling 3rdparty/libuv/src/unix/procfs-exepath.o
+compiling 3rdparty/libuv/src/unix/proctitle.o
+compiling 3rdparty/libuv/src/strscpy.o
+compiling 3rdparty/libuv/src/strtok.o
+compiling 3rdparty/libuv/src/fs-poll.o
+compiling 3rdparty/libuv/src/inet.o
+In file included from 3rdparty/libuv/src/unix/linux.c:27:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+compiling 3rdparty/libuv/src/uv-common.o
+compiling 3rdparty/libuv/src/version.o
+In file included from 3rdparty/libuv/src/unix/procfs-exepath.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+1 warning generated.
+compiling 3rdparty/libuv/src/timer.o
+compiling 3rdparty/libuv/src/unix/async.o
+3rdparty/libuv/src/unix/linux.c:2354:9: warning: initializing 'char *' with an expression of type 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 2354 |   char* cgroup_cpu = strstr(cgroup, ":cpu,");
+      |         ^            ~~~~~~~~~~~~~~~~~~~~~~~
+compiling 3rdparty/libuv/src/unix/core.o
+In file included from 3rdparty/libuv/src/unix/proctitle.c:22:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+In file included from 3rdparty/libuv/src/inet.c3rdparty/libuv/src/fs-poll.c::15730::
+73rdparty/libuv/src/unix/internal.h:: 406warning: :assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]5
+: warning:   assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]157
+ |     406  |   p  s=  =s tsrtcrhrrc(hsrr(cp,a t'h%,' )';/
+'      )| ;      ^ ~~~~~~~~~~~~~~~~
+
+      |     ^ ~~~~~~~~~~~~~~~~~~
+1 warning generated.
+compiling 3rdparty/libuv/src/unix/dl.o
+compiling 3rdparty/libuv/src/unix/fs.o
+1 warning generated.
+In file included from 3rdparty/libuv/src/unix/async.c:26:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+compiling 3rdparty/libuv/src/unix/getaddrinfo.o
+1 warning generated.
+1 warning generated.
+compiling 3rdparty/libuv/src/unix/loop-watcher.o
+In file included from 3rdparty/libuv/src/unix/core.c:22:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+compiling 3rdparty/libuv/src/unix/loop.o
+compiling 3rdparty/libuv/src/unix/pipe.o
+compiling 3rdparty/libuv/src/unix/poll.o
+In file included from 3rdparty/libuv/src/unix/dl.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+In file included from 3rdparty/libuv/src/unix/fs.c:30:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+1 warning generated.
+In file included from 3rdparty/libuv/src/unix/getaddrinfo.c:26:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+1 warning generated.
+In file included from 3rdparty/libuv/src/unix/loop-watcher.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+In file included from 3rdparty/libuv/src/unix/loop.c:24:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+In file included from 3rdparty/libuv/src/unix/pipe.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+In file included from 3rdparty/libuv/src/unix/poll.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+1 warning generated.
+compiling 3rdparty/libuv/src/unix/process.o
+compiling 3rdparty/libuv/src/unix/signal.o
+1 warning generated.
+compiling 3rdparty/libuv/src/unix/stream.o
+1 warning generated.
+2 warnings generated.
+compiling 3rdparty/libuv/src/unix/tcp.o
+1 warning generated.
+compiling 3rdparty/libuv/src/unix/thread.o
+compiling 3rdparty/libuv/src/threadpool.o
+1 warning generated.
+compiling 3rdparty/libuv/src/unix/tty.o
+compiling 3rdparty/libuv/src/unix/udp.o
+In file included from 3rdparty/libuv/src/unix/process.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+In file included from 3rdparty/libuv/src/unix/signal.c:22:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+In file included from 3rdparty/libuv/src/unix/tcp.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+In file included from 3rdparty/libuv/src/unix/stream.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+In file included from 3rdparty/libuv/src/unix/thread.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+In file included from 3rdparty/libuv/src/threadpool.c:25:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+1 warning generated.
+In file included from 3rdparty/libuv/src/unix/tty.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+/usr/bin/perl build/mk-moar-pc.pl pkgconfig/moar.pc
+1 warning generated.
+1 warning generated.
+In file included from 3rdparty/libuv/src/unix/udp.c:23:
+3rdparty/libuv/src/unix/internal.h:406:5: warning: assigning to 'char *' from 'const char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+  406 |   s = strrchr(path, '/');
+      |     ^ ~~~~~~~~~~~~~~~~~~
+1 warning generated.
+compiling src/jit/expr.o
+compiling src/jit/tile.o
+preprocessing src/jit/x64/emit.dasc
+linking 3rdparty/cmp/libcmp.a
+1 warning generated.
+1 warning generated.
+linking 3rdparty/sha1/libsha1.a
+linking 3rdparty/libtommath/libtommath.a
+1 warning generated.
+1 warning generated.
+1 warning generated.
+linking 3rdparty/libuv/libuv.a
+compiling src/jit/x64/emit.o
+linking libmoar.so
+src/strings/ops.c:2495:13: loop not vectorized: Cannot vectorize uncountable loop
+src/strings/ops.c:2478:9: loop not vectorized: Cannot vectorize uncountable loop
+ld.lld: warning: src/strings/ops.c:2495:13: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: src/strings/ops.c:2478:9: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+linking moar
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/bin"
+/usr/bin/perl -MExtUtils::Command -e cp moar "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/bin"
+/usr/bin/perl -MExtUtils::Command -e chmod 755 "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/bin/moar"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/lib"
+/usr/bin/perl -MExtUtils::Command -e rm_f "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/lib/libmoar.so"
+/usr/bin/perl -MExtUtils::Command -e cp libmoar.so  "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/lib"
+/usr/bin/perl -MExtUtils::Command -e cp tools/libmoar.so-gdb.py "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/lib"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/share/nqp/lib/MAST"
+/usr/bin/perl -MExtUtils::Command -e cp lib/MAST/Nodes.nqp "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/share/nqp/lib/MAST"
+/usr/bin/perl -MExtUtils::Command -e cp lib/MAST/Ops.nqp "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/share/nqp/lib/MAST"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/share/pkgconfig"
+/usr/bin/perl -MExtUtils::Command -e cp pkgconfig/moar.pc "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/share/pkgconfig"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar"
+/usr/bin/perl -MExtUtils::Command -e cp src/gen/config.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/6model/reprs"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/core"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/gc"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/gen"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/io"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/math"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/platform"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/profiler"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/disp"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/spesh"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/debug"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/strings"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/jit"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/instrument"
+/usr/bin/perl -MExtUtils::Command -e cp 3rdparty/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar"
+/usr/bin/perl -MExtUtils::Command -e cp src/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar"
+/usr/bin/perl -MExtUtils::Command -e cp src/6model/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/6model"
+/usr/bin/perl -MExtUtils::Command -e cp src/6model/reprs/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/6model/reprs"
+/usr/bin/perl -MExtUtils::Command -e cp src/core/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/core"
+/usr/bin/perl -MExtUtils::Command -e cp src/gc/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/gc"
+/usr/bin/perl -MExtUtils::Command -e cp src/gen/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/gen"
+/usr/bin/perl -MExtUtils::Command -e cp src/io/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/io"
+/usr/bin/perl -MExtUtils::Command -e cp src/math/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/math"
+/usr/bin/perl -MExtUtils::Command -e cp src/platform/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/platform"
+/usr/bin/perl -MExtUtils::Command -e cp src/profiler/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/profiler"
+/usr/bin/perl -MExtUtils::Command -e cp src/disp/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/disp"
+/usr/bin/perl -MExtUtils::Command -e cp src/spesh/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/spesh"
+/usr/bin/perl -MExtUtils::Command -e cp src/debug/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/debug"
+/usr/bin/perl -MExtUtils::Command -e cp src/strings/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/strings"
+/usr/bin/perl -MExtUtils::Command -e cp src/jit/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/jit"
+/usr/bin/perl -MExtUtils::Command -e cp src/instrument/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/moar/instrument"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/libuv"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/libuv/uv"
+/usr/bin/perl -MExtUtils::Command -e cp 3rdparty/libuv/include/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/libuv"
+/usr/bin/perl -MExtUtils::Command -e cp 3rdparty/libuv/include/uv/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/libuv/uv"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/libtommath"
+/usr/bin/perl -MExtUtils::Command -e cp 3rdparty/libtommath/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/libtommath"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/dyncall"
+/usr/bin/perl -MExtUtils::Command -e cp 3rdparty/dyncall/dynload/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/dyncall"
+/usr/bin/perl -MExtUtils::Command -e cp 3rdparty/dyncall/dyncall/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/dyncall"
+/usr/bin/perl -MExtUtils::Command -e cp 3rdparty/dyncall/dyncallback/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/dyncall"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/mimalloc"
+/usr/bin/perl -MExtUtils::Command -e cp 3rdparty/mimalloc/include/*.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/mimalloc"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/zmij"
+/usr/bin/perl -MExtUtils::Command -e cp 3rdparty/zmij/zmij-c.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/zmij"
+/usr/bin/perl -MExtUtils::Command -e mkpath "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/ffc.h"
+/usr/bin/perl -MExtUtils::Command -e cp 3rdparty/ffc.h/ffc.h "<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kb7-perl/zig-zigcc/include/ffc.h"
+exit 0 19:55:10

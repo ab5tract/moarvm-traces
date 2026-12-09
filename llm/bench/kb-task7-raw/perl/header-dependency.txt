@@ -1,0 +1,8 @@
+# make -n compile lines (lines with '-o src') in a built export, after touching a header
+# before the fix: export zig-gcc (d47a6874e, perl Configure.pl --zig=/usr/bin/zig, built, untouched)
+untouched: 0
+touch src/core/hash_internal_strategies.h: 0
+then touch src/core/threads.h: 161
+# after the fix: export c-fixed (14690dead, plain perl Configure.pl, built, untouched)
+untouched: 0
+touch src/core/hash_internal_strategies.h: 182

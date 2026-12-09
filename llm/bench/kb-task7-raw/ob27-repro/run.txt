@@ -1,0 +1,30 @@
+0.17.1
+traces/llm/bench/kb-task7-raw/ob27-repro/run.sh: line 15: 4002056 Aborted                    (core dumped) ./$binary_name > $binary_name.run.txt 2>&1
+-O Debug (default): build exit 0, run exit 134, Segmentation fault at address 0x7f4afabba558
+traces/llm/bench/kb-task7-raw/ob27-repro/run.sh: line 15: 4002103 Aborted                    (core dumped) ./$binary_name > $binary_name.run.txt 2>&1
+-O Debug -fno-llvm -fno-lld: build exit 0, run exit 134, Segmentation fault at address 0x7f3051ae3558
+-O Debug -fllvm -fno-lld: build exit 0, run exit 0, 
+-O Debug -fllvm -flld: build exit 0, run exit 0, 
+objdump of main.main with the default backend (the write of line 10):
+objdump: Warning: Bogus end-of-siblings marker detected at offset 218 in .debug_info section
+objdump: Warning: Bogus end-of-siblings marker detected at offset 219 in .debug_info section
+objdump: Warning: Bogus end-of-siblings marker detected at offset 21a in .debug_info section
+objdump: Warning: Further warnings about bogus end-of-sibling markers suppressed
+00000000011c6300 <main.main>:
+ 11c6300:	push   %rbp
+ 11c6301:	mov    %rsp,%rbp
+ 11c6304:	push   %r11
+ 11c6306:	sub    $0x68,%rsp
+ 11c630a:	mov    %r9,0x20(%rsp)
+ 11c630f:	xor    %eax,%eax
+ 11c6311:	mov    %fs:(%rax),%rax
+ 11c6315:	sub    $0x40028,%rax
+ 11c631b:	lea    -0x1201200(%rax),%rax
+ 11c6322:	lea    0x972e7(%rip),%rdx        # 125d610 <main.marker>
+ 11c6329:	mov    %rdx,(%rax)
+ 11c632c:	call   1028650 <read_shared_thread_local$plt>
+dynamic relocations against shared_thread_local, -fllvm -flld:
+00000000011a74a8  0000005d00000012 R_X86_64_TPOFF64       0000000000000000 shared_thread_local + 0
+00000000011a7780  0000005e00000007 R_X86_64_JUMP_SLOT     0000000000000000 read_shared_thread_local + 0
+dynamic relocations against shared_thread_local, default:
+000000000125d5f0  0000006500000007 R_X86_64_JUMP_SLOT     0000000000000000 read_shared_thread_local + 0

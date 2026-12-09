@@ -1,0 +1,10 @@
+2026-12-09 19:52:33 CET	c	exit 0	12s	load 3.14	d47a6874e	opts 	This is MoarVM version 2026.11-632-gd47a6874e built with JIT support
+2026-12-09 19:53:02 CET	upstream-c	exit 0	13s	load 4.07	fcbdd7ab7	opts 	This is MoarVM version 2026.11-25-gfcbdd7ab7 built with JIT support
+2026-12-09 19:53:35 CET	zig-gcc	exit 0	20s	load 4.87	d47a6874e	opts --zig=/usr/bin/zig	This is MoarVM version 2026.11-632-gd47a6874e built with JIT support
+2026-12-09 19:55:10 CET	zig-zigcc	exit 0	82s	load 5.48	d47a6874e	opts --zig=/usr/bin/zig --cc=zig	This is MoarVM version 2026.11-632-gd47a6874e built with JIT support
+2026-12-09 19:56:00 CET	zig-zigcc-nqp	exit 0	42s	load 3.71	nqp aedc16465	Result: PASS
+2026-12-09 19:56:41 CET	zig-gcc-nqp	exit 0	41s	load 3.42	nqp aedc16465	Result: PASS
+2026-12-09 19:57:21 CET	c-nqp	exit 0	40s	load 3.32	nqp aedc16465	Result: PASS
+2026-12-09 19:57:46 CET	c-fixed	exit 0	13s	load 2.95	14690dead	opts 	This is MoarVM version 2026.11-633-g14690dead built with JIT support
+2026-12-09 19:58:15 CET	c-fixed	exit 0	12s	load 3.61	14690dead	opts 	This is MoarVM version 2026.11-633-g14690dead built with JIT support
+2026-12-09 19:58:56 CET	c-fixed-nqp	exit 0	41s	load 4.45	nqp aedc16465	Result: PASS

@@ -1,0 +1,200 @@
+unit-test
++- run test gc-test 60 pass, 5 skip, 2 crash (67 total)
+error: 'test.allocation_test.test.allocation observes INTERRUPT set by another thread' terminated with signal ABRT with stderr:
+       Segmentation fault at address 0x7fe2da7824c0
+       <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/2a08d32180f0c056fd70d254510719f7/moar_c.zig:11922:5: 0x1286919 in MVM_set_running_threads_context (moar_c.zig)
+           MVM_running_threads_context = tc;
+           ^
+       <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/allocation_test.zig:182:38: 0x12d00fe in secondThread (gc_test.zig)
+           c.MVM_set_running_threads_context(tc);
+                                            ^
+       /usr/lib/zig/std/Thread.zig:422:13: 0x12cfe75 in callFn__func_1210 (std.zig)
+                   @call(.auto, f, args);
+                   ^
+       /usr/lib/zig/std/Thread.zig:753:30: 0x12cfc69 in entryFn (std.zig)
+                       return callFn(f, args_ptr.*);
+                                    ^
+       /usr/src/debug/glibc/glibc/nptl/pthread_create.c:454:8: 0x7fe2dfe98041 in start_thread (pthread_create.c)
+       ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78: 0x7fe2dff2072b in __GI___clone3 (../sysdeps/unix/sysv/linux/x86_64/clone3.S)
+error: 'test.orchestrate_test.test.a blocked thread's collection is stolen by the coordinator' terminated with signal ABRT with stderr:
+       Segmentation fault at address 0x7f206d2054c0
+       <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/2a08d32180f0c056fd70d254510719f7/moar_c.zig:11922:5: 0x1286919 in MVM_set_running_threads_context (moar_c.zig)
+           MVM_running_threads_context = tc;
+           ^
+       <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/test/orchestrate_test.zig:192:38: 0x12865d3 in stolenThread (gc_test.zig)
+           c.MVM_set_running_threads_context(tc);
+                                            ^
+       /usr/lib/zig/std/Thread.zig:422:13: 0x1286345 in callFn__func_1075 (std.zig)
+                   @call(.auto, f, args);
+                   ^
+       /usr/lib/zig/std/Thread.zig:753:30: 0x1286139 in entryFn (std.zig)
+                       return callFn(f, args_ptr.*);
+                                    ^
+       /usr/src/debug/glibc/glibc/nptl/pthread_create.c:454:8: 0x7f2072898041 in start_thread (pthread_create.c)
+       ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78: 0x7f207292072b in __GI___clone3 (../sysdeps/unix/sysv/linux/x86_64/clone3.S)
+failed command: ./.zig-cache/o/04883c1aa179b719382d147f5fabb169/gc-test --cache-dir=./.zig-cache --seed=0xc1e86804 --listen=-
+
+Build Summary: 91/93 steps succeeded (1 failed); 412/426 tests passed (12 skipped, 2 crashed)
+unit-test transitive failure
++- run test 23 pass (23 total) 7ms MaxRSS:15M
+|  +- compile test debug native success 689ms MaxRSS:169M
+|     +- options cached
++- run test 5 pass (5 total) 6ms MaxRSS:15M
+|  +- compile test debug native success 677ms MaxRSS:173M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:40M
+|     +- options (reused)
++- run test 1 pass (1 total) 5ms MaxRSS:15M
+|  +- compile test debug native success 671ms MaxRSS:166M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test 26 pass (26 total) 8ms MaxRSS:15M
+|  +- compile test debug native success 681ms MaxRSS:170M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 9ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 8ms MaxRSS:39M
+|     +- options (reused)
++- run test shim-test 13 pass (13 total) 171ms MaxRSS:56M
+|  +- compile test shim-test debug native-native success 716ms MaxRSS:181M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h success
+|     +- WriteFile moar success
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- compile lib moar debug native-native success 3s MaxRSS:259M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile jit/core_templates.h cached
+|     |  |  +- run exe expr_template_compiler (core_templates.h) cached
+|     |  |  |  +- compile exe expr_template_compiler safe native cached 5ms MaxRSS:41M
+|     |  |  +- run exe tiler_table_generator (tile_pattern.h) cached
+|     |  |     +- compile exe tiler_table_generator safe native cached 6ms MaxRSS:37M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile obj moar_zig debug native-native success 660ms MaxRSS:200M
+|     |  |  +- options success
+|     |  |  +- translate-c moar_c success 1s
+|     |  |  |  +- compile exe translate-c debug native cached 5ms MaxRSS:41M
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- run exe generate-def (aarch64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native cached 5ms MaxRSS:41M
+|     |  |  |  |  +- run exe generate-def (amdgcn.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (arm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (bpf.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (common.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (hexagon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (loongarch.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (mips.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (neon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (nvptx.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (powerpc.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (riscv.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (s390x.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (ve.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (wasm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86_64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (xcore.zig) cached
+|     |  |  |  |     +- compile exe generate-def debug native (reused)
+|     |  |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile lib uv debug native-native cached 37ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib tommath debug native-native cached 32ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib dyncall debug native-native cached 66ms MaxRSS:36M
+|     |  +- WriteFile cached
+|     |  +- compile lib sha1 debug native-native cached 12ms MaxRSS:36M
+|     |  +- WriteFile cached
+|     |  +- compile lib cmp debug native-native cached 12ms MaxRSS:36M
+|     |  +- run exe minilua (emit.c) cached
+|     |  |  +- compile exe minilua fast native cached 13ms MaxRSS:40M
+|     |  +- run exe fill_prefix (config.c) success 11ms
+|     |  |  +- compile exe fill_prefix debug native cached 5ms MaxRSS:41M
+|     |  |  +- WriteFile config.c.in success
+|     |  +- compile obj moar_zig debug native-native (+3 more reused dependencies)
+|     |  +- compile lib uv debug native-native (reused)
+|     |  +- compile lib tommath debug native-native (reused)
+|     |  +- compile lib dyncall debug native-native (reused)
+|     |  +- compile lib sha1 debug native-native (reused)
+|     |  +- compile lib cmp debug native-native (reused)
+|     +- compile lib moar debug native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
++- run test hash-str-test 103 pass, 7 skip (110 total) 18s MaxRSS:63M
+|  +- compile test hash-str-test debug native-native success 1s MaxRSS:214M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar debug native-native (+24 more reused dependencies)
+|     +- compile lib moar debug native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options cached
+|     +- options (reused)
++- run test gc-test 60 pass, 5 skip, 2 crash (67 total)
+|  +- compile test gc-test debug native-native success 827ms MaxRSS:195M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar debug native-native (+24 more reused dependencies)
+|     +- compile lib moar debug native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options (reused)
++- run test repr-test 181 pass (181 total) 5s MaxRSS:66M
+   +- compile test repr-test debug native-native success 1s MaxRSS:232M
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- WriteFile moar (+2 more reused dependencies)
+      +- compile lib moar debug native-native (+24 more reused dependencies)
+      +- compile lib moar debug native-native (+24 more reused dependencies)
+      +- translate-c moar_c (+2 more reused dependencies)
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- options (reused)
+
