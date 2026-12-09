@@ -1112,3 +1112,133 @@ No build and no unit test run (the record's logs read). The kb2 `run.sh` rows an
 rerun (the record compares them; only the throw cases rerun). `kbe-zz` rows not rerun but for the probes.
 m1 and m2 not reproduced (races). An object whose body throws (I1's object half) not built. Rakudo's suites
 and the spectest (the evidence job's). The `augment` route in the threads point, by reading only.
+
+## Task 5, the proposal before the owner's rulings, reviewed 2026-12-09
+
+Reviewer: Opus. Reviewed: `kb-spesh-proposal.md` (traces `be1b2e6`), its programs and runners
+(`ob-repro/KB5-spesh/`), its outputs (`kb-spesh-raw/`, with `ob56/`, `evidence-cost.sh`, `cost/`,
+`census-instrumentation.py`), the register rows, and the spec's Task 5, against MoarVM `240095695` read with
+`git show`: `src/core/{exceptions,callstack,frame,continuation,args,validation,interp}.c`,
+`src/6model/reprs/{MVMContext,P6int,P6opaque,MVMCapture,VMArray}.c`, `src/6model/reprconv.c`,
+`src/spesh/{optimize,pea,disp,inline,graph,codegen}.c`, `src/jit/{graph,expr}.c`, `src/jit/x64/emit.dasc`,
+`src/jit/core_templates.expr`, `src/core/oplist`, `tools/update_ops.raku`, the two template compilers,
+`src/zig/core/intcache.zig`, `src/zig/6model/reprs/p6/{int,num}.zig`, `build/sources.list`, and Rakudo's
+`ThreadPoolScheduler.rakumod`. No build, no edit under `src/`. The code of each point was read before the
+proposal's argument for it. Runs on `kb5-c4` and `kb5-zz` only (probes and output in
+`ob-repro/KB5-spesh/review/`: `run-review.sh` for nqp under the six settings of `run.sh`, `run-raku-review.sh`
+for Raku with and without the specialiser, `out-2026-12-09.txt`), plus two spesh logs read and thrown away.
+
+Verdict: one Critical, five Important, ten Minor. Not ready for the owner as written. Q1 recommends an option
+that leaves the race it fixes reachable from plain Raku and loses marks it should keep (C1). D9's facts miss
+that JIT-compiled code does not share either, so Q2's premise and P3's site list are wrong (I1). P2 would
+change a pair elimination that has no defect (I2). P1's lego JIT site does not exist (I3). A sibling of OB111
+in the same file is reachable from plain Raku (I4). OB110 is decided by the author where the spec asks for the
+owner's word (I5). It is ready once Q1, Q2, Q5 and Q6 are reworded, Q7 is added and P1, P2, P3 are corrected
+(below). The facts that I checked otherwise hold: OB31, OB32, OB33, OB46, OB60, OB110 and OB111 by reading;
+the OB63 site table (with m3); the OB56 store and read sites; `MVM_frame_extra`'s only cross-thread caller is
+`run_handler`.
+
+### Findings
+
+| # | Finding | Evidence | What I would do |
+|---|---|---|---|
+| C1 (Critical) | Q1 (a) / P9 takes `header.owner` as "the thread that runs the frame". It is the thread that promoted the frame to the heap (`MVM_gc_allocate_frame`, allocation.c 102; the instrument assumes the same, "heap frames are allocated by the thread that runs them"). Continuations move heap frames to another thread: `continuationinvoke` appends the taken regions to the invoking thread's stack (callstack.c 470-500, "continuations move between threads in producer consumer style patterns"; continuation.c 130-165). Rakudo's non-blocking `await` in a pool thread does exactly that (ThreadPoolScheduler.rakumod 67, 174, 249). So under (a): (1) the thread now running the frames stops its own first walk at a frame promoted elsewhere and loses the marks (callers cut at exit, shorter backtraces); (2) a rethrow on the promoting thread walks frames that another thread is running and leaving, which is the race itself: `start { await ...; die }` with the die directly in the moved frame, rethrown by an `await` on the thread that promoted it. (b) has neither problem: the throw that sets `origin` runs on the thread executing the whole chain (`origin` is its `cur_frame`, throwobj 807-812), while every frame of the chain is still live; a later walk can add marks only to frames still live, which the first walk already marked. What (b) loses: the marks of a later same-thread rethrow when the first throw was handled by a GOTO handler in the origin frame itself (frames between `origin` and a GOTO handler have exited and lost their callers already) | run: `review/ob56-await-migrates.raku`, 175 to 188 of 200 start blocks resumed on another thread after `await`, both prefixes, both settings; read: as cited. The race under (a) itself is by reading, not run (no build) | recommend (b): `run_handler` walks only when the caller (throwobj when it sets `origin`, throw_adhoc) says this throw set the origin; reword Q1 (below); add the migrating row to E2 with the instrument (non-owner NULL stores are no longer 0 there) |
+| I1 (Important) | D9: JIT-compiled `sp_fastbox_u_ic` does not use the int cache. The lego JIT's fastbox arm asks the cache only for `_i_ic` and `_bi_ic` (`use_cache`, emit.dasc 2440); there is no expression template for fastbox. The proposal's row (`d9-box-u-identity.nqp`) shares in 199,326 of 200,000 only because the calls are inlined into the mainline, whose JIT compilation fails ("JIT was not successful" in its spesh log), so the specialised code runs in the interpreter (interp.c 6392-6405, the cache). Today: interpreter and JIT code allocate; interpreted specialised code and `autobox_uint` share. So Q2 (i)'s "as ... the specialised code do" is half true, and P3 (reprconv.c only) leaves JIT code unshared: the row would still fail under `blocking` once the box runs in JIT code. A naive fix (add `_u_ic` to `use_cache`) is wrong: the range test there is signed (-1 to 14), so 2^64-1 would take the cached -1 | run: `review/d9-jit-fastbox-u-ic.nqp` (the proposal's two routines called from a JIT-compiled driver): `spesh`, `blocking`, `expr`, `nopea` 0 of 10,000; `nojit` 10,000; `nospesh` 0; box_i 10,000 everywhere; read: emit.dasc 2433-2453, interp.c 6392 | under (i): P3 also changes the lego JIT arm, with an unsigned test (`cmp TMP1, 14; ja`); under (ii): the interpreter's `sp_fastbox_u_ic` and `autobox_uint` (or the box rewrites of P6int.c 323, its Zig twin `p6/int.zig` 586-620, and P6opaque.c 2328). Add the driver row to E1 and a cost row for it to E3. Reword Q2 |
+| I2 (Important) | OB29: the boolification arm has no defect, and P2 would change it. `try_eliminate_bool_unbool_pair` is entered only from `hllbool` (optimize.c 2661-2662); it pairs `hllbool` with `boolify_boxed_int`, and replacing that pair by the int it boxed gives the same truth. A `box_i` into a narrow type that is then boolified is never eliminated: `try_eliminate_box_unbox_pair` looks only for unbox/decont users. P2's "the bool/unbool path ... gets the same rule" would put a type test on the `hllbool` elimination, which is frequent in Rakudo, for no defect | run: `review/ob29-bool-path.nqp` (an int8 type with an unbox-int boolification, 256 boxed and boolified, hot, by `??` and by `istrue`): 0 in every setting on both prefixes; read: optimize.c 2573-2634, 2650-2662 | drop the bool path from 2.1, P2 and section 6's OB29 note |
+| I3 (Important) | P1's site for the lego JIT does not exist. The ops of 2.7 are not primitives of emit.dasc (no case for them there). graph.c's `consume_reprop` turns them into call nodes: a direct REPR call where the facts say known type and concrete (graph.c 759-760, so no check is needed there), else `jg_append_call_c(op_to_func(op))` (1293-1484). `assign`'s idiom works because `assign` is a primitive (emit.dasc 2058). A check needs a mechanism the proposal does not name: a guard before the call node in graph.c (a call to a helper that throws `MVM_exception_throw_not_concrete`, or a new node kind), or JIT-only checking wrappers returned by `op_to_func`. Each costs differently. Also, reprconv already checks in many `MVM_repr_*` functions (`get_int`/`num`/`str`/`uint` 698-720, `get_attr_*` 770-800, `set_dimensions`, `dimensions`), and `at_pos_o` returns null: Q5 (ii) has a precedent | read: emit.dasc (grep), graph.c 661-760, 1293-1484, 2560-2575; reprconv.c | name the mechanism in P1 and Q5 (i); give (ii)'s precedent; restate the recommendation with the mechanism's cost (E3's `cost-repr-ops.nqp` measures it once chosen) |
+| I4 (Important) | A sibling of OB111 the proposal did not find: `MVM_args_set_result_uint` (args.c 776-818, the interpreter's `return_u`, interp.c 558) boxes into an object context with `autobox_int` (807), and its VOID arm boxes the result for an exit handler with `MVM_repr_box_int` (793-794). From plain Raku, `sub f(--> uint) { ... }` taken into a scalar gives -1 interpreted and 18446744073709551615 once specialised: the interpreter and the specialiser disagree. It is not in the lines P8 rewrites (858) | run: `review/ob111-sibling-return-u.raku`: `spesh` "into a scalar: -1 ... after 200000 calls into a scalar: 18446744073709551615"; `nospesh` -1 throughout; native uint right; both prefixes | enter it (OB113 is the next number of this Step) and put it to the owner with OB111 (Q6 reworded); the fix is the same (`autobox_uint`; `MVM_repr_box_uint` in the VOID arm) |
+| I5 (Important) | Section 5, "Decided by the author": "OB110 goes with OB63 ..., in Task 5". The spec (Non-goals, last item) fixes defects found on the way only in the lines a listed fix rewrites, or by the owner's word. pea.c is not in P11's lines (OB63's ruling names the JIT). OB111 is put (Q6) only as where, not whether | read: spec, Non-goals | add Q7 for OB110; word Q6 as whether and where |
+| m1 | 2.8: "the walker allocating a block into another thread's frame after the owner cleared it (a leak ...)". It is not a leak: `MVM_frame_destroy` frees `extra` (frame.c 133-135), so the block goes with the frame. It leaks only if both threads store into a NULL `extra` (the owner's own `MVM_frame_extra`, for the dynamic lexical cache, against the walker) | read | "a store that races with the owner's (a block lost if both store)" |
+| m2 | 2.8 and section 8 leave MVMContext.c 277 open. It is not a cross-thread walk. `snapshot_frame_callees` is reached only from `MVM_context_from_frame`, which is called with `tc->cur_frame` (interp.c 3151, emit.dasc 1026, core_templates.expr 1875), or by the debug server on a suspended thread (debugserver.c 2057-2090). The callers of `MVM_frame_extra` are MVMContext.c 276, args.c 660, exceptions.c 400 and frame.c's own (each on its own thread). `MVM_exception_backtrace`/`backtrace_strings` (538-660) do walk another thread's frames, but they only read (`caller`, `extra` fields through local copies; the blocks are freed at a safepoint). That is a read race with no NULL store | read | settle the point in 2.8; record the read-only race in the OB56 row as not fixed by P9 |
+| m3 | OB63 / P11 details. (1) `val_offset = offset + 4` (emit.dasc 2497, 2577) is `MVMint16` too and must widen. (2) The `_ic` forms' last `int16` (the cache index) stays `int16`. (3) Generated files: only `src/core/ops.c` changes (operand flags). `oplabels.h` and `ops.h` do not. `lib/MAST/Ops.nqp` leaves `sp_` ops out (update_ops.raku 353), so nqp and Rakudo need nothing. `tools/lib/MAST/Ops.rakumod` is not tracked at `240095695` (an untracked copy from 3 Nov sits in the working tree), so "regenerated" should say "and not committed". The Perl and Zig template compilers map `int16` and `uint16` alike to `reg`, so the generated template header does not change. (4) The validator does not know a literal `uint16` (validation.c 226-245): a unit carrying these ops would now be refused, and nqp writes none. Spesh's graph.c 362-366 and codegen.c 294-298 handle both types. (5) Negative offsets: none is written. Every writer uses `offsetof`, `attribute_offsets`, struct offsets or the bigint offset. pea's `- sizeof(MVMObject)` applies only to P6opaque binds and reads, whose offsets are at least that. The spesh log prints `liti16` signed (cosmetic) | read: as cited | add (1) to P11's table and (3) to P11's text |
+| m4 | P5's text "Can only use dispatcher-track-attr on a native attribute of 64 bits (attribute %s is %d bits)" reads as if only native attributes may be tracked, but object and `str` attributes are fine. Its neighbours' "Can only ... on a P6opaque / on a concrete object" state what is required of every target | read | "Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute %s is %d bits)" |
+| m5 | Q4 leaves out a fact: P6int's box rewrite already marks the type used at specialisation (P6int.c 300-302, `MVM_6model_note_type_used`, "the type counts as used from here on"). So (ii)'s "depends on when the specialiser ran" is already true of the box rewrite. P4 (i) can also fold when `st->type_has_been_used`, since a compose with another signedness is then refused (P6int.c 202-211) | read | add both to Q4 |
+| m6 | Coordination with Task 3: P2 adds a function to P6opaque.c and P5 edits 2725-2737, while Task 3's commits land in that file (`1002953da`, `ab8bcec29` are on the branch after `240095695`). The proposal names the file but not the order | git log | say that Task 5's P6opaque.c commits come after Task 3's and are made at the line numbers of the tip then; note that P2's helper will need a twin in the P6opaque port |
+| m7 | Sections 1 and 3: "None of the code these fixes touch has a Zig twin". Under Q2 (ii) the Zig P6int's box rewrite (`p6/int.zig` 586-620) may change. The int cache is Zig in both builds (`build/sources.list` 207, `intcache.zig` replaces `intcache.c`; under (i) P3 tests the value as unsigned before calling it, so no Zig change). P2 and P4 read P6int/P6num REPR data whose Zig layouts are asserted (`int.zig` 83-86, `num.zig` 82-84) | read | correct the column and the sentence |
+| m8 | E3 has no row for a box that is specialised and JIT-compiled (the code I1 changes under (i)). `cost-box-u.nqp` measures only the generic `MVM_repr_box_uint` path; the spesh log shows its box stays `box_u` | read; one spesh log | add `review/d9-jit-fastbox-u-ic.nqp`'s driver as a cost row |
+| m9 | Q3 and Q5 rest on the census (C1), which was neither compiled nor run. Its header also numbers OB31's fix "P3" (it is P5) | read | say in Q3 and Q5 that the ruling holds if C1 finds no narrow `TRACKATTR` and no `TYPEOBJ` from a C caller; fix the header |
+| m10 | P9's test "owned by another thread is 0" is true by construction under (a), and under (b) it is not the property that matters | read | test under (b): no walk on a throw that did not set `origin` (an instrument count), the 26-channel file on `-d4` and ASan, and the migrating row of C1 with its backtrace length |
+
+### Per point of the brief
+
+1. **OB56.** Stores: `exit_heap_frame` (callstack.c 600-616) is the only store of NULL into `extra`, by the
+   thread leaving the frame. That thread is not always `header.owner` (C1). Reader: `run_handler` 397-402 on
+   every INVOKE handling. The walk exists so that frames of the origin chain keep `caller` when they exit
+   (`need_caller`, callstack.c 609), so that a backtrace taken later (`MVM_exception_backtrace` walks `origin`
+   up `caller`) is whole. A mark matters only while its frame is still live: `need_caller` is read and the block
+   freed at exit. Under (a), a rethrow on another thread marks nothing in the other thread's chain (all of it
+   is the other thread's), which is right when the first throw was INVOKE-handled. It also loses marks in a
+   migrated chain, and keeps the race where the promoting thread rethrows (C1). Under (b), nothing that is
+   still markable is lost but for the GOTO-in-origin case. Owner: not determinable cheaply and reliably from
+   the frame. `header.owner` changes only at thread exit (gen2.c 198, 244), and continuations move frames.
+   Other walks: m2.
+2. **OB63.** Site table: complete for emit.dasc (every offset `lit_i16` read is listed; 417 is already
+   unsigned; the others are spesh slots, hints and the `const_i64_16` value) and for the templates. graph.c has
+   no offset reads. `sp_fastcreate`, `sp_fastbox_*` and the bigint ops are in. spesh/disp.c 363 and P6opaque.c
+   2032-2044 write offsets, and writing is right once they are read unsigned. pea.c is OB110. The oplist
+   change is safe for every op touched: the interpreter already reads `GET_UI16`, and every consumer handles
+   `uint16`. The details are in m3.
+3. **Per entry.** OB29: right for box/unbox; the bool arm is I2. The rule must read the box type's facts
+   (the elimination runs before the REPR lowers the box, optimize.c 2214-2223, 2873). OB46: right; m5. OB31:
+   right; the text is m4. OB32: right by reading (the setter, the two switches); the spesh translation sites
+   were not read line by line. OB33: right, one mask. D9: I1. Who can observe: `.WHERE`, `=:=`,
+   `nqp::eqaddr`; neither direction is what "specialised code" does today, since JIT code does not share. (i)
+   matches `box_i` and `autobox_uint`; Rakudo relies on neither. OB23: I3; the Zig VMArray stops at its null
+   check for a type object from any C caller, which stays so under Q5 (i). OB60: right; `realloc(NULL, 0)` and
+   a 0 count leave the field as the code then expects (the `!local_types && num_locals` test). OB110: right;
+   I5. OB111: right; I4. OB112: recorded, not fixed, which is right. Costs: every row of `evidence-cost.sh`
+   matches its fix, and the runner's RUNPATH lets `LD_LIBRARY_PATH` choose the prefix. Missing: m8.
+   P5/P6/P7 change no per-call path but recording, a new switch arm and a mask.
+4. **Questions:** below. The census counts what Q3 rests on (`TRACKATTR` with the width). It also counts what
+   Q5 (ii) would make throw, but without telling C callers from JIT-made calls (the same functions), and with
+   `at_pos_o`/`at_key_o` in (which (ii) would not change). Read the keys with that in mind. P5's text is m4.
+5. **Coordination:** m6.
+
+### The questions of section 5, in the light of this
+
+- **Q1: reword.** "OB56: which throw marks the origin chain. Today every throw handled by an INVOKE handler
+  walks the exception's `origin` chain and writes each frame's `extra`; a rethrow on another thread races with
+  the thread running those frames (Debug 10 of 10 runs, AddressSanitizer 8 of 10 crash on a shipped Rakudo
+  test). (b) Only the throw that sets `origin` walks: it runs on the thread executing the chain while every
+  frame is live; no cost; a later same-thread rethrow adds no mark, which loses something only when the first
+  throw was handled by a GOTO handler in the origin frame itself. (a) The walk stops at the first frame whose
+  `header.owner` is another thread: `header.owner` is the thread that moved the frame to the heap, not the one
+  running it once a continuation moves (Rakudo's `await` in pool threads: 175 to 188 of 200 start blocks
+  resumed elsewhere in one run), so the race stays when the promoting thread rethrows, and the running
+  thread's own marks are lost. (c) Atomics in `MVM_frame_extra` and `exit_heap_frame`: a cost on every return
+  from a heap frame, and a mark can still be lost. Recommended: (b)."
+- **Q2: reword.** "D9: whether a small unsigned box is shared. Today the interpreter's `box_u` and
+  JIT-compiled `sp_fastbox_u_ic` allocate every time, while specialised code run by the interpreter and
+  `autobox_uint` hand out the cached object for 0 to 14. (i) Shared everywhere: `MVM_repr_box_uint` and the
+  lego JIT's fastbox arm use the cache for 0 to 14, tested as unsigned. (ii) Shared nowhere: the interpreter's
+  `sp_fastbox_u_ic` and `autobox_uint` stop using it (or the box rewrites of P6int, its Zig twin and P6opaque
+  stop emitting `sp_fastbox_u_ic`). Observable only by identity (`.WHERE`, `=:=`, `nqp::eqaddr`); no test
+  relies on either. Recommended: (i) (fewer allocations, the same object as `box_i` of the same value)."
+- **Q3: as written,** with m9's condition. The text change is m4.
+- **Q4: reword,** adding m5's two facts. The recommendation (i) stands.
+- **Q5: reword.** "(i) In JIT code only: the lego JIT compiles these ops as calls built in graph.c, so (i)
+  adds a check before each call where the facts do not say concrete (a guard node or a call to a checking
+  helper, or JIT-only checking wrappers in `op_to_func`); the expression JIT's templates get
+  `markcodestatic`'s guard. (ii) In the `MVM_repr_*` functions, as `MVM_repr_get_int`, `get_attr_*` and
+  `set_dimensions` already do: one test per call from C, and a C caller that passes a type object starts
+  throwing (census C1)." The recommendation is the author's to restate once the mechanism and its cost are
+  known.
+- **Q6: reword.** "OB111 and OB113: unsigned results boxed as signed, both found on the way.
+  `MVM_args_set_dispatch_result_uint` (native calls: `--> ulong` of ULONG_MAX gives -1) and
+  `MVM_args_set_result_uint` (`return_u`: a Raku `sub f(--> uint)` taken into a scalar gives -1 interpreted
+  and 18446744073709551615 specialised; its exit-handler arm boxes with `MVM_repr_box_int`). (i) Both here,
+  with P6. (ii) OB111 in Task 4, OB113 here. (iii) Recorded, not fixed now. Recommended: (i)."
+- **Add Q7.** "OB110: partial escape analysis reads an attribute offset through `MVMint16` (pea.c 392-395,
+  606-609, 643); found on the way, outside the lines of OB63's fix; a MoarVM oops in the spesh thread from
+  nqp, not reached from Raku in two tries. Fix it here, with OB63 (P12)? Recommended: yes."
+
+### Not checked by the reviewer
+
+No build: no fix was tried; the race under Q1 (a) for a migrated chain, and the GOTO-in-origin loss under (b),
+are by reading. The Debug crash's stack, the AddressSanitizer rows, the OB63 and OB110 rows and the census
+were not rerun; the census was not compiled. The expression templates of the repr ops (1144-1580) were not read
+line by line; the new opcode's sites for P6 (program.h, labels.h, the run loop, the dump, the mark, spesh/disp.c
+576 and 1067) were not read. Whether the validator rejects `.s` ops in a compiled unit before reaching their
+operands. Roast and the ecosystem for code that relies on unsigned box identity or on -1 from a `--> uint`
+sub (Rakudo's `t/04-nativecall` has no 64-bit unsigned return test). The Raku probes on the AddressSanitizer
+prefixes. The cost programs were not run.

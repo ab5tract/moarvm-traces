@@ -1,0 +1,37 @@
+# Review probes, KB5 Step 0 review, run 2026-12-09 at MoarVM 240095695 prefixes (load: 1.68 1.50 1.68)
+## d9-jit-fastbox-u-ic.nqp
+kb5-c4 spesh 0: last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+kb5-c4 blocking 0: last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+kb5-c4 nojit 0: last call of 10000 rounds: box_u of 7 twice one object in 10000; box_i of 7 in 10000
+kb5-c4 expr 0: last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+kb5-c4 nopea 0: last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+kb5-c4 nospesh 0: last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+kb5-zz spesh 0: last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+kb5-zz blocking 0: last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+kb5-zz nojit 0: last call of 10000 rounds: box_u of 7 twice one object in 10000; box_i of 7 in 10000
+kb5-zz expr 0: last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+kb5-zz nopea 0: last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+kb5-zz nospesh 0: last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+## ob29-bool-path.nqp
+kb5-c4 spesh 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-c4 blocking 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-c4 nojit 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-c4 expr 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-c4 nopea 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-c4 nospesh 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-zz spesh 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-zz blocking 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-zz nojit 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-zz expr 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-zz nopea 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+kb5-zz nospesh 0: int8 box of 256 in an if: first 0, after 200000 calls 0; istrue: first 0, after 0
+## ob111-sibling-return-u.raku
+kb5-c4 spesh 0: into a scalar: -1; literal: -1; into a native uint: 18446744073709551615 | after 200000 calls into a scalar: 18446744073709551615
+kb5-c4 nospesh 0: into a scalar: -1; literal: -1; into a native uint: 18446744073709551615 | after 200000 calls into a scalar: -1
+kb5-zz spesh 0: into a scalar: -1; literal: -1; into a native uint: 18446744073709551615 | after 200000 calls into a scalar: 18446744073709551615
+kb5-zz nospesh 0: into a scalar: -1; literal: -1; into a native uint: 18446744073709551615 | after 200000 calls into a scalar: -1
+## ob56-await-migrates.raku
+kb5-c4 spesh 0: resumed on another thread: 175 of 200 | backtrace frames of a die after await: 10
+kb5-c4 nospesh 0: resumed on another thread: 182 of 200 | backtrace frames of a die after await: 10
+kb5-zz spesh 0: resumed on another thread: 175 of 200 | backtrace frames of a die after await: 10
+kb5-zz nospesh 0: resumed on another thread: 188 of 200 | backtrace frames of a die after await: 10
