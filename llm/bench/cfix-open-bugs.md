@@ -181,6 +181,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB187 | threads blocked on a mutex, condition variable or queue owned by an object wait on memory the gen2 sweep of global destruction frees | 6model/reprs (ReentrantMutex, ConditionVariable, ConcBlockingQueue) | read (the same) | a use after free at exit | `--full-cleanup` with threads | shared; OB13's family |
 | OB188 | `MVM_nativecall_inlined_get`, `MVM_nativecall_inlined_bind` and the bind's struct branch ignore what `native_struct_parts` returns (gcc: 8 × `-Wmaybe-uninitialized`); the 0 return looks unreachable from the callers, not proven | core/nativecall.c (from Task 4's `d3d614cb2`) | read (gcc warnings of the Perl build, `kb-task7.md`) | uninitialised reads if reachable | - | this campaign's code; checked in the OB182/OB183 wave |
 | OB189 | the P6 family's spesh lowering (P6int `unbox_i`/`decont_i`/`unbox_u`/`decont_u`, P6num `unbox_n`/`decont_n`, P6str `unbox_s`/`decont_s`) rewrites to `sp_get_*` without a concreteness fact: on a type object specialised code returns 0, a denormal, or a null string where the interpreter refuses | 6model/reprs/P6int.c, P6num.c, P6str.c; Zig `p6/shared.zig` `lowerToDirectRead` | reproduced (`kb-last-wave-raw/`) | a silent wrong value | from nqp | C and Zig; OB183's sibling |
+| OB190 | Rakudo's `uintarray.join` and `.Str` print 2**64-1 as `-1`: `native_array.rakumod` 2060-2066 boxes `nqp::atpos_u` with `nqp::p6box_i` | rakudo src/core.c/native_array.rakumod (not MoarVM) | reproduced (`ob-repro/KB-last-wave/review/raku-coerce-us.txt`), before and after OB182 | a wrong string | from Raku | Rakudo; outside this repository |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -367,6 +368,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB187 | open; not in a task | the same |
 | OB188 | partly fixed (`619ec4a51`): the outer calls are unreachable and now `MVM_oops`; the value parts are reachable from a damaged row (an inlined member of kind CArray whose type is another REPR: SIGSEGV before), now refused with the get's text; whether the reader should refuse such a row is a question to the owner | found by Task 7 (OB15b), 2026-12-09 |
 | OB189 | fixed on `zig-known-bugs` (`1d24998c6`, C and Zig), review and evidence pending | found by the OB183 sibling check, 2026-12-09 |
+| OB190 | open; Rakudo's, not in a task | found by the review of the last wave, 2026-12-09 |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
