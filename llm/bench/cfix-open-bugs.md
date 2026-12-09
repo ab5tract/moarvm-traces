@@ -353,7 +353,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB170 | open; not in a task | found by Task 6, 2026-12-09; `kb-small.md` |
 | OB171 | open; not in a task | the same |
 | OB180 | open; not in a task | found by Task 5, 2026-12-09; `kb-spesh.md` |
-| OB181 | open; fix in the follow-up wave (within ruling Q1 (b)) | found by Task 5, cause by its review, 2026-12-09 |
+| OB181 | fixed on `zig-known-bugs` (`3b7c7aca3`: `run_handler` walks from the frame this throw set, origin set by CAS; `kb-spesh.md` "After the review"), review and evidence pending | found by Task 5, cause by its review, 2026-12-09 |
 | OB182 | open; question to the owner | found by the review of Task 5's fix, 2026-12-09 |
 | OB183 | open; question to the owner | the same |
 | OB184 | open; not in a task | the same |
