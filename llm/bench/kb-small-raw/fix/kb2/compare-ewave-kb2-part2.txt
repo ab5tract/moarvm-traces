@@ -1,0 +1,8 @@
+before: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-ewave-raw/rows/kb2-part2/summary.tsv (52 rows)
+after:  <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-small-raw/fix/kb2/kb2-part2/summary.tsv (26 rows)
+in both: 26; the same: 24; changed: 2; only after: 0; only before, among the prefixes of after: 0
+
+fresh: an empty slot of a context that was never read
+  changed in 2 of 2 (prefix, setting) pairs; shown: zz spesh
+  before: exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context 'kbp2-a-context-that-was-never-read': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+  after:  exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end

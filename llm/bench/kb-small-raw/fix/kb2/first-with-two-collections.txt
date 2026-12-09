@@ -1,0 +1,35 @@
+# KB2 first/use-first.nqp on kbs-zz, as is and with 'nqp::force_gc(); nqp::force_gc();' put before
+# its nqp::createsc('kb2-first-layout-b') (a copy, use-first-old.nqp, in a temporary directory;
+# the program in ob-repro/KB2-repossession is not changed). Made by hand, kb-small.md 4.
+== use-first.nqp none
+the first context: Representation for KBFirst must be composed before it can be serialized
+before: create: P6opaque: must compose KBFirst before allocating
+refused: STable repossession slot 0 targets an STable that is not in the old generation
+after : create: P6opaque: must compose KBFirst before allocating
+objects made: 0; of 0 kept, 0 read back
+survived gc
+exit 0
+== use-first-old.nqp none
+the first context: Representation for KBFirst must be composed before it can be serialized
+before: create: P6opaque: must compose KBFirst before allocating
+loaded without an exception
+after : created; slot0=value0 slot1=value1 slot2=value2
+objects made: 200000; of 200 kept, 200 read back
+survived gc
+exit 0
+== use-first.nqp 3
+the first context: serialized
+before: created; slot0=value0 slot1=value1 slot2=value2
+refused: STable repossession slot 0 targets an STable that is not in the old generation
+after : created; slot0=value0 slot1=value1 slot2=value2
+objects made: 200000; of 200 kept, 200 read back
+survived gc
+exit 0
+== use-first-old.nqp 3
+the first context: serialized
+before: created; slot0=value0 slot1=value1 slot2=value2
+loaded without an exception
+after : created; slot0=value0 slot1=value1 slot2=value2
+objects made: 200000; of 200 kept, 200 read back
+survived gc
+exit 0

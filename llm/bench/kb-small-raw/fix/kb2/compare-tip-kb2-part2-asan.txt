@@ -1,0 +1,63 @@
+before: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-p6opaque-raw/tip/rows/kb2-part2-asan.summary.tsv (104 rows)
+after:  <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-small-raw/fix/kb2/kb2-part2-asan/summary.tsv (52 rows)
+in both: 52; the same: 28; changed: 24; only after: 0; only before, among the prefixes of after: 0
+
+demand: a REPR's throw inside a demand
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: seven | the second thread: other: other | another unit: good | end   : locks held 0, collections while 300,000 strings are made: some
+  after:  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+
+leak demand: a REPR's throw inside a demand
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: seven | the second thread: other: other | another unit: good | end   : locks held 0, collections while 300,000 strings are made: some
+  after:  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+
+demand: the reader's own refusal inside a demand
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 66: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | AddressSanitizer: SEGV on unknown address ADDRESS, in enter_reader serialization.c
+  after:  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+
+leak demand: the reader's own refusal inside a demand
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 66: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | AddressSanitizer: SEGV on unknown address ADDRESS, in enter_reader serialization.c
+  after:  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+
+load: a REPR's throw inside the load, then the context's slots
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+  after:  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+
+leak load: a REPR's throw inside the load, then the context's slots
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+  after:  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+
+load: the reader refuses a damaged row, then the context's slots
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 66: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | AddressSanitizer: SEGV on unknown address ADDRESS, in enter_reader serialization.c
+  after:  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+
+leak load: the reader refuses a damaged row, then the context's slots
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 66: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | AddressSanitizer: SEGV on unknown address ADDRESS, in enter_reader serialization.c
+  after:  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+
+load: the reader refuses another layout, then the context's slots
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 66: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | AddressSanitizer: SEGV on unknown address ADDRESS, in enter_reader serialization.c
+  after:  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+
+leak load: the reader refuses another layout, then the context's slots
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 66: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | AddressSanitizer: SEGV on unknown address ADDRESS, in enter_reader serialization.c
+  after:  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+
+fresh: an empty slot of a context that was never read
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 66: slots: 4 | slot 3: the object | AddressSanitizer: SEGV on unknown address ADDRESS, in enter_reader serialization.c
+  after:  exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+leak fresh: an empty slot of a context that was never read
+  changed in 2 of 2 (prefix, setting) pairs; shown: a4 spesh
+  before: exit 66: slots: 4 | slot 3: the object | AddressSanitizer: SEGV on unknown address ADDRESS, in enter_reader serialization.c
+  after:  exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
