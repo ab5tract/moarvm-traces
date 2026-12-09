@@ -252,6 +252,10 @@ commit, outside the working tree, so that it can run beside a task that changes 
 
 ## Rulings asked of the owner
 
+- Verbatim, 2026-12-09: "Third round; yes; yes" — to: a third round on OB61 (a hardware write watchpoint,
+  runs with spesh and the JIT off); fix OB182 (`MVM_coerce_u_s` prints unsigned as signed) here; fix
+  OB183 (specialised `elems` on a type object returns 0; C and the Zig twin) here.
+
 - Verbatim, 2026-12-09: "E5 = <unknown>; the rest with your recommendations". E5 in `bench/kb-ewave.md` 14; Task 6 (S1 to S4) in `bench/kb-small-proposal.md`, "The
   owner's answers"; Task 5 (Q1 to Q9) in `bench/kb-spesh-proposal.md`, "The owner's answers".
 
