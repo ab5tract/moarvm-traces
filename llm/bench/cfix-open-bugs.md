@@ -139,7 +139,9 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB98 | `MVM_nativecall_build` narrows the argument count unchecked and leaks what it allocated on its own throws | core/nativecall.c 593, 620, 628 | read | a wrong count above 32,767 arguments; a leak per failed build | `nqp::buildnativecall` | shared C |
 | OB99 | the C block of a struct or union made in Raku is never freed (the `free` is commented out); the views of inlined members rely on it | 6model/reprs/CStruct.c:gc_free (and the twins) | read | a leak per struct object | from Raku: every `CStruct` object made with `.new` | shared C; upstream's choice, not Task 4's |
 | OB100 | CStruct's spesh hook tests `getattrs_i` in the branch for a bind | 6model/reprs/CStruct.c 1031 | read, not run | a specialisation taken or missed for the wrong op | hot code that binds struct members | shared C |
-| OB101 | after every native call the refresh drops each cached struct child but inlined arrays | core/nativecall.c:MVM_nativecall_refresh | read and seen | a cost (views remade), and a bound value's identity lost after a call | from Raku | shared C; a cost, not a fault |
+| OB101 | the refresh after a native call drops the cached child of every pointer member and every view of an inlined struct member: it compares the address of the member's slot, never what the slot holds, with the pointer the child has; the child is the only owner of what was bound, so a `CArray` bound to a struct member in Raku is collected after the next native call that takes the struct and the struct keeps pointing at freed storage; the function has no CUnion arm | core/nativecall.c:MVM_nativecall_refresh 965, 975-981, 1017, 1027-1033; called at nativecall_dyncall.c 800, 875 | reproduced from Raku (`rr-refresh-pointer-member.raku`, the shape of `06-struct.t`'s `MyStruct`): 20,000 of 20,000 structs read garbage after `refresh` on `kb5-zz` and `kb5-c4` (run again by the controller on `kb5-c4`), 0 of 20,000 without it; AddressSanitizer on `kb5-a4`: READ in `at_pos`, CArray.c 276; `rr-view-refresh-owner.raku` the same through `$outer.inner` | use after free: wrong values read, and C reads freed memory | from Raku: a struct with a pointer member bound in Raku, passed to any native sub, read afterwards | shared C; the suites read the member before the call, never after |
+| OB102 | CArray's `copy_to` of an array of strings shares the string pointers and leaves the clone's `child_objs` NULL: both arrays free the same strings, and reading the clone crashes | 6model/reprs/CArray.c:copy_to, 156, 304 | reproduced from Raku (`rr-carray-clone-strings.raku`): `kb5-az` "attempting double-free" at CArray.c 156 and a SEGV at 304; `kb5-zz` a corrupted free list, exit 139 on reading the clone | double free; crash | from Raku: `.clone` of a `CArray[Str]` | shared C |
+| OB103 | the slot number a struct REPR takes from its name map is used unchecked: the map is a hash object read lazily, outside the row the reader checks, and its boxed integer indexes the REPR data's arrays | 6model/reprs/CStruct.c:try_get_slot 379-393 (and the twins) | read | a read outside the arrays | a damaged precompiled module | shared C |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -284,7 +286,9 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB98 | open; proposed for Task 4 (P6) | the same; read only |
 | OB99 | open; not in a task | the same; read only |
 | OB100 | open; not in a task | the same; read only |
-| OB101 | open; not a fault | the same |
+| OB101 | open; a use after free (first registered as a cost; corrected by the re-review of the native-call proposal, 2026-12-09); proposed for Task 4 (P7 cannot stand without it) | found by the revision of the native-call proposal, its fault by the re-review, 2026-12-09; `ob-repro/KB4-nativecall/review/` |
+| OB102 | open; not in a task yet | found by the re-review of the native-call proposal, 2026-12-09; `ob-repro/KB4-nativecall/review/` |
+| OB103 | open; proposed for Task 4 (P4) | the same; read only |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
