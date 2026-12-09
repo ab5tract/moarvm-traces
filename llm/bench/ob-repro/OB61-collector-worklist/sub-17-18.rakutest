@@ -1,0 +1,61 @@
+use v6.e.PREVIEW;
+use Test;
+
+plan 2;
+
+my $ast;
+my $deparsed;
+my $raku;
+my @type = <AST Str Raku>;
+sub ast(RakuAST::Node:D $node --> Nil) {
+    $ast      := $node;
+    $deparsed := $node.DEPARSE;
+    $raku     := $node.raku;
+    diag $deparsed.chomp;
+}
+
+subtest 'An operator name that holds a double angle' => {
+    # sub infix:«>>=» ($a, $b) {
+    #     $a ~ "=" ~ $b
+    # }
+    # 1 >>= 2
+    ast Q:to/SOURCE/.AST;
+    sub infix:«>>=»($a, $b) { $a ~ "=" ~ $b }
+    1 >>= 2
+    SOURCE
+    is-deeply $deparsed, Q:to/CODE/, 'deparse';
+sub infix:«>>=» ($a, $b) {
+    $a ~ "=" ~ $b
+}
+1 >>= 2
+CODE
+    is-deeply $deparsed.AST.DEPARSE, $deparsed,
+      'the deparse parses back to itself';
+
+    is-deeply $_, "1=2", @type[$++]
+      for EVAL($ast), EVAL($deparsed), EVAL(EVAL $raku);
+}
+
+subtest 'An operator name that holds a double open angle' => {
+    # sub infix:«<<=» ($a, $b) {
+    #     $a ~ "=" ~ $b
+    # }
+    # 1 <<= 2
+    ast Q:to/SOURCE/.AST;
+    sub infix:«<<=»($a, $b) { $a ~ "=" ~ $b }
+    1 <<= 2
+    SOURCE
+    is-deeply $deparsed, Q:to/CODE/, 'deparse';
+sub infix:«<<=» ($a, $b) {
+    $a ~ "=" ~ $b
+}
+1 <<= 2
+CODE
+    is-deeply $deparsed.AST.DEPARSE, $deparsed,
+      'the deparse parses back to itself';
+
+    is-deeply $_, "1=2", @type[$++]
+      for EVAL($ast), EVAL($deparsed), EVAL(EVAL $raku);
+}
+
+# vim: expandtab shiftwidth=4

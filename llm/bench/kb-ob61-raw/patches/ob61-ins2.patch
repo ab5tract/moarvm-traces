@@ -1,0 +1,380 @@
+diff -ruN cgc/MoarVM/src/gc/worklist.h ins2/MoarVM/src/gc/worklist.h
+--- cgc/MoarVM/src/gc/worklist.h	2026-12-08 15:05:31.000000000 +0100
++++ ins2/MoarVM/src/gc/worklist.h	2026-12-08 19:04:34.197907291 +0100
+@@ -28,6 +28,15 @@
+     MVMuint8 include_gen2;
+ };
+ 
++/* OB61 scratch: every entry also stored in a shadow at list[alloc + i]. */
++#define MVM_OB61_PUSH(worklist, value) do { \
++    MVMuint64 ob61_index = (worklist)->items++; \
++    (worklist)->list[ob61_index] = (MVMCollectable **)(value); \
++    (worklist)->list[(worklist)->alloc + ob61_index] = (MVMCollectable **)(value); \
++    { void *ob61_pc; __asm__ volatile("lea 0(%%rip), %0" : "=r"(ob61_pc)); \
++      (worklist)->list[2 * (worklist)->alloc + ob61_index] = (MVMCollectable **)ob61_pc; } \
++} while (0)
++
+ /* Some macros for doing stuff fast with worklists, defined to look like
+  * functions since perhaps they become them in the future if needed. */
+ #if MVM_GC_DEBUG
+@@ -56,7 +65,7 @@
+             if (worklist->items == worklist->alloc) \
+                 MVM_gc_worklist_add_slow(tc, worklist, item_to_add); \
+             else \
+-                worklist->list[worklist->items++] = item_to_add; \
++                MVM_OB61_PUSH(worklist, item_to_add); \
+         } \
+     } while (0)
+ #define MVM_gc_worklist_add_include_gen2_nocheck(tc, worklist, item) \
+@@ -73,7 +82,7 @@
+             if (worklist->items == worklist->alloc) \
+                 MVM_gc_worklist_add_slow(tc, worklist, item_to_add); \
+             else \
+-                worklist->list[worklist->items++] = item_to_add; \
++                MVM_OB61_PUSH(worklist, item_to_add); \
+         } \
+     } while (0)
+ /* Assumes worklist->include_gen2 is True. Also assumes there is enough space
+@@ -82,7 +91,7 @@
+  * is True before calling this macro. */
+ #define MVM_gc_worklist_add_include_gen2_nocheck(tc, worklist, item) \
+ do { \
+-    worklist->list[worklist->items++] = (MVMCollectable**)item; \
++    MVM_OB61_PUSH(worklist, (MVMCollectable**)item); \
+ } while (0)
+ /* Assumes worklist->include_gen2 is False. Also assumes there is enough space
+  * in worklist->items.
+@@ -91,13 +100,13 @@
+ #define MVM_gc_worklist_add_no_include_gen2_nocheck(tc, worklist, item) \
+ do { \
+     if (*item && !( (*(MVMCollectable**)item)->flags2 & MVM_CF_SECOND_GEN)) { \
+-        worklist->list[worklist->items++] = (MVMCollectable**)item; \
++        MVM_OB61_PUSH(worklist, (MVMCollectable**)item); \
+     } \
+ } while (0)
+ #define MVM_gc_worklist_add_object_no_include_gen2_nocheck(tc, worklist, object) \
+ do { \
+     if (*object && !( (*object)->header.flags2 & MVM_CF_SECOND_GEN)) { \
+-        worklist->list[worklist->items++] = (MVMCollectable**)object; \
++        MVM_OB61_PUSH(worklist, (MVMCollectable**)object); \
+     } \
+ } while (0)
+ #endif
+diff -ruN cgc/MoarVM/src/zig/gc/collect.zig ins2/MoarVM/src/zig/gc/collect.zig
+--- cgc/MoarVM/src/zig/gc/collect.zig	2026-12-08 15:05:31.000000000 +0100
++++ ins2/MoarVM/src/zig/gc/collect.zig	2026-12-08 19:04:40.324757658 +0100
+@@ -299,17 +299,21 @@
+         .in_tray => {
+             // We just need to process anything in the in-tray.
+             addInTrayToWorklist(tc, worklist);
++            ob61.phase = "in tray"; ob61Scan(tc, worklist, "before drain: entry differs from its shadow");
+             drain(tc, worklist, &wtp, gen, "Thread %d run %d : processing %" ++ c.PRIu64 ++ " items from in tray \n");
+         },
+         .finalizing => {
+             // Need to process the finalizing queue.
+             for (list(tc.finalizing, tc.num_finalizing)) |*obj|
+                 worklistAdd(tc, worklist, obj);
++            ob61.phase = "finalizing"; ob61Scan(tc, worklist, "before drain: entry differs from its shadow");
+             drain(tc, worklist, &wtp, gen, "Thread %d run %d : processing %" ++ c.PRIu64 ++ " items from finalizing \n");
+         },
+         else => mainRun(tc, worklist, &wtp, what_to_do, gen),
+     }
+ 
++    ob61Scan(tc, worklist, "before destroy: entry differs from its shadow");
++    ob61.phase = "none";
+     // Destroy the worklist.
+     worklist_mod.destroy(worklist);
+ 
+@@ -359,17 +363,21 @@
+     // this, since they are instance-wide.
+     if (what_to_do != .no_instance) {
+         roots.addPermanentsToWorklist(tc, worklist, null);
++        ob61.phase = "instance permanents"; ob61Scan(tc, worklist, "before drain: entry differs from its shadow");
+         drain(tc, worklist, wtp, gen, "Thread %d run %d : processing %" ++ c.PRIu64 ++ " items from instance permanents\n");
+         roots.addInstanceRootsToWorklist(tc, worklist, null);
++        ob61.phase = "instance roots"; ob61Scan(tc, worklist, "before drain: entry differs from its shadow");
+         drain(tc, worklist, wtp, gen, "Thread %d run %d : processing %" ++ c.PRIu64 ++ " items from instance roots\n");
+     }
+ 
+     // Add per-thread state to worklist and process it.
+     roots.addTcRootsToWorklist(tc, worklist, null);
++    ob61.phase = "TC objects"; ob61Scan(tc, worklist, "before drain: entry differs from its shadow");
+     drain(tc, worklist, wtp, gen, "Thread %d run %d : processing %" ++ c.PRIu64 ++ " items from TC objects\n");
+ 
+     // Add temporary roots and process them (these are per-thread).
+     roots.addTempsToWorklist(tc, worklist, null);
++    ob61.phase = "thread temps"; ob61Scan(tc, worklist, "before drain: entry differs from its shadow");
+     drain(tc, worklist, wtp, gen, "Thread %d run %d : processing %" ++ c.PRIu64 ++ " items from thread temps\n");
+ 
+     // Add things that are roots for the first generation because they are
+@@ -379,11 +387,13 @@
+     // the gen2 rooting keeps them alive forever).
+     if (gen == .nursery) {
+         roots.addGen2sToWorklist(tc, worklist);
++        ob61.phase = "gen2"; ob61Scan(tc, worklist, "before drain: entry differs from its shadow");
+         drain(tc, worklist, wtp, gen, "Thread %d run %d : processing %" ++ c.PRIu64 ++ " items from gen2 \n");
+     }
+ 
+     // Process anything in the in-tray.
+     addInTrayToWorklist(tc, worklist);
++    ob61.phase = "in tray"; ob61Scan(tc, worklist, "before drain: entry differs from its shadow");
+     drain(tc, worklist, wtp, gen, "Thread %d run %d : processing %" ++ c.PRIu64 ++ " items from in tray \n");
+ 
+     // At this point, we have probably done most of the work we will
+@@ -393,17 +403,130 @@
+     @memset(rest[0 .. @intFromPtr(tc.nursery_alloc_limit) - @intFromPtr(rest)], 0);
+ }
+ 
++
++// ---- OB61 scratch instrumentation ------------------------------------------
++
++extern "c" fn abort() noreturn;
++fn ob61_abort() noreturn {
++    abort();
++}
++
++const ob61 = struct {
++    const RingEntry = struct { item_ptr: usize, item: usize, copy: usize, size: u32, flags: u32, repr: c_int, thread: u32, gc_seq: u64, items_after: u64 };
++    const ring_len = 1 << 16;
++    var ring: [ring_len]RingEntry = undefined;
++    var ring_next: u64 = 0;
++    var gets_since_scan: u64 = 0;
++    var phase: [*:0]const u8 = "none";
++};
++
++fn ob61Seq(tc: Tc) u64 {
++    return atomic.load(&tc.instance.*.gc_seq_number);
++}
++
++fn ob61InBlock(worklist: Worklist, address: usize, length: usize) bool {
++    const block_start = @intFromPtr(worklist.list);
++    const block_end = block_start + 3 * @as(usize, worklist.alloc) * 8;
++    return address < block_end and address +% length > block_start;
++}
++
++fn ob61Region(tc: Tc, address: usize) []const u8 {
++    const to_start = @intFromPtr(tc.nursery_tospace);
++    const from_start = @intFromPtr(tc.nursery_fromspace);
++    if (address >= to_start and address < to_start + tc.nursery_tospace_size) {
++        return if (address < @intFromPtr(tc.nursery_alloc)) "tospace (copied part)" else "tospace (past alloc)";
++    }
++    if (address >= from_start and address < from_start + tc.nursery_fromspace_size) return "fromspace";
++    return "elsewhere";
++}
++
++fn ob61DumpEntry(tag: []const u8, entry: ob61.RingEntry) void {
++    std.debug.print("OB61:   {s} slot 0x{x} item 0x{x} copy 0x{x} size {d} flags 0x{x} repr {d} thread {d} gc_seq {d} items_after {d}\n", .{ tag, entry.item_ptr, entry.item, entry.copy, entry.size, entry.flags, entry.repr, entry.thread, entry.gc_seq, entry.items_after });
++}
++
++fn ob61Maps() void {
++    const file = c.fopen("/proc/self/maps", "r");
++    if (file == null) return;
++    var line: [512]u8 = undefined;
++    while (c.fgets(&line, @intCast(line.len), file) != null) {
++        const text = std.mem.sliceTo(&line, 0);
++        if (std.mem.indexOf(u8, text, "libmoar") != null) std.debug.print("OB61 maps: {s}", .{text});
++    }
++    _ = c.fclose(file);
++}
++
++noinline fn ob61Fail(tc: Tc, worklist: Worklist, why: []const u8, index: u64, extra: usize) noreturn {
++    const list_base = @intFromPtr(worklist.list);
++    const entry_address = list_base + index * 8;
++    const value = if (index < worklist.alloc) @intFromPtr(worklist.list[index]) else 0;
++    const shadow = if (index < worklist.alloc) @intFromPtr(worklist.list[worklist.alloc + index]) else 0;
++    std.debug.print("OB61: {s}\nOB61: thread {d} gc_seq {d} phase {s} index {d} items {d} alloc {d} include_gen2 {d}\n", .{ why, tc.thread_id, ob61Seq(tc), ob61.phase, index, worklist.items, worklist.alloc, worklist.include_gen2 });
++    std.debug.print("OB61: list 0x{x} entry_address 0x{x} value 0x{x} shadow 0x{x} extra 0x{x}\n", .{ list_base, entry_address, value, shadow, extra });
++    if (index < worklist.alloc) std.debug.print("OB61: adder pc 0x{x} (libmoar offset: subtract the base in /proc/self/maps below)\n", .{@intFromPtr(worklist.list[2 * worklist.alloc + index])});
++    ob61Maps();
++    std.debug.print("OB61: tospace 0x{x} size {d} alloc 0x{x} fromspace 0x{x} size {d}\n", .{ @intFromPtr(tc.nursery_tospace), tc.nursery_tospace_size, @intFromPtr(tc.nursery_alloc), @intFromPtr(tc.nursery_fromspace), tc.nursery_fromspace_size });
++    std.debug.print("OB61: value region {s}; shadow region {s}; extra region {s}\n", .{ ob61Region(tc, value), ob61Region(tc, shadow), ob61Region(tc, extra) });
++    if (shadow != 0 and shadow & 7 == 0) {
++        const shadow_content = @as(*const usize, @ptrFromInt(shadow)).*;
++        std.debug.print("OB61: the shadow slot holds 0x{x} ({s})\n", .{ shadow_content, ob61Region(tc, shadow_content) });
++    }
++    // Ring entries touching the entry's address, or naming the bad value.
++    const total = ob61.ring_next;
++    const first = if (total > ob61.ring_len) total - ob61.ring_len else 0;
++    var position = first;
++    var hits: u32 = 0;
++    while (position < total) : (position += 1) {
++        const entry = ob61.ring[position % ob61.ring_len];
++        const touches = (entry_address >= entry.item and entry_address < entry.item + entry.size) or
++            (entry_address >= entry.copy and entry_address < entry.copy + entry.size) or
++            entry.item_ptr == entry_address or entry.item_ptr == shadow or
++            (value != 0 and (entry.item_ptr == value or entry.item == value));
++        if (touches and hits < 40) {
++            hits += 1;
++            std.debug.print("OB61:   ring #{d} (of {d}):\n", .{ position, total });
++            ob61DumpEntry("touch", entry);
++        }
++    }
++    std.debug.print("OB61: last ring entries (newest last):\n", .{});
++    position = if (total > 24) total - 24 else 0;
++    while (position < total) : (position += 1) ob61DumpEntry("last", ob61.ring[position % ob61.ring_len]);
++    ob61_abort();
++}
++
++fn ob61Scan(tc: Tc, worklist: Worklist, why: []const u8) void {
++    var index: u64 = 0;
++    while (index < worklist.items) : (index += 1) {
++        if (worklist.list[index] != worklist.list[worklist.alloc + index]) ob61Fail(tc, worklist, why, index, 0);
++        if (@intFromPtr(worklist.list[index]) & 7 != 0) ob61Fail(tc, worklist, "scan: entry not 8-aligned", index, 0);
++    }
++}
++
+ /// Processes the current worklist. (collect.c:163-346)
+ fn processWorklist(tc: Tc, worklist: Worklist, wtp: *WorkToPass, gen: Generations) void {
+     // Grab the second generation allocator; we may move items into the
+     // old generation.
+     const gen2: Gen2 = tc.gen2;
+ 
+-    while (worklistGet(worklist)) |item_ptr| {
++    while (true) {
++        if (worklist.items == 0) break;
++        const ob61_index = worklist.items - 1;
++        if (worklist.list[ob61_index] != worklist.list[worklist.alloc + ob61_index])
++            ob61Fail(tc, worklist, "get: entry differs from its shadow", ob61_index, 0);
++        ob61.gets_since_scan += 1;
++        if (ob61.gets_since_scan >= @max(@as(u64, 4096), worklist.items)) {
++            ob61.gets_since_scan = 0;
++            ob61Scan(tc, worklist, "periodic scan: entry differs from its shadow");
++        }
++        const item_ptr = worklistGet(worklist) orelse break;
++        if (@intFromPtr(item_ptr) & 7 != 0) ob61Fail(tc, worklist, "get: entry not 8-aligned", ob61_index, 0);
++        if (ob61InBlock(worklist, @intFromPtr(item_ptr), 8))
++            ob61Fail(tc, worklist, "get: entry names a slot inside the worklist block", ob61_index, @intFromPtr(item_ptr));
+         // Dereference the object we're considering. If the item is NULL,
+         // that's fine - it's just a null reference and thus we've no object
+         // to consider.
+         const item: Col = item_ptr.* orelse continue;
++        if (ob61InBlock(worklist, @intFromPtr(item), 16))
++            ob61Fail(tc, worklist, "get: the slot's collectable lies inside the worklist block", ob61_index, @intFromPtr(item));
+ 
+         // If it's in the second generation and we're only doing a nursery,
+         // collection, we have nothing to do.
+@@ -449,7 +572,7 @@
+         // If it's in to-space but *ahead* of our copy offset then it's an
+         // out-of-date pointer and we have some kind of corruption.
+         if (@intFromPtr(item) >= @intFromPtr(tc.nursery_alloc) and @intFromPtr(item) < @intFromPtr(tc.nursery_alloc_limit))
+-            c.MVM_panic(1, "Heap corruption detected: pointer %p to past fromspace", vp(item));
++            ob61Fail(tc, worklist, "Heap corruption detected: pointer to past fromspace (extra = the pointer; index = the entry, already taken)", ob61_index, @intFromPtr(item));
+ 
+         // At this point, we didn't already see the object, which means we
+         // need to take some action. Go on the generation...
+@@ -553,8 +676,15 @@
+         // Track how many items we had before we mark it, in case we need
+         // to write barrier them post-move to uphold the generational
+         // invariant.
++        if (ob61InBlock(worklist, @intFromPtr(new_addr), item.size))
++            ob61Fail(tc, worklist, "copy target overlaps the worklist block", ob61_index, @intFromPtr(new_addr));
+         const gen2count = worklist.items;
+         markCollectable(tc, worklist, new_addr);
++        {
++            const ring_position = ob61.ring_next % ob61.ring_len;
++            ob61.ring_next += 1;
++            ob61.ring[ring_position] = .{ .item_ptr = @intFromPtr(item_ptr), .item = @intFromPtr(item), .copy = @intFromPtr(new_addr), .size = item.size, .flags = @as(u32, new_addr.flags1) | (@as(u32, new_addr.flags2) << 8), .repr = logReprId(new_addr), .thread = tc.thread_id, .gc_seq = ob61Seq(tc), .items_after = worklist.items };
++        }
+ 
+         // In moving an object to generation 2, we may have left it pointing
+         // to nursery objects. If so, make sure it's in the gen2 roots.
+diff -ruN cgc/MoarVM/src/zig/gc/worklist.zig ins2/MoarVM/src/zig/gc/worklist.zig
+--- cgc/MoarVM/src/zig/gc/worklist.zig	2026-12-08 15:05:31.000000000 +0100
++++ ins2/MoarVM/src/zig/gc/worklist.zig	2026-12-08 19:04:34.197907291 +0100
+@@ -34,8 +34,15 @@
+ }
+ 
+ /// `MVM_realloc` of the list to `worklist.alloc` entries.
+-fn resize(worklist: Worklist) void {
+-    worklist.list = @ptrCast(@alignCast(c.MVM_realloc(@ptrCast(worklist.list), @as(usize, worklist.alloc) * @sizeOf(Entry))));
++fn resize(worklist: Worklist, old_alloc: u64) void {
++    // OB61 scratch: the block holds 2 * alloc entries, the shadow at [alloc, 2 * alloc).
++    worklist.list = @ptrCast(@alignCast(c.MVM_realloc(@ptrCast(worklist.list), 3 * @as(usize, worklist.alloc) * @sizeOf(Entry))));
++    if (worklist.alloc != old_alloc) {
++        const base: [*]Entry = @ptrCast(worklist.list);
++        // the pc array first (it moves furthest), then the shadow.
++        std.mem.copyBackwards(Entry, base[2 * worklist.alloc .. 2 * worklist.alloc + worklist.items], base[2 * old_alloc .. 2 * old_alloc + worklist.items]);
++        std.mem.copyBackwards(Entry, base[worklist.alloc .. worklist.alloc + worklist.items], base[old_alloc .. old_alloc + worklist.items]);
++    }
+ }
+ 
+ /// Allocates a new GC worklist. (worklist.c:3-11)
+@@ -44,7 +51,7 @@
+     const worklist: Worklist = @ptrCast(@alignCast(c.MVM_malloc(@sizeOf(c.MVMGCWorklist))));
+     worklist.items = 0;
+     worklist.alloc = c.MVM_GC_WORKLIST_START_SIZE;
+-    worklist.list = @ptrCast(@alignCast(c.MVM_malloc(@as(usize, worklist.alloc) * @sizeOf(Entry))));
++    worklist.list = @ptrCast(@alignCast(c.MVM_malloc(3 * @as(usize, worklist.alloc) * @sizeOf(Entry))));
+     worklist.include_gen2 = @intFromBool(include_gen2);
+     return worklist;
+ }
+@@ -52,10 +59,13 @@
+ /// Adds an item to the worklist, expanding it if needed. (worklist.c:13-20)
+ pub noinline fn addSlow(worklist: Worklist, item: ColSlot) void {
+     if (worklist.items == worklist.alloc) {
++        const old_alloc = worklist.alloc;
+         worklist.alloc *%= 2;
+-        resize(worklist);
++        resize(worklist, old_alloc);
+     }
+     worklist.list[worklist.items] = @ptrCast(item);
++    worklist.list[worklist.alloc + worklist.items] = @ptrCast(item);
++    worklist.list[2 * worklist.alloc + worklist.items] = @ptrFromInt(@returnAddress());
+     worklist.items +%= 1;
+ }
+ 
+@@ -64,8 +74,9 @@
+ pub noinline fn presizeFor(worklist: Worklist, items: u64) void {
+     const wanted = worklist.items +% items;
+     if (wanted >= worklist.alloc) {
++        const old_alloc = worklist.alloc;
+         worklist.alloc = wanted;
+-        resize(worklist);
++        resize(worklist, old_alloc);
+     }
+ }
+ 
+diff -ruN cgc/MoarVM/src/zig/moar.zig ins2/MoarVM/src/zig/moar.zig
+--- cgc/MoarVM/src/zig/moar.zig	2026-12-08 15:05:31.000000000 +0100
++++ ins2/MoarVM/src/zig/moar.zig	2026-12-08 19:04:34.197907291 +0100
+@@ -173,6 +173,13 @@
+ /// `MVMCollectable **`. A non-null pointee is pushed unless it is in gen2
+ /// and the worklist excludes gen2; a full list goes to
+ /// MVM_gc_worklist_add_slow.
++/// OB61 scratch: the address of the instruction, for the adder record.
++pub inline fn ob61Pc() usize {
++    return asm volatile ("lea 0(%%rip), %[ret]"
++        : [ret] "=r" (-> usize),
++    );
++}
++
+ pub inline fn worklistAdd(tc: [*c]ThreadContext, worklist: [*c]c.MVMGCWorklist, item: anytype) void {
+     const item_to_add: [*c][*c]Collectable = @ptrCast(@alignCast(item));
+     if (comptime c.MVM_GC_DEBUG != 0) {
+@@ -200,6 +207,8 @@
+             c.MVM_gc_worklist_add_slow(tc, worklist, item_to_add);
+         } else {
+             worklist.*.list[worklist.*.items] = item_to_add;
++            worklist.*.list[worklist.*.alloc + worklist.*.items] = item_to_add; // ob61
++            worklist.*.list[2 * worklist.*.alloc + worklist.*.items] = @ptrFromInt(ob61Pc());
+             worklist.*.items += 1;
+         }
+     }
+@@ -213,6 +222,8 @@
+ pub inline fn worklistAddIncludeGen2Nocheck(tc: [*c]ThreadContext, worklist: [*c]c.MVMGCWorklist, item: anytype) void {
+     if (comptime c.MVM_GC_DEBUG != 0) return worklistAdd(tc, worklist, item);
+     worklist.*.list[worklist.*.items] = @ptrCast(@alignCast(item));
++    worklist.*.list[worklist.*.alloc + worklist.*.items] = @ptrCast(@alignCast(item)); // ob61
++    worklist.*.list[2 * worklist.*.alloc + worklist.*.items] = @ptrFromInt(ob61Pc());
+     // MVMuint64 `items++`; the presize leaves room, so it cannot wrap.
+     worklist.*.items +%= 1;
+ }
+@@ -227,6 +238,8 @@
+     const item_to_add: [*c][*c]Collectable = @ptrCast(@alignCast(item));
+     if (item_to_add.* != null and (item_to_add.*.*.flags2 & c.MVM_CF_SECOND_GEN) == 0) {
+         worklist.*.list[worklist.*.items] = item_to_add;
++        worklist.*.list[worklist.*.alloc + worklist.*.items] = item_to_add; // ob61
++        worklist.*.list[2 * worklist.*.alloc + worklist.*.items] = @ptrFromInt(ob61Pc());
+         worklist.*.items +%= 1;
+     }
+ }

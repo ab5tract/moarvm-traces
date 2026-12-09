@@ -1,0 +1,67 @@
+=================================================================
+==3021081==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bbbc62e62c0 at pc 0x7f5bc8144ad3 bp 0x7fff04176a50 sp 0x7fff04176a48
+READ of size 8 at 0x7bbbc62e62c0 thread T0
+    #0 0x7f5bc8144ad2 in process_worklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/gc/collect.c:176:32
+    #1 0x7f5bc814366b in MVM_gc_collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/gc/collect.c:138:13
+    #2 0x7f5bc81375c9 in run_gc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/gc/orchestrate.c:495:9
+    #3 0x7f5bc8139455 in MVM_gc_enter_from_allocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/gc/orchestrate.c:651:9
+    #4 0x7f5bc813ae39 in MVM_gc_allocate_nursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/gc/allocation.c:37:13
+    #5 0x7f5bc813ae39 in MVM_gc_allocate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/src/gc/allocation.h:15:11
+    #6 0x7f5bc813ae39 in MVM_gc_allocate_zeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/src/gc/allocation.h:21:12
+    #7 0x7f5bc813ae39 in MVM_gc_allocate_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/gc/allocation.c:87:29
+    #8 0x7f5bc8199b56 in MVM_repr_alloc_init <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/6model/reprconv.c:17:22
+    #9 0x7f5bc8199b56 in MVM_repr_box_int <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/6model/reprconv.c:743:15
+    #10 0x7f5bc8099dc1 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/core/interp.c:2084:40
+    #11 0x0000010033c4 in main /tmp/kbasan.FNGtjo/suites/rakudo/src/vm/moar/runner/main.c:517:5
+    #12 0x7f5bc6a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7f5bc6a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #14 0x000001002944 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/rakudo-m+0x1002944)
+
+0x7bbbc62e62c0 is located 128 bytes after 64-byte region [0x7bbbc62e6200,0x7bbbc62e6240)
+allocated by thread T0 here:
+    #0 0x7f5bc8d1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7f5bc81af93e in MVM_malloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/src/core/alloc.h:5:17
+    #2 0x7f5bc81af93e in set_size_internal_with <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/6model/reprs/VMArray.c:516:15
+    #3 0x7f5bc81a9090 in set_size_internal_caller_writes <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/6model/reprs/VMArray.c:543:5
+    #4 0x7f5bc81a9090 in MVM_VMArray_push <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/6model/reprs/VMArray.c:716:5
+    #5 0x7b5bbe707c1f  (<unknown module>)
+    #6 0x7f5bc80b4966 in MVM_jit_code_enter <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/jit/interface.c:12:5
+    #7 0x7f5bc80b4966 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/core/interp.c:6537:17
+    #8 0x0000010033c4 in main /tmp/kbasan.FNGtjo/suites/rakudo/src/vm/moar/runner/main.c:517:5
+    #9 0x7f5bc6a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7f5bc6a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x000001002944 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/rakudo-m+0x1002944)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/prot/MoarVM/./src/gc/collect.c:176:32 in process_worklist
+Shadow bytes around the buggy address:
+  0x7bbbc62e6000: fa fa fa fa 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x7bbbc62e6080: 00 00 00 00 00 00 00 fa fa fa fa fa 00 00 00 00
+  0x7bbbc62e6100: 00 00 00 00 fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7bbbc62e6180: fa fa fa fa 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x7bbbc62e6200: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
+=>0x7bbbc62e6280: fa fa fa fa fa fa fa fa[fa]fa fa fa fa fa fa fa
+  0x7bbbc62e6300: fa fa fa fa 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x7bbbc62e6380: fa fa fa fa fa fa fa fa fa fa fa fa 00 00 00 00
+  0x7bbbc62e6400: 00 00 00 00 fa fa fa fa 00 00 00 00 00 00 00 fa
+  0x7bbbc62e6480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x7bbbc62e6500: 00 00 00 00 00 00 00 00 fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3021081==ABORTING

@@ -1,0 +1,25 @@
+=================================================================
+==2873793==ERROR: AddressSanitizer: SEGV on unknown address 0x7ca700000000 (pc 0x7f7712943829 bp 0x7fff46237510 sp 0x7fff46237410 T0)
+==2873793==The signal is caused by a READ memory access.
+    #0 0x7f7712943829 in process_worklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/cgc/MoarVM/./src/gc/collect.c:176:32
+    #1 0x7f77129430d5 in MVM_gc_collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/cgc/MoarVM/./src/gc/collect.c:138:13
+    #2 0x7f7712937059 in run_gc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/cgc/MoarVM/./src/gc/orchestrate.c:495:9
+    #3 0x7f7712938ee5 in MVM_gc_enter_from_allocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/cgc/MoarVM/./src/gc/orchestrate.c:651:9
+    #4 0x7f771293a8c9 in MVM_gc_allocate_nursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/cgc/MoarVM/./src/gc/allocation.c:37:13
+    #5 0x7f771293a8c9 in MVM_gc_allocate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/cgc/MoarVM/src/gc/allocation.h:15:11
+    #6 0x7f771293a8c9 in MVM_gc_allocate_zeroed <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/cgc/MoarVM/src/gc/allocation.h:21:12
+    #7 0x7f771293a8c9 in MVM_gc_allocate_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/cgc/MoarVM/./src/gc/allocation.c:87:29
+    #8 0x7f7712871321 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/cgc/MoarVM/./src/core/interp.c:1727:45
+    #9 0x0000010033c4 in main /tmp/kbasan.FNGtjo/suites/rakudo/src/vm/moar/runner/main.c:517:5
+    #10 0x7f7711227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7f77112278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x000001002944 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/rakudo-m+0x1002944)
+
+==2873793==Register values:
+rax = 0x00000f6edf28c3de  rbx = 0x0000000000025edf  rcx = 0x0000000000025ede  rdx = 0x00000f74e248c25b  
+rdi = 0x00007b76f9461ef0  rsi = 0x00007ba7124612d0  rbp = 0x00007fff46237510  rsp = 0x00007fff46237410  
+ r8 = 0x00007dc710951dad   r9 = 0x00000f74e248c25b  r10 = 0x00007dc710951dad  r11 = 0x00007ba7124612d8  
+r12 = 0x00000fb8e212a3b5  r13 = 0x00000f6ee1bcff41  r14 = 0x00007ca700000000  r15 = 0x00000f94e0000000  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/ob61/src/cgc/MoarVM/./src/gc/collect.c:176:32 in process_worklist
+==2873793==ABORTING

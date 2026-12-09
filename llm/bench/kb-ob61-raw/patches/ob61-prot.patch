@@ -1,0 +1,191 @@
+--- allc/src/gc/worklist.h	2026-12-08 15:05:31.000000000 +0100
++++ prot/src/gc/worklist.h	2026-12-08 23:56:13.085517118 +0100
+@@ -28,6 +28,17 @@
+     MVMuint8 include_gen2;
+ };
+ 
++/* OB61 scratch: the pages of the list wholly below `items` are read-only;
++ * a push that fills a page protects it, a take that re-enters a full page
++ * unprotects it (worklist.c). */
++void MVM_ob61_protect_full(MVMGCWorklist *worklist);
++MVMCollectable ** MVM_ob61_get(MVMGCWorklist *worklist);
++#define MVM_OB61_PUSH(worklist, value) do { \
++    (worklist)->list[(worklist)->items++] = (MVMCollectable **)(value); \
++    if (((worklist)->items & 511) == 0) \
++        MVM_ob61_protect_full(worklist); \
++} while (0)
++
+ /* Some macros for doing stuff fast with worklists, defined to look like
+  * functions since perhaps they become them in the future if needed. */
+ #if MVM_GC_DEBUG
+@@ -56,7 +67,7 @@
+             if (worklist->items == worklist->alloc) \
+                 MVM_gc_worklist_add_slow(tc, worklist, item_to_add); \
+             else \
+-                worklist->list[worklist->items++] = item_to_add; \
++                MVM_OB61_PUSH(worklist, item_to_add); \
+         } \
+     } while (0)
+ #define MVM_gc_worklist_add_include_gen2_nocheck(tc, worklist, item) \
+@@ -73,7 +84,7 @@
+             if (worklist->items == worklist->alloc) \
+                 MVM_gc_worklist_add_slow(tc, worklist, item_to_add); \
+             else \
+-                worklist->list[worklist->items++] = item_to_add; \
++                MVM_OB61_PUSH(worklist, item_to_add); \
+         } \
+     } while (0)
+ /* Assumes worklist->include_gen2 is True. Also assumes there is enough space
+@@ -82,7 +93,7 @@
+  * is True before calling this macro. */
+ #define MVM_gc_worklist_add_include_gen2_nocheck(tc, worklist, item) \
+ do { \
+-    worklist->list[worklist->items++] = (MVMCollectable**)item; \
++    MVM_OB61_PUSH(worklist, (MVMCollectable**)item); \
+ } while (0)
+ /* Assumes worklist->include_gen2 is False. Also assumes there is enough space
+  * in worklist->items.
+@@ -91,20 +102,20 @@
+ #define MVM_gc_worklist_add_no_include_gen2_nocheck(tc, worklist, item) \
+ do { \
+     if (*item && !( (*(MVMCollectable**)item)->flags2 & MVM_CF_SECOND_GEN)) { \
+-        worklist->list[worklist->items++] = (MVMCollectable**)item; \
++        MVM_OB61_PUSH(worklist, (MVMCollectable**)item); \
+     } \
+ } while (0)
+ #define MVM_gc_worklist_add_object_no_include_gen2_nocheck(tc, worklist, object) \
+ do { \
+     if (*object && !( (*object)->header.flags2 & MVM_CF_SECOND_GEN)) { \
+-        worklist->list[worklist->items++] = (MVMCollectable**)object; \
++        MVM_OB61_PUSH(worklist, (MVMCollectable**)object); \
+     } \
+ } while (0)
+ #endif
+ 
+ #define MVM_gc_worklist_get(tc, worklist) \
+     (worklist->items ? \
+-        worklist->list[--worklist->items] : \
++        MVM_ob61_get(worklist) : \
+         NULL)
+ 
+ /* Various functions for worklist manipulation. */
+--- allc/src/gc/worklist.c	2026-12-08 15:05:31.000000000 +0100
++++ prot/src/gc/worklist.c	2026-12-08 23:56:13.085517118 +0100
+@@ -1,11 +1,62 @@
+ #include "moar.h"
++#include <sys/mman.h>
++
++/* OB61 scratch: the list is a page-aligned heap block; every page of it
++ * that lies wholly below `items` is read-only, so a store into an entry
++ * that is not the next one faults with the storer's stack. */
++#define OB61_PAGE 4096
++#define OB61_PER_PAGE 512
++
++static void ob61_protect_range(MVMGCWorklist *worklist, MVMuint64 first_page, MVMuint64 end_page, int prot) {
++    if (end_page > first_page &&
++            mprotect((char *)worklist->list + first_page * OB61_PAGE, (end_page - first_page) * OB61_PAGE, prot) != 0) {
++        perror("OB61 mprotect");
++        abort();
++    }
++}
++
++static MVMCollectable *** ob61_alloc(MVMuint64 entries) {
++    void *block = NULL;
++    size_t bytes = ((entries * sizeof(MVMCollectable **) + OB61_PAGE - 1) / OB61_PAGE) * OB61_PAGE;
++    if (bytes == 0)
++        bytes = OB61_PAGE;
++    if (posix_memalign(&block, OB61_PAGE, bytes) != 0 || !block) {
++        fprintf(stderr, "OB61: posix_memalign of %zu bytes failed\n", bytes);
++        abort();
++    }
++    return block;
++}
++
++static void ob61_resize(MVMGCWorklist *worklist) {
++    MVMCollectable ***new_list = ob61_alloc(worklist->alloc);
++    MVMuint64 full_pages = worklist->items / OB61_PER_PAGE;
++    memcpy(new_list, worklist->list, worklist->items * sizeof(MVMCollectable **));
++    ob61_protect_range(worklist, 0, full_pages, PROT_READ | PROT_WRITE);
++    free(worklist->list);
++    worklist->list = new_list;
++    ob61_protect_range(worklist, 0, full_pages, PROT_READ);
++}
++
++void MVM_ob61_protect_full(MVMGCWorklist *worklist) {
++    MVMuint64 page = worklist->items / OB61_PER_PAGE - 1;
++    ob61_protect_range(worklist, page, page + 1, PROT_READ);
++}
++
++MVMCollectable ** MVM_ob61_get(MVMGCWorklist *worklist) {
++    MVMCollectable **item = worklist->list[--worklist->items];
++    if ((worklist->items & (OB61_PER_PAGE - 1)) == OB61_PER_PAGE - 1) {
++        MVMuint64 page = worklist->items / OB61_PER_PAGE;
++        ob61_protect_range(worklist, page, page + 1, PROT_READ | PROT_WRITE);
++    }
++    return item;
++}
+ 
+ /* Allocates a new GC worklist. */
+ MVMGCWorklist * MVM_gc_worklist_create(MVMThreadContext *tc, MVMuint8 include_gen2) {
+     MVMGCWorklist *worklist = MVM_malloc(sizeof(MVMGCWorklist));
+     worklist->items = 0;
+     worklist->alloc = MVM_GC_WORKLIST_START_SIZE;
+-    worklist->list  = MVM_malloc(worklist->alloc * sizeof(MVMCollectable **));
++    worklist->list  = ob61_alloc(worklist->alloc);
+     worklist->include_gen2 = include_gen2;
+     return worklist;
+ }
+@@ -14,9 +65,9 @@
+ void MVM_gc_worklist_add_slow(MVMThreadContext *tc, MVMGCWorklist *worklist, MVMCollectable **item) {
+     if (worklist->items == worklist->alloc) {
+         worklist->alloc *= 2;
+-        worklist->list = MVM_realloc(worklist->list, worklist->alloc * sizeof(MVMCollectable **));
++        ob61_resize(worklist);
+     }
+-    worklist->list[worklist->items++] = item;
++    MVM_OB61_PUSH(worklist, item);
+ }
+ 
+ /* Pre-sizes the worklist in expectation a certain number of items is about to be
+@@ -24,12 +75,13 @@
+ void MVM_gc_worklist_presize_for(MVMThreadContext *tc, MVMGCWorklist *worklist, MVMuint64 items) {
+     if (worklist->items + items >= worklist->alloc) {
+         worklist->alloc = worklist->items + items;
+-        worklist->list = MVM_realloc(worklist->list, worklist->alloc * sizeof(MVMCollectable **));
++        ob61_resize(worklist);
+     }
+ }
+ 
+ /* Free a worklist. */
+ void MVM_gc_worklist_destroy(MVMThreadContext *tc, MVMGCWorklist *worklist) {
+-    MVM_free(worklist->list);
++    ob61_protect_range(worklist, 0, worklist->items / OB61_PER_PAGE, PROT_READ | PROT_WRITE);
++    free(worklist->list);
+     MVM_free(worklist);
+ }
+--- allc/src/zig/moar.zig	2026-12-08 15:05:31.000000000 +0100
++++ prot/src/zig/moar.zig	2026-12-08 23:56:13.085517118 +0100
+@@ -201,6 +201,7 @@
+         } else {
+             worklist.*.list[worklist.*.items] = item_to_add;
+             worklist.*.items += 1;
++            if (worklist.*.items & 511 == 0) c.MVM_ob61_protect_full(worklist); // OB61 scratch
+         }
+     }
+ }
+@@ -215,6 +216,7 @@
+     worklist.*.list[worklist.*.items] = @ptrCast(@alignCast(item));
+     // MVMuint64 `items++`; the presize leaves room, so it cannot wrap.
+     worklist.*.items +%= 1;
++    if (worklist.*.items & 511 == 0) c.MVM_ob61_protect_full(worklist); // OB61 scratch
+ }
+ 
+ /// MVM_gc_worklist_add_no_include_gen2_nocheck(tc, worklist, item)
+@@ -228,6 +230,7 @@
+     if (item_to_add.* != null and (item_to_add.*.*.flags2 & c.MVM_CF_SECOND_GEN) == 0) {
+         worklist.*.list[worklist.*.items] = item_to_add;
+         worklist.*.items +%= 1;
++        if (worklist.*.items & 511 == 0) c.MVM_ob61_protect_full(worklist); // OB61 scratch
+     }
+ }
+ 
