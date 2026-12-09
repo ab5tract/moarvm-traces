@@ -288,3 +288,35 @@ them); one `.repo-id` file of 40 bytes was rewritten at 12:23:54, during Rakudo'
   `compare-rows.txt`, `unit-before.sh`, `after.sh`, `before/`, `after/`, `probes-before.txt`,
   `probes-after.txt`, `unit/`, `unit-dev/`, `ob56/`, `suites/`).
 
+
+## After the review (2026-12-09)
+
+The review "Task 5, the fix, reviewed 2026-12-09" (`kb-reviews.md`), I1: OB56's fix still let two threads
+throwing one exception object for the first time at once both set `origin` (no atomic) and both walk from
+`body.origin` read again in `run_handler`, so one walked the other's chain, and two `MVM_frame_extra` calls on
+one frame each allocated a block: OB181's leak. Fixed within Q1 (b) by `3b7c7aca3` (exceptions.c only).
+Outputs: `kb-spesh-raw/followup/`.
+
+- `run_handler` takes `MVMFrame *walk_from` in place of the flag and walks from it, never from
+  `body.origin`. `MVM_exception_throwobj` sets the origin with `MVM_trycas(&ex->body.origin, NULL,
+  cur_frame)` after the write barrier (`MVM_gc_write_barrier`, as `MVM_ASSIGN_REF` does, first); only when
+  its swap wins does it set `throw_address` and pass its own `tc->cur_frame`. `MVM_exception_throw_adhoc_free_va`
+  passes the origin of the exception it made (its current frame, or NULL); `throwcat` and `throwpayload`
+  pass NULL. A rethrow passes NULL. The frame passed is not NULL only with an `ex_obj`, so `run_handler`
+  allocates nothing (nothing moves) before the walk; the comment says so. The code comment that the throw
+  "runs on the thread that runs the whole chain" now says that it holds because of the swap. A throw that
+  loses the swap has run a barrier for a store it did not make: at most the exception sits in the
+  remembered set once more.
+- **OB181** **[ran]** (`ob-repro/KB5-spesh/review-fix/run-ob181-parts.sh`, LeakSanitizer on, the
+  runner of `kba-zz`): `ob181-parts.raku fail-receive` on `kbj-a4` (before): exit 1 in 5 of 5 runs, 24 to 55
+  blocks (960 to 2,200 bytes) (`followup/ob181-fail-receive-before.txt`); on `kbf-a4` (after): exit 0, "done
+  fail-receive", 0 leak records, in 10 of 10 runs, and `fail-receive-1` once, clean
+  (`followup/ob181-fail-receive-after.txt`).
+- **OB56** **[ran]** (`kb-spesh-raw/ob56/run-ob56.sh`, `followup/ob56/runs.tsv`): `kbf-d4` (Debug) 10 of 10
+  exit 0, `ok 10` each; `kbf-a4` with `kba-zz`'s `rakudo-m` 10 of 10 exit 0, `ok 10` each, no sanitizer report
+  in any output, where `kbj-a4` leaked in 10 of 10 (section 4). So section 4's leak and OB181 (sections 6.2,
+  6.4: "cause not looked into") have this cause, as the review found (its m4); those paragraphs are not
+  rewritten here.
+- The unit tests, the nqp suite and the other rows of the wave ran at `3b7c7aca3` and are in `kb-small.md`,
+  "Follow-up after the reviews". Not run: Rakudo's suite, roast, valgrind, a test of two threads racing on
+  the swap other than the Raku programs above.

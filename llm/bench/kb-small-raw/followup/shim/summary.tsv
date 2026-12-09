@@ -1,0 +1,5 @@
+case	prefix	setting	exit	result
+ob25-shim-hello	kbf-nm	spesh	0	hello from nqp | null-for-zero: 1263 requests for 0 bytes answered with NULL
+ob25-shim-nqp	kbf-nm	spesh	0	strtocodes of "" NFC: returned; elems 0 | strtocodes of "" NFD: returned; elems 0 | strtocodes of "" NFKC: returned; elems 0 | strtocodes of "" NFKD: returned; elems 0 | null-for-zero: 1724 requests for 0 bytes answered with NULL
+ob25-shim-empty-inputs	kbf-nm	spesh	0	null-for-zero: 1977 requests for 0 bytes answered with NULL | STEP lines: 50
+ob25-shim-raku	kbf-nm	spesh	0	.NFC of "": ().Seq | .NFD of "": ().Seq | .NFKC of "": ().Seq | .NFKD of "": ().Seq | .ords of "": () | null-for-zero: 5794 requests for 0 bytes answered with NULL

@@ -1,0 +1,11 @@
+prefix	commit	libmoar.so bytes	call MVM_panic_allocation_failed@plt	jmp MVM_panic_allocation_failed@plt	call mi_malloc@plt	call mi_calloc@plt	call MVM_malloc_after_null	call MVM_calloc_after_null
+kbm-c4	eff2c4952	11397976	1068	0	6	96	0	0
+kbs-c4	bcf8e4a22	11441064	1243	0	15	96	0	0
+kbj-c4	5faf1b3b6	11453992	1240	0	15	96	0	0
+kbj-zz	5faf1b3b6	11450568	1235	0	15	96	0	0
+kbf-c4b	670251bf2	11454056	1240	0	15	96	0	0
+kbf-zzb	670251bf2	11450568	1235	0	15	96	0	0
+kbf-c4m	c294d9bb7	11433720	401	0	7	97	634	294
+kbf-zzm	c294d9bb7	11430552	400	0	7	97	633	294
+kbf-c4	3b7c7aca3	11433720	401	0	7	97	634	294
+kbf-zz	3b7c7aca3	11430552	400	0	7	97	633	294

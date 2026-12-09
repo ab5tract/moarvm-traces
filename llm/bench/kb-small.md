@@ -280,3 +280,105 @@ design). Where sections 4 and 6 say the program was not edited, read this. With 
 The review's m2: the refusal pass reads another context's slots without its mutex, as
 `MVM_sc_get_object`'s fast path does; two threads mutating one context during a load can slip a
 `scsetobj` past it (a Debug build then aborts on the assertion). nqp misuse only, not reproduced.
+
+## Follow-up after the reviews (2026-12-09)
+
+A small wave on three findings: items 1 and 2 belong to Task 4 (the review "Task 4, the fix wave", m1 and m2;
+the record is `kb-nativecall.md`), item 3 to this task (the review "Task 6, the fix", m1). One commit each, on
+`zig-known-bugs` after `fb1712ed7`; Task 5's follow-up (OB56/OB181, `3b7c7aca3`) came in the same wave and is
+recorded in `kb-spesh.md`, "After the review". Outputs: `kb-small-raw/followup/` (each file is named
+below).
+
+| item | commit | test | fails before? |
+|---|---|---|---|
+| 1. P3's num switches (Task 4) | `bf75537bf` | `nativecall_rows_test.zig` "a cast to a num box of a width the cast has no case for is an internal error (P3)" | yes, both arms (`unit-dev/item1-before-default.log`) |
+| 2. The leak test (Task 4) | `670251bf2` | the initialize-slot case of "a read or a refusal after the first attribute leaves no block behind" | yes, with either free taken out (below) |
+| 3. OB25's cold path (Task 6) | `c294d9bb7` | `alloc_wrappers_test.zig`, unchanged | not a behaviour change; passes, both sides |
+
+**1.** `nativecall_cast`: the num switch of the P6opaque arm and that of the P6num arm have `case 64:` reading
+8 bytes with a `break`, and a `default` that throws "Internal error: unhandled target type", as the integer
+switches since `af27d16a8`. The test gives a P6num STable a table whose `get_storage_spec` answers a num of
+16 bits, and casts 8 bytes through it to a bare P6opaque type and to a P6num type composed to 64; both arms
+are checked in one run so a failure names each. Before **[ran]**: the P6opaque arm read 8 bytes and the box
+then failed ("P6opaque: must compose  before allocating"); the P6num arm read 8 bytes and returned a box.
+After: both the internal error (`unit-dev/item1-after-default.log`).
+
+**2.** The initialize-slot refusal's row has 8,000 classes (each a reference to the test's class key and a
+null name map) and 8,000 initialize slots (each 7998, a pointer attribute without an STable; 8,000 is the
+reader's bound, the number of attributes). The other four cases are as they were. **[ran]**, the free taken
+out of `free_read_struct_repr_data` in the working tree only (not committed; the file was put back and
+`git diff` showed nothing):
+
+| `free_read_struct_repr_data` | test | case 3 (initialize slot) | log |
+|---|---|---|---|
+| without the free of `name_to_index_mapping` | new | fails: "blocks left: about 128 KiB (131168 bytes)" | `unit-dev/item2-no-map-free.log` |
+| without the free of `initialize_slots` | new | fails: "about 32 KiB (32864 bytes)" | `unit-dev/item2-no-slots-free.log` |
+| without both frees | old (at `bf75537bf`) | passes | `unit-dev/item2-old-test-no-both-frees.log` |
+| as committed | new | passes | `unit-dev/item2-after.log` |
+
+The dimension refusal's case was left with no classes or slots (the review named the initialize-slot case;
+LeakSanitizer covers the dimension refusal, the review's `tail-byte-a4-leak.txt`).
+
+**3.** `MVM_malloc` and `MVM_calloc` call `MVM_malloc_after_null(size)` / `MVM_calloc_after_null(num, size)`
+when the allocator gives NULL, and return what it returns. Both are in `exceptions.c` beside
+`MVM_panic_allocation_failed`, `MVM_PUBLIC`, and declared in `alloc.h` with `MVM_ALLOC_COLD`, a macro of
+`alloc.h` that is `__attribute__((cold, noinline))` under `__GNUC__` (GCC, Clang, zig cc) and empty
+otherwise. `src/` has no cold or noinline macro (`MVM_NO_RETURN` does not fit: these return); noinline is
+needed because the default build links with LTO, which could inline them back. W2' is unchanged: the
+helpers do what the wrappers did (`size == 0` retries `MVM_malloc(1)`; `num == 0 || size == 0` retries
+`MVM_calloc(1, 1)`; otherwise panic with `size` / `num * size`); a NULL from the retry comes back to the
+helper with a size of 1 and panics with 1, as before. `MVM_realloc` and `MVM_recalloc` are not touched.
+`alloc_wrappers_test.zig` passes on both sides with mimalloc (`unit/`) and with `-Dmimalloc=false`
+(`unit-dev/item3-after-nomimalloc.log`); the retry itself runs only under the shim (below).
+
+Measured **[ran]** (`item3-sizes.tsv`; stripped `libmoar.so`, `objdump -d`, `grep -c` of `call` lines to each
+symbol, as the review counted; no `jmp` to the panic anywhere). `kbf-c4b`/`kbf-zzb` are builds of
+`670251bf2` (before item 3), `kbf-c4m`/`kbf-zzm` of `c294d9bb7` (item 3, without Task 5's follow-up; built
+from the committed `exceptions.c`):
+
+| prefix | commit | bytes | panic calls | `mi_malloc` calls | `mi_calloc` calls | `MVM_malloc_after_null` | `MVM_calloc_after_null` |
+|---|---|---|---|---|---|---|---|
+| `kbm-c4` (before Task 6) | `eff2c4952` | 11,397,976 | 1068 | 6 | 96 | - | - |
+| `kbs-c4` (Task 6) | `bcf8e4a22` | 11,441,064 | 1243 | 15 | 96 | - | - |
+| `kbf-c4b` | `670251bf2` | 11,454,056 | 1240 | 15 | 96 | - | - |
+| `kbf-c4m` | `c294d9bb7` | 11,433,720 | 401 | 7 | 97 | 634 | 294 |
+| `kbf-c4` | `3b7c7aca3` | 11,433,720 | 401 | 7 | 97 | 634 | 294 |
+| `kbf-zzb` | `670251bf2` | 11,450,568 | 1235 | 15 | 96 | - | - |
+| `kbf-zzm` | `c294d9bb7` | 11,430,552 | 400 | 7 | 97 | 633 | 294 |
+| `kbf-zz` | `3b7c7aca3` | 11,430,552 | 400 | 7 | 97 | 633 | 294 |
+
+So item 3 takes 20,336 bytes off `libmoar.so` (c4; 20,016 on zz), about half of Task 6's 43,088: the rest
+of Task 6's growth (about 22,750 bytes, counting Task 5's 12,928 and item 1's 64 between `kbs-c4` and
+`kbf-c4b`) is the call to the helper at each site, which before Task 6 was a call to the panic in the same
+place, and whatever else Task 6 added; I did not take it apart further. The 401 panic calls left are
+realloc's, recalloc's and the direct callers'; the 928 helper calls are the malloc and calloc sites. That
+401 + 928 = 1329 is more than `kbm-c4`'s 1068 single panic calls; why (more inlined sites, or another
+inlining by LTO) I did not look into. The extra `mi_calloc` call is the helper's own retry.
+
+### Runs at the last commit (`3b7c7aca3`)
+
+Prefixes **[ran]** (`pb-base-raw/build.sh`, `PB_BUILD_MAX_LOAD=12`): `kbf-c4` (`-Dzig-reprs=false`), `kbf-zz`,
+`kbf-a4` (`-Dzig-reprs=false -Dasan=true`), `kbf-nm` (`-Dmimalloc=false`), `kbf-d4` (`-Doptimize=debug
+-Dzig-reprs=false`, for Task 5's follow-up), all exit 0. A first build of c4, zz, a4 at `c294d9bb7` was
+stopped (the working tree changed during it) and rebuilt; those prefixes were overwritten.
+
+- **Unit tests** (`unit.sh kb-small-raw/followup/unit`): test-default, test-vmarray, test-none each exit 0,
+  359/371 passed (12 skipped), repr-test 181/181, shim-test 13/13; `zig fmt --check` exit 0. repr-test had
+  176 at `bcf8e4a22`; 181 now (Task 5's 4 and item 1's 1).
+- **KB6 shim rows** (`run-fix.sh followup/shim shim kbf-nm`): all four run, exit 0: hello (1263 zero-byte
+  requests answered NULL), `strtocodes-empty.nqp` (1724), `empty-inputs.nqp` (50 STEP lines, 1977),
+  `strtocodes-empty.raku` (5794). `kbs-nm`: 1261, 1722, 1985, 5795; the same results.
+- **KB4 rows** (`KB4_ONLY=rows run.sh`; `followup/kb4/rows/` on `kbf-c4`, `followup/kb4/rows-asan/` on
+  `kbf-a4` with `kba-zz`'s nqp and `detect_leaks=0:allocator_may_return_null=1`, as `kbm-run.sh`): 28 rows
+  each (14 cases, both settings), identical, prefix aside, to the rows cases of `kb-nativecall-raw/fix-wave/`
+  `nqp/` (`kbm-c4`) and `nqp-asan/` (`kbm-a4`); no sanitizer report.
+- **nqp `make test`** (`pb-maketest-driver.sh followup/suites nqp:kbf-zz`): `Files=150, Tests=13746`,
+  `Result: PASS`, exit 0, 17 s; the per-file verdict list equals `fix/suites/nqp-kbs-zz.list`.
+
+### Unsure
+
+- The cold path's retry (a NULL for 0 bytes) is exercised only by the shim rows; the unit test reaches the
+  helpers only through the wrapping calloc's panic.
+- `MVM_ALLOC_COLD` is empty for MSVC: there the helpers are out of line only because they are in another
+  file (no LTO across `exceptions.c` assumed). Not built.
+- Item 1's test fakes the storage spec; no REPR reports a num of another width today.
