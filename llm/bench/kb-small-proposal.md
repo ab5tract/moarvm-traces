@@ -554,3 +554,22 @@ Text for `cfix-open-bugs.md`; that file is not edited in this step.
   `ob25/force-null.gdb`, `ob25/zero-size-census.py`, `ob25/summarise-census.awk`, `ob25/empty-inputs.nqp`,
   `ob25/empty-inputs.raku`, `ob42/candidate-snapshot.nqp`.
 - `kb-small-raw/summary.tsv` and the per-row outputs; `kb-small-raw/ob25-census-*.kb5-d4.sites.tsv`.
+
+
+## The owner's answers (2026-12-09)
+
+Verbatim, 2026-12-09: "E5 = <unknown>; the rest with your recommendations". The questions as put to the owner after the review
+(`kb-reviews.md`, "Task 6, the proposal before the owner's rulings"):
+
+| | Ruled |
+|---|---|
+| S1 (OB25) | W2': the wrappers keep today's path and retry with one byte only when the allocator returns NULL for a zero size (`num == 0 || size == 0`, never the product); `realloc`/`recalloc` ask for at least one byte |
+| S2 (OB24, OB121) | B: strike OB24 with the comment and assertion; a load whose repossession table names a young object or STable is refused before any repossession is made (a pass over the table before the STable loop), texts below |
+| S3 (OB42) | as proposed, the frame's `spesh_cand` included in the snapshot; snapshot labels "Spesh type tuple type", "Spesh type tuple deconted type", "Spesh candidate" |
+| S4 | OB120 and OB122 fixed in this task |
+
+Texts of S2 (the reviewer's wording, as put to the owner):
+`Object repossession slot %u targets an object that is not in the old generation`
+`STable repossession slot %u targets an STable that is not in the old generation`
+
+The review's findings (I1 to I6, m1 to m10) are applied by the implementer.

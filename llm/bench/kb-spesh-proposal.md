@@ -1045,3 +1045,20 @@ Notes for existing entries:
 - `kb-spesh-raw/census-instrumentation.py` (header fixed, `caller=` added), `kb-spesh-raw/census/`
   (`build-census.sh`, `builds.tsv`, `run-census.sh`, `stages.log`, `summarise-census.py`, `summary.txt`,
   `rakudo-test-summary.txt`, `logs/`), `kb-spesh-raw/evidence-cost.sh` (two rows added).
+
+
+## The owner's answers (2026-12-09)
+
+Verbatim, 2026-12-09: "E5 = <unknown>; the rest with your recommendations".
+
+| | Ruled |
+|---|---|
+| Q1 (OB56) | (b): only the throw that sets the origin walks the chain |
+| Q2 (D9) | (i): small unsigned boxes shared everywhere, tested as unsigned |
+| Q3 (OB31) | (i): refuse, with "Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute %s is %d bits)" |
+| Q4 (OB46) | (i): fold a P6int type only when composed or used |
+| Q5 (OB23) | (ii): the check in the `MVM_repr_*` functions, the templates guarded |
+| Q6 (OB111, OB113) | (i): both fixed here |
+| Q7 (OB110) | yes, with OB63 |
+| Q8 (OB117) | yes |
+| Q9 (OB114) | recorded for the next campaign |

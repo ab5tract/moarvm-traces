@@ -495,3 +495,10 @@ reproduced); the part-2 rows unchanged on `kbh-zz` and `kbh-a4`.
 Files: `src/6model/serialization.c`, `src/6model/serialization.h`,
 `src/zig/6model/test/serialization_unwind_test.zig`; traces `kb-ewave.md` (this section),
 `kb-ewave-raw/ob143/` (`rows.sh`, `rows/`, `unit/`, `unit-first/`, `unit-dev/`).
+
+
+## 14. The owner's ruling on naming a context without a description (E5, 2026-12-09)
+
+Verbatim, 2026-12-09: "E5 = <unknown>; the rest with your recommendations". E1's three texts name a context that has no description `<unknown>`, as
+`resolve_dependencies` does, not by its handle. Applied by the Task 4 fix wave (it is the one editing
+`src/` now).
