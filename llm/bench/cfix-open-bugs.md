@@ -230,7 +230,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB10 | fixed in the port (shared C), by reading only | ob-fixes, 2026-11-24 |
 | OB11 | **fixed in the port** | ported-bugs interlude, area G, 2026-12-07: `d437a4618` (C), `ad11f6d74` (Zig), on the byte set by `74d00ce0b` (C), `012df1b62` (Zig); not airtight between threads (OB37) |
 | OB12 | fixed in the port | ob-fixes, 2026-11-24 |
-| OB13 | open; upstream's (reproduced on upstream C without Zig, 2026-12-06); counted in the full-cleanup gate against the control, not chased | - |
+| OB13 | cause found 2026-12-09 (Task 9, `kb-ob13.md`): the JIT's `sleep` unblocks from JIT code that global destruction has unmapped; upstream's bug; fix being committed on `zig-known-bugs` (`ob13-fix.patch`: `MVM_thread_sleep` unblocks in C); with it 0 in 12,500 against 29 in 12,500 | found 2026-11-17; diagnosed by "the other known bugs" |
 | OB14 | fixed in the port (branch `zig-safe-build`, merged into `zig-hash-engine` 2026-12-04) | stage B, 2026-12-04 |
 | OB15a | explained: the known clang and dyncall failure, not a defect of the port's code; it is the one failing file of Rakudo's `make test` on every prefix but the Debug build `kb5-d4`, where tests 17-18 pass (2026-12-09) | 2026-12-04 |
 | OB15b | open (the Perl build path of the port's change was never exercised) | - |
