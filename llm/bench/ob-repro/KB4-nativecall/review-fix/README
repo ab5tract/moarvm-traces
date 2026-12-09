@@ -1,0 +1,16 @@
+Probes of the review of Task 4's fix (kb-reviews.md, "Task 4, the fix,
+reviewed 2026-12-09"). Run only; nothing here is built.
+
+ob151-sc.sh           sc-tail.nqp through nqp::serialize: an SC whose last
+                      STable is a CStruct with an inlined CArray, written by
+                      kbe-zz and kbn-zz with KBR_PAD 0..7, read by both
+                      (blob-last-row.py shows the last row and the padding).
+                      Output: ob151-sc-output.txt
+ob151.sh              KBRTail.nqp compiled to .moarvm by kbe-zz, read by
+                      kbn-zz (last-row.py): the last STable of an nqp unit is
+                      Uninstantiable, KBR_PAD 0..8, all load (elems 3)
+ob151-raku.sh         the same for a Raku module (KBR_PADS): last STable
+                      Uninstantiable, pads 0..7, all load (elems 3)
+damage-second-ref.py  ../rows/struct-row.py's member-ref-throw on the second
+                      attribute; run with ../rows/use-struct.nqp on kbn-a4
+                      under detect_leaks=1. Output: second-ref-kbn-a4.txt

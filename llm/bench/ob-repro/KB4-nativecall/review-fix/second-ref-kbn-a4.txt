@@ -1,0 +1,66 @@
+Serialization Error: Unimplemented case of read_ref
+   at src/vm/moar/ModuleLoader.nqp:393  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/ModuleLoader.moarvm:load_module)
+ from NQP::src/NQP/World.nqp:122  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:load_module)
+ from NQP::src/NQP/Actions.nqp:270  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:statement_control:sym<use>)
+ from <unknown>:1  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:statement_control:sym<use>)
+ from NQP::src/QRegex/Cursor.nqp:767  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/QRegex.moarvm:!protoregex)
+ from <unknown>:1  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:statement_control)
+ from NQP::src/NQP/Grammar.nqp:181  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:statement)
+ from <unknown>:1  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:statementlist)
+ from NQP::src/NQP/Grammar.nqp:148  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:comp_unit)
+ from NQP::src/NQP/Grammar.nqp:40  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:TOP)
+ from NQP::src/QRegex/Cursor.nqp:1576  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/QRegex.moarvm:parse)
+ from NQP::src/HLL/Compiler.nqp:560  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:parse)
+ from NQP::src/HLL/Compiler.nqp:446  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:execute_stage)
+ from NQP::src/HLL/Compiler.nqp:493  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:run)
+ from NQP::src/HLL/Compiler.nqp:509  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:)
+ from NQP::src/HLL/Compiler.nqp:533  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:compile)
+ from NQP::src/HLL/Compiler.nqp:167  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:eval)
+ from NQP::src/HLL/Compiler.nqp:422  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+ from NQP::src/HLL/Compiler.nqp:345  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:command_eval)
+ from NQP::src/HLL/Compiler.nqp:268  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:command_line)
+ from NQP::src/NQP/Compiler.nqp:36  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:MAIN)
+ from NQP::src/NQP/Compiler.nqp:34  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:<mainline>)
+ from <unknown>:1  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:<main>)
+ from <unknown>:1  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:<entry>)
+
+=================================================================
+==3302954==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fbcc151d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fbcc090e36d in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7fbcc090e36d in MVM_nativecall_deserialize_struct_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/nativecall.c:761:30
+    #3 0x7fbcc09f49d6 in deserialize_repr_data.7275 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/CStruct.c:970:5
+    #4 0x7fbcc0a5ba52 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3018:9
+    #5 0x7fbcc0a59d36 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3127:13
+    #6 0x7fbcc0a57902 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3378:17
+    #7 0x7fbcc0a387f4 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #8 0x7fbcc08e5af0 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #9 0x7fbcc0b346c6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
+    #10 0x7fbcc09d1e12 in at_key.6488 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
+    #11 0x7fbcc089b405 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #12 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #13 0x7fbcbf227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #14 0x7fbcbf2278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #15 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+Direct leak of 24 byte(s) in 1 object(s) allocated from:
+    #0 0x7fbcc151d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7fbcc090e354 in MVM_calloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:18:17
+    #2 0x7fbcc090e354 in MVM_nativecall_deserialize_struct_repr_data <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/nativecall.c:760:30
+    #3 0x7fbcc09f49d6 in deserialize_repr_data.7275 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/CStruct.c:970:5
+    #4 0x7fbcc0a5ba52 in deserialize_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3018:9
+    #5 0x7fbcc0a59d36 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3127:13
+    #6 0x7fbcc0a57902 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3378:17
+    #7 0x7fbcc0a387f4 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #8 0x7fbcc08e5af0 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #9 0x7fbcc0b346c6 in MVM_spesh_frame_walker_get_lex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/frame_walker.c:242:21
+    #10 0x7fbcc09d1e12 in at_key.6488 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMContext.c:76:48
+    #11 0x7fbcc089b405 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #12 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #13 0x7fbcbf227780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #14 0x7fbcbf2278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #15 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+SUMMARY: AddressSanitizer: 48 byte(s) leaked in 2 allocation(s).

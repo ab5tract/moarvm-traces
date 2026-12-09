@@ -1242,3 +1242,121 @@ line by line; the new opcode's sites for P6 (program.h, labels.h, the run loop, 
 operands. Roast and the ecosystem for code that relies on unsigned box identity or on -1 from a `--> uint`
 sub (Rakudo's `t/04-nativecall` has no 64-bit unsigned return test). The Raku probes on the AddressSanitizer
 prefixes. The cost programs were not run.
+
+## Task 4, the fix, reviewed 2026-12-09
+
+Reviewer: Opus. Reviewed: MoarVM `bc1d28c06..6c60d4c6e` (21 commits; sources read at `6c60d4c6e` with `git show`:
+`nativecall.c`, `nativecall_dyncall.c`, CStruct, CPPStruct, CUnion, CArray, MultiDimArray, NativeCall, NativeRef,
+`serialization.c`, P6opaque's `deserialize`/`gc_free`) and nqp `aedc16465`, against the proposal (P1-P9, section
+4, 5.1) and the record `kb-nativecall.md`. No build, no edit under `src/`. Runs [ran] on `kbn-c4`, `kbn-a4`
+(through `kba-zz`'s runners), `kbe-zz` and `kbn-zz`; probes in `ob-repro/KB4-nativecall/review-fix/` (README there).
+
+Verdict: **accept with fixes.** No Critical, one Important, six Minor. The refresh, the inlined-member rules,
+P8's 64-bit layout, P2, P5, P6, P9 and the texts are as ruled; every `fix/` program passes on `kbn-c4`, and on
+`kbn-a4` the `fix`, `rr-*` and refresh rows run with no AddressSanitizer report. The one Important finding is
+OB151: the implementer's description of it is wrong, and what it really does is a load failure.
+
+### Findings
+
+| # | Where | What | How I know | What I would do |
+|---|---|---|---|---|
+| I1 (Important) | nativecall.c 822-846 (the tail), with serialization.c 2245-2248 / 2876-2880 (`stables_row_end`) | OB151 is not "zeros read as dimensions 0". The padding after the last STable row is zero bytes, and a zero first byte is the 9-byte form of `MVM_serialization_read_int` (`need == 0`, `assert_can_read(9)`). The padding is at most 7 bytes and `cur_read_end` is the objects table, so the read fails: "Read past end of serialization data buffer", through `fail_deserialize`, and the unit does not load. This happens to a file written without the tail (an unfixed writer) whose last STable row is a CStruct or CPPStruct with an inlined array, whenever the STables data is not a multiple of 8 bytes. It breaks the "files go both ways" that Q1g's condition was about. It is unlikely in compiled units: in every compiled unit seen, the last row is something else (my nqp and Raku probes, pads 0-8: Uninstantiable each time; the implementer's 11 last rows: Uninstantiable or P6opaque). It can be reached through `nqp::serialize` | [ran] `review-fix/ob151-sc.sh` (`sc-tail.nqp`, last STable a CStruct, `ob151-sc-output.txt`). Written by `kbe-zz`, read by `kbn-zz`: pads 0, 2, 3, 4, 6, 7 refused with "Read past end of serialization data buffer"; pads 1 and 5 (no padding) load with elems 3. Read by `kbe-zz`, every file loads. Written by `kbn-zz`, both readers load every pad (`kbn-zz` gives elems 3). [ran] `ob151.sh`, `ob151-raku.sh`: the last row is Uninstantiable for an nqp unit and for a Raku module, and all pads load | Count a dimension only when its encoded integer ends at or before `stables_row_end`. A first byte of 0x00 starts the 9-byte form, which no sound dimension uses (that form holds values above 2^59), so such a byte, or too few bytes, means no tail. Add the `sc-tail.nqp` pair as a test. Correct OB151's register text to "a load failure, not dimensions 0" |
+| m1 | nativecall.c 659-765 (first pass) | The first pass allocates `row_has_stable` and `row_offsets` at attribute 0 (and `row_array_elem_sizes`), and frees them only before its own throws. A throwing read after that leaks them: a reference read, a forced STable or a read past the end. This misses P4's testable ("leave nothing under LeakSanitizer"). The nqp `rows` case `member-ref-throw` damages attribute 0, which is read before the arrays exist, so it does not show this | [ran] `review-fix/damage-second-ref.py` (the second attribute's member reference made kind 127), `use-struct.nqp` on `kbn-a4` with `detect_leaks=1`: "Serialization Error: Unimplemented case of read_ref", then 48 bytes in 2 allocations at nativecall.c 760 and 761 (`second-ref-kbn-a4.txt`) | Allocate the three arrays before the first read (their counts are bounded first), and free them in one place. Or keep them in the reader so that its cleanup frees them. Add this damage to the `rows` cases |
+| m2 | nativecall.c 1037-1078, 1098-1144 (`nativecall_cast`) | P3 said that in both options "the `default` arm stops being anything else is 8 bytes: 64 is a case and the default is the existing Internal error". The commit adds cases 1, 2 and 4, but keeps `case 64: default:`, so any other width still reads 8 bytes | [read] | Split `default` off with the existing "Internal error: unhandled target type", as P3 says. No width other than these reaches it today |
+| m3 | nativecall.c 714-722, 822-846, 889-895 | An inlined array whose CArray type has no REPR data when the row is read gets no element size. If another inlined array of the row has one, the tail is still read, one integer per sized array. A sound writer writes one integer per inlined array, so the integers are assigned to the wrong arrays. The record (section 6) says "no tail is read for that row", which the code does not do. Each value is still bounded by the room of the array it lands on, so this is a wrong length, not an overflow, and only for a row a sound compose cannot produce | [read] | Make the record true: if any inlined array of the row lacks an element size, read no tail. Or refuse such a row |
+| m4 | CUnion.c 563-576, 692; nativecall.c 1428-1475 | Q7f's drop runs only in CUnion's `bind_attribute`. Two kinds of write change the union's bytes and leave the other members' cached children: a write through a cached view of an inlined struct member (`$u.inner.x = ...`), and rule 7's take-over inside a union. Those children still own what they wrap, so this is stale and not unsafe, and the next refresh corrects pointer members | [read] | Register it beside OB106 as a known gap. A fix needs a view to know its outer, which rule 8 excludes |
+| m5 | nativecall.c 592-603, 925-1010 (P6) | `free_unbuilt_body` frees a read body's names and arrays. A thread in `MVM_nativecall_restore_library` → `MVM_nativecall_setup` on the same unbuilt body (nativecall.c 1796) would read them freed. Before the fix it leaked them instead. Rakudo is safe: `!setup` builds under `$setup-lock` before any call. Only nqp-level code that builds and calls without a lock can reach it. Built bodies are never rebuilt, so JIT-baked entries and concurrent calls of a built site are safe | [read] | A note in the register; no change for Task 4 |
+| m6 | `fix/q1g/q1g.sh` | It runs Rakudo with `-I$rakudo_dir/lib`, so NativeCall is precompiled into the Rakudo checkout's `lib/.precomp` (present, dated today), and the writer and reader share that precompiled NativeCall. `run-raku.sh` copies NativeCall for this reason | [ran] `ls rakudo/lib/.precomp` | Copy NativeCall into the work directory as `run-raku.sh` does |
+
+Also agreed with the record, not counted as findings: a throw from `MVM_repr_elems` (the `opaque` dimensions
+object) leaves `MVM_gc_allocate_gen2_default` set and the REPR data allocated, like the older throws in
+`compute_allocation_strategy`. An inlined struct member whose type is no struct REPR is refused with the
+"not composed" text.
+
+### Per point of the brief
+
+- **5.1 rulings, texts.** Each ruling is implemented as ruled. Q1a copy; Q1b by STable; Q1c; Q1d (ii) plus the
+  refusal of a longer value with the approved text; Q1e; Q1f (ii) (get refused, an empty bind accepted, nothing
+  stored); Q1g (i-b); Q1h (i); Q1i (i); Q2 (a); Q3a; Q3b (i); Q4 (a); Q5 (a); Q7a, c, e, f, h. Every text
+  checked against section 4 is word for word: P2's four, P4's struct, CArray, MultiDimArray, NativeRef and
+  NativeCall texts, P6's two, P7's eight, P8's two, P9's three, Q7a and Q7h. Gaps from P3 (m2) and m3.
+- **The refresh.** It is a loop over a malloc'd work list, with an `MVMPtrHashTable` of entered objects. The
+  root is entered when the table is built, so a ring stops. Nothing is allocated from the GC heap, so no
+  object moves while the raw pointers are held. Both throws free the work first. The arms are as in the
+  rule 5 table: a pointer member compares `*(void **)slot_address`; a view compares the room's address; a
+  concrete string is always dropped; a type object is kept while the slot is NULL. CUnion uses the shared
+  arm through `native_struct_parts`. The kind constants 0, 2, 3 and 4, the inlined bit and the shift are equal
+  in the three headers (checked). When C changed a pointer, only that member's child is dropped, and nothing is
+  freed; a managed child is freed later by the collector, once the struct no longer points at it. A value bound
+  at a pointer member is owned by `child_objs`, stored after the checks (OB93). [ran] `fix-refresh`,
+  `rr-refresh-pointer-member`, `rr-view-refresh-owner`, `second-refresh-cycle`, `second-refresh-union`,
+  `second-member-after-refresh` and `second-refresh-jit-carray`, on `kbn-a4`: exit 0, no report.
+- **Inlined members.** The copy is bounded: an array copies `elems * elem_size`, capped at the room, after
+  refusing a value with more elements than the dimension; a struct copies the member type's `struct_size`,
+  which is the room, since the STable is the member's. The copies use `memmove`, so overlap is safe. The rest
+  of the room is zeroed (Q1d (ii)). Every refusal comes before any store (OB93). The REPR check, then
+  type object, then STable, then the array rules, all before any copy. A view owns no memory: it is
+  unmanaged, `gc_free` does not free the room, and its `child_objs` is marked. A view keeps no reference to
+  its outer (rule 8); it cannot dangle for a struct made by Raku, because that struct's block is never freed
+  (OB99). Q1i's take-over copies pointer children, clears the ones the value lacks, and rebuilds inlined
+  views over the new room, recursively; GC rooting checked (`MVMROOT3` around the allocation, the arrays are
+  malloc'd). CPPStruct's get goes through the shared code. A view of a pointer array allocates its child table
+  eagerly: up to about 2 GiB for the largest legal dimension (a note).
+- **P8 and 64 bits.** `[536870912]` of int8 accepted with size 536870920 is consistent with Q3b (i). That
+  struct is under 2147483647; P8's testable "dies at compose" predates the bound. Nothing narrows it below 32
+  bits: offsets and `struct_size` are `MVMint32` (bounded at 2^31-1 before the cast); `MVM_nativecall_sizeof`
+  answers `MVMint64` from that; the spesh hook leaves alone any offset above 32767; `inlined_array_bits`
+  checks `dimension * bytes` against the room left in 64 bits; the view's `elems` (`MVMint32`) and
+  `at_pos` (`index * elem_size` in 64 bits) hold it; copies are `MVMint64`/`size_t`. One edge: an element of
+  0 bytes (an empty struct) skips the bound, and its dimension is narrowed by `(MVMint32)dim_one`. Only Q1f's
+  refused access reaches such an array, and its file row would then be refused at load. Too small to list.
+- **P4 readers.** Both passes are as ruled. Every number is checked as the 64-bit value before narrowing.
+  Nothing is installed before the last check, but the temporary arrays leak on a throwing read (m1). The tail
+  is bounded by the room computed from the row's own offsets. OB151: I1. The CArray, MultiDimArray and
+  NativeRef readers read into locals and check before allocating; NativeRef's three zeros install nothing.
+  NativeCall's reader runs two passes, with the bounds of 2.15. No twins of the damaged rows for those four
+  exist (the implementer's gap; not written here either).
+- **P6.** A built body is refused before anything else. A read body is freed with its count zeroed first,
+  then built. Everything that can throw runs before the first allocation, `ffi_arg_types` included; libffi was
+  not compiled here. A concurrent call or a JIT-baked entry cannot see a rebuilt body, since none is rebuilt.
+  m5 for the read-body case.
+- **OB150.** Cause not found. Narrowed [ran]: the three blocks come from an ordinary demand of the object
+  (`MVM_sc_get_sc_object` from `interp.c` → `MVM_serialization_demand_object` → P6opaque `deserialize` →
+  NativeCall `deserialize`, NativeCall.c 163/167/168), not from repossession. The run had no
+  `--full-cleanup`, so LeakSanitizer's "direct leak" means that no live memory still pointed at the blocks at
+  exit. Something overwrote or dropped the body while the process ran; they were not simply left unfreed at
+  exit. The sub concerned is `kb4-abs`, called at `BEGIN`; it is the one row with names and an argument.
+  Candidates I could not confirm: a `copy_to` or a build that writes a body already holding read data.
+- **P2, P1, P3, P5, P9.**
+  - P2: the three struct composes refuse a second compose before allocating. CArray, MultiDimArray and
+    NativeRef build on the stack, compare with `MVM_serialization_layout_differs`, and install only after
+    the last check.
+  - P1: the marks come after the last check, in the composes and in the readers.
+  - P3: m2.
+  - P5: the getter follows the box's spec.
+  - P9: the guards are in sizeof, the three `make_*`, `make_carray` and the three `initialize`.
+  [ran] in the record's rows; not rerun here.
+- **OB103.** The bound is on the 64-bit value, at the six sites and in the hint. The spesh hook uses the
+  variant that does not throw. Text checked. No program exercises it: a name map cannot be reached from Raku
+  or nqp without a damaged file, and I wrote none.
+- **OB107/OB108.** CUnion's compose and CStruct's flattened STable store with `MVM_ASSIGN_REF`. OB108 throws
+  with the approved words. Like any throw in the middle of `MVM_nativecall_dispatch`, it leaks the call VM
+  (OB90, out of scope).
+- **nqp `aedc16465`.** It changes the build, the msvcrt fallback and the call to `$ptrprint`, as ruled.
+- **Tests that fail without the fix.** The record's before and after tables cover each item. I reran the
+  after side only: `fix/*` on `kbn-c4` with spesh, every case exit 0 and no "not ok"; on `kbn-a4`, the `fix`,
+  `rr` and refresh rows, no AddressSanitizer report.
+
+### Not checked by the reviewer
+
+- No libffi build.
+- No unit test or damaged-row twin for CArray, MultiDimArray, NativeRef or NativeCall rows.
+- No run of P4's other refusal texts, or of OB103.
+- The suites, the spectest and the leaks rows were not rerun.
+- No valgrind.
+- `nospesh` was not run.
+- The JIT paths of `sp_get_*` were not reread, beyond the operand bound.
+- OB150's cause.
+- Whether `MVM_string_utf8_c8_encode_C_string` can trigger a collection between `get_nc_body` and the build's
+  stores. That would be a pre-existing stale-pointer pattern, not this task's.
+- The CPPStruct and CUnion composes were read by diff against CStruct's, not line by line.
