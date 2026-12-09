@@ -282,6 +282,10 @@ Not run: Rakudo's suites, nqp's on the other builds (the evidence job's).
   refusal in the exchange is the other fix the row names.
 - **`kb-repossession-part2.md` N9** (a half-read index off the work list, never read again): moot, as
   its row says; the reader that could read on no longer exists after a throw.
+  *Corrected after the review (2026-12-09, `kb-reviews.md` "The E wave", I1): not moot. `stub_object` puts
+  the stub in the slot before the body is read; when the REPR's `deserialize` throws, the half-read object
+  stays in the slot and, with no reader left, `MVM_sc_get_object` hands it back without an exception. E2
+  removes only the "reads on later" part. Register OB78 says so.*
 - **OB140 (candidate)**: `MVM_sc_get_object`, `_get_stable`, `_get_code` (`src/6model/sc.c` 224, 295,
   360): the version-skew texts encode the context's description, which is null for a context made by
   `nqp::createsc`; the encode throws "chars requires a concrete string, but got null" in their place.
@@ -351,3 +355,12 @@ traces pointer; the code is the same): `kbe-c4`, `kbe-zz`, `kbe-a4` exist; the e
   `p6opaque_test.zig`, `src/zig/6model/repr_test.zig`
 - traces: `kb-ewave.md` (this), `kb-ewave-raw/` (`rows.sh`, `rows/`, `unit/`, `unit-dev/`, `suites/`),
   `ob-repro/KB2-repossession/run-part2.sh` (notes only)
+
+
+## 12. After the review (2026-12-09)
+
+Accepted (`kb-reviews.md`, "The E wave, reviewed 2026-12-09"; traces `05c016f`). Follow-ups, not blocking:
+m1 (another thread's `sc_working` can read a freed reader, now after any throw: free the reader with
+`MVM_free_at_safepoint`, which also closes m2), m3 (a failure in one context inside a demand of another
+removes the other's reader too: a consequence of the ruling, noted here), m5 (naming a context without a
+description by its handle: put to the owner), m6 (OB142).

@@ -156,6 +156,8 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB122 | NFA.c and NativeCall.c store references read during deserialization without a write barrier | 6model/reprs/NFA.c:deserialize, NativeCall.c:deserialize | read | an old object pointing at a young one with no remembered-set entry, only with a young value (OB121's case) | as OB121 | shared C |
 | OB140 | `sc.c`'s version-skew texts encode a context's description, which is null for a context made by `nqp::createsc`: the throw becomes "chars requires a concrete string, but got null" | 6model/sc.c (the "Probable version skew" texts) | reproduced (E wave, `kb-ewave.md`) | a misleading message | nqp | shared C |
 | OB141 | a second `nqp::scdisclaim` of the same context segfaults in `MVM_repr_elems` from `MVM_sc_disclaim` | 6model/sc.c:MVM_sc_disclaim | reproduced on `kb5-c4`, `kbe-c4` and under AddressSanitizer | a crash | nqp | shared C |
+| OB142 | `MVM_sc_disclaim` writes through null for a hole among a context's object slots (every context whose load failed has such holes) | 6model/sc.c 397-409 | reproduced (`review-ewave/disclaim-object-hole.nqp`): exit 139 on `kb5-c4`, `kbe-c4`, `kbe-zz`; AddressSanitizer SEGV WRITE at `MVM_sc_disclaim` sc.c 409 | a crash | nqp | shared C |
+| OB143 | after E2 any throw in a lazy demand frees the reader, and `sc_working` (sc.c 199-202) loads `sr` and then `sr->working` without the lock from the fast paths of `MVM_sc_get_*` on any thread and from the specialiser thread: another thread can read the freed reader | 6model/sc.c 199-202; spesh/facts.c 124-132; spesh/inline.c 438 | read (a race, not reproduced) | a read of freed memory | threads using a context after a failed lazy demand | shared C; widened by E2 |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -317,6 +319,8 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB112 | open (candidate) | the same |
 | OB140 | open; not in a task | found by the E wave, 2026-12-09; `kb-ewave.md` |
 | OB141 | open; not in a task | the same |
+| OB142 | open; not in a task | found by the review of the E wave, 2026-12-09; `ob-repro/KB2-repossession/review-ewave/` |
+| OB143 | open; a follow-up of the E wave (free the reader with `MVM_free_at_safepoint`), after Task 4 | the same (m1, m2); read only |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
