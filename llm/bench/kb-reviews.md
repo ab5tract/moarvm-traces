@@ -1617,3 +1617,158 @@ pair (the record's `kbs-nm` is default REPRs). No 32-bit or pre-GCC-8 build for 
 (m1 is call-site counts on stripped libraries). No full nqp or Rakudo suite, no roast (in particular not
 roast's `augment` tests), no valgrind. m2 and m3 not reproduced. Rakudo's CompUnit code between loads
 (how much it allocates in the nursery) was not measured; the conclusion of point 8 does not depend on it.
+
+## Task 5, the fix, reviewed 2026-12-09
+
+Reviewer: Opus. Reviewed: MoarVM `01e2f2f7a..5faf1b3b6`, twelve commits (`8c0728fcd` OB111/OB113, `6a87528d8`
+OB33, `4132b9f5a` OB60, `7f7bbaea8` OB46, `3d3e24aaf` OB31, `17873bb99` OB32, `b65a073ba` OB23/OB117,
+`769c141bd` D9, `5ca80115c` OB29, `a4c6e3718` OB56, `d35bbc898` OB63, `5faf1b3b6` OB110), read with
+`git show` (sources at `5faf1b3b6`; the working tree's `src/` is another agent's), against
+`kb-spesh-proposal.md` (P1-P12 and "The owner's answers (2026-12-09)") and the record `kb-spesh.md`. No build,
+no edit under `src/`. Probes and outputs: `ob-repro/KB5-spesh/review-fix/`.
+
+**Verdict: accept with fixes.** Every commit does what its ruling says; the texts are the ruled ones; the
+rows give the interpreter's results on `kbj-c4`, `kbj-a4` and `kbj-d4`. One Important: OB56's fix still lets
+one thread walk another thread's chain when two threads throw the same exception object for the first
+time at once, and that is the cause of OB181 (found, below). Five Minor, record only.
+
+### Findings
+
+**Critical:** none.
+
+**Important**
+
+- **I1. OB56: `run_handler` walks `ex->body.origin`, not the frame its own throw set; OB181 is that race.**
+  `MVM_exception_throwobj` tests `!ex->body.origin` and sets it with no atomic (exceptions.c 816-819).
+  `run_handler` then reads `body.origin` again (406). Say two threads throw one exception object for the
+  first time at once. Both see NULL, both set the origin, both walk, and one of them walks the other
+  thread's chain. Two `MVM_frame_extra` calls on one frame both see NULL, both `calloc`, and one block is
+  lost. Rakudo does this: `Channel.fail` stores one exception, every `receive` rethrows it, and
+  `Exception.rethrow` makes `$!ex` lazily, with no lock. **[ran]** (`run-ob181.sh`, `run-ob181-parts.sh`,
+  `out-ob181*.txt`, on `kbj-a4` with the runner of `kba-zz`):
+  - no leak in any of these: one thread throwing 20,000 times; four `Thread.start` threads throwing;
+    four pool threads throwing; the channel test's `close`/`poll`, `close`/`receive` and `fail`/`poll`
+    parts; the `await` part;
+  - `fail`/`receive` with four threads: a leak 5 of 5 runs (17 to 37 blocks), always the stack of the
+    record (`MVM_frame_extra` <- `run_handler` 408 <- `MVM_exception_throwobj` 822);
+  - the same part with one thread: no leak, 3 of 3 runs;
+  - on `kbs-a4` (before the fix): `fail`/`receive` with four threads SEGVs 2 of 2 runs; with one thread it
+    is clean.
+
+  So OB181 is not caused by Task 5. It is what is left of OB56: before the fix every rethrow walked (crash,
+  2,326 blocks), and now only this race does. The comment "it runs on the thread that runs the whole
+  chain" is not true under the race. Writes into another thread's frames remain, at a lower rate. I saw
+  no fault (0 of 10 Debug, 0 of 10 + 5 AddressSanitizer). **Fix**, within Q1 (b): pass `run_handler` the
+  frame this throw set (`tc->cur_frame` at 817, the new exception's origin in
+  `MVM_exception_throw_adhoc_free_va`, NULL for `throwcat`/`throwpayload` and for a rethrow) instead of a
+  flag, and walk from that frame. Each thread then walks only its own chain. Optional: a CAS on `origin`,
+  so that only one throw counts as the first. A test: `ob181-parts.raku fail-receive` under
+  LeakSanitizer, 0 blocks in 5 of 5 runs.
+
+**Minor**
+
+- **m1. `MVM_coerce_u_s` writes its value as signed** (the implementer's question 5: yes, a bug). coerce.c 199
+  calls `i64toa_jeaiii` where it should call `u64toa_jeaiii`, so 2^64-1 gives "-1" and 2^63 gives
+  "-9223372036854775808". The buffer is sized for the unsigned form and the sign fits, so nothing
+  overflows. The refusal text also uses `PRId64`. **[ran]** `coerce-us.nqp` (`out-coerce-us.txt`): the same
+  on `kbj-c4` and `kbj-zz`, with and without the specialiser. Upstream `origin/main` has the same line.
+  This is a C bug from before Task 5, in no Zig twin. It is reached by `nqp::coerce_us`, by the JIT's
+  `coerce_us`, by OB32's `dispatch_s` translation, and by Rakudo's `uintarray.unique`/`.repeated`. Those
+  two use the text only as a hash key, which stays one-to-one, so their results do not change. New
+  candidate for the register. The fix is one word.
+- **m2. `elems` of a type object whose type the specialiser knows gives 0, not the interpreter's
+  refusal.** The VMArray REPR's spesh hook rewrites `elems` into `sp_get_i64` at the body's offset when the
+  type is known, without asking for concreteness: VMArray.c, and its Zig twin `vmarray/spesh.zig` 52-63,
+  called from `optimize_repr_op` (optimize.c 960-970). A hot routine always given the same VMArray type
+  object is guarded as a type object, and its `elems` reads past the object. **[ran]**
+  `elems-typeobj-hot.nqp` (`out-elems-typeobj-hot.txt`): the interpreter refuses 200,000 of 200,000;
+  blocking, nojit and expr refuse 949 and then return 0 199,051 times. The same on `kbj-c4`, `kbj-zz`,
+  `kbj-a4` (no sanitizer report) and on `kbs-c4`/`kbs-zz` before. The spesh log shows
+  `sp_get_i64 ... litui16(24) # specialized from elems on VMArray`. This is outside OB23's ruling, which
+  covers the JIT's calls. It was there before Task 5. Now that it is found, the owner's rule applies to the
+  Zig twin too: fix it in the C and in the Zig alike, or record it. New candidate; nqp only by reading.
+- **m3. A dispatch result into a str register: the interpreter refuses, specialised code converts**
+  (question 3, read). `MVM_args_set_dispatch_result_uint` has no `MVM_RETURN_STR` arm and throws OB118's
+  "from int NYI". The new translation (spesh/disp.c) emits `coerce_us`, which also has m1's sign. The int
+  arm has the same split from before (`coerce_is` against the same refusal); the uint arm copies it. Above
+  2^63, the obj (`autobox_uint`), num (`(MVMnum64)` of the unsigned value, `coerce_un`), int and uint
+  (`set`, the same bits) paths agree with the interpreter. **[ran]** `ob32-contexts.nqp`
+  (`out-ob32-contexts.txt`): from nqp every context goes through the object path (`nqp::dispatch` is
+  compiled as `dispatch_o`) and gives -1, the bits of a signed `BOOTInt`. The interpreter, blocking and
+  nojit agree, on `kbj-c4` and `kbj-zz`. A Raku probe was not completed. Record only.
+- **m4. The record's OB181 paragraphs** (`kb-spesh.md` 4, 6.2, 6.4) say "cause not looked into". I1 gives
+  the cause. Replace them with it when I1 is fixed.
+- **m5. `tools/update_ops.raku` rewrites the untracked `tools/lib/MAST/Ops.rakumod`.** It is untracked
+  and not committed, as ruled; the implementer restored it. A later run of the tool will rewrite it again.
+  Fact only.
+
+### The implementer's questions
+
+1. **`elems`/`existskey` templates calling `MVM_repr_elems`/`MVM_repr_exists_key`: equivalent, acceptable.**
+   The call does what the guarded template would do: the same check and the same REPR call. **[ran]** gdb
+   disassembly on `kbj-c4`: each function is `testb $1,0xc(%rsi); jne` and then a tail `jmp *%rax` to the
+   REPR. The extra cost is one direct call, with no extra frame. The lego JIT already compiles these ops so,
+   and the `existspos` template does the same. Q5 (ii) asked for the refusal in the expression JIT, and
+   it is there.
+2. **OB29's extra condition (P6int/P6num width final): sound, and it costs nothing seen.** It only keeps
+   pairs. Deserialized P6int/P6num types count as composed (P6int.c and P6num.c `deserialize_repr_data`,
+   and the Zig twins, `p6/int.zig` 470), so every type from the settings keeps its elimination. A box type
+   not yet composed can still be composed narrower (the same reason as OB46), so the condition is right.
+   The P6opaque path needs no such test: P6opaque's compose marks its flattened attribute types used
+   (P6opaque.c 1052, 1386). P6opaque's `set_uint`/`get_uint` fall back to the int slot with the slot's
+   `set_uint`/`get_uint`, so the uint rule is right for Rakudo's `Int` (P6bigint).
+3. See m3.
+4. See I1: the comment is wrong under the race; OB181 is found, and it was there before Task 5.
+5. See m1: a bug, in `MVM_coerce_u_s`.
+6. **No detected bug reproduced on purpose in Zig.** No Zig twin is edited, and none needed to be.
+   - `p6/int.zig` emits `sp_fastbox_u_ic` as P6int.c does, and its offset/size writes are `@bitCast`
+     into the union, so they are correct under `uint16`.
+   - The int cache (`intcache.zig`) is called with values 0 to 14, in range.
+   - Zig P6int/P6num `composed` is asserted at the C layout's offsets (`p6/int.zig` 83-87, `p6/num.zig`
+     82-85).
+   - The Zig VMArray's REPR functions are behind the new C checks. Its JIT fast paths are taken only for a
+     concrete object (graph.c 760, 2406, 2465).
+   - Nothing in `src/zig` reads one of the changed operands.
+
+   The one twin that carries a bug is m2's `elems` rewrite. It copies the C and was not known before this
+   review.
+7. **The regenerated and generated files are consistent.**
+   - `ops.c` differs from its parent in exactly the 57 operand-flag lines of the 57 `oplist` lines.
+   - A script compared every op's `int16`/`uint16` counts between `oplist` and `ops.c`: no mismatch for
+     any `sp_` op. The only differences were my parser's, on register kinds.
+   - `ops.h` and `oplabels.h` are unchanged. The new `MVMDispOpcodeResultValueUint` is in the same place
+     in the enum (program.h) and in the label table (labels.h); a diff of the two orders is empty.
+   - Every consumer of operands handles `MVM_operand_uint16`: codegen.c, graph.c, dump.c, expr.c,
+     bytecodedump.c.
+   - No `int16` offset read is left in emit.dasc. The remaining `lit_i16` reads are spesh slots and the
+     cache index.
+   - `tools/lib/MAST/Ops.rakumod` is not committed (still `??`).
+8. **The intermediate commits, by reading: each one builds alone.**
+   - `autobox_uint` is defined before `8c0728fcd` uses it.
+   - The P6int/P6num REPR data headers come through `moar.h`.
+   - `p6opaque_test.zig` at `3d3e24aaf` does not name `MVM_p6opaque_box_keeps_value`; its test comes with
+     the function in `5ca80115c`.
+   - `reprconv_test.zig` at `b65a073ba` has no D9 test yet; `769c141bd` adds it.
+   - No commit after `b65a073ba` changes `core_templates.expr`.
+
+   Not built.
+
+### Rows **[ran]**
+
+`ob-repro/KB5-spesh/run.sh` (all KB5 nqp cases, every setting):
+- `kbj-c4` and `kbj-d4` (`review-fix/rows/`): 100 rows each. `kbj-c4` matches the record's after-run
+  (`kb-spesh-raw/fix/after/kb5`) row for row. `kbj-d4` (Debug, no row run in the record) matches `kbj-c4`
+  row for row. No assertion, no oops. The only non-zero exits are `ob31`'s ruled refusal.
+- `kbj-a4` with `kba-zz`'s nqp (`review-fix/rows-asan/`): 100 rows, the same as the record's, and no
+  sanitizer report.
+
+### Not checked by the reviewer
+
+- No build: no unit tests, no safe build. I1's fix is proposed, not tried.
+- No suites, no roast, no valgrind (OB60), no instruction counts (E3).
+- The Raku rows and KB3's rows were not rerun; the record's outputs were read.
+- `kbj-zz` rows were not rerun beyond the probes above.
+- OB56's instrumented counters (E2) were not run.
+- m2 was not tried from Raku. m3's num and str translations were read, not run.
+- I1's mechanism rests on the one-thread/four-thread split and on reading (`calloc` race in
+  `MVM_frame_extra`). It was not traced with an instrumented build.

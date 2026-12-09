@@ -1,0 +1,21 @@
+# nqp-m of /tmp/claude-1000/tune-zig-prefix with LD_LIBRARY_PATH=<MoarVM>/.superpowers/pb/<prefix>/lib, from /tmp
+== kbj-c4 MVM_SPESH_DISABLE=1
+literal -1:            -1
+int variable -1:       -1
+uint variable 2**64-1: -1
+uint 2**63:            -9223372036854775808
+== kbj-c4 MVM_SPESH_BLOCKING=1
+literal -1:            -1
+int variable -1:       -1
+uint variable 2**64-1: -1
+uint 2**63:            -9223372036854775808
+== kbj-zz MVM_SPESH_DISABLE=1
+literal -1:            -1
+int variable -1:       -1
+uint variable 2**64-1: -1
+uint 2**63:            -9223372036854775808
+== kbj-zz MVM_SPESH_BLOCKING=1
+literal -1:            -1
+int variable -1:       -1
+uint variable 2**64-1: -1
+uint 2**63:            -9223372036854775808

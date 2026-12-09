@@ -1,0 +1,37 @@
+# nqp-m of /tmp/claude-1000/tune-zig-prefix with LD_LIBRARY_PATH=<MoarVM>/.superpowers/pb/<prefix>/lib, from /tmp
+== kbj-c4 MVM_SPESH_DISABLE=1
+obj: first -1; after 20000 calls -1
+int: first -1; after 20000 calls -1
+uint: first -1; after 20000 calls -1
+num: first -1; after 20000 calls -1
+str: first -1; after 20000 calls -1
+== kbj-c4 MVM_SPESH_BLOCKING=1
+obj: first -1; after 20000 calls -1
+int: first -1; after 20000 calls -1
+uint: first -1; after 20000 calls -1
+num: first -1; after 20000 calls -1
+str: first -1; after 20000 calls -1
+== kbj-c4 MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1
+obj: first -1; after 20000 calls -1
+int: first -1; after 20000 calls -1
+uint: first -1; after 20000 calls -1
+num: first -1; after 20000 calls -1
+str: first -1; after 20000 calls -1
+== kbj-zz MVM_SPESH_DISABLE=1
+obj: first -1; after 20000 calls -1
+int: first -1; after 20000 calls -1
+uint: first -1; after 20000 calls -1
+num: first -1; after 20000 calls -1
+str: first -1; after 20000 calls -1
+== kbj-zz MVM_SPESH_BLOCKING=1
+obj: first -1; after 20000 calls -1
+int: first -1; after 20000 calls -1
+uint: first -1; after 20000 calls -1
+num: first -1; after 20000 calls -1
+str: first -1; after 20000 calls -1
+== kbj-zz MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1
+obj: first -1; after 20000 calls -1
+int: first -1; after 20000 calls -1
+uint: first -1; after 20000 calls -1
+num: first -1; after 20000 calls -1
+str: first -1; after 20000 calls -1

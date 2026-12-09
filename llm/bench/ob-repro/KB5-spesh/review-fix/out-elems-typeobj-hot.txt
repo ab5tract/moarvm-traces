@@ -1,0 +1,49 @@
+# nqp-m of /tmp/claude-1000/tune-zig-prefix (ASan prefixes: kba-zz's nqp-m) with LD_LIBRARY_PATH=<MoarVM>/.superpowers/pb/<prefix>/lib, from /tmp
+== kbj-c4 MVM_SPESH_DISABLE=1
+elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-c4 MVM_SPESH_BLOCKING=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-c4 MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-c4 MVM_SPESH_BLOCKING=1 MVM_JIT_EXPR_ENABLE=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-zz MVM_SPESH_DISABLE=1
+elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-zz MVM_SPESH_BLOCKING=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-zz MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-zz MVM_SPESH_BLOCKING=1 MVM_JIT_EXPR_ENABLE=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-a4 MVM_SPESH_DISABLE=1
+elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-a4 MVM_SPESH_BLOCKING=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-a4 MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbj-a4 MVM_SPESH_BLOCKING=1 MVM_JIT_EXPR_ENABLE=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbs-c4 MVM_SPESH_DISABLE=1
+elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbs-c4 MVM_SPESH_BLOCKING=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbs-zz MVM_SPESH_DISABLE=1
+elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+exit 0
+== kbs-zz MVM_SPESH_BLOCKING=1
+elems of a type object: died 949, returned 199051, last result 0, last message [elems requires a concrete object (got a  type object instead)]
+exit 0

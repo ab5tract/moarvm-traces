@@ -1,0 +1,16 @@
+== kbs-a4 fail-receive-1 exit=0
+done fail-receive-1
+direct leak records: 0
+== kbs-a4 fail-receive exit=1
+AddressSanitizer:DEADLYSIGNAL
+==3495009==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f489b675c9e bp 0x7b488a7af3b0 sp 0x7b488a7af300 T5)
+==3495009==The signal is caused by a WRITE memory access.
+direct leak records: 0
+== kbs-a4 fail-receive exit=1
+AddressSanitizer:DEADLYSIGNAL
+==3495044==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000012 (pc 0x7f2302a75c9e bp 0x7b22f1c2f3b0 sp 0x7b22f1c2f300 T5)
+==3495044==The signal is caused by a WRITE memory access.
+direct leak records: 0
+== kbs-a4 close-receive exit=0
+done close-receive
+direct leak records: 0
