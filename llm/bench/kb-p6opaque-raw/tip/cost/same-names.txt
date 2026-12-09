@@ -1,0 +1,15 @@
+rebless-loop-same-names.nqp (rebless-loop.nqp with one list of attribute hashes used for both types, so
+the two name maps hold the same string objects, as the name maps of a type and its mixin type do when
+nqp's or Rakudo's meta-objects compose them from one set of Attribute objects).
+perf stat -x, -e instructions:u -r 3, 500,000 reblesses, 2026-12-09, beside the evidence job (rows stage):
+
+prefix  attributes  instructions:u
+kb4-c4   1          1200994218
+kb4-c4   8          1237891184
+kb4-c4  64          1359482997
+kb5-c4   1          1223785362     +46 a rebless
+kb5-c4   8          1369042318     +262 a rebless
+kb5-c4  64          2243288790     +1,768 a rebless, about 27 an attribute
+
+With rebless-loop.nqp itself (two lists, so equal names in different string objects and a string
+comparison for each attribute; cost.txt): +174, +1,077 and +8,625 a rebless, about 135 an attribute.
