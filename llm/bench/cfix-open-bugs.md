@@ -366,7 +366,7 @@ owner's order of work of 2026-12-06), unless the row says otherwise.
 | OB185 | open; not in a task | found by the review of the follow-up wave, 2026-12-09 |
 | OB186 | open; not in a task | found by OB13's diagnosis, 2026-12-09; read only |
 | OB187 | open; not in a task | the same |
-| OB188 | partly fixed (`619ec4a51`): the outer calls are unreachable and now `MVM_oops`; the value parts are reachable from a damaged row (an inlined member of kind CArray whose type is another REPR: SIGSEGV before), now refused with the get's text; the reader's refusal of such a row ruled in by the owner 2026-12-10 ("yes"), being implemented | found by Task 7 (OB15b), 2026-12-09 |
+| OB188 | fixed on `zig-known-bugs` (`619ec4a51` the calls; `a99a98ddc` the reader refuses an inlined member whose type is of another REPR or missing, owner's ruling 2026-12-10; `kb-last-wave.md`), evidence pending | found by Task 7 (OB15b), 2026-12-09 |
 | OB189 | fixed on `zig-known-bugs` (`1d24998c6`, C and Zig), review and evidence pending | found by the OB183 sibling check, 2026-12-09 |
 | OB190 | open; Rakudo's, not in a task | found by the review of the last wave, 2026-12-09 |
 
