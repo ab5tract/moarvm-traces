@@ -465,3 +465,22 @@ OB35), then the stacked series with their bases.
   are the tip's only OB13 figure.
 - **OB61** beyond the one AddressSanitizer suite run (it passed).
 - rr: not needed, not run.
+
+## 15. Corrections after the final review
+
+Added on 2026-12-10 for the final review's m8 (`kb-final-review.md`, read on the raw files). The sections
+above are not rewritten; these three sentences overclaim:
+
+- **Section 7**, "At these counts 0 against 0 is only consistent with the fix": wrong twice. The two stress
+  "controls" (`kbt-cs`, `kbt-gs`) are built at the tip and carry OB13's fix, so no run of this job is an
+  unfixed control. And at the unfixed rate (29 in 12,500, `kb-ob13.md`) 0 in 900 happens about one time in
+  eight. The support for OB13's fix is `kb-ob13.md` section 11's 0 in 10,000 at `b40c6b0e6`; the 900 runs
+  here only agree with it.
+- **Section 8**, "every other row ... within -0.04 to +0.13" and "`box_u` is the one row that moved": three
+  other rows moved in `comparison.tsv`: `spesh box_i` +1.055 instructions an iteration, the two sides'
+  ranges apart (in the table above, but not in the sentence); `nospesh attr_n32_read` -0.076; `startup`
+  +0.47% (spesh) and +0.61% (nospesh). `box_u` is the one row that moved by more than about one
+  instruction an iteration.
+- **Section 11**, OB42 and OB120, "every reference described": true of the verdict line, but `summary.tsv`
+  still counts 20 StaticFrameSpesh lists that refer by index. That is the argument guard's form, kept by
+  design under the owner's S3; the register's rows say so.
