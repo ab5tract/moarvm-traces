@@ -1,0 +1,14 @@
+--- kbm2-c4 disclaim-object-hole.nqp: exit 0
+end
+--- kbm2-c4 disclaim-hole.nqp: exit 139
+disclaim: done
+timeout: the monitored command dumped core
+--- kbm2-zz disclaim-object-hole.nqp: exit 0
+end
+--- kbm2-zz disclaim-hole.nqp: exit 139
+disclaim: done
+timeout: the monitored command dumped core
+--- kbn2-c4 (before, 1db91c0b0) disclaim-hole.nqp: exit 0 (run by hand, same command)
+disclaim: caught: No code object at index 0 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+thread: caught: No code object at index 0 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+end

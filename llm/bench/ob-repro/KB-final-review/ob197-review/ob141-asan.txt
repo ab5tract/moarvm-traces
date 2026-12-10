@@ -1,0 +1,13 @@
+disclaim: done
+==670295==ERROR: AddressSanitizer: SEGV on unknown address 0x00000000000c (pc 0x7fbf24586230 bp 0x7bbf1d4c0560 sp 0x7bbf1d4c0550 T2)
+    #0 0x7fbf24586230 in MVM_repr_elems <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:715:5
+    #1 0x7fbf246397b5 in MVM_sc_disclaim <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:432:18
+    #2 0x7fbf244a7979 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4489:17
+    #3 0x7fbf244ffdec in start_thread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:102:5
+    #4 0x7fbf2511a6a6 in asan_thread_start /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:306:28
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:715:5 in MVM_repr_elems
+    #0 0x7fbf250ff838 in pthread_create /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:317:3
+    #1 0x7fbf243951dd in uv_thread_create_ex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libuv/src/unix/thread.c:181:9
+    #2 0x7fbf24394fa5 in uv_thread_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libuv/src/unix/thread.c:129:10
+    #3 0x7fbf244ff987 in MVM_thread_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:186:18
+    #4 0x7fbf24490657 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3877:17

@@ -2359,3 +2359,76 @@ not reached by unit loads.
   control.
 - M2 and M3 were read, not run. MultiDimArray, NativeCall and NativeRef stubs were not probed: OB193's fixes
   for the native-call REPRs rest on the unit test.
+
+## OB197 and OB198, reviewed 2026-12-10
+
+Commits `e55f0b85f` (OB197) and `a8fae9b6d` (OB198) on `zig-known-bugs`, read with `git show`, sources at
+`a8fae9b6d`. Record `kb-final-fixes.md` section 8. Probes and outputs in
+`ob-repro/KB-final-review/ob197-review/` (`run.sh`, `report.txt`, `exits.txt`; `run-ob142.sh`, `ob142.txt`;
+`ob141-asan.txt`). Work directories under `/tmp/claude-1000/kb-ob197-review/`, not committed.
+
+**Verdict: accept.** Both fixes are right and as ruled. One finding for the owner (m1: the OB198 fix moves an
+existing probe from a caught throw onto OB141's crash), and register housekeeping (m2: OB142 is closed by OB198).
+
+### OB197 (READ, RUN)
+
+- **Key, not value, and the arguments.** `MVM_gc_write_barrier(tc, &(root->header), &(key->common.header))`
+  matches `MVMHash_bind_key` (MVMHash.c 121-124) and `copy_to` (45). The value already goes through
+  `MVM_ASSIGN_REF`. The barrier tests `root` gen2 and `key` young (wb.h 10), so it is a no-op for the
+  precompiled path (unit-heap strings, old).
+- **Placement.** The barrier names the hash object, not the entry, so where the hash engine keeps or moves the
+  entry does not matter. `MVM_str_hash_insert_nocheck` allocates from malloc/FSA, not the GC heap, so no
+  collection can run between the insert and the barrier, and `key` is the MVMROOTed (updated) pointer.
+- **Other readers, spot check of five** (the record's table claims none omits a barrier):
+  P6opaque `deserialize` (P6opaque.c 1639-1654: `set_obj_at_offset`, an `MVM_ASSIGN_REF`; flattened bodies get
+  `root` passed down), KnowHOWREPR (`MVM_ASSIGN_REF` for name, attributes, methods), Zig VMArray
+  `vmarray/serial.zig` `readArm` (`moar.assignRef` for reference kinds; `elem_type` and `WHAT` too),
+  NativeCall (`arg_info[i]`, `resolve_lib_name`, `resolve_lib_name_arg` by `MVM_ASSIGN_REF`), and
+  `read_hash_str_var` (serialization.c 1940-1965: `MVMHash_bind_key`, barriered). All confirm the claim.
+- **Runs** (`run.sh`): `ob197.nqp` with `full-gc.nqp` spliced in, `ROB_WHAT=demand`, `ROB_HOLD=str` and
+  `code`, 5 runs each on `kbm2-c4` and `kbm2-gs` (C collector, `-Dgc-debug=1`, 512 KiB nursery): 20/20 exit 0,
+  each "after: object 1 is VMHash", no panic.
+
+### OB198 (READ, RUN)
+
+- **Meaning for a context mid-load (OB199).** Before the fix, a disclaim with the reader live crashed on the
+  first unread object or STable slot, so it completed only when every object and STable had been read; it then
+  demanded the remaining closures, only to clear their tags. Now it completes for any lazy context and leaves
+  unread closures unread. The state after is OB199's, unchanged in kind: `num_objects`/`num_stables` 0 (a later
+  `MVM_sc_get_object` throws "no object at index", sc.c 216-229), `root_codes` NULL (`MVM_sc_get_code` would
+  crash in `MVM_repr_elems`, as for any disclaimed context before). With every object read, nothing can later
+  ask the reader for a skipped closure except through `MVM_sc_get_code`, which crashed on the NULL list
+  before the fix too. The SC's mark (SCRef.c 71-82) stops at the zeroed counts as before; the reader's mark
+  covers only its dependencies and contexts. So OB199 becomes reachable from more inputs (a partial load,
+  where there was a SEGV) but is not made worse: a clean throw or the same NULL code list. Not a blocker.
+- **Users of `scdisclaim`.** The op (interp.c 4488) and the nqp mappings (MoarVM `QASTOperationsMAST.nqp`
+  3378, JVM `Ops.java`); no nqp or Rakudo source calls it (grep of both checkouts), as the record says.
+- **Runs** (`run.sh`): `disclaim.nqp` `refused-sc`, `refused-code`, `lazy`, `never` on `kbm2-a4` with
+  `ASAN_OPTIONS=detect_leaks=1`: 4/4 exit 0, no AddressSanitizer or LeakSanitizer report, "disclaim: done"
+  and the tags cleared.
+
+### Findings
+
+- **m1 (minor; owner's call). OB198 moves the E-wave probe `disclaim-hole.nqp` onto OB141's crash.** The probe
+  (`KB2-repossession/review-ewave/`) disclaims a program-made context with an empty code slot, then disclaims it
+  again on a second thread. On `kbn2-c4` (before) both disclaims threw E1's refusal and the probe ended, exit 0.
+  On `kbm2-c4` and `kbm2-zz` (after) the first disclaim completes and sets `root_codes` to NULL, and the
+  second segfaults, exit 139 (`ob142.txt`); ASan on `kbm2-a4`: SEGV in `MVM_repr_elems` (reprconv.c 715) from
+  `MVM_sc_disclaim` sc.c 432 (`ob141-asan.txt`). That is OB141 (a second disclaim crashes, open), already
+  reachable for any context the first disclaim finished; OB198 only lets more contexts get there. The probe is
+  not in a KB row (the record's rows are unchanged). Fixing OB141 is one guard (`if (root_codes)` around the
+  code loop, or an early return when the context is already disclaimed); whether it joins this campaign is the
+  owner's ruling.
+- **m2 (register). OB142 is fixed by `a8fae9b6d`.** OB142 ("`MVM_sc_disclaim` writes through null for a hole
+  among a context's object slots", sc.c 409) is OB198's object half; its status row (cfix-open-bugs.md 371)
+  still says "open; not in a task". Its probe `disclaim-object-hole.nqp` exits 0 ("end") on `kbm2-c4` and
+  `kbm2-zz` (`ob142.txt`). The row should name OB198's commit.
+
+### Not checked by the reviewer
+
+- No unit test, suite, roast or KB row was rerun; the record's results were read only. No build.
+- Of the readers, only the five above were read; the rest of the record's table was not re-read.
+- OB197 was not rerun on `kbm2-zz`, `kbm2-cs`, `kbm2-a4` or `kbm2-d4`, nor without full collections.
+- OB199 was reasoned, not probed (no program demands an object or code of a context after disclaiming it
+  mid-load). A disclaim racing a demand on another thread (disclaim takes no SC mutex) was not looked at;
+  it is pre-existing. The STable loop's clearing only `sc_idx`, not `idx`, is pre-existing and was not judged.
