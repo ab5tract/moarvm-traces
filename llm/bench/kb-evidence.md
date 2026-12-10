@@ -14,7 +14,13 @@ exit of each stage in `master.log`), `job3.sh` (roast, spectest, then the later 
 
 Marks: **[ran]** a run of this job; **[read]** from reading code or records.
 
-SUMMARY-TO-FILL
+**Summary.** At the tip (`518e404b5` code): eleven builds exit 0; unit tests pass (361/373, 12 skipped; safe
+the same; `-Dmimalloc=false` 357/373); every reproduction row equal to its kept "after" output or explained
+(3.1); start to tip, 321 signal or timeout rows become 0; the differentials show only the campaign's fixes
+(D9, OB182, OB34, OB63's operand, OB44); nqp suites pass, Rakudo fails only OB15a (Debug passes); the
+AddressSanitizer suites have 0 reports, OB56 gone; spectest on roast `9d4a9873c` byte-identical verdicts
+start and tip (one Rakudo-vs-roast failure); full cleanup 1,020 of 1,020; instruction counts move only
+`box_u` (+20 a box, D9); cost rows as section 9; valgrind partial (section 10). **No new failure.**
 
 ## 1. The builds, and the exports [ran]
 
@@ -353,7 +359,22 @@ Wall and peak RSS of `rakudo-m -e ''` (60 rounds; one machine, no pinning, a rou
 The tip against Task 5's tip: the same within the spread. Against the start: +1.3% wall, +1.7% RSS median,
 both within the start's range.
 
-VALGRIND-TO-FILL
+## 10. Valgrind in the container [ran, partly]
+
+`kb-evidence-raw/valgrind.sh` (detached, PID 319330, from 13:28:54; `KBV_ROOT=<MoarVM>/.superpowers/kbt-valgrind`,
+image `localhost/kbv-ubuntu2404`, the recipe of `kb-valgrind.md`). Builds `kbt-vzz` and `kbt-vc4` at
+`518e404b5`, nqp for both and Rakudo for `kbt-vzz`: all exit 0 (13:28 to 13:38).
+
+| set | runs | valgrind errors | against the ordinary build's rows (`kbv-rows-compare.py --without-valgrind`, `kbt-zz`/`kbt-c4`) |
+|---|---:|---|---|
+| KB2 `run.sh`, 81 rows, both settings, both prefixes | 324 | 0 in 324 | same 81 of 81 in each of the four prefix-settings |
+| the same, specialiser on, `MVM_SPESH_BLOCKING=1` | 162 | 0 | not compared (no blocking reference row set) |
+
+**Not finished when this record was written** (the job was still running at the hand-back): part2 (the
+OB72 rows, which reported at `kb5` in `kb-p6opaque.md` 11.3), KB3 with a case limit of 1800 s (OB63's
+rows), OB60's spesh-only blocking run with the `merge_graph-realloc-of-zero-bytes` suppression removed,
+and the KB4 Raku programs. Their outputs will be under `$KBV_ROOT/work/` (`valgrind-steps.log`). OB60's
+register row stays "evidence pending" until that run is read.
 
 ## 11. The register: proposed state table [read, from the runs above]
 
