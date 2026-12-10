@@ -230,3 +230,236 @@ and a backtrace. They do not reach m1's case, a refused row whose flattened type
   directories were not looked at again.
 - **m5 hooks the instance's REPR table pointers** (`repr_vtables`) for the length of the read. The STables the
   reader made keep the copies, which are globals of the test and stay valid until the instance is destroyed.
+
+## 5. OB78 and OB92
+
+The owner's ruling of 2026-12-10: "yes on OB78; yes on OB92". Two C commits on `zig-known-bugs`, after `e54dca63a`.
+Outputs are in `kb-final-fixes-raw/ob78-ob92/` (the home directory is written `<home>`).
+
+| item | commit | test | fails before the fix | rows changed |
+|---|---|---|---|---|
+| OB78 | `34e89bd6e` A refused load empties the slots its unfinished run stubbed | unit tests "a refused demand leaves no stub in its slot (OB78)" (`serialization_demand_test.zig`) and "a removed reader empties the slots its run stubbed, and only those" (`serialization_unwind_test.zig`); the final review's probe, `row-start` | yes: the first test (`logs/ob78-unit-before.log`); both with the emptying taken out (`logs/ob78-unit-without-emptying.log`); the probe (5.1) | none |
+| OB92 | `f5c28466b` CStruct's spesh hook specialises member offsets up to 65,535 | `big-offset.raku` (KB4) with the specialiser's log (`ob92/`) | yes: no rewrite at 40008 and 65528 before (5.2) | none |
+
+### 5.1 OB78
+
+**Fix (READ, then RUN).** The reader records the slots that the current *run* of its work lists stubbed. A run
+starts when an entry raises the working count from 0. It ends when the work loop of that entry returns.
+
+- The record is two new work lists on the reader, `run_stubbed_objects` and `run_stubbed_stables`
+  (`serialization.h`).
+- `stub_object` and `stub_stable` add a slot to the record when they allocate the stub. They do not add it when the
+  slot already holds something (a repossession).
+- The demands (object, STable, code) and `MVM_serialization_deserialize` empty the record when their work loop
+  returns (`end_run`). At that point every slot of the run has been read.
+- `free_reader` sets the recorded slots back to NULL before it frees the reader (`empty_run_stubbed_slots`).
+  `fail_deserialize` and the unwinder both call `free_reader`, so a refusal of either kind empties them.
+
+A later lookup of such a slot finds an empty slot of a context that has no reader. It is refused with E1's text
+("No object at index 3 of serialization context 'FRLazyB.nqp': the slot is empty and the context has no reader
+...").
+
+**Which slots (decided by me).** All the slots that the failed run stubbed are emptied, not only the ones it had
+not finished reading:
+
+- A type object is "finished" by `deserialize_object` at once. Its STable may still be half read, as in this
+  probe. A rule of "unfinished only" would leave exactly OB78's stub behind.
+- An object that the run finished can point to one that it did not. The run's demand had not returned, so the
+  program was handed none of them.
+
+The slots of runs that returned earlier are kept. Each of those runs read every slot it stubbed.
+
+**Repossessed slots (decided by me): left as they are, not restored and not cleared.** A repossession fills the
+slot with the original object or STable of another context (`install_object_repos`, `repossess`). That object is
+in use elsewhere, and its owner is now the new context.
+
+- An object's body has already been freed and zeroed (`gc_free` plus `memset`) before the run reads it. Putting
+  the old slot state back would not bring the old body back.
+- Clearing the new context's slot would leave the object owned by a context that no longer lists it.
+- A repossessed STable is read aside (Task 2's design, OB54). After a throw it keeps what it held whole, so its slot
+  holds a whole STable.
+
+What a repossession leaves after a refused load stays registered (OB170). The code objects and contexts that a
+failed run read (`codes_list`, `contexts`) are not slots of `root_objects` or `root_stables`, and they are not
+touched.
+
+**The comment (READ).** The unwinder's comment (`serialization.c`, at `MVM_serialization_unwind_reader_entries`) no
+longer says "a load that throws is refused whole". It now says:
+- every exception that leaves the reader removes it;
+- the slots that the failed run stubbed are emptied with it;
+- what stays is a repossession's slot, the code objects and contexts the run read, and the objects and STables of
+  the runs that returned before it.
+
+**Zig twin (READ).** None. The reader, the demands, the unwinder and `sc.c` are C only. No Zig code stubs a slot or
+calls a demand (`grep -rn "root_objects\|root_stables\|demand_" src/zig`: tests only). The unit tests are in Zig.
+
+**Unit tests (RUN).**
+- "a refused demand leaves no stub in its slot (OB78)": a context from `MVM_sc_create`, with a reader the test
+  allocates. Each row has one table row of its kind:
+  - an object of `BOOTInt`'s STable whose body lies past the end of the objects data;
+  - a P6int STable whose REPR data lies past the end of the STables data.
+
+  Slot 0 is looked up (`MVM_sc_get_object` or `_get_stable`), and the demand stubs it. `fail_deserialize` refuses
+  it ("Read past end of serialization data buffer"). The test runs in a forked child, which reports the slots at its
+  exit.
+
+  Before the fix it printed "object slot 0: holds the stub" (`logs/ob78-unit-before.log`). After the fix both slots
+  are empty, and slot 1 (the program's) is kept. The child reports "locks held 1": with no handler, the exception
+  ends the child before the unwinder runs, and the unwinder is what releases the demand's mutex.
+- "a removed reader empties the slots its run stubbed, and only those": the unwinder with one entry. The record
+  holds objects 1 and 3, an index past the end (9), and STable 1. After the unwinder:
+  - objects 1 and 3 and STable 1 are NULL;
+  - object 0 and STable 0 (an earlier run) and object 2 (a repossession) are unchanged.
+
+  This test uses the new fields, so it cannot be built before the fix. With `empty_run_stubbed_slots` taken out of
+  `free_reader`, both tests fail (`logs/ob78-unit-without-emptying.log`: `repr-test` 185 pass, 2 fail).
+
+**The probe (RUN).** `ob78-probe.sh` runs the final review's `KB-final-review/run.sh` (not changed) in `row-start`
+mode, in both settings, in two forms:
+- `second`: `FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1`, the review's `out4` run;
+- `i1`: `FR_ROUNDS=400000`, the run of I1, with the backtrace.
+
+The plain prefixes run with the probe's nqp. The ASan prefix runs with `kba-zz`'s nqp and
+`detect_leaks=0:allocator_may_return_null=1:exitcode=66`. "Before" is `kbr-*`, built at `1392e2c11`, whose `src/`
+is that of `e54dca63a`. "After" is `kbq-*`.
+
+| run | before: `kbr-c4`, `kbr-zz`, `kbr-d4`, `kbr-a4` | after: `kbq-c4`, `kbq-zz`, `kbq-d4`, `kbq-a4` |
+|---|---|---|
+| `second`, spesh and nospesh | exit 0, 8 of 8, each "second box: 9" (the refused type is used) | exit 0, 8 of 8, each "second: caught: No object at index 3 of serialization context 'FRLazyB.nqp': the slot ..." |
+| `i1`, spesh | **exit 139** on c4, zz, d4; **exit 66** on a4 (ASan SEGV at `facts.c:96`, `decont_facts`) | exit 0 on all four, "backtrace frames: 10" |
+| `i1`, nospesh | exit 0 on all four, 10 frames | exit 0 on all four, 10 frames |
+
+The brief's "before: exit 139 spesh" holds for the `i1` form. In the `second` form, at this tip, the spesh setting
+exits 0 with "second box: 9", as the review's `out4` shows for `kbt-zz` and `kbt-c4`. The crash needs the specialiser
+to look at `box` after the refusal, which the 400,000 rounds of `i1` give it time for.
+
+**I1 in the spesh setting of `row-start`.** 1.1 could not show this before. It is now shown on all four builds:
+exit 0 and 10 backtrace frames after 400,000 rounds of allocation (`ob78-after/report-i1*.txt`).
+
+**Two more runs (RUN).**
+- `ob78-gc.sh` with `use-fr-gc.nqp`: the review's units, damaged as `row-start`. Two full collections
+  (`nqp::force_gc`) run after the caught failure and before the second use, so the stubs that were taken out of
+  their slots are collected first.
+  - Before (`kbr-zz`, `kbr-a4`): "second box: 9", 4 of 4.
+  - After (`kbq-c4`, `kbq-zz`, `kbq-d4`, `kbq-a4`): exit 0, 8 of 8, the second use refused with E1's text, no ASan
+    report (`ob78-gc-before.txt`, `ob78-gc-after.txt`).
+- The `repr-data` mode with `FR_SECOND=1 FR_ROUNDS=400000` on `kbq-zz` and `kbq-c4`: exit 0 in both settings, the
+  second use refused, 10 frames (`ob78-after/report-repr-data-second.txt`). This is the unwinder's path in a program:
+  P6int's own throw in `stub_stable`. There the object was never stubbed, but STable 3's stub slot is now emptied
+  too.
+
+### 5.2 OB92
+
+**Fix (READ).** In `CStruct.c`, `offset_fits_operand` now accepts offsets from 0 to 65,535 (it was 32,767). The
+offset is written with `lit_ui16`, and the comment says why: since OB63 all three readers of the operand read it
+unsigned. CPPStruct and CUnion have no spesh hook (`NULL, /* spesh */`, `CPPStruct.c` 982, `CUnion.c` 884). There
+is no Zig twin: CStruct is C only.
+
+**The readers of the operand (READ):**
+- The interpreter reads `GET_UI16` for every `sp_get_*` and `sp_bind_*` (`interp.c` 6069-6159).
+- The lego JIT (`emit.dasc`) reads `lit_ui16` into an `MVMuint16` for `sp_get_i64/u64/n/s/o`, `sp_get_i32/u32`
+  and `sp_bind_i64/u64/i32/u32/n/s/o`.
+- The expression JIT has no template for `sp_get_i*`, which are commented out in `core_templates.expr` 3061-3064.
+  Its `sp_bind_o` reads `$1` through the oplist's `uint16`, which zero-extends (OB63's change).
+- `sp_get_i16/i8` and `sp_bind_i16/i8` are not in the JIT's op list (`jit/graph.c`), so a frame with them is
+  interpreted.
+- `pea.c` reads `lit_ui16` for `sp_bind_i64`.
+
+**Test (RUN).** `ob92/ob92-run.sh` runs `KB4-nativecall/raku/big-offset.raku` (not changed). It runs at the pads of
+`ob92/cases.txt` with `MVM_SPESH_BLOCKING=1` and `MVM_SPESH_LOG`, and with and without `MVM_JIT_DISABLE=1` where a
+case names it. It counts the log's lines of `sp_get_i64` and `sp_bind_i64` at the far member's offset. Each program
+writes 300,000 values to the far member and checks them through the member and through the struct's own bytes.
+
+| pad (offset) | before: `kbr-zz`, `kbr-c4` | after: `kbq-zz`, `kbq-c4` |
+|---|---|---|
+| 30000 (30008) | 3 + 3 lines; 0 wrong | 3 + 3 lines; 0 wrong |
+| 40000 (40008), JIT and `MVM_JIT_DISABLE=1` | **0 lines** (not specialised); 0 wrong | **3 + 3 lines**; 0 wrong |
+| 65520 (65528), JIT and `MVM_JIT_DISABLE=1` | **0 lines**; 0 wrong | **3 + 3 lines**; 0 wrong |
+| 65528 (65536), JIT and `MVM_JIT_DISABLE=1` | 0 lines; 0 wrong | 0 lines (stays unspecialised); 0 wrong |
+| 70000 (70008) | 0 lines; 0 wrong | 0 lines; 0 wrong |
+
+Every case exits 0, and "first = 11" each time. No line in any log has a signed (`liti16`) operand for these ops.
+`ob92/jit-check.txt` (`kbq-zz`, pad 40000) shows that each of the six specialisations with the rewrite at 40008 was
+compiled by the JIT ("JIT was successful"): `read-far`, `write-far`, and the main line's four.
+
+### 5.3 Builds, units, rows, suites (RUN)
+
+**Builds.** All four are at `f5c28466b`, built with `PB_BUILD_MAX_LOAD=12 sh pb-base-raw/build.sh`
+(`ob78-ob92/logs/build.log`). Each exits 0, and the version of each is `2026.11-651-gf5c28466b`.
+
+| prefix | options |
+|---|---|
+| `kbq-c4` | `-Dzig-reprs=false` |
+| `kbq-zz` | (default) |
+| `kbq-a4` | `-Dzig-reprs=false -Dasan=true` |
+| `kbq-d4` | `-Doptimize=debug -Dzig-reprs=false` |
+
+**Units.** `kb-final-fixes-raw/unit.sh ob78-ob92/unit` ran the three selections. All exit 0 (`unit/unit.tsv`):
+
+| root | each of default, VMArray, false | at 1.x (`unit/`) |
+|---|---|---|
+| repr-test | 187 pass | 185 |
+| gc-test | 62 pass, 5 skip | the same |
+| shim-test | 13 pass | the same |
+| hash-str-test | 103 pass, 7 skip | the same |
+
+`repr-test` has the two new tests. The default selection's Build Summary is 365/377 here, against 480/494 in
+`unit/unit.tsv`. The difference is three runs without a root name (55, 55 and 9 tests), which ran there and were
+cached here. The four roots are as listed.
+
+**Rows.** `ob78-ob92/rows.sh` ran:
+- on `kbq-zz`: KB2 `run.sh` and `run-part2.sh`, KB3 `run.sh`, and KB4 `run.sh` (nqp) and `fix/run-fix.sh` (Raku);
+- on `kbq-a4`: the same under ASan, with `kba-zz`'s nqp and rakudo and the evidence's options
+  (`kb-evidence-raw/master.sh`).
+
+`ob78-ob92/compare.py` compares each output with the evidence's tip row (`kb-evidence-raw/rows/<dir>/kbt-*`). Where
+one exists, it also compares with the final fixes' row (`kb-final-fixes-raw/rows/<dir>/kbr-*`). Before comparing it
+normalises paths, prefix names, ASan PIDs and hexadecimal addresses (`rows/compare.txt`).
+
+- 30 of the 31 comparisons have 0 differing lines. That covers KB2, KB3 and KB4 nqp in both builds and settings,
+  and KB4 Raku on `kbq-zz`.
+- One differs: KB4 Raku under ASan, spesh, has 8 lines, all in `variadic-throw.raku` with `detect_leaks=1`
+  (OB90's leak, `nativecall_dyncall.c:912`). The tip row has a direct leak of 33,408 bytes in 4 objects and one of
+  8,352 bytes in 1 object. This run has a direct leak of 16,704 bytes in 2 objects and indirect leaks of 16,704
+  bytes in 2 objects and 8,352 bytes in 1 object. That is the same 41,760 bytes in 5 blocks, split differently
+  between direct and indirect. The earlier records have both splits (`kb-nativecall-raw/fix-wave/raku-asan`,
+  `fix/rows-after/raku-asan`: "Indirect leak of 8352"). It is not a change of this commit.
+
+No row changed, and none was meant to. The rows do not reach a failed demand that is followed by a second lookup of
+the same slot. The changes intended are the probe's rows in 5.1 and the OB92 rows in 5.2.
+
+**Suites.**
+- nqp, through `pb-maketest-driver.sh` on `kbq-zz`: PASS, Files=150, Tests=13746. The verdict list is
+  byte-identical to `suites/nqp-kbr-zz.list`.
+- Rakudo `make test` on `kbq-zz`: exit 2, Files=600, Tests=11182. The one notok is
+  `t/04-nativecall/02-simple-args.t`. The verdict list is byte-identical to `suites/rakudo-kbr-zz.list`.
+- Rakudo `t/04-nativecall` on `kbq-a4` (`kb-nativecall-raw/fix-wave/suite.sh`, `kba-zz`'s rakudo,
+  `detect_leaks=0`): Files=31, Tests=518, `02-simple-args.t` failing 17-18 as at the tip, no ASan report. With
+  timings and addresses taken out, it is the same as `kb-evidence-raw/rows/kb4-suites/suite-a4-noleak.txt`.
+
+All are in `ob78-ob92/suites/`.
+
+### 5.4 Prefixes and files left
+
+- Prefixes `kbq-c4`, `kbq-zz`, `kbq-a4` and `kbq-d4` are under `<MoarVM>/.superpowers/pb/`, at `f5c28466b`.
+- The work directory `.superpowers/pb/kbq-work/` holds the probes' and the rows' work directories and the
+  unshortened outputs. It is not committed. The spesh logs of OB92 (about 100 MB each) were deleted after they were
+  counted.
+
+### 5.5 What I am unsure about
+
+- **OB81.** In the `repr-data` mode the STable stub that `stub_stable` stored before P6int threw is now emptied with
+  the run. OB81's state (an STable stubbed with a size and no REPR data, left in its slot, later repossessed) is
+  therefore no longer left by a refused run, as I read it. I did not run OB81's own reproduction, and I do not
+  claim it is closed.
+- **Code objects and contexts.** A failed run in `MVM_serialization_demand_code` can leave a closure, whose outer
+  context may be half read, in the context's code list (`deserialize_closure` binds it before it reads on). The
+  brief's scope is `root_objects` and `root_stables`. That list is not emptied, and the comment says it stays.
+- **A stub that is held already.** An object that the failed run read can point to a stub that is now out of its
+  slot. Nothing in the program received such an object, since the run's demand never returned. The reader runs no
+  code (E2's notes), and the specialiser's lookups (`MVM_sc_try_get_object`) answer NULL while the context is
+  working. I found no path that hands one out, but I did not test for one.
+- **Freed stubs.** The emptied stubs can now be collected while the program runs (before, the context held them
+  until it died). The full collections of `ob78-gc.sh` freed this probe's type object and P6int STable under ASan
+  without a report. Other REPRs' half-read REPR data is freed through their `gc_free_repr_data` as it would be when a
+  context died, and I did not check each REPR for that.

@@ -1,0 +1,68 @@
+--- kbq-zz KB4_PAD=30000: exit 0
+pad 30000: the far member at offset 30008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(30008): 3 lines; sp_bind_i64 at litui16(30008): 3 lines; sp_get/bind_i64 with a signed operand: 0 lines
+  sp_bind_i64      r11(0), litui16(30008),   r6(1)
+  sp_get_i64        r4(1),   r8(0), litui16(30008)
+--- kbq-zz KB4_PAD=40000: exit 0
+pad 40000: the far member at offset 40008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(40008): 3 lines; sp_bind_i64 at litui16(40008): 3 lines; sp_get/bind_i64 with a signed operand: 0 lines
+  sp_get_i64        r4(1),   r8(0), litui16(40008)
+  sp_bind_i64      r11(0), litui16(40008),   r6(1)
+--- kbq-zz KB4_PAD=40000 MVM_JIT_DISABLE=1: exit 0
+pad 40000: the far member at offset 40008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(40008): 3 lines; sp_bind_i64 at litui16(40008): 3 lines; sp_get/bind_i64 with a signed operand: 0 lines
+  sp_get_i64        r4(1),   r8(0), litui16(40008)
+  sp_bind_i64      r11(0), litui16(40008),   r6(1)
+--- kbq-zz KB4_PAD=65520: exit 0
+pad 65520: the far member at offset 65528; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(65528): 3 lines; sp_bind_i64 at litui16(65528): 3 lines; sp_get/bind_i64 with a signed operand: 0 lines
+  sp_get_i64        r4(1),   r8(0), litui16(65528)
+  sp_bind_i64      r11(0), litui16(65528),   r6(1)
+--- kbq-zz KB4_PAD=65520 MVM_JIT_DISABLE=1: exit 0
+pad 65520: the far member at offset 65528; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(65528): 3 lines; sp_bind_i64 at litui16(65528): 3 lines; sp_get/bind_i64 with a signed operand: 0 lines
+  sp_get_i64        r4(1),   r8(0), litui16(65528)
+  sp_bind_i64      r11(0), litui16(65528),   r6(1)
+--- kbq-zz KB4_PAD=65528: exit 0
+pad 65528: the far member at offset 65536; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(65536): 0 lines; sp_bind_i64 at litui16(65536): 0 lines; sp_get/bind_i64 with a signed operand: 0 lines
+--- kbq-zz KB4_PAD=65528 MVM_JIT_DISABLE=1: exit 0
+pad 65528: the far member at offset 65536; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(65536): 0 lines; sp_bind_i64 at litui16(65536): 0 lines; sp_get/bind_i64 with a signed operand: 0 lines
+--- kbq-zz KB4_PAD=70000: exit 0
+pad 70000: the far member at offset 70008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(70008): 0 lines; sp_bind_i64 at litui16(70008): 0 lines; sp_get/bind_i64 with a signed operand: 0 lines
+--- kbq-c4 KB4_PAD=30000: exit 0
+pad 30000: the far member at offset 30008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(30008): 3 lines; sp_bind_i64 at litui16(30008): 3 lines; sp_get/bind_i64 with a signed operand: 0 lines
+  sp_get_i64        r4(1),   r8(0), litui16(30008)
+  sp_bind_i64      r11(0), litui16(30008),   r6(1)
+--- kbq-c4 KB4_PAD=40000: exit 0
+pad 40000: the far member at offset 40008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(40008): 3 lines; sp_bind_i64 at litui16(40008): 3 lines; sp_get/bind_i64 with a signed operand: 0 lines
+  sp_get_i64        r4(1),   r8(0), litui16(40008)
+  sp_bind_i64      r11(0), litui16(40008),   r6(1)
+--- kbq-c4 KB4_PAD=40000 MVM_JIT_DISABLE=1: exit 0
+pad 40000: the far member at offset 40008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(40008): 3 lines; sp_bind_i64 at litui16(40008): 3 lines; sp_get/bind_i64 with a signed operand: 0 lines
+  sp_get_i64        r4(1),   r8(0), litui16(40008)
+  sp_bind_i64      r11(0), litui16(40008),   r6(1)
+--- kbq-c4 KB4_PAD=65520: exit 0
+pad 65520: the far member at offset 65528; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(65528): 3 lines; sp_bind_i64 at litui16(65528): 3 lines; sp_get/bind_i64 with a signed operand: 0 lines
+  sp_get_i64        r4(1),   r8(0), litui16(65528)
+  sp_bind_i64      r11(0), litui16(65528),   r6(1)
+--- kbq-c4 KB4_PAD=65520 MVM_JIT_DISABLE=1: exit 0
+pad 65520: the far member at offset 65528; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(65528): 3 lines; sp_bind_i64 at litui16(65528): 3 lines; sp_get/bind_i64 with a signed operand: 0 lines
+  sp_get_i64        r4(1),   r8(0), litui16(65528)
+  sp_bind_i64      r11(0), litui16(65528),   r6(1)
+--- kbq-c4 KB4_PAD=65528: exit 0
+pad 65528: the far member at offset 65536; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(65536): 0 lines; sp_bind_i64 at litui16(65536): 0 lines; sp_get/bind_i64 with a signed operand: 0 lines
+--- kbq-c4 KB4_PAD=65528 MVM_JIT_DISABLE=1: exit 0
+pad 65528: the far member at offset 65536; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(65536): 0 lines; sp_bind_i64 at litui16(65536): 0 lines; sp_get/bind_i64 with a signed operand: 0 lines
+--- kbq-c4 KB4_PAD=70000: exit 0
+pad 70000: the far member at offset 70008; of 300000 values written to it, 0 were not what the member and the struct's own bytes then held; first = 11 (11 stored)
+spesh log: sp_get_i64 at litui16(70008): 0 lines; sp_bind_i64 at litui16(70008): 0 lines; sp_get/bind_i64 with a signed operand: 0 lines

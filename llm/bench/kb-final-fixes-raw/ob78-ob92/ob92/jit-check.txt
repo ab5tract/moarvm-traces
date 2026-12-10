@@ -1,0 +1,19 @@
+kbq-zz KB4_PAD=40000, spesh log: for each line with litui16(40008), the specialisation's heading and its JIT line
+sp_get_i64        r4(1),   r8(0), litui16(40008)
+   Specialization of 'read-far' (cuid: 8)
+   JIT was successful and compilation took 20us
+sp_bind_i64      r11(0), litui16(40008),   r6(1)
+   Specialization of 'write-far' (cuid: 9)
+   JIT was successful and compilation took 30us
+sp_bind_i64      r11(1), litui16(40008),   r6(1)
+   Specialization of '' (cuid: 1)
+   JIT was successful and compilation took 142us
+sp_get_i64        r4(1),   r8(1), litui16(40008)
+   Specialization of '' (cuid: 1)
+   JIT was successful and compilation took 142us
+sp_bind_i64      r22(1), litui16(40008),  r17(1)
+   Specialization of '' (cuid: 1)
+   JIT was successful and compilation took 142us
+sp_get_i64       r28(1),  r32(1), litui16(40008)
+   Specialization of '' (cuid: 1)
+   JIT was successful and compilation took 142us

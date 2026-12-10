@@ -1,0 +1,65 @@
+--- kbr-a4 spesh row-start FR_ROUNDS=400000: exit 66
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbq-work/ob78-before/i1-asan/work-kbr-a4-spesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==490170==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000010 (pc 0x7f455c8e8f90 bp 0x7b45571bbbc0 sp 0x7b45571bba80 T1)
+==490170==The signal is caused by a READ memory access.
+==490170==HINT: address points to the zero page.
+    #0 0x7f455c8e8f90 in decont_facts <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/facts.c:96:30
+    #1 0x7f455c8e8f90 in add_bb_facts <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/facts.c:612:13
+    #2 0x7f455c8ee023 in add_bb_facts <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/facts.c:759:9
+    #3 0x7f455c91864b in MVM_spesh_inline_try_get_graph_from_unspecialized <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/inline.c:344:9
+    #4 0x7f455c90391f in optimize_runbytecode <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/optimize.c:1643:39
+    #5 0x7f455c90391f in optimize_bb_switch <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/optimize.c:2353:13
+    #6 0x7f455c8f1f4d in optimize_bb <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/optimize.c:2420:9
+    #7 0x7f455c8f2005 in optimize_bb <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/optimize.c:2424:9
+    #8 0x7f455c8f2005 in optimize_bb <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/optimize.c:2424:9
+    #9 0x7f455c8f2005 in optimize_bb <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/optimize.c:2424:9
+    #10 0x7f455c8f2005 in optimize_bb <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/optimize.c:2424:9
+    #11 0x7f455c8f09b2 in MVM_spesh_optimize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/optimize.c:2902:5
+    #12 0x7f455c94572b in MVM_spesh_candidate_add <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/MVMSpeshCandidate.c:260:5
+    #13 0x7f455c9278dd in worker <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/worker.c:243:25
+    #14 0x7f455c6fffba in thread_initial_invoke <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:69:9
+    #15 0x7f455c67e411 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:185:5
+    #16 0x7f455c6ffd5c in start_thread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:102:5
+    #17 0x7f455d31a6a6 in asan_thread_start /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:306:28
+    #18 0x7f455b098041  (/usr/lib/libc.so.6+0x98041) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #19 0x7f455b12072b  (/usr/lib/libc.so.6+0x12072b) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+
+==490170==Register values:
+rax = 0x00007e155a603e90  rbx = 0x00007e155a6035c0  rcx = 0x0000000000000010  rdx = 0x0000000000000002  
+rdi = 0x00007e155a603fb0  rsi = 0x0000000000000809  rbp = 0x00007b45571bbbc0  rsp = 0x00007b45571bba80  
+ r8 = 0x00007e155a603590   r9 = 0x0000000000000000  r10 = 0x00007e155a602cf0  r11 = 0x0000000000000004  
+r12 = 0x0000000000000000  r13 = 0x0000000000000000  r14 = 0x0000000000000003  r15 = 0x0000000000000002  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/facts.c:96:30 in decont_facts
+Thread T1 created by T0 here:
+    #0 0x7f455d2ff838 in pthread_create /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:317:3
+    #1 0x7f455c59514d in uv_thread_create_ex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libuv/src/unix/thread.c:181:9
+    #2 0x7f455c594f15 in uv_thread_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libuv/src/unix/thread.c:129:10
+    #3 0x7f455c6ff8f7 in MVM_thread_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:186:18
+    #4 0x7f455ca1f80e in MVM_vm_create_instance <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:570:5
+    #5 0x000001002bd6 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:345:16
+    #6 0x7f455b027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f455b0278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+==490170==ABORTING
+--- kbr-a4 nospesh row-start FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbq-work/ob78-before/i1-asan/work-kbr-a4-nospesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:30  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/share/nqp/lib/nqp.moarvm:<entry>)

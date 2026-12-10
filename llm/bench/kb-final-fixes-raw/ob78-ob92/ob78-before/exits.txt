@@ -1,0 +1,16 @@
+--- kbr-a4 spesh row-start FR_ROUNDS=400000: exit 66
+--- kbr-a4 nospesh row-start FR_ROUNDS=400000: exit 0
+--- kbr-c4 spesh row-start FR_ROUNDS=400000: exit 139
+--- kbr-c4 nospesh row-start FR_ROUNDS=400000: exit 0
+--- kbr-zz spesh row-start FR_ROUNDS=400000: exit 139
+--- kbr-zz nospesh row-start FR_ROUNDS=400000: exit 0
+--- kbr-d4 spesh row-start FR_ROUNDS=400000: exit 139
+--- kbr-d4 nospesh row-start FR_ROUNDS=400000: exit 0
+--- kbr-a4 spesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+--- kbr-a4 nospesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+--- kbr-c4 spesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+--- kbr-c4 nospesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+--- kbr-zz spesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+--- kbr-zz nospesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+--- kbr-d4 spesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+--- kbr-d4 nospesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0

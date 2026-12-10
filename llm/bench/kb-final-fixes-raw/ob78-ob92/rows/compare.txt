@@ -1,0 +1,40 @@
+# compare.py ROWS_DIR: the kbq rows (rows.sh) against the evidence's tip
+kb2-rows kbq-zz spesh against evidence kbt: 0 differing lines; 588 lines
+kb2-rows kbq-zz spesh against final fixes kbr: 0 differing lines; 588 lines
+kb2-rows kbq-zz nospesh against evidence kbt: 0 differing lines; 588 lines
+kb2-rows kbq-zz nospesh against final fixes kbr: 0 differing lines; 588 lines
+kb2-part2 kbq-zz spesh against evidence kbt: 0 differing lines; 117 lines
+kb2-part2 kbq-zz spesh against final fixes kbr: 0 differing lines; 117 lines
+kb2-part2 kbq-zz nospesh against evidence kbt: 0 differing lines; 117 lines
+kb2-part2 kbq-zz nospesh against final fixes kbr: 0 differing lines; 117 lines
+kb3 kbq-zz spesh against evidence kbt: 0 differing lines; 357 lines
+kb3 kbq-zz spesh against final fixes kbr: 0 differing lines; 357 lines
+kb3 kbq-zz nospesh against evidence kbt: 0 differing lines; 350 lines
+kb3 kbq-zz nospesh against final fixes kbr: 0 differing lines; 350 lines
+kb4-nqp kbq-zz spesh against evidence kbt: 0 differing lines; 245 lines
+kb4-nqp kbq-zz nospesh against evidence kbt: 0 differing lines; 245 lines
+kb4-raku kbq-zz spesh against evidence kbt: 0 differing lines; 614 lines
+kb4-raku kbq-zz nospesh against evidence kbt: 0 differing lines; 614 lines
+kb2-rows-asan kbq-a4 spesh against evidence kbt: 0 differing lines; 588 lines
+kb2-rows-asan kbq-a4 spesh against final fixes kbr: 0 differing lines; 588 lines
+kb2-rows-asan kbq-a4 nospesh against evidence kbt: 0 differing lines; 588 lines
+kb2-rows-asan kbq-a4 nospesh against final fixes kbr: 0 differing lines; 588 lines
+kb2-part2-asan kbq-a4 spesh against evidence kbt: 0 differing lines; 220 lines
+kb2-part2-asan kbq-a4 spesh against final fixes kbr: 0 differing lines; 220 lines
+kb2-part2-asan kbq-a4 nospesh against evidence kbt: 0 differing lines; 220 lines
+kb2-part2-asan kbq-a4 nospesh against final fixes kbr: 0 differing lines; 220 lines
+kb3-asan kbq-a4 spesh against evidence kbt: 0 differing lines; 417 lines
+kb3-asan kbq-a4 spesh against final fixes kbr: 0 differing lines; 417 lines
+kb3-asan kbq-a4 nospesh against evidence kbt: 0 differing lines; 410 lines
+kb3-asan kbq-a4 nospesh against final fixes kbr: 0 differing lines; 410 lines
+kb4-nqp-asan kbq-a4 spesh against evidence kbt: 0 differing lines; 245 lines
+kb4-nqp-asan kbq-a4 nospesh against evidence kbt: 0 differing lines; 245 lines
+kb4-raku-asan kbq-a4 spesh against evidence kbt: 8 differing lines; 636 lines
+    -Direct leak of 33408 byte(s) in 4 object(s) allocated from:
+    -    in MVM_nativecall_dispatch nativecall_dyncall.c:912
+    -Direct leak of 8352 byte(s) in 1 object(s) allocated from:
+    +Direct leak of 16704 byte(s) in 2 object(s) allocated from:
+    +Indirect leak of 16704 byte(s) in 2 object(s) allocated from:
+    +    in MVM_nativecall_dispatch nativecall_dyncall.c:912
+    +Indirect leak of 8352 byte(s) in 1 object(s) allocated from:
+    +    in MVM_nativecall_dispatch nativecall_dyncall.c:912
