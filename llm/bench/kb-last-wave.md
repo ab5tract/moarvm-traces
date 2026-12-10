@@ -166,3 +166,117 @@ and `ulimit -v 8000000` (not for an AddressSanitizer prefix); `after.sh` ran eve
   and the probes' boxed values keep the rewrite, but no benchmark was run.
 - OB188: the refusal's text says "Internal error" for what is a damaged file; the reader's acceptance of the
   row is not changed.
+
+## OB188, the reader
+
+Owner's ruling of 2026-12-10: "yes on OB188" (the reader refuses the row). Outputs in
+`kb-last-wave-raw/ob188-reader/` (home replaced by `<home>`, the checkout by `<MoarVM>`); `after.sh` there ran
+every step, one at a time, with `ulimit -c 0`.
+
+| Item | Commit | Test that failed before | After |
+|---|---|---|---|
+| OB188, the reader | `a99a98ddc` The struct readers refuse an inlined member of another REPR (OB188) | repr-test "an inlined member whose type is not of its kind's REPR is refused (OB188)": 182 pass, 1 fail (183 total); its first case, kind CArray with a P6str type, was read ("state: 4 attributes, size 28") (`unit-before/`) [ran]; `ob188/run-ob188.sh`: the damaged file loads, the get and the bind refuse with "Internal error: an inlined member of a P6str" (`probes-after.txt`, `kbw2-*`) [ran] | repr-test 183 pass in three selections; the damaged file is refused at load on all three prefixes (`ob188-after.txt`) [ran] |
+| K23 | `518e404b5` zig: the P6 family's and VMArray's C line references follow the C (K23) | - (comments) | every C line reference of `p6/*.zig` and `vmarray/*.zig` names the lines at `518e404b5` [read] |
+
+### The check
+
+`MVM_nativecall_deserialize_struct_repr_data`'s first pass, for a member that is no flattened number and is
+inlined, compares the member type's REPR with the kind's (`inlined_kind_repr_id`: CArray 2 to `MVMCArray`,
+CStruct 1, CPPStruct 6 and CUnion 5 to their REPRs; kinds 0, 3 and 4 inlined and kind 7 are refused before).
+A member type of another REPR, or none (a null reference), is refused:
+
+    Serialization error: %s's attribute %"PRId64" is an inlined %s with a member type of REPR %s.
+    Serialization error: %s's attribute %"PRId64" is an inlined %s without a member type.
+
+The first `%s` is the reader's REPR (CStruct, CPPStruct or CUnion), the second the kind's REPR name, the third
+the member type's REPR name; the form is section 4's P4 texts' ("Serialization error: CStruct's attribute
+%"PRId64" ..."), with names where those have a number in parentheses. OB188's file now gives
+"Serialization error: CStruct's attribute 2 is an inlined CArray with a member type of REPR P6str.".
+
+What the get and the bind rely on, and what the reader checked before [read]:
+
+| Pairing | Before | Now |
+|---|---|---|
+| kind CArray, type not a CArray (P6str, P6int, P6opaque, ...) | read; the get refused ("Internal error: an inlined member of a %s"), the bind refused since `619ec4a51` (SIGSEGV before) | refused |
+| kind CArray, type a CStruct, CPPStruct or CUnion | read with no width (an inlined array's room ends at the next offset); the get made a struct view over a room the reader never compared with the struct's size, the bind copied `struct_size` bytes into it [read, not run] | refused |
+| kind CArray, no type | read; the get asks `REPR(NULL)` [read, not run] | refused ("without a member type") |
+| kind CStruct, CPPStruct or CUnion, type of another struct REPR | read: the width is the type's struct size and the get and the bind go by the type's REPR, so consistent, but no compose writes it | refused |
+| kind CStruct, CPPStruct or CUnion, type of a REPR that is no struct (P6int, CArray, ...) | "inlines a type that is not composed." | refused with the new text; the unit test's case of an int32 type changed with it |
+| kind CStruct, CPPStruct or CUnion, no type | "inlines a type that is not composed." | "without a member type" |
+| kind and type of one REPR, the type not composed | "inlines a type that is not composed." | the same (the check comes first, this one after it) |
+
+The REPR is known at read time: `MVM_serialization_read_ref` returns an object with its STable (an object of
+this file is stubbed with its STable, `stub_object`, `read_object_table_entry`), and an STable is stubbed with
+its REPR (`stub_stable`, `MVM_gc_allocate_stable(tc, repr, ...)`), before its row is read. What may not be
+known is the REPR data (the CArray case of m3: "no element size, no tail"); the REPR check does not use it.
+The non-inlined members were not changed: their get goes through `MVM_nativecall_make_carray` and its
+siblings, which refuse a type of another REPR ("Native call expected return type with CStruct
+representation, but got a ..."), and their bind checks the value's REPR by kind [read].
+
+The refusal is thrown in the first pass, like `refusal`'s (the offset checks are skipped for it, as for
+`refusal`), before the second pass allocates: nothing is allocated, installed or marked (the unit test checks
+"state: no REPR data" and, where the allocator is measured, "blocks left: about 0 KiB").
+
+The bind's refusal of a value without struct parts (`619ec4a51`, "Internal error: an inlined member of a %s")
+stays: neither a row the reader accepts nor a compose reaches it now, and the get's default case, of the
+same text, stays too. Its comment says so.
+
+### Tests
+
+`src/zig/6model/test/nativecall_rows_test.zig`, test "an inlined member whose type is not of its kind's REPR is
+refused (OB188)": attribute 3 of the sound row (an inlined CArray of int8 at offset 24, child slot 2) replaced
+by sixteen damages, in each of CStruct, CPPStruct and CUnion (CUnion without the tail): kind CArray with a
+P6str, P6int, CStruct and P6opaque type and with none; kind CStruct with a CArray, P6int and CUnion type and
+with none; kind CPPStruct with a CStruct and P6str type; kind CUnion with a CPPStruct and CArray type; and
+the three struct kinds with an uncomposed type of their own REPR ("inlines a type that is not composed.").
+Each is refused with its text and leaves the STable without REPR data; then the sound row is read. The case
+of "each refusal of a struct row" with kind CStruct and an int32 type now expects "attribute 2 is an inlined
+CStruct with a member type of REPR P6int.".
+
+Before (`unit-before/unit-default.log`, the test added to `a8f96a10f`, default selection): "repr-test 182
+pass, 1 fail (183 total)"; the first case returned. Only the first failing case is reported (a test stops at
+its first failure), so the before state of the other fifteen was not run; by reading, the CArray-kind cases
+were read and the struct-kind cases were refused with "inlines a type that is not composed.". The p6
+comment edits of K23 were made while that build ran (comments only).
+
+The damaged file: `ob188/run-ob188.sh kbz-c4 kbz-zz kbz-a4` (`ob188-after.txt`): for get and for bind, exit 1,
+"Serialization error: CStruct's attribute 2 is an inlined CArray with a member type of REPR P6str.", on all
+three prefixes; before (`probes-after.txt`, `kbw2-*`, at `619ec4a51`) the file loaded and both refused at use
+with exit 0. No other damage of `struct-row.py` reaches the new check.
+
+### K23
+
+The review (n1) named four references of `p6/int.zig` and one of `p6/num.zig`; all C line references of
+`src/zig/6model/reprs/p6/*.zig` and `vmarray/*.zig` were checked against the C at `518e404b5` (each range's
+first and last line read). Stale and corrected: `int.zig` 7 (the compose's type codes 179-192, `deserialize`
+280-282, `serialize` 284-286, the box rewrites 291-318 and 320-346, the width choice 351-354 and 376-379, the
+unbox rewrites 348-371 and 373-396, `spesh` 288-399); `num.zig` 4 (`serialize_repr_data` 166-169,
+`deserialize` 220-223, `serialize` 225-227, `spesh` 229-287); `str.zig` 1 (`describe_refs` 128-131);
+`shared.zig` 3 (P6int's and P6num's `deserialize` and `serialize`, P6num's box rewrite 234-262); in
+`vmarray/`: `elements.zig` 36, `mark.zig` 5, `storage.zig` 2 (every function from `copy_to` on, and the single
+lines inside them). Right already: the rest of `int.zig`, `num.zig`, `str.zig` and `shared.zig`, `serial.zig`
+and `spesh.zig` (updated by the last wave), the single-user check (7-19).
+
+### Prefixes and runs
+
+Prefixes built by `pb-base-raw/build.sh` at `518e404b5` (`PB_BUILD_MAX_LOAD=12`, rows in
+`.superpowers/pb/builds/builds.tsv`): `kbz-c4` (`-Dzig-reprs=false`, 45 s), `kbz-zz` (default, 37 s), `kbz-a4`
+(`-Dzig-reprs=false -Dasan=true`, 107 s). Left in place.
+
+| Run | Result |
+|---|---|
+| Unit tests (`kb-task7-raw/unit.sh`, `unit/`; three selections, load limit 6) | exit 0 in each: "93/93 steps succeeded; 361/373 tests passed (12 skipped)"; repr-test 183 pass (183 total), gc-test 62 pass 5 skip, shim-test 13, hash-str-test 103 pass 7 skip [ran] |
+| KB4 rows (`KB4_ONLY=rows`, `kb4/`) | 28 rows on `kbz-c4` and 28 on `kbz-a4` (kba-zz's nqp, `detect_leaks=0:allocator_may_return_null=1`): identical, prefix aside, to `kb-small-raw/followup/kb4/` and to `kb4/` of the last wave; no sanitizer report [ran] |
+| KB4 Raku rows (`fix/run-fix.sh`, `raku/`, `raku-asan/`) | 170 rows on `kbz-c4` (spesh, nospesh), 85 on `kbz-a4` (spesh, kba-zz's rakudo-m, `detect_leaks=0`): against `kb-nativecall-raw/fix-wave/raku/` (`kbm-c4`) and `raku-asan/` (`kbm-a4`) only addresses, work directory paths and, in `variadic-throw` with `detect_leaks=1`, the split of the same 41800 bytes in 10 allocations into direct and indirect leaks differ [ran] |
+| Rakudo `t/04-nativecall` (`kb-nativecall-raw/fix-wave/suite.sh`, `suites/`) | `kbz-zz` and `kbz-a4` (kba-zz's rakudo-m, `detect_leaks=0`): Files=31, Tests=518, only `02-simple-args.t` 17-18 fail (OB15a); no sanitizer report [ran] |
+| nqp `t/nativecall` (`suites/nqp-nativecall.txt`) | `kbz-zz`, `kbz-a4`: 01-basic.t ok, Tests=3, PASS [ran] |
+
+### Unsure
+
+- The get and the bind of an inlined CArray read the type's REPR data (`elem_kind`, `elem_size`) without a
+  check; the reader accepts a CArray type without REPR data at read time (m3). A CArray type cannot be written
+  without REPR data (its `serialize_repr_data` reads it) and gets it when its own row is read, so I take it to
+  be set by the time of a get [read, not run].
+- The two struct-kind pairings that were consistent before (a struct kind with a type of another struct REPR)
+  are now refused; no compose writes them, so only a damaged file changes.
+- The pairing of kind CArray with a struct type was found by reading; no run of it before the change.

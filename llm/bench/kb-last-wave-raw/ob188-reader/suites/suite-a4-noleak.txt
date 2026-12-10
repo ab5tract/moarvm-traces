@@ -1,0 +1,51 @@
+t/04-nativecall/00-misc.t ................... ok
+t/04-nativecall/01-argless.t ................ ok
+# Failed test 'passed uint8 0xFE'
+# at t/04-nativecall/02-simple-args.t line 75
+# expected: '10'
+#      got: '0'
+# Failed test 'passed uint16 0xFFFE'
+# at t/04-nativecall/02-simple-args.t line 76
+# expected: '11'
+#      got: '0'
+# You failed 2 tests of 24
+t/04-nativecall/02-simple-args.t ............ 
+Dubious, test returned 2 (wstat 512, 0x200)
+Failed 2/24 subtests 
+t/04-nativecall/03-simple-returns.t ......... ok
+t/04-nativecall/04-pointers.t ............... ok
+t/04-nativecall/05-arrays.t ................. ok
+t/04-nativecall/06-struct.t ................. ok
+t/04-nativecall/07-writebarrier.t ........... ok
+t/04-nativecall/08-callbacks.t .............. ok
+t/04-nativecall/09-nativecast.t ............. ok
+t/04-nativecall/10-cglobals.t ............... ok
+t/04-nativecall/11-cpp.t .................... ok
+t/04-nativecall/12-sizeof.t ................. ok
+t/04-nativecall/13-cpp-mangling.t ........... ok
+t/04-nativecall/13-union.t .................. ok
+t/04-nativecall/14-rw-attrs.t ............... ok
+t/04-nativecall/15-rw-args.t ................ ok
+t/04-nativecall/16-rt125408.t ............... ok
+t/04-nativecall/16-rt125729.t ............... ok
+t/04-nativecall/17-libnames.t ............... ok
+t/04-nativecall/18-routine-sig-sanity.t ..... ok
+t/04-nativecall/19-function-pointers.t ...... ok
+t/04-nativecall/20-concurrent.t ............. ok
+t/04-nativecall/21-callback-other-thread.t .. ok
+t/04-nativecall/22-method.t ................. ok
+t/04-nativecall/23-incomplete-types.t ....... ok
+t/04-nativecall/24-cpp_param_letter.t ....... ok
+t/04-nativecall/25-embedded.t ............... ok
+t/04-nativecall/26-varargs.t ................ ok
+t/04-nativecall/27-proxy-args.t ............. ok
+t/04-nativecall/28-inline-array-shape.t ..... ok
+
+Test Summary Report
+-------------------
+t/04-nativecall/02-simple-args.t          (Wstat: 512 (exited 2) Tests: 24 Failed: 2)
+  Failed tests:  17-18
+  Non-zero exit status: 2
+Files=31, Tests=518, 98 wallclock secs ( 0.10 usr  0.01 sys + 120.66 cusr 24.09 csys = 144.86 CPU)
+Result: FAIL
+prove exit 1
