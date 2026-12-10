@@ -1,0 +1,14 @@
+fix-refresh exit 0
+fix-inline-rules exit 0
+fix-inline-members 1 (KB4_OUTER=CStruct KB4_INNER=CStruct) exit 0
+fix-inline-members 2 (KB4_OUTER=CStruct KB4_INNER=CPPStruct) exit 0
+fix-inline-members 3 (KB4_OUTER=CStruct KB4_INNER=CUnion) exit 0
+fix-inline-members 4 (KB4_OUTER=CStruct KB4_INNER=CArray) exit 0
+fix-inline-members 5 (KB4_OUTER=CPPStruct KB4_INNER=CStruct) exit 0
+fix-inline-members 6 (KB4_OUTER=CPPStruct KB4_INNER=CPPStruct) exit 0
+fix-inline-members 7 (KB4_OUTER=CPPStruct KB4_INNER=CUnion) exit 0
+fix-inline-members 8 (KB4_OUTER=CPPStruct KB4_INNER=CArray) exit 0
+fix-inline-members 9 (KB4_OUTER=CUnion KB4_INNER=CStruct) exit 0
+fix-inline-members 10 (KB4_OUTER=CUnion KB4_INNER=CPPStruct) exit 0
+fix-inline-members 11 (KB4_OUTER=CUnion KB4_INNER=CUnion) exit 0
+fix-inline-members 12 (KB4_OUTER=CUnion KB4_INNER=CArray) exit 0

@@ -20,7 +20,7 @@ the same; `-Dmimalloc=false` 357/373); every reproduction row equal to its kept 
 (D9, OB182, OB34, OB63's operand, OB44); nqp suites pass, Rakudo fails only OB15a (Debug passes); the
 AddressSanitizer suites have 0 reports, OB56 gone; spectest on roast `9d4a9873c` byte-identical verdicts
 start and tip (one Rakudo-vs-roast failure); full cleanup 1,020 of 1,020; instruction counts move only
-`box_u` (+20 a box, D9); cost rows as section 9; valgrind partial (section 10). **No new failure.**
+`box_u` (+20 a box, D9); cost rows as section 9; valgrind in the container 0 errors in 1,116 runs, every row as on the ordinary build, OB60's report gone without its suppression (section 10). **No new failure.**
 
 ## 1. The builds, and the exports [ran]
 
@@ -359,7 +359,7 @@ Wall and peak RSS of `rakudo-m -e ''` (60 rounds; one machine, no pinning, a rou
 The tip against Task 5's tip: the same within the spread. Against the start: +1.3% wall, +1.7% RSS median,
 both within the start's range.
 
-## 10. Valgrind in the container [ran, partly]
+## 10. Valgrind in the container [ran]
 
 `kb-evidence-raw/valgrind.sh` (detached, PID 319330, from 13:28:54; `KBV_ROOT=<MoarVM>/.superpowers/kbt-valgrind`,
 image `localhost/kbv-ubuntu2404`, the recipe of `kb-valgrind.md`). Builds `kbt-vzz` and `kbt-vc4` at
@@ -375,6 +375,51 @@ OB72 rows, which reported at `kb5` in `kb-p6opaque.md` 11.3), KB3 with a case li
 rows), OB60's spesh-only blocking run with the `merge_graph-realloc-of-zero-bytes` suppression removed,
 and the KB4 Raku programs. Their outputs will be under `$KBV_ROOT/work/` (`valgrind-steps.log`). OB60's
 register row stays "evidence pending" until that run is read.
+
+**The rest of the valgrind job, 2026-12-10** (read after the job ended at 15:32: `valgrind-steps.log`,
+every step exit 0; nothing rerun). Each set summarised with `kbv-summarise.py <set>/*.txt` (the per-case
+error blocks; the shim runs valgrind with `-q`, so a case without a report prints no valgrind line and
+there is no per-case "ERROR SUMMARY"), then `kbv-rows-compare.py --without-valgrind <ordinary summary>
+<set>/summary.tsv kbt-vzz=kbt-zz kbt-vc4=kbt-c4`, the ordinary summaries `.superpowers/pb/kbt/rows/kb2-part2`,
+`kb3`, `kb2-rows` **[ran: the two scripts; read: the outputs]**. The sets used traces `7f20539` (part2),
+`e05242b` (part2 blocking, KB3) and `1a9d5f8` (KB3 blocking, OB60): `git diff 7f20539 1a9d5f8` of
+`ob-repro/KB2-repossession`, `KB3-p6opaque`, `KB4-nativecall` and `kb-valgrind-raw` is empty, so every set
+ran the same scripts **[ran]**. Copies, home written `<home>`: `kb-evidence-raw/valgrind/<set>-summary.tsv`,
+`-reports.tsv`, `-compare.txt`, `-times.tsv`, `-log.txt`, `kb4-raku-summary.tsv`, `kb4-raku-exits.txt`,
+`valgrind-steps.log`, and the two KB2 compares (`kb2-compare.txt`, `kb2-blocking-compare.txt`).
+
+| set | runs under valgrind | valgrind errors | against the ordinary build's rows | wall (zz + c4) |
+|---|---:|---|---|---|
+| part2 `run-part2.sh`, 13 rows, both settings (`part2-*`) | 52 | 0 in 52 | same 13 of 13 in each of the four prefix-settings (20 runs exit 1: the script's refusals, as on the ordinary build) | 101 + 100 s |
+| the same, specialiser on, blocking (`part2-blocking-*`) | 26 | 0 | no blocking reference: against the non-blocking ordinary rows, same 13 of 13 on each prefix | 57 + 58 s |
+| KB3 `run.sh`, case limit 1800 s, 129 rows a prefix (`kb3-*`) | 250 (258 rows; the 8 `unbox: the list ...` rows are `p6opaque-row.py`, no VM) | 0 in 250 | same 258 of 258 (64 + 65 a prefix; 8 runs exit 1, the `big-8188`/`big-8200` refusals, as ordinary); no row ended at the limit: the slowest, `big-8187`, 325 s | 1816 + 1765 s |
+| the same, specialiser on, blocking (`kb3-blocking-*`) | 126 (130 rows, 4 of them `p6opaque-row.py`; and the 4 `p6opaque-row.py` rows of the other setting) | 0 | no blocking reference: against the non-blocking ordinary rows, same 134 of 134 (65 + 2 a prefix) | 372 + 370 s |
+| OB60: KB2 `run.sh`, specialiser on, blocking, **no suppression file** (`ob60-nosupp-*`) | 162 | **0 in 162, no block of any kind** | against the non-blocking ordinary rows, same 81 of 81 on each prefix; `ob60-nosupp-reports.tsv` is byte-identical to the suppressed blocking set's `kb2-blocking-reports.tsv` | 251 + 252 s |
+| KB4 Raku: `fix-refresh.raku`, `fix-inline-rules.raku`, `fix-inline-members.raku` with its 12 `.cases` lines, `kbt-vzz`, specialiser on (`kb4-raku-*`) | 14 | 0: every run "ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)" | same 14 of 14 against `kb4-raku/summary.tsv`'s `kbt-zz` specialiser-on rows (exit 0 and the program's lines; compared by a one-off reading of the files, the valgrind lines left out) | 7 min in all |
+
+The KB2 sets of the first table, compared the same way again: 324 of 324 same; the blocking set against the
+non-blocking ordinary rows, 162 of 162 same. **In the whole job: 1,116 runs under valgrind, 0 errors**
+(486 KB2, 78 part2, 376 KB3, 162 OB60, 14 KB4). One cosmetic slip in the blocking sets' not-run rows:
+the case name of the two part2 "then the context's slots" rows reads `KB2_SC_HANDLE=not run
+(KBV_KB2_SPESH_ONLY)`, because `run-part2.sh` takes the handle from an earlier case's output, which was the
+shim's "not run" line; those rows are not run and not compared.
+
+What it shows against the earlier valgrind records **[read]**:
+
+- **OB60** (`4132b9f5a`): with `kbv.supp` left off (`valgrind.sh`'s `KBV_VALGRIND` replaces the whole
+  command line, without `--suppressions`; no log line records the command, **[read]** from the script),
+  the 162 specialiser-on runs report nothing. Before the fix the same report, `realloc() with size 0` in
+  `merge_graph`, was on 71 of the 72 specialiser-on rows of the unsuppressed set (`kb-valgrind.md` 8),
+  and every suppressed run showed it suppressed ("suppressed: 6 from 2" on `clean/small.nqp`, blocking).
+  Here the KB4 runs, which keep the suppression and print their summaries, show "suppressed: 0 from 0"
+  with the specialiser on. **OB60's report is gone.**
+- **OB72**: the four rows that reported its null read at `kbx-*` and `kbw-*` (`kb-p6opaque.md` 11.3: "demand:
+  the reader's own refusal inside a demand", the two "then the context's slots" rows, "fresh: an empty slot
+  ..."; 24 runs there) have 0 errors in every prefix-setting here, with and without blocking, and the
+  ordinary build's refusals (exit 1) or exit 0.
+- **OB63**: the `big-4200` and `big-8187` rows with the specialiser on (with and without blocking, both
+  prefixes), which reported JIT reads and writes at `kbx-*`, have 0 errors and exit 0 here, and `big-8187`
+  ends within the 1800 s limit on every prefix-setting.
 
 ## 11. The register: proposed state table [read, from the runs above]
 
