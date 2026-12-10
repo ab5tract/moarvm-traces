@@ -1,0 +1,224 @@
+load before: 1.20 1.42 2.47
+== P1 (OB23) positional and associative ops on concrete objects, lego JIT, pb2-zz
+24000000
+24000000
+24000000
+24000000
+24000000
+2329540694,,instructions:u,0.03%,174109516,100.00,,
+== P1 (OB23) the same, expression JIT, pb2-zz
+24000000
+24000000
+24000000
+24000000
+24000000
+2395336979,,instructions:u,0.04%,155656811,100.00,,
+== P2 (OB29) box/unbox pairs into a 64-bit type, pb2-zz
+157500000
+157500000
+157500000
+157500000
+157500000
+1934443399,,instructions:u,0.03%,156455652,100.00,,
+== P2 (OB29) box/unbox pairs into a 8-bit type, pb2-zz
+157500000
+157500000
+157500000
+157500000
+157500000
+1935157621,,instructions:u,0.14%,187454394,100.00,,
+== P3 (D9) box_u through MVM_repr_box_uint, pb2-zz
+77500000
+77500000
+77500000
+77500000
+77500000
+1407218954,,instructions:u,0.04%,130705136,100.00,,
+== P3 (D9) box_u in specialised, JIT-compiled code (sp_fastbox_u_ic in the lego JIT; added after the review, m8), pb2-zz
+last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+last call of 10000 rounds: box_u of 7 twice one object in 0; box_i of 7 in 10000
+643441482,,instructions:u,0.45%,78037901,100.00,,
+== P8 (OB113) a Raku sub --> uint taken into a scalar, 200,000 calls (added after the review, I4), pb2-zz
+into a scalar: -1; literal: -1; into a native uint: 18446744073709551615
+after 200000 calls into a scalar: 18446744073709551615
+into a scalar: -1; literal: -1; into a native uint: 18446744073709551615
+after 200000 calls into a scalar: 18446744073709551615
+into a scalar: -1; literal: -1; into a native uint: 18446744073709551615
+after 200000 calls into a scalar: 18446744073709551615
+into a scalar: -1; literal: -1; into a native uint: 18446744073709551615
+after 200000 calls into a scalar: 18446744073709551615
+into a scalar: -1; literal: -1; into a native uint: 18446744073709551615
+after 200000 calls into a scalar: 18446744073709551615
+1673559708,,instructions:u,0.03%,207359547,100.00,,
+== P8 (OB111) 100,000 native calls returning an unsigned long into an object, pb2-zz
+strtoul (--> ulong) into a scalar: -1
+strtoul (--> ulong) into a native uint: 18446744073709551615
+strtoull (--> ulonglong) in a string: -1
+strtoull (--> uint64) in a string: -1
+after 100000 calls: -1
+strtoul (--> ulong) into a scalar: -1
+strtoul (--> ulong) into a native uint: 18446744073709551615
+strtoull (--> ulonglong) in a string: -1
+strtoull (--> uint64) in a string: -1
+after 100000 calls: -1
+strtoul (--> ulong) into a scalar: -1
+strtoul (--> ulong) into a native uint: 18446744073709551615
+strtoull (--> ulonglong) in a string: -1
+strtoull (--> uint64) in a string: -1
+after 100000 calls: -1
+strtoul (--> ulong) into a scalar: -1
+strtoul (--> ulong) into a native uint: 18446744073709551615
+strtoull (--> ulonglong) in a string: -1
+strtoull (--> uint64) in a string: -1
+after 100000 calls: -1
+strtoul (--> ulong) into a scalar: -1
+strtoul (--> ulong) into a native uint: 18446744073709551615
+strtoull (--> ulonglong) in a string: -1
+strtoull (--> uint64) in a string: -1
+after 100000 calls: -1
+2976678047,,instructions:u,0.24%,385419681,100.00,,
+== P9 (OB56) 200,000 throws at depth 8 and 200,000 rethrows, pb2-zz
+200000 200000
+200000 200000
+200000 200000
+200000 200000
+200000 200000
+12973155263,,instructions:u,0.06%,1490014000,100.00,,
+== P11 (OB63) KB3's rebless loop, 1 attributes (P6opaque attribute ops in JIT code), pb2-zz
+1 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1203139195,,instructions:u,0.32%,154983233,100.00,,
+== P11 (OB63) KB3's rebless loop, 8 attributes (P6opaque attribute ops in JIT code), pb2-zz
+8 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+8 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+8 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+8 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+8 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1247312124,,instructions:u,0.13%,137880302,100.00,,
+== P11 (OB63) KB3's rebless loop, 64 attributes (P6opaque attribute ops in JIT code), pb2-zz
+64 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+64 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+64 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+64 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+64 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1365225557,,instructions:u,0.05%,171435797,100.00,,
+== all (P4 to P7, P10, P12: specialiser-time or rare paths) rakudo-m -e '', pb2-zz
+821254306,,instructions:u,0.02%,100993390,100.00,,
+== P1 (OB23) positional and associative ops on concrete objects, lego JIT, kbt-zz
+24000000
+24000000
+24000000
+24000000
+24000000
+2361293742,,instructions:u,0.05%,161297865,100.00,,
+== P1 (OB23) the same, expression JIT, kbt-zz
+24000000
+24000000
+24000000
+24000000
+24000000
+2433503782,,instructions:u,0.05%,173633276,100.00,,
+== P2 (OB29) box/unbox pairs into a 64-bit type, kbt-zz
+157500000
+157500000
+157500000
+157500000
+157500000
+1931201020,,instructions:u,0.07%,168389040,100.00,,
+== P2 (OB29) box/unbox pairs into a 8-bit type, kbt-zz
+157500000
+157500000
+157500000
+157500000
+157500000
+2704499433,,instructions:u,0.05%,217184215,100.00,,
+== P3 (D9) box_u through MVM_repr_box_uint, kbt-zz
+77500000
+77500000
+77500000
+77500000
+77500000
+1246246093,,instructions:u,0.15%,104957133,100.00,,
+== P3 (D9) box_u in specialised, JIT-compiled code (sp_fastbox_u_ic in the lego JIT; added after the review, m8), kbt-zz
+last call of 10000 rounds: box_u of 7 twice one object in 10000; box_i of 7 in 10000
+last call of 10000 rounds: box_u of 7 twice one object in 10000; box_i of 7 in 10000
+last call of 10000 rounds: box_u of 7 twice one object in 10000; box_i of 7 in 10000
+last call of 10000 rounds: box_u of 7 twice one object in 10000; box_i of 7 in 10000
+last call of 10000 rounds: box_u of 7 twice one object in 10000; box_i of 7 in 10000
+535141825,,instructions:u,0.61%,63733290,100.00,,
+== P8 (OB113) a Raku sub --> uint taken into a scalar, 200,000 calls (added after the review, I4), kbt-zz
+into a scalar: 18446744073709551615; literal: -1; into a native uint: 18446744073709551615
+after 200000 calls into a scalar: 18446744073709551615
+into a scalar: 18446744073709551615; literal: -1; into a native uint: 18446744073709551615
+after 200000 calls into a scalar: 18446744073709551615
+into a scalar: 18446744073709551615; literal: -1; into a native uint: 18446744073709551615
+after 200000 calls into a scalar: 18446744073709551615
+into a scalar: 18446744073709551615; literal: -1; into a native uint: 18446744073709551615
+after 200000 calls into a scalar: 18446744073709551615
+into a scalar: 18446744073709551615; literal: -1; into a native uint: 18446744073709551615
+after 200000 calls into a scalar: 18446744073709551615
+1686626346,,instructions:u,0.06%,221591396,100.00,,
+== P8 (OB111) 100,000 native calls returning an unsigned long into an object, kbt-zz
+strtoul (--> ulong) into a scalar: 18446744073709551615
+strtoul (--> ulong) into a native uint: 18446744073709551615
+strtoull (--> ulonglong) in a string: 18446744073709551615
+strtoull (--> uint64) in a string: 18446744073709551615
+after 100000 calls: -1
+strtoul (--> ulong) into a scalar: 18446744073709551615
+strtoul (--> ulong) into a native uint: 18446744073709551615
+strtoull (--> ulonglong) in a string: 18446744073709551615
+strtoull (--> uint64) in a string: 18446744073709551615
+after 100000 calls: -1
+strtoul (--> ulong) into a scalar: 18446744073709551615
+strtoul (--> ulong) into a native uint: 18446744073709551615
+strtoull (--> ulonglong) in a string: 18446744073709551615
+strtoull (--> uint64) in a string: 18446744073709551615
+after 100000 calls: -1
+strtoul (--> ulong) into a scalar: 18446744073709551615
+strtoul (--> ulong) into a native uint: 18446744073709551615
+strtoull (--> ulonglong) in a string: 18446744073709551615
+strtoull (--> uint64) in a string: 18446744073709551615
+after 100000 calls: -1
+strtoul (--> ulong) into a scalar: 18446744073709551615
+strtoul (--> ulong) into a native uint: 18446744073709551615
+strtoull (--> ulonglong) in a string: 18446744073709551615
+strtoull (--> uint64) in a string: 18446744073709551615
+after 100000 calls: -1
+2981903879,,instructions:u,0.18%,372648847,100.00,,
+== P9 (OB56) 200,000 throws at depth 8 and 200,000 rethrows, kbt-zz
+200000 200000
+200000 200000
+200000 200000
+200000 200000
+200000 200000
+12965655920,,instructions:u,0.04%,1505672322,100.00,,
+== P11 (OB63) KB3's rebless loop, 1 attributes (P6opaque attribute ops in JIT code), kbt-zz
+1 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1297088202,,instructions:u,0.14%,157171923,100.00,,
+== P11 (OB63) KB3's rebless loop, 8 attributes (P6opaque attribute ops in JIT code), kbt-zz
+8 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+8 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+8 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+8 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+8 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+1785123106,,instructions:u,0.06%,175805274,100.00,,
+== P11 (OB63) KB3's rebless loop, 64 attributes (P6opaque attribute ops in JIT code), kbt-zz
+64 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+64 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+64 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+64 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+64 attributes, 500000 rounds, 500000 reblesses; the last object is a mixin type object and its first attribute is what was bound
+5615722367,,instructions:u,0.01%,369907800,100.00,,
+== all (P4 to P7, P10, P12: specialiser-time or rare paths) rakudo-m -e '', kbt-zz
+834050253,,instructions:u,0.02%,98193648,100.00,,
+load after: 1.24 1.41 2.42

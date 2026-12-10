@@ -38,6 +38,7 @@ asan_rakudo=$prefix_root/kba-zz/bin/rakudo-m
 asan_options=detect_leaks=0:allocator_may_return_null=1:exitcode=66
 leak_options=detect_leaks=1:allocator_may_return_null=1:exitcode=66
 mkdir -p "$root" "$work_dir"
+all_stages="$*"
 cd "$moarvm_dir" || exit 1
 log() { echo "$(date '+%F %T') $*" | tee -a "$root/master.log"; }
 wait_for_load() { until awk -v max_load="${KBT_MAX_LOAD:-2.0}" '{ exit !($1 < max_load) }' /proc/loadavg; do timeout 60 tail -f /dev/null; done; }
@@ -289,4 +290,7 @@ for stage in "$@"; do
   esac
   log "$stage end exit $exit_status"
 done
-log "master.sh done: $*"
+# (Corrected after the run: the cleanup stage's `set --` replaced "$*", so the
+# line of 2026-12-10 13:26:53 reads "done: kbt-gs 100 --stress"; the stage loop
+# had been expanded before, and every stage ran.)
+log "master.sh done: $all_stages"

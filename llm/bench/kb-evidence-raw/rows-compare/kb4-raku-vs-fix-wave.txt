@@ -8,19 +8,19 @@ CHANGED c4 / spesh / has-array-construct.raku
 
 CHANGED c4 / spesh / rr-inline-array-view-bounds.raku
   reference: exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at /tmp/kbm-work/run/raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
-  new:       exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
+  new:       exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
 
 CHANGED c4 / spesh / second-carray-union-elements.raku KB4_ELEMENT=CUnion
   reference: exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at /tmp/kbm-work/run/raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
-  new:       exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
+  new:       exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
 
 CHANGED c4 / spesh / second-carray-union-elements.raku KB4_ELEMENT=CPPStruct
   reference: exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at /tmp/kbm-work/run/raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
-  new:       exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
+  new:       exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
 
 CHANGED c4 / spesh / second-inline-array-index-three.raku
   reference: exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at /tmp/kbm-work/run/raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
-  new:       exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
+  new:       exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
 
 CHANGED c4 / nospesh / has-array-construct.raku
   reference: exit 0: struct at 0x2AC75A20; its first 8 bytes after W.new, as C reads them: 0x0 | a[0..3] as Raku reads them: 0,0,0,0 | byte 2 set to 42 through a cast of the struct; a[2] as Raku reads it: 42
@@ -28,19 +28,19 @@ CHANGED c4 / nospesh / has-array-construct.raku
 
 CHANGED c4 / nospesh / rr-inline-array-view-bounds.raku
   reference: exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at /tmp/kbm-work/run/raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
-  new:       exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
+  new:       exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
 
 CHANGED c4 / nospesh / second-carray-union-elements.raku KB4_ELEMENT=CUnion
   reference: exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at /tmp/kbm-work/run/raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
-  new:       exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
+  new:       exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
 
 CHANGED c4 / nospesh / second-carray-union-elements.raku KB4_ELEMENT=CPPStruct
   reference: exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at /tmp/kbm-work/run/raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
-  new:       exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
+  new:       exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
 
 CHANGED c4 / nospesh / second-inline-array-index-three.raku
   reference: exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at /tmp/kbm-work/run/raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
-  new:       exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
+  new:       exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-c4-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
 
 CHANGED zz / spesh / has-array-construct.raku
   reference: exit 0: struct at 0x3DBC2E80; its first 8 bytes after W.new, as C reads them: 0x0 | a[0..3] as Raku reads them: 0,0,0,0 | byte 2 set to 42 through a cast of the struct; a[2] as Raku reads it: 42
@@ -48,19 +48,19 @@ CHANGED zz / spesh / has-array-construct.raku
 
 CHANGED zz / spesh / rr-inline-array-view-bounds.raku
   reference: exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at /tmp/kbm-work/run/raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
-  new:       exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
+  new:       exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
 
 CHANGED zz / spesh / second-carray-union-elements.raku KB4_ELEMENT=CUnion
   reference: exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at /tmp/kbm-work/run/raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
-  new:       exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
+  new:       exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
 
 CHANGED zz / spesh / second-carray-union-elements.raku KB4_ELEMENT=CPPStruct
   reference: exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at /tmp/kbm-work/run/raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
-  new:       exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
+  new:       exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
 
 CHANGED zz / spesh / second-inline-array-index-three.raku
   reference: exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at /tmp/kbm-work/run/raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
-  new:       exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
+  new:       exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-spesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
 
 CHANGED zz / nospesh / has-array-construct.raku
   reference: exit 0: struct at 0x2E146A20; its first 8 bytes after W.new, as C reads them: 0x0 | a[0..3] as Raku reads them: 0,0,0,0 | byte 2 set to 42 through a cast of the struct; a[2] as Raku reads it: 42
@@ -68,16 +68,16 @@ CHANGED zz / nospesh / has-array-construct.raku
 
 CHANGED zz / nospesh / rr-inline-array-view-bounds.raku
   reference: exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at /tmp/kbm-work/run/raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
-  new:       exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
+  new:       exit 1: nativesizeof(Padded) = 8 (a[3] of int8, then int32 b at offset 4) | CArray: Index out of bounds |   in method ASSIGN-POS at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at rr-inline-array-view-bounds.raku line 21 | b = 7
 
 CHANGED zz / nospesh / second-carray-union-elements.raku KB4_ELEMENT=CUnion
   reference: exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at /tmp/kbm-work/run/raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
-  new:       exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
+  new:       exit 1: bound element 0 of a CArray[AUnion] | Unknown element type in CArray |   in block  at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
 
 CHANGED zz / nospesh / second-carray-union-elements.raku KB4_ELEMENT=CPPStruct
   reference: exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at /tmp/kbm-work/run/raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
-  new:       exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
+  new:       exit 1: bound element 0 of a CArray[AStruct] | Unknown element type in CArray |   in block  at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 358 |   in block <unit> at second-carray-union-elements.raku line 13
 
 CHANGED zz / nospesh / second-inline-array-index-three.raku
   reference: exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at /tmp/kbm-work/run/raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
-  new:       exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
+  new:       exit 1: c = 7; b.elems = 3 | CArray: Index out of bounds |   in method ASSIGN-POS at <MoarVM>/.superpowers/pb/kbt/rows/kb4-raku/work-P-zz-nospesh/lib/NativeCall/Types.rakumod (NativeCall::Types) line 215 |   in block <unit> at second-inline-array-index-three.raku line 17
