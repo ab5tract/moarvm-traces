@@ -387,8 +387,8 @@ job of Task 8 was still running (KB3; the part 2 run had ended and was not yet r
 | OB190 | open; Rakudo's, not in a task | found by the review of the last wave, 2026-12-09 |
 | OB191 | open; upstream's, not in a task | found by the review of the last wave (o3), registered after the final review (m7), 2026-12-10; read only |
 | OB192 | fixed on `zig-known-bugs` (`fec62c5fc`, `MVM_ASSIGN_REF` on the ad hoc origin; probe `repr-data` 8/8 exit 139 before, exit 0 after on c4/zz/d4/a4; `row-start` under spesh still crashes, which is OB78; `kb-final-fixes.md`) | found by the final review of "the other known bugs", 2026-12-10; `ob-repro/KB-final-review/` |
-| OB193 | open; question to the owner | found by the review of OB78, 2026-12-10 |
-| OB194 | open; question to the owner | the same; read only |
+| OB193 | open; in the campaign by the owner's ruling of 2026-12-10 ("yes"), being fixed | found by the review of OB78, 2026-12-10 |
+| OB194 | open; in the campaign by the owner's ruling of 2026-12-10 ("yes"), being fixed | the same; read only |
 | OB195 | open; not in a task | the same; read only |
 | OB196 | open; not in a task | the same; read only |
 

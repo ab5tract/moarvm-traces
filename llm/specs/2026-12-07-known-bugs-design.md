@@ -252,6 +252,10 @@ commit, outside the working tree, so that it can run beside a task that changes 
 
 ## Rulings asked of the owner
 
+- Verbatim, 2026-12-10: "yes on OB193; yes on OB194" — P6opaque's `gc_mark` and `gc_free` tolerate an
+  STable whose REPR data was never read (OB193); a refused load also drops the closures its run stored,
+  so none keeps a refused stub (OB194).
+
 - Verbatim, 2026-12-10: "yes on OB78; yes on OB92" — a refused lazy load leaves no stub type in its slot
   (OB78, final review I2); the specialiser's struct offset bound rises from 32,767 to 65,535 (OB92).
 
