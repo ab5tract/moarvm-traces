@@ -191,6 +191,7 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB197 | `MVMHash` `deserialize` puts each key into the hash without a write barrier (only the value goes through `MVM_ASSIGN_REF`); a nursery-string key in an old hash is not on the inter-generational roots, the next nursery collection moves it and leaves the hash with the old address; a full collection then panics ("invalid thread ID", "Invalid owner in item added to GC worklist", "pointer to past fromspace") | 6model/reprs/MVMHash.c deserialize 206-207 | reproduced (`ob-repro/KB-final-review/ob193-review/ob197.nqp`, `run-ob197.sh`; start build `pb2-zz` too; C collector and Zig collector alike; gdb on `kbq-d4`) | a stale key, a panic at the next full collection | callers handing `nqp::deserialize` fresh strings (nqp `t/serialization` style); precompiled loads use unit strings, already old | C, upstream the same (`origin/main`, read); no Zig twin |
 | OB198 | `MVM_sc_disclaim` dereferences NULL object slots | 6model/sc.c | read (OB194's fix) | a crash | an emptied or never-filled slot | C; pre-existing; also throws partway through after a refused load (it demands an emptied closure slot and leaves the context half disclaimed): disclaim should skip empty slots when the context has no reader (review of OB194, M2) |
 | OB199 | `MVM_sc_disclaim` on a context whose reader is still live sets the object and STable counts to 0 and the code list to NULL while the reader stays; a later lookup throws, or reads a NULL code list | 6model/sc.c MVM_sc_disclaim | read (OB198's fix) | a crash or a refusal after a disclaim | `scdisclaim` during a lazy load (no nqp or Rakudo source uses the op) | C; pre-existing |
+| OB200 | after a disclaim, three more places assume the code list exists: `MVM_sc_set_code` (`scsetcode`) binds into NULL; `MVM_sc_find_code_idx` walks a NULL list once the tag is cleared; the serializer's `writer->codes_list` would be NULL | 6model/sc.h, sc.c, serialization.c | read (OB141's fix) | a crash | `scdisclaim` then one of those (no nqp or Rakudo source uses the op) | C; pre-existing |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -367,7 +368,7 @@ job of Task 8 was still running (KB3; the part 2 run had ended and was not yet r
 | OB117 | fixed on `zig-known-bugs` (`b65a073ba`; `kb-spesh.md`), reviewed (`kb-final-review.md`); evidence Task 8, probe `revision/atkey-u-typeobj.nqp` (`kb-evidence.md` 3.1) | the same |
 | OB118 | open; not in a task | the same; read only |
 | OB140 | open; not in a task | found by the E wave, 2026-12-09; `kb-ewave.md` |
-| OB141 | being fixed with OB198 (a second disclaim crashes on the NULL `root_codes`; OB198 made it reachable from more contexts: `review-ewave/disclaim-hole.nqp` exit 0 before `a8fae9b6d`, 139 after; review "OB197 and OB198", m1) | the same |
+| OB141 | fixed on `zig-known-bugs` (`4be770a1f`: a second disclaim counts no codes on a NULL `root_codes` and leaves the context as it was; `disclaim-hole.nqp` 139 before, 0 after; `kb-final-fixes.md` 9) | the same |
 | OB142 | fixed on `zig-known-bugs` by OB198's `a8fae9b6d` (the object-slot half of OB198; `disclaim-object-hole.nqp` exits 0 on `kbm2-c4`/`kbm2-zz`; review "OB197 and OB198") | found by the review of the E wave, 2026-12-09; `ob-repro/KB2-repossession/review-ewave/` |
 | OB143 | fixed (read) on `zig-known-bugs` (`7a6a9b1a3`: the reader struct freed at the next safepoint, open entries of the thread that hold it cleared; `kb-ewave.md` 13), reviewed (`kb-final-review.md`): a race no row reproduces; KB2's part 2 `demand` rows equal to the kept after, the suites pass (`kb-evidence.md` 3.1, 5) | found by the review of the E wave, 2026-12-09; read only |
 | OB150 | open; found by Task 4's fix (P6 not fully met) | `kb-nativecall.md`, 2026-12-09 |
@@ -396,7 +397,8 @@ job of Task 8 was still running (KB3; the part 2 run had ended and was not yet r
 | OB196 | open; not in a task | the same; read only |
 | OB197 | fixed on `zig-known-bugs` (`e55f0b85f`: the key goes through the write barrier; every other reader checked, none omits it; probe `ob197.nqp` panics before on c4/zz/cs, exit 0 after on six builds; `kb-final-fixes.md` 8), reviewed (accept, `kb-reviews.md` "OB197 and OB198") | found by OB194's fix, diagnosed by its review, 2026-12-10 |
 | OB198 | fixed on `zig-known-bugs` (`a8fae9b6d`: empty object, STable and code slots skipped, nothing demanded; probe `disclaim.nqp` 4 modes exit 139 before, 0 after; `kb-final-fixes.md` 8), reviewed (accept, `kb-reviews.md` "OB197 and OB198") | found by OB194's fix and its review, 2026-12-10 |
-| OB199 | open; not in a task | found by OB198's fix, 2026-12-10; read only |
+| OB199 | code half fixed on `zig-known-bugs` (`4be770a1f`: `MVM_sc_get_code` on a NULL code list throws "Probable version skew ... no code ref at index N"); the rest (counts zeroed while a reader lives) open, not in a task | found by OB198's fix, 2026-12-10; read only |
+| OB200 | open; not in a task | found by OB141's fix, 2026-12-10; read only |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
