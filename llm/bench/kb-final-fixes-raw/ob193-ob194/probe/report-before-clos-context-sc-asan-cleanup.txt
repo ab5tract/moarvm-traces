@@ -1,0 +1,70 @@
+--- before-clos-context-sc-asan-cleanup: clos clos-sc slot - context-sc alloc --full-cleanup ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 66
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read
+A first: caught: Invalid dependencies table index encountered (index 99)
+B second: the closure returned
+call: 
+code object: concrete
+collected
+call after the collections: 
+done
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==561362==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000058 (pc 0x7fc6b5db5338 bp 0x7ffcedce59d0 sp 0x7ffcedce5970 T0)
+==561362==The signal is caused by a READ memory access.
+==561362==HINT: address points to the zero page.
+    #0 0x7fc6b5db5338 in gc_free.6098 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:164:28
+    #1 0x7fc6b5bf1c25 in gc.collect.freeGen2Unmarked <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:850:44
+    #2 0x7fc6b5bf5908 in gc.orchestrate.globalDestruction <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:1170:29
+    #3 0x7fc6b5bf5908 in MVM_gc_global_destruction <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:1197:22
+    #4 0x7fc6b6021e5f in MVM_vm_destroy_instance <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:773:5
+    #5 0x000001002ce8 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:395:9
+    #6 0x7fc6b4627780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7fc6b46278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+==561362==Register values:
+rax = 0x00000fc2d67efe1f  rbx = 0x00000000000007e0  rcx = 0x000000000000000b  rdx = 0x00007e16b3f7f0f8  
+rdi = 0x00007ea6b35f0cf0  rsi = 0x00007e16b3f7f0f8  rbp = 0x00007ffcedce59d0  rsp = 0x00007ffcedce5970  
+ r8 = 0x0000000000000001   r9 = 0x0000000000000020  r10 = 0x00007fffffffff01  r11 = 0xd5f49af46e241001  
+r12 = 0x00007e16b3f7f0e0  r13 = 0x0000000000002000  r14 = 0x0000000000000058  r15 = 0x0000000000000000  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:164:28 in gc_free.6098
+==561362==ABORTING
+--- before-clos-context-sc-asan-cleanup: clos clos-sc slot - context-sc alloc --full-cleanup ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 66
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read
+A first: caught: Invalid dependencies table index encountered (index 99)
+B second: the closure returned
+call: 
+code object: concrete
+collected
+call after the collections: 
+done
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==561390==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000058 (pc 0x7f06e95b5338 bp 0x7fffdf2dd550 sp 0x7fffdf2dd4f0 T0)
+==561390==The signal is caused by a READ memory access.
+==561390==HINT: address points to the zero page.
+    #0 0x7f06e95b5338 in gc_free.6098 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:164:28
+    #1 0x7f06e93f1c25 in gc.collect.freeGen2Unmarked <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:850:44
+    #2 0x7f06e93f5908 in gc.orchestrate.globalDestruction <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:1170:29
+    #3 0x7f06e93f5908 in MVM_gc_global_destruction <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:1197:22
+    #4 0x7f06e9821e5f in MVM_vm_destroy_instance <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:773:5
+    #5 0x000001002ce8 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:395:9
+    #6 0x7f06e7e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f06e7e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+==561390==Register values:
+rax = 0x00000faadcdc6117  rbx = 0x00000000000007a0  rcx = 0x000000000000000b  rdx = 0x00007d56e6e308b8  
+rdi = 0x00007de6e6df0cf0  rsi = 0x00007d56e6e308b8  rbp = 0x00007fffdf2dd550  rsp = 0x00007fffdf2dd4f0  
+ r8 = 0x0000000000000001   r9 = 0x0000000000000020  r10 = 0x00007fffffffff01  r11 = 0x7c861dc2d7482401  
+r12 = 0x00007d56e6e308a0  r13 = 0x0000000000002000  r14 = 0x0000000000000058  r15 = 0x0000000000000000  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:164:28 in gc_free.6098
+==561390==ABORTING

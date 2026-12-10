@@ -1,0 +1,24 @@
+kbn2-a4: nqp-serialization-04-repossession.t: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m --full-cleanup <home>/code/raku/x.core/zmoarz/rakudo/nqp/t/serialization/04-repossession.t (cwd .superpowers/pb/kbn2-work/leak): exit 0
+1..22
+ok 1 - the object deserializes and has the value from before the repossesion
+ok 2 - the object stars out in the old sc
+ok 3 - the reposses object has a correct value
+ok 4 - the object is repossesed into the new sc
+ok 5 - we don't have any conflicts
+ok 6 - nqp::neverrepossess has the correct return value
+ok 7 - the object deserializes and has the value from before the attempted repossesion
+ok 8 - neverrepossess prevents the object from being repossessed
+ok 9 - we don't have any conflicts
+ok 10 - the object deserializes and has the value from before the attempted repossesion
+ok 11 - the object deserializes and has the value from before the attempted repossesion
+ok 12 - nqp::scwbdisable turns off object repossession
+ok 13 - nqp::scwbenable turns on object repossession
+ok 14 - we don't have any conflicts
+ok 15 - the object deserializes and has the value from before the repossesion
+ok 16 - object has the base type before repossession
+ok 17 - object doesn't have the subclass type before repossession
+ok 18 - object has the base type after repossession
+ok 19 - object has the subclass type after repossesion
+ok 20 - the object has the correct value in an original attribute
+ok 21 - the object has the correct value in an added attribute
+ok 22 - we don't have any conflicts

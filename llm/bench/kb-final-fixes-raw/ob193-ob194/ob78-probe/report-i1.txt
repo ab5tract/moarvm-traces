@@ -1,0 +1,64 @@
+--- kbn2-c4 spesh row-start FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbn2-work/ob78-probe/i1/work-kbn2-c4-spesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:34  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)
+--- kbn2-c4 nospesh row-start FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbn2-work/ob78-probe/i1/work-kbn2-c4-nospesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:30  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)
+--- kbn2-zz spesh row-start FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbn2-work/ob78-probe/i1/work-kbn2-zz-spesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:34  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)
+--- kbn2-zz nospesh row-start FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbn2-work/ob78-probe/i1/work-kbn2-zz-nospesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:30  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)

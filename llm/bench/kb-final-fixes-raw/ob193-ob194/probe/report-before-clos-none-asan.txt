@@ -1,0 +1,24 @@
+--- before-clos-none-asan: clos clos-sc slot - none alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+A read
+A first: 7
+B second: the closure returned
+call: 7
+code object: concrete
+collected
+call after the collections: 7
+done
+--- before-clos-none-asan: clos clos-sc slot - none alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+A read
+A first: 7
+B second: the closure returned
+call: 7
+code object: concrete
+collected
+call after the collections: 7
+done

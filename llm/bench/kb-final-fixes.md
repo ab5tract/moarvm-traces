@@ -543,3 +543,246 @@ has no LeakSanitizer report.
   does not change it.
 - Rakudo's `make test` was not run on `kbp-zz` (not asked; the change is in a free path only).
 - The review's I2 (P6opaque stub with NULL `REPR_data`), M1-M3 are not touched by this fix.
+
+## 7. OB193 and OB194
+
+The owner's ruling of 2026-12-10: "yes on OB193; yes on OB194". These are the review's I2 (OB193) and M2 (OB194), and
+M1 bears on the probes ("OB78 and OB92, reviewed 2026-12-10", `kb-reviews.md`). Two C commits on `zig-known-bugs`,
+after `fa076f1f3`. Outputs are in `kb-final-fixes-raw/ob193-ob194/` (the home directory is written `<home>`).
+
+| item | commit | test | fails before the fix | rows changed |
+|---|---|---|---|---|
+| OB193 | `091b13ef5` An object of an STable stub without REPR data is marked and freed (OB193) | three unit tests (7.1); the review's `ROBOpaque.nqp` with `full-gc.nqp` (`probe/`) | yes: the three children die of SIGSEGV (`logs/ob193-unit-before-default.log`); the probe exits 139, or 66 under ASan (7.3) | none |
+| OB194 | `1db91c0b0` A refused load empties the code slots of the closures its run stored (OB194) | a new row of the OB78 demand test and an extended unwind test (7.2); the probe `probe/clos-sc.nqp` | yes: both tests, with the new list declared and not used (`logs/ob194-unit-before-default.log`); the probe returns the closure (7.3) | none |
+
+### 7.1 OB193 (READ, RUN)
+
+**The defect (READ).** `stub_stable` allocates the STable stub and calls the REPR's `deserialize_stable_size`, which
+sets the size. `stub_object` then allocates objects of it with that size (P6opaque's `allocate` only checks
+`st->size`). The REPR sets `st->REPR_data` at the end of the row's read (P6opaque.c, `deserialize_repr_data`). A row
+that is refused before then leaves the STable, and every object stubbed of it, without REPR data. Before OB78 such an
+object stayed in its slot, and a full collection marked it: P6opaque `gc_mark` read `repr_data->...` (P6opaque.c 144
+at `fa076f1f3`). After OB78 the object is out of its slot and is freed: `gc_free` read `repr_data->gc_cleanup_slots`
+(164).
+
+**The fix (READ).** The per-object hooks that the collector and the heap snapshot call now return first when the
+STable has no REPR data. Such an object is zeroed (gen2 allocation) and holds nothing. This is the same check that
+`gc_free_repr_data` and `gc_mark_repr_data` already make.
+- P6opaque: `gc_mark` returns; `gc_free` skips the loop over nested REPRs, and still frees a replaced body.
+- VMArray: `unmanaged_size` returns 0 and `describe_refs` returns, in C (VMArray.c) and in Zig (`elements.zig`
+  `unmanagedSize`, `mark.zig` `describeRefs`). `gc_mark` already returned for an empty array before its read. The
+  Zig follows the C, as the rule says (a bug found in the C is fixed in both).
+- NativeRef, CStruct, CPPStruct and CUnion: `gc_mark` returns. CStruct and CArray: `unmanaged_size` returns 0.
+- The `VMArray.c` line references in the Zig comments (`elements.zig`, `spesh.zig`, `vmarray_serial_test.zig`) follow
+  the moved lines (4 more past `unmanaged_size`, 9 more past `describe_refs`). No other file refers to lines of the changed C files.
+
+**The REPRs checked (READ).** The hooks the collector calls on an object are `gc_mark`, `gc_free` (and through it a
+nested `gc_cleanup`) and `unmanaged_size` (collect.c, at promotion). The heap snapshot calls `describe_refs`, or
+`gc_mark` without it, and `unmanaged_size` (heapsnapshot.c 474-481). A table of each C REPR's hooks that name
+`REPR_data` was made from the REPR tables, and then each was read:
+
+| REPR | hook | before | now |
+|---|---|---|---|
+| P6opaque | `gc_mark`, `gc_free` | read at once | fixed |
+| VMArray (C and Zig) | `unmanaged_size`, `describe_refs` | read at once | fixed |
+| VMArray (C and Zig) | `gc_mark`, `gc_free` | `gc_mark` returns for `elems == 0` first; `gc_free` does not read it | unchanged |
+| NativeRef | `gc_mark` | read at once (`ref_kind`) | fixed |
+| CStruct, CPPStruct, CUnion | `gc_mark` | read at once (`num_child_objs`) | fixed |
+| CStruct, CArray | `unmanaged_size` | read at once | fixed |
+| CArray | `gc_cleanup` (from `gc_free`) | reads only when `body->managed`, which is 0 in a stub | unchanged |
+| MultiDimArray | `gc_mark` | reads only when `body->slots.any`, NULL in a stub; `allocate` refuses without REPR data, so the reader cannot stub an object | unchanged |
+| P6int, P6num, P6str (C and Zig), P6bigint, the other C REPRs | all | do not read REPR data in these hooks | unchanged |
+
+Whether a program can reach the native-call rows is not shown. A unit written by NQP or Rakudo has no instances of
+them (the review: "Missing serialize REPR function" for CStruct and CArray). A damaged unit can name any STable in a
+concrete object row, and `stub_object` calls the REPR's `allocate` for it, so they are fixed with the rest.
+
+**Unit tests (RUN).** Each runs the hook in a forked child (`childRun`):
+- "an object whose STable has no REPR data is marked and freed by full collections (OB193)" (`p6opaque_test.zig`):
+  a P6opaque type made by `type_object_for`, its size set as the reader sets it, no REPR data, and an object of it
+  in the second generation. The object is rooted, and one full collection is made (the promoted-bytes count is
+  raised past the threshold of `is_full_collection`); then it is not rooted, and a second full collection frees it.
+  Before the fix the child died of SIGSEGV after "REPR data: none", at the first collection
+  (`logs/ob193-unit-before-default.log`, and `logs/ob193-unit-p6opaque-unfixed.log` with only P6opaque.c taken back
+  to `fa076f1f3`, after the test was corrected: its first version compared an STable pointer that the first
+  collection moves).
+- "on a stubbed STable without REPR data the heap snapshot's hooks read nothing (OB193)"
+  (`vmarray_elements_test.zig`): `unmanaged_size` and `describe_refs` on an empty array whose type's REPR data is
+  taken away, the Zig functions and the linked library's (C or Zig as `-Dzig-reprs` selects). Before: SIGSEGV.
+- "the collector's hooks of an object whose STable has no REPR data read none (OB193)" (`nativecall_rows_test.zig`):
+  `gc_mark` of NativeRef, CStruct, CPPStruct and CUnion, and `unmanaged_size` of CStruct and CArray, on an object
+  of a fresh STable sized by the REPR's `deserialize_stable_size`. Before: SIGSEGV at row 0 (NativeRef `gc_mark`).
+  A later row did not run before the fix, because the test stops at the first failed row.
+
+### 7.2 OB194 (READ, RUN)
+
+**The defect (READ).** `deserialize_closure` clones the static code and binds the clone into `codes_list`, which is
+the context's `root_codes`. It then reads the closure's code object (`MVM_sc_get_object`, which stubs it if needed),
+its name and its outer context (`deserialize_context`). A refusal after the bind removes the reader. Since OB78 it
+also empties the code object's slot, but the clone stays in `root_codes`. The clone holds the stub of its code
+object, and no outer context if the refusal came first. `MVM_sc_get_code` returns a non-null entry of a context
+that is not working, without a demand. `MVM_serialization_demand_code` without a reader returns it too. So another
+context's reader that refers to the closure is handed it.
+
+**The fix (READ).**
+- The reader has a third list, `run_stored_closures` (`serialization.h`). `deserialize_closure` adds the code slot
+  to it after the bind. It is the only place that stores into the code list during a run.
+- `end_run` clears it with the other two.
+- `empty_run_stubbed_slots` (called by `free_reader`, for `fail_deserialize` and the unwinder) binds NULL into each
+  recorded slot of `codes_list` that is within its elements. NULL is what an unread slot holds.
+  `MVM_serialization_free_reader_blocks` frees the list, so both the free path and SCRef's `gc_free` free it.
+- A later lookup finds an empty slot of a context without a reader. `MVM_sc_get_code` sends it to the demand, and
+  the demand refuses it with E1's text for codes: "No code object at index 2 of serialization context 'ROB194_A': the
+  slot is empty and the context has no reader (a load of it failed, or nothing was stored there)". E1 has a code
+  text (`throw_empty_slot_without_reader`, slot kind "code object"), so no other refusal was needed.
+- The unwinder's comment no longer says the code objects the run read stay. It now says: the closures the run stored
+  are emptied too; what stays is a repossession's slot, the static code objects, the contexts the run read (they are
+  reached only through the closures, and the reader's array of them goes with the reader), and what earlier runs
+  returned. `empty_run_stubbed_slots` and `end_run` say the same.
+- Not touched: the contexts the run read, the clone's tags (its context is still the clone's SC), and
+  `MVM_sc_disclaim`, which demands each empty code slot and so now throws for an emptied closure, as for any other
+  empty slot.
+
+**Unit tests (RUN).**
+- The OB78 demand test is now "a refused demand leaves no stub in its slot, nor its closure in the code list (OB78,
+  OB194)" (`serialization_demand_test.zig`). It has a new row, `.code`: code slot 0 holds a static code object (a
+  `BOOTCode` instance), and slot 1 is closure 0, whose row names string 5 of a heap of one string. The lookup of slot
+  1 clones slot 0 into slot 1 and is refused when it reads the name ("Attempt to read past end of string heap
+  (index 5)"). At exit the child reports the code slots. Before: "code slot 1: holds the closure". After: "code slot
+  1: empty; code slot 0: kept".
+- The OB78 unwind test is now "a removed reader empties the slots its run stubbed and the code slots of its
+  closures, and only those" (`serialization_unwind_test.zig`). The code list has four entries, and the run's record
+  holds 3 and 7 (past the end). After the unwinder, slot 3 is empty, slots 0 to 2 are kept, and there are still four
+  elements.
+- Both failed before the fix (`logs/ob194-unit-before-default.log`), with the field declared in `serialization.h`
+  and not used, so that the second could be built.
+
+### 7.3 The probes (RUN)
+
+`probe/probe.sh` runs each probe in both settings. It uses the probe's nqp on the plain prefixes, and `kba-zz`'s nqp
+under ASan on `*-a4`. `probe/before.sh TAG ...` runs the set:
+- OB193: the review's `ROBOpaque.nqp` (STable 3, `row-start`) with `use-rob.nqp` and `full-gc.nqp`, not changed,
+  in two modes: `alloc` (the review's run: about 60 MiB promoted between collections) and `heap`. In `heap` mode the
+  copy of `use-rob.nqp` is given the heap profiler's `path`, which it needs (`profile.c`); without it the mode exits
+  1 at `nqp::mvmstartprofile`. Also `ROBArray.nqp` (VMArray, STable 3, `row-start`) in `heap` mode, and the
+  undamaged `ROBOpaque` as the control.
+- OB194: `probe/clos-sc.nqp`, two contexts made with `nqp::serialize` in a first run (`ROB_STEP=write`), as nqp's
+  `t/serialization/03-closures.t` makes them. A precompiled NQP unit cannot hold a closure taken at compile time: a
+  `my constant` closure fails to compile ("Missing serialize REPR function for REPR MVMCode", or "missing static
+  code ref for closure"). Context A holds a type (object 0), a hash (object 1) whose `do` is a closure of static code
+  1 with an outer context (`$x = 7`), and that closure's code object (object 3, an instance of the type). Context
+  B's object 0 is a hash with the same closure, which B refers to by its index in A's code list (2).
+  `probe/damage-closure.py` damages, in `a.ser`, the closure's context row:
+  - `context-sc`: the static code's context becomes 99 (`fail_deserialize`, "Invalid dependencies table index");
+  - `context-code`: its index becomes 999999 (the unwinder: "Probable version skew ... no code ref").
+
+  The second run (`ROB_STEP=read`) asks for A's object 1, which is the first demand and reads the closure. It then
+  reads B and asks for its object 0: B's reader looks the closure up in A, which is the second demand. If B returned
+  the closure, the run calls it, looks at its code object, runs two nursery collections, and calls it again. On the
+  ASan prefix this runs with `detect_leaks=1`, and `context-sc` runs once more with `--full-cleanup`.
+
+"Before" is `kbp-*`, whose `src/` is that of `fa076f1f3` (`exits-before.txt`, `report-before-*.txt`). "After" is
+`kbn2-*` at `1db91c0b0` (`exits-after.txt`, `report-after-*.txt`). Each cell is both settings.
+
+| probe | before: `kbp-c4`, `kbp-zz` | before: `kbp-a4` | after: `kbn2-c4`, `kbn2-zz` | after: `kbn2-a4` |
+|---|---|---|---|---|
+| ROBOpaque, no damage | exit 0, "first: 7 ... second: 7" | exit 0 | the same | the same |
+| ROBOpaque `row-start`, `alloc` | **exit 139** after "first: caught: Invalid dependencies table index encountered (index 24)" | **exit 66**: SEGV in `gc_free` P6opaque.c:164, from `freeGen2Unmarked` | exit 0, "second: caught: No object at index 7 of serialization context 'ROBOpaque.nqp': the slot is empty ..." | exit 0, the same, no ASan report |
+| ROBOpaque `row-start`, `heap` | exit 0, second refused as after | exit 0 | exit 0 | exit 0 |
+| ROBArray `row-start`, `heap` | exit 0, "second: caught: No object at index 5 ..." | exit 0 | the same | the same |
+| clos-sc, no damage | exit 0, "B second: the closure returned", "call: 7" twice | exit 0, no LeakSanitizer report | the same | the same |
+| clos-sc `context-sc` | exit 0, **"B second: the closure returned"**, "call: " (empty, not 7), "code object: concrete" | the same, exit 0 | exit 0, "B second: caught: No code object at index 2 of serialization context 'ROB194_A': the slot is empty and the context has no reader ..." | the same, exit 0, no report |
+| clos-sc `context-code` | the same as `context-sc` | the same, exit 0 | the same as `context-sc` | the same, exit 0, no report |
+| clos-sc `context-sc`, `--full-cleanup` | (not run) | **exit 66**: SEGV in `gc_free` P6opaque.c:164, from `freeGen2Unmarked` in `MVM_gc_global_destruction` | (not run) | exit 0, no report |
+
+- The last row is OB193 reached through OB194. The demand of A's object 1 stubs the code object (object 3) and,
+  through `read_object_table_entry`, the STable of its type (a nested demand, which only stubs). The context row is
+  refused before the work loop reads that STable. So the code object has an STable without REPR data, and global
+  destruction frees it.
+- The `heap` rows do not reach the stub. The heap profiler makes a collection full only past the same 20 MiB minimum
+  (`is_full_collection` checks the minimum first). So `force_gc` alone, which is all that `rob_full_gc` does in
+  that mode, freed nothing. After OB78 the snapshot also does not reach a stub that is out of its slot. The review's
+  note on `full-gc.nqp` ("every collection is then full") does not hold. No probe of this record calls VMArray's
+  `describe_refs` or `unmanaged_size` on a stub. That fix rests on the unit test.
+- Before the fix, in the `clos-sc` runs, the closure is called with no outer context. Its `$x` reads as null, and
+  the call prints an empty string.
+
+**OB78's probe and leak run (RUN).**
+- `ob78-probe.sh` is `ob78-leak/probe.sh` on the `kbn2-*` prefixes (outputs `ob78-probe/`). It runs the final
+  review's `run.sh` in `row-start` mode, both settings, in two forms: `second` and `i1`. They run on `kbn2-c4` and
+  `kbn2-zz`, and on `kbn2-a4` with `detect_leaks=0`, plus `second` once more with `detect_leaks=1`. All 14 runs exit
+  0. With the prefix names, the work directories and the ASan PIDs made equal, each report has 0 differing lines
+  from its row in `ob78-leak/probe/`.
+- `leak.sh` is `ob78-leak/leak.sh`, writing to `leak/` and working in `kbn2-work/leak`. On `kbn2-a4` all 7
+  programs exit 0 with no LeakSanitizer report, and no test file prints `not ok` (`leak/summary.tsv`).
+
+### 7.4 Builds, units, rows, suites (RUN)
+
+**Builds.** All three are at `1db91c0b0`, built with `PB_BUILD_MAX_LOAD=12 sh pb-base-raw/build.sh`. Each exits 0,
+and the version of each is `2026.11-656-g1db91c0b0` (`logs/build.tsv`).
+
+| prefix | options |
+|---|---|
+| `kbn2-c4` | `-Dzig-reprs=false` |
+| `kbn2-zz` | (default) |
+| `kbn2-a4` | `-Dzig-reprs=false -Dasan=true` |
+
+**Units.** `kb-final-fixes-raw/unit.sh ob193-ob194/unit` ran at `1db91c0b0`. The three selections all exit 0, each
+with Build Summary 93/93 steps and 368/380 tests passed (12 skipped) (`unit/unit.tsv`):
+
+| root | each of default, VMArray, false | at 6.3 |
+|---|---|---|
+| repr-test | 190 pass | 187 |
+| gc-test | 62 pass, 5 skip | the same |
+| shim-test | 13 pass | the same |
+| hash-str-test | 103 pass, 7 skip | the same |
+
+`repr-test` has the three new tests of OB193. OB194 changed two existing tests: it added a row to one and checks
+to the other.
+
+**Rows.** `ob193-ob194/rows.sh` (`ob78-ob92/rows.sh` without KB4) ran KB2 `run.sh` and `run-part2.sh` and KB3
+`run.sh` on `kbn2-zz`, and the same on `kbn2-a4` under ASan, with `kba-zz`'s nqp and the evidence's options
+(`kb-evidence-raw/master.sh`). `ob193-ob194/compare.py` (`ob78-ob92/compare.py` for these prefixes) compares each
+output with the evidence's tip row (`kb-evidence-raw/rows/<dir>/kbt-*`) and with OB78's row
+(`ob78-ob92/rows/<dir>/kbq-*`). It first normalises paths, prefix names, ASan PIDs and addresses
+(`rows/compare.txt`).
+
+All 24 comparisons have 0 differing lines: three scripts, two builds, two settings, and two rows to compare with. No
+row changed, and none was meant to. The rows do not reach a full collection that meets an object of a refused
+STable row, or a closure whose read is refused. The changes intended are the probes' rows in 7.3.
+
+**Suites on `kbn2-zz`.** Both ran through `pb-maketest-driver.sh` (`suites/`). The probes map
+`kbn2-zz/lib/libmoar.so`.
+- nqp: PASS, Files=150, Tests=13746. The verdict list is byte-identical to `ob78-leak/suites/nqp-kbp-zz.list`.
+- Rakudo `make test`: exit 2, Files=600, Tests=11182. The one notok is `t/04-nativecall/02-simple-args.t`, as before.
+  The verdict list is byte-identical to `ob78-ob92/suites/rakudo-kbq-zz.list` and to `suites/rakudo-kbr-zz.list`.
+
+### 7.5 Prefixes and files left
+
+- Prefixes `kbn2-c4`, `kbn2-zz` and `kbn2-a4` are under `<MoarVM>/.superpowers/pb/`, at `1db91c0b0`.
+- The work directory `.superpowers/pb/kbn2-work/` holds the probes' (`probe/`), the leak run's, OB78's probe's and
+  the rows' work directories, the unit logs as written, and the drafts. It is not committed.
+
+### 7.6 What I am unsure about
+
+- **A full collection after a closure is read through `nqp::deserialize` panics, with no damage.** The first form of
+  `clos-sc.nqp` ran `rob_full_gc` (`full-gc.nqp`) after the undamaged demand of A's object 1. It panicked with
+  "MoarVM panic: Internal error: invalid thread ID ... in GC work pass" (or "zeroed target thread ID") on `kbp-c4`,
+  `kbp-zz`, `kbt-zz` and `kbq-d4`. On `kbp-a4` it panicked the same way, with no ASan report.
+  - Narrowed: reading A without a demand, or a demand of object 0, 2 or 3 (0 is the type, 3 the code object), then
+    full collections: no panic. A demand of object 1 (the hash, which reads the closure and its context): panic. Nursery
+    collections alone: no panic.
+  - The `kbq-d4` backtrace ends in `pushWorkToThreadInTray` from `passLeftoverWork`: a collectable whose owner field
+    is garbage was on the worklist.
+  - It is not caused by either fix (it happens on `kbt-zz`, the evidence's tip), and it was not investigated
+    further. The probe was changed to nursery collections. It may be a defect in reading closures or contexts (an
+    unmarked reference from a deserialized frame, perhaps), or a misuse in the probe: the closure's static code
+    refs come from a second compilation of the same file. A register row is for the owner.
+- **The native-call REPRs and NativeRef.** Their fixes rest on the unit test alone. No program was found that
+  stubs an instance of them.
+- **`gc_free` of P6opaque alone.** The unit test's first collection crashed in `gc_mark` before the fix. That the
+  second collection, which now prints "freed", ran `gc_free` on the object is read from the code (an unrooted gen2
+  object at a full collection), not observed. ASan's `gc_free` SEGV in the `alloc` probe before and its absence after
+  is the evidence for `gc_free`.
+- **OB194's emptied clone.** An object the failed run read can still hold the clone (for example A's hash, which is
+  now out of its slot), as an object holds an emptied stub under OB78. Nothing in the program was handed either.

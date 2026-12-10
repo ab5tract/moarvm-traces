@@ -1,0 +1,8 @@
+kbn2-a4: nqp-nqp-002-if.t: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m --full-cleanup <home>/code/raku/x.core/zmoarz/rakudo/nqp/t/nqp/002-if.t (cwd .superpowers/pb/kbn2-work/leak): exit 0
+1..6
+ok 1 # on one line
+ok 2 # statements following if are okay
+ok 3 # multi-line if
+ok 4 # multi-line if, false condition causes block not to execute
+ok 5 # postfix statement modifier form (true)
+ok 6 # postfix statement modifier form (false)

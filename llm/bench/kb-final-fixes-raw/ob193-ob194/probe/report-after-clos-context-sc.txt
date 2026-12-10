@@ -1,0 +1,40 @@
+--- after-clos-context-sc: clos clos-sc slot - context-sc alloc  kbn2-c4 spesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read
+A first: caught: Invalid dependencies table index encountered (index 99)
+B second: caught: No code object at index 2 of serialization context 'ROB194_A': the slot is empty and the context has no reader (a load of it failed, or nothing was st
+collected
+done
+--- after-clos-context-sc: clos clos-sc slot - context-sc alloc  kbn2-c4 nospesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read
+A first: caught: Invalid dependencies table index encountered (index 99)
+B second: caught: No code object at index 2 of serialization context 'ROB194_A': the slot is empty and the context has no reader (a load of it failed, or nothing was st
+collected
+done
+--- after-clos-context-sc: clos clos-sc slot - context-sc alloc  kbn2-zz spesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read
+A first: caught: Invalid dependencies table index encountered (index 99)
+B second: caught: No code object at index 2 of serialization context 'ROB194_A': the slot is empty and the context has no reader (a load of it failed, or nothing was st
+collected
+done
+--- after-clos-context-sc: clos clos-sc slot - context-sc alloc  kbn2-zz nospesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read
+A first: caught: Invalid dependencies table index encountered (index 99)
+B second: caught: No code object at index 2 of serialization context 'ROB194_A': the slot is empty and the context has no reader (a load of it failed, or nothing was st
+collected
+done

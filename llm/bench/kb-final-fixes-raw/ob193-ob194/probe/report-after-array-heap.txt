@@ -1,0 +1,42 @@
+--- after-array-heap: rob ROBArray slot 3 row-start heap  kbn2-c4 spesh: exit 0
+STable 3 (VMArray), mode row-start: byte 492, 144 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBArray.nqp': the slot is empty and the context has no reader (a load of
+done
+--- after-array-heap: rob ROBArray slot 3 row-start heap  kbn2-c4 nospesh: exit 0
+STable 3 (VMArray), mode row-start: byte 492, 144 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBArray.nqp': the slot is empty and the context has no reader (a load of
+done
+--- after-array-heap: rob ROBArray slot 3 row-start heap  kbn2-zz spesh: exit 0
+STable 3 (VMArray), mode row-start: byte 492, 144 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBArray.nqp': the slot is empty and the context has no reader (a load of
+done
+--- after-array-heap: rob ROBArray slot 3 row-start heap  kbn2-zz nospesh: exit 0
+STable 3 (VMArray), mode row-start: byte 492, 144 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBArray.nqp': the slot is empty and the context has no reader (a load of
+done
+--- after-array-heap: rob ROBArray slot 3 row-start heap  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbn2-a4 spesh: exit 0
+STable 3 (VMArray), mode row-start: byte 492, 144 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBArray.nqp': the slot is empty and the context has no reader (a load of
+done
+--- after-array-heap: rob ROBArray slot 3 row-start heap  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbn2-a4 nospesh: exit 0
+STable 3 (VMArray), mode row-start: byte 492, 144 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBArray.nqp': the slot is empty and the context has no reader (a load of
+done

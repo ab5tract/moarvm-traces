@@ -1,0 +1,48 @@
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  kbp-c4 spesh: exit 0
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  kbp-c4 nospesh: exit 0
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  kbp-zz spesh: exit 0
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  kbp-zz nospesh: exit 0
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 0
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-final-fixes-raw/ob193-ob194/probe/probe.sh: line 36: 560494 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" ROB_FULL=$full ROB_STEP=read $env_set $asan_env timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" ${PROBE_FLAGS:-} use.nqp ) > "$work/out.txt" 2>&1
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-final-fixes-raw/ob193-ob194/probe/probe.sh: line 36: 560532 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" ROB_FULL=$full ROB_STEP=read $env_set $asan_env timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" ${PROBE_FLAGS:-} use.nqp ) > "$work/out.txt" 2>&1
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-final-fixes-raw/ob193-ob194/probe/probe.sh: line 36: 560560 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" ROB_FULL=$full ROB_STEP=read $env_set $asan_env timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" ${PROBE_FLAGS:-} use.nqp ) > "$work/out.txt" 2>&1
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-final-fixes-raw/ob193-ob194/probe/probe.sh: line 36: 560590 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" ROB_FULL=$full ROB_STEP=read $env_set $asan_env timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" ${PROBE_FLAGS:-} use.nqp ) > "$work/out.txt" 2>&1
+--- before-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  kbp-c4 spesh: exit 139
+--- before-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  kbp-c4 nospesh: exit 139
+--- before-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  kbp-zz spesh: exit 139
+--- before-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  kbp-zz nospesh: exit 139
+--- before-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 66
+--- before-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 66
+--- before-opaque-heap: rob ROBOpaque slot 3 row-start heap  kbp-c4 spesh: exit 0
+--- before-opaque-heap: rob ROBOpaque slot 3 row-start heap  kbp-c4 nospesh: exit 0
+--- before-opaque-heap: rob ROBOpaque slot 3 row-start heap  kbp-zz spesh: exit 0
+--- before-opaque-heap: rob ROBOpaque slot 3 row-start heap  kbp-zz nospesh: exit 0
+--- before-opaque-heap: rob ROBOpaque slot 3 row-start heap  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 0
+--- before-opaque-heap: rob ROBOpaque slot 3 row-start heap  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 0
+--- before-array-heap: rob ROBArray slot 3 row-start heap  kbp-c4 spesh: exit 0
+--- before-array-heap: rob ROBArray slot 3 row-start heap  kbp-c4 nospesh: exit 0
+--- before-array-heap: rob ROBArray slot 3 row-start heap  kbp-zz spesh: exit 0
+--- before-array-heap: rob ROBArray slot 3 row-start heap  kbp-zz nospesh: exit 0
+--- before-array-heap: rob ROBArray slot 3 row-start heap  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 0
+--- before-array-heap: rob ROBArray slot 3 row-start heap  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 0
+--- before-clos-none: clos clos-sc slot - none alloc  kbp-c4 spesh: exit 0
+--- before-clos-none: clos clos-sc slot - none alloc  kbp-c4 nospesh: exit 0
+--- before-clos-none: clos clos-sc slot - none alloc  kbp-zz spesh: exit 0
+--- before-clos-none: clos clos-sc slot - none alloc  kbp-zz nospesh: exit 0
+--- before-clos-none-asan: clos clos-sc slot - none alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 0
+--- before-clos-none-asan: clos clos-sc slot - none alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 0
+--- before-clos-context-sc: clos clos-sc slot - context-sc alloc  kbp-c4 spesh: exit 0
+--- before-clos-context-sc: clos clos-sc slot - context-sc alloc  kbp-c4 nospesh: exit 0
+--- before-clos-context-sc: clos clos-sc slot - context-sc alloc  kbp-zz spesh: exit 0
+--- before-clos-context-sc: clos clos-sc slot - context-sc alloc  kbp-zz nospesh: exit 0
+--- before-clos-context-sc-asan: clos clos-sc slot - context-sc alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 0
+--- before-clos-context-sc-asan: clos clos-sc slot - context-sc alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 0
+--- before-clos-context-code: clos clos-sc slot - context-code alloc  kbp-c4 spesh: exit 0
+--- before-clos-context-code: clos clos-sc slot - context-code alloc  kbp-c4 nospesh: exit 0
+--- before-clos-context-code: clos clos-sc slot - context-code alloc  kbp-zz spesh: exit 0
+--- before-clos-context-code: clos clos-sc slot - context-code alloc  kbp-zz nospesh: exit 0
+--- before-clos-context-code-asan: clos clos-sc slot - context-code alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 0
+--- before-clos-context-code-asan: clos clos-sc slot - context-code alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 0
+--- before-clos-context-sc-asan-cleanup: clos clos-sc slot - context-sc alloc --full-cleanup ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 66
+--- before-clos-context-sc-asan-cleanup: clos clos-sc slot - context-sc alloc --full-cleanup ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 66

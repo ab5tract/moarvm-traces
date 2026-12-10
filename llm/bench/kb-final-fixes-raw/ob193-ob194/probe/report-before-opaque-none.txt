@@ -1,0 +1,36 @@
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  kbp-c4 spesh: exit 0
+loaded
+first: 7
+collected twice
+second: 7
+done
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  kbp-c4 nospesh: exit 0
+loaded
+first: 7
+collected twice
+second: 7
+done
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  kbp-zz spesh: exit 0
+loaded
+first: 7
+collected twice
+second: 7
+done
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  kbp-zz nospesh: exit 0
+loaded
+first: 7
+collected twice
+second: 7
+done
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 0
+loaded
+first: 7
+collected twice
+second: 7
+done
+--- before-opaque-none: rob ROBOpaque slot 3 none alloc  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 0
+loaded
+first: 7
+collected twice
+second: 7
+done

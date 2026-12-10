@@ -1,0 +1,26 @@
+--- before-clos-context-sc-asan: clos clos-sc slot - context-sc alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 spesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read
+A first: caught: Invalid dependencies table index encountered (index 99)
+B second: the closure returned
+call: 
+code object: concrete
+collected
+call after the collections: 
+done
+--- before-clos-context-sc-asan: clos clos-sc slot - context-sc alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbp-a4 nospesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read
+A first: caught: Invalid dependencies table index encountered (index 99)
+B second: the closure returned
+call: 
+code object: concrete
+collected
+call after the collections: 
+done
