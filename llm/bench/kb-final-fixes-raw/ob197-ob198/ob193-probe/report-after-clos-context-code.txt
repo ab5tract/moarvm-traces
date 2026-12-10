@@ -1,0 +1,40 @@
+--- after-clos-context-code: clos clos-sc slot - context-code alloc  kbm2-c4 spesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read
+A first: caught: Probable version skew in pre-compiled 'ROB194_A' (cause: no code ref at index 999999)
+B second: caught: No code object at index 2 of serialization context 'ROB194_A': the slot is empty and the context has no reader (a load of it failed, or nothing was st
+collected
+done
+--- after-clos-context-code: clos clos-sc slot - context-code alloc  kbm2-c4 nospesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read
+A first: caught: Probable version skew in pre-compiled 'ROB194_A' (cause: no code ref at index 999999)
+B second: caught: No code object at index 2 of serialization context 'ROB194_A': the slot is empty and the context has no reader (a load of it failed, or nothing was st
+collected
+done
+--- after-clos-context-code: clos clos-sc slot - context-code alloc  kbm2-zz spesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read
+A first: caught: Probable version skew in pre-compiled 'ROB194_A' (cause: no code ref at index 999999)
+B second: caught: No code object at index 2 of serialization context 'ROB194_A': the slot is empty and the context has no reader (a load of it failed, or nothing was st
+collected
+done
+--- after-clos-context-code: clos clos-sc slot - context-code alloc  kbm2-zz nospesh: exit 0
+written: A has 4 objects, B 1
+closure 0: static code 0/1, context 1, code object 0/3
+context 0: static code 0/0, outer 0
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read
+A first: caught: Probable version skew in pre-compiled 'ROB194_A' (cause: no code ref at index 999999)
+B second: caught: No code object at index 2 of serialization context 'ROB194_A': the slot is empty and the context has no reader (a load of it failed, or nothing was st
+collected
+done

@@ -1,0 +1,282 @@
+--- after: ob197-str kbm2-c4 ROB_HOLD=str ROB_WHAT=demand: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob197-code kbm2-c4 ROB_HOLD=code ROB_WHAT=demand: exit 0
+written: A has 4 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob198-refused-sc kbm2-c4  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-refused-code kbm2-c4  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-lazy kbm2-c4  ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-never kbm2-c4  ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done
+--- after: ob197-str kbm2-zz ROB_HOLD=str ROB_WHAT=demand: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob197-code kbm2-zz ROB_HOLD=code ROB_WHAT=demand: exit 0
+written: A has 4 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob198-refused-sc kbm2-zz  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-refused-code kbm2-zz  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-lazy kbm2-zz  ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-never kbm2-zz  ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done
+--- after: ob197-str kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_HOLD=str ROB_WHAT=demand: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob197-code kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_HOLD=code ROB_WHAT=demand: exit 0
+written: A has 4 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob198-refused-sc kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-refused-code kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-lazy kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-never kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done
+--- after: ob197-str kbm2-d4 ROB_HOLD=str ROB_WHAT=demand: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob197-code kbm2-d4 ROB_HOLD=code ROB_WHAT=demand: exit 0
+written: A has 4 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob198-refused-sc kbm2-d4  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-refused-code kbm2-d4  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-lazy kbm2-d4  ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-never kbm2-d4  ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done
+--- after: ob197-str kbm2-cs ROB_HOLD=str ROB_WHAT=demand: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob197-code kbm2-cs ROB_HOLD=code ROB_WHAT=demand: exit 0
+written: A has 4 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob198-refused-sc kbm2-cs  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-refused-code kbm2-cs  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-lazy kbm2-cs  ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-never kbm2-cs  ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done
+--- after: ob197-str kbm2-gs ROB_HOLD=str ROB_WHAT=demand: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob197-code kbm2-gs ROB_HOLD=code ROB_WHAT=demand: exit 0
+written: A has 4 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- after: ob198-refused-sc kbm2-gs  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-refused-code kbm2-gs  ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-lazy kbm2-gs  ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-never kbm2-gs  ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done

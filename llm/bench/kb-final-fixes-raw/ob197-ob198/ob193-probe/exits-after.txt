@@ -1,0 +1,44 @@
+--- after-opaque-none: rob ROBOpaque slot 3 none alloc  kbm2-c4 spesh: exit 0
+--- after-opaque-none: rob ROBOpaque slot 3 none alloc  kbm2-c4 nospesh: exit 0
+--- after-opaque-none: rob ROBOpaque slot 3 none alloc  kbm2-zz spesh: exit 0
+--- after-opaque-none: rob ROBOpaque slot 3 none alloc  kbm2-zz nospesh: exit 0
+--- after-opaque-none: rob ROBOpaque slot 3 none alloc  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbm2-a4 spesh: exit 0
+--- after-opaque-none: rob ROBOpaque slot 3 none alloc  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbm2-a4 nospesh: exit 0
+--- after-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  kbm2-c4 spesh: exit 0
+--- after-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  kbm2-c4 nospesh: exit 0
+--- after-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  kbm2-zz spesh: exit 0
+--- after-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  kbm2-zz nospesh: exit 0
+--- after-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbm2-a4 spesh: exit 0
+--- after-opaque-alloc: rob ROBOpaque slot 3 row-start alloc  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbm2-a4 nospesh: exit 0
+--- after-opaque-heap: rob ROBOpaque slot 3 row-start heap  kbm2-c4 spesh: exit 0
+--- after-opaque-heap: rob ROBOpaque slot 3 row-start heap  kbm2-c4 nospesh: exit 0
+--- after-opaque-heap: rob ROBOpaque slot 3 row-start heap  kbm2-zz spesh: exit 0
+--- after-opaque-heap: rob ROBOpaque slot 3 row-start heap  kbm2-zz nospesh: exit 0
+--- after-opaque-heap: rob ROBOpaque slot 3 row-start heap  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbm2-a4 spesh: exit 0
+--- after-opaque-heap: rob ROBOpaque slot 3 row-start heap  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbm2-a4 nospesh: exit 0
+--- after-array-heap: rob ROBArray slot 3 row-start heap  kbm2-c4 spesh: exit 0
+--- after-array-heap: rob ROBArray slot 3 row-start heap  kbm2-c4 nospesh: exit 0
+--- after-array-heap: rob ROBArray slot 3 row-start heap  kbm2-zz spesh: exit 0
+--- after-array-heap: rob ROBArray slot 3 row-start heap  kbm2-zz nospesh: exit 0
+--- after-array-heap: rob ROBArray slot 3 row-start heap  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbm2-a4 spesh: exit 0
+--- after-array-heap: rob ROBArray slot 3 row-start heap  ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 kbm2-a4 nospesh: exit 0
+--- after-clos-none: clos clos-sc slot - none alloc  kbm2-c4 spesh: exit 0
+--- after-clos-none: clos clos-sc slot - none alloc  kbm2-c4 nospesh: exit 0
+--- after-clos-none: clos clos-sc slot - none alloc  kbm2-zz spesh: exit 0
+--- after-clos-none: clos clos-sc slot - none alloc  kbm2-zz nospesh: exit 0
+--- after-clos-none-asan: clos clos-sc slot - none alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbm2-a4 spesh: exit 0
+--- after-clos-none-asan: clos clos-sc slot - none alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbm2-a4 nospesh: exit 0
+--- after-clos-context-sc: clos clos-sc slot - context-sc alloc  kbm2-c4 spesh: exit 0
+--- after-clos-context-sc: clos clos-sc slot - context-sc alloc  kbm2-c4 nospesh: exit 0
+--- after-clos-context-sc: clos clos-sc slot - context-sc alloc  kbm2-zz spesh: exit 0
+--- after-clos-context-sc: clos clos-sc slot - context-sc alloc  kbm2-zz nospesh: exit 0
+--- after-clos-context-sc-asan: clos clos-sc slot - context-sc alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbm2-a4 spesh: exit 0
+--- after-clos-context-sc-asan: clos clos-sc slot - context-sc alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbm2-a4 nospesh: exit 0
+--- after-clos-context-code: clos clos-sc slot - context-code alloc  kbm2-c4 spesh: exit 0
+--- after-clos-context-code: clos clos-sc slot - context-code alloc  kbm2-c4 nospesh: exit 0
+--- after-clos-context-code: clos clos-sc slot - context-code alloc  kbm2-zz spesh: exit 0
+--- after-clos-context-code: clos clos-sc slot - context-code alloc  kbm2-zz nospesh: exit 0
+--- after-clos-context-code-asan: clos clos-sc slot - context-code alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbm2-a4 spesh: exit 0
+--- after-clos-context-code-asan: clos clos-sc slot - context-code alloc  ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbm2-a4 nospesh: exit 0
+--- after-clos-context-sc-asan-cleanup: clos clos-sc slot - context-sc alloc --full-cleanup ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbm2-a4 spesh: exit 0
+--- after-clos-context-sc-asan-cleanup: clos clos-sc slot - context-sc alloc --full-cleanup ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 kbm2-a4 nospesh: exit 0

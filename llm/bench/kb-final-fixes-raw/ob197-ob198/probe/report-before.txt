@@ -1,0 +1,282 @@
+--- before: ob197-str kbn2-c4 ROB_HOLD=str ROB_WHAT=demand: exit 17
+written: A has 3 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID -967923328 in GC work pass
+--- before: ob197-code kbn2-c4 ROB_HOLD=code ROB_WHAT=demand: exit 17
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID 2 in GC work pass
+--- before: ob198-refused-sc kbn2-c4  ROB_WHAT=refused: exit 139
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+timeout: the monitored command dumped core
+--- before: ob198-refused-code kbn2-c4  ROB_WHAT=refused: exit 139
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+timeout: the monitored command dumped core
+--- before: ob198-lazy kbn2-c4  ROB_WHAT=lazy: exit 139
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+timeout: the monitored command dumped core
+--- before: ob198-never kbn2-c4  ROB_WHAT=never: exit 139
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+timeout: the monitored command dumped core
+--- before: ob197-str kbn2-zz ROB_HOLD=str ROB_WHAT=demand: exit 17
+written: A has 3 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: zeroed target thread ID in work pass
+--- before: ob197-code kbn2-zz ROB_HOLD=code ROB_WHAT=demand: exit 17
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID 139739 in GC work pass
+--- before: ob198-refused-sc kbn2-zz  ROB_WHAT=refused: exit 139
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+timeout: the monitored command dumped core
+--- before: ob198-refused-code kbn2-zz  ROB_WHAT=refused: exit 139
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+timeout: the monitored command dumped core
+--- before: ob198-lazy kbn2-zz  ROB_WHAT=lazy: exit 139
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+timeout: the monitored command dumped core
+--- before: ob198-never kbn2-zz  ROB_WHAT=never: exit 139
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+timeout: the monitored command dumped core
+--- before: ob197-str kbn2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_HOLD=str ROB_WHAT=demand: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- before: ob197-code kbn2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_HOLD=code ROB_WHAT=demand: exit 17
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID 2 in GC work pass
+--- before: ob198-refused-sc kbn2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  ROB_WHAT=refused: exit 66
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==640627==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7fc0d1439339 bp 0x7ffec31694d0 sp 0x7ffec3169480 T0)
+==640627==The signal is caused by a WRITE memory access.
+==640627==HINT: address points to the zero page.
+    #0 0x7fc0d1439339 in MVM_sc_disclaim <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:409:37
+    #1 0x7fc0d12a7979 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4489:17
+    #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #3 0x7fc0cfc27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7fc0cfc278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+==640627==Register values:
+rax = 0x0000000000000000  rbx = 0x00007bc0cc3089f0  rcx = 0x0000000000000000  rdx = 0x00007bf0cee4a0a0  
+rdi = 0x00007bf0cee4a0a0  rsi = 0x0000000000000004  rbp = 0x00007ffec31694d0  rsp = 0x00007ffec3169480  
+ r8 = 0x0000000000000000   r9 = 0x00000f7e19dc9414  r10 = 0x0000000000000000  r11 = 0x00007fffffffff01  
+r12 = 0x0000000000000296  r13 = 0x00007c20cf2a4668  r14 = 0x00000f781986113e  r15 = 0x00007fc0d17c7320  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:409:37 in MVM_sc_disclaim
+==640627==ABORTING
+--- before: ob198-refused-code kbn2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  ROB_WHAT=refused: exit 66
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==640645==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7f9522439339 bp 0x7ffefff9ce90 sp 0x7ffefff9ce40 T0)
+==640645==The signal is caused by a WRITE memory access.
+==640645==HINT: address points to the zero page.
+    #0 0x7f9522439339 in MVM_sc_disclaim <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:409:37
+    #1 0x7f95222a7979 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4489:17
+    #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #3 0x7f9520c27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f9520c278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+==640645==Register values:
+rax = 0x0000000000000000  rbx = 0x00007b951d308508  rcx = 0x0000000000000000  rdx = 0x00007bc51fe56040  
+rdi = 0x00007bc51fe56040  rsi = 0x0000000000000004  rbp = 0x00007ffefff9ce90  rsp = 0x00007ffefff9ce40  
+ r8 = 0x0000000000000000   r9 = 0x00000f78a3fcac08  r10 = 0x0000000000000000  r11 = 0x0000000000000001  
+r12 = 0x0000000000000296  r13 = 0x00007bf5202ad668  r14 = 0x00000f72a3a610a1  r15 = 0x00007f95227c7320  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:409:37 in MVM_sc_disclaim
+==640645==ABORTING
+--- before: ob198-lazy kbn2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  ROB_WHAT=lazy: exit 66
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==640662==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7f8697e39339 bp 0x7ffcb2a70d90 sp 0x7ffcb2a70d40 T0)
+==640662==The signal is caused by a WRITE memory access.
+==640662==HINT: address points to the zero page.
+    #0 0x7f8697e39339 in MVM_sc_disclaim <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:409:37
+    #1 0x7f8697ca7979 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4489:17
+    #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #3 0x7f8696627780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f86966278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+==640662==Register values:
+rax = 0x0000000000000000  rbx = 0x00007b8692d08950  rcx = 0x0000000000000000  rdx = 0x00007bb6958470d0  
+rdi = 0x00007bb6958470d0  rsi = 0x0000000000000004  rbp = 0x00007ffcb2a70d90  rsp = 0x00007ffcb2a70d40  
+ r8 = 0x0000000000000000   r9 = 0x00000f76d2b08e1a  r10 = 0x0000000000000000  r11 = 0x0000000000000001  
+r12 = 0x0000000000000296  r13 = 0x00007d56956eb4f0  r14 = 0x00000f70d25a112a  r15 = 0x00007f86981c7320  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:409:37 in MVM_sc_disclaim
+==640662==ABORTING
+--- before: ob198-never kbn2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66  ROB_WHAT=never: exit 66
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==640682==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7f7048639547 bp 0x7ffd4e059070 sp 0x7ffd4e059020 T0)
+==640682==The signal is caused by a WRITE memory access.
+==640682==HINT: address points to the zero page.
+    #0 0x7f7048639547 in MVM_sc_disclaim <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:409:37
+    #1 0x7f70484a7979 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4489:17
+    #2 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #3 0x7f7046e27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #4 0x7f7046e278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #5 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+==640682==Register values:
+rax = 0x0000000000000000  rbx = 0x00007b7043508950  rcx = 0x0000000000000003  rdx = 0x00007ba0460420c0  
+rdi = 0x00007ba0460420c0  rsi = 0x00000f7408c08418  rbp = 0x00007ffd4e059070  rsp = 0x00007ffd4e059020  
+ r8 = 0x0000000000000000   r9 = 0x0000000000000000  r10 = 0x00007cf045de0080  r11 = 0x00007fffffffff01  
+r12 = 0x0000000000000296  r13 = 0x00007bd0464a4ae8  r14 = 0x00000f6e086a112a  r15 = 0x00007f70489c7320  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:409:37 in MVM_sc_disclaim
+==640682==ABORTING
+--- before: ob197-str kbq-d4 ROB_HOLD=str ROB_WHAT=demand: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- before: ob197-code kbq-d4 ROB_HOLD=code ROB_WHAT=demand: exit 17
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID 8 in GC work pass
+--- before: ob198-refused-sc kbq-d4  ROB_WHAT=refused: exit 139
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+timeout: the monitored command dumped core
+--- before: ob198-refused-code kbq-d4  ROB_WHAT=refused: exit 139
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+timeout: the monitored command dumped core
+--- before: ob198-lazy kbq-d4  ROB_WHAT=lazy: exit 139
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+timeout: the monitored command dumped core
+--- before: ob198-never kbq-d4  ROB_WHAT=never: exit 139
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+timeout: the monitored command dumped core
+--- before: ob197-str kbt-cs ROB_HOLD=str ROB_WHAT=demand: exit 1
+written: A has 3 objects
+A read
+A object 1 demanded
+MoarVM panic: Adding pointer 0x299c0bde720 to past fromspace to GC worklist
+--- before: ob197-code kbt-cs ROB_HOLD=code ROB_WHAT=demand: exit 1
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Adding pointer 0x25230bdeb20 to past fromspace to GC worklist
+--- before: ob198-refused-sc kbt-cs  ROB_WHAT=refused: exit 139
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+timeout: the monitored command dumped core
+--- before: ob198-refused-code kbt-cs  ROB_WHAT=refused: exit 139
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+timeout: the monitored command dumped core
+--- before: ob198-lazy kbt-cs  ROB_WHAT=lazy: exit 139
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+timeout: the monitored command dumped core
+--- before: ob198-never kbt-cs  ROB_WHAT=never: exit 139
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+timeout: the monitored command dumped core
+--- before: ob197-str kbt-gs ROB_HOLD=str ROB_WHAT=demand: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- before: ob197-code kbt-gs ROB_HOLD=code ROB_WHAT=demand: exit 1
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Adding pointer 0x41f90bde8c8 to past fromspace to GC worklist
+--- before: ob198-refused-sc kbt-gs  ROB_WHAT=refused: exit 139
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+timeout: the monitored command dumped core
+--- before: ob198-refused-code kbt-gs  ROB_WHAT=refused: exit 139
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+timeout: the monitored command dumped core
+--- before: ob198-lazy kbt-gs  ROB_WHAT=lazy: exit 139
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+timeout: the monitored command dumped core
+--- before: ob198-never kbt-gs  ROB_WHAT=never: exit 139
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+timeout: the monitored command dumped core

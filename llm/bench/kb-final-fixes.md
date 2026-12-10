@@ -786,3 +786,186 @@ STable row, or a closure whose read is refused. The changes intended are the pro
   is the evidence for `gc_free`.
 - **OB194's emptied clone.** An object the failed run read can still hold the clone (for example A's hash, which is
   now out of its slot), as an object holds an emptied stub under OB78. Nothing in the program was handed either.
+
+## 8. OB197 and OB198
+
+The owner's ruling of 2026-12-10: "yes on OB197; yes on OB198". These are the review's I1 (OB197) and M2 (OB194's
+disclaim, which joined OB198) ("OB193 and OB194, reviewed 2026-12-10", `kb-reviews.md`). Two C commits on
+`zig-known-bugs`, after `63bc3c8c5`. Outputs are in `kb-final-fixes-raw/ob197-ob198/` (the home directory is written
+`<home>`); the work directories are under `.superpowers/pb/kbm2-work/`, not committed.
+
+| item | commit | test | fails before the fix | rows changed |
+|---|---|---|---|---|
+| OB197 | `e55f0b85f` MVMHash's reader stores each key through the write barrier (OB197) | a new unit test (8.1); the review's `ob197.nqp` with full collections (`probe/`) | yes: the unit test (`logs/ob197-unit-before-default.log`); the probe panics, exit 17 on `kbn2-c4` and `kbn2-zz`, exit 1 on `kbt-cs` (8.3) | none |
+| OB198 | `a8fae9b6d` MVM_sc_disclaim skips empty slots and demands nothing (OB198) | a new unit test, a row per slot kind (8.2); the probe `probe/disclaim.nqp` | yes: SIGSEGV (objects, STables), the E1 refusal (codes) (`logs/ob198-unit-before-*.log`); every disclaim probe exits 139, or 66 under ASan (8.3) | none |
+
+### 8.1 OB197 (READ, RUN)
+
+**The defect (READ).** As the review's I1. `deserialize` (MVMHash.c) inserts each key with
+`MVM_str_hash_insert_nocheck`, and only the value goes through `MVM_ASSIGN_REF`. The hash and its value are old, so
+that barrier never fires, and a young key leaves the old hash off the remembered set.
+
+**The fix (READ).** After the insert, `MVM_gc_write_barrier(tc, &(root->header), &(key->common.header))`, as
+`bind_key` and `copy_to` store their keys. MVMHash is C in every selection, and there is no Zig twin.
+
+**The readers checked (READ).** Each REPR `deserialize` and `deserialize_repr_data`, and the serialization reader's
+own stores, for an object or string read and stored into an old object (or an STable) without a barrier:
+
+| reader | what it stores | how |
+|---|---|---|
+| MVMHash `deserialize` | key, value | value `MVM_ASSIGN_REF`; key: **plain insert, fixed** |
+| P6opaque `deserialize` | attributes (`set_obj_at_offset`), flattened bodies through their REPR | `MVM_ASSIGN_REF` |
+| P6opaque `deserialize_repr_data` | flattened STables, auto-viv values, class keys, attribute names | `MVM_ASSIGN_REF` on the STable |
+| VMArray (C and Zig `serial.zig`) `deserialize`, `deserialize_repr_data` | object and string slots, `elem_type` | `MVM_ASSIGN_REF` / `moar.assignRef` |
+| MultiDimArray `deserialize`, `deserialize_repr_data` | object and string slots, `elem_type` | `MVM_ASSIGN_REF` |
+| P6str (C and Zig `p6/str.zig`) | the string | `MVM_ASSIGN_REF` / `moar.assignRef` |
+| P6int, P6num (C and Zig), P6bigint, CPointer, ReentrantMutex | natives, C memory | nothing collectable |
+| KnowHOWREPR, KnowHOWAttributeREPR | name, attributes, methods, type | `MVM_ASSIGN_REF` |
+| NFA | fates, string edges | `MVM_ASSIGN_REF` (OB122) |
+| NativeCall | arg info, resolver and its argument | `MVM_ASSIGN_REF` |
+| CStr | the string | `MVM_ASSIGN_REF` |
+| CStruct, CPPStruct, CUnion (`MVM_nativecall_deserialize_struct_repr_data`), CArray, NativeRef `deserialize_repr_data` | member types, flattened STables, class keys and name maps, `elem_type` | `MVM_ASSIGN_REF` on the STable |
+| ConcBlockingQueue, Semaphore, ConditionVariable, Decoder, HashAttrStore, Uninstantiable, the other REPRs | (no `deserialize`) | - |
+| serialization.c: STable rows (HOW's context, WHAT, WHO, type check cache, boolification method, parameterizer, parametric type and parameters), the container specs' `deserialize` (code pair, value-desc), closures (code object, name, outer), contexts (lexicals, outer), `read_hash_str_var`, the VM arrays, `owned_objects`, the SC's root lists, the lazy HOW (6model.c) | | `MVM_ASSIGN_REF`, or `bind_key` / `bind_pos` / `push` (barriered) |
+
+No other reader stores without the barrier. The only other inserts into a hash body are HashAttrStore's (barriered,
+and it has no `deserialize`) and VM-internal tables (`sc_weakhash`, the native callback cache, debug locals), which
+are not GC objects' bodies.
+
+**Unit test (RUN).** "a hash read with a young key is put on the remembered set (OB197)"
+(`mvmhash_deserialize_test.zig`, in `repr-test`), after the NFA test of OB122. A nursery string is entry 1 of a
+writer's heap (entered by hand, as `p6str_test.zig` enters its strings: a new entry's index would be boxed with the
+current HLL's type, and the test runs no frame). The row is one entry, the key and a null value, so that only the
+key's barrier can remember the hash. An MVMHash allocated in the second generation reads it through the linked
+library's `deserialize`, with the writer's heap. The test checks one element, the key found, the key still young, and
+the hash on the remembered set. Before the fix it failed (`logs/ob197-unit-before-default.log`, "failed without
+output"). The test prints nothing, so which check failed is not shown; the fix changes only the barrier, and after it
+the test passes, so it was the last check.
+
+### 8.2 OB198 (READ, RUN)
+
+**The defect (READ).** `MVM_sc_disclaim` resets the context tag of each object and STable in the context's slots and
+of each code object in its code list. It read `obj->header` and `stable->header` without a check, so an empty slot
+crashed it: one never filled (`scsetobj` at index 2 of a new context), one not read yet (a lazy context whose objects
+were not all demanded), or one a refused load emptied (OB78). For an empty code slot it called
+`MVM_serialization_demand_code`, which for a context without a reader throws E1. So after a refused load (OB194's
+emptied closure slot, or a closure slot never read) it threw with the objects and STables reset and the codes not.
+
+**The fix (READ).** An empty object or STable slot (NULL), or an empty code slot (`MVM_is_null`), is skipped, and
+nothing is demanded, with or without a reader: an empty slot holds nothing that names the context, and a closure not
+read yet has no code object to reset. The rest is unchanged (`num_objects` and `num_stables` set to 0, `root_codes`
+to NULL).
+
+**The callers (READ).** The only caller is the `scdisclaim` op (interp.c). nqp maps `nqp::scdisclaim` to it; no nqp or
+Rakudo source uses it (grep of both checkouts). Its commit (`5220f5243`, 2015) gives the purpose: deserialize a
+context, throw it away, and serialize the objects into another. Nothing depends on the demand: it made closures that
+nothing refers to, only to reset their tag.
+
+**Unit test (RUN).** "a context without a reader is disclaimed past its empty slots (OB198)"
+(`serialization_demand_test.zig`). Each row runs in a forked child: a new context without a reader holds, in slot 2
+of one kind (object, STable, code), a value tagged with it, and slots 0 and 1 are empty. After the disclaim the child
+prints the tag (cleared), `num_objects` 0, `num_stables` 0, and the code list dropped, and returns. Before the fix:
+row 0 (objects) died of SIGSEGV (`logs/ob198-unit-before-default.log`). With only the STable check taken out, row 1
+died of SIGSEGV (`logs/ob198-unit-before-stable-row.log`); with only the code change taken out, row 2 threw "No code
+object at index 0 of serialization context 'a context of the test': the slot is empty and the context has no
+reader ..." (`logs/ob198-unit-before-code-row.log`). The after logs are `logs/ob197-unit-after-default.log` and
+`logs/ob198-unit-after-default.log`.
+
+### 8.3 The probes (RUN)
+
+`probe/probe.sh TAG PREFIX...` runs six probes on each prefix, with the default settings (spesh on), and writes
+`report-TAG.txt` and `exits-TAG.txt`. The plain prefixes run the probe's nqp; `*-a4` runs `kba-zz`'s nqp under ASan
+(`detect_leaks=0`).
+- `ob197-str`, `ob197-code`: the review's `ob197.nqp` with `full-gc.nqp` spliced in, not changed, `ROB_HOLD=str`
+  (the hash holds a string) or `code` (it holds the closure), `ROB_WHAT=demand`: object 1 is demanded, then full
+  collections.
+- `ob198-*`: `probe/disclaim.nqp`, `clos-sc.nqp`'s context A (a type, a hash whose `do` is a closure with an outer
+  context and a code object). `refused-sc` and `refused-code`: `a.ser` damaged by `ob193-ob194/probe/damage-closure.py`
+  (`context-sc`, `context-code`); object 0 is asked for, then object 1 (refused), then A is disclaimed. `lazy`:
+  undamaged, object 0 only, then the disclaim, with the reader still there. `never`: a new context with object slot 2
+  and code slot 1 filled and the others never filled, disclaimed.
+
+"Before" is `kbn2-c4`, `kbn2-zz`, `kbn2-a4` (at `1db91c0b0`), `kbq-d4` (debug, at `f5c28466b`), `kbt-cs` and `kbt-gs`
+(`-Dgc-debug=1`, stress nursery; `kbt-gs` the C collector; at `584e20e69`). "After" is the `kbm2-*` builds at
+`a8fae9b6d`: `kbm2-c4`, `kbm2-zz`, `kbm2-a4`, `kbm2-d4`, and `kbm2-cs`, `kbm2-gs` (built as `kbt-cs`, `kbt-gs`).
+
+| probe | before: c4, zz | before: a4 | before: d4 | before: cs, gs | after: all six |
+|---|---|---|---|---|---|
+| `ob197-str` | **exit 17**, "invalid thread ID ... in GC work pass" (c4), "zeroed target thread ID in work pass" (zz) | exit 0 | exit 0 | **exit 1**, "Adding pointer ... to past fromspace to GC worklist" (cs); exit 0 (gs) | exit 0, "after: object 1 is VMHash" |
+| `ob197-code` | **exit 17**, "invalid thread ID" | **exit 17** | **exit 17** | **exit 1**, "past fromspace" (both) | exit 0 |
+| `ob198-refused-sc`, `-refused-code` | **exit 139** | **exit 66**: SEGV in `MVM_sc_disclaim` sc.c:409 (the object loop) | **exit 139** | **exit 139** | exit 0: object 1 refused ("Invalid dependencies table index encountered (index 99)", or "Probable version skew ... no code ref at index 999999"), "disclaim: done", object 0 in no context |
+| `ob198-lazy` | **exit 139** | **exit 66**, the same SEGV | **exit 139** | **exit 139** | exit 0, "disclaim: done", object 0 in no context |
+| `ob198-never` | **exit 139** | **exit 66**, the same SEGV | **exit 139** | **exit 139** | exit 0, "disclaim: done", object 2 and code 1 in no context |
+
+- On the plain prefixes the lines a crashed probe printed last are lost with its buffered output (the 139 rows end at
+  "A read: 4 objects"); the ASan rows show them (`refused-sc`: "A object 1: caught: Invalid dependencies table index
+  ...", then the SEGV).
+- `ob197-str` does not panic on every build before the fix: the stale key can land on a live object. The review's
+  gc-debug rows were the other way round (`kbt-cs` "Invalid owner", `kbt-gs` "past fromspace"; `out-gcdebug.txt`).
+  The `code` form panicked on all six. No after run panics, and `kbm2-a4` has no ASan report.
+- The refused probes do not reach the code-slot throw: the disclaim meets an empty object slot first (the stubs the
+  refused run emptied, and the objects not read). The throw is shown by the unit test's code row.
+
+**OB78's probe, the leak run, OB193's and OB194's probes (RUN)** on the `kbm2-*` builds (`runs.sh`, `logs/runs.log`):
+- `ob78-probe.sh` (`ob78-probe/`): all 14 runs exit 0. With the prefix names, the ASan PIDs and addresses made equal,
+  each report has 0 differing lines from its row in `ob193-ob194/ob78-probe/`.
+- `leak.sh kbm2-a4` (`leak/`): all 7 programs exit 0, no LeakSanitizer report, no `not ok`.
+- `ob193-probe/before.sh after kbm2-c4 kbm2-zz -- kbm2-a4` (a copy of `ob193-ob194/probe/` that reads `clos-sc.nqp`
+  and `damage-closure.py` from there; `ob193-probe/`): all 44 runs exit 0, and each of the 11 reports has 0 differing
+  lines from `ob193-ob194/probe/report-after-*.txt`, normalised the same way.
+
+### 8.4 Builds, units, rows, suites (RUN)
+
+**Builds.** All at `a8fae9b6d`, with `PB_BUILD_MAX_LOAD=12 sh pb-base-raw/build.sh`. Each exits 0, and the version
+of each is `2026.11-659-ga8fae9b6d` (`logs/build.tsv`).
+
+| prefix | options |
+|---|---|
+| `kbm2-c4` | `-Dzig-reprs=false` |
+| `kbm2-zz` | (default) |
+| `kbm2-a4` | `-Dzig-reprs=false -Dasan=true` |
+| `kbm2-d4` | `-Doptimize=debug -Dzig-reprs=false` |
+| `kbm2-cs` | `-Dzig-reprs=false -Dgc-debug=1 -Dnursery-size=524288` |
+| `kbm2-gs` | `-Dzig-gc=false -Dzig-reprs=false -Dgc-debug=1 -Dnursery-size=524288` |
+
+**Units.** `kb-final-fixes-raw/unit.sh ob197-ob198/unit` ran at `a8fae9b6d`. The three selections all exit 0, each
+with Build Summary 93/93 steps and 370/382 tests passed (12 skipped) (`unit/unit.tsv`):
+
+| root | each of default, VMArray, false | at 7.4 |
+|---|---|---|
+| repr-test | 192 pass | 190 |
+| gc-test | 62 pass, 5 skip | the same |
+| shim-test | 13 pass | the same |
+| hash-str-test | 103 pass, 7 skip | the same |
+
+`repr-test` has the two new tests.
+
+**Rows.** `rows.sh rows` (`ob193-ob194/rows.sh` for `kbm2-zz` and `kbm2-a4`) ran KB2 `run.sh` and `run-part2.sh` and
+KB3 `run.sh`. `compare.py` compares each output with the evidence's tip row (`kb-evidence-raw/rows/<dir>/kbt-*`) and
+with OB193's row (`ob193-ob194/rows/<dir>/kbn2-*`), after normalising paths (this run's rows directory included),
+prefix names, ASan PIDs and addresses (`rows/compare.txt`). All 24 comparisons have 0 differing lines. No row
+changed, and none was meant to: no row hands `nqp::deserialize` a heap of new strings or disclaims a context.
+
+**Suites on `kbm2-zz`** (`pb-maketest-driver.sh`, `suites/`; the probes map `kbm2-zz/lib/libmoar.so`):
+- nqp: PASS, Files=150, Tests=13746. The verdict list is byte-identical to `ob193-ob194/suites/nqp-kbn2-zz.list`.
+- Rakudo `make test`: exit 2, Files=600, Tests=11182. The one notok is `t/04-nativecall/02-simple-args.t`, as before.
+  The verdict list is byte-identical to `ob193-ob194/suites/rakudo-kbn2-zz.list`.
+
+### 8.5 Prefixes and files left
+
+- Prefixes `kbm2-c4`, `kbm2-zz`, `kbm2-a4`, `kbm2-d4`, `kbm2-cs` and `kbm2-gs` are under `<MoarVM>/.superpowers/pb/`, at
+  `a8fae9b6d`.
+- The work directory `.superpowers/pb/kbm2-work/` holds the probes', OB78's probe's, the leak run's and OB193's
+  probes' work directories. It is not committed.
+
+### 8.6 What I am unsure about
+
+- **Disclaim with a reader still there.** The fix skips an unread slot of a lazy context rather than demanding it, and
+  then, as before, sets `num_objects` and `num_stables` to 0 and `root_codes` to NULL while the reader stays. A later
+  lookup of that context then throws for an object or STable ("no object at index"), and `MVM_sc_get_code` would read
+  a NULL code list (`MVM_repr_elems` on NULL). That is pre-existing for every disclaimed context and not probed; no
+  program uses the op.
+- **OB197's unit test** shows only that the hash is on the remembered set, as OB122's NFA test does. It runs no
+  collection. The probe shows the collection.
+- **`ob197-str` before** did not panic on `kbn2-a4`, `kbq-d4` and `kbt-gs`. That a stale key there pointed at a live
+  object is inferred from the panics elsewhere and from the review's gdb run, not observed.
