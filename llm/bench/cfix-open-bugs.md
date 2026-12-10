@@ -188,6 +188,8 @@ Zig paths are relative to src/zig/6model/reprs/ at the port tip.
 | OB194 | `deserialize_closure` puts the closure into `root_codes` before demanding its code object; after a refusal the code slot is emptied (OB78) but the closure keeps the stub, and `MVM_serialization_demand_code` with no reader returns it | 6model/serialization.c deserialize_closure | read (review of OB78) | the refused stub reachable through a closure | a damaged unit | C |
 | OB195 | `MVM_sc_get_object`'s lock-free fast path reads the slot before the reader, while `fail_deserialize` and the unwinder clear the reader before emptying the slots: another thread can pick up a stub in a narrow window | 6model/sc.c, serialization.c | read (the same) | a stub handed to another thread | concurrent load and lookup of one context | C |
 | OB196 | two contexts that depend on each other (repossession or hand-made contexts): a finished one can keep pointers to the other's emptied stubs and hand them on | 6model/serialization.c | read (the same) | a stub reachable after OB78's emptying | hand-made or mutually repossessing contexts | C |
+| OB197 | a full collection panics ("invalid thread ID ... in GC work pass") after the undamaged demand of a closure-holding context written by `nqp::serialize` in the same run (`clos-sc.nqp` with full collections) | not placed | reproduced on `kbp-c4`, `kbp-zz`, `kbt-zz`, `kbq-d4`; no ASan report on `kbp-a4`; may be the probe's own misuse (static code refs from a second compilation of the same file) | a panic | hand-made contexts | not placed |
+| OB198 | `MVM_sc_disclaim` dereferences NULL object slots | 6model/sc.c | read (OB194's fix) | a crash | an emptied or never-filled slot | C; pre-existing |
 
 Items 16-20 were added in this pass; where each was found is in its section. Items 21-25 were added on
 2026-11-24 by the ob-fixes campaign (Task 7), with OB2's slice sibling; every entry now has a status line
@@ -387,10 +389,12 @@ job of Task 8 was still running (KB3; the part 2 run had ended and was not yet r
 | OB190 | open; Rakudo's, not in a task | found by the review of the last wave, 2026-12-09 |
 | OB191 | open; upstream's, not in a task | found by the review of the last wave (o3), registered after the final review (m7), 2026-12-10; read only |
 | OB192 | fixed on `zig-known-bugs` (`fec62c5fc`, `MVM_ASSIGN_REF` on the ad hoc origin; probe `repr-data` 8/8 exit 139 before, exit 0 after on c4/zz/d4/a4; `row-start` under spesh still crashes, which is OB78; `kb-final-fixes.md`) | found by the final review of "the other known bugs", 2026-12-10; `ob-repro/KB-final-review/` |
-| OB193 | open; in the campaign by the owner's ruling of 2026-12-10 ("yes"), being fixed | found by the review of OB78, 2026-12-10 |
-| OB194 | open; in the campaign by the owner's ruling of 2026-12-10 ("yes"), being fixed | the same; read only |
+| OB193 | fixed on `zig-known-bugs` (`091b13ef5`: per-object hooks return first on NULL REPR data: P6opaque gc_mark/gc_free, VMArray unmanaged_size/describe_refs (C and Zig), NativeRef/CStruct/CPPStruct/CUnion gc_mark, CStruct/CArray unmanaged_size; probe ROBOpaque exit 139 before, 0 after; `kb-final-fixes.md` 7), review pending | found by the review of OB78, 2026-12-10 |
+| OB194 | fixed on `zig-known-bugs` (`1db91c0b0`: the run records the closures it stored, a refusal empties them; a later lookup refused with E1's code text; probe `clos-sc.nqp`; `kb-final-fixes.md` 7), review pending | the same; read only |
 | OB195 | open; not in a task | the same; read only |
 | OB196 | open; not in a task | the same; read only |
+| OB197 | open; being looked at by the review of OB193/OB194 | found by OB194's fix, 2026-12-10 |
+| OB198 | open; not in a task | the same; read only |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
