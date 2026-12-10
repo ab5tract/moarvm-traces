@@ -1,0 +1,42 @@
+--- kbt-zz spesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/out4/work-kbt-zz-spesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+second box: 9
+rounds of allocation: 0
+backtrace not asked for
+--- kbt-zz nospesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/out4/work-kbt-zz-nospesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+second box: 9
+rounds of allocation: 0
+backtrace not asked for
+--- kbt-c4 spesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/out4/work-kbt-c4-spesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+second box: 9
+rounds of allocation: 0
+backtrace not asked for
+--- kbt-c4 nospesh row-start FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/out4/work-kbt-c4-nospesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+second box: 9
+rounds of allocation: 0
+backtrace not asked for
+--- kbt-zz spesh row-start FR_METHOD=box_stack FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/out4/work-kbt-zz-spesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+second box_stack: 9
+rounds of allocation: 0
+backtrace not asked for
+--- kbt-zz nospesh row-start FR_METHOD=box_stack FR_ROUNDS=0 FR_SECOND=1 FR_NO_BACKTRACE=1: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/out4/work-kbt-zz-nospesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+second box_stack: 9
+rounds of allocation: 0
+backtrace not asked for

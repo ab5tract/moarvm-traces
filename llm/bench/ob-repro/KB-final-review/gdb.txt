@@ -1,0 +1,36 @@
+=== kbt-zz nospesh repr-data, FR_ROUNDS=400000: the backtrace walk
+caught: MVMP6int: Unsupported int size (3bit)
+rounds of allocation: 400000
+Program received signal SIGSEGV, Segmentation fault.
+#0  0x00007ffff7be58e0 in MVM_exception_backtrace_line () from <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt-zz/lib/libmoar.so
+#1  0x00007ffff7be8604 in MVM_exception_backtrace_strings () from <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt-zz/lib/libmoar.so
+#2  0x00007ffff7bec36a in MVM_interp_run () from <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt-zz/lib/libmoar.so
+#3  0x00000000010022fd in main (argc=<optimized out>, argv=0x7fffffffd808) at src/vm/moar/runner/main.c:369
+=== kbt-d4 spesh row-start, FR_ROUNDS=400000 FR_NO_BACKTRACE=1: the specialiser
+caught: Invalid dependencies table index encountered (index 24)
+Thread 2 "spesh optimizer" received signal SIGSEGV, Segmentation fault.
+96	            !in_facts->type->st->container_spec)) {
+#0  0x00007ffff7aa4666 in decont_facts (tc=0x200000e0380, g=0x20001f78c80, ins=0x20002c8a8f0, out_orig=7, out_i=2, in_orig=6, in_i=3) at ./src/spesh/facts.c:96
+#1  0x00007ffff7aa307d in add_bb_facts (tc=0x200000e0380, g=0x20001f78c80, bb=0x20002c8ad68, p=0x0) at ./src/spesh/facts.c:612
+#2  0x00007ffff7aa36de in add_bb_facts (tc=0x200000e0380, g=0x20001f78c80, bb=0x20002c8ace0, p=0x0) at ./src/spesh/facts.c:759
+#3  0x00007ffff7aa221a in MVM_spesh_facts_discover (tc=0x200000e0380, g=0x20001f78c80, p=0x0, is_specialized=0) at ./src/spesh/facts.c:802
+#4  0x00007ffff7ab35c7 in MVM_spesh_inline_try_get_graph_from_unspecialized (tc=0x200000e0380, inliner=0x20001f729c0, target_sf=0x20001aeee00, runbytecode_ins=0x20002a17a38, cs=0x7ffff7ce2b88 <obj_callsite>, args=0x20002a17a80, type_tuple=0x20002a17ad0, no_inline_reason=0x7ffff697b8d0, no_inline_info=0x7ffff697b8c8) at ./src/spesh/inline.c:344
+#5  0x00007ffff7aaabf4 in optimize_runbytecode (tc=0x200000e0380, g=0x20001f729c0, bb=0x20002c84370, ins=0x20002a17a38, p=0x20001fa0380) at ./src/spesh/optimize.c:1643
+#6  0x00007ffff7aa6b63 in optimize_bb_switch (tc=0x200000e0380, g=0x20001f729c0, bb=0x20002c84370, p=0x20001fa0380) at ./src/spesh/optimize.c:2353
+#7  0x00007ffff7aa5506 in optimize_bb (tc=0x200000e0380, g=0x20001f729c0, bb=0x20002c84370, p=0x20001fa0380) at ./src/spesh/optimize.c:2420
+#8  0x00007ffff7aa553c in optimize_bb (tc=0x200000e0380, g=0x20001f729c0, bb=0x20002c83e90, p=0x20001fa0380) at ./src/spesh/optimize.c:2424
+#9  0x00007ffff7aa553c in optimize_bb (tc=0x200000e0380, g=0x20001f729c0, bb=0x20002c83d70, p=0x20001fa0380) at ./src/spesh/optimize.c:2424
+#10 0x00007ffff7aa553c in optimize_bb (tc=0x200000e0380, g=0x20001f729c0, bb=0x20002c83ad0, p=0x20001fa0380) at ./src/spesh/optimize.c:2424
+#11 0x00007ffff7aa553c in optimize_bb (tc=0x200000e0380, g=0x20001f729c0, bb=0x20002c83a48, p=0x20001fa0380) at ./src/spesh/optimize.c:2424
+#12 0x00007ffff7aa53df in MVM_spesh_optimize (tc=0x200000e0380, g=0x20001f729c0, p=0x20001fa0380) at ./src/spesh/optimize.c:2902
+#13 0x00007ffff7ac934f in MVM_spesh_candidate_add (tc=0x200000e0380, p=0x20001fa0380) at ./src/6model/reprs/MVMSpeshCandidate.c:260
+#14 0x00007ffff7abb1b0 in worker (tc=0x200000e0380, arg_info=...) at ./src/spesh/worker.c:243
+#15 0x00007ffff79a90d6 in thread_initial_invoke (tc=0x200000e0380, data=0x20001211020) at ./src/core/threads.c:69
+#16 0x00007ffff79616fc in MVM_interp_run (tc=0x200000e0380, initial_invoke=0x7ffff79a9000 <thread_initial_invoke>, invoke_data=0x20001211020, outer_runloop=0x0) at ./src/core/interp.c:185
+#17 0x00007ffff79a81ef in start_thread (data=0x20001211020) at ./src/core/threads.c:102
+#18 0x00007ffff6c98042 in ?? () from /usr/lib/libc.so.6
+#19 0x00007ffff6d2072c in ?? () from /usr/lib/libc.so.6
+$1 = (MVMObject *) 0x0
+$2 = 2057
+#4  0x00007ffff7ab35c7 in MVM_spesh_inline_try_get_graph_from_unspecialized (tc=0x200000e0380, inliner=0x20001f729c0, target_sf=0x20001aeee00, runbytecode_ins=0x20002a17a38, cs=0x7ffff7ce2b88 <obj_callsite>, args=0x20002a17a80, type_tuple=0x20002a17ad0, no_inline_reason=0x7ffff697b8d0, no_inline_info=0x7ffff697b8c8) at ./src/spesh/inline.c:344
+$3 = 0x20001f697a0 "box"

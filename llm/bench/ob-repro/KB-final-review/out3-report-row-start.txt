@@ -1,0 +1,11 @@
+--- kbt-d4 spesh row-start FR_ROUNDS=400000 FR_NO_BACKTRACE=1: exit 139
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/out3/work-kbt-d4-spesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+timeout: the monitored command dumped core
+--- kbt-d4 nospesh row-start FR_ROUNDS=400000 FR_NO_BACKTRACE=1: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/out3/work-kbt-d4-nospesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+rounds of allocation: 400000
+backtrace not asked for

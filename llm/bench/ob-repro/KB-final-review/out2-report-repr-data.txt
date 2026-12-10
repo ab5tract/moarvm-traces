@@ -1,0 +1,12 @@
+--- kbt-zz spesh repr-data FR_ROUNDS=400000 FR_NO_BACKTRACE=1: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/out2/work-kbt-zz-spesh-repr-data/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode repr-data: byte 535 of the serialized data, 145 -> 132
+caught: MVMP6int: Unsupported int size (3bit)
+rounds of allocation: 400000
+backtrace not asked for
+--- kbt-zz nospesh repr-data FR_ROUNDS=400000 FR_NO_BACKTRACE=1: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/out2/work-kbt-zz-nospesh-repr-data/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode repr-data: byte 535 of the serialized data, 145 -> 132
+caught: MVMP6int: Unsupported int size (3bit)
+rounds of allocation: 400000
+backtrace not asked for
