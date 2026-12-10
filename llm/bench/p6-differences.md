@@ -36,7 +36,7 @@ bug is ported. Each entry has a dated line that says the same as its row here.
 | C7 | kept | the owner's ruling, 2026-12-06 |
 | C8 | fixed (no type has a width of 0; the arm is gone) | area A: `06da51ea0`, `0f59bb09c` |
 | C9 | fixed | area F: `344b517a2` (C), `099c3fc96` (Zig) |
-| D1 | the one-byte store is kept; what it did inside a P6opaque object (OB28) is fixed there; the same in CStruct, CPPStruct, CUnion and `nativecallsizeof` is open (OB41, next campaign) | area E: `bacb2bd5e`, `3431d45ce` (C, P6opaque.c; no Zig side) |
+| D1 | the one-byte store is kept; what it did inside a P6opaque object (OB28) is fixed there; the same in CStruct, CPPStruct, CUnion and `nativecallsizeof` (OB41): its member half struck (the struct REPRs refuse such a member at compose; the remainder, OB89, fixed by `f6f736a15`), its `nativecallsizeof` half fixed with D12 (`2995079a3`), "the other known bugs", Task 4 | area E: `bacb2bd5e`, `3431d45ce` (C, P6opaque.c; no Zig side) |
 | D2 | kept | the owner's ruling, 2026-12-06 |
 | D3 | the rule stays (a compose without `unsigned` keeps the signedness); a composed type can no longer be changed, so nothing is sticky that a caller can see | areas A and D: `58f1ce770` (C), `57d6ee2d9` (Zig) |
 | D4 | fixed | area A: `06da51ea0`, `0f59bb09c` |
@@ -44,10 +44,10 @@ bug is ported. Each entry has a dated line that says the same as its row here.
 | D6 | kept | the owner's ruling, 2026-12-06 |
 | D7 | fixed | areas A and B: `06da51ea0`, `0f59bb09c`, `d9d291a3b`, `3a918559c` |
 | D8 | kept | the owner's ruling, 2026-12-06 |
-| D9 | open, for the next campaign | the owner's ruling "bug, but later", 2026-12-06 (`interp.c`) |
+| D9 | fixed on `zig-known-bugs` (C and the lego JIT: `box_u` of 0 to 14 gives the int cache's object on every path, tested as unsigned; no Zig twin; evidence Task 8, `kb-evidence.md` 8 and 9) | "the other known bugs", Task 5, 2026-12-09: `769c141bd` (`kb-spesh.md`); the owner's ruling "bug, but later", 2026-12-06, and Q2 (i) |
 | D10 | kept | the owner's ruling, 2026-12-06 |
 | D11 | fixed | area A: `06da51ea0`, `0f59bb09c` |
-| D12 | open, for the next campaign | the owner's ruling "bug, but later", 2026-12-06 (`nativecall.c`) |
+| D12 | fixed on `zig-known-bugs` (`nativesizeof` of a type of 1, 2 or 4 bits is one byte, `(bits + 7) / 8`, and the cast reads one byte; with OB83 and the `nativecallsizeof` half of OB41; evidence Task 8, `kb-evidence.md` 3.1) | "the other known bugs", Task 4, 2026-12-09: `2995079a3` (`kb-nativecall.md`, Q2 (a)); the owner's ruling "bug, but later", 2026-12-06 |
 | D13 | fixed | area A: `06da51ea0`, `0f59bb09c` |
 | D14 | fixed | area A: `06da51ea0`, `0f59bb09c` |
 | D15 | fixed (OB30) | area A: `06da51ea0`, `0f59bb09c` |
@@ -541,6 +541,12 @@ narrow attribute) and **OB30 is fixed** (area A, `06da51ea0` / `0f59bb09c`: the 
 data's cannot differ any more). **OB29, OB31, OB32, OB33 and OB34 are open**, for the next campaign with D9
 and D12; the differential still keeps them out of its output as described below. The bullets are the state
 of 2026-12-05 and are not rewritten.
+
+State 2026-12-10 (after the final review of "the other known bugs"): OB29 (`5ca80115c`), OB31 (`3d3e24aaf`),
+OB32 (`17873bb99`), OB33 (`6a87528d8`), OB34 (`8faa5b78e`), D9 (`769c141bd`) and D12 (`2995079a3`) are fixed
+on `zig-known-bugs`; the register's state table has each one's evidence. Whether the differential still
+keeps them out of its output was not checked for this note; `kb-evidence.md` 4 shows the D9 and OB34 lines
+it now prints.
 
 - **OB28.** P6opaque gives an attribute of 1, 2 or 4 bits no room (`cur_alloc_addr += bits / 8`,
   P6opaque.c 1021) and P6int writes one byte for it (D1). The byte is shared with the next attribute
