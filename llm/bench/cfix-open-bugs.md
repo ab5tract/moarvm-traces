@@ -382,7 +382,7 @@ job of Task 8 was still running (KB3; the part 2 run had ended and was not yet r
 | OB189 | fixed on `zig-known-bugs` (`1d24998c6`, C and Zig), reviewed (`kb-final-review.md`); evidence Task 8, last-wave probes `unbox-typeobj-hot.nqp`, all eight ops (`kb-evidence.md` 3.1). Fixed under OB183's ruling ("fix OB183") as the same defect, the controller's call with no ruling of its own; the review of the last wave agreed (`kb-reviews.md`, "The last wave and Task 7, reviewed 2026-12-09": "plainly OB183's defect") and the final review found the fix right (m6). The subject of `1d24998c6` ("The P6 family lowers an unbox only of a concrete object (OB183's siblings)") does not name OB189 | found by the OB183 sibling check, 2026-12-09 |
 | OB190 | open; Rakudo's, not in a task | found by the review of the last wave, 2026-12-09 |
 | OB191 | open; upstream's, not in a task | found by the review of the last wave (o3), registered after the final review (m7), 2026-12-10; read only |
-| OB192 | being fixed (final review I1) | found by the final review of "the other known bugs", 2026-12-10; `ob-repro/KB-final-review/` |
+| OB192 | fixed on `zig-known-bugs` (`fec62c5fc`, `MVM_ASSIGN_REF` on the ad hoc origin; probe `repr-data` 8/8 exit 139 before, exit 0 after on c4/zz/d4/a4; `row-start` under spesh still crashes, which is OB78; `kb-final-fixes.md`) | found by the final review of "the other known bugs", 2026-12-10; `ob-repro/KB-final-review/` |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 
