@@ -1,0 +1,1 @@
+kbr-a4: nqp-m --full-cleanup -e 'say("hello")' with detect_leaks=1: exit 0, no LeakSanitizer report

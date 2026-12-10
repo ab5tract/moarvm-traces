@@ -1,0 +1,140 @@
+--- ROBArray slot 3 row-start alloc kbq-a4 spesh: exit 0
+STable 3 (VMArray), mode row-start: byte 492, 144 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBArray.nqp': the slot is empty and the context has no reader (a load of
+done
+--- ROBArray slot 3 row-start alloc kbq-a4 nospesh: exit 0
+STable 3 (VMArray), mode row-start: byte 492, 144 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBArray.nqp': the slot is empty and the context has no reader (a load of
+done
+--- ROBArray slot 3 repr-data alloc kbq-a4 spesh: exit 0
+STable 3 (VMArray), mode repr-data: byte 518, 1 -> 132
+loaded
+first: caught: Serialization Error: Unimplemented case of read_ref
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBArray.nqp': the slot is empty and the context has no reader (a load of
+done
+--- ROBArray slot 3 repr-data alloc kbq-a4 nospesh: exit 0
+STable 3 (VMArray), mode repr-data: byte 518, 1 -> 132
+loaded
+first: caught: Serialization Error: Unimplemented case of read_ref
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBArray.nqp': the slot is empty and the context has no reader (a load of
+done
+--- ROBHash slot 3 row-start alloc kbq-a4 spesh: exit 0
+STable 3 (VMHash), mode row-start: byte 492, 144 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBHash.nqp': the slot is empty and the context has no reader (a load of 
+done
+--- ROBHash slot 3 row-start alloc kbq-a4 nospesh: exit 0
+STable 3 (VMHash), mode row-start: byte 492, 144 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 5 of serialization context 'ROBHash.nqp': the slot is empty and the context has no reader (a load of 
+done
+--- ROBHash slot 3 repr-data alloc kbq-a4 spesh: exit 0
+STable 3 (VMHash), mode repr-data: byte 516, 157 -> 132
+loaded
+first: 7
+collected twice
+second: 7
+done
+--- ROBHash slot 3 repr-data alloc kbq-a4 nospesh: exit 0
+STable 3 (VMHash), mode repr-data: byte 516, 157 -> 132
+loaded
+first: 7
+collected twice
+second: 7
+done
+--- ROBInt slot 3 row-start alloc kbq-a4 spesh: exit 0
+STable 3 (P6int), mode row-start: byte 484, 145 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 6 of serialization context 'ROBInt.nqp': the slot is empty and the context has no reader (a load of i
+done
+--- ROBInt slot 3 row-start alloc kbq-a4 nospesh: exit 0
+STable 3 (P6int), mode row-start: byte 484, 145 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 6 of serialization context 'ROBInt.nqp': the slot is empty and the context has no reader (a load of i
+done
+--- ROBInt slot 3 repr-data alloc kbq-a4 spesh: exit 0
+STable 3 (P6int), mode repr-data: byte 500, 193 -> 132
+loaded
+first: caught: MVMP6int: Unsupported int size (3bit)
+collected twice
+second: caught: No object at index 6 of serialization context 'ROBInt.nqp': the slot is empty and the context has no reader (a load of i
+done
+--- ROBInt slot 3 repr-data alloc kbq-a4 nospesh: exit 0
+STable 3 (P6int), mode repr-data: byte 500, 193 -> 132
+loaded
+first: caught: MVMP6int: Unsupported int size (3bit)
+collected twice
+second: caught: No object at index 6 of serialization context 'ROBInt.nqp': the slot is empty and the context has no reader (a load of i
+done
+--- ROBNum slot 3 row-start alloc kbq-a4 spesh: exit 0
+STable 3 (P6num), mode row-start: byte 484, 145 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 6 of serialization context 'ROBNum.nqp': the slot is empty and the context has no reader (a load of i
+done
+--- ROBNum slot 3 row-start alloc kbq-a4 nospesh: exit 0
+STable 3 (P6num), mode row-start: byte 484, 145 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 6 of serialization context 'ROBNum.nqp': the slot is empty and the context has no reader (a load of i
+done
+--- ROBNum slot 3 repr-data alloc kbq-a4 spesh: exit 0
+STable 3 (P6num), mode repr-data: byte 500, 193 -> 132
+loaded
+first: caught: MVMP6num: Unsupported num size (3bit)
+collected twice
+second: caught: No object at index 6 of serialization context 'ROBNum.nqp': the slot is empty and the context has no reader (a load of i
+done
+--- ROBNum slot 3 repr-data alloc kbq-a4 nospesh: exit 0
+STable 3 (P6num), mode repr-data: byte 500, 193 -> 132
+loaded
+first: caught: MVMP6num: Unsupported num size (3bit)
+collected twice
+second: caught: No object at index 6 of serialization context 'ROBNum.nqp': the slot is empty and the context has no reader (a load of i
+done
+--- ROBStr slot 3 row-start alloc kbq-a4 spesh: exit 0
+STable 3 (P6str), mode row-start: byte 484, 145 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 6 of serialization context 'ROBStr.nqp': the slot is empty and the context has no reader (a load of i
+done
+--- ROBStr slot 3 row-start alloc kbq-a4 nospesh: exit 0
+STable 3 (P6str), mode row-start: byte 484, 145 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+collected twice
+second: caught: No object at index 6 of serialization context 'ROBStr.nqp': the slot is empty and the context has no reader (a load of i
+done
+--- ROBStr slot 3 repr-data alloc kbq-a4 spesh: exit 0
+STable 3 (P6str), mode repr-data: byte 500, 146 -> 132
+loaded
+first: seven
+collected twice
+second: seven
+done
+--- ROBStr slot 3 repr-data alloc kbq-a4 nospesh: exit 0
+STable 3 (P6str), mode repr-data: byte 500, 146 -> 132
+loaded
+first: seven
+collected twice
+second: seven
+done

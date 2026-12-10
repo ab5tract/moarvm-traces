@@ -1,0 +1,32 @@
+--- ob81 kbr-c4 spesh: exit 0
+/tmp/claude-1000/ob78-review/work/ob81-kbr-c4-spesh/KBWidthA.moarvm: 14 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 516 of the serialized data, 151 -> 0
+ints: caught: Invalid dependencies table index encountered (index 24)
+B: caught: No STable at index 4 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or nothi
+kb_int: caught: No object at index 3 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or nothi
+ints again: caught: No object at index 24 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or noth
+done
+--- ob81 kbr-c4 nospesh: exit 0
+/tmp/claude-1000/ob78-review/work/ob81-kbr-c4-nospesh/KBWidthA.moarvm: 14 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 516 of the serialized data, 151 -> 0
+ints: caught: Invalid dependencies table index encountered (index 24)
+B: caught: No STable at index 4 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or nothi
+kb_int: caught: No object at index 3 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or nothi
+ints again: caught: No object at index 24 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or noth
+done
+--- ob81 kbq-c4 spesh: exit 0
+/tmp/claude-1000/ob78-review/work/ob81-kbq-c4-spesh/KBWidthA.moarvm: 14 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 516 of the serialized data, 151 -> 0
+ints: caught: Invalid dependencies table index encountered (index 24)
+B: caught: No STable at index 3 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or nothi
+kb_int: caught: No object at index 3 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or nothi
+ints again: caught: No object at index 6 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or nothi
+done
+--- ob81 kbq-c4 nospesh: exit 0
+/tmp/claude-1000/ob78-review/work/ob81-kbq-c4-nospesh/KBWidthA.moarvm: 14 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 516 of the serialized data, 151 -> 0
+ints: caught: Invalid dependencies table index encountered (index 24)
+B: caught: No STable at index 3 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or nothi
+kb_int: caught: No object at index 3 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or nothi
+ints again: caught: No object at index 6 of serialization context 'KBWidthA.nqp': the slot is empty and the context has no reader (a load of it failed, or nothi
+done

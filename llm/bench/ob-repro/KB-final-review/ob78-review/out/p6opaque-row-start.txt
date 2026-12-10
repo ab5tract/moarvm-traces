@@ -1,0 +1,48 @@
+--- ROBOpaque slot 3 none alloc kbq-c4 spesh: exit 0
+loaded
+first: 7
+collected twice
+second: 7
+done
+--- ROBOpaque slot 3 none alloc kbq-c4 nospesh: exit 0
+loaded
+first: 7
+collected twice
+second: 7
+done
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/ob78-review/run-rob.sh: line 15: 538774 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" ROB_FULL=$full $env_set $asan_env timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" use-rob.nqp ) > "$work/out.txt" 2>&1
+--- ROBOpaque slot 3 row-start alloc kbr-c4 spesh: exit 139
+STable 3 (P6opaque), mode row-start: byte 492, 146 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+timeout: the monitored command dumped core
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/ob78-review/run-rob.sh: line 15: 538801 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" ROB_FULL=$full $env_set $asan_env timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" use-rob.nqp ) > "$work/out.txt" 2>&1
+--- ROBOpaque slot 3 row-start alloc kbr-c4 nospesh: exit 139
+STable 3 (P6opaque), mode row-start: byte 492, 146 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+timeout: the monitored command dumped core
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/ob78-review/run-rob.sh: line 15: 538827 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" ROB_FULL=$full $env_set $asan_env timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" use-rob.nqp ) > "$work/out.txt" 2>&1
+--- ROBOpaque slot 3 row-start alloc kbq-zz spesh: exit 139
+STable 3 (P6opaque), mode row-start: byte 492, 146 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+timeout: the monitored command dumped core
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/ob78-review/run-rob.sh: line 15: 538854 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" ROB_FULL=$full $env_set $asan_env timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" use-rob.nqp ) > "$work/out.txt" 2>&1
+--- ROBOpaque slot 3 row-start alloc kbq-zz nospesh: exit 139
+STable 3 (P6opaque), mode row-start: byte 492, 146 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+timeout: the monitored command dumped core
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/ob78-review/run-rob.sh: line 15: 538887 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" ROB_FULL=$full $env_set $asan_env timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" use-rob.nqp ) > "$work/out.txt" 2>&1
+--- ROBOpaque slot 3 row-start alloc kbr-zz spesh: exit 139
+STable 3 (P6opaque), mode row-start: byte 492, 146 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+timeout: the monitored command dumped core
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/KB-final-review/ob78-review/run-rob.sh: line 15: 538914 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" ROB_FULL=$full $env_set $asan_env timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" use-rob.nqp ) > "$work/out.txt" 2>&1
+--- ROBOpaque slot 3 row-start alloc kbr-zz nospesh: exit 139
+STable 3 (P6opaque), mode row-start: byte 492, 146 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+timeout: the monitored command dumped core

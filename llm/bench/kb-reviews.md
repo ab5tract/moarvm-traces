@@ -2065,3 +2065,150 @@ and Task 7's `d47a6874e` (OB27) and `14690dead` (OB15b), read with `git show` at
 - The Debug unit-test runs of OB27 and the `make -n` count of OB15b were not repeated.
 - The cost check is one Raku loop. No benchmark of NQP's own compiler, where P6-family boxes are more
   common.
+
+## OB78 and OB92, reviewed 2026-12-10
+
+Commits `34e89bd6e` (OB78) and `f5c28466b` (OB92) on `zig-known-bugs`, read with `git show`, sources read at
+`f5c28466b`. No build, no edit under `src/`. Probes and outputs are in
+`ob-repro/KB-final-review/ob78-review/` (`out/`; the home directory is written `<home>`). Prefixes were run only:
+`kbq-c4`, `kbq-zz`, `kbq-a4` (after) and `kbr-c4`, `kbr-zz`, `kbr-a4` (before).
+
+**Verdict: accept with fixes.** OB92 is accepted as it is. OB78 does what the ruling asks: a later lookup of a
+slot that a refused run stubbed is refused with E1's text. It needs one fix before the hand-back (I1, a leak in
+every program). Two findings are pre-existing, but they show that an emptied stub is not yet safe to collect (I2).
+They are also not covered by the record's GC evidence (M1).
+
+### Important
+
+- **I1. The new lists leak whenever a reader is freed by the context's collection (every program with
+  `--full-cleanup`).** `SCRef.c` `gc_free` (lines 134-142) frees the reader of a context that still has one. It
+  frees `wl_objects.indexes` and `wl_stables.indexes`, but not `run_stubbed_objects.indexes` and
+  `run_stubbed_stables.indexes`. `end_run` only resets `num_indexes`, so the blocks stay allocated. The
+  record's point 7 ("freed on every path") holds for `free_reader` only.
+  - Evidence [ran]: `nqp-m --full-cleanup -e 'say("hello")'` with `detect_leaks=1`. `kbr-a4` exits 0 with no
+    report. `kbq-a4` exits 66: "27648 byte(s) leaked in 22 allocation(s)", and every stack is
+    `worklist_add_index` from `stub_object` or `stub_stable` (`out/leak-hello-k*.txt`). The probe ROBInt shows
+    the same (`out/leak-kbq-a4-ROBInt-3-row-start.txt`).
+  - The record's ASan runs use `detect_leaks=0`, which is why they did not show it.
+  - Fix: two `MVM_free` lines in `SCRef.c` `gc_free`, next to the work lists. A test could be a LeakSanitizer
+    run of any unit, or the unwind test's style applied to `gc_free`.
+- **I2. A concrete P6opaque stub whose type's STable row was refused crashes the next full collection, before and
+  after the fix.** Pre-existing, but it is OB78's own class, and the record's point 1 is answered "safe" without a
+  full collection (M1).
+  - The stub object is allocated with the size that `deserialize_stable_size` gave the STable stub. The row's
+    read is then refused before `deserialize_repr_data` sets `st->REPR_data`. P6opaque sets it only at the end
+    (P6opaque.c 1582), so after any refusal in the row it is NULL.
+  - Before the fix, the stub stays in its slot and is marked: `gc_mark` reads `repr_data->...` (P6opaque.c 144).
+  - After the fix, the stub is unreferenced and freed: `gc_free` reads `repr_data->gc_cleanup_slots`
+    (P6opaque.c 164).
+  - Probe [ran] `ROBOpaque.nqp`: a `my constant` holding an instance of the unit's own class. Its STable row
+    (slot 3) is damaged `row-start`, the instance is used once (refused), then there are real full collections
+    (M1), then a second use.
+    - Undamaged control on `kbq-c4`: exit 0, "first: 7 ... second: 7".
+    - Damaged, `kbr-c4`, `kbq-c4`, `kbr-zz` and `kbq-zz`, both settings: exit 139 after "first: caught: Invalid
+      dependencies table index ..." (`out/p6opaque-row-start.txt`).
+    - ASan: `kbr-a4` SEGV in `gc_mark` P6opaque.c:144. `kbq-a4` SEGV in `gc_free` P6opaque.c:164, from
+      `freeGen2Unmarked` (`out/p6opaque-row-start-asan.txt`).
+  - Fix (suggested; the owner rules): `if (!repr_data) return;` at the top of P6opaque `gc_free` and `gc_mark`.
+    `gc_free_repr_data` already says "May not have survived to composition" and checks. A new register row is
+    needed. The same holds for any stub the program can still reach (m2), which `gc_mark` would meet.
+  - The other kinds are clean [ran]. Each probe is a constant instance of the unit's own type, its STable row
+    damaged `row-start` and `repr-data`, then full collections and a second use. The kinds are VMArray, VMHash,
+    P6int, P6num and P6str. On `kbq-c4`, `kbq-zz` and `kbq-a4`, 60 runs exit 0, with the second use refused by
+    E1 (or, where `repr-data` damages nothing the row reads, "7" twice) and no ASan report
+    (`out/kinds-*.txt`).
+  - Read only:
+    - CStruct and CArray instances cannot be serialized ("Missing serialize REPR function"; `ROBCStruct.nqp` and
+      `ROBCArray.nqp` do not compile), so only their type objects and STables are stubbed. CStruct, CPPStruct
+      and CUnion `free_repr_data` check NULL. CArray, MultiDimArray, VMArray and NativeRef `MVM_free` a NULL
+      pointer.
+    - MultiDimArray `gc_free` frees zeroed body pointers, and `gc_mark_repr_data` checks NULL.
+    - NativeCall, CStr and P6bigint `gc_free` look only at zeroed body fields.
+    - KnowHOWREPR and Uninstantiable have no free hooks.
+    - MultiDimArray, KnowHOW and NativeCall instances were not probed.
+
+### Minor
+
+- **M1. The record's GC runs collected the nursery only.** `kb-final-fixes.md` 5.1 says "Two full collections
+  (`nqp::force_gc`)". `force_gc` is `MVM_gc_enter_from_allocator` (interp.c 4238), and a collection is full only
+  past 20 MiB promoted since the last one (orchestrate.c `is_full_collection`). The reader allocates its stubs in
+  the second generation, so `use-fr-gc.nqp` never freed one. `full-gc.nqp` here promotes about 60 MiB between
+  collections. It is what turned ROBOpaque from exit 0 (with `force_gc` alone, slot 3, `kbq-c4`) into the crash
+  of I2.
+- **M2. A code object that the refused run read can still hand out a stub (point 3).** `deserialize_closure`
+  binds the closure into `codes_list`, which is the context's `root_codes`, before it demands the closure's code
+  object and reads its outer context. A refusal after that point empties the code object's slot. The closure
+  keeps the stub in `body.code_object`, and the lexicals of its context keep theirs.
+  `MVM_serialization_demand_code` without a reader returns what `root_codes` holds (serialization.c 3573-3579),
+  so a later lookup of the closure returns it. The commit's unwinder comment lists "the code objects and
+  contexts the run read" as staying, so this is documented, not hidden. It is still a path to OB78's stub, and
+  to I2's mark crash. Read, not run. A register row, or emptying the `codes_list` entries the run bound, would
+  close it.
+- **M3. A lock-free lookup on another thread can still take a stub in a narrow window (point 4).** The emptying
+  itself is done under the context's mutex for a demand: `fail_deserialize` runs inside the demand, and the
+  unwinder empties before it unlocks. E1/E2's lock order is unchanged; no new lock is taken. But
+  `MVM_sc_get_object` reads `roots[idx]` and then `sc_working` without the mutex (sc.c 218-223).
+  `fail_deserialize` and the unwinder set `sr = NULL` before `free_reader` empties the slots. So another thread
+  can load the stub, then load the NULL reader, and return the stub.
+  - Moving the emptying before `sr = NULL` alone does not close it, because the two loads are still separated.
+    The lookup would also have to read the reader before the slot.
+  - Before the fix the stub was always returned. This is a much smaller form of the same thing. Read, not run.
+- **M4. Cross-context cycles keep a finished context's objects pointing at an emptied stub (point 3).** Reader
+  X's run demands context Y. Y's run returns (`end_run` on Y), and its objects may hold X's unfinished stubs
+  (a demand at working above 1 returns the stub). If X's run is then refused, X's slots are emptied, but Y's
+  objects keep the stubs, and a lookup in Y hands them on. Unit dependencies are normally acyclic, so this
+  needs repossession or hand-made contexts. Read only. A note for the register.
+
+### Points checked
+
+- **(2) OB81.** No reproduction existed; the register row says "read, not run". I ran one [ran,
+  `run-ob81.sh`, `use-ob81.nqp`, `out/ob81.txt`]:
+  - KBWidthA is built at int 16 for KBWidthB, then at int 8 for the process. Its P6int row is damaged
+    `row-start`. The demand of KBInts stubs kb_int with a size, and the row is refused. Then KBWidthB, which
+    repossesses kb_int and kb_num, is loaded.
+  - Before (`kbr-c4`), both settings: B's repossession passes STable 3 (kb_int: the sized stub without REPR
+    data is accepted, OB81's state) and is refused at STable 4 ("No STable at index 4 ...").
+  - After (`kbq-c4`): B is refused at STable 3 ("No STable at index 3 ... the slot is empty and the context
+    has no reader"), so the exchange never sees the stub.
+  - As far as this route goes, OB81's state no longer arises. The only stubbed STables left in slots are those
+    of runs that returned, which read them, and the repossessed ones, which Task 2's read-aside keeps whole.
+    The register row can say so (closed by OB78, with this probe). The refusal in the exchange is no longer
+    needed for this route.
+- **(5) Runs across nested demands [read].** Entries that do not raise the count from 0 do not run the loop and
+  do not call `end_run`. That covers a demand inside a demand, `MVM_serialization_force_stable` (it runs inside
+  the current run), and demands from REPR deserialize. So the notes belong to the outermost entry's run.
+  - The repossess loop runs at count 0, so a demand there is a run of its own that ends.
+    `MVM_serialization_deserialize`'s own loop is one run.
+  - An inner refusal removes the reader, and it empties only the current run's notes: earlier runs cleared
+    theirs at `end_run`.
+  - One corner: the install path of `demand_object` (3420-3430) raises the count to 1 without a loop. A
+    same-context demand inside `install_object_repos` would note a stub that no loop reads until the next run.
+    That run reads it (the index is on `wl_objects`) or, if it is refused, empties it. Both are correct.
+  - Everything after `end_run` in each entry does not throw (decrement, `leave_reader`; and in `deserialize`,
+    demands that are runs of their own).
+- **(6) OB92 [read].**
+  - The interpreter reads `GET_UI16` for every `sp_get_*` and `sp_bind_*` (interp.c 6062-6177).
+  - The lego JIT reads `lit_ui16` into `MVMuint16` (emit.dasc 881-950).
+  - The expression JIT's `uint16` case reads `lit_ui16`, with its own `break` (expr.c 238-241), and the
+    `sp_get_i*` templates are commented out (core_templates.expr 3061-3064).
+  - Codegen writes a `uint16` operand's 16 bits unchanged (codegen.c 297), and the spesh dump prints
+    `litui16`.
+  - The bytecode disassembler never sees `sp_*` ops.
+  - `struct_offsets` is `MVMint32`, and `offset_fits_operand` takes 0 to 65,535. A member whose offset fits
+    but whose end lies beyond 65,535 is fine, because only the offset is in the operand.
+  - CPPStruct and CUnion have `NULL` spesh hooks.
+  - The record's runs (40008 and 65528 rewritten and right; 65536 and 70008 not rewritten) were read, not
+    rerun.
+- **(7) Memory.** `free_reader` frees both lists; `SCRef` `gc_free` does not (I1). `end_run` keeps the blocks
+  for reuse, which is fine.
+- The unit tests (both files) were read. They test what they claim. The demand test's "locks held 1" note is
+  right: the child ends before the unwinder.
+
+### Not checked by the reviewer
+
+- No unit test, suite, roast or KB row rerun; `kbq-d4` was not run.
+- The record's OB78 and OB92 runs were read, not rerun.
+- MultiDimArray, KnowHOW, NativeCall and P6bigint instances were not probed, and nor was a P6opaque row damaged
+  in its REPR data alone, or a container spec. M2, M3 and M4 were read, not run. The heap-profiler mode of
+  `full-gc.nqp` (`ROB_FULL=heap`) was not used.
+- Only `row-start` damage was run for ROBOpaque, and only on these prefixes.

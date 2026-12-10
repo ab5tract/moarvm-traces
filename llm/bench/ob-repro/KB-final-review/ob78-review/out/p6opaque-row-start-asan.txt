@@ -1,0 +1,118 @@
+--- ROBOpaque slot 3 row-start alloc kbr-a4 spesh: exit 66
+STable 3 (P6opaque), mode row-start: byte 492, 146 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==538970==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000010 (pc 0x7fb7291b4db8 bp 0x7ffe727c7ad0 sp 0x7ffe727c7a40 T0)
+==538970==The signal is caused by a READ memory access.
+==538970==HINT: address points to the zero page.
+    #0 0x7fb7291b4db8 in gc_mark.6097 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:144:19
+    #1 0x7fb728ff2bc8 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:557:24
+    #2 0x7fb728ff15ad in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:281:20
+    #3 0x7fb728ff15ad in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:362:14
+    #4 0x7fb728ff15ad in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
+    #5 0x7fb728ff0b06 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
+    #6 0x7fb728ff04c6 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #7 0x7fb7290510e7 in gc.allocation.allocateNursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:82:43
+    #8 0x7fb7290510e7 in MVM_gc_allocate_nursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:166:27
+    #9 0x7fb7290aff04 in fastcreate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:97:28
+    #10 0x7fb7290aff04 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:6384:38
+    #11 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #12 0x7fb727a27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x7fb727a278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #14 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+==538970==Register values:
+rax = 0x0000000000000000  rbx = 0x00007e17269e9100  rcx = 0x00007e17269e9118  rdx = 0x00007e17269e9118  
+rdi = 0x00007d37269e0080  rsi = 0x0000000000000010  rbp = 0x00007ffe727c7ad0  rsp = 0x00007ffe727c7a40  
+ r8 = 0x00007bb721f15800   r9 = 0x0000000000000002  r10 = 0x00000f76e43ea0d6  r11 = 0x0000000000000000  
+r12 = 0x00007bb723bff800  r13 = 0x0000000000000001  r14 = 0x00007cd726a55978  r15 = 0x00007be726adbf20  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:144:19 in gc_mark.6097
+==538970==ABORTING
+--- ROBOpaque slot 3 row-start alloc kbr-a4 nospesh: exit 66
+STable 3 (P6opaque), mode row-start: byte 492, 146 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==538992==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000010 (pc 0x7fc8bbfb4db8 bp 0x7ffde22a7b10 sp 0x7ffde22a7a80 T0)
+==538992==The signal is caused by a READ memory access.
+==538992==HINT: address points to the zero page.
+    #0 0x7fc8bbfb4db8 in gc_mark.6097 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:144:19
+    #1 0x7fc8bbdf2bc8 in gc.collect.processWorklist <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:557:24
+    #2 0x7fc8bbdf15ad in gc.collect.drain <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:281:20
+    #3 0x7fc8bbdf15ad in gc.collect.mainRun <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:362:14
+    #4 0x7fc8bbdf15ad in gc.collect.collect <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:310:24
+    #5 0x7fc8bbdf0b06 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718:24
+    #6 0x7fc8bbdf04c6 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #7 0x7fc8bbe86037 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4238:17
+    #8 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #9 0x7fc8ba827780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x7fc8ba8278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+==538992==Register values:
+rax = 0x0000000000000000  rbx = 0x00007e28b97e9100  rcx = 0x00007e28b97e9118  rdx = 0x00007e28b97e9118  
+rdi = 0x00007d48b97e0080  rsi = 0x0000000000000010  rbp = 0x00007ffde22a7b10  rsp = 0x00007ffde22a7a80  
+ r8 = 0x00007fc8b9d14800   r9 = 0x0000000000000002  r10 = 0x00000ff9173a2e01  r11 = 0x0000000000000000  
+r12 = 0x00007bc8b4e03800  r13 = 0x0000000000000001  r14 = 0x00007ce8b9809a78  r15 = 0x00007bf8b9901270  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:144:19 in gc_mark.6097
+==538992==ABORTING
+--- ROBOpaque slot 3 row-start alloc kbq-a4 spesh: exit 66
+STable 3 (P6opaque), mode row-start: byte 492, 146 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==539019==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000058 (pc 0x7f8bc3fb52c8 bp 0x7ffe6e40d240 sp 0x7ffe6e40d1e0 T0)
+==539019==The signal is caused by a READ memory access.
+==539019==HINT: address points to the zero page.
+    #0 0x7f8bc3fb52c8 in gc_free.6098 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:164:28
+    #1 0x7f8bc3df1bb5 in gc.collect.freeGen2Unmarked <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:850:44
+    #2 0x7f8bc3df1033 in gc.orchestrate.finishGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:411:37
+    #3 0x7f8bc3df1033 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:722:13
+    #4 0x7f8bc3df04c6 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #5 0x7f8bc3e510e7 in gc.allocation.allocateNursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:82:43
+    #6 0x7f8bc3e510e7 in MVM_gc_allocate_nursery <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/allocation.zig:166:27
+    #7 0x7f8bc3eaff04 in fastcreate <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:97:28
+    #8 0x7f8bc3eaff04 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:6384:38
+    #9 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #10 0x7f8bc2827780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #11 0x7f8bc28278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+==539019==Register values:
+rax = 0x00000fbd782fd223  rbx = 0x0000000000000000  rcx = 0x000000000000000b  rdx = 0x00007debc17e9118  
+rdi = 0x00007e6bc17f18c0  rsi = 0x00007debc17e9118  rbp = 0x00007ffe6e40d240  rsp = 0x00007ffe6e40d1e0  
+ r8 = 0x00007d3bc17e0120   r9 = 0x0000000000000028  r10 = 0x0000000000000001  r11 = 0x3d28d93277310601  
+r12 = 0x00007debc17e9100  r13 = 0x0000000000000b40  r14 = 0x0000000000000058  r15 = 0x0000000000000000  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:164:28 in gc_free.6098
+==539019==ABORTING
+--- ROBOpaque slot 3 row-start alloc kbq-a4 nospesh: exit 66
+STable 3 (P6opaque), mode row-start: byte 492, 146 -> 0
+loaded
+first: caught: Invalid dependencies table index encountered (index 24)
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==539047==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000058 (pc 0x7f60437b52c8 bp 0x7ffd79d525e0 sp 0x7ffd79d52580 T0)
+==539047==The signal is caused by a READ memory access.
+==539047==HINT: address points to the zero page.
+    #0 0x7f60437b52c8 in gc_free.6098 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:164:28
+    #1 0x7f60435f1bb5 in gc.collect.freeGen2Unmarked <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:850:44
+    #2 0x7f60435f1033 in gc.orchestrate.finishGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:411:37
+    #3 0x7f60435f1033 in gc.orchestrate.runGc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:722:13
+    #4 0x7f60435f04c6 in gc.orchestrate.enterFromAllocator <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:897:14
+    #5 0x7f6043686037 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4238:17
+    #6 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #7 0x7f6042027780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x7f60420278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #9 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+==539047==Register values:
+rax = 0x00000fb8081fd223  rbx = 0x0000000000000000  rcx = 0x000000000000000b  rdx = 0x00007dc040fe9118  
+rdi = 0x00007e4040ff18c0  rsi = 0x00007dc040fe9118  rbp = 0x00007ffd79d525e0  rsp = 0x00007ffd79d52580  
+ r8 = 0x00007d1040fe0120   r9 = 0x0000000000000028  r10 = 0x0000000000000001  r11 = 0x6c38382120e4b201  
+r12 = 0x00007dc040fe9100  r13 = 0x0000000000000b40  r14 = 0x0000000000000058  r15 = 0x0000000000000000  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:164:28 in gc_free.6098
+==539047==ABORTING
