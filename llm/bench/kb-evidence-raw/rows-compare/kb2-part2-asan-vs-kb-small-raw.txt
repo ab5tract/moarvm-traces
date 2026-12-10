@@ -1,0 +1,159 @@
+reference: kb-small-raw/fix/kb2/kb2-part2-asan/summary.tsv (52 rows)
+new:       ../../../.superpowers/pb/kbt/rows/kb2-part2-asan/summary.tsv (104 rows)
+in both: 52; the same: 52; changed: 0; only new: 52; only reference (prefixes of new): 0
+
+ONLY NEW az / spesh / cont: control, the unit undamaged
+  exit 0: before: iscont 1, decont kept | loaded without an exception | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+ONLY NEW az / spesh / leak cont: control, the unit undamaged
+  exit 0: before: iscont 1, decont kept | loaded without an exception | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+ONLY NEW az / spesh / cont: the row damaged behind the container spec
+  exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+ONLY NEW az / spesh / leak cont: the row damaged behind the container spec
+  exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+ONLY NEW az / spesh / pair: a code_pair container type is repossessed
+  exit 0: before: iscont 1, the attribute kept | after:  iscont 1, the attribute kept | survived gc
+
+ONLY NEW az / spesh / leak pair: a code_pair container type is repossessed
+  exit 0: before: iscont 1, the attribute kept | after:  iscont 1, the attribute kept | survived gc
+
+ONLY NEW az / spesh / demand: control, the unit undamaged
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | box: 5 | after : locks held 0, collections while 300,000 strings are made: some | thing: seven | the second thread: other: other | another unit: good | end   : locks held 0, collections while 300,000 strings are made: some
+
+ONLY NEW az / spesh / leak demand: control, the unit undamaged
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | box: 5 | after : locks held 0, collections while 300,000 strings are made: some | thing: seven | the second thread: other: other | another unit: good | end   : locks held 0, collections while 300,000 strings are made: some
+
+ONLY NEW az / spesh / demand: a REPR's throw inside a demand
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no rea
+
+ONLY NEW az / spesh / leak demand: a REPR's throw inside a demand
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no rea
+
+ONLY NEW az / spesh / demand: the reader's own refusal inside a demand
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the 
+
+ONLY NEW az / spesh / leak demand: the reader's own refusal inside a demand
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the 
+
+ONLY NEW az / spesh / load: control, the unit undamaged, then its slots
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+
+ONLY NEW az / spesh / leak load: control, the unit undamaged, then its slots
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+
+ONLY NEW az / spesh / load: a REPR's throw inside the load, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed,
+
+ONLY NEW az / spesh / leak load: a REPR's throw inside the load, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed,
+
+ONLY NEW az / spesh / load: the reader refuses a damaged row
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+ONLY NEW az / spesh / leak load: the reader refuses a damaged row
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+ONLY NEW az / spesh / load: the reader refuses a damaged row, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load
+
+ONLY NEW az / spesh / leak load: the reader refuses a damaged row, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load
+
+ONLY NEW az / spesh / load: the reader refuses another layout
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+ONLY NEW az / spesh / leak load: the reader refuses another layout
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+ONLY NEW az / spesh / load: the reader refuses another layout, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reade
+
+ONLY NEW az / spesh / leak load: the reader refuses another layout, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reade
+
+ONLY NEW az / spesh / fresh: an empty slot of a context that was never read
+  exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+ONLY NEW az / spesh / leak fresh: an empty slot of a context that was never read
+  exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+ONLY NEW az / nospesh / cont: control, the unit undamaged
+  exit 0: before: iscont 1, decont kept | loaded without an exception | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+ONLY NEW az / nospesh / leak cont: control, the unit undamaged
+  exit 0: before: iscont 1, decont kept | loaded without an exception | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+ONLY NEW az / nospesh / cont: the row damaged behind the container spec
+  exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+ONLY NEW az / nospesh / leak cont: the row damaged behind the container spec
+  exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+ONLY NEW az / nospesh / pair: a code_pair container type is repossessed
+  exit 0: before: iscont 1, the attribute kept | after:  iscont 1, the attribute kept | survived gc
+
+ONLY NEW az / nospesh / leak pair: a code_pair container type is repossessed
+  exit 0: before: iscont 1, the attribute kept | after:  iscont 1, the attribute kept | survived gc
+
+ONLY NEW az / nospesh / demand: control, the unit undamaged
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | box: 5 | after : locks held 0, collections while 300,000 strings are made: some | thing: seven | the second thread: other: other | another unit: good | end   : locks held 0, collections while 300,000 strings are made: some
+
+ONLY NEW az / nospesh / leak demand: control, the unit undamaged
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | box: 5 | after : locks held 0, collections while 300,000 strings are made: some | thing: seven | the second thread: other: other | another unit: good | end   : locks held 0, collections while 300,000 strings are made: some
+
+ONLY NEW az / nospesh / demand: a REPR's throw inside a demand
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no rea
+
+ONLY NEW az / nospesh / leak demand: a REPR's throw inside a demand
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no rea
+
+ONLY NEW az / nospesh / demand: the reader's own refusal inside a demand
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the 
+
+ONLY NEW az / nospesh / leak demand: the reader's own refusal inside a demand
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the 
+
+ONLY NEW az / nospesh / load: control, the unit undamaged, then its slots
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+
+ONLY NEW az / nospesh / leak load: control, the unit undamaged, then its slots
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+
+ONLY NEW az / nospesh / load: a REPR's throw inside the load, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed,
+
+ONLY NEW az / nospesh / leak load: a REPR's throw inside the load, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed,
+
+ONLY NEW az / nospesh / load: the reader refuses a damaged row
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+ONLY NEW az / nospesh / leak load: the reader refuses a damaged row
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+ONLY NEW az / nospesh / load: the reader refuses a damaged row, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load
+
+ONLY NEW az / nospesh / leak load: the reader refuses a damaged row, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load
+
+ONLY NEW az / nospesh / load: the reader refuses another layout
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+ONLY NEW az / nospesh / leak load: the reader refuses another layout
+  exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+ONLY NEW az / nospesh / load: the reader refuses another layout, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reade
+
+ONLY NEW az / nospesh / leak load: the reader refuses another layout, then the context's slots
+  exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reade
+
+ONLY NEW az / nospesh / fresh: an empty slot of a context that was never read
+  exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+ONLY NEW az / nospesh / leak fresh: an empty slot of a context that was never read
+  exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end

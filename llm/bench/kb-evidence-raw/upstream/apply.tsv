@@ -1,0 +1,96 @@
+commit	alone	stacked	files	subject
+5284efcb0	no	no	6model/reprs/P6int.c 6model/reprs/P6num.c	P6int, P6num: a stubbed type answers its own width
+fd47ce6c1	no	no	6model/6model.h	6model.h: say that a stubbed P6int or P6num type counts as used
+44e05a5fb	no	no	6model/reprs/P6int.c 6model/reprs/P6num.c 6model/serialization.c	Read a repossessed STable's row aside, and exchange when it is whole
+1bb6296c7	no	no	6model/serialization.c	Refuse the repossession of an STable with another layout
+bfdd27f90	yes	yes	6model/serialization.c	Check the row that repossesses an STable: its slot and its REPR
+3bd9ddd23	yes	yes	6model/reprs/P6opaque.c	P6opaque: a replaced body copies what the old body holds
+8a5bb530d	no	yes	6model/serialization.c	Refuse a repossessed row with an unknown REPR name as a conflict
+8141d6314	no	no	6model/serialization.c	Store a repossessed STable's type check cache in an order by length
+b8b74a539	no	no	6model/serialization.c	Repossession of an STable: two comments say what the code does
+0e8defeaf	no	no	6model/serialization.c	Keep every torn pair of a repossessed STable's type check cache inside an array
+3758f6557	no	no	6model/serialization.c	Repossession of an STable: the comment names two more limits of the exchange
+76fdc99f5	yes	yes	6model/serialization.c 6model/serialization.h core/exceptions.c core/interp.c core/threadcontext.h types.h	An exception puts back what the entries into the serialization reader changed
+9d4b3f891	no	yes	6model/serialization.c	A refused deserialization frees the reader's two work lists
+39ab3df93	yes	yes	6model/serialization.c	A reader that an exception leaves is whole for the collector
+17447ad80	no	no	6model/serialization.c	Read a repossessed STable's container spec aside with the rest of its row
+4e2dafe1c	yes	yes	6model/reprs/P6opaque.c	P6opaque: name the associative delegates in the message for a second one
+d56ae135b	yes	yes	6model/reprs/P6opaque.c	P6opaque: print the second box target's slot in the duplicate message
+b5b4d711c	no	yes	6model/reprs/P6opaque.c	P6opaque: refuse a flattened attribute as a delegate
+cb918374b	yes	yes	6model/reprs/P6opaque.c	P6opaque: refuse the slice of an object with a positional delegate
+e8211b6d7	yes	yes	6model/reprs/P6opaque.c	P6opaque: refuse to give an attribute offset of a type that has none
+fa04cb853	yes	yes	6model/reprs/P6opaque.c	P6opaque: answer attrinited for a flattened attribute without reading it
+1f3ab385f	no	yes	6model/reprs/P6opaque.c	P6opaque: compose checks the whole protocol before it allocates
+51a0e1e26	yes	yes	6model/reprs/P6opaque.c	P6opaque: the reader checks a row of REPR data before it allocates
+972308381	no	no	6model/reprs/P6opaque.c	P6opaque: refuse a type beyond what a layout's fields can hold
+cb06d49bf	no	no	6model/reprs/P6opaque.c	P6opaque: the reader checks every slot number of a row
+81ae10fdf	yes	yes	6model/reprs/P6opaque.c	P6opaque: refuse a change of type to a type that is not composed
+63d873e2a	no	yes	6model/reprs/P6opaque.c	P6opaque: change_type compares the layouts of the classes two types share
+6e44154e1	yes	yes	6model/reprs/P6opaque.c	P6opaque: change_type initializes the flattened attributes it adds
+aa0787fd8	no	yes	6model/reprs/P6opaque.c	P6opaque: say why the copy of a replaced body needs no write barrier
+e60e9d5f9	no	no	6model/serialization.c	The second STable of a repossessed row has no size until a REPR gives it one
+a96719895	no	no	6model/reprs/P6opaque.c 6model/serialization.c	P6opaque: the reader compares a row's layout with the size of the STable
+c51191956	no	no	6model/serialization.c	deserialize_stable: the comment on the post deserialize handler names its branch
+0bb1a6ef1	no	yes	6model/serialization.c	The reader's unwinder: say what its absolute stores do to a concurrent demand
+f4ce83272	no	no	6model/reprs/P6opaque.c	P6opaque: compose refuses an attribute name that holds no string
+0bb59e94a	no	no	6model/reprs/P6opaque.c	P6opaque: compose's comment says in which order the first pass reads
+a1dfae9af	no	yes	6model/reprs/P6opaque.c	P6opaque: compose's second pass stays within what the first pass counted
+5dba7e2c0	no	no	6model/reprs/P6opaque.c	P6opaque: the reader roots the class keys of a row with its auto-viv values
+542683e4d	no	yes	6model/serialization.c	A demand of an empty slot of a context without a reader throws
+3a656277e	no	yes	6model/serialization.c 6model/serialization.h core/threadcontext.h	Every exception that leaves the serialization reader removes it
+1002953da	no	no	6model/reprs/P6opaque.c	P6opaque: a class's number of names out of range has a text of its own
+ab8bcec29	no	no	6model/reprs/P6opaque.c	P6opaque: compose refuses a flattened type with an alignment of 0
+bc2251242	yes	yes	core/nativecall.c	The refresh after a native call keeps what C did not replace (OB101, OB104)
+fd5f357a6	yes	yes	6model/reprs/CArray.c	CArray: a negative index into a managed array is refused (OB91)
+ee95b9204	no	yes	6model/reprs/CArray.c 6model/reprs/CArray.h	CArray: an array that does not own its memory can have a length
+d3d614cb2	no	yes	6model/reprs/CPPStruct.c 6model/reprs/CPPStruct.h 6model/reprs/CStruct.c 6model/reprs/CStruct.h 6model/reprs/CUnion.c core/nativecall.c core/nativecall.h	An inlined struct member is bytes in the outer's memory (OB84, OB86, OB87)
+49d8db74c	yes	yes	6model/reprs/CUnion.c	CUnion: a CPPStruct or CUnion value bound to a pointer member (OB96)
+4ae04dde9	yes	yes	6model/reprs/CUnion.c	CUnion: a write drops the cached children of the other members (OB106)
+524b5085f	yes	yes	6model/reprs/CUnion.c	CUnion: an inlined (HAS) array is refused at compose (Q1e)
+f6f736a15	no	yes	6model/reprs/CPPStruct.c 6model/reprs/CStruct.c	CStruct, CPPStruct: an inlined array's dimension is checked (OB89, row 8)
+81ef08fa6	yes	yes	6model/reprs/CStruct.c	CStruct's specialiser leaves alone an offset its operand cannot hold (OB92)
+32c2c3a77	no	yes	6model/reprs/CArray.c	CArray: a clone has its own strings and a child table (OB102)
+a595383fe	no	yes	6model/reprs/CPPStruct.c 6model/reprs/CStruct.c 6model/reprs/CUnion.c core/nativecall.c	A struct type that is not composed is refused where it was used (OB88)
+2995079a3	yes	yes	core/nativecall.c	nativesizeof and nativecast: a type of 1, 2 or 4 bits is one byte (D12, OB83)
+8faa5b78e	yes	yes	core/nativecall.c	A variadic unsigned argument is read by the box's signedness (OB34)
+0ab69ded5	no	no	6model/reprs/CArray.c 6model/reprs/CPPStruct.c 6model/reprs/CStruct.c 6model/reprs/CUnion.c 6model/reprs/MultiDimArray.c 6model/reprs/NativeRef.c 6model/serialization.c 6model/serialization.h	A second compose of a native-call REPR is refused or changes nothing (OB58, OB85)
+421911eac	no	no	6model/6model.h 6model/reprs/CArray.c 6model/reprs/CPPStruct.c 6model/reprs/CStruct.c 6model/reprs/CUnion.c 6model/reprs/MultiDimArray.c 6model/reprs/NativeRef.c	Native-call REPRs mark a type used where they take its width (OB39)
+24ae5d051	yes	yes	6model/reprs/MultiDimArray.c core/nativecall.c	A native call site is built once; MultiDimArray frees two blocks (OB57)
+b977cdeca	yes	yes	core/nativecall_dyncall.c core/nativecall_libffi.c	A string argument at a parameter of another type throws (OB108)
+09c79e33e	no	yes	6model/reprs/CArray.c 6model/reprs/CPPStruct.c 6model/reprs/CStruct.c 6model/reprs/CUnion.c 6model/reprs/MultiDimArray.c 6model/reprs/NativeCall.c 6model/reprs/NativeRef.c core/nativecall.c core/nativecall.h	The native-call readers check a row before they allocate (OB48, OB55, OB59)
+4383f9474	yes	yes	6model/reprs/CPPStruct.c 6model/reprs/CStruct.c 6model/reprs/CUnion.c	The struct REPRs bound a name map's slot and a hint where they use them (OB103)
+e44dc7859	no	no	6model/reprs/CStruct.c 6model/reprs/CUnion.c	The struct composes store their member types with a barrier (OB107)
+6c60d4c6e	no	yes	6model/reprs/CPPStruct.c 6model/reprs/CStruct.c 6model/reprs/CUnion.c 6model/serialization.c 6model/serialization.h core/nativecall.c core/nativecall.h	A struct's row carries its inlined arrays' dimensions in a tail (Q1g (i-b))
+7a6a9b1a3	no	yes	6model/serialization.c 6model/serialization.h	A removed serialization reader is freed at the next safe point (OB143)
+7baac6c47	no	yes	core/nativecall.c	A struct row's tail is read only when its integers end inside the row (OB151)
+fd7cd09f2	no	yes	core/nativecall.c	The struct reader's first pass allocates nothing
+af27d16a8	yes	yes	core/nativecall.c	The cast to a P6opaque integer box refuses a width it has no case for (P3)
+0915c55d7	no	yes	core/nativecall.c	A struct row with an inlined array of no element size reads no tail
+eff2c4952	no	yes	6model/serialization.c	An empty slot's refusal names a context without a description <unknown>
+3d570cf61	yes	yes	core/alloc.h	No allocation wrapper answers a request for 0 bytes with NULL (OB25)
+7f2ba3cc4	yes	yes	moar.c moar.h	ALIGNOF is C11's _Alignof on GCC and Clang, checked at compile time (OB35)
+bf4c75589	yes	yes	6model/reprs/MVMSpeshCandidate.c 6model/reprs/MVMStaticFrameSpesh.c profiler/heapsnapshot.c	Specialisation candidates are in a heap snapshot, every reference described (OB42, OB120)
+56a479c10	yes	yes	6model/serialization.c	A load whose repossession targets a young object or STable is refused (OB121; OB24 struck)
+bcf8e4a22	yes	yes	6model/reprs/NFA.c	NFA's reader stores the fates through the write barrier (OB122)
+8c0728fcd	yes	yes	core/args.c	An unsigned result taken into an object is boxed as unsigned (OB111, OB113)
+6a87528d8	yes	yes	6model/reprs/MVMCapture.c	captureposarg_u takes an unsigned argument (OB33)
+4132b9f5a	yes	yes	spesh/inline.c	Inlining does not reallocate an empty type map to a size of 0 (OB60)
+7f7bbaea8	yes	yes	spesh/optimize.c	objprimspec of a P6int type is folded only once its answer is final (OB46)
+3d3e24aaf	yes	yes	6model/reprs/P6opaque.c	dispatcher-track-attr refuses a native attribute narrower than 64 bits (OB31)
+17873bb99	yes	yes	disp/labels.h disp/program.c disp/program.h spesh/disp.c	A dispatch value outcome of kind uint is delivered, not an oops (OB32)
+b65a073ba	yes	yes	6model/reprconv.c core/interp.c jit/core_templates.expr	The positional and associative ops refuse a type object in JIT-compiled code (OB23, OB117)
+769c141bd	yes	yes	6model/reprconv.c jit/x64/emit.dasc	box_u of 0 to 14 gives the int cache's object everywhere, tested as unsigned (D9)
+5ca80115c	yes	yes	6model/reprs/P6opaque.c 6model/reprs/P6opaque.h spesh/optimize.c	A box/unbox pair is removed only when the box keeps every value (OB29)
+a4c6e3718	no	yes	core/exceptions.c	Only the throw that sets an exception's origin marks its caller chain (OB56)
+d35bbc898	no	yes	core/oplist core/ops.c jit/x64/emit.dasc	The JIT reads attribute offsets and object sizes as unsigned 16 bits (OB63)
+5faf1b3b6	yes	yes	spesh/pea.c	Partial escape analysis reads attribute offsets as unsigned (OB110)
+bf75537bf	yes	yes	core/nativecall.c	The cast to a num box refuses a width it has no case for (P3)
+c294d9bb7	no	yes	core/alloc.h core/exceptions.c	The allocation wrappers' path after a NULL is one cold call (OB25)
+3b7c7aca3	no	yes	core/exceptions.c	Only the throw that sets an origin walks, from the frame it set (OB56, OB181)
+c0c9064c5	yes	yes	core/interp.c core/threads.c core/threads.h jit/graph.c	The sleep op unblocks in C before it returns to JIT code (OB13)
+b40c6b0e6	no	yes	core/exceptions.c	A throw that loses the origin swap runs no write barrier (K21)
+0602263cd	yes	yes	core/coerce.c	coerce_us prints its value as unsigned (OB182)
+ee7efb9a4	yes	yes	6model/reprs/VMArray.c	VMArray's spesh hook rewrites elems only on a concrete object (OB183)
+1d24998c6	no	no	6model/reprs/P6int.c 6model/reprs/P6num.c 6model/reprs/P6str.c	The P6 family lowers an unbox only of a concrete object (OB183's siblings)
+619ec4a51	no	yes	6model/serialization.c core/nativecall.c	An inlined member's bind refuses a value that is no struct (OB188)
+a99a98ddc	no	yes	core/nativecall.c	The struct readers refuse an inlined member of another REPR (OB188)

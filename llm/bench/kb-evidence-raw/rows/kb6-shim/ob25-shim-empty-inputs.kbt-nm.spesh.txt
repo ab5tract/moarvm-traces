@@ -1,0 +1,52 @@
+STEP encode "" utf8: returned
+STEP decode empty utf8: returned
+STEP encode "" utf8-c8: returned
+STEP decode empty utf8-c8: returned
+STEP encode "" utf16: returned
+STEP decode empty utf16: returned
+STEP encode "" utf16le: returned
+STEP decode empty utf16le: returned
+STEP encode "" utf16be: returned
+STEP decode empty utf16be: returned
+STEP encode "" ascii: returned
+STEP decode empty ascii: returned
+STEP encode "" iso-8859-1: returned
+STEP decode empty iso-8859-1: returned
+STEP encode "" windows-1252: returned
+STEP decode empty windows-1252: returned
+STEP encode "" windows-1251: returned
+STEP decode empty windows-1251: returned
+STEP encode "" windows-932: returned
+STEP decode empty windows-932: returned
+STEP encode "" gb2312: returned
+STEP decode empty gb2312: returned
+STEP encode "" gb18030: returned
+STEP decode empty gb18030: returned
+STEP strtocodes "" NFC: returned
+STEP normalizecodes empty: returned
+STEP strfromcodes empty: returned
+STEP join of none: returned
+STEP join of empties: returned
+STEP x 0: returned
+STEP x of "": returned
+STEP flip "": returned
+STEP lc uc fc tc "": returned
+STEP substr to 0: returned
+STEP concat of empties: returned
+STEP split: returned
+STEP indexingoptimized: returned
+STEP chr ord: returned
+STEP sprintf: returned
+STEP coerce num: returned
+STEP setelems 0: returned
+STEP list_s splice: returned
+STEP slice: returned
+STEP hash: returned
+STEP capture of none: returned
+STEP unicmp: returned
+STEP codes: returned
+STEP eqat: returned
+STEP index: returned
+STEP radix: returned
+null-for-zero: 2037 requests for 0 bytes answered with NULL
+STEP lines: 50

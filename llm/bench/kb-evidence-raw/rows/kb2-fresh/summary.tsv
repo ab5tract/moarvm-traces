@@ -1,0 +1,5 @@
+prefix	setting	case	exit	output
+kbt-c4	spesh	fresh: an empty slot of a context that was never read	0	slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+kbt-c4	nospesh	fresh: an empty slot of a context that was never read	0	slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+kbt-zz	spesh	fresh: an empty slot of a context that was never read	0	slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+kbt-zz	nospesh	fresh: an empty slot of a context that was never read	0	slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end

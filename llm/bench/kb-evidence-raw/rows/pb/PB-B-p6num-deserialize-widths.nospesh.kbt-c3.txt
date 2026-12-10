@@ -1,0 +1,16 @@
+probe: <MoarVM>/.superpowers/pb/kbt-c3/lib/libmoar.so
+run:   LD_LIBRARY_PATH=<MoarVM>/.superpowers/pb/kbt-c3/lib MVM_SPESH_DISABLE=1 /tmp/claude-1000/tune-zig-prefix/bin/nqp-m <MoarVM>/traces/llm/bench/ob-repro/PB-B-p6num-deserialize-widths.nqp (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+P6num REPR data with a width of 64 (accepted before and after): read; prim=2 bits=64 unsigned=0 [fixed: read; prim=2 bits=64 unsigned=0] as fixed
+P6num REPR data with a width of 32 (accepted before and after): read; prim=2 bits=32 unsigned=0 [fixed: read; prim=2 bits=32 unsigned=0] as fixed
+P6num REPR data with a width of 16: DIED MVMP6num: Unsupported num size (16bit) [fixed: DIED MVMP6num: Unsupported num size (16bit)] as fixed
+P6num REPR data with a width of 8: DIED MVMP6num: Unsupported num size (8bit) [fixed: DIED MVMP6num: Unsupported num size (8bit)] as fixed
+P6num REPR data with a width of 4: DIED MVMP6num: Unsupported num size (4bit) [fixed: DIED MVMP6num: Unsupported num size (4bit)] as fixed
+P6num REPR data with a width of 2: DIED MVMP6num: Unsupported num size (2bit) [fixed: DIED MVMP6num: Unsupported num size (2bit)] as fixed
+P6num REPR data with a width of 1: DIED MVMP6num: Unsupported num size (1bit) [fixed: DIED MVMP6num: Unsupported num size (1bit)] as fixed
+P6num REPR data with a width of 3 (refused before and after; the text): DIED MVMP6num: Unsupported num size (3bit) [fixed: DIED MVMP6num: Unsupported num size (3bit)] as fixed
+P6num REPR data with a width of 0 (refused before and after; the text): DIED MVMP6num: Unsupported num size (0bit) [fixed: DIED MVMP6num: Unsupported num size (0bit)] as fixed
+P6num REPR data with a width of 128 (refused before and after; the text): DIED MVMP6num: Unsupported num size (128bit) [fixed: DIED MVMP6num: Unsupported num size (128bit)] as fixed
+verdict: fixed (10 checks)
+----
+exit: 0

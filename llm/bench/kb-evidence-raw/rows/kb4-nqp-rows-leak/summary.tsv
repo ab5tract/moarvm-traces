@@ -1,0 +1,29 @@
+prefix	setting	case	exit	output
+kbt-a4	spesh	rows: damage none, then use the type:  use-struct.nqp	0	used: a=7
+kbt-a4	spesh	rows: damage count-negative, then use the type:  use-struct.nqp	1	Serialization error: CStruct's number of attributes out of range (-1).
+kbt-a4	spesh	rows: damage member-ref-throw, then use the type:  use-struct.nqp	1	Serialization Error: Unimplemented case of read_ref
+kbt-a4	spesh	rows: damage second-member-ref-throw, then use the type:  use-struct.nqp	1	Serialization Error: Unimplemented case of read_ref
+kbt-a4	spesh	rows: damage struct-size-negative, then use the type:  use-struct.nqp	1	Serialization error: CStruct's struct size out of range (-1 bytes).
+kbt-a4	spesh	rows: damage align-negative, then use the type:  use-struct.nqp	1	Serialization error: CStruct's struct alignment out of range (-1).
+kbt-a4	spesh	rows: damage child-count-negative, then use the type:  use-struct.nqp	1	Serialization error: CStruct's number of child objects out of range (-1).
+kbt-a4	spesh	rows: damage child-count-short, then use the type:  use-struct.nqp	1	Serialization error: CStruct's number of child objects (0) is not the number its attributes need (1).
+kbt-a4	spesh	rows: damage kind-unknown, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 2 has an unknown kind (7).
+kbt-a4	spesh	rows: damage inlined-string, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 2 is marked inlined with a kind that cannot be (4).
+kbt-a4	spesh	rows: damage child-slot, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 2 has child object slot 1 where slot 0 is expected.
+kbt-a4	spesh	rows: damage width, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 0 has a width that is not its type's (16 bits).
+kbt-a4	spesh	rows: damage offset-outside, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 1 lies outside the struct (offset 100, struct size 16).
+kbt-a4	spesh	rows: damage offset-before, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 2 lies before the attribute before it (offset 2 after 4).
+kbt-a4	nospesh	rows: damage none, then use the type:  use-struct.nqp	0	used: a=7
+kbt-a4	nospesh	rows: damage count-negative, then use the type:  use-struct.nqp	1	Serialization error: CStruct's number of attributes out of range (-1).
+kbt-a4	nospesh	rows: damage member-ref-throw, then use the type:  use-struct.nqp	1	Serialization Error: Unimplemented case of read_ref
+kbt-a4	nospesh	rows: damage second-member-ref-throw, then use the type:  use-struct.nqp	1	Serialization Error: Unimplemented case of read_ref
+kbt-a4	nospesh	rows: damage struct-size-negative, then use the type:  use-struct.nqp	1	Serialization error: CStruct's struct size out of range (-1 bytes).
+kbt-a4	nospesh	rows: damage align-negative, then use the type:  use-struct.nqp	1	Serialization error: CStruct's struct alignment out of range (-1).
+kbt-a4	nospesh	rows: damage child-count-negative, then use the type:  use-struct.nqp	1	Serialization error: CStruct's number of child objects out of range (-1).
+kbt-a4	nospesh	rows: damage child-count-short, then use the type:  use-struct.nqp	1	Serialization error: CStruct's number of child objects (0) is not the number its attributes need (1).
+kbt-a4	nospesh	rows: damage kind-unknown, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 2 has an unknown kind (7).
+kbt-a4	nospesh	rows: damage inlined-string, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 2 is marked inlined with a kind that cannot be (4).
+kbt-a4	nospesh	rows: damage child-slot, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 2 has child object slot 1 where slot 0 is expected.
+kbt-a4	nospesh	rows: damage width, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 0 has a width that is not its type's (16 bits).
+kbt-a4	nospesh	rows: damage offset-outside, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 1 lies outside the struct (offset 100, struct size 16).
+kbt-a4	nospesh	rows: damage offset-before, then use the type:  use-struct.nqp	1	Serialization error: CStruct's attribute 2 lies before the attribute before it (offset 2 after 4).

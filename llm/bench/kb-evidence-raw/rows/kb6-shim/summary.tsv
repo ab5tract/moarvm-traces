@@ -1,0 +1,9 @@
+case	prefix	setting	exit	result
+ob25-shim-hello	kbs-nb	spesh	1	MoarVM panic: Memory allocation failed; could not allocate 0 bytes | null-for-zero: 1 requests for 0 bytes answered with NULL
+ob25-shim-nqp	kbs-nb	spesh	1	MoarVM panic: Memory allocation failed; could not allocate 0 bytes | null-for-zero: 1 requests for 0 bytes answered with NULL
+ob25-shim-empty-inputs	kbs-nb	spesh	1	MoarVM panic: Memory allocation failed; could not allocate 0 bytes | null-for-zero: 1 requests for 0 bytes answered with NULL | STEP lines: 0
+ob25-shim-raku	kbs-nb	spesh	1	MoarVM panic: Memory allocation failed; could not allocate 0 bytes | null-for-zero: 1 requests for 0 bytes answered with NULL
+ob25-shim-hello	kbt-nm	spesh	0	hello from nqp | null-for-zero: 1266 requests for 0 bytes answered with NULL
+ob25-shim-nqp	kbt-nm	spesh	0	strtocodes of "" NFC: returned; elems 0 | strtocodes of "" NFD: returned; elems 0 | strtocodes of "" NFKC: returned; elems 0 | strtocodes of "" NFKD: returned; elems 0 | null-for-zero: 1725 requests for 0 bytes answered with NULL
+ob25-shim-empty-inputs	kbt-nm	spesh	0	null-for-zero: 2037 requests for 0 bytes answered with NULL | STEP lines: 50
+ob25-shim-raku	kbt-nm	spesh	0	.NFC of "": ().Seq | .NFD of "": ().Seq | .NFKC of "": ().Seq | .NFKD of "": ().Seq | .ords of "": () | null-for-zero: 5794 requests for 0 bytes answered with NULL

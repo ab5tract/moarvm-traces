@@ -1,0 +1,24 @@
+probe: <MoarVM>/.superpowers/pb/kbt-c3/lib/libmoar.so
+run:   LD_LIBRARY_PATH=<MoarVM>/.superpowers/pb/kbt-c3/lib MVM_SPESH_DISABLE=1 python3 <MoarVM>/traces/llm/bench/ob-repro/PB-C-run.py /tmp/claude-1000/tune-zig-prefix/bin/nqp-m <MoarVM>/.superpowers/pb/kbt-c3/lib (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+run P6int in: P6int whole blob (control of the crafting): read; bits=32
+run P6int in: P6int in: DIED Read past end of serialization data buffer
+run P6int in: P6int before: DIED Read past end of serialization data buffer
+run P6int in: P6int: 100000 failing loads of `in` done
+run P6int before: P6int whole blob (control of the crafting): read; bits=32
+run P6int before: P6int in: DIED Read past end of serialization data buffer
+run P6int before: P6int before: DIED Read past end of serialization data buffer
+run P6int before: P6int: 100000 failing loads of `before` done
+P6int: 100000 failing loads whose read throws after the REPR data is allocated keep 0.0 bytes per load more than 100000 whose read throws before it [fixed: under 8] as fixed
+run P6num in: P6num whole blob (control of the crafting): read; bits=32
+run P6num in: P6num in: DIED Read past end of serialization data buffer
+run P6num in: P6num before: DIED Read past end of serialization data buffer
+run P6num in: P6num: 100000 failing loads of `in` done
+run P6num before: P6num whole blob (control of the crafting): read; bits=32
+run P6num before: P6num in: DIED Read past end of serialization data buffer
+run P6num before: P6num before: DIED Read past end of serialization data buffer
+run P6num before: P6num: 100000 failing loads of `before` done
+P6num: 100000 failing loads whose read throws after the REPR data is allocated keep 0.0 bytes per load more than 100000 whose read throws before it [fixed: under 8] as fixed
+verdict: fixed (2 checks)
+----
+exit: 0

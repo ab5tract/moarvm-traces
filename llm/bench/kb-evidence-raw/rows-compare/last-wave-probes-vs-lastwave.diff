@@ -1,0 +1,12 @@
+757,758c757,758
+< P-c4 get 0: get refused: Internal error: an inlined member of a P6str
+< P-c4 bind 0: bind refused: Internal error: an inlined member of a P6str
+---
+> P-c4 get 1: Serialization error: CStruct's attribute 2 is an inlined CArray with a member type of REPR P6str.
+> P-c4 bind 1: Serialization error: CStruct's attribute 2 is an inlined CArray with a member type of REPR P6str.
+760,761c760,761
+< P-zz get 0: get refused: Internal error: an inlined member of a P6str
+< P-zz bind 0: bind refused: Internal error: an inlined member of a P6str
+---
+> P-zz get 1: Serialization error: CStruct's attribute 2 is an inlined CArray with a member type of REPR P6str.
+> P-zz bind 1: Serialization error: CStruct's attribute 2 is an inlined CArray with a member type of REPR P6str.

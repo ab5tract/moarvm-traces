@@ -1,0 +1,19 @@
+total 300000; wrote a heap snapshot
+56 objects of type SpeshCandidate in the last snapshot
+verdict: fixed (every reference is described)
+SpeshCandidate: lists of references that name a candidate or a guard: 0
+SpeshCandidate: lists that name "Spesh type tuple type": 33
+SpeshCandidate: lists that name "Spesh type tuple deconted type": 0
+SpeshCandidate: lists that name "Spesh slot entry": 34
+SpeshCandidate: lists that name "Spesh inlined static frame": 17
+SpeshCandidate: lists that name "Spesh candidate": 0
+SpeshCandidate: lists with a reference by index: 0
+1033 objects of type StaticFrameSpesh in the last snapshot
+verdict: fixed (every reference is described)
+StaticFrameSpesh: lists of references that name a candidate or a guard: 22
+StaticFrameSpesh: lists that name "Spesh type tuple type": 0
+StaticFrameSpesh: lists that name "Spesh type tuple deconted type": 0
+StaticFrameSpesh: lists that name "Spesh slot entry": 0
+StaticFrameSpesh: lists that name "Spesh inlined static frame": 0
+StaticFrameSpesh: lists that name "Spesh candidate": 22
+StaticFrameSpesh: lists with a reference by index: 20

@@ -1,0 +1,7 @@
+probe: <MoarVM>/.superpowers/pb/kbt-c4/lib/libmoar.so
+run:   LD_LIBRARY_PATH=<MoarVM>/.superpowers/pb/kbt-c4/lib  /tmp/claude-1000/tune-zig-prefix/bin/nqp-m <MoarVM>/traces/llm/bench/ob-repro/OB28-subbyte-attribute.nqp (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+1. bound byte to 85, then nibble to 7: byte reads 85 (85 expected)
+2. the neighbour is in a serialization context: before the bind 0, after it 0, after binding 0 again 0 (0 0 0 expected)
+----
+exit: 0

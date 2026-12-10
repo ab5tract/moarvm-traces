@@ -1,0 +1,11 @@
+reference: /tmp/claude-1000/kbt-work/r.tsv (85 rows)
+new:       /tmp/claude-1000/kbt-work/n.tsv (85 rows)
+in both: 85; the same: 83; changed: 2; only new: 0; only reference (prefixes of new): 0
+
+CHANGED a4 / spesh / fix-inline-rules.raku
+  reference: exit 1: ok 1 - Q1b: a subclass instance is refused: Can only store an object of the attribute's own type in an inlined CStruct slot in CStruct | ok 2 - Q1c: a type object is refused: Cannot store a type object in an inlined CStruct slot in CStruct | ok 3 - a value of another REPR is refused: Can only store CStruct attribute in CStruct slot in CStruct | ok 4 - OB93: after the refusals the member is the vie
+  new:       exit 1: ok 1 - Q1b: a subclass instance is refused: Can only store an object of the attribute's own type in an inlined CStruct slot in CStruct | ok 2 - Q1c: a type object is refused: Cannot store a type object in an inlined CStruct slot in CStruct | ok 3 - a value of another REPR is refused: Can only store CStruct attribute in CStruct slot in CStruct | ok 4 - OB93: after the refusals the member is the vie
+
+CHANGED a4 / spesh / second-inline-struct-pointer-owner.raku
+  reference: exit 1: case: refresh | structs whose inner.arr no longer reads 11,22,33,44: 0 of 20000; the first reads 11,22,33,44 | ==PID=============================================================== | ==PID==ERROR: LeakSanitizer: detected memory leaks | Direct leak of 158664 byte(s) in 19833 object(s) allocated from: |     in initialize CStruct.c:524 | Direct leak of 1296 byte(s) in 162 object(s) allocated from: |  
+  new:       exit 1: case: refresh | structs whose inner.arr no longer reads 11,22,33,44: 0 of 20000; the first reads 11,22,33,44 | ==PID=============================================================== | ==PID==ERROR: LeakSanitizer: detected memory leaks | Direct leak of 155664 byte(s) in 19458 object(s) allocated from: |     in initialize CStruct.c:524 | Direct leak of 4304 byte(s) in 538 object(s) allocated from: |  

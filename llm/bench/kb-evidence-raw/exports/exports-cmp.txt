@@ -1,0 +1,12 @@
+exports-kbt-zz against exports-kbt-c4: cmp exit 0; only in kbt-zz: 0; only in kbt-c4: 0
+exports-kbt-zz against exports-kbt-c3: cmp exit 0; only in kbt-zz: 0; only in kbt-c3: 0
+exports-kbt-zz against exports-kbt-sf: cmp exit 0; only in kbt-zz: 0; only in kbt-sf: 0
+exports-kbt-zz against exports-kbt-d4: cmp exit 1; only in kbt-zz: 0; only in kbt-d4: 2
+exports-kbt-zz against exports-kbt-nm: cmp exit 1; only in kbt-zz: 597; only in kbt-nm: 0
+exports-kbt-c4 against exports-kbt-a4: cmp exit 1; only in kbt-c4: 597; only in kbt-a4: 23
+exports-kbt-zz against exports-kbt-az: cmp exit 1; only in kbt-zz: 597; only in kbt-az: 23
+exports-kbt-zs against exports-kbt-cs: cmp exit 0; only in kbt-zs: 0; only in kbt-cs: 0
+exports-kbt-zs against exports-kbt-gs: cmp exit 0; only in kbt-zs: 0; only in kbt-gs: 0
+exports-kbt-zz against exports-pb2-zz: cmp exit 1; only in kbt-zz: 9; only in pb2-zz: 0
+exports-kbt-c4 against exports-pb2-c4: cmp exit 1; only in kbt-c4: 9; only in pb2-c4: 0
+exports-kbt-c3 against exports-pb2-c3: cmp exit 1; only in kbt-c3: 9; only in pb2-c3: 0

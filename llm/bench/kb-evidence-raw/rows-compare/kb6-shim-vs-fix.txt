@@ -1,0 +1,19 @@
+reference: kb-small-raw/fix/shim/summary.tsv (8 rows)
+new:       ../../../.superpowers/pb/kbt/rows/kb6-shim/summary.tsv (8 rows)
+in both: 8; the same: 4; changed: 4; only new: 0; only reference (prefixes of new): 0
+
+CHANGED ob25-shim-hello / nm / spesh
+  reference: exit 0: hello from nqp | null-for-zero: 1261 requests for 0 bytes answered with NULL
+  new:       exit 0: hello from nqp | null-for-zero: 1266 requests for 0 bytes answered with NULL
+
+CHANGED ob25-shim-nqp / nm / spesh
+  reference: exit 0: strtocodes of "" NFC: returned; elems 0 | strtocodes of "" NFD: returned; elems 0 | strtocodes of "" NFKC: returned; elems 0 | strtocodes of "" NFKD: returned; elems 0 | null-for-zero: 1722 requests for 0 bytes answered with NULL
+  new:       exit 0: strtocodes of "" NFC: returned; elems 0 | strtocodes of "" NFD: returned; elems 0 | strtocodes of "" NFKC: returned; elems 0 | strtocodes of "" NFKD: returned; elems 0 | null-for-zero: 1725 requests for 0 bytes answered with NULL
+
+CHANGED ob25-shim-empty-inputs / nm / spesh
+  reference: exit 0: null-for-zero: 1985 requests for 0 bytes answered with NULL | STEP lines: 50
+  new:       exit 0: null-for-zero: 2037 requests for 0 bytes answered with NULL | STEP lines: 50
+
+CHANGED ob25-shim-raku / nm / spesh
+  reference: exit 0: .NFC of "": ().Seq | .NFD of "": ().Seq | .NFKC of "": ().Seq | .NFKD of "": ().Seq | .ords of "": () | null-for-zero: 5795 requests for 0 bytes answered with NULL
+  new:       exit 0: .NFC of "": ().Seq | .NFD of "": ().Seq | .NFKC of "": ().Seq | .NFKD of "": ().Seq | .ords of "": () | null-for-zero: 5794 requests for 0 bytes answered with NULL

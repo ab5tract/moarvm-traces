@@ -1,0 +1,7 @@
+prefix	setting	exit	output
+kbt-c4	spesh	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc
+kbt-c4	nospesh	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc
+kbt-c3	spesh	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc
+kbt-c3	nospesh	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc
+kbt-zz	spesh	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc
+kbt-zz	nospesh	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc

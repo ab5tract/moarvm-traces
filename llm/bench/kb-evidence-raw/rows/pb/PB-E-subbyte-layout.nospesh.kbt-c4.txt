@@ -1,0 +1,10 @@
+probe: <MoarVM>/.superpowers/pb/kbt-c4/lib/libmoar.so
+run:   LD_LIBRARY_PATH=<MoarVM>/.superpowers/pb/kbt-c4/lib MVM_SPESH_DISABLE=1 /tmp/claude-1000/tune-zig-prefix/bin/nqp-m <MoarVM>/traces/llm/bench/ob-repro/PB-E-subbyte-layout.nqp (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+1. a 4-bit attribute before an 8-bit one: byte bound to 85, then nibble to 7: byte reads 85 [fixed: byte reads 85] as fixed
+2. attributes of 1, 2, 4 and 8 bits: byte bound to 85, then nibble 7, pair 3, bit 1: bit=1 pair=3 nibble=7 byte=85 [fixed: bit=1 pair=3 nibble=7 byte=85] as fixed
+3. a class with one 4-bit attribute: the next object is in a serialization context before the bind, after it, after binding 0: 0 0 0 [fixed: 0 0 0] as fixed
+4. the class of check 2 after a round trip through a serialized context: bit=1 pair=3 nibble=7 byte=85 [fixed: bit=1 pair=3 nibble=7 byte=85] as fixed
+verdict: fixed (4 checks)
+----
+exit: 0

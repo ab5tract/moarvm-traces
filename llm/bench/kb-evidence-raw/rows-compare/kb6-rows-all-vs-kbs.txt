@@ -1,0 +1,18 @@
+reference: kb-small-raw/fix/rows/summary.tsv (15 rows)
+new:       ../../../.superpowers/pb/kbt/rows/kb6-rows/summary.tsv (20 rows)
+in both: 15; the same: 15; changed: 0; only new: 5; only reference (prefixes of new): 0
+
+ONLY NEW ob25-nqp / az / spesh
+  exit 0: strtocodes of "" NFC: returned; elems 0 | strtocodes of "" NFD: returned; elems 0 | strtocodes of "" NFKC: returned; elems 0 | strtocodes of "" NFKD: returned; elems 0
+
+ONLY NEW ob25-nqp / az / nospesh
+  exit 0: strtocodes of "" NFC: returned; elems 0 | strtocodes of "" NFD: returned; elems 0 | strtocodes of "" NFKC: returned; elems 0 | strtocodes of "" NFKD: returned; elems 0
+
+ONLY NEW ob25-raku / az / spesh
+  exit 0: .NFC of "": ().Seq | .NFD of "": ().Seq | .NFKC of "": ().Seq | .NFKD of "": ().Seq | .ords of "": ()
+
+ONLY NEW ob42-snapshot / az / spesh
+  exit 0: total 300000; wrote a heap snapshot | 56 objects of type SpeshCandidate in the last snapshot | verdict: fixed (every reference is described) | SpeshCandidate: lists of references that name a candidate or a guard: 0 | SpeshCandidate: lists that name "Spesh type tuple type": 33 | SpeshCandidate: lists that name "Spesh type tuple deconted type": 0 | SpeshCandidate: lists that name "Spesh slot entry":
+
+ONLY NEW ob42-spesh-log / az / spesh
+  exit 0: total 300000; wrote a heap snapshot | specialisations made ("Specialization of" lines): 56 | Specialization of 'sum_of_points' (cuid: <n>)

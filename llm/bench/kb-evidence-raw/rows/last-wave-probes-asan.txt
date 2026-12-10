@@ -1,0 +1,97 @@
+## ob182-coerce-us.nqp
+kbt-a4 nospesh 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbt-a4 blocking 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbt-a4 nojit 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbt-a4 expr 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbt-az nospesh 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbt-az blocking 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbt-az nojit 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+kbt-az expr 0: coerce_us: first [18446744073709551615 9223372036854775808 0 5], last [18446744073709551615 9223372036854775808 0 5], wrong rounds 0 of 200000
+## elems-typeobj-hot.nqp (the review's)
+kbt-a4 nospesh 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbt-a4 blocking 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbt-a4 nojit 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbt-a4 expr 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbt-az nospesh 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbt-az blocking 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbt-az nojit 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+kbt-az expr 0: elems of a type object: died 200000, returned 0, last result none, last message [elems requires a concrete object (got a  type object instead)]
+## unbox-typeobj-hot.nqp KBW_OP=unbox_i
+kbt-a4 nospesh KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbt-a4 blocking KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbt-a4 nojit KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbt-a4 expr KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbt-az nospesh KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbt-az blocking KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbt-az nojit KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+kbt-az expr KBW_OP=unbox_i 0: unbox_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an int.]
+## unbox-typeobj-hot.nqp KBW_OP=decont_i
+kbt-a4 nospesh KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbt-a4 blocking KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbt-a4 nojit KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbt-a4 expr KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbt-az nospesh KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbt-az blocking KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbt-az nojit KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+kbt-az expr KBW_OP=decont_i 0: decont_i of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to int.]
+## unbox-typeobj-hot.nqp KBW_OP=unbox_u
+kbt-a4 nospesh KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbt-a4 blocking KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbt-a4 nojit KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbt-a4 expr KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbt-az nospesh KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbt-az blocking KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbt-az nojit KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+kbt-az expr KBW_OP=unbox_u 0: unbox_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a P6int () type object]
+## unbox-typeobj-hot.nqp KBW_OP=decont_u
+kbt-a4 nospesh KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbt-a4 blocking KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbt-a4 nojit KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbt-a4 expr KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbt-az nospesh KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbt-az blocking KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbt-az nojit KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+kbt-az expr KBW_OP=decont_u 0: decont_u of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to an unsigned int.]
+## unbox-typeobj-hot.nqp KBW_OP=unbox_n
+kbt-a4 nospesh KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-a4 blocking KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-a4 nojit KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-a4 expr KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-az nospesh KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-az blocking KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-az nojit KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-az expr KBW_OP=unbox_n 0: unbox_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+## unbox-typeobj-hot.nqp KBW_OP=decont_n
+kbt-a4 nospesh KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-a4 blocking KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-a4 nojit KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-a4 expr KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-az nospesh KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-az blocking KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-az nojit KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+kbt-az expr KBW_OP=decont_n 0: decont_n of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a num.]
+## unbox-typeobj-hot.nqp KBW_OP=unbox_s
+kbt-a4 nospesh KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-a4 blocking KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-a4 nojit KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-a4 expr KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-az nospesh KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-az blocking KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-az nojit KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-az expr KBW_OP=unbox_s 0: unbox_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+## unbox-typeobj-hot.nqp KBW_OP=decont_s
+kbt-a4 nospesh KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-a4 blocking KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-a4 nojit KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-a4 expr KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-az nospesh KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-az blocking KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-az nojit KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+kbt-az expr KBW_OP=decont_s 0: decont_s of a type object: died 200000, returned 0, last result none, last message [Cannot unbox a type object () to a str.]
+## ob188 (run-ob188.sh)
+kbt-a4 damage: mode inlined-array-string: the location of the string member at byte 1206, 4 -> 10 (1 bytes)
+kbt-a4 get 1: Serialization error: CStruct's attribute 2 is an inlined CArray with a member type of REPR P6str.
+kbt-a4 bind 1: Serialization error: CStruct's attribute 2 is an inlined CArray with a member type of REPR P6str.
+kbt-az damage: mode inlined-array-string: the location of the string member at byte 1206, 4 -> 10 (1 bytes)
+kbt-az get 1: Serialization error: CStruct's attribute 2 is an inlined CArray with a member type of REPR P6str.
+kbt-az bind 1: Serialization error: CStruct's attribute 2 is an inlined CArray with a member type of REPR P6str.
