@@ -252,6 +252,10 @@ commit, outside the working tree, so that it can run beside a task that changes 
 
 ## Rulings asked of the owner
 
+- Verbatim, 2026-12-10: "keep OB61 open; yes on OB188" — OB61 stays registered as open after three
+  rounds (no fourth round); the native-call reader refuses a struct row whose inlined CArray member's
+  type is of another REPR (OB188).
+
 - Verbatim, 2026-12-09: "Third round; yes; yes" — to: a third round on OB61 (a hardware write watchpoint,
   runs with spesh and the JIT off); fix OB182 (`MVM_coerce_u_s` prints unsigned as signed) here; fix
   OB183 (specialised `elems` on a type object returns 0; C and the Zig twin) here.
