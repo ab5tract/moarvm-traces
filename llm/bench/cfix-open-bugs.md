@@ -393,8 +393,8 @@ job of Task 8 was still running (KB3; the part 2 run had ended and was not yet r
 | OB194 | fixed on `zig-known-bugs` (`1db91c0b0`: the run records the closures it stored, a refusal empties them; a later lookup refused with E1's code text; probe `clos-sc.nqp`; `kb-final-fixes.md` 7), reviewed (accept, `kb-reviews.md` "OB193 and OB194") | the same; read only |
 | OB195 | open; not in a task | the same; read only |
 | OB196 | open; not in a task | the same; read only |
-| OB197 | open; question to the owner (fix: `MVM_gc_write_barrier` on the key after the insert) | found by OB194's fix, diagnosed by its review, 2026-12-10 |
-| OB198 | open; question to the owner | found by OB194's fix and its review, 2026-12-10 |
+| OB197 | open; in the campaign by the owner's ruling of 2026-12-10 ("yes"), being fixed | found by OB194's fix, diagnosed by its review, 2026-12-10 |
+| OB198 | open; in the campaign by the owner's ruling of 2026-12-10 ("yes"), being fixed | found by OB194's fix and its review, 2026-12-10 |
 
 ## OB1. Win64: `~0xfffUL` truncates the rounded size
 

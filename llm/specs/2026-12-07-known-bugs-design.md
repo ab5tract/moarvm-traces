@@ -252,6 +252,9 @@ commit, outside the working tree, so that it can run beside a task that changes 
 
 ## Rulings asked of the owner
 
+- Verbatim, 2026-12-10: "yes on OB197; yes on OB198" — `MVMHash`'s `deserialize` puts each key in through
+  the write barrier (OB197); `MVM_sc_disclaim` skips empty slots and does not throw partway (OB198).
+
 - Verbatim, 2026-12-10: "yes on OB193; yes on OB194" — P6opaque's `gc_mark` and `gc_free` tolerate an
   STable whose REPR data was never read (OB193); a refused load also drops the closures its run stored,
   so none keeps a refused stub (OB194).
