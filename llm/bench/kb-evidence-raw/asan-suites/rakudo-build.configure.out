@@ -1,0 +1,12 @@
+Using <MoarVM>/.superpowers/pb/kbt-az/bin/nqp (version 2026.11-20-gaedc16465 / MoarVM 2026.11-642-g584e20e69).
+Cleaning up ...
+
+You can now use 'make' to build Rakudo.
+After that, 'make test' will run some tests and
+'make install' will install Rakudo.
++++ Cleaning up MOAR
+rm -f -- perl6
+rm -f -- rakudo
+rm -f -- gen/rakudo
+rm -rf -- gen/build_rakudo_home
+'/usr/bin/perl' -I'/tmp/claude-1000/kbt-work/asan/rakudo/tools/lib' -I'/tmp/claude-1000/kbt-work/asan/rakudo/3rdparty/nqp-configure/lib' '/tmp/claude-1000/kbt-work/asan/rakudo/tools/build/clean-precomps.pl' '/tmp/claude-1000/kbt-work/asan/rakudo'

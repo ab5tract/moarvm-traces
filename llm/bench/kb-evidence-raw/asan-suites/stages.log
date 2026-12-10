@@ -1,0 +1,11 @@
+2026-12-10 12:38:06 nqp-build start; load 1.34; nqp checkout aedc16465; moar This is MoarVM version 2026.11-642-g584e20e69 built with JIT support
+2026-12-10 12:38:53 nqp-build end exit 0; 47 s; reports 0; maps <MoarVM>/.superpowers/pb/kbt-az/lib/libmoar.so;  
+2026-12-10 12:38:53 nqp-test start; load 1.38; jobs 4
+2026-12-10 12:39:09 nqp-test end exit 0; 16 s; reports 0; maps <MoarVM>/.superpowers/pb/kbt-az/lib/libmoar.so; Files=150, Tests=13746, 15 wallclock secs ( 0.74 usr  0.16 sys + 52.80 cusr 17.76 csys = 71.46 CPU) Result: PASS
+2026-12-10 12:40:09 nqp-install start; load 0.80
+2026-12-10 12:40:11 nqp-install end exit 0; 2 s; reports 0; maps <MoarVM>/.superpowers/pb/kbt-az/lib/libmoar.so;  
+2026-12-10 12:40:12 rakudo-build start; load 0.80; rakudo checkout 96e42c25eb, roast 9d4a9873c
+2026-12-10 12:47:55 rakudo-build end exit 0; 464 s; reports 0; maps <MoarVM>/.superpowers/pb/kbt-az/lib/libmoar.so;  
+2026-12-10 12:47:55 rakudo-test start; load 1.00; jobs 4
+2026-12-10 13:12:43 rakudo-test end exit 2; 1488 s; reports 0; maps <MoarVM>/.superpowers/pb/kbt-az/lib/libmoar.so; Files=600, Tests=11182, 1487 wallclock secs ( 4.66 usr  0.90 sys + 3556.02 cusr 2863.66 csys = 6425.24 CPU) Result: FAIL
+2026-12-10 13:12:43 done

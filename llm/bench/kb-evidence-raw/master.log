@@ -23,3 +23,13 @@
 2026-12-10 11:55:19 diff-start-zz end exit 1
 2026-12-10 11:55:19 master.sh done: rows-tip ob56 rows-start diff-c4-zz diff-c3-zz diff-kb5-c4 diff-kb5-zz diff-start-zz
 2026-12-10 11:55:31 spectest start
+2026-12-10 12:08:46 spectest end exit 0
+2026-12-10 12:10:46 suites start; load 1.94 13.47 11.73; MemAvailable 24196 MB; HEAD 584e20e69; raku 0 moar 0
+2026-12-10 12:27:19 suites end exit 0
+2026-12-10 12:29:20 builds-under start; load 0.87 4.66 7.08; MemAvailable 24183 MB; HEAD 584e20e69; raku 0 moar 0
+2026-12-10 12:33:12 builds-under end exit 0
+2026-12-10 12:33:12 cleanup start; load 1.32 2.79 5.77; MemAvailable 24005 MB; HEAD 584e20e69; raku 0 moar 0
+2026-12-10 12:38:06 cleanup end exit 0
+2026-12-10 12:38:06 asan-suites start; load 1.34 1.81 4.52; MemAvailable 24146 MB; HEAD 584e20e69; raku 0 moar 0
+2026-12-10 13:12:43 asan-suites end exit 0
+2026-12-10 13:12:43 instructions start; load 1.43 3.27 3.94; MemAvailable 23955 MB; HEAD 584e20e69; raku 0 moar 0

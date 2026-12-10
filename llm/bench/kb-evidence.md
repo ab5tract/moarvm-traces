@@ -187,4 +187,94 @@ of p6num now read `b=77/77 extra=0/0` where the start read `b=0/0 extra=77/77` (
 and the census's `sp_fastcreate` of `StubRead*` allocates 40 bytes where the start allocated 48. diff-nqp,
 diff-raku, serial, devirt, p6str and p6-serial are identical between the start and the tip.
 
+Raw: `diff/` (each comparison's log, the libraries each side mapped, the load, and every changed line of
+every output and census file, `*-changed-lines.txt`; the 39 MB output directories are not committed).
+
+## 5. The suites [ran]
+
+`pb-maketest-driver.sh` (12:10 to 12:27; each run's probe shows the library of its prefix; `suites/`):
+
+| suite | build | exit | summary | verdict list against the base's (`pb-base-raw/suites/`, `pb0-zz`) |
+|---|---|---:|---|---|
+| nqp (CI's `prove`) | `kbt-c4` | 0 | Files=150, Tests=13746, PASS (17 s) | equal |
+| nqp | `kbt-zz` | 0 | the same (17 s) | equal |
+| nqp | `kbt-d4` (Debug) | 0 | the same (48 s) | equal |
+| nqp | `kbt-sf` (safe) | 0 | the same (17 s) | equal |
+| Rakudo `make test` | `kbt-c4` | 2 | Files=600, Tests=11182, FAIL (121 s) | equal: OB15a's `02-simple-args.t` only |
+| Rakudo `make test` | `kbt-zz` | 2 | the same (120 s) | equal |
+| Rakudo `make test` | `kbt-d4` (Debug) | 0 | Files=600, Tests=11182, **PASS** (411 s) | one line differs: `02-simple-args.t` passes (OB15a does not show on a Debug build, as at `kb5-d4`) |
+
+At `kb5-d4` (`kb-p6opaque.md` 11) the Debug Rakudo suite crashed in `26-channel-closed-promise-race.t`
+(OB56's race); at the tip it passes. In the suites' outputs: 0 lines with any of the campaign's refusal texts
+("P6opaque's layout needs an object of", "missing attribute name", "changed while the type was composed",
+"Incompatible attribute layouts", "is already composed", "must compose", "Serialization error", "already
+built", "Internal error: an inlined member"), 0 with "oops" or "AddressSanitizer"; "panic" only as the name of
+`t/nqp/114-pod-panic.t` (`suites/lists-cmp.txt`). A refusal that a caller caught leaves no text: the search
+says only that none reached an output.
+
+**The nqp and the Rakudo builds under the tip's library** (`pb-survey-raw/run-survey.sh`, copies of the
+checkouts under the work directory, `builds-under-kbt-zz/`): nqp `make clean; make` exit 0 (12:29:20 to
+12:29:37), Rakudo build exit 0 (12:29:39 to 12:33:12), each mapping `kbt-zz`'s library; full logs kept
+(48 and 137 lines).
+
+**AddressSanitizer suites** (`kb-asan-raw/run-suites.sh kbt-az`, `KBA_TEST_MEMORY=16G`, its memory guard,
+4 test jobs, `detect_leaks=0`; 12:38 to 13:12; `asan-suites/`):
+
+| stage | exit | seconds | reports | result |
+|---|---:|---:|---:|---|
+| nqp build | 0 | 47 | 0 | |
+| nqp test | 0 | 16 | 0 | Files=150, Tests=13746, PASS |
+| nqp install | 0 | 2 | 0 | |
+| Rakudo build | 0 | 464 | 0 | |
+| Rakudo test | 2 | 1488 | **0** | Files=600, Tests=11182, FAIL: `02-simple-args.t` only (OB15a) |
+
+Against the earlier tip's lists (`kb-p6opaque-raw/tip/asan-suites/`) one line differs:
+`t/02-rakudo/26-channel-closed-promise-race.t` was `notok` there (OB56's report, `run_handler`) and is `ok`
+now. **OB56: gone** in this run and in the 40 runs of section 3. **OB61** (`t/12-rakuast/sub.rakutest`, kept
+open by the owner) passed in this one run, as it did at `kb5-az`; one run says nothing of a rate of one in
+five.
+
+## 6. Spectest on the latest roast [ran]
+
+`git fetch origin` in `<Rakudo>/t/spec` at 11:55:30 (it reached the remote: `FETCH_HEAD` written then, and
+`git ls-remote origin master` gives the same commit); `origin/master` is
+**`9d4a9873ce59181809ab05b9b60995bbcb9d1430`** ("Add test for https://github.com/rakudo/rakudo/issues/6972",
+2026-12-06), the commit roast was already at, so `git checkout --detach origin/master` changed nothing
+(`spectest/roast.txt`). Both sides record `9d4a9873c` (`spectest/runs.log`).
+
+`pb-spectest-driver.sh <out> pb2-zz kbt-zz`: per side `make -o spectest_update spectest`, `TEST_JOBS=24`,
+`MemoryMax=24G`, the `.precomp` directories removed first, a probe that `./rakudo-m` maps the side's
+library, no `raku` or `moar` process before either run; one after the other:
+
+| side | start | load before (1, 5, 15 min) | exit | harness summary | wall | peak RSS |
+|---|---|---|---:|---|---|---:|
+| `pb2-zz` (start) | 11:55:31 | 0.92 1.07 1.08 | 2 | Files=1365, Tests=138712, FAIL | 5:38.94 | 789,584 kB |
+| `kbt-zz` (tip) | 12:03:10 | 1.91 11.69 7.94 | 2 | Files=1365, Tests=138712, FAIL | 5:35.48 | 799,128 kB |
+
+- **The two verdict lists (1,365 files) are byte-identical** (`cmp` exit 0), and equal to the interlude's tip
+  list at the same roast (`pb-evidence-raw/spectest/pb1-zz.list`). No file differs, so none was run again.
+- Both fail one file, `t/spec/S03-sequence/misc.t`: the one `pb-evidence.md` section 9 explains (a roast test
+  newer than the Rakudo checkout). It is Rakudo's against this roast, not this campaign's.
+- Wall 0.990 of the start's, peak RSS 1.012; no bar. The tip's run began 2 minutes after the start's ended,
+  with the 5-minute load still at 11.69 from it (the driver waits for the 1-minute load only).
+
+## 7. Full cleanup [ran]
+
+`tools/bench/gc/cleanup.sh`, as `pb-evidence.md` section 10: `moar --full-cleanup` of nqp on the three
+programs, `MemoryMax=8G`, `timeout 60`; a run passes when it exits 0 and its last line is `main returning`.
+Control: the C REPRs (`kbt-c4`, `kbt-cs`), as the earlier evidence; added: the C collector, `kbt-gs`
+(`-Dzig-gc=false -Dzig-reprs=false`). 12:33 to 12:38 (`cleanup/`):
+
+| prefix | runs | running.nqp | blocked.nqp | three.nqp | total | load before |
+|---|---|---:|---:|---:|---:|---:|
+| `kbt-c4` (control) | plain, 20 | 20/20 | 20/20 | 20/20 | 60/60 | 1.32 |
+| `kbt-zz` (head) | plain, 20 | 20/20 | 20/20 | 20/20 | 60/60 | 1.29 |
+| `kbt-cs` (control, C REPRs) | `--stress`, 100 | 100/100 | 100/100 | 100/100 | 300/300 | 1.23 |
+| `kbt-zs` (head) | `--stress`, 100 | 100/100 | 100/100 | 100/100 | 300/300 | 1.46 |
+| `kbt-gs` (control, C collector) | `--stress`, 100 | 100/100 | 100/100 | 100/100 | 300/300 | 1.11 |
+
+`coredumpctl list` since the stage's start: "No coredumps found". OB13's crash (1 in 300 at the interlude's
+tip; 29 in 12,500 unfixed in `kb-ob13.md`) did not show: 0 in 900 stress runs here, after 0 in 10,000 at
+`b40c6b0e6` (`kb-ob13.md` section 11). At these counts 0 against 0 is only consistent with the fix.
+
 SECTIONS-TO-FILL

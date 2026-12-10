@@ -1,0 +1,5 @@
+kbt-c4	--runs=20 	exit 0	load 1.32	start 2026-12-10 12:33:12	end 2026-12-10 12:33:30	passed 60 of 60 (<MoarVM>/.superpowers/pb/kbt-c4)
+kbt-zz	--runs=20 	exit 0	load 1.29	start 2026-12-10 12:33:30	end 2026-12-10 12:33:48	passed 60 of 60 (<MoarVM>/.superpowers/pb/kbt-zz)
+kbt-cs	--runs=100 --stress	exit 0	load 1.23	start 2026-12-10 12:33:48	end 2026-12-10 12:35:14	passed 300 of 300 (<MoarVM>/.superpowers/pb/kbt-cs, --stress)
+kbt-zs	--runs=100 --stress	exit 0	load 1.46	start 2026-12-10 12:35:14	end 2026-12-10 12:36:40	passed 300 of 300 (<MoarVM>/.superpowers/pb/kbt-zs, --stress)
+kbt-gs	--runs=100 --stress	exit 0	load 1.11	start 2026-12-10 12:36:40	end 2026-12-10 12:38:06	passed 300 of 300 (<MoarVM>/.superpowers/pb/kbt-gs, --stress)

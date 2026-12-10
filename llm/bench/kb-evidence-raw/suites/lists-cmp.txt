@@ -1,0 +1,23 @@
+nqp verdict list of kbt-c4 against the base's (pb0-zz): cmp exit 0
+nqp verdict list of kbt-zz against the base's (pb0-zz): cmp exit 0
+nqp verdict list of kbt-d4 against the base's (pb0-zz): cmp exit 0
+nqp verdict list of kbt-sf against the base's (pb0-zz): cmp exit 0
+rakudo verdict list of kbt-c4 against the base's (pb0-zz): cmp exit 0
+rakudo verdict list of kbt-zz against the base's (pb0-zz): cmp exit 0
+rakudo verdict list of kbt-d4 against the base's (pb0-zz): cmp exit 1
+  448c448
+  < t/04-nativecall/02-simple-args.t notok
+  ---
+  > t/04-nativecall/02-simple-args.t ok
+lines with 'P6opaque's layout needs an object of' in the suites' outputs: 0
+lines with 'missing attribute name' in the suites' outputs: 0
+lines with 'changed while the type was composed' in the suites' outputs: 0
+lines with 'Incompatible attribute layouts' in the suites' outputs: 0
+lines with 'is already composed' in the suites' outputs: 0
+lines with 'must compose' in the suites' outputs: 0
+lines with 'Serialization error' in the suites' outputs: 0
+lines with 'already built' in the suites' outputs: 0
+lines with 'Internal error: an inlined member' in the suites' outputs: 0
+lines with 'panic' in the suites' outputs: 4
+lines with 'oops' in the suites' outputs: 0
+lines with 'AddressSanitizer' in the suites' outputs: 0

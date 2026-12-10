@@ -1,0 +1,4 @@
+pb2-zz start 2026-12-10 11:55:31 load 0.92 1.07 1.08 roast 9d4a9873c moar-procs-before 0 raku-procs-before 0 lib <MoarVM>/.superpowers/pb/pb2-zz/lib maps <MoarVM>/.superpowers/pb/pb2-zz/lib/libmoar.so
+pb2-zz end 2026-12-10 12:01:10 exit 2; Files=1365, Tests=138712, 331 wallclock secs (35.42 usr 10.33 sys + 4037.28 cusr 2323.13 csys = 6406.16 CPU); Result: FAIL; list 1365 files, 1 notok
+kbt-zz start 2026-12-10 12:03:10 load 1.91 11.69 7.94 roast 9d4a9873c moar-procs-before 0 raku-procs-before 0 lib <MoarVM>/.superpowers/pb/kbt-zz/lib maps <MoarVM>/.superpowers/pb/kbt-zz/lib/libmoar.so
+kbt-zz end 2026-12-10 12:08:46 exit 2; Files=1365, Tests=138712, 328 wallclock secs (35.16 usr 10.30 sys + 4017.44 cusr 2299.01 csys = 6361.91 CPU); Result: FAIL; list 1365 files, 1 notok
