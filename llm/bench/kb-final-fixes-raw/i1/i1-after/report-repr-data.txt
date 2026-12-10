@@ -1,0 +1,96 @@
+--- kbr-zz spesh repr-data FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbr-work/i1-after/work-kbr-zz-spesh-repr-data/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode repr-data: byte 535 of the serialized data, 145 -> 132
+caught: MVMP6int: Unsupported int size (3bit)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:34  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)
+--- kbr-zz nospesh repr-data FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbr-work/i1-after/work-kbr-zz-nospesh-repr-data/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode repr-data: byte 535 of the serialized data, 145 -> 132
+caught: MVMP6int: Unsupported int size (3bit)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:30  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)
+--- kbr-c4 spesh repr-data FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbr-work/i1-after/work-kbr-c4-spesh-repr-data/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode repr-data: byte 535 of the serialized data, 145 -> 132
+caught: MVMP6int: Unsupported int size (3bit)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:34  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)
+--- kbr-c4 nospesh repr-data FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbr-work/i1-after/work-kbr-c4-nospesh-repr-data/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode repr-data: byte 535 of the serialized data, 145 -> 132
+caught: MVMP6int: Unsupported int size (3bit)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:30  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)
+--- kbr-d4 spesh repr-data FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbr-work/i1-after/work-kbr-d4-spesh-repr-data/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode repr-data: byte 535 of the serialized data, 145 -> 132
+caught: MVMP6int: Unsupported int size (3bit)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:34  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)
+--- kbr-d4 nospesh repr-data FR_ROUNDS=400000: exit 0
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbr-work/i1-after/work-kbr-d4-nospesh-repr-data/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode repr-data: byte 535 of the serialized data, 145 -> 132
+caught: MVMP6int: Unsupported int size (3bit)
+rounds of allocation: 400000
+backtrace frames: 10
+     at FRLazyB.nqp:12  (FRLazyLoaded.moarvm:box)
+   from use-fr.nqp:30  (<ephemeral file>:<mainline>)
+   from NQP::src/HLL/Compiler.nqp:197  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:eval)
+   from NQP::src/HLL/Compiler.nqp:422  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:evalfiles)
+   from NQP::src/HLL/Compiler.nqp:312  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_eval)
+   from NQP::src/HLL/Compiler.nqp:268  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/NQPHLL.moarvm:command_line)
+   from NQP::src/NQP/Compiler.nqp:36  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:MAIN)
+   from NQP::src/NQP/Compiler.nqp:34  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<mainline>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<main>)
+   from <unknown>:1  (/tmp/claude-1000/tune-zig-prefix/share/nqp/lib/nqp.moarvm:<entry>)

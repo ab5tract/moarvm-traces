@@ -1,0 +1,22 @@
+--- kbt-zz spesh row-start FR_ROUNDS=400000: exit 139
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbr-work/i1-before/work-kbt-zz-spesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+timeout: the monitored command dumped core
+--- kbt-zz nospesh row-start FR_ROUNDS=400000: exit 139
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbr-work/i1-before/work-kbt-zz-nospesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+rounds of allocation: 400000
+timeout: the monitored command dumped core
+--- kbt-c4 spesh row-start FR_ROUNDS=400000: exit 139
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbr-work/i1-before/work-kbt-c4-spesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+timeout: the monitored command dumped core
+--- kbt-c4 nospesh row-start FR_ROUNDS=400000: exit 139
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbr-work/i1-before/work-kbt-c4-nospesh-row-start/FRLazyLoaded.moarvm: 11 STables, 0 of them repossessed
+STable 3 (P6int), mode row-start: byte 512 of the serialized data, 146 -> 0
+caught: Invalid dependencies table index encountered (index 24)
+rounds of allocation: 400000
+timeout: the monitored command dumped core

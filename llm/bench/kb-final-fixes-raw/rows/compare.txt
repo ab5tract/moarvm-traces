@@ -1,0 +1,13 @@
+# kbr rows against the evidence's tip rows (kb-evidence-raw/rows), after: home -> <home>, kbr- -> kbt-, the work directory .superpowers/pb/kbt-work/rows -> .superpowers/pb/kbt/rows, <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM -> <MoarVM>, ASan PIDs -> PID
+kb2-rows kbr-zz spesh against kbt-zz: 0 differing lines; 588 lines
+kb2-rows kbr-zz nospesh against kbt-zz: 0 differing lines; 588 lines
+kb2-part2 kbr-zz spesh against kbt-zz: 0 differing lines; 117 lines
+kb2-part2 kbr-zz nospesh against kbt-zz: 0 differing lines; 117 lines
+kb3 kbr-zz spesh against kbt-zz: 0 differing lines; 357 lines
+kb3 kbr-zz nospesh against kbt-zz: 0 differing lines; 350 lines
+kb2-rows-asan kbr-a4 spesh against kbt-a4: 0 differing lines; 588 lines
+kb2-rows-asan kbr-a4 nospesh against kbt-a4: 0 differing lines; 588 lines
+kb2-part2-asan kbr-a4 spesh against kbt-a4: 0 differing lines; 220 lines
+kb2-part2-asan kbr-a4 nospesh against kbt-a4: 0 differing lines; 220 lines
+kb3-asan kbr-a4 spesh against kbt-a4: 0 differing lines; 417 lines
+kb3-asan kbr-a4 nospesh against kbt-a4: 0 differing lines; 410 lines
