@@ -1,0 +1,21 @@
+kbq-a4	hello	exit 66	SUMMARY: AddressSanitizer: 27648 byte(s) leaked in 22 allocation(s).	stub stacks 7
+kbq-a4	nqp-serialization-01-basic.t	exit 66	SUMMARY: AddressSanitizer: 66048 byte(s) leaked in 97 allocation(s).	stub stacks 9
+kbq-a4	nqp-serialization-03-closures.t	exit 66	SUMMARY: AddressSanitizer: 29696 byte(s) leaked in 26 allocation(s).	stub stacks 9
+kbq-a4	nqp-serialization-04-repossession.t	exit 66	SUMMARY: AddressSanitizer: 29696 byte(s) leaked in 26 allocation(s).	stub stacks 8
+kbq-a4	nqp-nqp-001-literals.t	exit 66	SUMMARY: AddressSanitizer: 27648 byte(s) leaked in 22 allocation(s).	stub stacks 7
+kbq-a4	nqp-nqp-002-if.t	exit 66	SUMMARY: AddressSanitizer: 27648 byte(s) leaked in 22 allocation(s).	stub stacks 7
+kbq-a4	rakudo	exit 66	SUMMARY: AddressSanitizer: 251904 byte(s) leaked in 42 allocation(s).	stub stacks 21
+kbr-a4	hello	exit 0	no LeakSanitizer report	stub stacks 0
+kbr-a4	nqp-serialization-01-basic.t	exit 0	no LeakSanitizer report	stub stacks 0
+kbr-a4	nqp-serialization-03-closures.t	exit 0	no LeakSanitizer report	stub stacks 0
+kbr-a4	nqp-serialization-04-repossession.t	exit 0	no LeakSanitizer report	stub stacks 0
+kbr-a4	nqp-nqp-001-literals.t	exit 0	no LeakSanitizer report	stub stacks 0
+kbr-a4	nqp-nqp-002-if.t	exit 0	no LeakSanitizer report	stub stacks 0
+kbr-a4	rakudo	exit 0	no LeakSanitizer report	stub stacks 0
+kbp-a4	hello	exit 0	no LeakSanitizer report	stub stacks 0
+kbp-a4	nqp-serialization-01-basic.t	exit 0	no LeakSanitizer report	stub stacks 0
+kbp-a4	nqp-serialization-03-closures.t	exit 0	no LeakSanitizer report	stub stacks 0
+kbp-a4	nqp-serialization-04-repossession.t	exit 0	no LeakSanitizer report	stub stacks 0
+kbp-a4	nqp-nqp-001-literals.t	exit 0	no LeakSanitizer report	stub stacks 0
+kbp-a4	nqp-nqp-002-if.t	exit 0	no LeakSanitizer report	stub stacks 0
+kbp-a4	rakudo	exit 0	no LeakSanitizer report	stub stacks 0

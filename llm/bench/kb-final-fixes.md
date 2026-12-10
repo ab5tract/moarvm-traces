@@ -463,3 +463,83 @@ All are in `ob78-ob92/suites/`.
   until it died). The full collections of `ob78-gc.sh` freed this probe's type object and P6int STable under ASan
   without a report. Other REPRs' half-read REPR data is freed through their `gc_free_repr_data` as it would be when a
   context died, and I did not check each REPR for that.
+
+## 6. After the review of OB78
+
+The review "OB78 and OB92, reviewed 2026-12-10" (`kb-reviews.md`), finding I1: the two lists OB78 added to the
+reader (`run_stubbed_objects`, `run_stubbed_stables`) leaked whenever a context was collected with its reader still
+on it. One C commit on `zig-known-bugs`, after `9abd85444`. Outputs are in `kb-final-fixes-raw/ob78-leak/` (the
+home directory is written `<home>`).
+
+| item | commit | test | fails before the fix | rows changed |
+|---|---|---|---|---|
+| I1 | `5dc5fabc3` A collected context frees its reader's lists of stubbed slots (OB78) | LeakSanitizer (`detect_leaks=1`, `--full-cleanup`) on `nqp-m -e`, five nqp test files and `rakudo-m -e` (`ob78-leak/leak.sh`); no unit test (6.1) | yes: 7 of 7 exit 66 on `kbq-a4` | none |
+
+### 6.1 The fix (READ, RUN)
+
+- Two paths free a reader. `free_reader` (serialization.c), for `fail_deserialize` and the unwinder, freed all
+  seven blocks. `gc_free` of SCRef (SCRef.c), for a context collected with a reader still on it, freed five: not the
+  two lists. `end_run` only resets their counts. **READ**: no other `MVM_free` of a reader or its blocks in `src/`,
+  and no Zig port of SCRef (`src/zig/` has none; SCRef.c is the only `gc_free`).
+- The blocks a reader owns are now freed by one function, `MVM_serialization_free_reader_blocks`
+  (serialization.c, declared in serialization.h), which both paths call. The reader itself is still freed as before:
+  at a safe point in `free_reader`, at once in `gc_free`. `gc_free` freed `data` on `data_needs_free` alone; the
+  helper keeps `free_reader`'s form (`data_needs_free && data`), which frees the same blocks.
+- No unit test: the fixtures could build a context with a reader and call SCRef's `gc_free`, but a unit cannot see
+  a block that is not freed, and the unit runs have no LeakSanitizer. The test is the leak run.
+
+### 6.2 The leak run (RUN)
+
+`ob78-leak/leak.sh PREFIX...` runs, with `--full-cleanup`,
+`ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66` and `kba-zz`'s runners against the prefix's
+library: `nqp-m -e 'say("hello")'`; `t/serialization/01-basic.t`, `03-closures.t`, `04-repossession.t`,
+`t/nqp/001-literals.t` and `002-if.t` of the nqp checkout; `rakudo-m -e 'say "hello"'`. `summary.tsv` counts the
+leak stacks that run through `worklist_add_index` from `stub_object` or `stub_stable`.
+
+| program | `kbr-a4` (before OB78, `1392e2c11`) | `kbq-a4` (OB78, `f5c28466b`) | `kbp-a4` (this fix) |
+|---|---|---|---|
+| nqp `-e` | exit 0, no report | exit 66, 27,648 bytes in 22 allocations | exit 0, no report |
+| `serialization/01-basic.t` | exit 0, no report | exit 66, 66,048 bytes in 97 allocations | exit 0, no report |
+| `serialization/03-closures.t` | exit 0, no report | exit 66, 29,696 bytes in 26 allocations | exit 0, no report |
+| `serialization/04-repossession.t` | exit 0, no report | exit 66, 29,696 bytes in 26 allocations | exit 0, no report |
+| `nqp/001-literals.t` | exit 0, no report | exit 66, 27,648 bytes in 22 allocations | exit 0, no report |
+| `nqp/002-if.t` | exit 0, no report | exit 66, 27,648 bytes in 22 allocations | exit 0, no report |
+| rakudo `-e` | exit 0, no report | exit 66, 251,904 bytes in 42 allocations | exit 0, no report |
+
+Every leak stack of `kbq-a4` (7, 9, 9, 8, 7, 7 and 21 stacks) is a stub stack; no other leak is reported. The test
+files print the same `ok` lines on the three prefixes, and none prints `not ok`. Every leak that `kbq-a4` has and
+`kbr-a4` has not is gone; `kbp-a4` reports none.
+
+### 6.3 Builds, units, probe, suite (RUN)
+
+**Builds.** `PB_BUILD_MAX_LOAD=12 sh pb-base-raw/build.sh`, from the working tree at `9abd85444` with the fix (its
+`src/` is the commit's), each exit 0, version `2026.11-652-g9abd85444` (`ob78-leak/build.tsv`): `kbp-c4`
+(`-Dzig-reprs=false`), `kbp-zz` (default), `kbp-a4` (`-Dzig-reprs=false -Dasan=true`).
+
+**Units.** `kb-final-fixes-raw/unit.sh ob78-leak/unit`: the three selections exit 0, each Build Summary 93/93 steps,
+365/377 tests passed (12 skipped): repr-test 187 pass, gc-test 62 pass and 5 skip, shim-test 13 pass, hash-str-test
+103 pass and 7 skip. The same as `ob78-ob92/unit/unit.tsv`.
+
+**Probe.** `ob78-leak/probe.sh`: the final review's probe (`ob-repro/KB-final-review/run.sh`, `row-start`, both
+settings), the runs `second` and `i1` of `ob78-ob92/ob78-probe.sh`, on `kbp-c4` and `kbp-zz`, and under ASan on
+`kbp-a4` with `detect_leaks=0` as there and once more (`second`) with `detect_leaks=1`. All 14 runs exit 0
+(`probe/exits.txt`). With the prefix names and the work directory's name made equal, each report is the same as its
+row in `ob78-ob92/ob78-after/` (which also has `kbq-d4`; no `d4` prefix was built here). The `detect_leaks=1` run
+has no LeakSanitizer report.
+
+**Suite.** nqp through `pb-maketest-driver.sh` on `kbp-zz`: PASS, Files=150, Tests=13746, the probe maps
+`kbp-zz/lib/libmoar.so`; the verdict list is byte-identical to `ob78-ob92/suites/nqp-kbq-zz.list`
+(`ob78-leak/suites/`).
+
+### 6.4 Prefixes and files left
+
+- Prefixes `kbp-c4`, `kbp-zz`, `kbp-a4` under `<MoarVM>/.superpowers/pb/`. Work directories in
+  `.superpowers/pb/kbp-work/` (`leak/`, `probe/`), not committed.
+
+### 6.5 What I am unsure about
+
+- `gc_free` frees the reader at once, not at a safe point, as before the fix. Whether an entry of
+  `tc->serialization_reader_entries` can still name a reader whose context is collected was not examined; the fix
+  does not change it.
+- Rakudo's `make test` was not run on `kbp-zz` (not asked; the change is in a free path only).
+- The review's I2 (P6opaque stub with NULL `REPR_data`), M1-M3 are not touched by this fix.

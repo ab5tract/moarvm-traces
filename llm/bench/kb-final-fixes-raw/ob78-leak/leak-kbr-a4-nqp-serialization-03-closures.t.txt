@@ -1,0 +1,11 @@
+kbr-a4: nqp-serialization-03-closures.t: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m --full-cleanup <home>/code/raku/x.core/zmoarz/rakudo/nqp/t/serialization/03-closures.t (cwd .superpowers/pb/kbp-work/leak): exit 0
+1..9
+ok 1 - deserialized SC has at least the type
+ok 2 - type object deserialized and is not concrete
+ok 3 - method call on static code object ok
+ok 4 - method call on cloned code object ok
+ok 5 - deserialized SC has at least the two type
+ok 6 - first type object deserialized and is not concrete
+ok 7 - second type object deserialized and is not concrete
+ok 8 - first method call got correct deserialized outer
+ok 9 - second method call got correct deserialized outer

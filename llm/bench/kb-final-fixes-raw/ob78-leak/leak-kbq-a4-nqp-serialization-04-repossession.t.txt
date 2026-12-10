@@ -1,0 +1,175 @@
+kbq-a4: nqp-serialization-04-repossession.t: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m --full-cleanup <home>/code/raku/x.core/zmoarz/rakudo/nqp/t/serialization/04-repossession.t (cwd .superpowers/pb/kbp-work/leak): exit 66
+1..22
+ok 1 - the object deserializes and has the value from before the repossesion
+ok 2 - the object stars out in the old sc
+ok 3 - the reposses object has a correct value
+ok 4 - the object is repossesed into the new sc
+ok 5 - we don't have any conflicts
+ok 6 - nqp::neverrepossess has the correct return value
+ok 7 - the object deserializes and has the value from before the attempted repossesion
+ok 8 - neverrepossess prevents the object from being repossessed
+ok 9 - we don't have any conflicts
+ok 10 - the object deserializes and has the value from before the attempted repossesion
+ok 11 - the object deserializes and has the value from before the attempted repossesion
+ok 12 - nqp::scwbdisable turns off object repossession
+ok 13 - nqp::scwbenable turns on object repossession
+ok 14 - we don't have any conflicts
+ok 15 - the object deserializes and has the value from before the repossesion
+ok 16 - object has the base type before repossession
+ok 17 - object doesn't have the subclass type before repossession
+ok 18 - object has the base type after repossession
+ok 19 - object has the subclass type after repossesion
+ok 20 - the object has the correct value in an original attribute
+ok 21 - the object has the correct value in an added attribute
+ok 22 - we don't have any conflicts
+
+=================================================================
+==543953==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 16384 byte(s) in 1 object(s) allocated from:
+    #0 0x7f6d1cf1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f6d1c45bd80 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:57:17
+    #2 0x7f6d1c45bd80 in worklist_add_index <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3193:23
+    #3 0x7f6d1c45bd80 in stub_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2379:9
+    #4 0x7f6d1c45bd80 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3466:9
+    #5 0x7f6d1c437914 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #6 0x7f6d1c4577f8 in MVM_serialization_read_ref <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2004:20
+    #7 0x7f6d1c3b151b in deserialize.6093 <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:1644:57
+    #8 0x7f6d1c45ea07 in deserialize_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3174:13
+    #9 0x7f6d1c45ea07 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3223:13
+    #10 0x7f6d1c45c01d in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3471:13
+    #11 0x7f6d1c437914 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #12 0x7f6d1c425b67 in MVM_6model_get_how <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/6model.c:7:58
+    #13 0x7f6d1c286ea6 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:1804:40
+    #14 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #15 0x7f6d1ac27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7f6d1ac278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+Direct leak of 4096 byte(s) in 8 object(s) allocated from:
+    #0 0x7f6d1cf1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f6d1c461e69 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:57:17
+    #2 0x7f6d1c461e69 in worklist_add_index <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3193:23
+    #3 0x7f6d1c461e69 in stub_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2300:9
+    #4 0x7f6d1c461e69 in MVM_serialization_demand_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3538:9
+    #5 0x7f6d1c438749 in MVM_sc_get_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:292:47
+    #6 0x7f6d1c45bbdf in read_object_table_entry <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2361:12
+    #7 0x7f6d1c45bbdf in stub_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2368:21
+    #8 0x7f6d1c45bbdf in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3466:9
+    #9 0x7f6d1c437914 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #10 0x7f6d1c29cc6b in MVM_sc_get_sc_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/6model/sc.h:36:12
+    #11 0x7f6d1c29cc6b in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3020:40
+    #12 0x7f6d1c6216a9 in run_deserialization_frame <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:610:9
+    #13 0x7f6d1c6216a9 in MVM_vm_run_file <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:628:5
+    #14 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #15 0x7f6d1ac27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7f6d1ac278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+Direct leak of 3584 byte(s) in 7 object(s) allocated from:
+    #0 0x7f6d1cf1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f6d1c45bd80 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:57:17
+    #2 0x7f6d1c45bd80 in worklist_add_index <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3193:23
+    #3 0x7f6d1c45bd80 in stub_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2379:9
+    #4 0x7f6d1c45bd80 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3466:9
+    #5 0x7f6d1c437914 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #6 0x7f6d1c29cc6b in MVM_sc_get_sc_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/6model/sc.h:36:12
+    #7 0x7f6d1c29cc6b in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3020:40
+    #8 0x7f6d1c6216a9 in run_deserialization_frame <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:610:9
+    #9 0x7f6d1c6216a9 in MVM_vm_run_file <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:628:5
+    #10 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #11 0x7f6d1ac27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x7f6d1ac278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+Direct leak of 2048 byte(s) in 4 object(s) allocated from:
+    #0 0x7f6d1cf1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f6d1c45bd80 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:57:17
+    #2 0x7f6d1c45bd80 in worklist_add_index <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3193:23
+    #3 0x7f6d1c45bd80 in stub_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2379:9
+    #4 0x7f6d1c45bd80 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3466:9
+    #5 0x7f6d1c437914 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #6 0x7f6d1c28bd93 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:2927:40
+    #7 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #8 0x7f6d1ac27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #9 0x7f6d1ac278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+Direct leak of 1024 byte(s) in 2 object(s) allocated from:
+    #0 0x7f6d1cf1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f6d1c45bd80 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:57:17
+    #2 0x7f6d1c45bd80 in worklist_add_index <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3193:23
+    #3 0x7f6d1c45bd80 in stub_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2379:9
+    #4 0x7f6d1c45bd80 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3466:9
+    #5 0x7f6d1c437914 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #6 0x7f6d1c2eafa0 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #7 0x7f6d1c2817c9 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:400:27
+    #8 0x7f6d1c6216a9 in run_deserialization_frame <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:610:9
+    #9 0x7f6d1c6216a9 in MVM_vm_run_file <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:628:5
+    #10 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #11 0x7f6d1ac27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #12 0x7f6d1ac278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #13 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+Direct leak of 1024 byte(s) in 1 object(s) allocated from:
+    #0 0x7f6d1cf1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f6d1c45bd80 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:57:17
+    #2 0x7f6d1c45bd80 in worklist_add_index <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3193:23
+    #3 0x7f6d1c45bd80 in stub_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2379:9
+    #4 0x7f6d1c45bd80 in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3466:9
+    #5 0x7f6d1c437914 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #6 0x7f6d1c4577f8 in MVM_serialization_read_ref <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2004:20
+    #7 0x7f6d1c3a12fc in deserialize <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/VMArray.c:1620:71
+    #8 0x7f6d1c45ea07 in deserialize_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3174:13
+    #9 0x7f6d1c45ea07 in work_loop <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3223:13
+    #10 0x7f6d1c45c01d in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3471:13
+    #11 0x7f6d1c437914 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #12 0x7f6d1c425d3d in MVM_6model_get_how <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/6model.c:7:58
+    #13 0x7f6d1c425d3d in MVM_6model_get_how_obj <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/6model.c:14:12
+    #14 0x7f6d1ccd208a  (<unknown module>)
+    #15 0x7f6d1c2c4c76 in MVM_jit_code_enter <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/jit/interface.c:12:5
+    #16 0x7f6d1c2c4c76 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:6536:17
+    #17 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #18 0x7f6d1ac27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #19 0x7f6d1ac278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #20 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+Direct leak of 1024 byte(s) in 2 object(s) allocated from:
+    #0 0x7f6d1cf1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f6d1c461e69 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:57:17
+    #2 0x7f6d1c461e69 in worklist_add_index <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3193:23
+    #3 0x7f6d1c461e69 in stub_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2300:9
+    #4 0x7f6d1c461e69 in MVM_serialization_demand_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3538:9
+    #5 0x7f6d1c438749 in MVM_sc_get_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:292:47
+    #6 0x7f6d1c45bbdf in read_object_table_entry <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2361:12
+    #7 0x7f6d1c45bbdf in stub_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2368:21
+    #8 0x7f6d1c45bbdf in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3466:9
+    #9 0x7f6d1c437914 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #10 0x7f6d1c2eafa0 in MVM_frame_vivify_lexical <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/frame.c:1266:28
+    #11 0x7f6d1c2817c9 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:400:27
+    #12 0x7f6d1c6216a9 in run_deserialization_frame <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:610:9
+    #13 0x7f6d1c6216a9 in MVM_vm_run_file <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/moar.c:628:5
+    #14 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #15 0x7f6d1ac27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #16 0x7f6d1ac278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #17 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+Direct leak of 512 byte(s) in 1 object(s) allocated from:
+    #0 0x7f6d1cf1d9b2 in realloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:126:3
+    #1 0x7f6d1c461e69 in MVM_realloc <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:57:17
+    #2 0x7f6d1c461e69 in worklist_add_index <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3193:23
+    #3 0x7f6d1c461e69 in stub_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2300:9
+    #4 0x7f6d1c461e69 in MVM_serialization_demand_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3538:9
+    #5 0x7f6d1c438749 in MVM_sc_get_stable <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:292:47
+    #6 0x7f6d1c45bbdf in read_object_table_entry <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2361:12
+    #7 0x7f6d1c45bbdf in stub_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:2368:21
+    #8 0x7f6d1c45bbdf in MVM_serialization_demand_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/serialization.c:3466:9
+    #9 0x7f6d1c437914 in MVM_sc_get_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:222:15
+    #10 0x7f6d1c29cc6b in MVM_sc_get_sc_object <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/6model/sc.h:36:12
+    #11 0x7f6d1c29cc6b in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3020:40
+    #12 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #13 0x7f6d1ac27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #14 0x7f6d1ac278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #15 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+
+SUMMARY: AddressSanitizer: 29696 byte(s) leaked in 26 allocation(s).
