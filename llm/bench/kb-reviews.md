@@ -2212,3 +2212,150 @@ They are also not covered by the record's GC evidence (M1).
   in its REPR data alone, or a container spec. M2, M3 and M4 were read, not run. The heap-profiler mode of
   `full-gc.nqp` (`ROB_FULL=heap`) was not used.
 - Only `row-start` damage was run for ROBOpaque, and only on these prefixes.
+
+## OB193 and OB194, reviewed 2026-12-10
+
+Commits `091b13ef5` (OB193) and `1db91c0b0` (OB194) on `zig-known-bugs`, read with `git show`, sources read at
+`1db91c0b0`. No build, no edit under `src/`, no MoarVM commit. Probes and outputs are in
+`ob-repro/KB-final-review/ob193-review/` (the home directory is written `<home>`); their work directories are
+under `.superpowers/pb/kbn2-work/ob197-review/` and `kbn2-work/ob193-review-probe/`, not committed. Prefixes were
+run only: `kbn2-c4`, `kbn2-zz`, `kbn2-a4` (after), `kbp-c4` (before), `pb2-zz` (the start build), `kbq-d4`
+(debug), `kbt-cs` and `kbt-gs` (`-Dgc-debug=1`; `kbt-gs` also `-Dzig-gc=false`).
+
+**Verdict: accept.** Both commits do what the rulings ask, and I found no defect in either. There are three
+Minor notes for the register. OB197 is not probe misuse. It is a VM defect, pre-existing and upstream's too:
+`MVMHash`'s `deserialize` stores each key without a write barrier (I1 below). It is not in either commit and
+not reached by unit loads.
+
+### Important
+
+- **I1 (OB197). `MVMHash.c` `deserialize` stores the key in a second-generation hash without a write barrier.**
+  - The defect [read]. During a load or a demand the reader allocates in the second generation, so the hash
+    stub is old. `MVM_str_hash_insert_nocheck` stores `key` into the entry (MVMHash.c 206). Only the value
+    goes through `MVM_ASSIGN_REF` (207), and a deserialized value is in the second generation as well, so
+    that barrier does nothing. If the key is a nursery string, nothing puts the hash on the
+    inter-generational root list. The next nursery collection moves the string (the heap list still holds
+    it) and leaves the hash with the old address. A full collection marks the hash's keys
+    (`MVM_gc_worklist_add_include_gen2_nocheck`, 65), follows the stale pointer, and panics.
+    - `bind_key` (123) and `copy_to` (45) do apply the barrier to the key. `origin/main` has the same
+      `deserialize` without it.
+    - Where the key comes from: `read_string_from_heap` returns the caller's `string_heap` entry
+      (serialization.c 1633). A unit's strings come from `MVM_cu_obtain_string` (compunit.c 251-256), which
+      allocates them in the second generation. The compiler's `nqp::deserialize` passes a `list_s` of
+      `const_s` (QASTCompilerMAST.nqp 970-990), and those are compunit strings too. So only a caller that
+      hands `nqp::deserialize` freshly made strings reaches it: nqp's `t/serialization` style, and this
+      probe.
+  - Evidence [ran] (`ob197.nqp`, `run-ob197.sh`, outputs `out-*.txt`). This is `clos-sc.nqp` cut down to
+    context A, with `full-gc.nqp`'s full collections after the demand of object 1.
+    - Undamaged, on both `kbn2-c4` and `pb2-zz`: exit 17, "MoarVM panic: Internal error: invalid thread ID
+      ... in GC work pass". With no demand there is no panic (`out-first.txt`). So the start build has it too.
+    - The probe still panics with every closure, code ref and code object taken out of object 1:
+      `ROB_NOCODEOBJ`, `ROB_NOCLOSURE` (the hash holds the static code), and `ROB_HOLD=str`, `list` and
+      `type` (the hash holds a string, a list or the type object). It also panics with spesh off and with
+      the JIT off.
+    - With `ROB_HOLD=arr` (a list that holds the closure, no hash) it exits 0 (`out-variants.txt`,
+      `out-hold.txt`). So closures, contexts and the second compilation are not involved.
+    - `ROB_PROMOTE=1` makes two nursery collections between `read_heap` and `nqp::deserialize`, so the heap's
+      strings are old before the reader stores them. With it, `ROB_HOLD=code` and `str` exit 0. Without it,
+      both panic (`out-promote.txt`).
+    - gdb on `kbq-d4` (`ob197.gdb`, `out-gdb.txt`) shows exactly one insert, in the whole run, of a nursery
+      key, and it is this one. The hash is old (`flags2` 2) and not on the root list. The key is in the
+      nursery (`flags2` 0, inside the nursery's bounds). The value is old (`flags2` 6). At the panic the
+      entry still holds the inserted address, now taken by another nursery object (`flags2` 1). The panic
+      comes from `passLeftoverWork`, `pushWorkToThreadInTray`.
+    - The GC debug builds name the cause at the first stale add (`out-gcdebug.txt`): `kbt-cs` "Invalid owner
+      in item added to GC worklist", and `kbt-gs` (the C collector) "Adding pointer ... to past fromspace to
+      GC worklist". Both exit 0 with `ROB_PROMOTE=1`. So the bug is in neither the Zig collector nor the Zig
+      hash engine.
+    - ASan cannot see it: the stale pointer stays inside the nursery mapping. That is why `kbp-a4` gave no
+      report.
+  - Why it is not probe misuse: handing `nqp::deserialize` a heap of new strings is the op's contract, as
+    nqp's `t/serialization/03-closures.t` uses it. The static code refs from a second compilation play no
+    part (`ROB_HOLD=str` reads none).
+  - Also read, not run: with no full collection, a lookup in such a hash after a nursery collection compares
+    against the stale key, so it can miss or read garbage.
+  - Fix (suggested; the owner rules): `MVM_gc_write_barrier(tc, &(root->header), &(key->common.header));` after
+    the insert in `MVMHash.c` `deserialize`, as `bind_key` does. `ob197.nqp ROB_HOLD=str` with full
+    collections is a ready test, or a unit test. MVMHash is C in every selection, so there is no Zig mirror.
+    The register row can be placed: `6model/reprs/MVMHash.c deserialize`, pre-existing, upstream.
+    `clos-sc.nqp`'s header and `kb-final-fixes.md` 7.6 guess misuse or closures, and are superseded.
+
+### Minor
+
+- **M1 (OB193). The guards are silent. That is acceptable, and an assertion is not possible.** Every per-object
+  hook the collector, the heap snapshot and global destruction call that reads REPR data now checks for NULL
+  first or reads only a field that is zero in a stub [read].
+  - A scan of every `gc_mark`, `gc_free`, `gc_cleanup`, `unmanaged_size` and `describe_refs` body in
+    `src/6model/reprs/*.c` that names REPR data leaves only CArray `gc_cleanup` (`body->managed`) and
+    MultiDimArray `gc_mark` (`body->slots.any`) without a guard, as the commit says.
+  - In Zig: VMArray `gcMark` returns on `elems == 0` before the read, and `gcFree` does not read REPR data.
+    P6str `gcMark` and `describeRefs` ignore `st`. P6int and P6num have no per-object hooks. Every
+    `gc_mark_repr_data` and `gc_free_repr_data` already checks or frees NULL.
+  - On a composed type the guard hides nothing reachable. P6opaque sets `st->size` and `REPR_data` in the same
+    compose, and `allocate` refuses a size of 0 (P6opaque.c 93-96). CStruct, CPPStruct and CUnion objects
+    cannot be serialized. NativeRef's `allocate` does not check, so an instance of an uncomposed NativeRef
+    type is now marked as empty instead of crashing, which is better.
+  - A debug assertion could not tell a stub from a broken STable (there is no stub flag), so it would fire on
+    the case being fixed. No change is needed.
+  - Rerun [ran] (`rerun-probe.sh`, `report-rerun-opaque-alloc.txt`): ROBOpaque STable 3 `row-start`, `alloc`,
+    on `kbn2-c4`, `kbn2-zz` and `kbn2-a4`, both settings. All exit 0, with the second use refused by E1, as
+    the record says.
+- **M2 (OB194). `MVM_sc_disclaim` now throws partway through for a context whose load was refused.** It
+  resets every object and STable first. It then demands each empty code slot (sc.c 426-431), and an emptied
+  closure slot of a context without a reader throws (E1). The context is left half disclaimed.
+  - This is pre-existing for a closure slot never read before the refusal, so OB194 adds one more such slot,
+    not the class.
+  - It belongs with OB198: disclaim should skip empty slots of a context with no reader instead of demanding
+    them. Read, not run.
+- **M3 (OB194). Where a clone of the refused run can still be reached.** Read, not run.
+  - Inside context A, every object of the run that could hold the clone was stubbed in that run, and so is
+    emptied with it.
+  - Left over are two cases:
+    - (a) A repossessed object whose new body the refused run read. Its slot is kept by design, and the
+      body can hold the clone. The repossessed body is half rewritten anyway (pre-existing).
+    - (b) OB196's cross-context case. B's run nested inside A's unfinished run demands A's closure (recorded
+      in A's run), and B's run returns with an object that holds it. A's refusal then empties A's slot
+      only.
+  - OB196's row can name closures as well as stubs.
+  - `MVM_sc_get_code` (sc.c 350-358) reads the slot before `sc_working`, without the mutex, which is
+    `MVM_sc_get_object`'s shape. OB195's row can name both.
+
+### Points checked
+
+- **(1) OB193** [read]: see M1. The order in P6opaque `gc_free` is right: `MVM_p6opaque_real_data` reads only
+  `body->replaced`, which is zero in a stub, and a replaced body is still freed. The Zig line references
+  follow the moved C lines (4 after `unmanaged_size`, 9 after `describe_refs`).
+- **(2) OB194** [read].
+  - Bounds: each recorded slot is checked against `MVM_repr_elems(codes_list)`, and the record holds
+    `MVMuint32` slots from `num_static_codes + i`.
+  - `deserialize_closure` is called only from `MVM_serialization_demand_code`, for an empty slot, so a slot
+    is noted at most once per run. A nested demand of a code object (at `working` above 1) notes the slot in
+    the outer run, whose `end_run` clears it, as for stubs.
+  - Every entry that ends a run (demand_object, demand_stable, demand_code, deserialize) clears all three
+    lists, and only `free_reader` empties them. That is `fail_deserialize`, which sets `sr = NULL` first,
+    and the unwinder. Both run `free_reader` with nothing allocated between clearing the reader and
+    emptying the slots.
+  - `codes_list` stays alive. It is the context's `root_codes` (`MVM_sc_set_code_list`, serialization.c
+    3916-3917), marked through the SC after the reader has gone (the reader's own mark, SCRef.c 106, stops
+    with `sr = NULL`).
+  - `free_reader` is never called from the collector. SCRef `gc_free` calls only
+    `MVM_serialization_free_reader_blocks`, which frees the new list, so no `bind_pos` runs during a
+    collection.
+  - Write barrier: binding NULL needs none, and `MVM_gc_write_barrier` tests `referenced` first (wb.h 10).
+  - Rerun [ran] (`report-rerun-clos-context-sc*.txt`): `clos-sc.nqp context-sc`. On `kbp-c4` the closure is
+    returned and "call: " is empty. On `kbn2-c4` and `kbn2-zz`, both settings, B is refused with E1's code
+    text.
+- **(3) OB197**: see I1.
+
+### Not checked by the reviewer
+
+- No unit test, suite, roast or KB row was rerun. The record's unit, row and suite results were read only.
+  Only these probes were rerun: OB194 `context-sc` (not `context-code`, the ASan forms or `--full-cleanup`),
+  and OB193 `alloc` (not `heap`, or ROBArray).
+- I1's fix was not tried (no edits under `src/`). No upstream build was run, and that upstream has it rests on
+  reading `origin/main`'s `MVMHash.c`. The stale-key lookup without a full collection was not run.
+- `kbn2-a4` and `kbp-zz` were not given the OB197 probe. `kbt-gs`'s backtrace has no symbols for the frames
+  under `MVM_gc_collect`. That the stale entry is the hash key rests on `kbq-d4`'s gdb run and the promotion
+  control.
+- M2 and M3 were read, not run. MultiDimArray, NativeCall and NativeRef stubs were not probed: OB193's fixes
+  for the native-call REPRs rest on the unit test.

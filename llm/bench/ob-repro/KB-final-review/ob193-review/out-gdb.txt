@@ -1,0 +1,23 @@
+=== kbq-d4 ROB_HOLD=str demand, gdb -x ob197.gdb
+A read
+insert: hash 0x20002dc5800 (flags2 2) key 0x200005d5080 (flags2 0, owner 1) value 0x20002dc5820 (flags2 6); nursery 0x200000f0000..0x200010f0000; gen2 default 1
+A object 1 demanded
+panic
+the hash 0x20002dc5800 (flags2 10): its entry's key 0x200005d5080 (the inserted key 0x200005d5080), owner 1, flags2 1
+#0  MVM_panic (exitCode=32767, messageFormat=0x7fffffff9a10 "") at ./src/core/exceptions.c:895
+#1  0x00007ffff789fbeb in gc.collect.pushWorkToThreadInTray (tc=0x200000e0000, target=2, work=0x20002632800) at <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:176
+#2  0x00007ffff789f902 in gc.collect.passLeftoverWork (tc=0x200000e0000, wtp=0x7fffffff9c40) at <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:235
+#3  0x00007ffff789cffd in gc.collect.collect (tc=0x200000e0000, what_to_do=all, gen=both) at <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/collect.zig:319
+#4  0x00007ffff789a48b in gc.orchestrate.runGc (tc=0x200000e0000, what_to_do=all) at <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/gc/orchestrate.zig:718
+=== kbt-gs (-Dzig-gc=false -Dzig-reprs=false -Dgc-debug=1) ROB_HOLD=str demand, gdb -x ob197-bt.gdb
+A read
+A object 1 demanded
+panic
+#0  0x00007ffff7bd8a50 in MVM_panic () from <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt-gs/lib/libmoar.so
+#1  0x00007ffff7c623d9 in ?? () from <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt-gs/lib/libmoar.so
+#2  0x00007ffff7c33f01 in ?? () from <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt-gs/lib/libmoar.so
+#3  0x00007ffff7c33890 in MVM_gc_collect () from <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt-gs/lib/libmoar.so
+#4  0x00007ffff7c2d459 in ?? () from <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt-gs/lib/libmoar.so
+#5  0x00007ffff7c2e23f in MVM_gc_enter_from_allocator () from <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt-gs/lib/libmoar.so
+#6  0x00007ffff7bf0d79 in MVM_interp_run () from <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kbt-gs/lib/libmoar.so
+#7  0x00000000010022fd in main (argc=<optimized out>, argv=0x7fffffffd758) at src/vm/moar/runner/main.c:369

@@ -1,0 +1,22 @@
+--- kbn2-c4 demand hold-str ROB_HOLD=str : exit 17
+written: A has 3 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID 2 in GC work pass
+--- kbn2-c4 demand hold-list ROB_HOLD=list : exit 17
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID 289411064 in GC work pass
+--- kbn2-c4 demand hold-type ROB_HOLD=type : exit 17
+written: A has 3 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: zeroed target thread ID in work pass
+--- kbn2-c4 demand hold-arr ROB_HOLD=arr : exit 0
+written: A has 4 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMArray
+done

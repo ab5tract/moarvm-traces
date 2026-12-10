@@ -1,0 +1,24 @@
+--- kbn2-c4 demand promote-code ROB_HOLD=code ROB_PROMOTE=1: exit 0
+written: A has 4 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- kbn2-c4 demand nopromote-code ROB_HOLD=code : exit 17
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: zeroed target thread ID in work pass
+--- kbn2-c4 demand promote-str ROB_HOLD=str ROB_PROMOTE=1: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- kbn2-c4 demand nopromote-str ROB_HOLD=str : exit 17
+written: A has 3 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID -967295568 in GC work pass

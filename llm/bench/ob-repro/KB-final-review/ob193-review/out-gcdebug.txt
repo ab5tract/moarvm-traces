@@ -1,0 +1,24 @@
+--- kbt-cs demand gcdebug ROB_HOLD=str : exit 1
+written: A has 3 objects
+A read
+A object 1 demanded
+MoarVM panic: Invalid owner in item added to GC worklist
+--- kbt-cs demand gcdebug-promote ROB_HOLD=str ROB_PROMOTE=1: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done
+--- kbt-gs demand gcdebug ROB_HOLD=str : exit 1
+written: A has 3 objects
+A read
+A object 1 demanded
+MoarVM panic: Adding pointer 0x4f170bdf048 to past fromspace to GC worklist
+--- kbt-gs demand gcdebug-promote ROB_HOLD=str ROB_PROMOTE=1: exit 0
+written: A has 3 objects
+A read
+A object 1 demanded
+full collections done
+after: object 1 is VMHash
+done

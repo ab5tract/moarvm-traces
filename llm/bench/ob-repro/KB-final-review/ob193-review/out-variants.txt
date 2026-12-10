@@ -1,0 +1,20 @@
+--- kbn2-c4 demand nocodeobj ROB_NOCODEOBJ=1 : exit 17
+written: A has 3 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID 8 in GC work pass
+--- kbn2-c4 demand noclosure ROB_NOCLOSURE=1 : exit 17
+written: A has 3 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID 846344608 in GC work pass
+--- kbn2-c4 demand nospesh  MVM_SPESH_DISABLE=1: exit 17
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID -991864160 in GC work pass
+--- kbn2-c4 demand nojit  MVM_JIT_DISABLE=1: exit 17
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: zeroed target thread ID in work pass

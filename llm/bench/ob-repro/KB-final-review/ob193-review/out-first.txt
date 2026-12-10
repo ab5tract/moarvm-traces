@@ -1,0 +1,20 @@
+--- kbn2-c4 demand plain  : exit 17
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID 139757 in GC work pass
+--- kbn2-c4 none plain  : exit 0
+written: A has 4 objects
+A read
+full collections done
+done
+--- pb2-zz demand plain  : exit 17
+written: A has 4 objects
+A read
+A object 1 demanded
+MoarVM panic: Internal error: invalid thread ID 86237 in GC work pass
+--- pb2-zz none plain  : exit 0
+written: A has 4 objects
+A read
+full collections done
+done
