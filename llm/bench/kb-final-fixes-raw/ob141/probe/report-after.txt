@@ -1,0 +1,117 @@
+--- after: disclaim-hole kbl-c4 : exit 0
+disclaim: done
+thread: disclaim done
+end
+--- after: disclaim-object-hole kbl-c4 : exit 0
+end
+--- after: ob198-refused-sc kbl-c4 ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-refused-code kbl-c4 ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-lazy kbl-c4 ROB_STEP=read ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-never kbl-c4 ROB_STEP=read ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done
+--- after: disclaim-hole kbl-zz : exit 0
+disclaim: done
+thread: disclaim done
+end
+--- after: disclaim-object-hole kbl-zz : exit 0
+end
+--- after: ob198-refused-sc kbl-zz ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-refused-code kbl-zz ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-lazy kbl-zz ROB_STEP=read ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-never kbl-zz ROB_STEP=read ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done
+--- after: disclaim-hole kbl-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 : exit 0
+disclaim: done
+thread: disclaim done
+end
+--- after: disclaim-object-hole kbl-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 : exit 0
+end
+--- after: ob198-refused-sc kbl-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-refused-code kbl-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-lazy kbl-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_STEP=read ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- after: ob198-never kbl-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_STEP=read ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done

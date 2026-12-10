@@ -1,0 +1,142 @@
+--- before: disclaim-hole kbm2-c4 : exit 139
+disclaim: done
+timeout: the monitored command dumped core
+--- before: disclaim-object-hole kbm2-c4 : exit 0
+end
+--- before: ob198-refused-sc kbm2-c4 ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- before: ob198-refused-code kbm2-c4 ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- before: ob198-lazy kbm2-c4 ROB_STEP=read ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- before: ob198-never kbm2-c4 ROB_STEP=read ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done
+--- before: disclaim-hole kbm2-zz : exit 139
+disclaim: done
+timeout: the monitored command dumped core
+--- before: disclaim-object-hole kbm2-zz : exit 0
+end
+--- before: ob198-refused-sc kbm2-zz ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- before: ob198-refused-code kbm2-zz ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- before: ob198-lazy kbm2-zz ROB_STEP=read ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- before: ob198-never kbm2-zz ROB_STEP=read ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done
+--- before: disclaim-hole kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 : exit 66
+disclaim: done
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==684575==ERROR: AddressSanitizer: SEGV on unknown address 0x00000000000c (pc 0x7fd390f86230 bp 0x7bd389e5e560 sp 0x7bd389e5e550 T2)
+==684575==The signal is caused by a READ memory access.
+==684575==HINT: address points to the zero page.
+    #0 0x7fd390f86230 in MVM_repr_elems <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:715:5
+    #1 0x7fd3910397b5 in MVM_sc_disclaim <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/sc.c:432:18
+    #2 0x7fd390ea7979 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:4489:17
+    #3 0x7fd390effdec in start_thread <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:102:5
+    #4 0x7fd391b1a6a6 in asan_thread_start /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:306:28
+    #5 0x7fd38f898041  (/usr/lib/libc.so.6+0x98041) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #6 0x7fd38f92072b  (/usr/lib/libc.so.6+0x12072b) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+==684575==Register values:
+rax = 0x000000000000000c  rbx = 0x0000000000000000  rcx = 0x0000000000000000  rdx = 0x0000000000000000  
+rdi = 0x00007d538e8d1080  rsi = 0x0000000000000000  rbp = 0x00007bd389e5e560  rsp = 0x00007bd389e5e550  
+ r8 = 0x00007bd388c901a0   r9 = 0x00007bd389ea1828  r10 = 0x00007fffffffff01  r11 = 0x00007fffffffff01  
+r12 = 0x0000000000000296  r13 = 0x00000faa71d1a211  r14 = 0x00000f7a7178acf6  r15 = 0x0000000000000000  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprconv.c:715:5 in MVM_repr_elems
+Thread T2 created by T0 here:
+    #0 0x7fd391aff838 in pthread_create /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:317:3
+    #1 0x7fd390d951dd in uv_thread_create_ex <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libuv/src/unix/thread.c:181:9
+    #2 0x7fd390d94fa5 in uv_thread_create <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libuv/src/unix/thread.c:129:10
+    #3 0x7fd390eff987 in MVM_thread_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/threads.c:186:18
+    #4 0x7fd390e90657 in MVM_interp_run <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c:3877:17
+    #5 0x000001002cc3 in main /tmp/kbasan.FNGtjo/suites/nqp/src/vm/moar/runner/main.c:369:5
+    #6 0x7fd38f827780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7fd38f8278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x000001002524 in _start (<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/kba-zz/bin/nqp-m+0x1002524)
+--- before: disclaim-object-hole kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 : exit 0
+end
+--- before: ob198-refused-sc kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-sc: int32 at 0, 0 -> 99
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Invalid dependencies table index encountered (index 99)
+disclaim: done
+object 0 after: no context
+done
+--- before: ob198-refused-code kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_STEP=read ROB_WHAT=refused: exit 0
+written: A has 4 objects
+closure 0 (of 1), context row 0, mode context-code: int32 at 4, 0 -> 999999
+A read: 4 objects
+object 0 before: context ROB198_A
+A object 1: caught: Probable version skew in pre-compiled 'ROB198_A' (cause: no code ref at index 999999)
+disclaim: done
+object 0 after: no context
+done
+--- before: ob198-lazy kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_STEP=read ROB_WHAT=lazy: exit 0
+written: A has 4 objects
+A read: 4 objects
+object 0 before: context ROB198_A
+disclaim: done
+object 0 after: no context
+done
+--- before: ob198-never kbm2-a4 ASAN_OPTIONS=detect_leaks=0:allocator_may_return_null=1:exitcode=66 ROB_STEP=read ROB_WHAT=never: exit 0
+N: 3 object slots, 0 and 1 never filled; code slot 0 never filled
+object 2 before: context ROB198_N
+code 1 before: context ROB198_N
+disclaim: done
+object 2 after: no context
+code 1 after: no context
+done

@@ -1,0 +1,20 @@
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-final-fixes-raw/ob141/probe/probe.sh: line 32: 684393 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" $read_env $asan_env timeout -k 5 300 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" use.nqp ) > "$work/out.txt" 2>&1 < /dev/null
+<home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/kb-final-fixes-raw/ob141/probe/probe.sh: line 32: 684483 Segmentation fault         ( cd "$work" && env -u LD_PRELOAD LD_LIBRARY_PATH="$lib" $read_env $asan_env timeout -k 5 300 systemd-run --user --scope -q -p MemoryMax=3G "$nqp_bin" use.nqp ) > "$work/out.txt" 2>&1 < /dev/null
+kbm2-c4	disclaim-hole	exit 139
+kbm2-c4	disclaim-object-hole	exit 0
+kbm2-c4	ob198-refused-sc	exit 0
+kbm2-c4	ob198-refused-code	exit 0
+kbm2-c4	ob198-lazy	exit 0
+kbm2-c4	ob198-never	exit 0
+kbm2-zz	disclaim-hole	exit 139
+kbm2-zz	disclaim-object-hole	exit 0
+kbm2-zz	ob198-refused-sc	exit 0
+kbm2-zz	ob198-refused-code	exit 0
+kbm2-zz	ob198-lazy	exit 0
+kbm2-zz	ob198-never	exit 0
+kbm2-a4	disclaim-hole	exit 66
+kbm2-a4	disclaim-object-hole	exit 0
+kbm2-a4	ob198-refused-sc	exit 0
+kbm2-a4	ob198-refused-code	exit 0
+kbm2-a4	ob198-lazy	exit 0
+kbm2-a4	ob198-never	exit 0

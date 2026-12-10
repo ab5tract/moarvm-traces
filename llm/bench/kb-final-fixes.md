@@ -969,3 +969,71 @@ changed, and none was meant to: no row hands `nqp::deserialize` a heap of new st
   collection. The probe shows the collection.
 - **`ob197-str` before** did not panic on `kbn2-a4`, `kbq-d4` and `kbt-gs`. That a stale key there pointed at a live
   object is inferred from the panics elsewhere and from the review's gdb run, not observed.
+
+## 9. OB141, after the review of OB198
+
+The review of OB198 ("OB197 and OB198, reviewed 2026-12-10", `kb-reviews.md`, m1) found that since `a8fae9b6d` the
+E-wave probe `review-ewave/disclaim-hole.nqp` ends on OB141's crash: the first disclaim finishes and sets `root_codes`
+to NULL, and the second, on another thread, segfaults in `MVM_repr_elems` (reprconv.c:715) from `MVM_sc_disclaim`
+(sc.c:432). One C commit on `zig-known-bugs`, after `0a8aa976f`. Outputs are in `kb-final-fixes-raw/ob141/` (the home
+directory is written `<home>`); the work directories are under `.superpowers/pb/kbl-work/`, not committed.
+
+| item | commit | test | fails before the fix | rows changed |
+|---|---|---|---|---|
+| OB141 (and OB199's code half) | `4be770a1f` A disclaimed context is disclaimed again without effect (OB141) | two new rows in OB198's unit test; `disclaim-hole.nqp` | yes: both rows SIGSEGV (`logs/ob141-unit-before-*.log`); the probe exits 139, 66 under ASan | none |
+
+**The fix (READ).** In `MVM_sc_disclaim` a NULL code list counts as no codes (`count = root_codes ?
+MVM_repr_elems(tc, root_codes) : 0`), so the code loop does nothing. The object and STable loops already do nothing
+on a disclaimed context: their counts are 0 (`num_objects`, `num_stables`), and `root_objects` and `root_stables` are
+not read. So a second disclaim leaves the context as the first left it: counts 0, `root_codes` NULL. `MVM_sc_get_code`
+reads the same list; it now counts no codes for a NULL list too, so a code lookup after a disclaim takes the existing
+past-the-end branch and throws "Probable version skew in pre-compiled '<description>' (cause: no code ref at index
+N)". That text was chosen over E1's ("No code object at index N ...: the slot is empty and the context has no
+reader"), because a context disclaimed mid-load (OB199) may still have its reader, and because an object lookup after
+a disclaim already throws the matching "no object at index N" (its count is 0). The lookup no longer reaches the
+demand.
+
+**Unit test (RUN).** "a context without a reader is disclaimed past its empty slots (OB198)"
+(`serialization_demand_test.zig`) gets an `AfterDisclaim` per row and two rows, both with a code in slot 2: row 3
+disclaims again and expects "disclaimed again: objects 0, STables 0, code list dropped" and a return; row 4 looks up
+code 2 and expects the throw above. Before the fix (sources at `0a8aa976f`), row 3 died of SIGSEGV
+(`logs/ob141-unit-before-default.log`). With only the `MVM_sc_disclaim` change, row 4 died of SIGSEGV
+(`logs/ob141-unit-before-code-row.log`). `kb-final-fixes-raw/unit.sh ob141/unit` ran with the fix in the working
+tree (`unit/commit.txt`: `0a8aa976f` and the diff that became `4be770a1f`): the three selections exit 0, each with
+Build Summary 93/93 steps and 370/382 tests passed (12 skipped); repr-test 192 pass, gc-test 62 pass and 5 skip,
+shim-test 13 pass, hash-str-test 103 pass and 7 skip, as at 8.4 (`unit/unit.tsv`).
+
+**Builds.** `kbl-c4` (`-Dzig-reprs=false`), `kbl-zz` (default), `kbl-a4` (`-Dzig-reprs=false -Dasan=true`), with
+`PB_BUILD_MAX_LOAD=12 sh pb-base-raw/build.sh`, at `4be770a1f`: each exits 0, version `2026.11-661-g4be770a1f`
+(`logs/build.tsv`).
+
+**Runs (RUN).** `runs.sh`, one after the other (`logs/runs.log`):
+- `probe/probe.sh TAG PREFIX...` runs `disclaim-hole.nqp`, `disclaim-object-hole.nqp` (both `review-ewave/`, not
+  changed) and `ob197-ob198/probe/disclaim.nqp` in its four modes, as `ob197-ob198/probe/probe.sh` runs them; plain
+  prefixes with the probe's nqp, `*-a4` with `kba-zz`'s nqp under ASan (`detect_leaks=0`). Before is `a8fae9b6d`'s
+  `kbm2-c4`, `kbm2-zz`, `kbm2-a4` (run only); after is `kbl-*` (`exits-*.txt`, `report-*.txt`):
+
+| probe | before: kbm2-c4, kbm2-zz | before: kbm2-a4 | after: kbl-c4, kbl-zz, kbl-a4 |
+|---|---|---|---|
+| `disclaim-hole` | **exit 139** | **exit 66**: SEGV in `MVM_repr_elems` reprconv.c:715 from `MVM_sc_disclaim` sc.c:432 | exit 0: "disclaim: done", "thread: disclaim done", "end" |
+| `disclaim-object-hole` | exit 0, "end" | exit 0 | exit 0 |
+| `ob198-refused-sc`, `-refused-code`, `-lazy`, `-never` | exit 0 | exit 0 | exit 0 |
+
+- `ob78-probe.sh` (`ob78-probe/`): all 14 runs exit 0. With the prefix names, ASan PIDs and addresses made equal, each
+  of the 5 reports has 0 differing lines from its row in `ob197-ob198/ob78-probe/`.
+- `leak.sh kbl-a4` (`leak/`): all 7 programs exit 0, no LeakSanitizer report.
+- nqp `make test` on `kbl-zz` (`pb-maketest-driver.sh`, `suites/`; the probe maps `kbl-zz/lib/libmoar.so`): PASS,
+  Files=150, Tests=13746. The verdict list is byte-identical to `ob197-ob198/suites/nqp-kbm2-zz.list`.
+
+No KB row, Rakudo suite or roast was rerun: no row disclaims a context.
+
+**Prefixes and files left.** `kbl-c4`, `kbl-zz`, `kbl-a4` under `<MoarVM>/.superpowers/pb/`, at `4be770a1f`; the work
+directory `.superpowers/pb/kbl-work/`.
+
+**What I am unsure about.**
+- Other readers of `root_codes` still assume a list: `MVM_sc_set_code` (sc.h, `scsetcode`), `MVM_sc_find_code_idx`
+  (sc.c; its cached index no longer matches once the tag is cleared, so it walks the list) and the serializer's
+  `writer->codes_list` (serialization.c). Each would meet NULL on a disclaimed context; none was probed or changed
+  (the brief named only the disclaim and `MVM_sc_get_code`). Only the code lookup of OB199 is covered here.
+- A disclaim racing a demand or a second disclaim on another thread (no SC mutex) is unchanged; `disclaim-hole.nqp`
+  finishes the first disclaim before it starts the second thread.
