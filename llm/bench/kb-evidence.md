@@ -277,4 +277,170 @@ Control: the C REPRs (`kbt-c4`, `kbt-cs`), as the earlier evidence; added: the C
 tip; 29 in 12,500 unfixed in `kb-ob13.md`) did not show: 0 in 900 stress runs here, after 0 in 10,000 at
 `b40c6b0e6` (`kb-ob13.md` section 11). At these counts 0 against 0 is only consistent with the fix.
 
-SECTIONS-TO-FILL
+## 8. Instruction counts [ran]
+
+`pb-bench-instructions.sh` (the earlier campaigns' recipe: `perf stat -e instructions:u`, 3 runs a row, the
+median; `spesh` and `nospesh`), start `pb2-zz` against tip `kbt-zz`, 13:12 to 13:24, the 1-minute load 1.26
+to 1.43 before each row (`instructions/load.log`). The recipe's summariser accepts only prefixes whose name
+begins with `pb`, so it left `kbt-zz` out of its `instructions.tsv`; `kb-evidence-raw/instructions-summary.py`
+reads the same per-run files and writes `instructions-all.tsv` and `comparison.tsv` (per iteration: the
+difference of the medians over the row's iterations; "apart": the two sides' three-run ranges do not
+overlap). No bar.
+
+| setting | row | start | tip | ratio | per iteration |
+|---|---|---:|---:|---:|---:|
+| spesh | startup | 155,061,704 | 155,782,153 | 1.00465 | - |
+| spesh | `box_i` | 22,629,585,948 | 22,655,970,190 | 1.00117 | +1.055 |
+| spesh | **`box_u`** | 21,662,175,904 | 22,157,940,068 | **1.02289** | **+19.831** |
+| spesh | `box_n` | 20,365,986,558 | 20,379,052,345 | 1.00064 | +0.261 |
+| spesh | `box_s` | 17,751,226,175 | 17,764,868,172 | 1.00077 | +0.273 |
+| nospesh | startup | 116,350,471 | 117,062,175 | 1.00612 | - |
+| nospesh | **`box_u`** | 29,083,598,518 | 29,484,148,436 | **1.01377** | **+16.022** |
+| nospesh | `box_i` | 29,832,823,981 | 29,836,059,105 | 1.00011 | +0.129 |
+
+Every other row (the unboxes, and the 46 attribute bind and read rows of both settings) is within
+-0.04 to +0.13 instructions an iteration (`comparison.tsv`). `box_u` is the one row that moved: about 20
+instructions a box with the specialiser on and 16 with it off. D9 (`769c141bd`: `box_u` of 0 to 14 gives the
+int cache's object, tested as unsigned) adds a test and a cache lookup on this path; that it is D9 and not
+another commit is **[read]**, not bisected. The start's `box_u` was the one box without a cache test, so the
+tip's is the same shape as `box_i`'s.
+
+## 9. Cost rows [ran]
+
+`kb-spesh-raw/evidence-cost.sh` (Task 5's E3 rows; `perf stat -r 5`, instructions) start `pb2-c4` against
+tip `kbt-c4`, and `pb2-zz` against `kbt-zz`, 13:24 to 13:26 (load before 1.24); then the earlier task's
+200,000 `42 but R` mixins in Raku on all four, and `kb-repossession-raw/start-cost.py` (wall and peak RSS of
+`rakudo-m -e ''`, 60 rounds) on `pb2-zz`, `kb5-zz` (Task 5's tip) and `kbt-zz` (`cost/`). No bar.
+
+| row (fix) | `pb2-c4` | `kbt-c4` | ratio | `pb2-zz` | `kbt-zz` | ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| P1 (OB23) positional and associative ops, lego JIT | 2,340.9M | 2,378.6M | 1.0161 | 2,329.5M | 2,361.3M | 1.0136 |
+| P1 (OB23) the same, expression JIT | 2,408.1M | 2,448.1M | 1.0166 | 2,395.3M | 2,433.5M | 1.0159 |
+| P2 (OB29) box/unbox pairs, 64-bit type | 1,933.7M | 1,933.3M | 0.9998 | 1,934.4M | 1,931.2M | 0.9983 |
+| **P2 (OB29) box/unbox pairs, 8-bit type** | 1,932.1M | 2,706.2M | **1.4007** | 1,935.2M | 2,704.5M | **1.3976** |
+| P3 (D9) `box_u` through `MVM_repr_box_uint` | 1,389.6M | 1,223.4M | 0.8804 | 1,407.2M | 1,246.2M | 0.8856 |
+| P3 (D9) `box_u` in JIT-compiled code | 644.5M | 538.3M | 0.8351 | 643.4M | 535.1M | 0.8317 |
+| P8 (OB113) Raku `--> uint` into a scalar | 1,671.0M | 1,685.1M | 1.0084 | 1,673.6M | 1,686.6M | 1.0078 |
+| P8 (OB111) native calls returning an unsigned long | 2,980.6M | 2,970.6M | 0.9966 | 2,976.7M | 2,981.9M | 1.0018 |
+| P9 (OB56) throws and rethrows | 12,939.7M | 12,957.6M | 1.0014 | 12,973.2M | 12,965.7M | 0.9994 |
+| P11 (OB63) KB3's rebless loop, 1 attribute | 1,201.7M | 1,295.8M | 1.0783 | 1,203.1M | 1,297.1M | 1.0781 |
+| P11 (OB63) the same, 8 attributes | 1,245.8M | 1,782.8M | 1.4310 | 1,247.3M | 1,785.1M | 1.4312 |
+| P11 (OB63) the same, 64 attributes | 1,365.1M | 5,616.5M | 4.1143 | 1,365.2M | 5,615.7M | 4.1134 |
+| `rakudo-m -e ''` | 820.0M | 833.4M | 1.0163 | 821.3M | 834.1M | 1.0156 |
+| 200,000 `42 but R` (Raku) | 50,333.8M | 50,448.4M | 1.0023 | 50,350.7M | 50,468.1M | 1.0023 |
+
+- **The rebless rows** are Task 3's layout check in `change_type` (`63d873e2a`, the comparison of the shared
+  classes' names as strings), not OB63: `kb-p6opaque.md` 11.1 measured the same three rows `kb4-c4` to
+  `kb5-c4` as 1,206.9M to 1,293.7M, 1,249.3M to 1,788.0M and 1,367.3M to 5,679.6M; the tip is within 1% of
+  those after-figures. The row's label ("P11") is the program's origin (KB3's loop with OB63's JIT ops).
+- **P2's 8-bit row, +40% (+774M)**: the cost of OB29's fix by construction (`5ca80115c` keeps a box/unbox
+  pair whose box type is narrower than 64 bits, so that loop now boxes and unboxes where the start removed the
+  pair and computed a wrong value); the 64-bit row is unchanged. **[read]** for the cause: no row of the start
+  is right to compare with, and no earlier record has this row's numbers.
+- **D9's rows fall** 12% and 17%: the cached object is no allocation.
+- **The mixins**: +114.6M c4 and +117.4M zz (+0.23%, about 575 a mixin); at `kb5-c4` Task 3 measured
+  +58M (+0.12%) for its check alone. The rest is later than Task 3 or other than its check; not attributed.
+- **`rakudo-m -e ''`**: +1.6% (Task 3's check measured +1.2% at `kb5-c4`).
+
+Wall and peak RSS of `rakudo-m -e ''` (60 rounds; one machine, no pinning, a rough figure):
+
+| library | wall median (min, max) ms | peak RSS median (min, max) KiB |
+|---|---|---|
+| `pb2-zz` (start) | 85.0 (81.6, 88.1) | 120,748 (119,436, 123,112) |
+| `kb5-zz` (Task 5's tip) | 85.9 (82.8, 90.8) | 122,644 (119,764, 123,016) |
+| `kbt-zz` (tip) | 86.1 (82.7, 89.5) | 122,754 (120,924, 123,348) |
+
+The tip against Task 5's tip: the same within the spread. Against the start: +1.3% wall, +1.7% RSS median,
+both within the start's range.
+
+VALGRIND-TO-FILL
+
+## 11. The register: proposed state table [read, from the runs above]
+
+Not edited (the brief). Each row below is "fixed on `zig-known-bugs` (commits as the register has them),
+review and evidence pending" today; the proposal is the text after the arrow, with the run that shows it.
+"Equal to the kept after" means section 3.1 (every row equal or the differences explained there);
+"changed from the start" section 3.2.
+
+| bug | proposed state | the run at the tip |
+|---|---|---|
+| OB23 | fixed; evidence Task 8 | KB5 `ob23` rows (120; 15 ops on a type object, each "... requires a concrete object", `atpos_o`/`atkey_o` return null as ruled), on `kbt-c4` and `kbt-zz`, all settings, and their AddressSanitizer rows: equal to the kept after; cost P1 +1.4 to 1.7% (section 9) |
+| OB25 | fixed; evidence Task 8 | KB6 `ob25-nqp`/`ob25-raku` rows exit 0; the shim rows on `kbt-nm` (`-Dmimalloc=false`): 1,266 to 5,794 requests for 0 bytes answered with NULL, every program exit 0, where `kbs-nb` (the C before) panics "could not allocate 0 bytes" (exit 1) |
+| OB29 | fixed; evidence Task 8 | KB5 `ob29` rows (nqp 6, Raku 4): int8 128 gives -128, uint16 65537 gives 1, num32 0.1 rounded, before and after 200,000 calls; probe `review/ob29-bool-path.nqp` 0 and 0; cost P2 8-bit +40% (section 9) |
+| OB31 | fixed; evidence Task 8 | KB5 `ob31` rows: "Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute $!b is 8 bits)" |
+| OB32 | fixed; evidence Task 8 | KB5 `ob32` rows ("the dispatch returned 5"); last-wave probe `ob32-contexts.nqp` (the uint outcome into five register kinds) equal to the kept |
+| OB33 | fixed; evidence Task 8 | KB5 `ob33` rows: `captureposarg_u` gives 5 for a uint argument and 6 for an int one |
+| OB35 | fixed; evidence Task 8 (compile time) | the `_Static_assert`s of `moar.c` hold in all eleven builds (GCC/Clang via Zig, Debug, safe, ReleaseFast, AddressSanitizer); the unit tests, section 2. No run can show more |
+| OB42 | fixed; evidence Task 8 | KB6 `ob42-snapshot`: 56 SpeshCandidate objects, "verdict: fixed (every reference is described)", 0 references by index |
+| OB46 | fixed; evidence Task 8 | KB5 `ob46` rows: before compose 1, after compose specialised and direct both 10 |
+| OB56 | fixed; evidence Task 8 | `26-channel-closed-promise-race.t` 40 of 40 runs exit 0 `ok 10` (`kbt-d4`, `kbt-a4`, `kbt-az`, `kbt-zz`, 10 each); the AddressSanitizer Rakudo suite has it `ok` (was `notok`); the Debug Rakudo suite passes (crashed in it at `kb5-d4`) |
+| OB60 | see section 10 | valgrind, KB2's specialiser rows with the suppression removed |
+| OB63 | fixed; evidence Task 8 | KB5 `ob63` rows (nqp 52, Raku 24), the 4,200-attribute rows all "the bound string"; KB3's big rows; KB3 AddressSanitizer: the two big rows that the E wave's kept output had failing now pass (section 3.1); census `liti16` to `litui16` only (section 4) |
+| OB72 | fixed; evidence Task 8 | KB2 `fresh` rows (4, exit 139 at the start, 0 at the tip) and part2's `fresh` rows: "No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader ..." caught |
+| OB82 | fixed; evidence Task 8 (unit only) | E4's unit test (alignment 0 refused) passes in the three selections, plain and safe; no Raku or nqp program reaches it (no REPR reports an alignment of 0) |
+| OB110 | fixed; evidence Task 8 | KB5 `ob63` `big-pea-4200` and `big-create-4200` rows: every round trip right (the start: "MoarVM oops in spesh thread") |
+| OB111 | fixed; evidence Task 8 | KB5 Raku `ob111` rows; cost P8 0.997 to 1.002 |
+| OB113 | fixed; evidence Task 8 | probe `review/ob111-sibling-return-u.raku`: into a scalar 18446744073709551615, spesh and nospesh, c4 and zz, after 200,000 calls too |
+| OB117 | fixed; evidence Task 8 | probe `revision/atkey-u-typeobj.nqp`: "atkey_u requires a concrete object (got a BOOTHash type object instead)" |
+| OB120 | fixed; evidence Task 8 | KB6 `ob42-snapshot`: 1,033 StaticFrameSpesh objects, 22 lists that name a candidate or guard, "verdict: fixed" |
+| OB121 | fixed; evidence Task 8 | KB6 `ob121` rows: young targets refused ("... targets an object/STable that is not in the old generation"), old targets loaded; the handle row equal |
+| OB122 | fixed; evidence: read only | no row can show a missing write barrier; the gc-debug stress runs (900, section 7), the suites and the AddressSanitizer suites pass. The owner may want "fixed (read)" |
+| OB143 | fixed; evidence: read only | a race no row reproduces; KB2's part2 `demand` rows (a throw inside a demand, the reader removed) equal to the kept after, the suites pass. As OB122 |
+| OB151 | fixed; evidence Task 8 | `fix-wave/ob151-sc-rows.sh "kbe-zz kbt-zz kbt-c4" "kbt-zz kbt-c4"` (run for this record, `ob151/`): 48 reads of 24 files, pads 0 to 7, all "read; elems 3", including the eight files `kbe-zz` wrote before Task 4 (Task 4's reader refused six of them); the unit rows of `nativecall_rows_test.zig` |
+| OB181 | fixed; evidence Task 8 | the 20 AddressSanitizer runs of OB56 (`kbt-a4`, `kbt-az`, LeakSanitizer on): no "SUMMARY: AddressSanitizer" line in any (the unfixed `kbj-a4` leaked in 10 of 10, `kb-spesh.md`) |
+| OB182 | fixed; evidence Task 8 | last-wave probe `ob182-coerce-us.nqp` equal to the kept; diff `p6int` `opaque.tracked.u64` and `p6-raku` lines print unsigned (section 4); at the start 200,000 of 200,000 rounds wrong |
+| OB183 | fixed; evidence Task 8 | last-wave probes `elems-typeobj-hot.nqp` (died 200,000, "elems requires a concrete object") and `elems-concrete-hot.nqp` (600,000 of 600,000) on c4 and zz, with their spesh logs |
+| OB188 | fixed; evidence Task 8 | the OB188 rows and the reader lines (section 3.1) equal to the kept; KB4 rows |
+| OB189 | fixed; evidence Task 8 | last-wave probes `unbox-typeobj-hot.nqp`, all eight ops: on a type object died 200,000 with the op's text; on a boxed value 200,000 of 200,000 give 7 |
+
+## 12. Candidates for upstream [ran: apply; read: the rest]
+
+`kb-upstream-candidates.md` has the five rows of Tasks 1 and 2; not edited here. The owner's ruling of
+2026-12-07 stands: no new upstream pull requests for now. `kb-evidence-raw/upstream-apply.sh` checked, for
+each of the 95 commits from `8ca3f7528` to `518e404b5` that change C outside `src/zig/`, whether its diff of
+those files applies to upstream's tree `fcbdd7ab7` (the port's merge base), alone and stacked on the earlier
+ones that applied (temporary index files only; `upstream/apply.tsv`):
+
+- **43 apply alone** (and stacked). Among them every Task 5 fix but OB56/OB63/OB25's second commit (OB23
+  `b65a073ba`, OB29 `5ca80115c`, OB31, OB32, OB33, OB46, OB60, OB110, OB111/OB113 `8c0728fcd`, D9
+  `769c141bd`), OB13 `c0c9064c5`, OB182, OB183, OB121, OB122, OB25 `3d570cf61`, OB35, OB42/OB120, Task 4's
+  OB101/OB104 refresh, OB91, OB96, OB106, OB92, OB83, OB34, OB57, OB108, and Task 2's `bfdd27f90`, `3bd9ddd23`,
+  `76fdc99f5`, `39ab3df93`.
+- **29 apply only stacked** on earlier ones (OB56 `a4c6e3718` + `3b7c7aca3` + `b40c6b0e6`, OB63 `d35bbc898`,
+  OB72 `542683e4d`, OB143, OB151, OB188's two, the struct-reader series, P6opaque's compose and
+  `change_type` series).
+- **23 apply neither way**: they touch port-only lines (the P6 family's stub width and `composed`,
+  `6model.h`'s `type_has_been_used`, the repossession exchange built on them, OB189's `1d24998c6` on the P6
+  family's lowering) or follow one that did not apply. Each needs rewriting on upstream's text first.
+
+"Applies" is textual only: nothing was compiled or tested against upstream, and whether upstream has each
+defect is the register's column, not this check. A proposed order for the candidates file, when the owner
+reopens upstream work: the 43 that apply alone, one pull request an area as the VMArray interlude did
+(spesh/JIT: Task 5's; serialization: OB121, OB122, `bfdd27f90`; nativecall: Task 4's; allocation: OB25,
+OB35), then the stacked series with their bases.
+
+## 13. Departures and slips
+
+- **More prefixes than the brief's seven**: `kbt-d4` (Debug, for OB56 and the Debug suite), `kbt-cs`,
+  `kbt-zs`, `kbt-gs` (the three stress builds of section 7; the brief's "stress" read as these) and `kbt-nm`
+  (`-Dmimalloc=false`, the shim rows of OB25). All built at `PB_BUILD_MAX_LOAD=12`.
+- **The instruction summariser** skipped `kbt-zz` (prefix pattern); worked around by
+  `instructions-summary.py`, section 8. The recipe itself was not changed.
+- **The spectest's second side** began with the 5-minute load at 11.69 (the driver waits for the 1-minute
+  load only); its wall is no measurement to lean on.
+- **`master.log`'s last line** reads "done: kbt-gs 100 --stress" (the cleanup stage's `set --` replaced the
+  arguments); every stage ran, as the log's start and end lines show; `master.sh` corrected afterwards.
+- **OB151's rows** were not in the brief's list of reproductions run by `master.sh`; run by hand afterwards
+  (section 11).
+- **The upstream check** and some row comparisons were run by hand during the rows stage; their scripts are
+  in `kb-evidence-raw/`.
+- `builds.tsv` holds rows of earlier campaigns' `kbt-*` names at other paths; only the 2026-12-10 rows are
+  this job's.
+
+## 14. Not done
+
+- **OB13's rate loop** at the tip (`kb-ob13.md`'s `rate.sh` writes into `.superpowers/ob13/`, which is
+  run-only for this job, and 5,000 runs take about 24 minutes). The 900 stress runs of section 7 (0 crashes)
+  are the tip's only OB13 figure.
+- **OB61** beyond the one AddressSanitizer suite run (it passed).
+- rr: not needed, not run.
