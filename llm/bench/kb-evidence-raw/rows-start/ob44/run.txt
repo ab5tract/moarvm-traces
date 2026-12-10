@@ -1,0 +1,217 @@
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185407 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185475 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185510 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185538 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185565 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185592 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185619 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185666 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185717 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185764 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185822 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185849 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185874 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185899 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185930 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185955 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 185999 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186046 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186083 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186153 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186182 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186209 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186237 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186264 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186291 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186338 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186395 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186433 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186490 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186517 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186548 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186573 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186598 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186624 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186667 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186721 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186767 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186836 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186865 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186892 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186919 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186946 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 186973 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187026 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187077 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187115 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187172 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187205 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187230 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187255 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187281 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187306 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187349 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+<MoarVM>/traces/llm/bench/ob-repro/OB44-mixin-stub-layout/run.sh: line 64: 187396 Segmentation fault         ( cd "$case_dir" && ulimit -c 0 && env $scrub_options LD_LIBRARY_PATH="$library_dir" $setting_environment timeout -k 5 120 systemd-run --user --scope -q -p MemoryMax=4G "$@" ) > "$case_output" 2>&1
+prefix  setting  case                    exit  output
+pb2-c4  spesh    same-file.usemix        139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  spesh    same-file.inproc        0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  spesh    own-file.usemix         0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c4  spesh    sizes.same-file         0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c4  spesh    sizes.own-file          0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c4  spesh    sizes.one-process       0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c4  spesh    values.usemixtwo        139   before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+pb2-c4  spesh    values.inproc           0     before: a=1 b=2 | after:  a=1 b=2 | survived gc
+pb2-c4  spesh    widths.P6int.1.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  spesh    widths.P6int.1.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  spesh    widths.P6int.2.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  spesh    widths.P6int.2.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  spesh    widths.P6int.4.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  spesh    widths.P6int.4.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  spesh    widths.P6int.16.usemix  139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  spesh    widths.P6int.16.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  spesh    widths.P6int.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-c4  spesh    widths.P6int.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  spesh    widths.P6int.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c4  spesh    widths.P6int.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  spesh    widths.P6num.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-c4  spesh    widths.P6num.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  spesh    widths.P6num.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c4  spesh    widths.P6num.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  spesh    no-attribute.usemix     139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  spesh    no-attribute.inproc     0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  spesh    sizes.no-attribute      0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+pb2-c4  nospesh  same-file.usemix        139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  nospesh  same-file.inproc        0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  nospesh  own-file.usemix         0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c4  nospesh  sizes.same-file         0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c4  nospesh  sizes.own-file          0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c4  nospesh  sizes.one-process       0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c4  nospesh  values.usemixtwo        139   before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+pb2-c4  nospesh  values.inproc           0     before: a=1 b=2 | after:  a=1 b=2 | survived gc
+pb2-c4  nospesh  widths.P6int.1.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  nospesh  widths.P6int.1.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  nospesh  widths.P6int.2.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  nospesh  widths.P6int.2.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  nospesh  widths.P6int.4.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  nospesh  widths.P6int.4.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  nospesh  widths.P6int.16.usemix  139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  nospesh  widths.P6int.16.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  nospesh  widths.P6int.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-c4  nospesh  widths.P6int.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  nospesh  widths.P6int.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c4  nospesh  widths.P6int.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  nospesh  widths.P6num.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-c4  nospesh  widths.P6num.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  nospesh  widths.P6num.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c4  nospesh  widths.P6num.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  nospesh  no-attribute.usemix     139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4  nospesh  no-attribute.inproc     0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c4  nospesh  sizes.no-attribute      0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+pb2-c3  spesh    same-file.usemix        139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  spesh    same-file.inproc        0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  spesh    own-file.usemix         0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c3  spesh    sizes.same-file         0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c3  spesh    sizes.own-file          0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c3  spesh    sizes.one-process       0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c3  spesh    values.usemixtwo        139   before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+pb2-c3  spesh    values.inproc           0     before: a=1 b=2 | after:  a=1 b=2 | survived gc
+pb2-c3  spesh    widths.P6int.1.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  spesh    widths.P6int.1.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  spesh    widths.P6int.2.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  spesh    widths.P6int.2.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  spesh    widths.P6int.4.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  spesh    widths.P6int.4.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  spesh    widths.P6int.16.usemix  139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  spesh    widths.P6int.16.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  spesh    widths.P6int.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-c3  spesh    widths.P6int.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  spesh    widths.P6int.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c3  spesh    widths.P6int.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  spesh    widths.P6num.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-c3  spesh    widths.P6num.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  spesh    widths.P6num.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c3  spesh    widths.P6num.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  spesh    no-attribute.usemix     139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  spesh    no-attribute.inproc     0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  spesh    sizes.no-attribute      0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+pb2-c3  nospesh  same-file.usemix        139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  nospesh  same-file.inproc        0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  nospesh  own-file.usemix         0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c3  nospesh  sizes.same-file         0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c3  nospesh  sizes.own-file          0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c3  nospesh  sizes.one-process       0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-c3  nospesh  values.usemixtwo        139   before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+pb2-c3  nospesh  values.inproc           0     before: a=1 b=2 | after:  a=1 b=2 | survived gc
+pb2-c3  nospesh  widths.P6int.1.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  nospesh  widths.P6int.1.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  nospesh  widths.P6int.2.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  nospesh  widths.P6int.2.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  nospesh  widths.P6int.4.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  nospesh  widths.P6int.4.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  nospesh  widths.P6int.16.usemix  139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  nospesh  widths.P6int.16.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  nospesh  widths.P6int.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-c3  nospesh  widths.P6int.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  nospesh  widths.P6int.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c3  nospesh  widths.P6int.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  nospesh  widths.P6num.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-c3  nospesh  widths.P6num.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  nospesh  widths.P6num.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c3  nospesh  widths.P6num.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  nospesh  no-attribute.usemix     139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3  nospesh  no-attribute.inproc     0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-c3  nospesh  sizes.no-attribute      0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+pb2-zz  spesh    same-file.usemix        139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  spesh    same-file.inproc        0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  spesh    own-file.usemix         0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-zz  spesh    sizes.same-file         0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-zz  spesh    sizes.own-file          0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-zz  spesh    sizes.one-process       0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-zz  spesh    values.usemixtwo        139   before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+pb2-zz  spesh    values.inproc           0     before: a=1 b=2 | after:  a=1 b=2 | survived gc
+pb2-zz  spesh    widths.P6int.1.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  spesh    widths.P6int.1.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  spesh    widths.P6int.2.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  spesh    widths.P6int.2.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  spesh    widths.P6int.4.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  spesh    widths.P6int.4.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  spesh    widths.P6int.16.usemix  139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  spesh    widths.P6int.16.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  spesh    widths.P6int.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-zz  spesh    widths.P6int.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  spesh    widths.P6int.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-zz  spesh    widths.P6int.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  spesh    widths.P6num.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-zz  spesh    widths.P6num.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  spesh    widths.P6num.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-zz  spesh    widths.P6num.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  spesh    no-attribute.usemix     139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  spesh    no-attribute.inproc     0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  spesh    sizes.no-attribute      0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+pb2-zz  nospesh  same-file.usemix        139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  nospesh  same-file.inproc        0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  nospesh  own-file.usemix         0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-zz  nospesh  sizes.same-file         0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-zz  nospesh  sizes.own-file          0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-zz  nospesh  sizes.one-process       0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+pb2-zz  nospesh  values.usemixtwo        139   before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+pb2-zz  nospesh  values.inproc           0     before: a=1 b=2 | after:  a=1 b=2 | survived gc
+pb2-zz  nospesh  widths.P6int.1.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  nospesh  widths.P6int.1.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  nospesh  widths.P6int.2.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  nospesh  widths.P6int.2.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  nospesh  widths.P6int.4.usemix   139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  nospesh  widths.P6int.4.inproc   0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  nospesh  widths.P6int.16.usemix  139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  nospesh  widths.P6int.16.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  nospesh  widths.P6int.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-zz  nospesh  widths.P6int.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  nospesh  widths.P6int.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-zz  nospesh  widths.P6int.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  nospesh  widths.P6num.32.usemix  139   before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+pb2-zz  nospesh  widths.P6num.32.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  nospesh  widths.P6num.64.usemix  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-zz  nospesh  widths.P6num.64.inproc  0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  nospesh  no-attribute.usemix     139   before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz  nospesh  no-attribute.inproc     0     before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello
+pb2-zz  nospesh  sizes.no-attribute      0     wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes

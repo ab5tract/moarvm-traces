@@ -1,0 +1,7 @@
+prefix	setting	exit	output
+pb2-c4	spesh	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+pb2-c4	nospesh	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+pb2-c3	spesh	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+pb2-c3	nospesh	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+pb2-zz	spesh	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+pb2-zz	nospesh	139	before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core

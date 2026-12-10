@@ -1,0 +1,27 @@
+reference: /tmp/claude-1000/kbt-work/s.tsv (6 rows)
+new:       /tmp/claude-1000/kbt-work/t.tsv (6 rows)
+in both: 6; the same: 0; changed: 6; only new: 0; only reference (prefixes of new): 0
+
+CHANGED c4 / spesh
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc
+
+CHANGED c4 / nospesh
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc
+
+CHANGED c3 / spesh
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc
+
+CHANGED c3 / nospesh
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc
+
+CHANGED zz / spesh
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc
+
+CHANGED zz / nospesh
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=0 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | new:    a=1 b=2 c=3 d=4 | survived gc

@@ -1,0 +1,328 @@
+--- delegates: opa: KB3_DELEGATES=opa two-delegates.nqp
+attributes: slot 0 ordinary; slot 1 positional delegate; slot 2 associative delegate;
+composed
+exit: 0
+--- delegates: aa: KB3_DELEGATES=aa two-delegates.nqp
+attributes: slot 0 associative delegate; slot 1 associative delegate;
+refused: While composing KBDelegating: Duplicate associative delegate attributes: -1 and 1
+exit: 0
+--- delegates: paa: KB3_DELEGATES=paa two-delegates.nqp
+attributes: slot 0 positional delegate; slot 1 associative delegate; slot 2 associative delegate;
+refused: While composing KBDelegating: Duplicate associative delegate attributes: 0 and 2
+exit: 0
+--- delegates: oaa: KB3_DELEGATES=oaa two-delegates.nqp
+attributes: slot 0 ordinary; slot 1 associative delegate; slot 2 associative delegate;
+refused: While composing KBDelegating: Duplicate associative delegate attributes: -1 and 2
+exit: 0
+--- delegates: pp: KB3_DELEGATES=pp two-delegates.nqp
+attributes: slot 0 positional delegate; slot 1 positional delegate;
+refused: While composing KBDelegating: Duplicate positional delegate attributes: 0 and 1
+exit: 0
+--- slice: an object with a positional delegate:  oslice-delegate.nqp
+elems through the delegate: 4
+atpos 1 through the delegate: b
+MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+exit: 1
+--- rebless: control: KB3_REBLESS=control rebless-layouts.nqp
+KBShared in the object's type: a:obj; in the mixin type: a:obj
+before: a=value of a
+reblessed
+after: a=value of a b=refused (P6opaque: no such attribute '$!b' ...)
+end
+exit: 0
+--- rebless: object-as-int: KB3_REBLESS=object-as-int rebless-layouts.nqp
+KBShared in the object's type: a:obj; in the mixin type: a:int
+before: a=value of a
+reblessed
+after: a read as an integer is not 0: the address of the string object
+end
+exit: 0
+--- rebless: int-as-object: KB3_REBLESS=int-as-object rebless-layouts.nqp
+KBShared in the object's type: a:int; in the mixin type: a:obj
+before: a=280267669825
+reblessed
+after: a read as an object; asking it whether it is concrete
+exit: 139
+--- rebless: fewer: KB3_REBLESS=fewer rebless-layouts.nqp
+KBShared in the object's type: a:obj,b:obj,c:obj,d:obj; in the mixin type: a:obj
+before: a=value of a
+reblessed
+after: a=value of a b=refused (P6opaque: no such attribute '$!b' ...)
+end
+exit: 0
+--- rebless: exchanged: KB3_REBLESS=exchanged rebless-layouts.nqp
+KBShared in the object's type: a:obj,b:obj; in the mixin type: b:obj,a:obj
+before: a=value of a
+reblessed
+after: a=value of b b=value of a
+end
+exit: 0
+--- rebless: moved: KB3_REBLESS=moved rebless-layouts.nqp
+KBShared in the object's type: pad:int,a:obj; in the mixin type: a:obj,pad:int
+before: a=value of a
+reblessed
+exit: 139
+--- container: control: KB3_CONTAINER=control container-offsets.nqp
+setcontspec accepted the names $!value and $!descriptor
+decont: the value
+end
+exit: 0
+--- container: missing-value: KB3_CONTAINER=missing-value container-offsets.nqp
+setcontspec accepted the names $!no_such_value and $!descriptor
+decont: null
+end
+exit: 0
+--- container: missing-descriptor: KB3_CONTAINER=missing-descriptor container-offsets.nqp
+setcontspec accepted the names $!value and $!no_such_descriptor
+decont: the value
+end
+exit: 0
+--- container: not-composed: KB3_CONTAINER=not-composed container-offsets.nqp
+exit: 139
+--- container: not-p6opaque: KB3_CONTAINER=not-p6opaque container-offsets.nqp
+exit: 139
+--- inited: values: KB3_INITED=values attribute-initialized.nqp
+object attribute, never bound: 0
+int attribute, never bound: 0
+int attribute, bound to 7: 1
+int attribute, bound to 0: 0
+num attribute, never bound: 0
+num attribute, bound to 1.5: 1
+num attribute, bound to 0.0: 0
+end
+exit: 0
+--- inited: narrow: KB3_INITED=narrow attribute-initialized.nqp
+first 8-bit attribute, neither bound: 0
+first 8-bit attribute, the second bound to 5: 1
+end
+exit: 0
+--- inited: end: KB3_INITED=end attribute-initialized.nqp
+mixed in: KBInitedNarrow+{KBInitedTail}
+the last 8-bit attribute of a replaced body: 1
+end
+exit: 0
+--- compose: control, 100 times: KB3_COMPOSE=control KB3_COMPOSE_ROUNDS=100 compose-throws.nqp
+control: 100 composed, 0 refused
+end
+exit: 0
+--- compose: own-duplicate, 100 times: KB3_COMPOSE=own-duplicate KB3_COMPOSE_ROUNDS=100 compose-throws.nqp
+own-duplicate: 0 composed, 100 refused: While composing KBComposed: Duplicate box_target for native int: attributes 0 and 1
+end
+exit: 0
+--- compose: own-missing-name, 100 times: KB3_COMPOSE=own-missing-name KB3_COMPOSE_ROUNDS=100 compose-throws.nqp
+own-missing-name: 0 composed, 100 refused: P6opaque: KBComposed missing attribute name for attribute 1
+end
+exit: 0
+--- compose: name-not-a-string, 100 times: KB3_COMPOSE=name-not-a-string KB3_COMPOSE_ROUNDS=100 compose-throws.nqp
+name-not-a-string: 0 composed, 100 refused: This representation (VMArray) cannot unbox to a native string (for type NQPArray)
+end
+exit: 0
+--- compose: attribute-not-a-hash, 100 times: KB3_COMPOSE=attribute-not-a-hash KB3_COMPOSE_ROUNDS=100 compose-throws.nqp
+attribute-not-a-hash: 0 composed, 100 refused: This representation (VMArray) does not support associative access (for type NQPArray)
+end
+exit: 0
+--- compose: class-entry-short, 100 times: KB3_COMPOSE=class-entry-short KB3_COMPOSE_ROUNDS=100 compose-throws.nqp
+class-entry-short: 0 composed, 100 refused: This representation (Null) does not support elems (for type VMNull)
+end
+exit: 0
+--- compose: later-entry-short, 100 times: KB3_COMPOSE=later-entry-short KB3_COMPOSE_ROUNDS=100 compose-throws.nqp
+later-entry-short: 0 composed, 100 refused: MVMArray: atpos with an object register, but array type 2 is not MVM_ARRAY_OBJ
+end
+exit: 0
+--- big: 100 object attributes, slot 50 probed:  big-100.nqp
+an object of 100 attributes
+after the binds: slot 0 first, slot 50 probed
+300,000 reads of slot 50 through a method: all gave the bound string
+after a collection: slot 0 first, slot 50 probed
+end
+exit: 0
+--- big: 4200 object attributes, slot 4150 probed:  big-4200.nqp
+an object of 4200 attributes
+after the binds: slot 0 first, slot 4150 probed
+300,000 reads of slot 4150 through a method: all gave the bound string
+after a collection: slot 0 first, slot 4150 probed
+end
+exit: 0
+--- big: 8187 object attributes, slot 8186 probed:  big-8187.nqp
+an object of 8187 attributes
+after the binds: slot 0 first, slot 8186 probed
+300,000 reads of slot 8186 through a method: all gave the bound string
+after a collection: slot 0 first, slot 8186 probed
+end
+exit: 0
+--- big: 8188 object attributes, slot 8187 probed:  big-8188.nqp
+an object of 8188 attributes
+after the binds: slot 0 first, slot 8187 probed
+300,000 reads of slot 8187 through a method: all gave the bound string
+exit: 124
+--- big: 8200 object attributes, slot 8191 probed:  big-8200.nqp
+an object of 8200 attributes
+exit: 139
+--- big: 32767 attributes of 8 bits, then a str attribute: KB3_NARROW_SLOTS=32767 many-slots.nqp
+composed with 32767 attributes of 8 bits and a str attribute in slot 32767
+before a collection: a text made at run time
+after two collections: a text made at run time
+end
+exit: 0
+--- big: 32768 attributes of 8 bits, then a str attribute: KB3_NARROW_SLOTS=32768 many-slots.nqp
+composed with 32768 attributes of 8 bits and a str attribute in slot 32768
+before a collection: a text made at run time
+after two collections: not the text any more
+end
+exit: 0
+--- unbox: the list of the boxing class in the unit's own file
+KBUnboxA.moarvm: version 24, an STable is the P6opaque type with 3 attributes
+flattened: 1 0 0
+box slots: int 0, uint -1, num -1, str -1
+unbox list (REPR id, slot): (19,0) (0,0) (0,0)
+name map: class 0: slots none; class 1: slots 0 1 2
+delegate slots: positional -1, associative -1
+exit: 0
+--- unbox: the list of the boxing class in the file of the unit that repossesses it
+KBUnboxB.moarvm: version 24, an STable is the P6opaque type with 3 attributes
+flattened: 1 0 0
+box slots: int 0, uint -1, num -1, str -1
+unbox list (REPR id, slot): (0,0) (19,0) (0,0)
+name map: class 0: slots none; class 1: slots 0 1 2
+delegate slots: positional -1, associative -1
+exit: 0
+--- unbox: damage none, then box: KB3_AFTER=box use-unbox.nqp
+loaded without an exception
+41 + 41 = 82
+end
+exit: 0
+mode unbox-slot-equal: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 3
+--- unbox: damage unbox-slot-equal, then box: KB3_AFTER=box use-unbox.nqp
+loaded without an exception
+exit: 139
+mode unbox-slot-past: the slot of the unbox pair of REPR id 19 at byte 599 of the serialized data, 0 -> 4
+--- unbox: damage unbox-slot-past, then box: KB3_AFTER=box use-unbox.nqp
+caught: Serialization error: P6opaque's unbox slot out of range (slot 4 > 3 attributes).
+end
+exit: 0
+--- throw: a new STable, damage none: KB3_AFTER=nothing use-unbox.nqp
+loaded without an exception
+end
+exit: 0
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 582 of the serialized data, 1 -> 127
+--- throw: a new STable, damage auto-viv-ref: KB3_AFTER=nothing use-unbox.nqp
+caught: Serialization Error: Unimplemented case of read_ref
+end
+exit: 0
+mode name-count: the number of attributes of the name map's first class at byte 610 of the serialized data, 0 -> 126
+--- throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp
+caught: Attempt to read past end of compilation unit string heap (index 84030083)
+end
+exit: 0
+mode count-negative: the number of attributes at byte 575 of the serialized data, 3 -> -1
+--- throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp
+caught: Probable version skew in pre-compiled 'gen/moar/stage2/QAST.nqp' (cause: no STable at index 864258)
+end
+exit: 0
+--- throw: a repossessed STable, damage none: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+before: 41 + 1 = 42
+loaded without an exception
+41 + 41 = 82
+end
+exit: 0
+mode auto-viv-ref: the kind of the first auto-vivification reference at byte 514 of the serialized data, 1 -> 127
+--- throw: a repossessed STable, damage auto-viv-ref: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+before: 41 + 1 = 42
+caught: Serialization Error: Unimplemented case of read_ref
+end
+exit: 0
+mode name-count: the number of attributes of the name map's first class at byte 542 of the serialized data, 0 -> 126
+--- throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+before: 41 + 1 = 42
+caught: Attempt to read past end of compilation unit string heap (index 12289)
+end
+exit: 0
+mode box-slot-past: the integer box slot at byte 593 of the serialized data, 0 -> 6
+--- slots: damage box-slot-past, then box: KB3_AFTER=box use-unbox.nqp
+loaded without an exception
+exit: 139
+mode name-slot-past: the slot of the last name of the name map's first class that has names at byte 622 of the serialized data, 2 -> 6
+--- slots: damage name-slot-past, then attribute: KB3_AFTER=attribute use-unbox.nqp
+loaded without an exception
+exit: 139
+mode delegate-past: the positional delegate slot at byte 708 of the serialized data, 1 -> 7
+--- slots: damage delegate-past, then delegate: KB3_AFTER=delegate use-unbox.nqp
+loaded without an exception
+exit: 139
+--- barrier: an old object with young pointers is reblessed:  rebless-old-object.nqp
+before the mixin: first=first number 1 second=second number 2
+after the mixin and 400,000 strings: first=first number 1 second=second number 2 extra=extra number 3
+after a full collection: first=first number 1 second=second number 2 extra=extra number 3
+end
+exit: 0
+--- mixin: control: KB3_MIXIN=control rebless-mixin-type.nqp
+the mixin type: control
+reblessed; a=value of a
+end
+exit: 0
+--- mixin: added-bigint: KB3_MIXIN=added-bigint rebless-mixin-type.nqp
+the mixin type: added-bigint
+$!big of an object created of the mixin type: 0
+reblessed; a=value of a
+reading $!big of the reblessed object
+exit: 139
+--- mixin: not-composed: KB3_MIXIN=not-composed rebless-mixin-type.nqp
+the mixin type: not-composed
+exit: 139
+--- flattened: delegate p, type object: KB3_DELEGATE=p KB3_TYPE=object flattened-delegate.nqp
+a positional delegate attribute of type object
+composed
+asking the object for its elems
+elems through the delegate: 2
+end
+exit: 0
+--- flattened: delegate p, type nativecall: KB3_DELEGATE=p KB3_TYPE=nativecall flattened-delegate.nqp
+a positional delegate attribute of type nativecall
+composed
+asking the object for its elems
+exit: 139
+--- flattened: delegate a, type nativecall: KB3_DELEGATE=a KB3_TYPE=nativecall flattened-delegate.nqp
+an associative delegate attribute of type nativecall
+composed
+asking the object for its elems
+exit: 139
+--- flattened: delegate p, type int: KB3_DELEGATE=p KB3_TYPE=int flattened-delegate.nqp
+a positional delegate attribute of type int
+compose refused: While composing KBDelegating: Positional delegate attribute must be a reference type
+end
+exit: 0
+--- classes: 65535: KB3_CLASSES=65535 many-classes.nqp
+a type of 65535 classes
+composed
+a=value of a
+end
+exit: 0
+--- classes: 65536: KB3_CLASSES=65536 many-classes.nqp
+a type of 65536 classes
+composed
+a=value of a
+end
+exit: 0
+--- review: twice-bigint: KB3R=twice-bigint rebless-replaced-body.nqp
+case: twice-bigint
+a=value of a
+exit: 139
+--- review: bigint-twice: KB3R=bigint-twice rebless-replaced-body.nqp
+case: bigint-twice
+exit: 139
+--- review: same-size-bigint: KB3R=same-size-bigint rebless-replaced-body.nqp
+case: same-size-bigint
+b=7 c=9
+exit: 139
+--- review: null-name: KB3R=null-name rebless-replaced-body.nqp
+case: null-name
+composed
+lookup of $!after: equal requires a concrete string, but got null
+end
+exit: 0
+--- review: type-object-name: KB3R=type-object-name rebless-replaced-body.nqp
+case: type-object-name
+composed
+lookup of $!after: equal requires a concrete string, but got a type object
+end
+exit: 0

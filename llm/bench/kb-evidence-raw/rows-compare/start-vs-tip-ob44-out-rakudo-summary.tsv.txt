@@ -1,0 +1,99 @@
+reference: /tmp/claude-1000/kbt-work/s.tsv (36 rows)
+new:       /tmp/claude-1000/kbt-work/t.tsv (36 rows)
+in both: 36; the same: 12; changed: 24; only new: 0; only reference (prefixes of new): 0
+
+CHANGED c4 / spesh / use-narrow.first
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / use-narrow.second
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / use-narrow.no-attribute
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / sizes
+  reference: exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 48 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+
+CHANGED c4 / nospesh / use-narrow.first
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / use-narrow.second
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / use-narrow.no-attribute
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / sizes
+  reference: exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 48 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+
+CHANGED c3 / spesh / use-narrow.first
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / use-narrow.second
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / use-narrow.no-attribute
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / sizes
+  reference: exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 48 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+
+CHANGED c3 / nospesh / use-narrow.first
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / use-narrow.second
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / use-narrow.no-attribute
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / sizes
+  reference: exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 48 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+
+CHANGED zz / spesh / use-narrow.first
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / use-narrow.second
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / use-narrow.no-attribute
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / sizes
+  reference: exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 48 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+
+CHANGED zz / nospesh / use-narrow.first
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / use-narrow.second
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / use-narrow.no-attribute
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / sizes
+  reference: exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 48 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes

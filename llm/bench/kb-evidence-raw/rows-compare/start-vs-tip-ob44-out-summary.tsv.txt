@@ -1,0 +1,267 @@
+reference: /tmp/claude-1000/kbt-work/s.tsv (162 rows)
+new:       /tmp/claude-1000/kbt-work/t.tsv (162 rows)
+in both: 162; the same: 96; changed: 66; only new: 0; only reference (prefixes of new): 0
+
+CHANGED c4 / spesh / same-file.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / sizes.same-file
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+
+CHANGED c4 / spesh / values.usemixtwo
+  reference: exit 139: before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 | after:  a=1 b=2 | survived gc
+
+CHANGED c4 / spesh / widths.P6int.1.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / widths.P6int.2.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / widths.P6int.4.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / widths.P6int.16.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / widths.P6int.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / widths.P6num.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / no-attribute.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / spesh / sizes.no-attribute
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+
+CHANGED c4 / nospesh / same-file.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / sizes.same-file
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+
+CHANGED c4 / nospesh / values.usemixtwo
+  reference: exit 139: before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 | after:  a=1 b=2 | survived gc
+
+CHANGED c4 / nospesh / widths.P6int.1.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / widths.P6int.2.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / widths.P6int.4.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / widths.P6int.16.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / widths.P6int.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / widths.P6num.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / no-attribute.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c4 / nospesh / sizes.no-attribute
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+
+CHANGED c3 / spesh / same-file.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / sizes.same-file
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+
+CHANGED c3 / spesh / values.usemixtwo
+  reference: exit 139: before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 | after:  a=1 b=2 | survived gc
+
+CHANGED c3 / spesh / widths.P6int.1.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / widths.P6int.2.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / widths.P6int.4.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / widths.P6int.16.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / widths.P6int.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / widths.P6num.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / no-attribute.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / spesh / sizes.no-attribute
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+
+CHANGED c3 / nospesh / same-file.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / sizes.same-file
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+
+CHANGED c3 / nospesh / values.usemixtwo
+  reference: exit 139: before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 | after:  a=1 b=2 | survived gc
+
+CHANGED c3 / nospesh / widths.P6int.1.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / widths.P6int.2.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / widths.P6int.4.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / widths.P6int.16.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / widths.P6int.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / widths.P6num.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / no-attribute.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED c3 / nospesh / sizes.no-attribute
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+
+CHANGED zz / spesh / same-file.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / sizes.same-file
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+
+CHANGED zz / spesh / values.usemixtwo
+  reference: exit 139: before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 | after:  a=1 b=2 | survived gc
+
+CHANGED zz / spesh / widths.P6int.1.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / widths.P6int.2.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / widths.P6int.4.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / widths.P6int.16.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / widths.P6int.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / widths.P6num.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / no-attribute.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / spesh / sizes.no-attribute
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+
+CHANGED zz / nospesh / same-file.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / sizes.same-file
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 56 bytes
+
+CHANGED zz / nospesh / values.usemixtwo
+  reference: exit 139: before: a=1 b=2 | after:  a=1 b=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 | after:  a=1 b=2 | survived gc
+
+CHANGED zz / nospesh / widths.P6int.1.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / widths.P6int.2.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / widths.P6int.4.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / widths.P6int.16.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / widths.P6int.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / widths.P6num.32.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | after:  a=1 b=0 c=2 d=0 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / no-attribute.usemix
+  reference: exit 139: before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+  new:       exit 0: before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+
+CHANGED zz / nospesh / sizes.no-attribute
+  reference: exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 72 bytes | MixBase+{Extra}: 3 objects of 48 bytes
+  new:       exit 0: wrote a heap snapshot with 6 objects; the mixin type is MixBase+{Extra} | MixBase: 3 objects of 48 bytes | MixBase+{Extra}: 3 objects of 48 bytes

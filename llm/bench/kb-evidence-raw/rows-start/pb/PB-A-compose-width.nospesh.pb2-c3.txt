@@ -1,0 +1,30 @@
+probe: <MoarVM>/.superpowers/pb/pb2-c3/lib/libmoar.so
+run:   LD_LIBRARY_PATH=<MoarVM>/.superpowers/pb/pb2-c3/lib MVM_SPESH_DISABLE=1 /tmp/claude-1000/tune-zig-prefix/bin/nqp-m <MoarVM>/traces/llm/bench/ob-repro/PB-A-compose-width.nqp (timeout 600 s, MemoryMax=4G, ulimit -c 0)
+----
+0a. control: a box of a 16-bit unsigned P6int type: prim=10 bits=16 unsigned=1; a box stores unbox_i=-12817 [fixed: prim=10 bits=16 unsigned=1; a box stores unbox_i=-12817] as fixed
+0b. control: a box of a 32-bit P6num type: prim=2 bits=32 unsigned=0; a box stores unbox_n=3fb99999a0000000 [fixed: prim=2 bits=32 unsigned=0; a box stores unbox_n=3fb99999a0000000] as fixed
+1a. P6int compose bits=65544: DIED MVMP6int: Unsupported int size (65544bit); prim=1 bits=64 unsigned=0 [fixed: DIED MVMP6int: Unsupported int size (65544bit); prim=1 bits=64 unsigned=0] as fixed
+1b. P6num compose bits=65568: DIED MVMP6num: Unsupported num size (65568bit); prim=2 bits=64 unsigned=0 [fixed: DIED MVMP6num: Unsupported num size (65568bit); prim=2 bits=64 unsigned=0] as fixed
+2a. P6int compose bits=32768: DIED MVMP6int: Unsupported int size (32768bit) [fixed: DIED MVMP6int: Unsupported int size (32768bit)] as fixed
+2b. P6int compose bits=131072: DIED MVMP6int: Unsupported int size (131072bit) [fixed: DIED MVMP6int: Unsupported int size (131072bit)] as fixed
+2c. P6num compose bits=32768: DIED MVMP6num: Unsupported num size (32768bit) [fixed: DIED MVMP6num: Unsupported num size (32768bit)] as fixed
+3a. P6int 16 bits unsigned, then compose bits=3: DIED MVMP6int: Unsupported int size (3bit); prim=10 bits=16 unsigned=1; a box stores unbox_i=-12817 [fixed: DIED MVMP6int: Unsupported int size (3bit); prim=10 bits=16 unsigned=1; a box stores unbox_i=-12817] as fixed
+3b. the same type, then compose with an empty hash: composed; prim=10 bits=16 unsigned=1 [fixed: composed; prim=10 bits=16 unsigned=1] as fixed
+3c. P6num 32 bits, then compose bits=16: DIED MVMP6num: Unsupported num size (16bit); prim=2 bits=32 unsigned=0; a box stores unbox_n=3fb99999a0000000 [fixed: DIED MVMP6num: Unsupported num size (16bit); prim=2 bits=32 unsigned=0; a box stores unbox_n=3fb99999a0000000] as fixed
+3d. the same type, then compose with an empty hash: composed; prim=2 bits=32 unsigned=0 [fixed: composed; prim=2 bits=32 unsigned=0] as fixed
+3e. P6int 16 bits unsigned, then compose bits=131072 (0 after narrowing): DIED MVMP6int: Unsupported int size (131072bit); prim=10 bits=16 unsigned=1; a box stores unbox_i=-12817 [fixed: DIED MVMP6int: Unsupported int size (131072bit); prim=10 bits=16 unsigned=1; a box stores unbox_i=-12817] as fixed
+4. P6int 16 bits unsigned, then compose bits=8 with a string as `unsigned`: DIED This representation (P6str) cannot unbox to a native int (for type BOOTStr); prim=10 bits=16 unsigned=1; a box stores unbox_i=-12817 [fixed: DIED This representation (P6str) cannot unbox to a native int (for type BOOTStr); prim=10 bits=16 unsigned=1; a box stores unbox_i=-12817] as fixed
+5. P6int compose bits=16 unsigned=2: composed; prim=10 bits=16 unsigned=1 [fixed: composed; prim=10 bits=16 unsigned=1] as fixed
+5. P6int compose bits=16 unsigned=256: composed; prim=10 bits=16 unsigned=1 [fixed: composed; prim=10 bits=16 unsigned=1] as fixed
+5. P6int compose bits=16 unsigned=65536: composed; prim=10 bits=16 unsigned=1 [fixed: composed; prim=10 bits=16 unsigned=1] as fixed
+5. P6int compose bits=16 unsigned=-1: composed; prim=10 bits=16 unsigned=1 [fixed: composed; prim=10 bits=16 unsigned=1] as fixed
+6a. control of the crafting: P6int REPR data replaced by the same bytes (32 bits, signed): read; prim=1 bits=32 unsigned=0 [fixed: read; prim=1 bits=32 unsigned=0] as fixed
+6b. control of the crafting: P6int REPR data with a width of 16 and `unsigned` 1: read; prim=10 bits=16 unsigned=1 [fixed: read; prim=10 bits=16 unsigned=1] as fixed
+6c. P6int REPR data with a width of 65544: DIED MVMP6int: Unsupported int size (65544bit) [fixed: DIED MVMP6int: Unsupported int size (65544bit)] as fixed
+6d. P6num REPR data with a width of 65568: DIED MVMP6num: Unsupported num size (65568bit) [fixed: DIED MVMP6num: Unsupported num size (65568bit)] as fixed
+6e. P6int REPR data with a width of 32768 (the message): DIED MVMP6int: Unsupported int size (32768bit) [fixed: DIED MVMP6int: Unsupported int size (32768bit)] as fixed
+6f. P6int REPR data with `unsigned` 2: read; prim=10 bits=32 unsigned=1 [fixed: read; prim=10 bits=32 unsigned=1] as fixed
+6g. P6int REPR data with `unsigned` 256: read; prim=10 bits=32 unsigned=1 [fixed: read; prim=10 bits=32 unsigned=1] as fixed
+verdict: fixed (24 checks)
+----
+exit: 0

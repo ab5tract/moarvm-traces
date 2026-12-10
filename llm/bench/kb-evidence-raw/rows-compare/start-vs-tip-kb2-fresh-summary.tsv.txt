@@ -1,0 +1,19 @@
+reference: /tmp/claude-1000/kbt-work/s.tsv (4 rows)
+new:       /tmp/claude-1000/kbt-work/t.tsv (4 rows)
+in both: 4; the same: 0; changed: 4; only new: 0; only reference (prefixes of new): 0
+
+CHANGED c4 / spesh / fresh: an empty slot of a context that was never read
+  reference: exit 139: slots: 4 | slot 3: the object
+  new:       exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+CHANGED c4 / nospesh / fresh: an empty slot of a context that was never read
+  reference: exit 139: slots: 4 | slot 3: the object
+  new:       exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+CHANGED zz / spesh / fresh: an empty slot of a context that was never read
+  reference: exit 139: slots: 4 | slot 3: the object
+  new:       exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+CHANGED zz / nospesh / fresh: an empty slot of a context that was never read
+  reference: exit 139: slots: 4 | slot 3: the object
+  new:       exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end

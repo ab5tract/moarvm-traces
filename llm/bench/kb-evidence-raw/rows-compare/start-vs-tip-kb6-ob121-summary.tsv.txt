@@ -1,0 +1,19 @@
+reference: /tmp/claude-1000/kbt-work/s.tsv (10 rows)
+new:       /tmp/claude-1000/kbt-work/t.tsv (10 rows)
+in both: 10; the same: 6; changed: 4; only new: 0; only reference (prefixes of new): 0
+
+CHANGED ob121-object / c4 / young
+  reference: exit 0: fresh box in the slot: yes | load of KB6RB: loaded | slot holds the fresh box: yes | value of the fresh box: set by KB6RB
+  new:       exit 0: fresh box in the slot: yes | load of KB6RB: refused: Object repossession slot 4 targets an object that is not in the old generation | slot holds the fresh box: yes | value of the fresh box: (none)
+
+CHANGED ob121-stable / c4 / young
+  reference: exit 0: stables in the hand-made context: 64 | load of KB6RSB: loaded
+  new:       exit 0: stables in the hand-made context: 64 | load of KB6RSB: refused: STable repossession slot 3 targets an STable that is not in the old generation
+
+CHANGED ob121-object / zz / young
+  reference: exit 0: fresh box in the slot: yes | load of KB6RB: loaded | slot holds the fresh box: yes | value of the fresh box: set by KB6RB
+  new:       exit 0: fresh box in the slot: yes | load of KB6RB: refused: Object repossession slot 4 targets an object that is not in the old generation | slot holds the fresh box: yes | value of the fresh box: (none)
+
+CHANGED ob121-stable / zz / young
+  reference: exit 0: stables in the hand-made context: 64 | load of KB6RSB: loaded
+  new:       exit 0: stables in the hand-made context: 64 | load of KB6RSB: refused: STable repossession slot 3 targets an STable that is not in the old generation

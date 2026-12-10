@@ -1,0 +1,219 @@
+reference: /tmp/claude-1000/kbt-work/s.tsv (78 rows)
+new:       /tmp/claude-1000/kbt-work/t.tsv (78 rows)
+in both: 78; the same: 24; changed: 54; only new: 0; only reference (prefixes of new): 0
+
+CHANGED c4 / spesh / cont: the row damaged behind the container spec
+  reference: exit 139: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute  | after:  decont is null
+  new:       exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+CHANGED c4 / spesh / demand: a REPR's throw inside a demand
+  reference: exit 3: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 1, collections while 300,000 strings are made: none | thing: caught: lang-meth-call cannot work out how to dispatch on type '(nul | the second thread did not finish in five seconds | another unit: good | end   : locks held 1, collections while 300,000 strings 
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no rea
+
+CHANGED c4 / spesh / demand: the reader's own refusal inside a demand
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 1, collections while 300,000 strings are made: some
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the 
+
+CHANGED c4 / spesh / load: a REPR's throw inside the load, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: none | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 0 of them read: | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed,
+
+CHANGED c4 / spesh / load: the reader refuses a damaged row
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED c4 / spesh / load: the reader refuses a damaged row, then the context's slots
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load
+
+CHANGED c4 / spesh / load: the reader refuses another layout
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED c4 / spesh / load: the reader refuses another layout, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reade
+
+CHANGED c4 / spesh / fresh: an empty slot of a context that was never read
+  reference: exit 139: slots: 4 | slot 3: the object
+  new:       exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+CHANGED c4 / nospesh / cont: the row damaged behind the container spec
+  reference: exit 139: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute  | after:  decont is null
+  new:       exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+CHANGED c4 / nospesh / demand: a REPR's throw inside a demand
+  reference: exit 3: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 1, collections while 300,000 strings are made: none | thing: caught: lang-meth-call cannot work out how to dispatch on type '(nul | the second thread did not finish in five seconds | another unit: good | end   : locks held 1, collections while 300,000 strings 
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no rea
+
+CHANGED c4 / nospesh / demand: the reader's own refusal inside a demand
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 1, collections while 300,000 strings are made: some
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the 
+
+CHANGED c4 / nospesh / load: a REPR's throw inside the load, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: none | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 0 of them read: | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed,
+
+CHANGED c4 / nospesh / load: the reader refuses a damaged row
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED c4 / nospesh / load: the reader refuses a damaged row, then the context's slots
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load
+
+CHANGED c4 / nospesh / load: the reader refuses another layout
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED c4 / nospesh / load: the reader refuses another layout, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reade
+
+CHANGED c4 / nospesh / fresh: an empty slot of a context that was never read
+  reference: exit 139: slots: 4 | slot 3: the object
+  new:       exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+CHANGED c3 / spesh / cont: the row damaged behind the container spec
+  reference: exit 139: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute  | after:  decont is null
+  new:       exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+CHANGED c3 / spesh / demand: a REPR's throw inside a demand
+  reference: exit 3: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 1, collections while 300,000 strings are made: none | thing: caught: lang-meth-call cannot work out how to dispatch on type '(nul | the second thread did not finish in five seconds | another unit: good | end   : locks held 1, collections while 300,000 strings 
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no rea
+
+CHANGED c3 / spesh / demand: the reader's own refusal inside a demand
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 1, collections while 300,000 strings are made: some
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the 
+
+CHANGED c3 / spesh / load: a REPR's throw inside the load, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: none | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 0 of them read: | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed,
+
+CHANGED c3 / spesh / load: the reader refuses a damaged row
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED c3 / spesh / load: the reader refuses a damaged row, then the context's slots
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load
+
+CHANGED c3 / spesh / load: the reader refuses another layout
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED c3 / spesh / load: the reader refuses another layout, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reade
+
+CHANGED c3 / spesh / fresh: an empty slot of a context that was never read
+  reference: exit 139: slots: 4 | slot 3: the object
+  new:       exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+CHANGED c3 / nospesh / cont: the row damaged behind the container spec
+  reference: exit 139: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute  | after:  decont is null
+  new:       exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+CHANGED c3 / nospesh / demand: a REPR's throw inside a demand
+  reference: exit 3: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 1, collections while 300,000 strings are made: none | thing: caught: lang-meth-call cannot work out how to dispatch on type '(nul | the second thread did not finish in five seconds | another unit: good | end   : locks held 1, collections while 300,000 strings 
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no rea
+
+CHANGED c3 / nospesh / demand: the reader's own refusal inside a demand
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 1, collections while 300,000 strings are made: some
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the 
+
+CHANGED c3 / nospesh / load: a REPR's throw inside the load, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: none | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 0 of them read: | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed,
+
+CHANGED c3 / nospesh / load: the reader refuses a damaged row
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED c3 / nospesh / load: the reader refuses a damaged row, then the context's slots
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load
+
+CHANGED c3 / nospesh / load: the reader refuses another layout
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED c3 / nospesh / load: the reader refuses another layout, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reade
+
+CHANGED c3 / nospesh / fresh: an empty slot of a context that was never read
+  reference: exit 139: slots: 4 | slot 3: the object
+  new:       exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+CHANGED zz / spesh / cont: the row damaged behind the container spec
+  reference: exit 139: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute  | after:  decont is null
+  new:       exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+CHANGED zz / spesh / demand: a REPR's throw inside a demand
+  reference: exit 3: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 1, collections while 300,000 strings are made: none | thing: caught: lang-meth-call cannot work out how to dispatch on type '(nul | the second thread did not finish in five seconds | another unit: good | end   : locks held 1, collections while 300,000 strings 
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no rea
+
+CHANGED zz / spesh / demand: the reader's own refusal inside a demand
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 1, collections while 300,000 strings are made: some
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the 
+
+CHANGED zz / spesh / load: a REPR's throw inside the load, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: none | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 0 of them read: | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed,
+
+CHANGED zz / spesh / load: the reader refuses a damaged row
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED zz / spesh / load: the reader refuses a damaged row, then the context's slots
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load
+
+CHANGED zz / spesh / load: the reader refuses another layout
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED zz / spesh / load: the reader refuses another layout, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reade
+
+CHANGED zz / spesh / fresh: an empty slot of a context that was never read
+  reference: exit 139: slots: 4 | slot 3: the object
+  new:       exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end
+
+CHANGED zz / nospesh / cont: the row damaged behind the container spec
+  reference: exit 139: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute  | after:  decont is null
+  new:       exit 0: before: iscont 1, decont kept | caught: Invalid dependencies table index encountered (index 1280) | after:  iscont 1, the attribute kept | after:  decont kept | survived gc
+
+CHANGED zz / nospesh / demand: a REPR's throw inside a demand
+  reference: exit 3: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 1, collections while 300,000 strings are made: none | thing: caught: lang-meth-call cannot work out how to dispatch on type '(nul | the second thread did not finish in five seconds | another unit: good | end   : locks held 1, collections while 300,000 strings 
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the context has no rea
+
+CHANGED zz / nospesh / demand: the reader's own refusal inside a demand
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 1, collections while 300,000 strings are made: some
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Invalid dependencies table index encountered (index 24) | after : locks held 0, collections while 300,000 strings are made: some | thing: caught: No object at index 5 of serialization context 'KBP2LazyB.nqp | Unhandled exception: No object at index 8 of serialization context 'KBP2LazyB.nqp': the slot is empty and the 
+
+CHANGED zz / nospesh / load: a REPR's throw inside the load, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: none | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 0 of them read: | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: MVMP6int: Unsupported int size (3bit) | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load of it failed,
+
+CHANGED zz / nospesh / load: the reader refuses a damaged row
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED zz / nospesh / load: the reader refuses a damaged row, then the context's slots
+  reference: exit 139: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 0, box=7, a new box: 9 | another unit: good | survived gc
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: Serialization Error: Unimplemented case of read_ref | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reader (a load
+
+CHANGED zz / nospesh / load: the reader refuses another layout
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | end
+  new:       exit 0: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | end
+
+CHANGED zz / nospesh / load: the reader refuses another layout, then the context's slots
+  reference: exit 0: before: locks held 0, collections while 300,000 strings are made: some | loaded without an exception | after : locks held 0, collections while 300,000 strings are made: some | after:  width 16, box=7, a new box: 9 | another unit: good | survived gc | the context of the failed load: 36 object slots asked for, 1 class meta-objects, 1 of them read: KBP2LoadThing | end
+  new:       exit 1: before: locks held 0, collections while 300,000 strings are made: some | caught: STable layout conflict detected during deserialization of ty | after : locks held 0, collections while 300,000 strings are made: some | after:  width 8, box=7, a new box: 9 | another unit: good | survived gc | No object at index 0 of serialization context 'KBP2LoadB.nqp': the slot is empty and the context has no reade
+
+CHANGED zz / nospesh / fresh: an empty slot of a context that was never read
+  reference: exit 139: slots: 4 | slot 3: the object
+  new:       exit 0: slots: 4 | slot 3: the object | slot 1: caught: No object at index 1 of serialization context '<unknown>': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there) | end

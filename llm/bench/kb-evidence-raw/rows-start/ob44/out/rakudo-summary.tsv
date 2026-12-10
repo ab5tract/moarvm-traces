@@ -1,0 +1,37 @@
+prefix	setting	case	exit	output
+pb2-c4	spesh	use-narrow.first	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4	spesh	use-narrow.second	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4	spesh	inproc-narrow	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c4	spesh	use-narrow.no-attribute	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4	spesh	hyper	0	before: dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | after:  dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | survived gc
+pb2-c4	spesh	sizes	0	wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+pb2-c4	nospesh	use-narrow.first	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4	nospesh	use-narrow.second	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4	nospesh	inproc-narrow	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c4	nospesh	use-narrow.no-attribute	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c4	nospesh	hyper	0	before: dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | after:  dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | survived gc
+pb2-c4	nospesh	sizes	0	wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+pb2-c3	spesh	use-narrow.first	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3	spesh	use-narrow.second	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3	spesh	inproc-narrow	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c3	spesh	use-narrow.no-attribute	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3	spesh	hyper	0	before: dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | after:  dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | survived gc
+pb2-c3	spesh	sizes	0	wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+pb2-c3	nospesh	use-narrow.first	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3	nospesh	use-narrow.second	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3	nospesh	inproc-narrow	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-c3	nospesh	use-narrow.no-attribute	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-c3	nospesh	hyper	0	before: dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | after:  dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | survived gc
+pb2-c3	nospesh	sizes	0	wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+pb2-zz	spesh	use-narrow.first	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz	spesh	use-narrow.second	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz	spesh	inproc-narrow	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-zz	spesh	use-narrow.no-attribute	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz	spesh	hyper	0	before: dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | after:  dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | survived gc
+pb2-zz	spesh	sizes	0	wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes
+pb2-zz	nospesh	use-narrow.first	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz	nospesh	use-narrow.second	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz	nospesh	inproc-narrow	0	before: a=1 b=2 c=3 d=4 | after:  a=1 b=2 c=3 d=4 | obj: hello | survived gc
+pb2-zz	nospesh	use-narrow.no-attribute	139	before: a=1 b=2 c=3 d=4 | timeout: the monitored command dumped core
+pb2-zz	nospesh	hyper	0	before: dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | after:  dwim-left=1 dwim-right=1 assigns=0 operator=infix:<+> | survived gc
+pb2-zz	nospesh	sizes	0	wrote a heap snapshot; the mixin types are Hyper+{Extra} and Holder+{Extra} | Hyper: 3 objects of 48 bytes | Hyper+{Extra} mixin: 3 objects of 56 bytes | Holder: 3 objects of 72 bytes | Holder+{Extra} mixin: 3 objects of 56 bytes

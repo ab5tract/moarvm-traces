@@ -1,0 +1,611 @@
+reference: /tmp/claude-1000/kbt-work/s.tsv (258 rows)
+new:       /tmp/claude-1000/kbt-work/t.tsv (258 rows)
+in both: 258; the same: 106; changed: 152; only new: 0; only reference (prefixes of new): 0
+
+CHANGED c4 / spesh / delegates: aa: KB3_DELEGATES=aa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 associative delegate; slot 1 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: -1 and 1
+  new:       exit 0: attributes: slot 0 associative delegate; slot 1 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 0 and 1
+
+CHANGED c4 / spesh / delegates: paa: KB3_DELEGATES=paa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 positional delegate; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 0 and 2
+  new:       exit 0: attributes: slot 0 positional delegate; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 1 and 2
+
+CHANGED c4 / spesh / delegates: oaa: KB3_DELEGATES=oaa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 ordinary; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: -1 and 2
+  new:       exit 0: attributes: slot 0 ordinary; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 1 and 2
+
+CHANGED c4 / spesh / slice: an object with a positional delegate:  oslice-delegate.nqp
+  reference: exit 1: elems through the delegate: 4 | atpos 1 through the delegate: b | MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+  new:       exit 0: elems through the delegate: 4 | atpos 1 through the delegate: b | slice 1..2: refused: This type (KBSliceHolder) does not support slice: its positional operations are delegated | the delegate afterwards: elems 4, atpos 1 b | after a full collection: elems 4 | end
+
+CHANGED c4 / spesh / rebless: object-as-int: KB3_REBLESS=object-as-int rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj; in the mixin type: a:int | before: a=value of a | reblessed | after: a read as an integer is not 0: the address of the string object | end
+  new:       exit 0: KBShared in the object's type: a:obj; in the mixin type: a:int | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!a) | the object is as it was: a=value of a | end
+
+CHANGED c4 / spesh / rebless: int-as-object: KB3_REBLESS=int-as-object rebless-layouts.nqp
+  reference: exit 139: KBShared in the object's type: a:int; in the mixin type: a:obj | before: a=280267669825 | reblessed
+  new:       exit 0: KBShared in the object's type: a:int; in the mixin type: a:obj | before: a=280267669825 | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!a) | the object is as it was: a=280267669825 | end
+
+CHANGED c4 / spesh / rebless: fewer: KB3_REBLESS=fewer rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj,b:obj,c:obj,d:obj; in the mixin type: a:obj | before: a=value of a | reblessed | after: a=value of a b=refused (P6opaque: no such attribute '$!b' ...) | end
+  new:       exit 0: KBShared in the object's type: a:obj,b:obj,c:obj,d:obj; in the mixin type: a:obj | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared has 4 and 1 attributes) | the object is as it was: a=value of a | end
+
+CHANGED c4 / spesh / rebless: exchanged: KB3_REBLESS=exchanged rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj,b:obj; in the mixin type: b:obj,a:obj | before: a=value of a | reblessed | after: a=value of b b=value of a | end
+  new:       exit 0: KBShared in the object's type: a:obj,b:obj; in the mixin type: b:obj,a:obj | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!b) | the object is as it was: a=value of a | end
+
+CHANGED c4 / spesh / rebless: moved: KB3_REBLESS=moved rebless-layouts.nqp
+  reference: exit 139: KBShared in the object's type: pad:int,a:obj; in the mixin type: a:obj,pad:int | before: a=value of a | reblessed
+  new:       exit 0: KBShared in the object's type: pad:int,a:obj; in the mixin type: a:obj,pad:int | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!pad and $!a) | the object is as it was: a=value of a | end
+
+CHANGED c4 / spesh / container: missing-value: KB3_CONTAINER=missing-value container-offsets.nqp
+  reference: exit 0: setcontspec accepted the names $!no_such_value and $!descriptor | decont: null | end
+  new:       exit 0: setcontspec refused: P6opaque: no such attribute '$!no_such_value' on type KBContainer in a KBContainer when trying to get the offset of | end
+
+CHANGED c4 / spesh / container: missing-descriptor: KB3_CONTAINER=missing-descriptor container-offsets.nqp
+  reference: exit 0: setcontspec accepted the names $!value and $!no_such_descriptor | decont: the value | end
+  new:       exit 0: setcontspec refused: P6opaque: no such attribute '$!no_such_descriptor' on type KBContainer in a KBContainer when trying to get the offset of | end
+
+CHANGED c4 / spesh / container: not-composed: KB3_CONTAINER=not-composed container-offsets.nqp
+  reference: exit 139: 
+  new:       exit 0: setcontspec refused: P6opaque: must compose  before asking for the offset of an attribute | end
+
+CHANGED c4 / spesh / container: not-p6opaque: KB3_CONTAINER=not-p6opaque container-offsets.nqp
+  reference: exit 139: 
+  new:       exit 0: setcontspec refused: P6opaque: cannot get the offset of an attribute of , a type of the representation VMArray | end
+
+CHANGED c4 / spesh / inited: values: KB3_INITED=values attribute-initialized.nqp
+  reference: exit 0: object attribute, never bound: 0 | int attribute, never bound: 0 | int attribute, bound to 7: 1 | int attribute, bound to 0: 0 | num attribute, never bound: 0 | num attribute, bound to 1.5: 1 | num attribute, bound to 0.0: 0 | end
+  new:       exit 0: object attribute, never bound: 0 | int attribute, never bound: 1 | int attribute, bound to 7: 1 | int attribute, bound to 0: 1 | num attribute, never bound: 1 | num attribute, bound to 1.5: 1 | num attribute, bound to 0.0: 1 | end
+
+CHANGED c4 / spesh / inited: narrow: KB3_INITED=narrow attribute-initialized.nqp
+  reference: exit 0: first 8-bit attribute, neither bound: 0 | first 8-bit attribute, the second bound to 5: 1 | end
+  new:       exit 0: first 8-bit attribute, neither bound: 1 | first 8-bit attribute, the second bound to 5: 1 | end
+
+CHANGED c4 / spesh / big: 4200 object attributes, slot 4150 probed:  big-4200.nqp
+  reference: exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed
+  new:       exit 0: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | after a collection: slot 0 first, slot 4150 probed | end
+
+CHANGED c4 / spesh / big: 8187 object attributes, slot 8186 probed:  big-8187.nqp
+  reference: exit 0: an object of 8187 attributes | after the binds: slot 0 first, slot 8186 probed | 300,000 reads of slot 8186 through a method: some gave something else than the bound string | after a collection: slot 0 first, slot 8186 something that is no string | end
+  new:       exit 0: an object of 8187 attributes | after the binds: slot 0 first, slot 8186 probed | 300,000 reads of slot 8186 through a method: all gave the bound string | after a collection: slot 0 first, slot 8186 probed | end
+
+CHANGED c4 / spesh / big: 8188 object attributes, slot 8187 probed:  big-8188.nqp
+  reference: exit 124: an object of 8188 attributes | after the binds: slot 0 first, slot 8187 probed | 300,000 reads of slot 8187 through a method: some gave something else than the bound string
+  new:       exit 1: While composing KBBig: Object too large (65536 bytes); an object can have 65528 at most
+
+CHANGED c4 / spesh / big: 8200 object attributes, slot 8191 probed:  big-8200.nqp
+  reference: exit 139: an object of 8200 attributes
+  new:       exit 1: While composing KBBig: Object too large (65632 bytes); an object can have 65528 at most
+
+CHANGED c4 / spesh / big: 32768 attributes of 8 bits, then a str attribute: KB3_NARROW_SLOTS=32768 many-slots.nqp
+  reference: exit 0: composed with 32768 attributes of 8 bits and a str attribute in slot 32768 | before a collection: a text made at run time | after two collections: not the text any more | end
+  new:       exit 0: compose refused: While composing KBManySlots: Too many attributes (32769); a type can have 32768 at most | end
+
+CHANGED c4 / spesh / unbox: the list of the boxing class in the file of the unit that repossesses it
+  reference: exit 0: KBUnboxB.moarvm: version 24, an STable is the P6opaque type with 3 attributes | flattened: 1 0 0 | box slots: int 0, uint -1, num -1, str -1 | unbox list (REPR id, slot): (0,0) (19,0) (0,0) | name map: class 0: slots none; class 1: slots 0 1 2 | delegate slots: positional -1, associative -1
+  new:       exit 0: KBUnboxB.moarvm: version 24, an STable is the P6opaque type with 3 attributes | flattened: 1 0 0 | box slots: int 0, uint -1, num -1, str -1 | unbox list (REPR id, slot): (19,0) (0,0) (0,0) | name map: class 0: slots none; class 1: slots 0 1 2 | delegate slots: positional -1, associative -1
+
+CHANGED c4 / spesh / unbox: damage unbox-slot-equal, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 3, 3 attributes). | end
+
+CHANGED c4 / spesh / unbox: damage unbox-slot-past, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 4 > 3 attributes). | end
+  new:       exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 4, 3 attributes). | end
+
+CHANGED c4 / spesh / throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp
+  reference: exit 0: caught: Attempt to read past end of compilation unit string heap (index 84030083) | end
+  new:       exit 0: caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+CHANGED c4 / spesh / throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp
+  reference: exit 0: caught: Probable version skew in pre-compiled 'gen/moar/stage2/QAST.nqp' (cause: no STable at index 864258) | end
+  new:       exit 0: caught: Serialization error: P6opaque's number of attributes out of range (-1). | end
+
+CHANGED c4 / spesh / throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+  reference: exit 0: before: 41 + 1 = 42 | caught: Attempt to read past end of compilation unit string heap (index 12289) | end
+  new:       exit 0: before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+CHANGED c4 / spesh / slots: damage box-slot-past, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's int box slot out of range (slot 6, 3 attributes). | end
+
+CHANGED c4 / spesh / slots: damage name-slot-past, then attribute: KB3_AFTER=attribute use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's attribute name slot out of range (slot 6, 3 attributes). | end
+
+CHANGED c4 / spesh / slots: damage delegate-past, then delegate: KB3_AFTER=delegate use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's positional delegate slot out of range (slot 7, 4 attributes). | end
+
+CHANGED c4 / spesh / mixin: added-bigint: KB3_MIXIN=added-bigint rebless-mixin-type.nqp
+  reference: exit 139: the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object
+  new:       exit 0: the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object | $!big of the reblessed object: 0 | after a bind of 2**40: 1099511627776 | end
+
+CHANGED c4 / spesh / mixin: not-composed: KB3_MIXIN=not-composed rebless-mixin-type.nqp
+  reference: exit 139: the mixin type: not-composed
+  new:       exit 0: the mixin type: not-composed | rebless refused: P6opaque: must compose KBMixinType before using change_type | the object is as it was: a=value of a | end
+
+CHANGED c4 / spesh / flattened: delegate p, type nativecall: KB3_DELEGATE=p KB3_TYPE=nativecall flattened-delegate.nqp
+  reference: exit 139: a positional delegate attribute of type nativecall | composed | asking the object for its elems
+  new:       exit 0: a positional delegate attribute of type nativecall | compose refused: While composing KBDelegating: Positional delegate attribute must be a reference type | end
+
+CHANGED c4 / spesh / flattened: delegate a, type nativecall: KB3_DELEGATE=a KB3_TYPE=nativecall flattened-delegate.nqp
+  reference: exit 139: an associative delegate attribute of type nativecall | composed | asking the object for its elems
+  new:       exit 0: an associative delegate attribute of type nativecall | compose refused: While composing KBDelegating: Associative delegate attribute must be a reference type | end
+
+CHANGED c4 / spesh / classes: 65536: KB3_CLASSES=65536 many-classes.nqp
+  reference: exit 0: a type of 65536 classes | composed | a=value of a | end
+  new:       exit 0: a type of 65536 classes | compose refused: While composing KBManyClasses: Too many classes (65536); a type can have 65535 at most | end
+
+CHANGED c4 / spesh / review: twice-bigint: KB3R=twice-bigint rebless-replaced-body.nqp
+  reference: exit 139: case: twice-bigint | a=value of a
+  new:       exit 0: case: twice-bigint | a=value of a | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+
+CHANGED c4 / spesh / review: bigint-twice: KB3R=bigint-twice rebless-replaced-body.nqp
+  reference: exit 139: case: bigint-twice
+  new:       exit 0: case: bigint-twice | $!big1 after the first rebless: 0 | a=value of a | $!big1 after the second rebless: 1099511627776 | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+
+CHANGED c4 / spesh / review: same-size-bigint: KB3R=same-size-bigint rebless-replaced-body.nqp
+  reference: exit 139: case: same-size-bigint | b=7 c=9
+  new:       exit 0: case: same-size-bigint | b=7 c=9 | $!big: 0 | end
+
+CHANGED c4 / spesh / review: null-name: KB3R=null-name rebless-replaced-body.nqp
+  reference: exit 0: case: null-name | composed | lookup of $!after: equal requires a concrete string, but got null | end
+  new:       exit 0: case: null-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+
+CHANGED c4 / spesh / review: type-object-name: KB3R=type-object-name rebless-replaced-body.nqp
+  reference: exit 0: case: type-object-name | composed | lookup of $!after: equal requires a concrete string, but got a type object | end
+  new:       exit 0: case: type-object-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+
+CHANGED c4 / nospesh / delegates: aa: KB3_DELEGATES=aa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 associative delegate; slot 1 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: -1 and 1
+  new:       exit 0: attributes: slot 0 associative delegate; slot 1 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 0 and 1
+
+CHANGED c4 / nospesh / delegates: paa: KB3_DELEGATES=paa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 positional delegate; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 0 and 2
+  new:       exit 0: attributes: slot 0 positional delegate; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 1 and 2
+
+CHANGED c4 / nospesh / delegates: oaa: KB3_DELEGATES=oaa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 ordinary; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: -1 and 2
+  new:       exit 0: attributes: slot 0 ordinary; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 1 and 2
+
+CHANGED c4 / nospesh / slice: an object with a positional delegate:  oslice-delegate.nqp
+  reference: exit 1: elems through the delegate: 4 | atpos 1 through the delegate: b | MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+  new:       exit 0: elems through the delegate: 4 | atpos 1 through the delegate: b | slice 1..2: refused: This type (KBSliceHolder) does not support slice: its positional operations are delegated | the delegate afterwards: elems 4, atpos 1 b | after a full collection: elems 4 | end
+
+CHANGED c4 / nospesh / rebless: object-as-int: KB3_REBLESS=object-as-int rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj; in the mixin type: a:int | before: a=value of a | reblessed | after: a read as an integer is not 0: the address of the string object | end
+  new:       exit 0: KBShared in the object's type: a:obj; in the mixin type: a:int | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!a) | the object is as it was: a=value of a | end
+
+CHANGED c4 / nospesh / rebless: int-as-object: KB3_REBLESS=int-as-object rebless-layouts.nqp
+  reference: exit 139: KBShared in the object's type: a:int; in the mixin type: a:obj | before: a=280267669825 | reblessed | after: a read as an object; asking it whether it is concrete
+  new:       exit 0: KBShared in the object's type: a:int; in the mixin type: a:obj | before: a=280267669825 | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!a) | the object is as it was: a=280267669825 | end
+
+CHANGED c4 / nospesh / rebless: fewer: KB3_REBLESS=fewer rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj,b:obj,c:obj,d:obj; in the mixin type: a:obj | before: a=value of a | reblessed | after: a=value of a b=refused (P6opaque: no such attribute '$!b' ...) | end
+  new:       exit 0: KBShared in the object's type: a:obj,b:obj,c:obj,d:obj; in the mixin type: a:obj | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared has 4 and 1 attributes) | the object is as it was: a=value of a | end
+
+CHANGED c4 / nospesh / rebless: exchanged: KB3_REBLESS=exchanged rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj,b:obj; in the mixin type: b:obj,a:obj | before: a=value of a | reblessed | after: a=value of b b=value of a | end
+  new:       exit 0: KBShared in the object's type: a:obj,b:obj; in the mixin type: b:obj,a:obj | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!b) | the object is as it was: a=value of a | end
+
+CHANGED c4 / nospesh / rebless: moved: KB3_REBLESS=moved rebless-layouts.nqp
+  reference: exit 139: KBShared in the object's type: pad:int,a:obj; in the mixin type: a:obj,pad:int | before: a=value of a | reblessed
+  new:       exit 0: KBShared in the object's type: pad:int,a:obj; in the mixin type: a:obj,pad:int | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!pad and $!a) | the object is as it was: a=value of a | end
+
+CHANGED c4 / nospesh / container: missing-value: KB3_CONTAINER=missing-value container-offsets.nqp
+  reference: exit 0: setcontspec accepted the names $!no_such_value and $!descriptor | decont: null | end
+  new:       exit 0: setcontspec refused: P6opaque: no such attribute '$!no_such_value' on type KBContainer in a KBContainer when trying to get the offset of | end
+
+CHANGED c4 / nospesh / container: missing-descriptor: KB3_CONTAINER=missing-descriptor container-offsets.nqp
+  reference: exit 0: setcontspec accepted the names $!value and $!no_such_descriptor | decont: the value | end
+  new:       exit 0: setcontspec refused: P6opaque: no such attribute '$!no_such_descriptor' on type KBContainer in a KBContainer when trying to get the offset of | end
+
+CHANGED c4 / nospesh / container: not-composed: KB3_CONTAINER=not-composed container-offsets.nqp
+  reference: exit 139: 
+  new:       exit 0: setcontspec refused: P6opaque: must compose  before asking for the offset of an attribute | end
+
+CHANGED c4 / nospesh / container: not-p6opaque: KB3_CONTAINER=not-p6opaque container-offsets.nqp
+  reference: exit 139: 
+  new:       exit 0: setcontspec refused: P6opaque: cannot get the offset of an attribute of , a type of the representation VMArray | end
+
+CHANGED c4 / nospesh / inited: values: KB3_INITED=values attribute-initialized.nqp
+  reference: exit 0: object attribute, never bound: 0 | int attribute, never bound: 0 | int attribute, bound to 7: 1 | int attribute, bound to 0: 0 | num attribute, never bound: 0 | num attribute, bound to 1.5: 1 | num attribute, bound to 0.0: 0 | end
+  new:       exit 0: object attribute, never bound: 0 | int attribute, never bound: 1 | int attribute, bound to 7: 1 | int attribute, bound to 0: 1 | num attribute, never bound: 1 | num attribute, bound to 1.5: 1 | num attribute, bound to 0.0: 1 | end
+
+CHANGED c4 / nospesh / inited: narrow: KB3_INITED=narrow attribute-initialized.nqp
+  reference: exit 0: first 8-bit attribute, neither bound: 0 | first 8-bit attribute, the second bound to 5: 1 | end
+  new:       exit 0: first 8-bit attribute, neither bound: 1 | first 8-bit attribute, the second bound to 5: 1 | end
+
+CHANGED c4 / nospesh / big: 8188 object attributes, slot 8187 probed:  big-8188.nqp
+  reference: exit 124: an object of 8188 attributes | after the binds: slot 0 first, slot 8187 probed | 300,000 reads of slot 8187 through a method: all gave the bound string
+  new:       exit 1: While composing KBBig: Object too large (65536 bytes); an object can have 65528 at most
+
+CHANGED c4 / nospesh / big: 8200 object attributes, slot 8191 probed:  big-8200.nqp
+  reference: exit 139: an object of 8200 attributes
+  new:       exit 1: While composing KBBig: Object too large (65632 bytes); an object can have 65528 at most
+
+CHANGED c4 / nospesh / big: 32768 attributes of 8 bits, then a str attribute: KB3_NARROW_SLOTS=32768 many-slots.nqp
+  reference: exit 0: composed with 32768 attributes of 8 bits and a str attribute in slot 32768 | before a collection: a text made at run time | after two collections: not the text any more | end
+  new:       exit 0: compose refused: While composing KBManySlots: Too many attributes (32769); a type can have 32768 at most | end
+
+CHANGED c4 / nospesh / unbox: the list of the boxing class in the file of the unit that repossesses it
+  reference: exit 0: KBUnboxB.moarvm: version 24, an STable is the P6opaque type with 3 attributes | flattened: 1 0 0 | box slots: int 0, uint -1, num -1, str -1 | unbox list (REPR id, slot): (0,0) (19,0) (0,0) | name map: class 0: slots none; class 1: slots 0 1 2 | delegate slots: positional -1, associative -1
+  new:       exit 0: KBUnboxB.moarvm: version 24, an STable is the P6opaque type with 3 attributes | flattened: 1 0 0 | box slots: int 0, uint -1, num -1, str -1 | unbox list (REPR id, slot): (19,0) (0,0) (0,0) | name map: class 0: slots none; class 1: slots 0 1 2 | delegate slots: positional -1, associative -1
+
+CHANGED c4 / nospesh / unbox: damage unbox-slot-equal, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 3, 3 attributes). | end
+
+CHANGED c4 / nospesh / unbox: damage unbox-slot-past, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 4 > 3 attributes). | end
+  new:       exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 4, 3 attributes). | end
+
+CHANGED c4 / nospesh / throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp
+  reference: exit 0: caught: Attempt to read past end of compilation unit string heap (index 84030083) | end
+  new:       exit 0: caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+CHANGED c4 / nospesh / throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp
+  reference: exit 0: caught: Probable version skew in pre-compiled 'gen/moar/stage2/QAST.nqp' (cause: no STable at index 864258) | end
+  new:       exit 0: caught: Serialization error: P6opaque's number of attributes out of range (-1). | end
+
+CHANGED c4 / nospesh / throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+  reference: exit 0: before: 41 + 1 = 42 | caught: Attempt to read past end of compilation unit string heap (index 12289) | end
+  new:       exit 0: before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+CHANGED c4 / nospesh / slots: damage box-slot-past, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's int box slot out of range (slot 6, 3 attributes). | end
+
+CHANGED c4 / nospesh / slots: damage name-slot-past, then attribute: KB3_AFTER=attribute use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's attribute name slot out of range (slot 6, 3 attributes). | end
+
+CHANGED c4 / nospesh / slots: damage delegate-past, then delegate: KB3_AFTER=delegate use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's positional delegate slot out of range (slot 7, 4 attributes). | end
+
+CHANGED c4 / nospesh / mixin: added-bigint: KB3_MIXIN=added-bigint rebless-mixin-type.nqp
+  reference: exit 139: the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object
+  new:       exit 0: the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object | $!big of the reblessed object: 0 | after a bind of 2**40: 1099511627776 | end
+
+CHANGED c4 / nospesh / mixin: not-composed: KB3_MIXIN=not-composed rebless-mixin-type.nqp
+  reference: exit 139: the mixin type: not-composed
+  new:       exit 0: the mixin type: not-composed | rebless refused: P6opaque: must compose KBMixinType before using change_type | the object is as it was: a=value of a | end
+
+CHANGED c4 / nospesh / flattened: delegate p, type nativecall: KB3_DELEGATE=p KB3_TYPE=nativecall flattened-delegate.nqp
+  reference: exit 139: a positional delegate attribute of type nativecall | composed | asking the object for its elems
+  new:       exit 0: a positional delegate attribute of type nativecall | compose refused: While composing KBDelegating: Positional delegate attribute must be a reference type | end
+
+CHANGED c4 / nospesh / flattened: delegate a, type nativecall: KB3_DELEGATE=a KB3_TYPE=nativecall flattened-delegate.nqp
+  reference: exit 139: an associative delegate attribute of type nativecall | composed | asking the object for its elems
+  new:       exit 0: an associative delegate attribute of type nativecall | compose refused: While composing KBDelegating: Associative delegate attribute must be a reference type | end
+
+CHANGED c4 / nospesh / classes: 65536: KB3_CLASSES=65536 many-classes.nqp
+  reference: exit 0: a type of 65536 classes | composed | a=value of a | end
+  new:       exit 0: a type of 65536 classes | compose refused: While composing KBManyClasses: Too many classes (65536); a type can have 65535 at most | end
+
+CHANGED c4 / nospesh / review: twice-bigint: KB3R=twice-bigint rebless-replaced-body.nqp
+  reference: exit 139: case: twice-bigint | a=value of a
+  new:       exit 0: case: twice-bigint | a=value of a | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+
+CHANGED c4 / nospesh / review: bigint-twice: KB3R=bigint-twice rebless-replaced-body.nqp
+  reference: exit 139: case: bigint-twice
+  new:       exit 0: case: bigint-twice | $!big1 after the first rebless: 0 | a=value of a | $!big1 after the second rebless: 1099511627776 | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+
+CHANGED c4 / nospesh / review: same-size-bigint: KB3R=same-size-bigint rebless-replaced-body.nqp
+  reference: exit 139: case: same-size-bigint | b=7 c=9
+  new:       exit 0: case: same-size-bigint | b=7 c=9 | $!big: 0 | end
+
+CHANGED c4 / nospesh / review: null-name: KB3R=null-name rebless-replaced-body.nqp
+  reference: exit 0: case: null-name | composed | lookup of $!after: equal requires a concrete string, but got null | end
+  new:       exit 0: case: null-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+
+CHANGED c4 / nospesh / review: type-object-name: KB3R=type-object-name rebless-replaced-body.nqp
+  reference: exit 0: case: type-object-name | composed | lookup of $!after: equal requires a concrete string, but got a type object | end
+  new:       exit 0: case: type-object-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+
+CHANGED zz / spesh / delegates: aa: KB3_DELEGATES=aa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 associative delegate; slot 1 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: -1 and 1
+  new:       exit 0: attributes: slot 0 associative delegate; slot 1 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 0 and 1
+
+CHANGED zz / spesh / delegates: paa: KB3_DELEGATES=paa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 positional delegate; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 0 and 2
+  new:       exit 0: attributes: slot 0 positional delegate; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 1 and 2
+
+CHANGED zz / spesh / delegates: oaa: KB3_DELEGATES=oaa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 ordinary; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: -1 and 2
+  new:       exit 0: attributes: slot 0 ordinary; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 1 and 2
+
+CHANGED zz / spesh / slice: an object with a positional delegate:  oslice-delegate.nqp
+  reference: exit 1: elems through the delegate: 4 | atpos 1 through the delegate: b | MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+  new:       exit 0: elems through the delegate: 4 | atpos 1 through the delegate: b | slice 1..2: refused: This type (KBSliceHolder) does not support slice: its positional operations are delegated | the delegate afterwards: elems 4, atpos 1 b | after a full collection: elems 4 | end
+
+CHANGED zz / spesh / rebless: object-as-int: KB3_REBLESS=object-as-int rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj; in the mixin type: a:int | before: a=value of a | reblessed | after: a read as an integer is not 0: the address of the string object | end
+  new:       exit 0: KBShared in the object's type: a:obj; in the mixin type: a:int | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!a) | the object is as it was: a=value of a | end
+
+CHANGED zz / spesh / rebless: int-as-object: KB3_REBLESS=int-as-object rebless-layouts.nqp
+  reference: exit 139: KBShared in the object's type: a:int; in the mixin type: a:obj | before: a=280267669825 | reblessed
+  new:       exit 0: KBShared in the object's type: a:int; in the mixin type: a:obj | before: a=280267669825 | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!a) | the object is as it was: a=280267669825 | end
+
+CHANGED zz / spesh / rebless: fewer: KB3_REBLESS=fewer rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj,b:obj,c:obj,d:obj; in the mixin type: a:obj | before: a=value of a | reblessed | after: a=value of a b=refused (P6opaque: no such attribute '$!b' ...) | end
+  new:       exit 0: KBShared in the object's type: a:obj,b:obj,c:obj,d:obj; in the mixin type: a:obj | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared has 4 and 1 attributes) | the object is as it was: a=value of a | end
+
+CHANGED zz / spesh / rebless: exchanged: KB3_REBLESS=exchanged rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj,b:obj; in the mixin type: b:obj,a:obj | before: a=value of a | reblessed | after: a=value of b b=value of a | end
+  new:       exit 0: KBShared in the object's type: a:obj,b:obj; in the mixin type: b:obj,a:obj | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!b) | the object is as it was: a=value of a | end
+
+CHANGED zz / spesh / rebless: moved: KB3_REBLESS=moved rebless-layouts.nqp
+  reference: exit 139: KBShared in the object's type: pad:int,a:obj; in the mixin type: a:obj,pad:int | before: a=value of a | reblessed
+  new:       exit 0: KBShared in the object's type: pad:int,a:obj; in the mixin type: a:obj,pad:int | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!pad and $!a) | the object is as it was: a=value of a | end
+
+CHANGED zz / spesh / container: missing-value: KB3_CONTAINER=missing-value container-offsets.nqp
+  reference: exit 0: setcontspec accepted the names $!no_such_value and $!descriptor | decont: null | end
+  new:       exit 0: setcontspec refused: P6opaque: no such attribute '$!no_such_value' on type KBContainer in a KBContainer when trying to get the offset of | end
+
+CHANGED zz / spesh / container: missing-descriptor: KB3_CONTAINER=missing-descriptor container-offsets.nqp
+  reference: exit 0: setcontspec accepted the names $!value and $!no_such_descriptor | decont: the value | end
+  new:       exit 0: setcontspec refused: P6opaque: no such attribute '$!no_such_descriptor' on type KBContainer in a KBContainer when trying to get the offset of | end
+
+CHANGED zz / spesh / container: not-composed: KB3_CONTAINER=not-composed container-offsets.nqp
+  reference: exit 139: 
+  new:       exit 0: setcontspec refused: P6opaque: must compose  before asking for the offset of an attribute | end
+
+CHANGED zz / spesh / container: not-p6opaque: KB3_CONTAINER=not-p6opaque container-offsets.nqp
+  reference: exit 139: 
+  new:       exit 0: setcontspec refused: P6opaque: cannot get the offset of an attribute of , a type of the representation VMArray | end
+
+CHANGED zz / spesh / inited: values: KB3_INITED=values attribute-initialized.nqp
+  reference: exit 0: object attribute, never bound: 0 | int attribute, never bound: 0 | int attribute, bound to 7: 1 | int attribute, bound to 0: 0 | num attribute, never bound: 0 | num attribute, bound to 1.5: 1 | num attribute, bound to 0.0: 0 | end
+  new:       exit 0: object attribute, never bound: 0 | int attribute, never bound: 1 | int attribute, bound to 7: 1 | int attribute, bound to 0: 1 | num attribute, never bound: 1 | num attribute, bound to 1.5: 1 | num attribute, bound to 0.0: 1 | end
+
+CHANGED zz / spesh / inited: narrow: KB3_INITED=narrow attribute-initialized.nqp
+  reference: exit 0: first 8-bit attribute, neither bound: 0 | first 8-bit attribute, the second bound to 5: 1 | end
+  new:       exit 0: first 8-bit attribute, neither bound: 1 | first 8-bit attribute, the second bound to 5: 1 | end
+
+CHANGED zz / spesh / big: 4200 object attributes, slot 4150 probed:  big-4200.nqp
+  reference: exit 139: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: some gave something else than the bound string
+  new:       exit 0: an object of 4200 attributes | after the binds: slot 0 first, slot 4150 probed | 300,000 reads of slot 4150 through a method: all gave the bound string | after a collection: slot 0 first, slot 4150 probed | end
+
+CHANGED zz / spesh / big: 8187 object attributes, slot 8186 probed:  big-8187.nqp
+  reference: exit 0: an object of 8187 attributes | after the binds: slot 0 first, slot 8186 probed | 300,000 reads of slot 8186 through a method: some gave something else than the bound string | after a collection: slot 0 first, slot 8186 something that is no string | end
+  new:       exit 0: an object of 8187 attributes | after the binds: slot 0 first, slot 8186 probed | 300,000 reads of slot 8186 through a method: all gave the bound string | after a collection: slot 0 first, slot 8186 probed | end
+
+CHANGED zz / spesh / big: 8188 object attributes, slot 8187 probed:  big-8188.nqp
+  reference: exit 124: an object of 8188 attributes | after the binds: slot 0 first, slot 8187 probed | 300,000 reads of slot 8187 through a method: some gave something else than the bound string
+  new:       exit 1: While composing KBBig: Object too large (65536 bytes); an object can have 65528 at most
+
+CHANGED zz / spesh / big: 8200 object attributes, slot 8191 probed:  big-8200.nqp
+  reference: exit 139: an object of 8200 attributes
+  new:       exit 1: While composing KBBig: Object too large (65632 bytes); an object can have 65528 at most
+
+CHANGED zz / spesh / big: 32768 attributes of 8 bits, then a str attribute: KB3_NARROW_SLOTS=32768 many-slots.nqp
+  reference: exit 0: composed with 32768 attributes of 8 bits and a str attribute in slot 32768 | before a collection: a text made at run time | after two collections: not the text any more | end
+  new:       exit 0: compose refused: While composing KBManySlots: Too many attributes (32769); a type can have 32768 at most | end
+
+CHANGED zz / spesh / unbox: the list of the boxing class in the file of the unit that repossesses it
+  reference: exit 0: KBUnboxB.moarvm: version 24, an STable is the P6opaque type with 3 attributes | flattened: 1 0 0 | box slots: int 0, uint -1, num -1, str -1 | unbox list (REPR id, slot): (0,0) (19,0) (0,0) | name map: class 0: slots none; class 1: slots 0 1 2 | delegate slots: positional -1, associative -1
+  new:       exit 0: KBUnboxB.moarvm: version 24, an STable is the P6opaque type with 3 attributes | flattened: 1 0 0 | box slots: int 0, uint -1, num -1, str -1 | unbox list (REPR id, slot): (19,0) (0,0) (0,0) | name map: class 0: slots none; class 1: slots 0 1 2 | delegate slots: positional -1, associative -1
+
+CHANGED zz / spesh / unbox: damage unbox-slot-equal, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 3, 3 attributes). | end
+
+CHANGED zz / spesh / unbox: damage unbox-slot-past, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 4 > 3 attributes). | end
+  new:       exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 4, 3 attributes). | end
+
+CHANGED zz / spesh / throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp
+  reference: exit 0: caught: Attempt to read past end of compilation unit string heap (index 84030083) | end
+  new:       exit 0: caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+CHANGED zz / spesh / throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp
+  reference: exit 0: caught: Probable version skew in pre-compiled 'gen/moar/stage2/QAST.nqp' (cause: no STable at index 864258) | end
+  new:       exit 0: caught: Serialization error: P6opaque's number of attributes out of range (-1). | end
+
+CHANGED zz / spesh / throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+  reference: exit 0: before: 41 + 1 = 42 | caught: Attempt to read past end of compilation unit string heap (index 12289) | end
+  new:       exit 0: before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+CHANGED zz / spesh / slots: damage box-slot-past, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's int box slot out of range (slot 6, 3 attributes). | end
+
+CHANGED zz / spesh / slots: damage name-slot-past, then attribute: KB3_AFTER=attribute use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's attribute name slot out of range (slot 6, 3 attributes). | end
+
+CHANGED zz / spesh / slots: damage delegate-past, then delegate: KB3_AFTER=delegate use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's positional delegate slot out of range (slot 7, 4 attributes). | end
+
+CHANGED zz / spesh / mixin: added-bigint: KB3_MIXIN=added-bigint rebless-mixin-type.nqp
+  reference: exit 139: the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object
+  new:       exit 0: the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object | $!big of the reblessed object: 0 | after a bind of 2**40: 1099511627776 | end
+
+CHANGED zz / spesh / mixin: not-composed: KB3_MIXIN=not-composed rebless-mixin-type.nqp
+  reference: exit 139: the mixin type: not-composed
+  new:       exit 0: the mixin type: not-composed | rebless refused: P6opaque: must compose KBMixinType before using change_type | the object is as it was: a=value of a | end
+
+CHANGED zz / spesh / flattened: delegate p, type nativecall: KB3_DELEGATE=p KB3_TYPE=nativecall flattened-delegate.nqp
+  reference: exit 139: a positional delegate attribute of type nativecall | composed | asking the object for its elems
+  new:       exit 0: a positional delegate attribute of type nativecall | compose refused: While composing KBDelegating: Positional delegate attribute must be a reference type | end
+
+CHANGED zz / spesh / flattened: delegate a, type nativecall: KB3_DELEGATE=a KB3_TYPE=nativecall flattened-delegate.nqp
+  reference: exit 139: an associative delegate attribute of type nativecall | composed | asking the object for its elems
+  new:       exit 0: an associative delegate attribute of type nativecall | compose refused: While composing KBDelegating: Associative delegate attribute must be a reference type | end
+
+CHANGED zz / spesh / classes: 65536: KB3_CLASSES=65536 many-classes.nqp
+  reference: exit 0: a type of 65536 classes | composed | a=value of a | end
+  new:       exit 0: a type of 65536 classes | compose refused: While composing KBManyClasses: Too many classes (65536); a type can have 65535 at most | end
+
+CHANGED zz / spesh / review: twice-bigint: KB3R=twice-bigint rebless-replaced-body.nqp
+  reference: exit 139: case: twice-bigint | a=value of a
+  new:       exit 0: case: twice-bigint | a=value of a | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+
+CHANGED zz / spesh / review: bigint-twice: KB3R=bigint-twice rebless-replaced-body.nqp
+  reference: exit 139: case: bigint-twice
+  new:       exit 0: case: bigint-twice | $!big1 after the first rebless: 0 | a=value of a | $!big1 after the second rebless: 1099511627776 | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+
+CHANGED zz / spesh / review: same-size-bigint: KB3R=same-size-bigint rebless-replaced-body.nqp
+  reference: exit 139: case: same-size-bigint | b=7 c=9
+  new:       exit 0: case: same-size-bigint | b=7 c=9 | $!big: 0 | end
+
+CHANGED zz / spesh / review: null-name: KB3R=null-name rebless-replaced-body.nqp
+  reference: exit 0: case: null-name | composed | lookup of $!after: equal requires a concrete string, but got null | end
+  new:       exit 0: case: null-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+
+CHANGED zz / spesh / review: type-object-name: KB3R=type-object-name rebless-replaced-body.nqp
+  reference: exit 0: case: type-object-name | composed | lookup of $!after: equal requires a concrete string, but got a type object | end
+  new:       exit 0: case: type-object-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+
+CHANGED zz / nospesh / delegates: aa: KB3_DELEGATES=aa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 associative delegate; slot 1 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: -1 and 1
+  new:       exit 0: attributes: slot 0 associative delegate; slot 1 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 0 and 1
+
+CHANGED zz / nospesh / delegates: paa: KB3_DELEGATES=paa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 positional delegate; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 0 and 2
+  new:       exit 0: attributes: slot 0 positional delegate; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 1 and 2
+
+CHANGED zz / nospesh / delegates: oaa: KB3_DELEGATES=oaa two-delegates.nqp
+  reference: exit 0: attributes: slot 0 ordinary; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: -1 and 2
+  new:       exit 0: attributes: slot 0 ordinary; slot 1 associative delegate; slot 2 associative delegate; | refused: While composing KBDelegating: Duplicate associative delegate attributes: 1 and 2
+
+CHANGED zz / nospesh / slice: an object with a positional delegate:  oslice-delegate.nqp
+  reference: exit 1: elems through the delegate: 4 | atpos 1 through the delegate: b | MoarVM panic: Memory allocation failed; could not allocate 2251765453946888 bytes
+  new:       exit 0: elems through the delegate: 4 | atpos 1 through the delegate: b | slice 1..2: refused: This type (KBSliceHolder) does not support slice: its positional operations are delegated | the delegate afterwards: elems 4, atpos 1 b | after a full collection: elems 4 | end
+
+CHANGED zz / nospesh / rebless: object-as-int: KB3_REBLESS=object-as-int rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj; in the mixin type: a:int | before: a=value of a | reblessed | after: a read as an integer is not 0: the address of the string object | end
+  new:       exit 0: KBShared in the object's type: a:obj; in the mixin type: a:int | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!a) | the object is as it was: a=value of a | end
+
+CHANGED zz / nospesh / rebless: int-as-object: KB3_REBLESS=int-as-object rebless-layouts.nqp
+  reference: exit 139: KBShared in the object's type: a:int; in the mixin type: a:obj | before: a=280267669825 | reblessed | after: a read as an object; asking it whether it is concrete
+  new:       exit 0: KBShared in the object's type: a:int; in the mixin type: a:obj | before: a=280267669825 | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!a) | the object is as it was: a=280267669825 | end
+
+CHANGED zz / nospesh / rebless: fewer: KB3_REBLESS=fewer rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj,b:obj,c:obj,d:obj; in the mixin type: a:obj | before: a=value of a | reblessed | after: a=value of a b=refused (P6opaque: no such attribute '$!b' ...) | end
+  new:       exit 0: KBShared in the object's type: a:obj,b:obj,c:obj,d:obj; in the mixin type: a:obj | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared has 4 and 1 attributes) | the object is as it was: a=value of a | end
+
+CHANGED zz / nospesh / rebless: exchanged: KB3_REBLESS=exchanged rebless-layouts.nqp
+  reference: exit 0: KBShared in the object's type: a:obj,b:obj; in the mixin type: b:obj,a:obj | before: a=value of a | reblessed | after: a=value of b b=value of a | end
+  new:       exit 0: KBShared in the object's type: a:obj,b:obj; in the mixin type: b:obj,a:obj | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!a and $!b) | the object is as it was: a=value of a | end
+
+CHANGED zz / nospesh / rebless: moved: KB3_REBLESS=moved rebless-layouts.nqp
+  reference: exit 139: KBShared in the object's type: pad:int,a:obj; in the mixin type: a:obj,pad:int | before: a=value of a | reblessed
+  new:       exit 0: KBShared in the object's type: pad:int,a:obj; in the mixin type: a:obj,pad:int | before: a=value of a | rebless refused: Incompatible attribute layouts in P6opaque rebless for types KBObjectType and KBMixinType (class KBShared, attribute 0: $!pad and $!a) | the object is as it was: a=value of a | end
+
+CHANGED zz / nospesh / container: missing-value: KB3_CONTAINER=missing-value container-offsets.nqp
+  reference: exit 0: setcontspec accepted the names $!no_such_value and $!descriptor | decont: null | end
+  new:       exit 0: setcontspec refused: P6opaque: no such attribute '$!no_such_value' on type KBContainer in a KBContainer when trying to get the offset of | end
+
+CHANGED zz / nospesh / container: missing-descriptor: KB3_CONTAINER=missing-descriptor container-offsets.nqp
+  reference: exit 0: setcontspec accepted the names $!value and $!no_such_descriptor | decont: the value | end
+  new:       exit 0: setcontspec refused: P6opaque: no such attribute '$!no_such_descriptor' on type KBContainer in a KBContainer when trying to get the offset of | end
+
+CHANGED zz / nospesh / container: not-composed: KB3_CONTAINER=not-composed container-offsets.nqp
+  reference: exit 139: 
+  new:       exit 0: setcontspec refused: P6opaque: must compose  before asking for the offset of an attribute | end
+
+CHANGED zz / nospesh / container: not-p6opaque: KB3_CONTAINER=not-p6opaque container-offsets.nqp
+  reference: exit 139: 
+  new:       exit 0: setcontspec refused: P6opaque: cannot get the offset of an attribute of , a type of the representation VMArray | end
+
+CHANGED zz / nospesh / inited: values: KB3_INITED=values attribute-initialized.nqp
+  reference: exit 0: object attribute, never bound: 0 | int attribute, never bound: 0 | int attribute, bound to 7: 1 | int attribute, bound to 0: 0 | num attribute, never bound: 0 | num attribute, bound to 1.5: 1 | num attribute, bound to 0.0: 0 | end
+  new:       exit 0: object attribute, never bound: 0 | int attribute, never bound: 1 | int attribute, bound to 7: 1 | int attribute, bound to 0: 1 | num attribute, never bound: 1 | num attribute, bound to 1.5: 1 | num attribute, bound to 0.0: 1 | end
+
+CHANGED zz / nospesh / inited: narrow: KB3_INITED=narrow attribute-initialized.nqp
+  reference: exit 0: first 8-bit attribute, neither bound: 0 | first 8-bit attribute, the second bound to 5: 1 | end
+  new:       exit 0: first 8-bit attribute, neither bound: 1 | first 8-bit attribute, the second bound to 5: 1 | end
+
+CHANGED zz / nospesh / big: 8188 object attributes, slot 8187 probed:  big-8188.nqp
+  reference: exit 124: an object of 8188 attributes | after the binds: slot 0 first, slot 8187 probed | 300,000 reads of slot 8187 through a method: all gave the bound string
+  new:       exit 1: While composing KBBig: Object too large (65536 bytes); an object can have 65528 at most
+
+CHANGED zz / nospesh / big: 8200 object attributes, slot 8191 probed:  big-8200.nqp
+  reference: exit 139: an object of 8200 attributes
+  new:       exit 1: While composing KBBig: Object too large (65632 bytes); an object can have 65528 at most
+
+CHANGED zz / nospesh / big: 32768 attributes of 8 bits, then a str attribute: KB3_NARROW_SLOTS=32768 many-slots.nqp
+  reference: exit 0: composed with 32768 attributes of 8 bits and a str attribute in slot 32768 | before a collection: a text made at run time | after two collections: not the text any more | end
+  new:       exit 0: compose refused: While composing KBManySlots: Too many attributes (32769); a type can have 32768 at most | end
+
+CHANGED zz / nospesh / unbox: the list of the boxing class in the file of the unit that repossesses it
+  reference: exit 0: KBUnboxB.moarvm: version 24, an STable is the P6opaque type with 3 attributes | flattened: 1 0 0 | box slots: int 0, uint -1, num -1, str -1 | unbox list (REPR id, slot): (0,0) (19,0) (0,0) | name map: class 0: slots none; class 1: slots 0 1 2 | delegate slots: positional -1, associative -1
+  new:       exit 0: KBUnboxB.moarvm: version 24, an STable is the P6opaque type with 3 attributes | flattened: 1 0 0 | box slots: int 0, uint -1, num -1, str -1 | unbox list (REPR id, slot): (19,0) (0,0) (0,0) | name map: class 0: slots none; class 1: slots 0 1 2 | delegate slots: positional -1, associative -1
+
+CHANGED zz / nospesh / unbox: damage unbox-slot-equal, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 3, 3 attributes). | end
+
+CHANGED zz / nospesh / unbox: damage unbox-slot-past, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 4 > 3 attributes). | end
+  new:       exit 0: caught: Serialization error: P6opaque's unbox slot out of range (slot 4, 3 attributes). | end
+
+CHANGED zz / nospesh / throw: a new STable, damage name-count: KB3_AFTER=nothing use-unbox.nqp
+  reference: exit 0: caught: Attempt to read past end of compilation unit string heap (index 84030083) | end
+  new:       exit 0: caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+CHANGED zz / nospesh / throw: a new STable, damage count-negative: KB3_AFTER=nothing use-unbox.nqp
+  reference: exit 0: caught: Probable version skew in pre-compiled 'gen/moar/stage2/QAST.nqp' (cause: no STable at index 864258) | end
+  new:       exit 0: caught: Serialization error: P6opaque's number of attributes out of range (-1). | end
+
+CHANGED zz / nospesh / throw: a repossessed STable, damage name-count: KB3_AFTER=box KB3_LOAD=repossessed use-unbox.nqp
+  reference: exit 0: before: 41 + 1 = 42 | caught: Attempt to read past end of compilation unit string heap (index 12289) | end
+  new:       exit 0: before: 41 + 1 = 42 | caught: Serialization error: P6opaque's number of attributes of a class out of range (126). | end
+
+CHANGED zz / nospesh / slots: damage box-slot-past, then box: KB3_AFTER=box use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's int box slot out of range (slot 6, 3 attributes). | end
+
+CHANGED zz / nospesh / slots: damage name-slot-past, then attribute: KB3_AFTER=attribute use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's attribute name slot out of range (slot 6, 3 attributes). | end
+
+CHANGED zz / nospesh / slots: damage delegate-past, then delegate: KB3_AFTER=delegate use-unbox.nqp
+  reference: exit 139: loaded without an exception
+  new:       exit 0: caught: Serialization error: P6opaque's positional delegate slot out of range (slot 7, 4 attributes). | end
+
+CHANGED zz / nospesh / mixin: added-bigint: KB3_MIXIN=added-bigint rebless-mixin-type.nqp
+  reference: exit 139: the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object
+  new:       exit 0: the mixin type: added-bigint | $!big of an object created of the mixin type: 0 | reblessed; a=value of a | reading $!big of the reblessed object | $!big of the reblessed object: 0 | after a bind of 2**40: 1099511627776 | end
+
+CHANGED zz / nospesh / mixin: not-composed: KB3_MIXIN=not-composed rebless-mixin-type.nqp
+  reference: exit 139: the mixin type: not-composed
+  new:       exit 0: the mixin type: not-composed | rebless refused: P6opaque: must compose KBMixinType before using change_type | the object is as it was: a=value of a | end
+
+CHANGED zz / nospesh / flattened: delegate p, type nativecall: KB3_DELEGATE=p KB3_TYPE=nativecall flattened-delegate.nqp
+  reference: exit 139: a positional delegate attribute of type nativecall | composed | asking the object for its elems
+  new:       exit 0: a positional delegate attribute of type nativecall | compose refused: While composing KBDelegating: Positional delegate attribute must be a reference type | end
+
+CHANGED zz / nospesh / flattened: delegate a, type nativecall: KB3_DELEGATE=a KB3_TYPE=nativecall flattened-delegate.nqp
+  reference: exit 139: an associative delegate attribute of type nativecall | composed | asking the object for its elems
+  new:       exit 0: an associative delegate attribute of type nativecall | compose refused: While composing KBDelegating: Associative delegate attribute must be a reference type | end
+
+CHANGED zz / nospesh / classes: 65536: KB3_CLASSES=65536 many-classes.nqp
+  reference: exit 0: a type of 65536 classes | composed | a=value of a | end
+  new:       exit 0: a type of 65536 classes | compose refused: While composing KBManyClasses: Too many classes (65536); a type can have 65535 at most | end
+
+CHANGED zz / nospesh / review: twice-bigint: KB3R=twice-bigint rebless-replaced-body.nqp
+  reference: exit 139: case: twice-bigint | a=value of a
+  new:       exit 0: case: twice-bigint | a=value of a | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+
+CHANGED zz / nospesh / review: bigint-twice: KB3R=bigint-twice rebless-replaced-body.nqp
+  reference: exit 139: case: bigint-twice
+  new:       exit 0: case: bigint-twice | $!big1 after the first rebless: 0 | a=value of a | $!big1 after the second rebless: 1099511627776 | $!big: 0 | $!big after a bind of 2**40+1: 1099511627777 | end
+
+CHANGED zz / nospesh / review: same-size-bigint: KB3R=same-size-bigint rebless-replaced-body.nqp
+  reference: exit 139: case: same-size-bigint | b=7 c=9
+  new:       exit 0: case: same-size-bigint | b=7 c=9 | $!big: 0 | end
+
+CHANGED zz / nospesh / review: null-name: KB3R=null-name rebless-replaced-body.nqp
+  reference: exit 0: case: null-name | composed | lookup of $!after: equal requires a concrete string, but got null | end
+  new:       exit 0: case: null-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end
+
+CHANGED zz / nospesh / review: type-object-name: KB3R=type-object-name rebless-replaced-body.nqp
+  reference: exit 0: case: type-object-name | composed | lookup of $!after: equal requires a concrete string, but got a type object | end
+  new:       exit 0: case: type-object-name | compose refused: P6opaque: KBOddName missing attribute name for attribute 0 | end

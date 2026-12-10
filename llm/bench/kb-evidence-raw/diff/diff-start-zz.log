@@ -1,0 +1,161 @@
+diff.sh: base through nqp loads <MoarVM>/.superpowers/pb/pb2-zz/lib/libmoar.so
+diff.sh: base through rakudo loads <MoarVM>/.superpowers/pb/pb2-zz/lib/libmoar.so
+diff.sh: base diff-nqp spesh run 1 (load 1.02)
+diff.sh: base diff-nqp spesh run 2 (load 1.02)
+diff.sh: base diff-nqp spesh run 3 (load 1.26)
+diff.sh: base diff-nqp nospesh run 1 (load 1.24)
+diff.sh: base diff-nqp nospesh run 2 (load 1.22)
+diff.sh: base diff-nqp nospesh run 3 (load 1.20)
+diff.sh: base diff-raku spesh run 1 (load 1.19)
+diff.sh: base diff-raku spesh run 2 (load 1.23)
+diff.sh: base diff-raku spesh run 3 (load 1.19)
+diff.sh: base diff-raku nospesh run 1 (load 1.18)
+diff.sh: base diff-raku nospesh run 2 (load 1.14)
+diff.sh: base diff-raku nospesh run 3 (load 1.20)
+diff.sh: base serial spesh run 1 (load 1.17)
+diff.sh: base serial spesh run 2 (load 1.15)
+diff.sh: base serial spesh run 3 (load 1.15)
+diff.sh: base serial nospesh run 1 (load 1.15)
+diff.sh: base serial nospesh run 2 (load 1.15)
+diff.sh: base serial nospesh run 3 (load 1.15)
+diff.sh: base devirt spesh run 1 (load 1.15)
+diff.sh: base devirt spesh run 2 (load 1.15)
+diff.sh: base devirt spesh run 3 (load 1.15)
+diff.sh: base devirt nospesh run 1 (load 1.15)
+diff.sh: base devirt nospesh run 2 (load 1.15)
+diff.sh: base devirt nospesh run 3 (load 1.15)
+diff.sh: base p6int spesh run 1 (load 1.15)
+diff.sh: base p6int spesh run 2 (load 1.14)
+diff.sh: base p6int spesh run 3 (load 1.13)
+diff.sh: base p6int nospesh run 1 (load 1.12)
+diff.sh: base p6int nospesh run 2 (load 1.10)
+diff.sh: base p6int nospesh run 3 (load 1.08)
+diff.sh: base p6num spesh run 1 (load 1.07)
+diff.sh: base p6num spesh run 2 (load 1.06)
+diff.sh: base p6num spesh run 3 (load 1.06)
+diff.sh: base p6num nospesh run 1 (load 1.06)
+diff.sh: base p6num nospesh run 2 (load 1.06)
+diff.sh: base p6num nospesh run 3 (load 1.06)
+diff.sh: base p6str spesh run 1 (load 1.06)
+diff.sh: base p6str spesh run 2 (load 1.06)
+diff.sh: base p6str spesh run 3 (load 1.06)
+diff.sh: base p6str nospesh run 1 (load 1.05)
+diff.sh: base p6str nospesh run 2 (load 1.05)
+diff.sh: base p6str nospesh run 3 (load 1.05)
+diff.sh: base p6-raku spesh run 1 (load 1.05)
+diff.sh: base p6-raku spesh run 2 (load 1.05)
+diff.sh: base p6-raku spesh run 3 (load 1.70)
+diff.sh: base p6-raku nospesh run 1 (load 1.59)
+diff.sh: base p6-raku nospesh run 2 (load 1.50)
+diff.sh: base p6-raku nospesh run 3 (load 1.46)
+diff.sh: base p6-serial spesh run 1 (load 1.39)
+diff.sh: base p6-serial spesh run 2 (load 1.39)
+diff.sh: base p6-serial spesh run 3 (load 1.39)
+diff.sh: base p6-serial nospesh run 1 (load 1.39)
+diff.sh: base p6-serial nospesh run 2 (load 1.39)
+diff.sh: base p6-serial nospesh run 3 (load 1.39)
+diff.sh: head through nqp loads <MoarVM>/.superpowers/pb/kbt-zz/lib/libmoar.so
+diff.sh: head through rakudo loads <MoarVM>/.superpowers/pb/kbt-zz/lib/libmoar.so
+diff.sh: head diff-nqp spesh run 1 (load 1.36)
+diff.sh: head diff-nqp spesh run 2 (load 1.36)
+diff.sh: head diff-nqp spesh run 3 (load 1.33)
+diff.sh: head diff-nqp nospesh run 1 (load 1.30)
+diff.sh: head diff-nqp nospesh run 2 (load 1.28)
+diff.sh: head diff-nqp nospesh run 3 (load 1.23)
+diff.sh: head diff-raku spesh run 1 (load 1.30)
+diff.sh: head diff-raku spesh run 2 (load 1.27)
+diff.sh: head diff-raku spesh run 3 (load 1.16)
+diff.sh: head diff-raku nospesh run 1 (load 1.14)
+diff.sh: head diff-raku nospesh run 2 (load 1.11)
+diff.sh: head diff-raku nospesh run 3 (load 1.09)
+diff.sh: head serial spesh run 1 (load 1.07)
+diff.sh: head serial spesh run 2 (load 1.07)
+diff.sh: head serial spesh run 3 (load 1.07)
+diff.sh: head serial nospesh run 1 (load 1.07)
+diff.sh: head serial nospesh run 2 (load 1.07)
+diff.sh: head serial nospesh run 3 (load 1.07)
+diff.sh: head devirt spesh run 1 (load 1.07)
+diff.sh: head devirt spesh run 2 (load 1.07)
+diff.sh: head devirt spesh run 3 (load 1.07)
+diff.sh: head devirt nospesh run 1 (load 1.07)
+diff.sh: head devirt nospesh run 2 (load 1.07)
+diff.sh: head devirt nospesh run 3 (load 1.07)
+diff.sh: head p6int spesh run 1 (load 1.07)
+diff.sh: head p6int spesh run 2 (load 1.06)
+diff.sh: head p6int spesh run 3 (load 1.06)
+diff.sh: head p6int nospesh run 1 (load 1.06)
+diff.sh: head p6int nospesh run 2 (load 1.05)
+diff.sh: head p6int nospesh run 3 (load 1.04)
+diff.sh: head p6num spesh run 1 (load 1.03)
+diff.sh: head p6num spesh run 2 (load 1.03)
+diff.sh: head p6num spesh run 3 (load 1.03)
+diff.sh: head p6num nospesh run 1 (load 1.03)
+diff.sh: head p6num nospesh run 2 (load 1.03)
+diff.sh: head p6num nospesh run 3 (load 1.03)
+diff.sh: head p6str spesh run 1 (load 1.03)
+diff.sh: head p6str spesh run 2 (load 1.03)
+diff.sh: head p6str spesh run 3 (load 1.02)
+diff.sh: head p6str nospesh run 1 (load 1.02)
+diff.sh: head p6str nospesh run 2 (load 1.02)
+diff.sh: head p6str nospesh run 3 (load 1.02)
+diff.sh: head p6-raku spesh run 1 (load 1.02)
+diff.sh: head p6-raku spesh run 2 (load 1.09)
+diff.sh: head p6-raku spesh run 3 (load 1.08)
+diff.sh: head p6-raku nospesh run 1 (load 0.99)
+diff.sh: head p6-raku nospesh run 2 (load 0.99)
+diff.sh: head p6-raku nospesh run 3 (load 0.99)
+diff.sh: head p6-serial spesh run 1 (load 0.99)
+diff.sh: head p6-serial spesh run 2 (load 0.99)
+diff.sh: head p6-serial spesh run 3 (load 0.99)
+diff.sh: head p6-serial nospesh run 1 (load 0.99)
+diff.sh: head p6-serial nospesh run 2 (load 0.99)
+diff.sh: head p6-serial nospesh run 3 (load 0.99)
+diff.sh: base reads the serialization of head, serial, spesh (load 0.99)
+diff.sh: head reads the serialization of base, serial, spesh (load 0.99)
+diff.sh: base reads the serialization of head, serial, nospesh (load 0.99)
+diff.sh: head reads the serialization of base, serial, nospesh (load 0.99)
+diff.sh: base reads the serialization of head, p6-serial, spesh (load 0.99)
+diff.sh: head reads the serialization of base, p6-serial, spesh (load 0.99)
+diff.sh: base reads the serialization of head, p6-serial, nospesh (load 0.99)
+diff.sh: head reads the serialization of base, p6-serial, nospesh (load 0.99)
+diff.sh: base and head differ (p6int, spesh), first difference at
+line 1785:
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/base-p6int-spesh-1.out: intcache.0.bootint.box_u: 0
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/head-p6int-spesh-1.out: intcache.0.bootint.box_u: 1
+diff.sh: base and head differ (p6int, nospesh), first difference at
+line 1785:
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/base-p6int-nospesh-1.out: intcache.0.bootint.box_u: 0
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/head-p6int-nospesh-1.out: intcache.0.bootint.box_u: 1
+diff.sh: base and head differ (p6num, spesh), first difference at
+line 516:
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/base-p6num-spesh-1.out: opaque.stub.32.mixin: a=c004000000000000 b=0000000000000000 extra=1036831949
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/head-p6num-spesh-1.out: opaque.stub.32.mixin: a=c004000000000000 b=3fb99999a0000000 extra=0
+diff.sh: base and head differ (p6num, nospesh), first difference at
+line 516:
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/base-p6num-nospesh-1.out: opaque.stub.32.mixin: a=c004000000000000 b=0000000000000000 extra=1036831949
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/head-p6num-nospesh-1.out: opaque.stub.32.mixin: a=c004000000000000 b=3fb99999a0000000 extra=0
+diff.sh: base and head differ (p6-raku, spesh), first difference at
+line 434:
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/base-p6-raku-spesh-1.out: cstruct.accessors: -1 -1 -1 -1 255 65535 4294967295 -1 0000000000000000 0123456789abcdef text
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/head-p6-raku-spesh-1.out: cstruct.accessors: -1 -1 -1 -1 255 65535 4294967295 18446744073709551615 0000000000000000 0123456789abcdef text
+diff.sh: base and head differ (p6-raku, nospesh), first difference at
+line 434:
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/base-p6-raku-nospesh-1.out: cstruct.accessors: -1 -1 -1 -1 255 65535 4294967295 -1 0000000000000000 0123456789abcdef text
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/head-p6-raku-nospesh-1.out: cstruct.accessors: -1 -1 -1 -1 255 65535 4294967295 18446744073709551615 0000000000000000 0123456789abcdef text
+diff.sh: the spesh census of base and head differ (p6int): the specialiser left or produced other instructions; first difference at
+line 1:
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/base-p6int-spesh-1.census: t@64 #1: sp_fastcreate r0(2), liti16(32), sslot(32) # box_s into a BOOTStr
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/head-p6int-spesh-1.census: t@64 #1: sp_fastcreate r0(2), litui16(32), sslot(32) # box_s into a BOOTStr
+diff.sh: the spesh census of base and head differ (p6num): the specialiser left or produced other instructions; first difference at
+line 1:
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/base-p6num-spesh-1.census: hex_of_bits@65 #1: sp_get_i64 r0(1), r9(0), liti16(24) # decont_i from a BOOTInt
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/head-p6num-spesh-1.census: hex_of_bits@65 #1: sp_get_i64 r0(1), r9(0), litui16(24) # decont_i from a BOOTInt
+diff.sh: the spesh census of base and head differ (p6str): the specialiser left or produced other instructions; first difference at
+line 1:
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/base-p6str-spesh-1.census: show@58 #1: sp_fastcreate r7(3), liti16(32), sslot(1) # box_s into a BOOTStr
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/head-p6str-spesh-1.census: show@58 #1: sp_fastcreate r7(3), litui16(32), sslot(1) # box_s into a BOOTStr
+diff.sh: the spesh census of base and head differ (p6-raku): the specialiser left or produced other instructions; first difference at
+line 1:
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/base-p6-raku-spesh-1.census: hex_of_num@43 #1: sp_p6oget_bi r13(1), r26(1), liti16(8)
+  <MoarVM>/.superpowers/pb/kbt/diff-start-zz/head-p6-raku-spesh-1.census: hex_of_num@43 #1: sp_p6oget_bi r13(1), r26(1), litui16(8)
+exit=1 after 439 s
