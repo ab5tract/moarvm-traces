@@ -531,3 +531,7 @@ optimize.c and reprconv.c.
    or turns out to be relied on, and any fix whose shape is a real choice, comes back to the author.
 6. **OB67 and OB81 (2026-12-11): "A"** — in the interlude: OB67's container reads through
    `MVM_p6opaque_real_data`, OB81's exchange refuses, each with a probe.
+7. **NULL REPR data, X11 (2026-12-11): "B"** — the records task probes each unchecked site; a site that
+   reproduces gets a check in C first (program-facing functions refuse with the existing "P6opaque: must
+   compose %s before using <function>" text, collector functions return, specialiser exports answer
+   "not optimisable"); the rest are copied as they are, the Zig unwrapping where C dereferences.
