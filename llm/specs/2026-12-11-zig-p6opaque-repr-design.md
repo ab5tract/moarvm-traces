@@ -29,6 +29,12 @@ review the same day. R8 is the controller's mechanical decision, not the author'
 | R11 | the default selection | the `[zig-reprs]` line is held back until the commit that passes the gate |
 | R12 | `-Ddebug-helpers` | compiles the Zig dump only; Perl's `--debug` passes it through |
 | R13 | the uint arms | `box_u` gets a new unsigned box op; `unbox_u` declines a known negative and reads unsigned otherwise; P6bigint's small-negative `get_uint` is a sibling bug (X12) |
+| R14 | X12 (on Task 1's evidence: roast relies on the wrap) | not a bug: `get_uint` keeps wrapping a small negative and throwing for a big one; replaces R13's X12 half; `sp_p6oget_bu` copies `get_uint` |
+| R15 | X3 | the delegate functions auto-vivify an unbound delegate slot |
+| R16 | M10 (reproduces without OB81) | a `real_data` hop in `sp_add_I`, `sp_sub_I`, `sp_mul_I`, `sp_bool_I`, interp.c and the x64 JIT |
+| R17 | X13 (new: bigint lowerings without a concreteness fact) | fixed in the interlude: `optimize.c` declines unless the operands are known concrete |
+| R18 | X6 | the new message as proposed in the amendment |
+| R19 | X10 + L | the reader's explicit refusal is kept although neither reproduced |
 
 Task split: one task for everything but the hook (the author, 2026-12-11). Hunt bound: three hypotheses
 (the author, 2026-12-11).

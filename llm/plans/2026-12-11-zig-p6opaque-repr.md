@@ -149,6 +149,24 @@ form, which compares the child's output. Messages are the exact text the fix add
   offset_to_attr_idx (their `P6O-X11-*` probes; R7: no check where no probe reaches); OB81 on its route
   (`P6O-OB81/`, refused at the stub; row 15 is the spec's refusal in the exchange, tested by a unit row only).
 
+**The author's rulings on the amendment (2026-12-11; spec R14-R19). The amendment is approved with them:**
+- **X12 (OB212): not a bug** (R14). P6bigint `get_uint` stays as it is: a negative small integer wraps, a
+  negative big one throws. No fix row. X4's `sp_p6oget_bu` copies exactly that; the `unbox_u`/`decont_u`
+  arm declines the rewrite on a known negative *big* value (the op then throws as the interpreter does) and
+  folds a known small negative to its wrapped value. Register OB212 closed as "not a bug (author)".
+- **X3 (OB203): auto-vivify** (R15). The delegate functions vivify an unbound delegate slot as
+  `get_attribute` does (332-358), then delegate. A new fix row in the amendment's order after X2; unit rows
+  for the five reproduced cases, each now working as the vivified container does.
+- **M10 (OB214): a `real_data` hop in the ops** (R16). `sp_add_I`, `sp_sub_I`, `sp_mul_I`, `sp_bool_I` follow
+  `MVM_p6opaque_real_data` in `src/core/interp.c` and in the x64 JIT (`src/jit/x64/emit.dasc`,
+  `src/jit/graph.c`). A new fix row after OB67; its unit or probe row is `P6O-M10`'s hot `bool_I` reading the
+  same with and without the specialiser. Task 2 Step 4's stop is satisfied by this ruling.
+- **X13 (OB216): in the interlude** (R17). `optimize_bigint_bool_op` and `optimize_bigint_binary_op` in
+  `src/spesh/optimize.c` decline unless each operand has a known-concrete fact. `src/spesh/optimize.c` is
+  added to Task 2's files. A new fix row after M10.
+- **X6 (OB206): the proposed message is accepted** (R18).
+- **Row 4 (X10 + L): kept** (R19), with its new message.
+
 ### Task 3: The C baseline
 
 **Files:**
