@@ -1,13 +1,37 @@
 # P6opaque in Zig, after a C fix interlude: design
 
 *   **Author:** ab5tract
-*   **Status:** Approved section by section by the author, 2026-12-11; the two additions of the
-    finalisation (default selection after the gate; `-Ddebug-helpers`) reported to the author
+*   **Status:** Approved section by section by the author, 2026-12-11. Revised the same day after the
+    consolidated Goldfish review (`traces/llm/egm/p6opaque-port/review/consolidated_review_report.md`) with
+    the author's three review rulings (R11-R13 below).
 *   **Date:** 2026-12-11
 
-Source: `concepts_brief.md` in this directory (the 2026-12-06 brief, its author's decisions, and the
-refresh against `0db6c385c` with the author's ten rulings of 2026-12-11). Base: branch `zig-hash-engine`
-at `0db6c385c`. Line numbers are of that commit.
+Source: `traces/llm/egm/p6opaque-port/concepts_brief.md` (the 2026-12-06 brief, its author's decisions,
+and the refresh against `0db6c385c`), and the refresh synthesis beside it
+(`refresh-2026-12-11-synthesis.md`, whose table at lines 154-164 describes X1-X11). Base: branch
+`zig-hash-engine` at `0db6c385c`. Line numbers are of that commit.
+
+**Rulings.** Referred to below as R1-R13. R1-R10 are of 2026-12-11 (brief, "Refresh"), R11-R13 of the
+review the same day. R8 is the controller's mechanical decision, not the author's.
+
+| Ruling | Subject | Chosen |
+|---|---|---|
+| R1 | the cut | the hook is ported too, as the last task |
+| R2 | the per-slot C/Zig table | only after a failed gate and a hunt that does not place the cause |
+| R3 | OB79, OB80 | the reader refuses a NULL class key and a NULL name |
+| R4 | OB116, X4, X5 | the reader checks each box slot; the two P6bigint-uint arms stay, made unsigned |
+| R5 | X1-X3, X6-X10 | bugs pending a reproduction; only the exceptions return to the author |
+| R6 | OB67, OB81 | fixed in the interlude |
+| R7 | NULL REPR data (X11) | a check only at the sites a probe reaches |
+| R8 | NULL conventions | NULL exactly where the C has it; `gc_free_repr_data` does not clear `st->REPR_data` |
+| R9 | M10 | a bug, expected closed by OB81; one probe decides |
+| R10 | the dump | ported, under `-Ddebug-helpers` |
+| R11 | the default selection | the `[zig-reprs]` line is held back until the commit that passes the gate |
+| R12 | `-Ddebug-helpers` | compiles the Zig dump only; Perl's `--debug` passes it through |
+| R13 | the uint arms | `box_u` gets a new unsigned box op; `unbox_u` declines a known negative and reads unsigned otherwise; P6bigint's small-negative `get_uint` is a sibling bug (X12) |
+
+Task split: one task for everything but the hook (the author, 2026-12-11). Hunt bound: three hypotheses
+(the author, 2026-12-11).
 
 --------------------------------------------------------------------------------
 
@@ -23,7 +47,8 @@ This campaign rewrites all of it in Zig: `src/6model/reprs/P6opaque.c` (2,980 li
 `DEBUG_HELPERS` dump (2846-2980). It is selected at build time with `-Dzig-reprs=...,P6opaque` against the
 same-commit C file, as VMArray, P6int, P6num and P6str already are. Before any port code, a C interlude
 fixes every detected bug in P6opaque and in the C next to it that the port would otherwise copy or depend
-on, under the standing rule "no detected bug should ever by ported to Zig intentionally".
+on, under the standing rule "no detected bug should ever by ported to Zig intentionally" (the author's
+words).
 
 The port is the third step of the order the author set on 2026-12-06: the ported-bugs interlude and the
 "other known bugs" campaign are done (merged at `0db6c385c`); a Zig-specific allocator attempt follows this
@@ -44,138 +69,200 @@ table builder, the frozen-layout contract, the same-commit control) holds for a 
 - calls into other REPRs' functions on flattened attributes (P6int, P6num, P6str, P6bigint);
 - serialization and repossession paths that the last campaign changed (OB52, OB78, OB193, m1, P9);
 - a specialiser hook of about 660 lines that rewrites the attribute, box and delegate ops into fixed-offset
-  `sp_p6o*` forms (27 kinds by the 2026-12-06 review's count).
+  `sp_p6o*` forms.
 
 **Why the interlude first.** The refresh found that the list of bugs to fix before porting was not
 complete: two open register entries in the file (OB79, OB80) reach eight walkers, three outside it; OB116
 has a sibling (X4) and a route from a crafted file (X5); eleven candidates (X1-X11) had no register entry;
 two open entries outside the file touch the body the port relies on (OB67, OB81); and one question about
-specialised reads of a replaced body (M10) had no answer. Porting first would either copy those bugs into
-Zig or make the Zig differ from its control in ways the evidence could not tell from port mistakes.
+specialised reads of a replaced body (M10) had no answer. The review added a twelfth (X12). Porting first
+would either copy those bugs into Zig or make the Zig differ from its control in ways the evidence could
+not tell from port mistakes.
 
 **What the campaign proposes.** Fix those in C, one commit per root cause, each with a test that fails
 first. Record the C baseline (a vtable listing, a P6opaque differential set, a specialiser census, layout
-probes). Then port the file to Zig in tasks, the hook last, and take one gate on the whole port against the
-fixed C. A per-slot C/Zig table is built only if that gate fails and a bounded hunt does not find the cause.
+probes). Then port the file to Zig in tasks, the hook last, test the Zig functions against the C ones in
+one process before the first boot, and take one gate on the whole port against the fixed C. A per-slot
+C/Zig table is designed only if that gate fails and a bounded hunt does not find the cause.
 
 ## Goals
 
-1. **The interlude, in C, before any port code.** Each item below fixed in its own commit (one per root
-   cause), with a unit test or probe that fails before the fix, a register entry in
-   `traces/llm/bench/cfix-open-bugs.md`, and a before/after comparison with a list of expected
-   differences:
-   - OB79 and OB80: the reader's first pass refuses a NULL class key and a NULL attribute name;
+1. **The interlude, in C, before any port code.** Each item of the candidate table (Technical Plan 1.1)
+   fixed in its own commit (one per root cause), with a unit row that fails before the fix, a register
+   entry in `traces/llm/bench/cfix-open-bugs.md`, and a before/after comparison against a written list of
+   expected differences:
+   - OB79 and OB80: the reader's first pass refuses a NULL class key and a NULL attribute name (R3);
    - OB116, X4, X5: the reader refuses a box slot that does not hold what compose would put there; the
-     two P6bigint-uint hook arms read unsigned and throw on a negative value;
+     two P6bigint-uint hook arms made unsigned as R13 sets out (R4, R13);
+   - X12: P6bigint's `get_uint` refuses a negative small integer, as it refuses a negative big one (R13);
    - X1-X3 and X6-X10: each probed; each that reproduces is registered and fixed; the exceptions go to the
-     author;
-   - X11: each unchecked REPR-data read probed; each that reproduces gets a check;
-   - OB67 (the container reads through `MVM_p6opaque_real_data`) and OB81 (the exchange refuses);
-   - M10: one probe; closed by OB81 if no non-mixin object with a replaced body can be built after it.
-2. **A recorded C baseline** before the port, each item shown repeatable on the C build:
-   `p6opaque_vtable_c.tsv`, a `--programs=p6opaque` set in the differential driver, a P6opaque specialiser
+     author (R5);
+   - X11: each unchecked REPR-data read probed; each that reproduces gets a check (R7);
+   - the layout-step divergence (Technical Plan 1.1, item L): the reader refuses a non-inlined flattened
+     row;
+   - OB67 (the container reads through `MVM_p6opaque_real_data`) and OB81 (the exchange refuses) (R6);
+   - M10: one probe; closed by OB81 if no non-mixin object with a replaced body can be built after it (R9).
+2. **A recorded C baseline** before the port, each item shown repeatable on the control:
+   `p6opaque_vtable_c.tsv`, a `--programs=p6opaque` set in the differential driver, its specialiser
    census, and layout probes for the body, the REPR data and the name map.
 3. **P6opaque in Zig** behind the same C symbols (`MVMP6opaque_initialize` and the six exports of
    `P6opaque.h` 137-144) and the same struct layouts, selectable with `-Dzig-reprs=...,P6opaque`; the
-   selection line drops `P6opaque.c` whole.
+   selection line drops `P6opaque.c` whole. The line is committed only with the gate passed (R11).
 4. **The specialiser hook in Zig** as the campaign's last port task, so the REPR is in one language and
-   the attribute-name lookup has one implementation.
-5. **The dump in Zig** under a new zig build option `-Ddebug-helpers`, which defines `DEBUG_HELPERS` for the
-   C files that use it with the meaning Perl's `--debug` gives it.
-6. **Behaviour identical to the fixed C**, shown by the whole-port gate (section to come): the
-   differential and serialization cross-reads byte-identical, the collector oracle, the suites, the
-   spectest at the latest roast with zero new failures, full-cleanup and stress runs, ASan with LeakSanitizer
-   on the control, and the safe build plus valgrind (in podman) on the Zig head; specialiser on, off and
-   blocking; JIT on and off.
+   the attribute-name lookup has one implementation (R1).
+5. **The dump in Zig** under a new zig build option `-Ddebug-helpers` (default off) that compiles only
+   `dump.zig`; Perl's `Configure.pl --debug --zig` passes it to the zig build (R12).
+6. **No difference from the fixed C on the gate's checks** (Technical Plan 4.1).
 7. **A cost record**: instruction counts, wall time and RSS against the control, with no pass/fail bar.
 
 ## Non-Goals
 
-- **A new allocator.** Allocation goes through `moar.mvm_allocator` and two named helpers beside it
-  (calloc and the safepoint free). The Zig-allocator attempt is the next step, measured Zig against Zig.
+- **A new allocator.** Allocation goes through `moar.mvm_allocator` and two named helpers beside it (a
+  zeroing allocation and the safepoint free). The Zig-allocator attempt is the next step, measured Zig
+  against Zig.
 - **Changing any layout.** The body, `MVMP6opaqueREPRData` and `MVMP6opaqueNameMap` keep their struct
   definitions and conventions (sentinels, `-1` slot lists, NULL exactly where the C has NULL on each path).
   The header's inline readers stay C.
 - **Making compose and the reader agree** on NULL-versus-allocated fields. That would change the bytes of
   precompiled files.
-- **Building the per-slot table up front.** It is a fallback (ruling 2).
+- **Building the per-slot table up front** (R2).
 - **Touching the C readers of the layouts** (pea.c, deopt.c, the debug server, the interpreter, the JIT) in
-  port commits. Interlude fix commits may touch them when the fix lives there.
-- **OB61 and OB13**, and any register entry not named in Goal 1. A crash with OB13's signature met during
-  the runs is classified and counted, not chased.
+  port commits. Interlude fix commits may touch them when the fix lives there (R13's new ops do).
+- **OB61**, and any register entry not named in Goal 1. OB61 is the only known open crash; a crash with its
+  signature is recorded with its rate on both sides. Any other crash on the head is a gate failure.
+- **Defining `DEBUG_HELPERS` for C files** from the zig build (R12).
 - **A speed bar.** A slower result is investigated and reported, not a failure.
 - **Upstream PRs.** Fixes that are upstream candidates are listed; none is opened.
 
 ## Open Questions
 
-- None open after the Technical Plan's rulings (task split "C", hunt bound "A", both 2026-12-11). The
-  interlude's mirror rule is stated in the plan (section 1.3).
+- None. R11-R13 settled the review's three questions.
 
 ## Technical Plan (Architecture)
 
 ### 1. The interlude (C, before any port code)
 
-**1.1 Order.** Records first, then fixes, then a new control commit:
+**1.1 The candidate table.** Sites at `0db6c385c`; the descriptions are the synthesis's (lines 154-164).
 
-1. *Records.* Read `P6opaque.c` end to end at the interlude's base. Write one probe per candidate (X1-X3,
-   X6-X10, each X11 site, M10) under `traces/llm/bench/ob-repro/P6O-*/`, run it on the C build (ordinary,
-   ASan, Debug), and register each in `cfix-open-bugs.md` with what the probe showed. Under ruling 5 every
-   candidate that reproduces is a bug; one that does not, or that turns out to be relied on (a Rakudo or
-   NQP test depends on it), or whose fix has more than one defensible shape, goes to the author before
-   code.
-2. *Fixes,* one commit per root cause, each with a unit row in `src/zig/6model/test/p6opaque_test.zig` (or
-   the serialization tests) that fails before the fix:
-   - the reader's first pass of `deserialize_repr_data`: refuse a NULL class key and a NULL name (OB79,
-     OB80); refuse a box slot whose flattened STable is not what compose would choose for that slot (X5),
-     reading the P6int/P6num/P6str REPR data compose reads;
-   - the two P6bigint-uint hook arms (OB116 `box_u`, X4 `unbox_u`/`decont_u`): read unsigned, throw on a
-     negative value with P6bigint `get_uint`'s text;
+| Item | Site | Suspected defect | Why the port depends on it |
+|---|---|---|---|
+| OB79, OB80 | `deserialize_repr_data` first pass, 1463-1478 | a NULL class key or attribute name accepted; eight walkers (three outside the file) then misread | the reader is ported |
+| OB116 | `box_u` arm, 2342-2376; `sp_fastbox_bi` | the uint64 value is boxed as signed: above 2^63 it becomes a negative big integer | the hook is ported |
+| X4 | `unbox_u`/`decont_u` arm, 2510-2565 | a known negative big folds to its magnitude; `sp_p6oget_bi` reads signed | the hook is ported |
+| X5 | box-slot check in the reader, 1505-1519 | a crafted file can put a P6bigint (or any flattened REPR) in a box slot compose would not | the reader is ported |
+| X12 | P6bigint `get_uint`, `P6bigint.c` 140-151 | a negative small integer is returned as is; only a negative big throws | R13's arms must match it |
+| X1 | `mk_storage_spec`, 721-724 | `CAN_BOX_INT` added for the int and the uint slot: `can_box` reads as another flag | the storage spec is ported |
+| X2 | `attribute_as_atomic`, 539-541 | an object store into a native or str slot: overrun, unmarked pointer | ported |
+| X3 | delegates, 1812-1964 | an unbound delegate dereferenced | ported |
+| X6 | `bind_attribute`, 413-417 | a type object of the attribute's type accepted, then copied past its end | ported |
+| X7 | `box_n`/`unbox_n` arms, 2377-2408, 2566-2593 | num32 box targets lowered as 8-byte reads and writes | the hook is ported |
+| X8 | atomic int check, 532-534 | a P6bigint attribute passes as an int | ported |
+| X9 | `serialize`, 1663-1665, 1678 | throws without `MVM_gc_allocate_gen2_default_clear` | ported |
+| X10 | reader first pass, 1307-1314, 1332 | `inlineable` not checked; a 0-byte flattened slot accepted on a read-aside | the reader is ported |
+| X11 | `copy_to` 118-123, box functions 554-695, delegates, `deserialize` 1640-1641, `change_type` 1764, `get_boxed_ref` 687, `MVM_p6opaque_get_bigint_offset` 2826-2834, `offset_to_attr_idx` 2837-2840 | REPR data dereferenced unchecked | R7: a Zig optional forces a choice per site |
+| L | `deserialize_stable_size` vs the reader's two passes | the size pass lays out a non-inlined flattened STable as a pointer; the reader's passes use `spec->align`/`bits`; the second pass skips the align-0 check | the layout step is shared in Zig |
+| OB67 | `containers.c` 208-216, 366 | the value attribute read through `OBJECT_BODY`, not `MVM_p6opaque_real_data` | a mixin case in the gate |
+| OB81 | `serialization.c` repossession exchange (`exchange_with_read_aside_stable`, 2863) | a row of another size installed over a stub that already has objects | the body is ported |
+| M10 | `sp_add_I`, `sp_sub_I`, `sp_mul_I`, `sp_bool_I` (interp.c 6621-6681; optimize.c 1903-1911, 1945-1950; x64 JIT emit.dasc 2499-2582, graph.c 1871-1874) | a fixed-offset read of a replaced body | the body is ported |
+
+**1.2 Order.**
+
+1. *Records (Task 1).* Read `P6opaque.c` end to end. Write one probe per candidate under
+   `traces/llm/bench/ob-repro/P6O-<item>/` (for example `P6O-X1/`; X11 as `P6O-X11-<function>/`), run it
+   on the C build (ordinary, `-Dasan=true`, `-Doptimize=debug`), and register each item with what the probe
+   showed. Under R5 every candidate that reproduces is a bug; one that does not, or that turns out to be
+   relied on (a Rakudo or NQP test depends on it), or whose fix has more than one defensible shape, goes to
+   the author before code. Task 1 ends with a plan amendment, approved by the author, that lists each fix's
+   files and test rows.
+2. *Fixes (Task 2),* one commit per root cause, each with a unit row in
+   `src/zig/6model/test/p6opaque_test.zig` (or the serialization tests) that fails before the fix:
+   - the reader's first pass of `deserialize_repr_data` refuses a NULL class key and a NULL name (OB79,
+     OB80); a box slot whose flattened STable is not what compose would choose for that slot, reading the
+     P6int/P6num/P6str REPR data compose reads (X5); a non-inlined flattened row (L). The first pass keeps
+     each slot's flattened STable for these checks in a buffer freed on every throw and on return;
+   - OB116: a new op pair `sp_fastbox_bu` and `sp_fastbox_bu_ic` (`r(uint64)`, as `sp_fastbox_u`) boxes the
+     value unsigned into the P6bigint body (a small integer when it fits 32 bits signed, otherwise an
+     `mp_int` from the uint64); the `box_u` arm emits it. The ops are appended at the end of
+     `src/core/oplist`, so no existing op number moves; `tools/update_ops.raku` regenerates `src/core/ops.h`,
+     `ops.c`, `oplabels.h` and `lib/MAST/Ops.nqp`; interp.c, `spesh/facts.c` and the JIT (graph.c,
+     emit.dasc) handle them as their `_bi` forms do;
+   - X12: P6bigint's `get_uint` throws "Cannot unbox negative bigint into native unsigned integer" for a
+     negative small integer too;
+   - X4: the `unbox_u`/`decont_u` arm declines the rewrite on a known negative value (the unspecialised op
+     then throws, as X12 makes it), folds a known non-negative value as unsigned, and otherwise emits a new
+     op `sp_p6oget_bu`, which reads the body with `get_uint`'s semantics (throws on a negative value, the
+     whole uint64 range otherwise); appended and wired as above;
    - OB67: `containers.c` reads the value attribute through `MVM_p6opaque_real_data`;
-   - OB81: the repossession exchange refuses a row whose size differs from a stub that already has objects;
-   - each reproduced X item and X11 site, fixed in the shape its record names.
-3. *New control.* After the last fix, KB2/KB3 rows, the suites and the spectest re-run on C; that commit is
-   the port's control.
+   - OB81: the repossession exchange refuses a row whose size differs from a stub that already has objects
+     (`MVMSTable.type_has_been_used`);
+   - each reproduced X item and X11 site, fixed in the shape the amendment names. If M10 reproduces after
+     OB81, its fix shape (a real-data hop in interp.c and the JIT for all four ops, or optimize.c declining
+     the rewrite) goes to the author.
+3. *New control.* After the last fix, the KB2 and KB3 rows (`traces/llm/bench/ob-repro/KB2-repossession/`,
+   `KB3-p6opaque/`), the suites and the spectest re-run on C; that commit is the port's C reference.
 
-**1.2 Evidence per fix.** The fix commit against its parent on the same build options, with a written list
+**1.3 Evidence per fix.** The fix commit against its parent on the same build options, with a written list
 of expected differences; nothing else may differ (`tools/bench/repr/diff.sh` and the KB rows).
 
-**1.3 Mirror rule.** Where a fix changes code that also exists in a merged Zig REPR (VMArray, P6int, P6num,
+**1.4 Mirror rule.** Where a fix changes code that also exists in a merged Zig REPR (VMArray, P6int, P6num,
 P6str), the same commit changes the Zig, as in the last two campaigns. For REPR fixes outside P6opaque the
 comparison pair is `-Dzig-reprs=false` (all C) against the default.
 
-### 2. The C baseline (recorded on the control, before port code)
+### 2. The C baseline (recorded on the C reference, before port code)
 
 - `src/zig/6model/test/p6opaque_vtable_c.tsv`: the C table dumped by `dumpOps`, as for VMArray and P6int.
-- A `--programs=p6opaque` set for `tools/bench/repr/diff.sh`: one program per category below, each
-  printing its results, run twice on the control to show it repeatable.
-  - attributes of every kind (object, int8-64, uint8-64, num32/64, str, bigint) read and bound through each
-    class handle, with hints and without, under single and multiple inheritance;
-  - auto-viv, `is_attribute_initialized`, atomics (`casattr`, `atomicbindattr`) under racing threads;
-  - box/unbox for each primitive; the positional and associative delegates;
-  - mixins: `does` repeatedly (a replaced body freed at a safepoint), `but` with an attribute,
-    `change_type` and its refusals;
-  - serialization: types and instances (including mixed-in ones) precompiled by one build and loaded by
-    the other, both directions; KB2 `layout` rows;
-  - one program per error message of the file.
-- A specialiser census: for each `sp_p6o*` op and each hook arm, how often the hook emits it over the
-  differential set and a Rakudo startup, with `MVM_SPESH_BLOCKING=1`.
-- Layout probes: offsets and sizes of the body, `MVMP6opaqueREPRData` and `MVMP6opaqueNameMap` in
-  `src/zig/test/layout_probe.c`, asserted again at comptime in the Zig.
+  Rows the Zig differs in by design (Task 4's `spesh null`) are listed in
+  `src/zig/6model/test/p6opaque_vtable_intended.tsv`, which the vtable test applies before its exact
+  comparison; the list is empty after Task 5.
+- A `--programs=p6opaque` set for `tools/bench/repr/diff.sh`, each program printing its results to stdout
+  and exiting 0, run twice on the C reference to show it repeatable:
+  - `p6opaque-attrs.nqp`: attributes of every kind (object, int8-64, uint8-64, num32/64, str, bigint) read
+    and bound through each class handle, with hints and without, under single and multiple inheritance;
+  - `p6opaque-autoviv.nqp`: auto-viv, `is_attribute_initialized`, atomics (`casattr`, `atomicbindattr`):
+    four threads each increment one attribute 10,000 times by compare-and-swap; only the final total is
+    printed;
+  - `p6opaque-box.nqp`: box/unbox for each primitive, including uint64 values above 2^63 and negative
+    values into uint; the positional and associative delegates;
+  - `p6opaque-mixin.raku`: `does` repeatedly (a replaced body freed at a safepoint), `but` with an
+    attribute, `change_type` and its refusals;
+  - `p6opaque-serial.nqp`: types and instances, mixed-in ones included, serialized by one build and read by
+    the other, both directions, through diff.sh's existing `--read=` / `.roundtrip:` cross-read; Raku
+    precompilation is exercised on each side by the suites, not across sides;
+  - `p6opaque-errors.nqp`: one block per error message of the file, each caught and its message printed.
+
+  Every program except `p6opaque-serial.nqp` is held to the rule that the specialiser settings print the
+  same lines. `--programs=all` stays VMArray plus P6, so earlier records remain comparable.
+- **Driver settings.** diff.sh gains `--settings=<list>`, default `spesh nospesh` (today's behaviour,
+  unchanged): `spesh` (`MVM_SPESH_BLOCKING=1`), `nospesh` (`MVM_SPESH_DISABLE=1`), `spesh-async` (neither),
+  `nojit` (`MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1`). The census is taken on `spesh` only.
+- **The census.** `spesh-census.py` keeps its line format byte for byte for the P6 set. A `--ops=p6opaque`
+  argument adds `const_i64`, `const_n64` and `const_s` to the instructions it keeps, for the p6opaque
+  programs. The census compares instructions and the hook's comments line by line, so the Zig hook
+  writes the C's comment text byte for byte (`%ld`/`%f` formatting, "P6Opaque" at 2625).
+- **Layout probes:** offsets and sizes of the body, `MVMP6opaqueREPRData` and `MVMP6opaqueNameMap` in
+  `src/zig/test/layout_probe.c` (every field), compared with the translate-c offsets by a test in
+  `p6opaque_test.zig`, as `p6int_test.zig` 210-229 does.
+- **Sides.** Each side runs its own prefix's libmoar with one nqp and one Rakudo (diff.sh's `--nqp` and
+  `--rakudo`), named in `po-base.md`.
 
 ### 3. The port
 
-**3.1 Build.** One new line in `[zig-reprs]` of `build/sources.list`:
-`src/zig/6model/reprs/P6opaque.zig: src/6model/reprs/P6opaque.c`, and its import in `src/zig/root.zig`.
-Selecting it drops `P6opaque.c` whole, as for the other four. The Perl build is unchanged (OB15b's limits
-stand). The default selection becomes all five REPRs only after the gate.
+**3.1 Build and the held-back line (R11).** The selection line
+`src/zig/6model/reprs/P6opaque.zig: src/6model/reprs/P6opaque.c` in `[zig-reprs]` of `build/sources.list`
+is committed only in the commit that passes the gate. Until then it is the single uncommitted change in the
+working tree while Tasks 4-7 build (every commit of those tasks names its paths, so the line cannot slip
+in), and every build record names "commit + the held-back line". The root import
+`if (reprSelected("P6opaque")) _ = @import("6model/reprs/P6opaque.zig");` is committed in Task 4; with no
+line it selects nothing. So a default zig build and a Perl `--zig` build of any commit before the gate
+keep P6opaque in C, and the commit that adds the line has exactly the tree the gate measured.
 
 **3.2 Files.** A root and a directory, in the VMArray and P6 pattern:
 
 ```text
 src/zig/6model/reprs/P6opaque.zig       allocator line, the table (repr.Ops), initialize, the exports
 src/zig/6model/reprs/p6opaque/
-    layout.zig     translate-c views of the three structs, comptime offset asserts, the one
-                   layout-step function (replacing the five copies in C), sentinel walkers
+    layout.zig     translate-c views of the three structs, comptime offset asserts, the one shared
+                   layout step (align, advance by attribute_storage_bytes), sentinel walkers
     compose.zig    compose and its refusals
     serial.zig     deserialize_stable_size, the REPR-data reader and writer, serialize/deserialize
     body.zig       allocate, initialize, copy_to, gc_mark, gc_free, gc_mark/free_repr_data,
@@ -183,79 +270,119 @@ src/zig/6model/reprs/p6opaque/
     attrs.zig      the attribute functions, hint_for, attribute_as_atomic, the name lookup
     box.zig        the box functions, get_storage_spec, the storage spec
     delegate.zig   the positional and associative delegate functions, at_pos, elems
-    spesh.zig      the hook (last task)
-    dump.zig       MVM_dump_p6opaque, compiled only with -Ddebug-helpers
+    spesh.zig      the hook (Task 5)
+    dump.zig       MVM_dump_p6opaque, compiled only with -Ddebug-helpers (Task 6)
 ```
 
-Files that end up under about 80 lines are merged into a neighbour.
+Each site keeps its own checks and messages; only the identical step is shared. Shared helpers come from
+`p6/shared.zig` (`exportSymbols` at 551) by import; the hook uses `moar.OpInfoHead` (moar.zig 117-129) as
+`vmarray/spesh.zig` does.
 
 **3.3 The table.** Built by `repr.Ops` from a declaration, each slot under its C name. The four `pos_funcs`
 slots that use the `MVM_REPR_DEFAULT_*_NO_MULTIDIM` variants are named explicitly. `type_object_for`
-installs the Zig table. Until the hook task, the `spesh` slot is NULL (no specialisation of P6opaque
-ops); the differential is run with the specialiser off for that stage.
+installs the Zig table. Until the hook task the `spesh` slot is NULL (no specialisation of P6opaque ops),
+and the differential runs with `--settings=nospesh` only, for every program set.
 
 **3.4 Layouts.** The three structs come from translate-c of `P6opaque.h`; nothing is redefined in Zig.
 Conventions kept exactly: the NULL-key name-map sentinel, the `-1`-terminated slot lists, `-1` for "no
 slot", `unbox_slots` of `MVM_REPR_MAX_COUNT` entries with 0xFFFF for none, the storage spec handed out by
-pointer, and NULL exactly where the C has NULL on each path (compose, the reader, the exchange), from a
-table in the record. `gc_free_repr_data` does not clear `st->REPR_data`, as in C.
+pointer, and NULL exactly where the C has NULL on each path (compose, the reader, the exchange). The
+per-field NULL table is written in Task 4 from the C and kept in `P6opaque.zig`'s header comment.
+`gc_free_repr_data` does not clear `st->REPR_data`, as in C (R8).
 
 **3.5 Allocation.** One declared allocator line, `moar.mvm_allocator`, with the length-ignoring raw calls
-VMArray uses; two named helpers beside it, calloc and `moar.freeAtSafepoint`. No `MVM_malloc`/`MVM_free`
-call under `src/zig/6model/reprs/`. Replaced bodies and REPR data that the serialization exchange moves
-between STables stay `MVM_malloc`-backed by construction.
+VMArray uses; two named helpers: `moar.freeAtSafepoint` (moar.zig 331) and a new
+`moar.allocZeroed(byte_count: usize) [*]u8` in `src/zig/moar.zig` over `MVM_calloc`. (`ReprDataStore` in
+`p6/shared.zig` is not reused: its free clears `st->REPR_data`, against R8.) No `MVM_malloc`/`MVM_free` call
+under `src/zig/6model/reprs/`. Replaced bodies and REPR data that the serialization exchange moves between
+STables stay `MVM_malloc`-backed by construction.
 
 **3.6 Exports.** `MVMP6opaque_initialize` and the six functions of `P6opaque.h` 137-144, exported under
-their names and signatures by the root (`shared.exportSymbols` pattern). The header's inline readers stay C.
-The exported symbol set must equal the control's.
+their names and signatures by the root through `shared.exportSymbols`. The header's inline readers stay C.
+The exported dynamic symbols of the head equal the control's (`nm -D --defined-only` on each
+`libmoar.so`, sorted, compared); with `-Ddebug-helpers=true` the head has `MVM_dump_p6opaque` in addition.
 
-**3.7 NULL REPR data.** Per ruling 7: each site the interlude checked keeps its check; elsewhere the Zig
-unwraps where C dereferences (a panic with a message where C would crash).
+**3.7 NULL REPR data (R7).** Each site the interlude checked keeps its check; elsewhere the Zig unwraps where
+C dereferences, with the panic message `P6opaque <function>: no REPR data`.
 
-**3.8 The hook.** Ported last, from the fixed C, into `spesh.zig`; it calls the Zig name lookup, so the
-REPR has one. Its evidence is the census (same counts per op and arm as the control) and the differential
-with the specialiser on and in blocking mode, JIT on and off.
+**3.8 Twin tests.** The P6 family's pattern (`p6int_test.zig` 4-11, 1152; docs/zig-build.md 1328-1334):
+each test case runs through the Zig functions (`test_table`) and through the table the library links, in
+one process. In the control selection the linked table is C, so the Zig compose, reader, attribute, box
+and delegate functions are compared with the C on the same hand-made types, REPR data field by field,
+before Zig P6opaque boots. Throwing paths run in a child (`childRun`).
 
-**3.9 The dump.** A new zig build option `-Ddebug-helpers` (default off) adds `DEBUG_HELPERS` to the C
-flags and compiles `dump.zig`; `bytecodedump.c`, `spesh/dump.c` and `strings/utf8.c` then compile their
-helpers as Perl's `--debug` does. One unit test calls the dump on a mixed-in object with every attribute
-kind.
+**3.9 The hook.** Ported last (Task 5), from the fixed C, into `spesh.zig`; it calls the Zig name lookup, so
+the REPR has one. Its evidence is the census equal to the C reference and the differential on every
+setting.
+
+**3.10 The dump (R12).** `-Ddebug-helpers` (default off) is a field of the `zig_options` module
+(`build/zig/zigimpl.zig` 67-76), read by `src/zig/root.zig` to import `dump.zig`, which exports
+`MVM_dump_p6opaque` (no header declares it; it is called from a debugger). The repr-test root's options
+(`build.zig` 127-133, 165) carry it too, so the dump's unit test compiles only with it. No C define is
+added. `Configure.pl` passes `-Ddebug-helpers=true` in `zig_build_flags` (869-874) when `--debug` is given,
+so a Perl `--debug --zig` build keeps the dump. The dump's C leak (three unfreed
+`MVM_string_utf8_maybe_encode_C_string` results, 2903-2905) is registered in Task 1 and fixed in the C, not
+ported; its process-global `dump_p6opaque_seen` is accepted as a debugger-only design.
 
 ### 4. The gate, the hunt and the fallback
 
-**4.1 The gate** (on the whole port, after the hook), control = the interlude's last commit with
-`-Dzig-reprs=VMArray,P6int,P6num,P6str`, head = the same commit with P6opaque added:
+**4.1 The gate** (Task 7, on the whole port, at one tree: the port head plus the held-back line).
+Control = that tree with `-Dzig-reprs=VMArray,P6int,P6num,P6str`; head = the same tree with
+`-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque`; the interlude's last commit is the recorded C reference.
+Each check and its pass condition:
 
-- `diff.sh --programs=all` and `--programs=p6opaque`, byte-identical, specialiser on, off and blocking,
-  JIT on and off; the serialization cross-read both directions; the census equal;
-- the collector oracle; the export set equal;
-- unit tests in all selections and on `-Doptimize=safe`;
-- nqp and Rakudo `make test`; the spectest at the latest roast (commit recorded, both sides the same),
-  zero new failures;
-- full-cleanup and stress runs (OB13's signature counted against the control's rate, not chased);
-- ASan with LeakSanitizer on the control; the safe build and valgrind (podman) on the head;
-- cost: instruction counts first (spesh off and on; attribute get/bind per width, auto-viv, short-lived
-  allocation on a small nursery, `does`/`but`, `raku -e ''`), then wall and RSS; recorded, no bar.
+| Check | Passes when |
+|---|---|
+| `diff.sh --programs=all` and `--programs=p6opaque`, `--settings="spesh nospesh spesh-async nojit"` | exit 0 for both sets |
+| the census (part of the above) | equal, line for line |
+| the export set (3.6) | equal |
+| unit tests (`po-raw/unit.sh`) in the selections `false`, `VMArray,P6int,P6num,P6str`, `VMArray,P6int,P6num,P6str,P6opaque`, `P6opaque`, and the last on `-Doptimize=safe` | every step passes |
+| the dump's unit test on `-Ddebug-helpers=true` | passes |
+| the collector oracle (`tools/bench/gc/oracle.sh`, `-Dgc-debug` builds of both sides) | exit 0 |
+| nqp and Rakudo `make test` on each side (the checkouts' `nqp-m`/`rakudo-m` with each side's `LD_LIBRARY_PATH`, as `traces/llm/bench/ob-repro/maketest-driver.sh` re-pointed at the po prefixes) | the same per-file verdicts as the control |
+| the spectest at the latest roast (fetched and detached at `origin/master`, commit recorded, both sides the same; `TEST_JOBS=24`, `make -o spectest_update spectest`) | zero new failures against the control |
+| `tools/bench/gc/cleanup.sh --runs=20` and `--stress --runs=20`, each side | every run passes, apart from OB61's signature, recorded with its rate |
+| a Perl `Configure.pl --zig` build of the gate tree, installed, nqp `make test` | builds, and the same results as the zig build's head |
+| ASan with LeakSanitizer (`-Dasan=true`) on the control | no report other than those recorded on the C reference |
+| `-Doptimize=safe` head under valgrind (in podman) on the p6opaque programs | no invalid read or write; leaks as the control's |
+| cost: `perf stat` user instructions, spesh off and on, per kind (attribute get/bind per width, auto-viv, short-lived allocation on a small nursery, `does`/`but`, `raku -e ''`), then wall and RSS over eight layouts a side (`p6-bench-layouts-raw/build-all.sh`'s method) | recorded; no bar |
 
-**4.2 The hunt** (ruling: three hypotheses). A gate difference that is not explained at once gets a
-hunt: each hypothesis names a suspect slot or path and is tested by one build or probe that confirms or
-refutes it. After three refuted hypotheses the hunt stops and reports: the failing file or program, the
-reproduction rate, the suspects ruled in and out with their evidence, and the cost so far.
+The gate passes when every row with a condition passes. Then the held-back line is committed.
 
-**4.3 The fallback.** After a hunt that did not place the cause, the per-slot table is built (ruling 2):
-a compile-time option of a diagnostic build in which `P6opaque.c` is compiled with its statics under
-external names; groups REPR data, body, attributes, boxing, delegates, `change_type`, the hook; groups
-chosen at comptime; `type_object_for` and `initialize` always Zig; each export moves with its group; one
-unit test that "every group C" dumps as the C table. A spectest regression the fallback does not place
-goes to the author.
+**4.2 The hunt** (three hypotheses). A gate row that fails gets a hunt unless its cause is named, with
+evidence, in the same record entry. Each hypothesis names a suspect slot or path and is tested by one build
+or probe that confirms or refutes it. After three refuted hypotheses the hunt stops and reports: the
+failing file or program, the reproduction rate, the suspects ruled in and out with their evidence, and the
+cost so far.
+
+**4.3 The fallback.** If the hunt does not place the cause, the per-slot table (R2) is designed then and
+taken to the author before any code. The 2026-12-06 synthesis's group list (REPR data, body, attributes,
+boxing, delegates, `change_type`, the hook) is the starting point.
 
 ```text
- interlude (C)          baseline (C)              port (Zig)                       gate
- records -> fixes -> control commit -> tsv, diff set, census, probes -> all but hook -> boot,
- spesh slot NULL, diff spesh-off -> hook -> census + diff spesh on/blocking -> whole gate
-                                                     |
-                                     difference? -> hunt (3 hypotheses) -> per-slot table -> author
+ interlude (C)                   baseline (C)                  port (Zig)
+ records -> amendment -> fixes -> C reference -> tsv, diff set, census, probes
+   -> all but hook (twin tests in the control selection; boot with the line; diff nospesh)
+   -> hook (census, diff on every setting) -> dump -> gate on commit + line
+        pass -> commit the line                fail -> hunt (3 hypotheses) -> per-slot table design -> author
 ```
+
+### 5. Risks
+
+- **Crafted precompiled files.** X5, OB79/OB80 and L change what the reader accepts. A file that loads
+  today and is refused after the interlude would be a file compose never makes; the suites and the
+  spectest show whether any real one exists.
+- **The new ops.** Appending ops changes the op count that nqp's generated `lib/MAST/Ops.nqp` records. The
+  ops are specialiser-only (`.s`), so no bytecode uses them; the suites after the regeneration show it.
+- **The held-back line.** An uncommitted line is easy to lose or to commit early. Every Task 4-7 commit
+  names its paths; build records name "commit + the held-back line"; the ledger records its state.
+- **The spesh-off window** (Task 4): P6opaque ops are not specialised, so the P6 set's census changes;
+  Task 4 runs `--settings=nospesh` only.
+- **Open register entries next to the port:** OB61 (crash), OB195, OB196, OB200 (open), OB194 (fixed). A
+  stub without REPR data is still reachable through them, so R7's unwraps can panic where the C crashes.
+- **The hunt's cost:** each hypothesis is at least one LTO build under the 10 GB cap.
+- **Upstream changes** during the campaign reach both sides of the gate through the same-tree control, and
+  the mirror rule covers merged Zig REPRs.
 
 ## Alternatives Considered
 
@@ -265,10 +392,11 @@ goes to the author.
     specialiser's rewrites) is not retranslated.
 *   **Cons**: the build has no way to do it: a selected `[zig-reprs]` line drops its C file, there is no
     per-REPR C define, and the Perl build applies every line. It needs a new line form or define in both
-    parsers. It leaves the name lookup in two languages, and the per-slot table would have no C slots to
-    point at.
-*   **Reason for Rejection**: Rejected by author (2026-12-11, ruling 1 "C"): the hook is ported as the
-    last task, so the REPR is in one language and one lookup serves the hook and the attribute functions.
+    parsers, leaves the name lookup in two languages, and the per-slot table would have no C slots to point
+    at.
+*   **Reason for Rejection**: Rejected by the author (R1): new machinery in both parsers costs more than
+    porting 660 lines whose evidence (the census) already exists; one lookup serves the hook and the
+    attribute functions.
 
 ### B. Move the hook into an always-compiled `P6opaque_spesh.c`
 
@@ -276,8 +404,8 @@ goes to the author.
     one-line change.
 *   **Cons**: a large C code move that makes every upstream change to the hook a hand port; one new export
     in every selection; the lookup still exists twice; the dump has to move.
-*   **Reason for Rejection**: Rejected by author (ruling 1): porting the hook removes the split instead of
-    relocating it.
+*   **Reason for Rejection**: Rejected by the author (R1): the move costs a hand port per upstream change
+    either way, and only porting removes the split.
 
 ### C. Build the per-slot table now
 
@@ -285,199 +413,214 @@ goes to the author.
 *   **Cons**: about 45 static C functions compiled under external names in a build that never ships;
     `type_object_for` and the six exports bypass a table and would mix C and Zig in one measurement; a slot
     cannot swap without its static callees.
-*   **Reason for Rejection**: Rejected by author (ruling 2 "B"): built only if the whole-port gate fails
-    and a three-hypothesis hunt does not place the cause, then by slot group, compile-time.
+*   **Reason for Rejection**: Rejected by the author (R2): the twin tests compare the Zig and C functions
+    before the first boot at a fraction of the cost; the table is designed only if the gate and a hunt
+    leave a cause unplaced.
 
 ### D. Split the port into slot-group tasks, or into producers then consumers
 
-*   **Pros**: smaller writing units with their own unit tests; the producer/consumer cut lets a REPR-data
-    dump check compose and the reader before any consumer exists.
+*   **Pros**: smaller writing units with their own records.
 *   **Cons**: nothing boots until the whole file exists, so the boundaries add records without adding a
-    boot; the producer half cannot run alone (compose calls other REPRs; boot needs both halves).
-*   **Reason for Rejection**: Rejected by author (2026-12-11, task split "C"): one task for everything but
-    the hook, then the first boot with the specialiser slot NULL, then the hook.
+    boot; the twin tests already check each group against the C inside one task.
+*   **Reason for Rejection**: Rejected by the author (task split): one task for everything but the hook,
+    then the hook.
 
 ### E. Bound a hunt by agent dispatches or by builds
 
 *   **Pros**: dispatches cap cost directly; builds cap machine time, which the 10 GB cap and LTO make
     scarce.
 *   **Cons**: neither forces a written suspect per step; a single wrong lead can use the whole budget.
-*   **Reason for Rejection**: Rejected by author (hunt bound "A"): three hypotheses, each tested by one
-    build or probe.
+*   **Reason for Rejection**: Rejected by the author (hunt bound): a hypothesis count bounds the reasoning,
+    and each hypothesis's one build bounds the machine time too.
 
 ### F. Fix OB79/OB80 by skipping NULL entries in every walker
 
 *   **Pros**: any file that loads today keeps loading; `serialization.c:2725` already tolerates NULL names.
 *   **Cons**: eight walkers (three outside the file) and every future one must carry the skip; a NULL class
     key cannot be skipped (it is the sentinel), so half of it is a refusal anyway.
-*   **Reason for Rejection**: Rejected by author (ruling 3 "A"): the reader refuses both.
+*   **Reason for Rejection**: Rejected by the author (R3): one refusal in the reader instead of a skip in
+    every walker, present and future.
 
-### G. OB116/X4: delete the arms, or fix the arms without a reader check
+### G. OB116/X4: delete the arms, fix them without a reader check, or decline the `box_u` rewrite
 
-*   **Pros**: deleting gives the least code to port; fixing alone keeps crafted files loading.
-*   **Cons**: deleting has to come back if compose ever allows a big-integer uint box; fixing alone leaves
-    the reader accepting slot layouts compose never makes.
-*   **Reason for Rejection**: Rejected by author (ruling 4 "B"): the reader checks each box slot and the
-    arms stay, made unsigned.
+*   **Pros**: deleting or declining gives the least code; fixing alone keeps crafted files loading.
+*   **Cons**: deleting has to come back if compose ever allows a big-integer uint box; declining loses the
+    fast box for a case that is reachable through crafted files only; fixing alone leaves the reader
+    accepting slot layouts compose never makes.
+*   **Reason for Rejection**: Rejected by the author (R4, R13): the reader check closes the crafted route,
+    and a new unsigned op keeps the arm's fast path correct for the whole uint64 range.
 
-### H. Rule X1-X3 and X6-X10 one by one after the probes
+### H. Default selection: P6opaque in the branch's default from Task 4
+
+*   **Pros**: no uncommitted line; every commit builds the head by default.
+*   **Cons**: every default and Perl `--zig` build of the branch uses an unvalidated P6opaque, with no
+    specialiser hook until Task 5.
+*   **Reason for Rejection**: Rejected by the author (R11): only a gate-passing commit makes it the
+    default.
+
+### I. Rule X1-X3 and X6-X10 one by one after the probes
 
 *   **Pros**: each ruling made with its evidence, as the P6 family's table was.
 *   **Cons**: one more round of rulings before any fix.
-*   **Reason for Rejection**: Rejected by author (ruling 5 "A"): bugs pending a reproduction; only the
-    exceptions return.
+*   **Reason for Rejection**: Rejected by the author (R5): the standing rule already makes a reproduced
+    defect a bug; only the exceptions need a ruling.
 
-### I. Leave OB67 and OB81 open
+### J. Leave OB67 and OB81 open
 
 *   **Pros**: the interlude stays inside `P6opaque.c`.
-*   **Cons**: a mixin case in the gate could hit OB67 and look like a port bug.
-*   **Reason for Rejection**: Rejected by author (ruling 6 "A").
+*   **Cons**: both are known bugs on the paths the port takes, and a mixin case in the gate could hit them
+    and look like a port bug.
+*   **Reason for Rejection**: Rejected by the author (R6): the standing rule applies to known bugs the port
+    depends on, wherever they live.
 
-### J. Check every NULL REPR-data read, or make NULL REPR data impossible after load
+### K. Check every NULL REPR-data read, or make NULL REPR data impossible after load
 
 *   **Pros**: checking everywhere leaves no unwrap; making it impossible needs the fewest checks.
 *   **Cons**: checking everywhere adds about a dozen checks no probe asked for; "impossible" depends on
-    OB194-OB196 (open) never producing a stub.
-*   **Reason for Rejection**: Rejected by author (ruling 7 "B"): only the sites a probe reproduces.
+    OB195/OB196 (open) never producing a stub.
+*   **Reason for Rejection**: Rejected by the author (R7): a check where a probe shows a route; a panic
+    with a message where the C would crash elsewhere.
 
-### K. M10 fixed regardless, or ruled harmless
+### L. M10 fixed regardless, or ruled harmless
 
 *   **Pros**: fixing regardless does not depend on OB81 closing every route; harmless costs nothing.
 *   **Cons**: an extra check on an `Int` fast path; "harmless" fails if the original body was never filled.
-*   **Reason for Rejection**: Rejected by author (ruling 9 "A"): a bug, expected closed by OB81's fix; one
-    probe decides.
+*   **Reason for Rejection**: Rejected by the author (R9): one probe after OB81 decides between no cost and
+    a fix.
 
-### L. Keep the dump in C in its own file, or drop it
+### M. Keep the dump in C in its own file, or drop it
 
 *   **Pros**: no port work; or the least code.
 *   **Cons**: untested C reading Zig-built data drifts silently; dropping it goes against upstream's
     "Please don't delete".
-*   **Reason for Rejection**: Rejected by author (ruling 10 "A"): ported, under `-Ddebug-helpers`.
+*   **Reason for Rejection**: Rejected by the author (R10): a ported dump is tested with the rest; R12
+    keeps its option to the dump alone.
 
-### M. A new allocator inside the port
+### N. A new allocator inside the port
 
 *   **Pros**: one campaign instead of two.
 *   **Cons**: a regression would have three possible causes (C to Zig, the allocator, both); replaced bodies
     and exchanged REPR data must stay `MVM_malloc`-backed in any case.
-*   **Reason for Rejection**: Rejected by author (2026-12-06): the allocator attempt follows the port,
-    measured Zig against Zig.
-
-### Not taken, kept available: an in-process REPR-data differential
-
-A unit test that builds the same types through C and Zig compose and compares every REPR-data field
-(synthesis alternative G). It is not part of the plan because nothing compiles C and Zig P6opaque into one
-binary outside the deferred per-slot table; a hunt (section 4.2) may propose it as a hypothesis's test.
+*   **Reason for Rejection**: Rejected by the author (2026-12-06): one change at a time keeps a regression's
+    cause single; the allocator attempt follows, measured Zig against Zig.
 
 ## Detailed Implementation Plan
 
 Branch `zig-p6opaque` off `zig-hash-engine` (`0db6c385c`). Records in the `traces/` submodule: bench
-records with the prefix `po-` under `traces/llm/bench/`, probes under `traces/llm/bench/ob-repro/P6O-*/`,
-the spec at `traces/llm/specs/2026-12-11-zig-p6opaque-repr-design.md` (this draft, finalised), the plan at
+records with the prefix `po-` under `traces/llm/bench/`, raw output under `traces/llm/bench/po-raw/`,
+probes under `traces/llm/bench/ob-repro/P6O-<item>/`, this spec, the plan at
 `traces/llm/plans/2026-12-11-zig-p6opaque-repr.md`, the ledger at
-`.superpowers/sdd/2026-12-11-p6opaque/progress.md`. Build prefixes under `.superpowers/pb/po*`. Nothing is
-pushed or merged until the author says.
+`.superpowers/sdd/2026-12-11-p6opaque/progress.md`. Build prefixes under `.superpowers/pb/po*`, built by
+`traces/llm/bench/pb-base-raw/build.sh` (which runs under `MemoryMax=10G` itself). Nothing is pushed or
+merged until the author says.
 
 ### Task ladder
 
 | Task | Content | Ends with |
 |---|---|---|
-| 1 | Interlude records: read `P6opaque.c`; one probe per candidate (X1-X3, X6-X10, each X11 site, M10); register entries | the list of bugs to fix, and the exceptions for the author |
-| 2 | Interlude fixes, one commit per root cause (section 1.1 of the Technical Plan) | each fix's before/after comparison; the new control commit; KB2/KB3 rows, suites and spectest on C |
-| 3 | C baseline: vtable tsv, `--programs=p6opaque`, census, layout probes | each shown repeatable on the control |
-| 4 | The port of everything but the hook | unit tests in all selections and `-Doptimize=safe`; boot; differential with the specialiser off |
-| 5 | The hook | census equal; differential with the specialiser on and blocking, JIT on and off |
-| 6 | The dump and `-Ddebug-helpers` | its unit test |
-| 7 | The whole gate (Technical Plan 4.1); the hunt and the fallback only if needed | the evidence record and a hand-back |
-| 8 | Docs and the whole-branch review | review clean |
+| 1 | Interlude records: read `P6opaque.c`; one probe per candidate of 1.1; register entries | the bug list, the exceptions for the author, and the plan amendment (fix files and rows) approved by the author |
+| 2 | Interlude fixes, one commit per root cause (1.2) | each fix's row failing on its parent and passing on it; each before/after comparison equal to its expected-differences list; KB2/KB3 rows, suites and spectest on C recorded at the C reference |
+| 3 | C baseline (section 2) | each item run twice on the C reference with identical output |
+| 4 | The port of everything but the hook; root import committed; the held-back line in the tree | the twin tests passing in the control selection; unit tests passing in the four selections and on `-Doptimize=safe`; boot; `diff.sh --settings=nospesh` exit 0 for all, p6opaque |
+| 5 | The hook | the census equal; diff.sh exit 0 on every setting; the intended-rows list empty |
+| 6 | The dump, `-Ddebug-helpers` and the Perl pass-through | the dump's unit test passing on `-Ddebug-helpers=true`; a Perl `--debug --zig` build exporting `MVM_dump_p6opaque` |
+| 7 | The gate (4.1); a hunt per failing row (4.2); on an unplaced cause, back to the author (4.3) | every gate row passing and the line committed, or the hunt's report handed to the author |
+| 8 | Docs and the whole-branch review | the review record with every finding fixed or ruled on by the author |
 
 ### Target Files to Create/Modify
 
 #### Interlude (Tasks 1-2)
 
-1. **`src/6model/reprs/P6opaque.c`** (Modify, C). The reader's first pass of `deserialize_repr_data`
-   refuses a NULL class key, a NULL name (OB79, OB80) and a box slot whose flattened STable is not what
-   compose would choose (X5); the two P6bigint-uint hook arms read unsigned and throw on a negative value
-   (OB116, X4); each reproduced X item and X11 site fixed as its record says (for example `mk_storage_spec`
-   setting `CAN_BOX_INT` once for X1). Why: rule 6; the port is written to the fixed C.
-2. **`src/6model/containers.c`** (Modify, C). The value-attribute container reads through
-   `MVM_p6opaque_real_data` (OB67). Why: ruling 6.
-3. **`src/6model/serialization.c`** (Modify, C). The repossession exchange refuses a row whose size
-   differs from a stub that already has objects (OB81). Why: ruling 6; also closes M10 if Task 1's probe
-   finds no other route.
-4. **`src/core/interp.c`, `src/spesh/optimize.c`** (Modify only if M10's probe reproduces after OB81).
-   `sp_add_I`, `sp_bool_I` and the `get_bigint_offset` users follow the replaced body. Why: ruling 9.
-5. **`src/zig/6model/reprs/p6/*.zig`, `src/zig/6model/reprs/vmarray/*.zig`** (Modify only where a fix
-   changes code they share). Mirror in the same commit. Why: the mirror rule (Technical Plan 1.3).
-6. **`src/zig/6model/test/p6opaque_test.zig`, `serialization_demand_test.zig`,
-   `serialization_unwind_test.zig`** (Modify, unit tests). One row per fix that fails before it.
-7. **`traces/llm/bench/ob-repro/P6O-*/`** (Create, probes) and **`traces/llm/bench/cfix-open-bugs.md`**
-   (Modify, register). Entries for X1-X11 and M10, state rows for OB67, OB79-OB81, OB116.
-8. **`traces/llm/bench/po-interlude.md`** (Create, record). Probes, fixes, before/after comparisons, the
-   expected-differences lists, the new control commit.
+1. **`src/6model/reprs/P6opaque.c`** (Modify, C). The reader's first pass refuses a NULL class key, a NULL
+   name (OB79, OB80), a box slot whose flattened STable is not what compose would choose (X5) and a
+   non-inlined flattened row (L); the `box_u` arm emits `sp_fastbox_bu[_ic]` (OB116); the `unbox_u`/`decont_u`
+   arm declines a known negative and emits `sp_p6oget_bu` (X4); the dump's leak; each reproduced X item and
+   X11 site fixed as the amendment says (for example `mk_storage_spec` setting `CAN_BOX_INT` once, X1).
+   Why: R3-R5, R7, R13.
+2. **`src/6model/reprs/P6bigint.c`** (Modify, C). `get_uint` throws for a negative small integer (X12). Why:
+   R13.
+3. **`src/core/oplist`** (Modify), **`src/core/ops.h`, `src/core/ops.c`, `src/core/oplabels.h`,
+   `lib/MAST/Ops.nqp`** (regenerated by `tools/update_ops.raku`; `tools/lib/MAST/Ops.rakumod` is regenerated
+   but not committed). `sp_fastbox_bu`, `sp_fastbox_bu_ic`, `sp_p6oget_bu` appended. Why: R13.
+4. **`src/core/interp.c`, `src/spesh/facts.c`, `src/jit/graph.c`, `src/jit/x64/emit.dasc`** (Modify). The
+   three ops, as their `_bi` forms. Why: R13. If M10 reproduces after OB81, the same files or
+   `src/spesh/optimize.c` in the shape the author rules.
+5. **`src/6model/containers.c`** (Modify, C). The value-attribute container reads through
+   `MVM_p6opaque_real_data` (OB67). Why: R6.
+6. **`src/6model/serialization.c`** (Modify, C). The repossession exchange refuses a row whose size differs
+   from a stub that already has objects (OB81). Why: R6, R9.
+7. **`src/zig/6model/reprs/P6int.zig`, `P6num.zig`, `P6str.zig`, `VMArray.zig`, `src/zig/6model/reprs/p6/`,
+   `src/zig/6model/reprs/vmarray/`** (Modify only where a fix changes code they share; the amendment lists
+   the files). Why: the mirror rule (1.4).
+8. **`src/zig/6model/test/p6opaque_test.zig`, `src/zig/6model/test/serialization_demand_test.zig`,
+   `src/zig/6model/test/serialization_unwind_test.zig`** (Modify, unit tests). One row per fix that fails
+   before it; each row's input and exact message are in the amendment.
+9. **`traces/llm/bench/ob-repro/P6O-<item>/`** (Create, probes) and **`traces/llm/bench/cfix-open-bugs.md`**
+   (Modify, register). Entries for X1-X12, L, M10 and the dump's leak; state rows for OB67, OB79-OB81,
+   OB116.
+10. **`traces/llm/bench/po-interlude.md`** (Create, record). Probes, fixes, before/after comparisons, the
+    expected-differences lists, the C reference commit.
 
 #### Baseline (Task 3)
 
-9. **`src/zig/6model/test/p6opaque_vtable_c.tsv`** (Create). The C table by `dumpOps`; the Zig table must
-   match it apart from rows recorded as intended.
-10. **`tools/bench/repr/p6opaque-diff.nqp`, `p6opaque-diff.raku`, `p6opaque-serial.nqp`** (Create,
-    differential programs). The categories of Technical Plan section 2.
-11. **`tools/bench/repr/diff.sh`, `tools/bench/repr/README.md`** (Modify). A `p6opaque` program set and
-    its description.
-12. **`tools/bench/repr/spesh-census.py`** (Modify). Counts per `sp_p6o*` op and per hook arm.
-13. **`src/zig/test/layout_probe.c`** (Modify). Offsets and sizes of the body, `MVMP6opaqueREPRData`,
-    `MVMP6opaqueNameMap`.
-14. **`traces/llm/bench/po-base.md`** (Create, record). Repeatability of each item on the control.
+11. **`src/zig/6model/test/p6opaque_vtable_c.tsv`, `p6opaque_vtable_intended.tsv`** (Create). The C table
+    by `dumpOps`; the intended rows (2).
+12. **`tools/bench/repr/p6opaque-attrs.nqp`, `p6opaque-autoviv.nqp`, `p6opaque-box.nqp`,
+    `p6opaque-mixin.raku`, `p6opaque-serial.nqp`, `p6opaque-errors.nqp`** (Create, differential programs).
+13. **`tools/bench/repr/diff.sh`, `tools/bench/repr/README.md`** (Modify). `--programs=p6opaque` (its
+    program, serial, census and same-setting lists and the `command_of`, `serial_source_of`,
+    `census_source_of` arms) and `--settings`.
+14. **`tools/bench/repr/spesh-census.py`** (Modify). `--ops=p6opaque`.
+15. **`src/zig/test/layout_probe.c`** (Modify). Every field of the three structs.
+16. **`traces/llm/bench/po-base.md`** (Create, record). Repeatability of each item, the nqp and Rakudo used.
 
 #### The port (Tasks 4-6)
 
-15. **`build/sources.list`** (Modify). `src/zig/6model/reprs/P6opaque.zig: src/6model/reprs/P6opaque.c`
-    in `[zig-reprs]`.
-16. **`src/zig/root.zig`** (Modify). The import of `P6opaque.zig`.
-17. **`src/zig/6model/reprs/P6opaque.zig`** (Create). The allocator line, the table by `repr.Ops`,
-    `initialize`, `MVMP6opaque_initialize` and the six exports of `P6opaque.h`, the interface contracts (sentinels, NULL table, allocation owners)
-    in its header comment.
-18. **`src/zig/6model/reprs/p6opaque/{layout,compose,serial,body,attrs,box,delegate,spesh,dump}.zig`**
-    (Create). As in Technical Plan 3.2; files under about 80 lines merged into a neighbour.
-19. **`src/zig/6model/repr_test.zig`** (Modify). Wires any new test file.
-20. **`src/zig/6model/test/p6opaque_test.zig`** (Modify). Header comment (lines 1-5 say P6opaque is C in
-    every selection) rewritten; tests now run on whichever table the selection links; new rows for the
-    dump, the NULL table, the layout step.
-21. **`build/zig/options.zig`, `build/zig/moar.zig`** (Modify). `-Ddebug-helpers` (default off): adds
-    `-DDEBUG_HELPERS` to `cflags` and to the translate-c defines list kept in step with it, and compiles
-    `dump.zig`.
-22. **`docs/zig-build.md`** (Modify). P6opaque added to the REPR list and the selection examples;
+17. **`build/sources.list`** (Modify, committed only with the gate passed). The P6opaque line in
+    `[zig-reprs]`.
+18. **`src/zig/root.zig`** (Modify). The P6opaque import (Task 4) and the `dump.zig` import under
+    `debug_helpers` (Task 6).
+19. **`src/zig/moar.zig`** (Modify). `allocZeroed`.
+20. **`src/zig/6model/reprs/P6opaque.zig`** (Create). The allocator line, the table by `repr.Ops`,
+    `initialize`, `MVMP6opaque_initialize` and the six exports, the interface contracts (sentinels, the
+    NULL table, allocation owners) in its header comment.
+21. **`src/zig/6model/reprs/p6opaque/layout.zig`, `compose.zig`, `serial.zig`, `body.zig`, `attrs.zig`,
+    `box.zig`, `delegate.zig`, `spesh.zig`, `dump.zig`** (Create). As in 3.2.
+22. **`src/zig/6model/repr_test.zig`** (Modify). Its header comment (3-5) rewritten.
+23. **`src/zig/6model/test/p6opaque_test.zig`** (Modify). Header comment (1-5) rewritten; the twin tests
+    (3.8); the vtable test against both tsv files; the layout-probe test; the dump test (only with
+    `debug_helpers`).
+24. **`build/zig/options.zig`, `build/zig/zigimpl.zig`, `build.zig`** (Modify). `-Ddebug-helpers` and its
+    `zig_options` field, in the object's and the repr-test root's options.
+25. **`Configure.pl`** (Modify). `-Ddebug-helpers=true` in `zig_build_flags` with `--debug`.
+26. **`docs/zig-build.md`** (Modify). P6opaque added to the REPR list and the selection examples;
     `-Ddebug-helpers`; the line at 1207 ("In P6opaque, which is C in every build") rewritten; the "Adding
-    the next REPR" section gets what this campaign found.
-23. **`traces/llm/bench/po-port.md`, `po-spesh.md`** (Create, records). Tasks 4-6.
+    the next REPR" section (1318) gets what this campaign found.
+27. **`traces/llm/bench/po-port.md`, `po-spesh.md`** (Create, records). Tasks 4-6.
 
 #### Gate and close (Tasks 7-8)
 
-24. **`traces/llm/bench/po-evidence.md`** and `po-evidence-raw/` (Create). Every gate item, the cost
-    numbers, any hunt.
-25. **`traces/llm/bench/po-final-review.md`** (Create). The whole-branch review.
-26. **`traces/llm/specs/2026-12-11-zig-p6opaque-repr-design.md`** (Modify at the end). An errata section
-    for what was built differently.
+28. **`traces/llm/bench/po-raw/unit.sh`** (Create). `zig build unit-test --summary all` per selection of
+    4.1, one log each, as `kb-final-fixes-raw/unit.sh`.
+29. **`traces/llm/bench/po-evidence.md`** and `po-raw/` (Create). Every gate row, the cost numbers, any
+    hunt.
+30. **`traces/llm/bench/po-final-review.md`** (Create). The whole-branch review.
+31. **This spec** (Modify at the end). An errata section for what was built differently.
 
 ### Verification Plan
 
 *   **Compilation/Build**: `PB_BUILD_MAX_LOAD=12 sh traces/llm/bench/pb-base-raw/build.sh "<prefix>
-    <opts>"` under `systemd-run --user --scope -q -p MemoryMax=10G`; the control
-    `-Dzig-reprs=VMArray,P6int,P6num,P6str` and the head with P6opaque added, at one commit; also
-    `-Dzig-reprs=false`, `-Doptimize=safe`, `-Doptimize=debug`, `-Dasan=true` (control),
-    `-Ddebug-helpers=true`. Equal-length prefix names within a comparison.
-*   **Unit Tests**: `unit.sh` in all three selections (all C, the default, P6opaque only); on the safe
-    build. Every interlude fix's row fails on its parent.
-*   **Static checks**: the export set of head and control equal; the vtable tsv equal apart from recorded
-    rows; comptime layout asserts and `layout_probe.c` agree.
-*   **Differential**: `tools/bench/repr/diff.sh --programs=all` and `--programs=p6opaque`, byte-identical,
-    specialiser on, off and `MVM_SPESH_BLOCKING=1`, JIT on and off; the serialization cross-read both
-    directions; the census equal.
-*   **E2E/Integration**: nqp and Rakudo `make test`; the spectest (`TEST_JOBS=24`,
-    `make -o spectest_update spectest`, roast fetched and detached at `origin/master`, commit recorded,
-    both sides the same), zero new failures; full-cleanup and stress runs with OB13's signature counted;
-    the collector oracle; ASan with LeakSanitizer on the control; valgrind in podman on the safe head.
-*   **Cost** (recorded, no bar): `perf stat` user instructions per kind (Technical Plan 4.1), spesh off and
-    on; then wall and RSS with layout randomisation, eight layouts a side.
+    <opts>"`; equal-length prefix names within a comparison. Builds: the control and head selections of
+    4.1, `-Dzig-reprs=false`, `-Doptimize=safe`, `-Doptimize=debug`, `-Dasan=true` (control),
+    `-Ddebug-helpers=true`, `-Dgc-debug` for the oracle; one Perl `Configure.pl --zig` build.
+*   **Unit Tests**: `traces/llm/bench/po-raw/unit.sh` in the selections of 4.1; every interlude row fails on
+    its fix's parent.
+*   **Static checks**: the export sets (3.6); the vtable tsv equal apart from the intended rows; the layout
+    probes equal to the translate-c offsets.
+*   **Differential**: `tools/bench/repr/diff.sh --programs=all` and `--programs=p6opaque` with the settings
+    of 4.1, exit 0; the census equal.
+*   **E2E/Integration**: the rows of 4.1, each with its pass condition.
+*   **Cost** (recorded, no bar): the cost row of 4.1.
 
 --------------------------------------------------------------------------------
 
