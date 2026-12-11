@@ -514,3 +514,7 @@ optimize.c and reprconv.c.
    2026-12-06 decision "keep the file compiled behind guards" (B1). P6opaque.c is then dropped whole by the
    existing `[zig-reprs]` line, as for VMArray and the P6 family; the name lookup has one owner (Zig), so
    ruling 3 is moot, and every export moves to Zig (ruling 4 reduces to the `DEBUG_HELPERS` dump).
+2. **The per-slot table (2026-12-11): "B"** — built only if the whole-port gate fails and a bounded hunt
+   does not find the cause; then a compile-time diagnostic switch by slot group (REPR data, body,
+   attributes, boxing, delegates, `change_type`, the hook), `type_object_for` and `initialize` always Zig,
+   each export moving with its group, and one "every group C dumps as the C table" unit test.
