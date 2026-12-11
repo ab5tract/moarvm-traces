@@ -541,3 +541,7 @@ optimize.c and reprconv.c.
    precompiled bytes (the `auto_viv_values` flag) and is not part of a port. `gc_free_repr_data` keeps C's
    behaviour (it does not clear `st->REPR_data`): its only caller is `MVM_6model_stable_gc_free`, which frees
    the STable's other blocks next, so clearing has no reader. The author may overrule either.
+9. **M10, fixed-offset reads with a replaced body (2026-12-11): "A"** — a bug, expected closed by OB81's
+   refusal: the records task probes for a non-mixin object with a replaced body; if none can be built after
+   OB81's fix, M10 is recorded as closed by it; if one can, the specialised reads (`sp_add_I`, `sp_bool_I`,
+   the hook's non-mixin arms, `get_bigint_offset`) follow the replaced body, in C first.
