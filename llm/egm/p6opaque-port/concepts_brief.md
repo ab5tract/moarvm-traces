@@ -529,3 +529,5 @@ optimize.c and reprconv.c.
 5. **X1-X3, X6-X10 (2026-12-11): "A"** — bugs pending a reproduction: the records task writes a probe for
    each; each that reproduces is registered and fixed in C before the port; any that does not reproduce,
    or turns out to be relied on, and any fix whose shape is a real choice, comes back to the author.
+6. **OB67 and OB81 (2026-12-11): "A"** — in the interlude: OB67's container reads through
+   `MVM_p6opaque_real_data`, OB81's exchange refuses, each with a probe.
