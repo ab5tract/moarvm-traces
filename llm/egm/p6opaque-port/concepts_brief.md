@@ -526,3 +526,6 @@ optimize.c and reprconv.c.
    would put there (the uint slot only an unsigned 64-bit native, the int slot an int or a P6bigint, and so
    on), and the two P6bigint-uint hook arms are kept, made unsigned, and throw on a negative value as
    P6bigint's `get_uint` does; reached by a unit test.
+5. **X1-X3, X6-X10 (2026-12-11): "A"** — bugs pending a reproduction: the records task writes a probe for
+   each; each that reproduces is registered and fixed in C before the port; any that does not reproduce,
+   or turns out to be relied on, and any fix whose shape is a real choice, comes back to the author.
