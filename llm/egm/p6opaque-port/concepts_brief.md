@@ -535,3 +535,9 @@ optimize.c and reprconv.c.
    reproduces gets a check in C first (program-facing functions refuse with the existing "P6opaque: must
    compose %s before using <function>" text, collector functions return, specialiser exports answer
    "not optimisable"); the rest are copied as they are, the Zig unwrapping where C dereferences.
+8. **NULL versus allocated, per field and path (M2), and `gc_free_repr_data` (M5): decided by the
+   controller as mechanical, not asked.** The Zig has NULL exactly where the C has NULL on each path
+   (compose, the reader, the exchange), recorded in a table in the spec; unifying the paths would change
+   precompiled bytes (the `auto_viv_values` flag) and is not part of a port. `gc_free_repr_data` keeps C's
+   behaviour (it does not clear `st->REPR_data`): its only caller is `MVM_6model_stable_gc_free`, which frees
+   the STable's other blocks next, so clearing has no reader. The author may overrule either.
