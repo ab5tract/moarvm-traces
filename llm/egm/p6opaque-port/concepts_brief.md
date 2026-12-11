@@ -518,3 +518,7 @@ optimize.c and reprconv.c.
    does not find the cause; then a compile-time diagnostic switch by slot group (REPR data, body,
    attributes, boxing, delegates, `change_type`, the hook), `type_object_for` and `initialize` always Zig,
    each export moving with its group, and one "every group C dumps as the C table" unit test.
+3. **OB79 and OB80 (2026-12-11): "A"** — the reader's first pass refuses a NULL class key and a NULL
+   attribute name, as compose does, with new texts in the style of the campaign's refusals ("... has a
+   class key that is not an object at index N", "... an attribute name that is not a string at index N";
+   final wording at the fix). All eight walkers, C and Zig, stay as they are.
