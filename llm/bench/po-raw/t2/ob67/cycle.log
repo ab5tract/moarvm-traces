@@ -1,0 +1,19 @@
+2026-12-11 23:01:13 load 1.45 build po-r-base at 39ceccd1d
+2026-12-11 23:02:00 CET	po-r-base	exit 0	47s	load 1.45	opts 	This is MoarVM version 2026.11-679-g39ceccd1d built with JIT support	39ceccd1d
+2026-12-11 23:02:00 load 1.71 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-11 23:12:09 load 1.33 probe OB67
+prefix	setting	case	exit	output
+po-r-prnt	spesh	ob67:  replaced-body-container.nqp	139	before: decont itself | after rebless and a bind of new: getattr new, decont itself, atomicload itself | decont in a loop: itself | timeout: the monitored command dumped core
+po-r-prnt	nospesh	ob67:  replaced-body-container.nqp	139	before: decont itself | after rebless and a bind of new: getattr new, decont itself, atomicload itself | decont in a loop: itself | timeout: the monitored command dumped core
+po-r-base	spesh	ob67:  replaced-body-container.nqp	0	before: decont itself | after rebless and a bind of new: getattr new, decont new, atomicload new | decont in a loop: new | after two collections: decont new | end
+po-r-base	nospesh	ob67:  replaced-body-container.nqp	0	before: decont itself | after rebless and a bind of new: getattr new, decont new, atomicload new | decont in a loop: new | after two collections: decont new | end
+2026-12-11 23:12:10 load 1.33 build po-r-prnt at 39ceccd1d
+2026-12-11 23:12:46 CET	po-r-prnt	exit 0	36s	load 1.33	opts 	This is MoarVM version 2026.11-679-g39ceccd1d built with JIT support	39ceccd1d
+2026-12-11 23:12:46 load 1.23 done

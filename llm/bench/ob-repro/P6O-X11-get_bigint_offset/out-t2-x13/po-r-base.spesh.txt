@@ -1,0 +1,9 @@
+--- x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp
+timeout: the monitored command dumped core
+exit: 139

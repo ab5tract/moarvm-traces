@@ -1,0 +1,7 @@
+--- ob67:  replaced-body-container.nqp
+before: decont itself
+after rebless and a bind of new: getattr new, decont new, atomicload new
+decont in a loop: new
+after two collections: decont new
+end
+exit: 0

@@ -1,0 +1,11 @@
+--- x8 int: P6O_CASE=int atomic-bigint.nqp
+before: 41
+atomicinc returned 0
+after: 41
+end
+exit: 0
+--- x8 big: P6O_CASE=big atomic-bigint.nqp
+before: 41
+refused: Can only do an atomic integer operation on an atomicint attribute
+end
+exit: 0

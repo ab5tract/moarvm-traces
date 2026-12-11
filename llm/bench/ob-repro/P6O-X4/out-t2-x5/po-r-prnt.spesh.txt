@@ -1,0 +1,21 @@
+--- x4 none: P6O_DO=unbox-u use-bigbox.nqp
+loaded without an exception
+unbox_u 5: 5
+unbox_u 9223372036854775808: 9223372036854775808
+unbox_u 18446744073709551615: 18446744073709551615
+unbox_u -5: 18446744073709551611
+unbox_u -1180591620717411303424: caught after 0 runs: Cannot unbox negative bigint into native unsigned integer
+end
+exit: 0
+P6OBigBoxLoaded.moarvm: version 24, STable 4 of 14 is the P6opaque type with 1 attributes; REPR data 28 bytes
+mode int-box-to-uint: the int box slot, 0 -> -1
+mode int-box-to-uint: the uint box slot, -1 -> 0
+--- x4 int-box-to-uint: P6O_DO=unbox-u use-bigbox.nqp
+loaded without an exception
+unbox_u 5: 5
+unbox_u 9223372036854775808: caught after 0 runs: Cannot unbox 64 bit wide bigint into native integer. Did you mix int and Int or literals?
+unbox_u 18446744073709551615: caught after 0 runs: Cannot unbox 64 bit wide bigint into native integer. Did you mix int and Int or literals?
+unbox_u -5: 18446744073709551611
+unbox_u -1180591620717411303424: caught after 0 runs: Cannot unbox 71 bit wide bigint into native integer. Did you mix int and Int or literals?
+end
+exit: 0

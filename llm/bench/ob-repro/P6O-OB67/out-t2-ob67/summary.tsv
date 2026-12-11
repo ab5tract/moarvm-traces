@@ -1,0 +1,5 @@
+prefix	setting	case	exit	output
+po-r-prnt	spesh	ob67:  replaced-body-container.nqp	139	before: decont itself | after rebless and a bind of new: getattr new, decont itself, atomicload itself | decont in a loop: itself | timeout: the monitored command dumped core
+po-r-prnt	nospesh	ob67:  replaced-body-container.nqp	139	before: decont itself | after rebless and a bind of new: getattr new, decont itself, atomicload itself | decont in a loop: itself | timeout: the monitored command dumped core
+po-r-base	spesh	ob67:  replaced-body-container.nqp	0	before: decont itself | after rebless and a bind of new: getattr new, decont new, atomicload new | decont in a loop: new | after two collections: decont new | end
+po-r-base	nospesh	ob67:  replaced-body-container.nqp	0	before: decont itself | after rebless and a bind of new: getattr new, decont new, atomicload new | decont in a loop: new | after two collections: decont new | end

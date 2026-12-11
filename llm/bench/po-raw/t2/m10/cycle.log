@@ -1,0 +1,23 @@
+2026-12-11 23:16:38 load 0.83 build po-r-base at 31db690c4
+2026-12-11 23:17:25 CET	po-r-base	exit 0	47s	load 0.83	opts 	This is MoarVM version 2026.11-680-g31db690c4 built with JIT support	31db690c4
+2026-12-11 23:17:25 load 1.01 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-11 23:27:45 load 1.26 probe M10
+prefix	setting	case	exit	output
+po-r-prnt	spesh	m10 nonmixin: P6O_CASE=nonmixin replaced-body-bigint.nqp	0	rebless to a non-mixin type: refused: New type  for  is not a mixin type | end
+po-r-prnt	spesh	m10 mixin: P6O_CASE=mixin replaced-body-bigint.nqp	0	after rebless and a bind of 0: getattr_i 0, tostr_I 0 | bool_I in a loop: 1 | add_I in a loop: 0 | end
+po-r-prnt	nospesh	m10 nonmixin: P6O_CASE=nonmixin replaced-body-bigint.nqp	0	rebless to a non-mixin type: refused: New type  for  is not a mixin type | end
+po-r-prnt	nospesh	m10 mixin: P6O_CASE=mixin replaced-body-bigint.nqp	0	after rebless and a bind of 0: getattr_i 0, tostr_I 0 | bool_I in a loop: 0 | add_I in a loop: 0 | end
+po-r-base	spesh	m10 nonmixin: P6O_CASE=nonmixin replaced-body-bigint.nqp	0	rebless to a non-mixin type: refused: New type  for  is not a mixin type | end
+po-r-base	spesh	m10 mixin: P6O_CASE=mixin replaced-body-bigint.nqp	0	after rebless and a bind of 0: getattr_i 0, tostr_I 0 | bool_I in a loop: 0 | add_I in a loop: 0 | end
+po-r-base	nospesh	m10 nonmixin: P6O_CASE=nonmixin replaced-body-bigint.nqp	0	rebless to a non-mixin type: refused: New type  for  is not a mixin type | end
+po-r-base	nospesh	m10 mixin: P6O_CASE=mixin replaced-body-bigint.nqp	0	after rebless and a bind of 0: getattr_i 0, tostr_I 0 | bool_I in a loop: 0 | add_I in a loop: 0 | end
+2026-12-11 23:27:46 load 1.26 build po-r-prnt at 31db690c4
+2026-12-11 23:28:23 CET	po-r-prnt	exit 0	37s	load 1.26	opts 	This is MoarVM version 2026.11-680-g31db690c4 built with JIT support	31db690c4
+2026-12-11 23:28:23 load 1.18 done

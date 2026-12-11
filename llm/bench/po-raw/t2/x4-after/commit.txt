@@ -1,0 +1,12 @@
+b8cec5ae9
+ src/6model/reprs/P6bigint.c | 15 ++++++++++-----
+ src/6model/reprs/P6bigint.h |  1 +
+ src/6model/reprs/P6opaque.c | 18 ++++++++++++++----
+ src/core/interp.c           | 11 +++++++++++
+ src/core/oplabels.h         |  2 +-
+ src/core/oplist             |  6 ++++++
+ src/core/ops.c              | 18 +++++++++++++++++-
+ src/core/ops.h              |  1 +
+ src/jit/graph.c             |  1 +
+ src/jit/x64/emit.dasc       | 16 ++++++++++++++++
+ 10 files changed, 78 insertions(+), 11 deletions(-)

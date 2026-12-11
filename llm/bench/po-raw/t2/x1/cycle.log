@@ -1,0 +1,17 @@
+2026-12-11 20:55:53 load 2.11 build po-r-base at 25405f5d1
+2026-12-11 20:56:39 CET	po-r-base	exit 0	46s	load 2.11	opts 	This is MoarVM version 2026.11-671-g25405f5d1 built with JIT support	25405f5d1
+2026-12-11 20:56:39 load 1.66 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-11 21:06:38 load 1.29 probe X1
+prefix	setting	case	exit	output
+po-r-prnt	default	x1:  can-box.nqp	0	P6OOnlyInt: can-unbox-to-int 1, can-unbox-to-num 0, can-unbox-to-str 0 | P6OOnlyUint: can-unbox-to-int 1, can-unbox-to-num 0, can-unbox-to-str 0 | P6OIntUint: can-unbox-to-int 0, can-unbox-to-num 2, can-unbox-to-str 0 | P6OIntUintNum: can-unbox-to-int 0, can-unbox-to-num 0, can-unbox-to-str 4 | end
+po-r-base	default	x1:  can-box.nqp	0	P6OOnlyInt: can-unbox-to-int 1, can-unbox-to-num 0, can-unbox-to-str 0 | P6OOnlyUint: can-unbox-to-int 1, can-unbox-to-num 0, can-unbox-to-str 0 | P6OIntUint: can-unbox-to-int 1, can-unbox-to-num 0, can-unbox-to-str 0 | P6OIntUintNum: can-unbox-to-int 1, can-unbox-to-num 2, can-unbox-to-str 0 | end
+2026-12-11 21:06:39 load 1.29 build po-r-prnt at 25405f5d1
+2026-12-11 21:07:15 CET	po-r-prnt	exit 0	36s	load 1.29	opts 	This is MoarVM version 2026.11-671-g25405f5d1 built with JIT support	25405f5d1
+2026-12-11 21:07:15 load 1.16 done

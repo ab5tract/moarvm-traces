@@ -1,0 +1,17 @@
+--- x10 flattened-to none:  use-flat.nqp
+loaded without an exception
+a: 7
+end
+exit: 0
+P6OFlatLoaded.moarvm: version 24, STable 4 of 14 is the P6opaque type with 2 attributes; REPR data 38 bytes
+mode flattened-to: the STable reference of attribute 0 (4 bytes) becomes context 0, STable 3 (the P6opaque type with 5 attributes), in 4 bytes
+--- x10 flattened-to 5:  use-flat.nqp
+load: caught: Serialization error: P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque).
+end
+exit: 0
+P6OFlatLoaded.moarvm: version 24, STable 4 of 14 is the P6opaque type with 2 attributes; REPR data 38 bytes
+mode flattened-to: the STable reference of attribute 0 (4 bytes) becomes context 0, STable 5 (the P6opaque type with 6 attributes), in 4 bytes
+--- x10 flattened-to 6:  use-flat.nqp
+load: caught: Serialization error: P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque).
+end
+exit: 0

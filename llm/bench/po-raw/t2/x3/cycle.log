@@ -1,0 +1,27 @@
+2026-12-11 21:26:48 load 1.40 build po-r-base at 4e1c94243
+2026-12-11 21:27:34 CET	po-r-base	exit 0	46s	load 1.40	opts 	This is MoarVM version 2026.11-673-g4e1c94243 built with JIT support	4e1c94243
+2026-12-11 21:27:34 load 1.27 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-11 21:37:33 load 1.11 probe X3
+prefix	setting	case	exit	output
+po-r-prnt	default	x3 bound: P6O_CASE=bound delegates.nqp	0	case bound | elems 1 | end
+po-r-prnt	default	x3 push-unbound: P6O_CASE=push-unbound delegates.nqp	139	case push-unbound | timeout: the monitored command dumped core
+po-r-prnt	default	x3 push-autoviv: P6O_CASE=push-autoviv delegates.nqp	139	case push-autoviv | timeout: the monitored command dumped core
+po-r-prnt	default	x3 elems-unbound: P6O_CASE=elems-unbound delegates.nqp	139	case elems-unbound | timeout: the monitored command dumped core
+po-r-prnt	default	x3 atkey-unbound: P6O_CASE=atkey-unbound delegates.nqp	139	case atkey-unbound | timeout: the monitored command dumped core
+po-r-prnt	default	x3 push-typeobject: P6O_CASE=push-typeobject delegates.nqp	139	case push-typeobject | timeout: the monitored command dumped core
+po-r-base	default	x3 bound: P6O_CASE=bound delegates.nqp	0	case bound | elems 1 | end
+po-r-base	default	x3 push-unbound: P6O_CASE=push-unbound delegates.nqp	1	case push-unbound | This type (NQPMu) does not support positional operations
+po-r-base	default	x3 push-autoviv: P6O_CASE=push-autoviv delegates.nqp	1	case push-autoviv | This representation (Null) does not support positional access (for type VMNull)
+po-r-base	default	x3 elems-unbound: P6O_CASE=elems-unbound delegates.nqp	1	case elems-unbound | This type (NQPMu) does not support elems
+po-r-base	default	x3 atkey-unbound: P6O_CASE=atkey-unbound delegates.nqp	1	case atkey-unbound | This type (NQPMu) does not support associative operations
+po-r-base	default	x3 push-typeobject: P6O_CASE=push-typeobject delegates.nqp	139	case push-typeobject | timeout: the monitored command dumped core
+2026-12-11 21:37:34 load 1.11 build po-r-prnt at 4e1c94243
+2026-12-11 21:38:10 CET	po-r-prnt	exit 0	36s	load 1.11	opts 	This is MoarVM version 2026.11-673-g4e1c94243 built with JIT support	4e1c94243
+2026-12-11 21:38:10 load 1.06 done

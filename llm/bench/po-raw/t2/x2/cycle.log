@@ -1,0 +1,23 @@
+2026-12-11 21:11:06 load 1.70 build po-r-base at ee4776fbe
+2026-12-11 21:11:52 CET	po-r-base	exit 0	46s	load 1.70	opts 	This is MoarVM version 2026.11-672-gee4776fbe built with JIT support	ee4776fbe
+2026-12-11 21:11:52 load 1.87 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-11 21:21:54 load 1.21 probe X2
+prefix	setting	case	exit	output
+po-r-prnt	default	x2 reference: P6O_CASE=reference atomic-object.nqp	0	stored; elems 2 | end
+po-r-prnt	default	x2 narrow: P6O_CASE=narrow atomic-object.nqp	0	before: a=0 b=7 c=9 | after: a=-72 b=-75 c=72 | end
+po-r-prnt	default	x2 cas: P6O_CASE=cas atomic-object.nqp	0	before: a=0 b=7 c=9 | after: a=0 b=7 c=9 | end
+po-r-prnt	default	x2 str: P6O_CASE=str atomic-object.nqp	0	stored; the str reads as "" | end
+po-r-base	default	x2 reference: P6O_CASE=reference atomic-object.nqp	0	stored; elems 2 | end
+po-r-base	default	x2 narrow: P6O_CASE=narrow atomic-object.nqp	0	before: a=0 b=7 c=9 | refused: Can only perform atomic operations on object or atomicint attributes | end
+po-r-base	default	x2 cas: P6O_CASE=cas atomic-object.nqp	0	before: a=0 b=7 c=9 | refused: Can only perform atomic operations on object or atomicint attributes | end
+po-r-base	default	x2 str: P6O_CASE=str atomic-object.nqp	0	refused: Can only perform atomic operations on object or atomicint attributes | end
+2026-12-11 21:21:55 load 1.21 build po-r-prnt at ee4776fbe
+2026-12-11 21:22:31 CET	po-r-prnt	exit 0	36s	load 1.21	opts 	This is MoarVM version 2026.11-672-gee4776fbe built with JIT support	ee4776fbe
+2026-12-11 21:22:31 load 1.22 done

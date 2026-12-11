@@ -1,0 +1,16 @@
+--- x6 concrete: P6O_CASE=concrete bind-type-object.nqp
+bound: x=12 y=0
+end
+exit: 0
+--- x6 int: P6O_CASE=int bind-type-object.nqp
+refused: P6opaque: cannot store a type object (of type int) into the flattened attribute '$!x' of type int
+end
+exit: 0
+--- x6 num: P6O_CASE=num bind-type-object.nqp
+refused: P6opaque: cannot store a type object (of type num) into the flattened attribute '$!n' of type num
+end
+exit: 0
+--- x6 str: P6O_CASE=str bind-type-object.nqp
+refused: P6opaque: cannot store a type object (of type str) into the flattened attribute '$!s' of type str
+end
+exit: 0

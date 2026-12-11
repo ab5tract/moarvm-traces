@@ -1,0 +1,7 @@
+prefix	setting	case	exit	output
+po-r-prnt	default	x10 flattened-to none:  use-flat.nqp	0	loaded without an exception | a: 7 | end
+po-r-prnt	default	x10 flattened-to 5:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-prnt	default	x10 flattened-to 6:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-base	default	x10 flattened-to none:  use-flat.nqp	0	loaded without an exception | a: 7 | end
+po-r-base	default	x10 flattened-to 5:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque). | end
+po-r-base	default	x10 flattened-to 6:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque). | end

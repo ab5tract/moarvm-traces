@@ -1,0 +1,19 @@
+2026-12-11 21:56:39 load 1.56 build po-r-base at 8bf8c9e33
+2026-12-11 21:57:25 CET	po-r-base	exit 0	46s	load 1.56	opts 	This is MoarVM version 2026.11-675-g8bf8c9e33 built with JIT support	8bf8c9e33
+2026-12-11 21:57:25 load 2.17 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-11 22:08:27 load 1.13 probe X7
+prefix	setting	case	exit	output
+po-r-prnt	spesh	x7:  num32-box.nqp	0	P6ONum64Box: box_n 1.5 in a loop, then getattr_n: 1.5 | P6ONum32Box: box_n 1.5 in a loop, then getattr_n: 0 | P6ONum64Box: bindattr_n 2.5, then unbox_n in a loop: 2.5 | P6ONum32Box: bindattr_n 2.5, then unbox_n in a loop: 5.315350785e-315
+po-r-prnt	nospesh	x7:  num32-box.nqp	0	P6ONum64Box: box_n 1.5 in a loop, then getattr_n: 1.5 | P6ONum32Box: box_n 1.5 in a loop, then getattr_n: 1.5 | P6ONum64Box: bindattr_n 2.5, then unbox_n in a loop: 2.5 | P6ONum32Box: bindattr_n 2.5, then unbox_n in a loop: 2.5
+po-r-base	spesh	x7:  num32-box.nqp	0	P6ONum64Box: box_n 1.5 in a loop, then getattr_n: 1.5 | P6ONum32Box: box_n 1.5 in a loop, then getattr_n: 1.5 | P6ONum64Box: bindattr_n 2.5, then unbox_n in a loop: 2.5 | P6ONum32Box: bindattr_n 2.5, then unbox_n in a loop: 2.5
+po-r-base	nospesh	x7:  num32-box.nqp	0	P6ONum64Box: box_n 1.5 in a loop, then getattr_n: 1.5 | P6ONum32Box: box_n 1.5 in a loop, then getattr_n: 1.5 | P6ONum64Box: bindattr_n 2.5, then unbox_n in a loop: 2.5 | P6ONum32Box: bindattr_n 2.5, then unbox_n in a loop: 2.5
+2026-12-11 22:08:28 load 1.13 build po-r-prnt at 8bf8c9e33
+2026-12-11 22:09:04 CET	po-r-prnt	exit 0	36s	load 1.13	opts 	This is MoarVM version 2026.11-675-g8bf8c9e33 built with JIT support	8bf8c9e33
+2026-12-11 22:09:04 load 1.07 done

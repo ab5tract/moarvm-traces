@@ -7,8 +7,9 @@ Spec:       traces/llm/specs/2026-12-11-zig-p6opaque-repr-design.md, section 1.1
 MoarVM:     zig-p6opaque at 0db6c385c; prefixes po-r-base, po-r-asan, po-r-dbug (po-prefixes.md)
 Probes:     traces/llm/bench/ob-repro/P6O-<item>/ (run.sh, the programs, out/); shared code P6O-lib.sh;
             crafted files by P6O-row.py
-Register:   cfix-open-bugs.md OB201-OB216, state rows of OB67, OB79, OB80, OB81, OB116
-Changed:    nothing in src/ (records only)
+Register:   cfix-open-bugs.md OB201-OB216, state rows of OB67, OB79, OB80, OB81, OB116; Task 2: their states
+            (section 3) and OB217
+Changed:    nothing in src/ in Task 1 (records only); Task 2: section 3
 ```
 
 ## 1. The read (Step 4)
@@ -103,3 +104,92 @@ Remarks:
   size differs from its STable's, P6opaque.c 1643; that route was not built here). It also ran
   the mixin route, which reproduces; Task 2 Step 4's condition ("a route: stop and report the fix shapes")
   is met already.
+
+## 3. The fixes (Task 2, Steps 1-5)
+
+```
+MoarVM:     zig-p6opaque, from 073598196 (the amendment's base) to f9781d4a8 (18 commits)
+Rulings:    R14-R19 (plan, "The author's rulings on the amendment")
+Scripts:    po-raw/t2/: unit.sh (zig build unit-test, selections default and -Dzig-reprs=false),
+            compare.sh (diff.sh --programs=all and the KB2/KB3 rows, po-r-prnt = the parent, po-r-base = the
+            fix), probe.sh (a P6O probe on both prefixes, outputs to ob-repro/P6O-<item>/out-t2-<name>/),
+            cycle.sh (build po-r-base, compare, probes, build po-r-prnt at the fix for the next one),
+            nox5.sh (rows 5 and 6: po-r-nox5, the commit with X5's hunk reverted in the working tree for
+            the build only), maketest.sh (nqp make test on po-r-base), handler-sets.sh (X11/X13 variant)
+Records:    po-raw/t2/<name>/ per fix: unit.tsv and logs of the row before (<name>-before) and after
+            (<name>-after), cycle.log, diff.log, the rows' logs, rows-compare.txt, maketest/
+```
+
+Every fix: the unit row (or, for a specialiser arm, the probe) fails on the parent and passes on the fix;
+`zig build unit-test` passes in both selections; diff.sh `--programs=all` reports no difference (exit 0)
+and each of the six KB2/KB3 reports (KB2 rows, KB2 part 2, KB3, each with and without the specialiser)
+has 0 differing lines between the parent and the fix, as the amendment's "unchanged" says for every row;
+nqp `make test` under po-r-base passes (150 files, 13746 tests) after each fix from row 5 on (the op
+additions) to the last.
+
+| # | Item | OB | Commit | Row (failed on the parent, then passed) | Probe on the fix (parent → fix) | Against the expected differences |
+|---|---|---|---|---|---|---|
+| 1 | OB79 | 79 | `b6250b905` | "the reader refuses a class key that is null": the load returned → refused, "Serialization error: P6opaque's class 1 of the name map has no class key." | `P6O-OB79` edited case: loads, `$!mid`/`$!top` "no such attribute" → load refused, "class 2 of the name map has no class key" (the crafted file's middle class) | unchanged, as expected |
+| 2 | OB80 | 80 | `8a6b591c3` | "the reader refuses an attribute name that is null": returned → refused, "P6opaque's name 1 of class 0 of the name map is null." | `P6O-OB80` null-name: loads, lookups throw, spesh oops (exit 1) → load refused, exit 0, no oops | unchanged |
+| 3 | X5 | 205 | `1c478d35e` | "the reader refuses a box slot whose type does not box that kind": the four rows loaded → refused, e.g. "P6opaque's uint box slot 0 is an attribute of REPR P6bigint, which compose would not make the uint box target."; five sound rows read | `P6O-X5` both edited cases loaded → refused (uint/P6bigint, int/P6int); `P6O-OB116`, `P6O-X4` edited cases refused at load | unchanged |
+| 4 | X10 + L | 210, 213 | `5eef84126` | "the reader refuses a flattened type that is not inlineable": held 0 and 40 gave the alignment/size texts → "P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque)." | `P6O-X10` and `P6O-L` edited cases: the size text → the new text | unchanged; not reproduced as a wrong layout (R19 keeps the row) |
+| 5 | OB116 | 116 | `b8cec5ae9` | no unit row (spesh arm); ops `sp_fastbox_bu` 974, `sp_fastbox_bu_ic` 975 | on po-r-nox5 (X5 reverted for the build only): spesh `box_u` of 2**63 and 2**64-1 → 9223372036854775808 and 18446744073709551615, as nospesh (Task 1: -9223372036854775808 and -1) | unchanged (no `--programs=all` program boxes a uint into a P6bigint type) |
+| 6 | X4 | 204 | `9e8300590` | no unit row (spesh arm); op `sp_p6oget_bu` 976 | po-r-nox5 at `b8cec5ae9` (parent): spesh `unbox_u` of 2**63 "Cannot unbox 64 bit wide bigint into native integer"; at `9e8300590`: 2**63, 2**64-1 right, -5 → 18446744073709551611 (wraps, R14), -2**70 "Cannot unbox negative bigint into native unsigned integer"; spesh = nospesh | unchanged |
+| 7 | X1 | 201 | `25405f5d1` | "the storage spec says once that a type with an int and a uint box target boxes an int": can_box 2 (case int+uint) → 1, 1, 1, 3 | `P6O-X1`: int+uint `0, 2, 0` → `1, 0, 0`; +num `0, 0, 4` → `1, 2, 0` | unchanged |
+| 8 | X2 | 202 | `ee4776fbe` | "an atomic object operation on a flattened attribute is refused": reference given → refused, "Can only perform atomic operations on object or atomicint attributes" | `P6O-X2` narrow: `a=-72 b=-75 c=72` → refused; cas, str: refused; reference unchanged | unchanged |
+| 9 | X3 | 203 | `4e1c94243` | "a delegate that was never bound is auto-vivified as get_attribute does": SEGV → push/elems/at_key without a value refused by VMNull ("This representation (Null) does not support positional access (for type VMNull)", "... elems ...", "... associative access ..."); with an auto-viv list: pushed, 1 element, elems 0 | `P6O-X3`: four unbound cases exit 139 → refused: nqp's `$!` attribute has the auto-viv value NQPMu (a type object, bound, then "This type (NQPMu) does not support positional operations" / "elems" / "associative operations"); `push-autoviv` → "Null does not support positional access" (see below); `push-typeobject` still exit 139 (stopped, below) | unchanged |
+| 10 | X6 | 206 | `b0f267cfe` | "binding a type object into a flattened attribute is refused": bound, read 0 → refused, "P6opaque: cannot store a type object (of type Flat) into the flattened attribute '$!x' of type Flat" (int, num, str); boxes still copied | `P6O-X6` int 73014444036, num denormal, str exit 139 → refused (R18's text); concrete unchanged | unchanged |
+| 11 | X7 | 207 | `8bf8c9e33` | no unit row (spesh arm) | `P6O-X7` spesh: num32 box 1.5 read 0 → 1.5; num32 2.5 unboxed 5.3e-315 → 2.5; num64 unchanged; census on the fix (MVM_SPESH_LOG): `box_n` and `unbox_n` lowered for P6ONum64Box only, none for P6ONum32Box | unchanged |
+| 12 | X8 | 208 | `c2c3882ee` | "an atomic integer operation on a big-integer attribute is refused": given → refused, "Can only do an atomic integer operation on an atomicint attribute"; int64 given | `P6O-X8` big: 180388626431 then exit 139 → refused; int unchanged | unchanged |
+| 13 | X11 at get_bigint_offset | 211 | `d60a84f43` | "the big-integer offset of an uncomposed type is 0": SEGV → 0 | `P6O-X11-get_bigint_offset` uncomposed spesh: still exit 139, now on the main thread (a specialiser fault of its own, below); `handler-sets.nqp` (the value set in the CATCH): uncomposed with the specialiser "last thrown" | unchanged |
+| 14 | dump leak | 215 | `b0fb57c93` | none (not compiled); `po-raw/t2/dump/dump-check.sh` compiles P6opaque.c with `DEBUG_HELPERS` and the Zig build's flags: no warning before and after, `MVM_dump_p6opaque` defined | none | unchanged (the code is not in any build) |
+| 15 | OB67 | 67 | `39ceccd1d` | "a container whose body was replaced reads its value from the new body": "fetch First, atomic load First, can store 0" → "fetch Second, atomic load Second, can store 1" | `P6O-OB67`: decont/atomicload/loop "itself", then exit 139 after the collections → "new" everywhere, exit 0, spesh and nospesh | unchanged |
+| 16 | M10 | 214 | `31db690c4` | no unit row (R16: the probe) | `P6O-M10` mixin, hot `bool_I`: 1 with spesh, 0 without → 0 with spesh (JIT and `MVM_JIT_DISABLE=1`) and without; `add_I` is not lowered there (no intcache index) | unchanged |
+| 17 | X13 | 216 | `ab565e0c7` | no unit row (spesh) | `handler-sets.nqp` composed with the specialiser, JIT and not: exit 139 → "last thrown", as nospesh; `uncomposed-bool.nqp` still exit 139 (the specialiser fault below) | unchanged: diff.sh identical, census included |
+| 18 | OB81 | 81 | `f9781d4a8` | "a repossession of another size over a sized stub with objects is refused" (`serialization_demand_test.zig`): "held size 40, REPR data the row's" (objects of 32 bytes) → refused, "Serialization error: the repossessed type Held already has objects of 32 bytes and the row needs 40."; a stub of the row's size takes the row | `P6O-OB81`: refused at the stub, as before | unchanged |
+
+OB212 (X12): not a bug (the author's ruling R14); no fix. `get_uint` is unchanged; X4's `sp_p6oget_bu` copies it.
+
+New ops (appended to `src/core/oplist`; `tools/update_ops.raku` regenerated `ops.h`, `ops.c`, `oplabels.h` and
+`lib/MAST/Ops.nqp`, which lists no specialiser-only op and is unchanged; `git diff src/core/ops.h | grep
+'^-#define MVM_OP_'` empty each time): `sp_fastbox_bu` 974, `sp_fastbox_bu_ic` 975, `sp_p6oget_bu` 976.
+New exports: `MVM_p6bigint_store_uint64_as_mp_int`, `MVM_p6bigint_get_uint64` (P6bigint.c, declared in
+P6bigint.h; P6bigint's `set_uint` and `get_uint` use them). `po-raw/t2/exports-po-r-base-f9781d4a8.txt` (`nm -D
+--defined-only` of po-r-base at the tip) is `po-raw/exports-po-r-base.txt` plus these two.
+
+Stopped, recorded, and reported (the stop rule):
+
+- **X3, `push-typeobject`.** A delegate bound to a type object (`nqp::bindattr($o, C, '$!list', NQPArray)`,
+  then `push`) still crashes: the slot is not empty, so R15's vivification does not apply, and the delegate's
+  REPR is called with a type object's absent body. Not covered by R15; shapes: refuse a delegate that is not
+  concrete (a new message, as `die_no_pos_del`), or leave it to the delegate's REPR.
+- **X3, `push-autoviv`.** R15 expected the `@!list` case to work through vivification. nqp gives an `@!`
+  attribute no REPR auto-vivification value (`nqp::getattr` of the unbound `@!list` is null on po-r-base; the
+  nqp compiler vivifies on access, not the REPR), so "as get_attribute does" is VMNull here, which refuses
+  ("This representation (Null) does not support positional access (for type VMNull)"). The fix follows the
+  ruling's letter; the unit row shows the working case with a REPR auto-viv value.
+
+New finding (not a P6opaque bug, not fixed):
+
+- **The specialiser loses a value written before a `try` that the `try` overwrites.**
+  `P6O-X11-get_bigint_offset/uncomposed-bool.nqp`'s `truth_once` sets `$answer := 'thrown'`, then in a
+  `try` `$answer := nqp::bool_I($object)`; when the `bool_I` throws, the handler path should return
+  'thrown'. Specialised (spesh and JIT alike) the first write (`set r1(2), r3(4)`) is gone and the handler
+  paths' PHIs merge `r1(0)`, never written: the sub returns NULL and the caller's `decont` crashes
+  (`interp.c:2873` under gdb on po-r-tdbg, a `-Doptimize=debug` build of `d60a84f43`, removed afterwards;
+  `out-t2-x11/spesh-handler-path.txt`). Without the specialiser: "last thrown". It was hidden behind X11's
+  crash on the specialiser's thread, and is behind X13's in the composed case. Registered as OB217 (open),
+  for the author.
+
+Deviations from the plan:
+
+- OB81's refusal is in `deserialize_stable`, next to the layout conflict check, not in
+  `exchange_with_read_aside_stable` (the exchange is written not to throw between its stores).
+- The dump's check is a compile of P6opaque.c with `DEBUG_HELPERS` and the Zig build's flags, not a scratch
+  `Configure.pl --debug` build (that writes generated files into the checkout).
+- OB116's and X4's probes ran on po-r-nox5 (X5's hunk reverted in the working tree for the build, then
+  applied again; never committed; the prefix removed afterwards), as the amendment allows ("with row 3
+  reverted locally").
+- X11's and X13's probe rows use `handler-sets.nqp`, a variant of the probe's program, because of the
+  specialiser fault above.
+- The X7 census was taken on the fix only (po-r-prnt had been rebuilt at the fix when it was taken).

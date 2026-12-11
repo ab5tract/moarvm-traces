@@ -1,0 +1,23 @@
+2026-12-11 21:42:22 load 1.64 build po-r-base at b0f267cfe
+2026-12-11 21:43:08 CET	po-r-base	exit 0	46s	load 1.64	opts 	This is MoarVM version 2026.11-674-gb0f267cfe built with JIT support	b0f267cfe
+2026-12-11 21:43:08 load 1.98 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-11 21:53:10 load 1.07 probe X6
+prefix	setting	case	exit	output
+po-r-prnt	default	x6 concrete: P6O_CASE=concrete bind-type-object.nqp	0	bound: x=12 y=0 | end
+po-r-prnt	default	x6 int: P6O_CASE=int bind-type-object.nqp	0	bound: x=73014444036 y=0 | end
+po-r-prnt	default	x6 num: P6O_CASE=num bind-type-object.nqp	0	bound: 1.445079133651e-311 | end
+po-r-prnt	default	x6 str: P6O_CASE=str bind-type-object.nqp	139	bound | timeout: the monitored command dumped core
+po-r-base	default	x6 concrete: P6O_CASE=concrete bind-type-object.nqp	0	bound: x=12 y=0 | end
+po-r-base	default	x6 int: P6O_CASE=int bind-type-object.nqp	0	refused: P6opaque: cannot store a type object (of type int) into the flattened attribute '$!x' of type int | end
+po-r-base	default	x6 num: P6O_CASE=num bind-type-object.nqp	0	refused: P6opaque: cannot store a type object (of type num) into the flattened attribute '$!n' of type num | end
+po-r-base	default	x6 str: P6O_CASE=str bind-type-object.nqp	0	refused: P6opaque: cannot store a type object (of type str) into the flattened attribute '$!s' of type str | end
+2026-12-11 21:53:11 load 1.07 build po-r-prnt at b0f267cfe
+2026-12-11 21:53:48 CET	po-r-prnt	exit 0	37s	load 1.07	opts 	This is MoarVM version 2026.11-674-gb0f267cfe built with JIT support	b0f267cfe
+2026-12-11 21:53:48 load 1.04 done

@@ -1,0 +1,6 @@
+po-r-base	MVM_SPESH_BLOCKING=1	uncomposed	exit 0	bool_I of the type object, 100000 times: last thrown|end
+po-r-base	MVM_SPESH_BLOCKING=1	composed	exit 139	timeout: the monitored command dumped core
+po-r-base	MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1	uncomposed	exit 0	bool_I of the type object, 100000 times: last thrown|end
+po-r-base	MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1	composed	exit 139	timeout: the monitored command dumped core
+po-r-base	MVM_SPESH_DISABLE=1	uncomposed	exit 0	bool_I of the type object, 100000 times: last thrown|end
+po-r-base	MVM_SPESH_DISABLE=1	composed	exit 0	bool_I of the type object, 100000 times: last thrown|end

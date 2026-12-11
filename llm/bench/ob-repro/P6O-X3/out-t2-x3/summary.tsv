@@ -1,0 +1,13 @@
+prefix	setting	case	exit	output
+po-r-prnt	default	x3 bound: P6O_CASE=bound delegates.nqp	0	case bound | elems 1 | end
+po-r-prnt	default	x3 push-unbound: P6O_CASE=push-unbound delegates.nqp	139	case push-unbound | timeout: the monitored command dumped core
+po-r-prnt	default	x3 push-autoviv: P6O_CASE=push-autoviv delegates.nqp	139	case push-autoviv | timeout: the monitored command dumped core
+po-r-prnt	default	x3 elems-unbound: P6O_CASE=elems-unbound delegates.nqp	139	case elems-unbound | timeout: the monitored command dumped core
+po-r-prnt	default	x3 atkey-unbound: P6O_CASE=atkey-unbound delegates.nqp	139	case atkey-unbound | timeout: the monitored command dumped core
+po-r-prnt	default	x3 push-typeobject: P6O_CASE=push-typeobject delegates.nqp	139	case push-typeobject | timeout: the monitored command dumped core
+po-r-base	default	x3 bound: P6O_CASE=bound delegates.nqp	0	case bound | elems 1 | end
+po-r-base	default	x3 push-unbound: P6O_CASE=push-unbound delegates.nqp	1	case push-unbound | This type (NQPMu) does not support positional operations
+po-r-base	default	x3 push-autoviv: P6O_CASE=push-autoviv delegates.nqp	1	case push-autoviv | This representation (Null) does not support positional access (for type VMNull)
+po-r-base	default	x3 elems-unbound: P6O_CASE=elems-unbound delegates.nqp	1	case elems-unbound | This type (NQPMu) does not support elems
+po-r-base	default	x3 atkey-unbound: P6O_CASE=atkey-unbound delegates.nqp	1	case atkey-unbound | This type (NQPMu) does not support associative operations
+po-r-base	default	x3 push-typeobject: P6O_CASE=push-typeobject delegates.nqp	139	case push-typeobject | timeout: the monitored command dumped core

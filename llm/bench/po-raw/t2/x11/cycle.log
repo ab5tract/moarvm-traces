@@ -1,0 +1,27 @@
+2026-12-11 22:28:56 load 1.69 build po-r-base at d60a84f43
+2026-12-11 22:29:43 CET	po-r-base	exit 0	47s	load 1.69	opts 	This is MoarVM version 2026.11-677-gd60a84f43 built with JIT support	d60a84f43
+2026-12-11 22:29:43 load 1.61 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-11 22:39:57 load 1.60 probe X11-get_bigint_offset
+prefix	setting	case	exit	output
+po-r-prnt	spesh	x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-prnt	spesh	x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-prnt	spesh	x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-prnt	nospesh	x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+po-r-prnt	nospesh	x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+po-r-prnt	nospesh	x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+po-r-base	spesh	x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-base	spesh	x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-base	spesh	x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-base	nospesh	x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+po-r-base	nospesh	x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+po-r-base	nospesh	x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+2026-12-11 22:40:00 load 1.60 build po-r-prnt at d60a84f43
+2026-12-11 22:40:37 CET	po-r-prnt	exit 0	37s	load 1.56	opts 	This is MoarVM version 2026.11-677-gd60a84f43 built with JIT support	d60a84f43
+2026-12-11 22:40:37 load 1.38 done

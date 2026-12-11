@@ -1,0 +1,22 @@
+--- x5 none: P6O_DO=box-i use-bigbox.nqp
+loaded without an exception
+box_i -1, unbox_i: caught after 0 runs: This type cannot box a native integer: P6opaque, P6OUintBox
+box_i -1, unbox_u: caught after 0 runs: This type cannot box a native integer: P6opaque, P6OUintBox
+box_i 5, unbox_i: caught after 0 runs: This type cannot box a native integer: P6opaque, P6OUintBox
+box_i 5, unbox_u: caught after 0 runs: This type cannot box a native integer: P6opaque, P6OUintBox
+end
+exit: 0
+P6OBigBoxLoaded.moarvm: version 24, STable 4 of 14 is the P6opaque type with 1 attributes; REPR data 28 bytes
+mode int-box-to-uint: the int box slot, 0 -> -1
+mode int-box-to-uint: the uint box slot, -1 -> 0
+--- x5 int-box-to-uint: P6O_DO=box-u use-bigbox.nqp
+load: caught: Serialization error: P6opaque's uint box slot 0 is an attribute of REPR P6bigint, which compose would not make the uint box target.
+end
+exit: 0
+P6OBigBoxLoaded.moarvm: version 24, STable 5 of 14 is the P6opaque type with 2 attributes; REPR data 42 bytes
+mode uint-box-to-int: the uint box slot, 0 -> -1
+mode uint-box-to-int: the int box slot, -1 -> 0
+--- x5 uint-box-to-int: P6O_DO=box-i use-bigbox.nqp
+load: caught: Serialization error: P6opaque's int box slot 0 is an attribute of REPR P6int, which compose would not make the int box target.
+end
+exit: 0

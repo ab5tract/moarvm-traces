@@ -1,0 +1,9 @@
+prefix	setting	case	exit	output
+po-r-prnt	default	x6 concrete: P6O_CASE=concrete bind-type-object.nqp	0	bound: x=12 y=0 | end
+po-r-prnt	default	x6 int: P6O_CASE=int bind-type-object.nqp	0	bound: x=73014444036 y=0 | end
+po-r-prnt	default	x6 num: P6O_CASE=num bind-type-object.nqp	0	bound: 1.445079133651e-311 | end
+po-r-prnt	default	x6 str: P6O_CASE=str bind-type-object.nqp	139	bound | timeout: the monitored command dumped core
+po-r-base	default	x6 concrete: P6O_CASE=concrete bind-type-object.nqp	0	bound: x=12 y=0 | end
+po-r-base	default	x6 int: P6O_CASE=int bind-type-object.nqp	0	refused: P6opaque: cannot store a type object (of type int) into the flattened attribute '$!x' of type int | end
+po-r-base	default	x6 num: P6O_CASE=num bind-type-object.nqp	0	refused: P6opaque: cannot store a type object (of type num) into the flattened attribute '$!n' of type num | end
+po-r-base	default	x6 str: P6O_CASE=str bind-type-object.nqp	0	refused: P6opaque: cannot store a type object (of type str) into the flattened attribute '$!s' of type str | end

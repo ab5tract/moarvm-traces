@@ -1,0 +1,25 @@
+--- x3 bound: P6O_CASE=bound delegates.nqp
+case bound
+elems 1
+end
+exit: 0
+--- x3 push-unbound: P6O_CASE=push-unbound delegates.nqp
+case push-unbound
+This type (NQPMu) does not support positional operations
+exit: 1
+--- x3 push-autoviv: P6O_CASE=push-autoviv delegates.nqp
+case push-autoviv
+This representation (Null) does not support positional access (for type VMNull)
+exit: 1
+--- x3 elems-unbound: P6O_CASE=elems-unbound delegates.nqp
+case elems-unbound
+This type (NQPMu) does not support elems
+exit: 1
+--- x3 atkey-unbound: P6O_CASE=atkey-unbound delegates.nqp
+case atkey-unbound
+This type (NQPMu) does not support associative operations
+exit: 1
+--- x3 push-typeobject: P6O_CASE=push-typeobject delegates.nqp
+case push-typeobject
+timeout: the monitored command dumped core
+exit: 139

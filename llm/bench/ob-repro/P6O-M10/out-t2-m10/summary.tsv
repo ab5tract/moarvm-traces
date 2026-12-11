@@ -1,0 +1,9 @@
+prefix	setting	case	exit	output
+po-r-prnt	spesh	m10 nonmixin: P6O_CASE=nonmixin replaced-body-bigint.nqp	0	rebless to a non-mixin type: refused: New type  for  is not a mixin type | end
+po-r-prnt	spesh	m10 mixin: P6O_CASE=mixin replaced-body-bigint.nqp	0	after rebless and a bind of 0: getattr_i 0, tostr_I 0 | bool_I in a loop: 1 | add_I in a loop: 0 | end
+po-r-prnt	nospesh	m10 nonmixin: P6O_CASE=nonmixin replaced-body-bigint.nqp	0	rebless to a non-mixin type: refused: New type  for  is not a mixin type | end
+po-r-prnt	nospesh	m10 mixin: P6O_CASE=mixin replaced-body-bigint.nqp	0	after rebless and a bind of 0: getattr_i 0, tostr_I 0 | bool_I in a loop: 0 | add_I in a loop: 0 | end
+po-r-base	spesh	m10 nonmixin: P6O_CASE=nonmixin replaced-body-bigint.nqp	0	rebless to a non-mixin type: refused: New type  for  is not a mixin type | end
+po-r-base	spesh	m10 mixin: P6O_CASE=mixin replaced-body-bigint.nqp	0	after rebless and a bind of 0: getattr_i 0, tostr_I 0 | bool_I in a loop: 0 | add_I in a loop: 0 | end
+po-r-base	nospesh	m10 nonmixin: P6O_CASE=nonmixin replaced-body-bigint.nqp	0	rebless to a non-mixin type: refused: New type  for  is not a mixin type | end
+po-r-base	nospesh	m10 mixin: P6O_CASE=mixin replaced-body-bigint.nqp	0	after rebless and a bind of 0: getattr_i 0, tostr_I 0 | bool_I in a loop: 0 | add_I in a loop: 0 | end

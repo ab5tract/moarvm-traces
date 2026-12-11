@@ -1,0 +1,13 @@
+prefix	setting	case	exit	output
+po-r-prnt	spesh	x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-prnt	spesh	x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-prnt	spesh	x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-prnt	nospesh	x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+po-r-prnt	nospesh	x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+po-r-prnt	nospesh	x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+po-r-base	spesh	x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-base	spesh	x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-base	spesh	x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp	139	timeout: the monitored command dumped core
+po-r-base	nospesh	x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+po-r-base	nospesh	x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end
+po-r-base	nospesh	x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp	0	bool_I of the type object, 100000 times: last thrown | end

@@ -1,0 +1,12 @@
+--- x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp
+bool_I of the type object, 100000 times: last thrown
+end
+exit: 0
+--- x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp
+bool_I of the type object, 100000 times: last thrown
+end
+exit: 0
+--- x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp
+bool_I of the type object, 100000 times: last thrown
+end
+exit: 0

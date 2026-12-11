@@ -1,0 +1,18 @@
+--- x2 reference: P6O_CASE=reference atomic-object.nqp
+stored; elems 2
+end
+exit: 0
+--- x2 narrow: P6O_CASE=narrow atomic-object.nqp
+before: a=0 b=7 c=9
+after: a=-72 b=-75 c=72
+end
+exit: 0
+--- x2 cas: P6O_CASE=cas atomic-object.nqp
+before: a=0 b=7 c=9
+after: a=0 b=7 c=9
+end
+exit: 0
+--- x2 str: P6O_CASE=str atomic-object.nqp
+stored; the str reads as ""
+end
+exit: 0

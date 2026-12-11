@@ -1,0 +1,111 @@
+# uncomposed-bool.nqp, case uncomposed, MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1, on po-r-base at d60a84f43 (X11 fixed).
+# The specialised truth_once before and after optimisation (MVM_SPESH_LOG): 'set r1(2), r3(4)'
+# ($answer := 'thrown') is gone after, and the handler paths' PHIs merge r1(0), never written.
+Spesh of 'truth_once' (cuid: 2, file: uncomposed-bool.nqp:23)
+
+  BB 0 (0x49e31f89770):
+    line: 23 (pc 0)
+    Instructions:
+      no_op           
+    Successors: 1, 4, 6
+    Predecessors: 
+    Dominance children: 6, 4, 1, 5, 7
+
+  BB 1 (0x49e31f897f8):
+    line: 23 (pc 0)
+    Instructions:
+      null              r0(1)
+      null              r1(1)
+      null              r3(2)
+      null              r5(1)
+      null              r7(1)
+      null              r8(2)
+      null             r10(1)
+      getcode           r7(2), coderef(???)
+      takeclosure       r7(3),   r7(2)
+      getcode           r5(2), coderef(???)
+      takeclosure       r5(3),   r5(2)
+      checkarity      liti16(1), liti16(1)
+      param_rp_o        r0(2), liti16(0)
+      paramnamesused  
+      [Annotation: Line Number: uncomposed-bool.nqp:23]
+      const_s           r2(1), lits(thrown)
+      hllboxtype_s      r3(3)
+      box_s             r3(4),   r2(1),   r3(3)
+      set               r1(2),   r3(4)
+      set               r4(1),   r5(3)
+    Successors: 2
+    Predecessors: 0
+    Dominance children: 2
+
+  BB 2 (0x49e31f89858):
+    line: 25 (pc 70)
+    Instructions:
+      [Annotation: FH Start (1)]
+...
+Spesh of 'truth_once' (cuid: 2, file: uncomposed-bool.nqp:23)
+Callsite 0x7f9b2ccc39f0 (1 args, 1 pos)
+Positional flags: obj
+
+  BB 0 (0x49e31f89770):
+    line: 23 (pc 0)
+    Instructions:
+      no_op           
+    Successors: 1, 2, 4
+    Predecessors: 
+    Dominance children: 4, 2, 1, 3, 5
+
+  BB 1 (0x49e31f897f8):
+    line: 23 (pc 0)
+    Instructions:
+      getcode           r7(2), coderef(???)
+      takeclosure       r6(1),   r7(2)
+      getcode           r5(2), coderef(???)
+      takeclosure       r4(1),   r5(2)
+      sp_getarg_o       r0(2), liti16(0)
+      [Annotation: FH Start (1)]
+      [Annotation: FH Start (0)]
+      bool_I            r9(1),   r0(2)
+      sp_fastbox_i_ic   r1(3), litui16(32), sslot(0), litui16(24),   r9(1), liti16(0)  # [000] box_i into a BOOTInt
+      goto              BB(3)
+    Successors: 3
+    Predecessors: 0
+    Dominance children: 2
+
+  BB 2 (0x49e31f89918):
+    line: 25 (pc 120)
+    Instructions:
+      [Annotation: FH Goto (0)]
+      [Annotation: FH End (0)]
+      takehandlerresult   r8(1)
+    Successors: 3
+    Predecessors: 0
+    Dominance children: 
+
+  BB 3 (0x49e31f89978):
+    line: 25 (pc 124)
+    Instructions:
+      PHI               r1(4),   r1(3),   r1(0)
+      goto              BB(5)
+    Successors: 5
+    Predecessors: 1, 2
+    Dominance children: 
+
+  BB 4 (0x49e31f899d8):
+    line: 25 (pc 136)
+    Instructions:
+      [Annotation: FH Goto (1)]
+      [Annotation: FH End (1)]
+      takehandlerresult   r3(1)
+    Successors: 5
+    Predecessors: 0
+    Dominance children: 
+
+  BB 5 (0x49e31f89a38):
+    line: 26 (pc 140)
+    Instructions:
+
+# gdb on po-r-tdbg (-Doptimize=debug, d60a84f43), same case:
+Thread 1 "moar" received signal SIGSEGV, Segmentation fault.
+MVM_interp_run (...) at ./src/core/interp.c:2873
+2873	                if (IS_CONCRETE(obj) && STABLE(obj)->container_spec) {

@@ -1,0 +1,27 @@
+2026-12-11 20:07:09 load 1.49 build po-r-base at 5eef84126
+2026-12-11 20:07:55 CET	po-r-base	exit 0	46s	load 1.49	opts 	This is MoarVM version 2026.11-668-g5eef84126 built with JIT support	5eef84126
+2026-12-11 20:07:55 load 1.27 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-11 20:18:01 load 1.18 probe X10
+prefix	setting	case	exit	output
+po-r-prnt	default	x10 flattened-to none:  use-flat.nqp	0	loaded without an exception | a: 7 | end
+po-r-prnt	default	x10 flattened-to 5:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-prnt	default	x10 flattened-to 6:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-base	default	x10 flattened-to none:  use-flat.nqp	0	loaded without an exception | a: 7 | end
+po-r-base	default	x10 flattened-to 5:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque). | end
+po-r-base	default	x10 flattened-to 6:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque). | end
+2026-12-11 20:18:02 load 1.18 probe L
+prefix	setting	case	exit	output
+po-r-prnt	default	l flattened-to 5:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-prnt	default	l flattened-to 6:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-base	default	l flattened-to 5:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque). | end
+po-r-base	default	l flattened-to 6:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque). | end
+2026-12-11 20:18:03 load 1.18 build po-r-prnt at 5eef84126
+2026-12-11 20:18:38 CET	po-r-prnt	exit 0	35s	load 1.18	opts 	This is MoarVM version 2026.11-668-g5eef84126 built with JIT support	5eef84126
+2026-12-11 20:18:38 load 1.15 done

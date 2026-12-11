@@ -1,0 +1,13 @@
+5eef84126
+ src/6model/reprs/P6bigint.c | 21 ++++++++++++++-------
+ src/6model/reprs/P6bigint.h |  1 +
+ src/6model/reprs/P6opaque.c |  7 ++++---
+ src/core/interp.c           | 36 ++++++++++++++++++++++++++++++++++++
+ src/core/oplabels.h         |  4 ++--
+ src/core/oplist             |  6 ++++++
+ src/core/ops.c              | 34 +++++++++++++++++++++++++++++++++-
+ src/core/ops.h              |  2 ++
+ src/jit/graph.c             |  2 ++
+ src/jit/x64/emit.dasc       | 28 +++++++++++++++++++++++++---
+ src/spesh/facts.c           |  2 ++
+ 11 files changed, 127 insertions(+), 16 deletions(-)
