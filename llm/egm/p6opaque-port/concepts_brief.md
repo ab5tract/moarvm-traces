@@ -464,3 +464,48 @@ all three bugs:
 6,752 stress runs, with the entry's core signature (`bench/cfix-open-bugs.md`, status 2026-12-06). It is an
 upstream defect of global destruction. The stress gate counts crashes of that signature against the
 control's rate.
+
+## Refresh against the code at `0db6c385c` (2026-12-11)
+
+The author asked for a fresh Goldfish pass before drafting: "Nothing has changed except the code". The
+concept sent to the reviewers was the 2026-12-06 decisions above, unchanged, with OB79, OB80 and OB116 to
+be fixed in C first. Seven reviewers on Opus (design, codebase-details, zoom-out, comprehension,
+implementation-readiness, structural, inventive-catalyst) read the code at `0db6c385c`; none saw this brief.
+Their full synthesis is `refresh-2026-12-11-synthesis.md` in this directory; it supersedes the analysis
+above wherever the two differ (line numbers above are pre-campaign).
+
+**Blockers it raises against the decisions above:**
+
+- **B1. "Keep the file compiled behind guards" has no build mechanism.** A selected `[zig-reprs]` line drops
+  its C file in both builds; there is no per-REPR C define; the Perl build applies every line. Five lenses
+  recommend instead moving the hook and its two helpers (P6opaque.c 1966-2629, about 660 lines) into an
+  always-compiled `P6opaque_spesh.c` exporting one `MVM_P6opaque_spesh`. That rewords decision "the hook
+  stays in C" from option (b) to option (a) of the first brief.
+- **B2. The per-slot table contradicts the guard cut,** since every C slot function is static, and a naive
+  table has three traps: C `type_object_for` hard-codes the C table; six exports call the static functions
+  directly; a slot drags its static callees. Recommended: defer the table; build it only if the whole-port
+  gate fails and a bounded hunt does not find the cause; then compile-time, by slot group, with
+  `type_object_for` and `initialize` always Zig.
+- **B3. Rule 6's list is incomplete:** candidates X1-X11, none in the register. X1 (`mk_storage_spec` adds
+  `CAN_BOX_INT` twice, so int+uint box slots report `CAN_BOX_NUM`; 721-724) was confirmed by the
+  controller. Others: atomic object stores into native slots (X2), delegate functions on an unbound
+  delegate (X3), OB116's `unbox_u` sibling (X4) and its reach from a crafted file (X5), `bind_attribute`
+  copying from a type object's body (X6), num32 box/unbox lowerings (X7), the atomic int check passing a
+  P6bigint (X8), `serialize`'s two throws without the gen2 clear (X9, OB74's P6opaque instances), the
+  inlineability check missing in the reader's first pass (X10), unchecked REPR-data reads (X11).
+  OB67 and OB81 need an in/out ruling.
+- **B4. OB79/OB80 reach eight walkers, not five,** three outside P6opaque.c. Refusing a NULL class key and a
+  NULL name in the reader's first pass fixes all of them without a layout change.
+
+**Rulings the synthesis needs** (its "Rulings needed from the author", items 1-10): the cut; the per-slot
+table; one owner for the name lookup; where each export lives and the `DEBUG_HELPERS` dump; OB79/OB80
+refuse or skip, with texts; OB116/X4/X5 delete, make unsigned, or refuse in the reader; X1-X11 bug or
+not, and OB67/OB81 in scope; the NULL-REPR-data invariant per hook; the NULL-versus-allocated table per
+field and path; M10 (specialised fixed-offset reads with a replaced body).
+
+**Correction carried:** the latest campaign's P6opaque.c changes are OB193, m1, P9, OB52 and OB78; OB141,
+OB197 and OB198 were in sc.c and MVMHash. CStruct.c and CPPStruct.c do not read P6opaque's REPR data; the
+missing readers are serialization.c 2704-2732, interp.c's `sp_p6o*` ops, containers.c, disp/program.c,
+optimize.c and reprconv.c.
+
+**Author's rulings on the refresh:** (recorded below as they are given)
