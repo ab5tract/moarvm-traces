@@ -522,3 +522,7 @@ optimize.c and reprconv.c.
    attribute name, as compose does, with new texts in the style of the campaign's refusals ("... has a
    class key that is not an object at index N", "... an attribute name that is not a string at index N";
    final wording at the fix). All eight walkers, C and Zig, stay as they are.
+4. **OB116, X4, X5 (2026-12-11): "B"** — the reader refuses a box slot that does not hold what compose
+   would put there (the uint slot only an unsigned 64-bit native, the int slot an int or a P6bigint, and so
+   on), and the two P6bigint-uint hook arms are kept, made unsigned, and throw on a negative value as
+   P6bigint's `get_uint` does; reached by a unit test.
