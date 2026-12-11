@@ -1,0 +1,18 @@
+--- src/6model/reprs/P6opaque.c 2896-2907 (MoarVM 0db6c385c)
+                            else if (value != NULL && REPR(value)->ID == MVM_REPR_ID_MVMCode) {
+                                MVMCode *code = (MVMCode*)value;
+                                MVMStaticFrame *sf = code->body.sf;
+                                fprintf(
+                                    stderr,
+                                    "=%p %s (%s/cuuid %s)",
+                                    code,
+                                    code->body.name ? MVM_string_utf8_maybe_encode_C_string(tc, code->body.name) : "<null>",
+                                    sf->body.name   ? MVM_string_utf8_maybe_encode_C_string(tc, sf->body.name)   : "<null>",
+                                    sf->body.cuuid  ? MVM_string_utf8_maybe_encode_C_string(tc, sf->body.cuuid)  : "<null>"
+                                );
+                            }
+--- where DEBUG_HELPERS is defined
+Configure.pl:568:push @cflags, '-DDEBUG_HELPERS' if $args{debug};
+(the end of the list)
+--- the frees of the dump helper (the count of MVM_free in 2846-2960)
+4

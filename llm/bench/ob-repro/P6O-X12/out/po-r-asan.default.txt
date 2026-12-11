@@ -1,0 +1,7 @@
+--- x12:  unbox-u-negative.nqp
+unbox_u 5: 5
+unbox_u -1: 18446744073709551615
+unbox_u -5: 18446744073709551611
+unbox_u -1180591620717411303424: caught: Cannot unbox negative bigint into native unsigned integer
+end
+exit: 0

@@ -91,6 +91,64 @@
 - [ ] **Step 6: The C reference.** At the last fix: rebuild `po-r-base`, `po-f-base`; KB2/KB3 rows; nqp and Rakudo `make test` through `ob-repro/maketest-driver.sh` re-pointed at `po-r-base`; the spectest (two runs, latest roast); record the commit as the C reference in `po-interlude.md`. Any new failure against `0db6c385c` (built as `po-r-base` at that commit for this comparison) stops the task for a report.
 - [ ] **Step 7: Commit** (traces, then the MoarVM pointer).
 
+#### Amendment (Task 1 Step 7, 2026-12-11): the fix rows
+
+Written by Task 1 from its probes (`traces/llm/bench/po-interlude.md`; register OB201-OB216). **Not approved
+yet: Task 2 starts only when the author has approved it** (Step 7's stop). Each row's unit test is new, in
+the file named, built on the helpers that file has (`ReprDataRow`, `RowClass`, `RowName`, `writeRow`,
+`readRowInChild`, `Types`, `newMixinType`, `changeTypeInChild`); "in a child" means the test's `childRun`
+form, which compares the child's output. Messages are the exact text the fix adds; a new message is marked
+**new** and is the author's to change. "Before/after" is the fix commit against its parent on `po-r-base`:
+`diff.sh --programs=all` and the KB2/KB3 rows; the probe column says which `P6O-*` outputs change.
+
+| # | Item | Root cause | Files | Unit row (file; test name; input; expected) | Before/after |
+|---|---|---|---|---|---|
+| 1 | OB79 (R3) | the reader stores a NULL class key; every walker stops at the first | P6opaque.c (first pass, 1362-1380) | `p6opaque_test.zig`; "the reader refuses a class key that is null"; a `ReprDataRow` of three reference attributes and the classes `{key A, slot 0}`, `{key null, slot 1}`, `{key C, slot 2}`, read in a child; **new** "Serialization error: P6opaque's class 1 of the name map has no class key." | diff.sh and KB2/KB3 unchanged; `P6O-OB79` edited case: load refused with that text |
+| 2 | OB80 (R3) | the reader stores a NULL attribute name | P6opaque.c (first pass) | the same file; "the reader refuses an attribute name that is null"; one class `{key A, names: $!a slot 0, a null name slot 1}` (a `RowName` with the string index 0: `writeRow` gets a `null` name); **new** "Serialization error: P6opaque's name 1 of class 0 of the name map is null." | unchanged; `P6O-OB80` edited case refused, no specialiser oops |
+| 3 | X5 (R4) | the box-slot check asks only "flattened" | P6opaque.c (after 1505-1519, with the tables) | the same file; "the reader refuses a box slot whose type does not box that kind"; rows of one flattened attribute: `types.bigint` in the uint box slot, an unsigned P6int (a new `Types` field `uint64`) in the int box slot, `types.str` in the num box slot; in a child each; **new** "Serialization error: P6opaque's uint box slot 0 is an attribute of REPR P6bigint, which compose would not make the uint box target." (the REPR name and kind vary); the rule is compose's (863-885: BP_INT int, BP_UINT64 uint, BP_NUM num, BP_STR str; a P6bigint is BP_INT) | unchanged; `P6O-X5` both edited cases refused; `P6O-OB116`/`P6O-X4` edited cases refused at load |
+| 4 | X10 + L (spec 3, "the reader's first pass refuses a non-inlined flattened row") | the first pass never asks `inlineable` | P6opaque.c (1306-1318) | the same file; "the reader refuses a flattened type that is not inlineable"; a row of one attribute flattened as a composed P6opaque type (`newOpaqueType` + compose), read with `held_size` 0 (the read-aside case, where the size check is skipped) and with the type's size; **new** "Serialization error: P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque)." | unchanged; `P6O-X10`/`P6O-L` edited cases refused with the new text instead of the size text. **Not reproduced as a wrong layout** (listed below too) |
+| 5 | OB116 (R13) | `box_u` arm boxes the uint64 as signed | oplist (+ generated), interp.c, facts.c, jit/graph.c, emit.dasc, P6opaque.c 2342-2376, P6bigint.c (unsigned store helper if none) | no unit row (a spesh arm; the KB3/diff programs and the probe are its test): `P6O-OB116` | `P6O-OB116` spesh: 9223372036854775808 and 18446744073709551615; diff.sh census lists `sp_fastbox_bu[_ic]` where a uint box of a P6bigint type is hot (none of `--programs=all` has one: no difference expected); OB116's crafted route is also closed by row 3, so the probe is run on the parent of row 3 or with row 3 reverted locally (not committed) |
+| 6 | X4 (R13) | `unbox_u` arm reads signed via `sp_p6oget_bi`; a known negative folds to its magnitude | as row 5; P6opaque.c 2510-2565 | none (spesh arm): `P6O-X4` | `P6O-X4` spesh: 2**63 and 2**64-1 read right; negative big: get_uint's message. **The small negative case depends on the X12 ruling (below)** |
+| 7 | X1 | `mk_storage_spec` adds `CAN_BOX_INT` twice | P6opaque.c 719-726 | the same file; "the storage spec says once that a type with an int and a uint box target boxes an int"; compose `{int64 box target, uint64 box target}` and `{…, num64 box target}`; `can_box` == 1 and == 3 | unchanged; `P6O-X1`: `1, 0, 0` and `1, 2, 0` |
+| 8 | X2 | `attribute_as_atomic` returns a flattened slot for an object kind | P6opaque.c 539-541 | the same file; "an atomic object operation on a flattened attribute is refused"; compose `{int8, int8}`, `attribute_as_atomic(MVM_reg_obj)` on slot 0 in a child; "Can only perform atomic operations on object or atomicint attributes" (the existing text) | unchanged; `P6O-X2` narrow/str: refused; cas: refused |
+| 9 | X6 | `bind_attribute` copies from a type object's body | P6opaque.c 413-417 | the same file; "binding a type object into a flattened attribute is refused"; compose `{int64}`, `bind_attribute` of `types.int64` (the type object) in a child; **new** "P6opaque: cannot store a type object (of type int) into the flattened attribute '$!x' of type …" (the format of the mismatch text at 419) | unchanged; `P6O-X6` int/num/str refused, concrete unchanged |
+| 10 | X7 | `box_n`/`unbox_n`/`decont_n` arms ignore the P6num width | P6opaque.c 2377-2408, 2566-2593 | none (spesh arm): `P6O-X7` | `P6O-X7` spesh: 1.5 and 2.5; census: no `sp_bind_n`/`sp_p6oget_n` for the num32 type; diff.sh unchanged (no num32 box target in `--programs=all`) |
+| 11 | X8 | the atomic-int check passes a P6bigint | P6opaque.c 532-534 (add `REPR(attr_st)->ID == MVM_REPR_ID_P6int`) | the same file; "an atomic integer operation on a big-integer attribute is refused"; compose `{bigint box target}`, `attribute_as_atomic(MVM_reg_int64)` slot 0 in a child; "Can only do an atomic integer operation on an atomicint attribute" (existing) | unchanged; `P6O-X8` big: refused, int unchanged |
+| 12 | X11 at `get_bigint_offset` (R7) | unchecked REPR data | P6opaque.c 2826-2834 (return 0 without REPR data) | the same file; "the big-integer offset of an uncomposed type is 0"; `MVM_p6opaque_get_bigint_offset` of `newOpaqueType(...)`.st == 0 | unchanged; `P6O-X11-get_bigint_offset` uncomposed spesh: no crash (the composed case still crashes: X13, below) |
+| 13 | dump leak | three C strings not freed | P6opaque.c 2896-2907 (`DEBUG_HELPERS`) | none in Zig (not compiled); checked by a scratch `Configure.pl --debug` build that compiles, as Task 6 does | none (not compiled in any prefix) |
+| 14 | OB67 (R6) | `value_desc_cont` reads `(char *)cont + offset` | containers.c 208-216, 332-347 (the spesh hook declines a type whose objects can have a replaced body: a mixin type, `is_mixin_type`), 364-376 | `p6opaque_test.zig`; "a container whose body was replaced reads its value from the new body"; `newMixinType` with a value_desc_cont spec (configured as the probe does, through `MVM_6model_get_container_config`), an object reblessed with `changeTypeInChild`, a value bound after; `fetch` returns the bound value | unchanged; `P6O-OB67`: decont/atomicload/loop read "new", no crash after the collections |
+| 15 | OB81 (R6) | the exchange installs a row of another size over a stub that has objects | serialization.c `exchange_with_read_aside_stable` | `serialization_demand_test.zig`; "a repossession of another size over a sized stub with objects is refused"; a hand-made context with an STable stubbed with a size and `type_has_been_used`, no REPR data, and a read-aside STable of another size; **new** "Serialization error: the repossessed type %s already has objects of %u bytes and the row needs %u." | unchanged (`P6O-OB81`'s route is refused earlier, at the stub) |
+
+**Order** (Step 1): rows 1-4 (the reader), then 5-6, 7-12, 13, 14, 15. X12 is not in it (below).
+
+**Not fixed by this amendment: the author's ruling** (each with its evidence):
+
+- **X12 (OB212): relied on.** R13 says `get_uint` throws for a negative small integer. Roast
+  `S02-types/signed-unsigned-native.t` 60-70 assigns -1 to `uint8` ... `uint` and expects 255 ... 18446744073709551615;
+  under gdb on `po-r-dbug` the path is P6bigint `get_uint` with the small value -1, from P6opaque `get_uint`
+  (676) and `MVM_repr_get_uint` (reprconv.c 770) (`P6O-X12/out/gdb-rakudo-reliance.txt`). The fix as ruled
+  would fail that test. Shapes: keep the wrap and make the big case wrap too (consistent with roast); or throw
+  for both and change Rakudo's assignment to a uint (outside this campaign).
+- **X4 (OB204), the negative case**: R13's `sp_p6oget_bu` "throws for a negative value"; the interpreter (X12)
+  wraps a small negative. Row 6 makes the specialiser equal to whatever X12's ruling makes `get_uint`.
+- **X3 (OB203): two shapes.** The delegate functions could auto-vivify the slot as `get_attribute` does (the
+  `@!list` case would then work), or throw (a new message, as `die_no_pos_del`). Reproduced: segfaults on all
+  five unbound cases (`P6O-X3/`).
+- **M10 (OB214): reproduces before OB81.** Through `rebless` to a mixin type (`P6O-M10/`: hot `bool_I` reads 1
+  with spesh, 0 without). R9 expected OB81 to close it; it does not. Shapes (spec 1.2): a `real_data` hop in
+  `sp_bool_I`/`sp_add_I`/`sp_sub_I`/`sp_mul_I` (interp.c, the JIT's forms), or `optimize.c` declining the
+  lowering for a mixin-capable type. The plan's Step 4 condition ("a route: stop and report") is met.
+- **X13 (OB216): new, outside the spec's files.** `optimize_bigint_bool_op` (and `optimize_bigint_binary_op`) lower
+  without a concreteness fact; a hot `bool_I` of a type object crashes with the JIT and without
+  (`P6O-X11-get_bigint_offset/`, case composed). The one shape seen: decline unless the operands are known
+  concrete. It touches `optimize.c`, which the plan allows only under an M10 ruling.
+- **X6 (OB206), the message**: row 9's text is new.
+- **Not reproduced**: X9 (OB209; neither throw reachable, `P6O-X9/out/source-check.txt`); X10 and L (OB210,
+  OB213; refused by the size check, the read-aside half has no route; row 4 is the spec's fix and may be
+  dropped); the X11 sites copy_to, box functions, delegates, get_boxed_ref, change_type, deserialize,
+  offset_to_attr_idx (their `P6O-X11-*` probes; R7: no check where no probe reaches); OB81 on its route
+  (`P6O-OB81/`, refused at the stub; row 15 is the spec's refusal in the exchange, tested by a unit row only).
+
 ### Task 3: The C baseline
 
 **Files:**

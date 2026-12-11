@@ -1,0 +1,23 @@
+--- ob116 none: P6O_DO=box-u use-bigbox.nqp
+loaded without an exception
+box_u 0: 0
+box_u 2147483647: 2147483647
+box_u 2147483648: 2147483648
+box_u 9223372036854775807: 9223372036854775807
+box_u 9223372036854775808: 9223372036854775808
+box_u 18446744073709551615: 18446744073709551615
+end
+exit: 0
+P6OBigBoxLoaded.moarvm: version 24, STable 4 of 14 is the P6opaque type with 1 attributes; REPR data 28 bytes
+mode int-box-to-uint: the int box slot, 0 -> -1
+mode int-box-to-uint: the uint box slot, -1 -> 0
+--- ob116 int-box-to-uint: P6O_DO=box-u use-bigbox.nqp
+loaded without an exception
+box_u 0: 0
+box_u 2147483647: 2147483647
+box_u 2147483648: 2147483648
+box_u 9223372036854775807: 9223372036854775807
+box_u 9223372036854775808: 9223372036854775808
+box_u 18446744073709551615: 18446744073709551615
+end
+exit: 0

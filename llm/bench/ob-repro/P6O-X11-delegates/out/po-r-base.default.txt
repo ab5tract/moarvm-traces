@@ -1,0 +1,12 @@
+--- x11 elems: P6O_CASE=elems uncomposed-type.nqp
+elems: caught: elems requires a concrete object (got a  type object instead)
+end
+exit: 0
+--- x11 push: P6O_CASE=push uncomposed-type.nqp
+push: caught: push_o requires a concrete object (got a  type object instead)
+end
+exit: 0
+--- x11 atkey: P6O_CASE=atkey uncomposed-type.nqp
+atkey: returned 
+end
+exit: 0

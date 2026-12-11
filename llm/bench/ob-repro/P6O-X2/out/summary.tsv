@@ -1,0 +1,13 @@
+prefix	setting	case	exit	output
+po-r-base	default	x2 reference: P6O_CASE=reference atomic-object.nqp	0	stored; elems 2 | end
+po-r-base	default	x2 narrow: P6O_CASE=narrow atomic-object.nqp	0	before: a=0 b=7 c=9 | after: a=-104 b=-63 c=72 | end
+po-r-base	default	x2 cas: P6O_CASE=cas atomic-object.nqp	0	before: a=0 b=7 c=9 | after: a=0 b=7 c=9 | end
+po-r-base	default	x2 str: P6O_CASE=str atomic-object.nqp	0	stored; the str reads as "" | end
+po-r-asan	default	x2 reference: P6O_CASE=reference atomic-object.nqp	0	stored; elems 2 | end
+po-r-asan	default	x2 narrow: P6O_CASE=narrow atomic-object.nqp	0	before: a=0 b=7 c=9 | after: a=72 b=-84 c=59 | end
+po-r-asan	default	x2 cas: P6O_CASE=cas atomic-object.nqp	0	before: a=0 b=7 c=9 | after: a=0 b=7 c=9 | end
+po-r-asan	default	x2 str: P6O_CASE=str atomic-object.nqp	0	stored; the str reads as "" | end
+po-r-dbug	default	x2 reference: P6O_CASE=reference atomic-object.nqp	0	stored; elems 2 | end
+po-r-dbug	default	x2 narrow: P6O_CASE=narrow atomic-object.nqp	0	before: a=0 b=7 c=9 | after: a=8 b=-76 c=74 | end
+po-r-dbug	default	x2 cas: P6O_CASE=cas atomic-object.nqp	0	before: a=0 b=7 c=9 | after: a=0 b=7 c=9 | end
+po-r-dbug	default	x2 str: P6O_CASE=str atomic-object.nqp	0	stored; the str reads as "" | end

@@ -1,0 +1,13 @@
+prefix	setting	case	exit	output
+po-r-base	default	x6 concrete: P6O_CASE=concrete bind-type-object.nqp	0	bound: x=12 y=0 | end
+po-r-base	default	x6 int: P6O_CASE=int bind-type-object.nqp	0	bound: x=73014444036 y=0 | end
+po-r-base	default	x6 num: P6O_CASE=num bind-type-object.nqp	0	bound: 1.445079133651e-311 | end
+po-r-base	default	x6 str: P6O_CASE=str bind-type-object.nqp	139	bound | timeout: the monitored command dumped core
+po-r-asan	default	x6 concrete: P6O_CASE=concrete bind-type-object.nqp	0	bound: x=12 y=0 | end
+po-r-asan	default	x6 int: P6O_CASE=int bind-type-object.nqp	0	bound: x=73014444036 y=0 | end
+po-r-asan	default	x6 num: P6O_CASE=num bind-type-object.nqp	0	bound: 1.445079133651e-311 | end
+po-r-asan	default	x6 str: P6O_CASE=str bind-type-object.nqp	66	bound | AddressSanitizer:DEADLYSIGNAL | ==PID==ERROR: AddressSanitizer: SEGV on unknown address ADDRESS (pc ADDRESS bp ADDRESS sp ADDRESS T0) | ==PID==The signal is caused by a READ memory access. |     #0 moar.worklistAdd src/zig/moar.zig:198:95 |     #1 6model.reprs.p6.str.gcMark src/zig/6model/reprs/p6/str.zig:123:21 |     #2 gc_mark.5811 src/6model/reprs/P6opaque.c:159:9 |     #3 gc.collect.processWorklist src/zig/gc/collect.zig:557:24 | AddressSanitizer can not provide additional info. | SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/zig/moar.zig:198:95 in moar.worklistAdd
+po-r-dbug	default	x6 concrete: P6O_CASE=concrete bind-type-object.nqp	0	bound: x=12 y=0 | end
+po-r-dbug	default	x6 int: P6O_CASE=int bind-type-object.nqp	0	bound: x=73014444036 y=0 | end
+po-r-dbug	default	x6 num: P6O_CASE=num bind-type-object.nqp	0	bound: 1.445079133651e-311 | end
+po-r-dbug	default	x6 str: P6O_CASE=str bind-type-object.nqp	139	bound | timeout: the monitored command dumped core

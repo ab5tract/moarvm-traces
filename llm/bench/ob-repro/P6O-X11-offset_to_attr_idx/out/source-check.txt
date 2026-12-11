@@ -1,0 +1,22 @@
+--- src/6model/reprs/P6opaque.c 2837-2844 (MoarVM 0db6c385c)
+MVMuint32 MVM_p6opaque_offset_to_attr_idx(MVMThreadContext *tc, MVMObject *type, size_t offset) {
+    MVMP6opaqueREPRData *repr_data = (MVMP6opaqueREPRData *)type->st->REPR_data;
+    MVMuint32 i;
+    for (i = 0; i < repr_data->num_attributes; i++)
+        if (repr_data->attribute_offsets[i] == offset)
+            return i;
+    MVM_oops(tc, "P6opaque: slot offset not found");
+}
+--- src/spesh/pea.c 391-398 (MoarVM 0db6c385c)
+/* Map an object offset to the register with its scalar replacement. The
+ * offset is an unsigned 16-bit operand: an attribute may lie at 32,768
+ * bytes or more (OB110). */
+static MVMuint16 attribute_offset_to_reg(MVMThreadContext *tc, MVMSpeshPEAAllocation *alloc,
+        MVMuint16 offset) {
+    MVMuint32 idx = MVM_p6opaque_offset_to_attr_idx(tc, alloc->type, offset);
+    return alloc->hypothetical_attr_reg_idxs[idx];
+}
+--- the callers
+src/spesh/pea.c:396:    MVMuint32 idx = MVM_p6opaque_offset_to_attr_idx(tc, alloc->type, offset);
+src/zig/6model/test/p6int_test.zig:1326:            try expectEqual(@as(u32, @intCast(attribute_index)), c.MVM_p6opaque_offset_to_attr_idx(tc, class, offset));
+src/zig/6model/test/p6int_test.zig:1478:            try expectEqual(@as(u32, @intCast(attribute_index)), c.MVM_p6opaque_offset_to_attr_idx(tc, classes.child, offset));

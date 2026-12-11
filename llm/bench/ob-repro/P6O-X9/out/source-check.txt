@@ -1,0 +1,52 @@
+--- src/6model/reprs/P6opaque.c 1658-1680 (MoarVM 0db6c385c)
+static void serialize(MVMThreadContext *tc, MVMSTable *st, void *data, MVMSerializationWriter *writer) {
+    MVMP6opaqueREPRData *repr_data = (MVMP6opaqueREPRData *)st->REPR_data;
+    MVMuint16 num_attributes;
+    MVMuint16 i;
+
+    if (!repr_data)
+        MVM_exception_throw_adhoc(tc,
+            "Representation of %s must be composed before it can be serialized", MVM_6model_get_stable_debug_name(tc, st));
+
+    num_attributes = repr_data->num_attributes;
+
+    data = MVM_p6opaque_real_data(tc, data);
+
+    for (i = 0; i < num_attributes; i++) {
+        MVMuint16  a_offset = repr_data->attribute_offsets[i];
+        MVMSTable *a_st     = repr_data->flattened_stables[i];
+        if (a_st) {
+            if (a_st->REPR->serialize)
+                a_st->REPR->serialize(tc, a_st, (char *)data + a_offset, writer);
+            else
+                MVM_exception_throw_adhoc(tc, "Missing serialize REPR function for REPR %s in type %s", a_st->REPR->name, MVM_6model_get_stable_debug_name(tc, a_st));
+        }
+        else
+--- src/6model/reprs/P6opaque.c 92-97 (MoarVM 0db6c385c)
+static MVMObject * allocate(MVMThreadContext *tc, MVMSTable *st) {
+    if (st->size)
+        return MVM_gc_allocate_object(tc, st);
+    else
+        MVM_exception_throw_adhoc(tc, "P6opaque: must compose %s before allocating", MVM_6model_get_stable_debug_name(tc, st));
+}
+--- the storage specs that say INLINED, and whether the REPR has serialize
+MultiDimArray.c:784:            spec.inlineable      = MVM_STORAGE_SPEC_INLINED;
+MultiDimArray.c:792:            spec.inlineable      = MVM_STORAGE_SPEC_INLINED;
+MultiDimArray.c:798:            spec.inlineable      = MVM_STORAGE_SPEC_INLINED;
+MultiDimArray.c:806:            spec.inlineable      = MVM_STORAGE_SPEC_INLINED;
+NativeCall.c:65:    MVM_STORAGE_SPEC_INLINED,       /* inlineable */
+P6bigint.c:164:    MVM_STORAGE_SPEC_INLINED,      /* inlineable */
+P6int.c:11:    spec->inlineable      = MVM_STORAGE_SPEC_INLINED;
+P6int.c:121:    MVM_STORAGE_SPEC_INLINED,     /* inlineable */
+P6num.c:8:    spec->inlineable      = MVM_STORAGE_SPEC_INLINED;
+P6num.c:83:    MVM_STORAGE_SPEC_INLINED,     /* inlineable */
+P6str.c:36:    MVM_STORAGE_SPEC_INLINED, /* inlineable */
+VMArray.c:1345:            spec.inlineable      = MVM_STORAGE_SPEC_INLINED;
+VMArray.c:1353:            spec.inlineable      = MVM_STORAGE_SPEC_INLINED;
+VMArray.c:1359:            spec.inlineable      = MVM_STORAGE_SPEC_INLINED;
+VMArray.c:1367:            spec.inlineable      = MVM_STORAGE_SPEC_INLINED;
+P6int: 1 serialize function
+P6num: 1 serialize function
+P6str: 1 serialize function
+P6bigint: 1 serialize function
+NativeCall: 1 serialize function

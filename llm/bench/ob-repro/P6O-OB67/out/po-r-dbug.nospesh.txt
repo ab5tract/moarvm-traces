@@ -1,0 +1,6 @@
+--- ob67:  replaced-body-container.nqp
+before: decont itself
+after rebless and a bind of new: getattr new, decont itself, atomicload itself
+decont in a loop: itself
+timeout: the monitored command dumped core
+exit: 139

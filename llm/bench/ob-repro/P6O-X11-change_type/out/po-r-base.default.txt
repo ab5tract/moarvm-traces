@@ -1,0 +1,8 @@
+--- x11 rebless: P6O_CASE=rebless uncomposed-type.nqp
+rebless: caught: New type  for  is not a mixin type
+end
+exit: 0
+--- x11 rebless-uncomposed-mixin: P6O_CASE=rebless-uncomposed-mixin uncomposed-type.nqp
+rebless-uncomposed-mixin: caught: P6opaque: must compose  before using change_type
+end
+exit: 0

@@ -1,0 +1,10 @@
+prefix	setting	case	exit	output
+po-r-base	default	x10 flattened-to none:  use-flat.nqp	0	loaded without an exception | a: 7 | end
+po-r-base	default	x10 flattened-to 5:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-base	default	x10 flattened-to 6:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-asan	default	x10 flattened-to none:  use-flat.nqp	0	loaded without an exception | a: 7 | end
+po-r-asan	default	x10 flattened-to 5:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-asan	default	x10 flattened-to 6:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-dbug	default	x10 flattened-to none:  use-flat.nqp	0	loaded without an exception | a: 7 | end
+po-r-dbug	default	x10 flattened-to 5:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end
+po-r-dbug	default	x10 flattened-to 6:  use-flat.nqp	0	load: caught: Serialization error: P6opaque's layout needs an object of 40 bytes and the type's size is 48. | end

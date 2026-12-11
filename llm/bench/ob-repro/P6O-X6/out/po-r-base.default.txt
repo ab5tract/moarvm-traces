@@ -1,0 +1,16 @@
+--- x6 concrete: P6O_CASE=concrete bind-type-object.nqp
+bound: x=12 y=0
+end
+exit: 0
+--- x6 int: P6O_CASE=int bind-type-object.nqp
+bound: x=73014444036 y=0
+end
+exit: 0
+--- x6 num: P6O_CASE=num bind-type-object.nqp
+bound: 1.445079133651e-311
+end
+exit: 0
+--- x6 str: P6O_CASE=str bind-type-object.nqp
+bound
+timeout: the monitored command dumped core
+exit: 139

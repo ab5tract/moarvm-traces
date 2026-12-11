@@ -1,0 +1,28 @@
+--- ob80 none: P6O_TYPE=P6OPairChild P6O_ATTRIBUTES=P6OPair:$!first,P6OPair:$!second,P6OPairChild:$!third,P6OPairChild:$!fourth P6O_METHOD=second use-map.nqp
+loaded without an exception
+bind P6OPair:$!first: ok
+bind P6OPair:$!second: ok
+bind P6OPairChild:$!third: ok
+bind P6OPairChild:$!fourth: ok
+read P6OPair:$!first: value of $!first
+read P6OPair:$!second: value of $!second
+read P6OPairChild:$!third: value of $!third
+read P6OPairChild:$!fourth: value of $!fourth
+method second: 100000 calls, last value of $!second
+end
+exit: 0
+P6OMapLoaded.moarvm: version 24, STable 7 of 18 is the P6opaque type with 4 attributes; REPR data 59 bytes
+mode null-name: the string-heap index of name 0 of name-map entry 1 (2 bytes) becomes 0, a null string
+--- ob80 null-name: P6O_TYPE=P6OPairChild P6O_ATTRIBUTES=P6OPair:$!first,P6OPair:$!second,P6OPairChild:$!third,P6OPairChild:$!fourth P6O_METHOD=second use-map.nqp
+loaded without an exception
+bind P6OPair:$!first: caught: equal requires a concrete string, but got null
+bind P6OPair:$!second: caught: equal requires a concrete string, but got null
+bind P6OPairChild:$!third: ok
+bind P6OPairChild:$!fourth: ok
+read P6OPair:$!first: caught: equal requires a concrete string, but got null
+read P6OPair:$!second: caught: equal requires a concrete string, but got null
+read P6OPairChild:$!third: value of $!third
+read P6OPairChild:$!fourth: value of $!fourth
+method second: 100000 calls, last 
+end
+exit: 0

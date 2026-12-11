@@ -1,0 +1,15 @@
+--- ob67:  replaced-body-container.nqp
+before: decont itself
+after rebless and a bind of new: getattr new, decont itself, atomicload itself
+decont in a loop: itself
+AddressSanitizer:DEADLYSIGNAL
+==PID==ERROR: AddressSanitizer: SEGV on unknown address ADDRESS (pc ADDRESS bp ADDRESS sp ADDRESS T0)
+==PID==The signal is caused by a READ memory access.
+==PID==HINT: address points to the zero page.
+    #0 MVM_spesh_log_decont src/spesh/log.c:168:79
+    #1 MVM_interp_run src/core/interp.c:2880:21
+    #2 main src/vm/moar/runner/main.c:369:5
+    #3 ADDRESS  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/spesh/log.c:168:79 in MVM_spesh_log_decont
+exit: 66

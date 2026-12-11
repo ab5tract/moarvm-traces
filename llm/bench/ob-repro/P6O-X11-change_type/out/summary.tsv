@@ -1,0 +1,7 @@
+prefix	setting	case	exit	output
+po-r-base	default	x11 rebless: P6O_CASE=rebless uncomposed-type.nqp	0	rebless: caught: New type  for  is not a mixin type | end
+po-r-base	default	x11 rebless-uncomposed-mixin: P6O_CASE=rebless-uncomposed-mixin uncomposed-type.nqp	0	rebless-uncomposed-mixin: caught: P6opaque: must compose  before using change_type | end
+po-r-asan	default	x11 rebless: P6O_CASE=rebless uncomposed-type.nqp	0	rebless: caught: New type  for  is not a mixin type | end
+po-r-asan	default	x11 rebless-uncomposed-mixin: P6O_CASE=rebless-uncomposed-mixin uncomposed-type.nqp	0	rebless-uncomposed-mixin: caught: P6opaque: must compose  before using change_type | end
+po-r-dbug	default	x11 rebless: P6O_CASE=rebless uncomposed-type.nqp	0	rebless: caught: New type  for  is not a mixin type | end
+po-r-dbug	default	x11 rebless-uncomposed-mixin: P6O_CASE=rebless-uncomposed-mixin uncomposed-type.nqp	0	rebless-uncomposed-mixin: caught: P6opaque: must compose  before using change_type | end

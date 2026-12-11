@@ -1,0 +1,16 @@
+prefix	setting	case	exit	output
+po-r-base	default	x11 unbox_i: P6O_CASE=unbox_i uncomposed-type.nqp	0	unbox_i: caught: Cannot unbox a type object () to an int. | end
+po-r-base	default	x11 unbox_n: P6O_CASE=unbox_n uncomposed-type.nqp	0	unbox_n: caught: Cannot unbox a type object () to a num. | end
+po-r-base	default	x11 unbox_s: P6O_CASE=unbox_s uncomposed-type.nqp	0	unbox_s: caught: Cannot unbox a type object () to a str. | end
+po-r-base	default	x11 unbox_u: P6O_CASE=unbox_u uncomposed-type.nqp	0	unbox_u: caught: Cannot unbox a P6opaque () type object | end
+po-r-base	default	x11 box_i: P6O_CASE=box_i uncomposed-type.nqp	0	box_i: caught: P6opaque: must compose  before allocating | end
+po-r-asan	default	x11 unbox_i: P6O_CASE=unbox_i uncomposed-type.nqp	0	unbox_i: caught: Cannot unbox a type object () to an int. | end
+po-r-asan	default	x11 unbox_n: P6O_CASE=unbox_n uncomposed-type.nqp	0	unbox_n: caught: Cannot unbox a type object () to a num. | end
+po-r-asan	default	x11 unbox_s: P6O_CASE=unbox_s uncomposed-type.nqp	0	unbox_s: caught: Cannot unbox a type object () to a str. | end
+po-r-asan	default	x11 unbox_u: P6O_CASE=unbox_u uncomposed-type.nqp	0	unbox_u: caught: Cannot unbox a P6opaque () type object | end
+po-r-asan	default	x11 box_i: P6O_CASE=box_i uncomposed-type.nqp	0	box_i: caught: P6opaque: must compose  before allocating | end
+po-r-dbug	default	x11 unbox_i: P6O_CASE=unbox_i uncomposed-type.nqp	0	unbox_i: caught: Cannot unbox a type object () to an int. | end
+po-r-dbug	default	x11 unbox_n: P6O_CASE=unbox_n uncomposed-type.nqp	0	unbox_n: caught: Cannot unbox a type object () to a num. | end
+po-r-dbug	default	x11 unbox_s: P6O_CASE=unbox_s uncomposed-type.nqp	0	unbox_s: caught: Cannot unbox a type object () to a str. | end
+po-r-dbug	default	x11 unbox_u: P6O_CASE=unbox_u uncomposed-type.nqp	0	unbox_u: caught: Cannot unbox a P6opaque () type object | end
+po-r-dbug	default	x11 box_i: P6O_CASE=box_i uncomposed-type.nqp	0	box_i: caught: P6opaque: must compose  before allocating | end

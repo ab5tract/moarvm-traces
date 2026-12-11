@@ -1,0 +1,10 @@
+prefix	setting	case	exit	output
+po-r-base	default	x11 elems: P6O_CASE=elems uncomposed-type.nqp	0	elems: caught: elems requires a concrete object (got a  type object instead) | end
+po-r-base	default	x11 push: P6O_CASE=push uncomposed-type.nqp	0	push: caught: push_o requires a concrete object (got a  type object instead) | end
+po-r-base	default	x11 atkey: P6O_CASE=atkey uncomposed-type.nqp	0	atkey: returned  | end
+po-r-asan	default	x11 elems: P6O_CASE=elems uncomposed-type.nqp	0	elems: caught: elems requires a concrete object (got a  type object instead) | end
+po-r-asan	default	x11 push: P6O_CASE=push uncomposed-type.nqp	0	push: caught: push_o requires a concrete object (got a  type object instead) | end
+po-r-asan	default	x11 atkey: P6O_CASE=atkey uncomposed-type.nqp	0	atkey: returned  | end
+po-r-dbug	default	x11 elems: P6O_CASE=elems uncomposed-type.nqp	0	elems: caught: elems requires a concrete object (got a  type object instead) | end
+po-r-dbug	default	x11 push: P6O_CASE=push uncomposed-type.nqp	0	push: caught: push_o requires a concrete object (got a  type object instead) | end
+po-r-dbug	default	x11 atkey: P6O_CASE=atkey uncomposed-type.nqp	0	atkey: returned  | end

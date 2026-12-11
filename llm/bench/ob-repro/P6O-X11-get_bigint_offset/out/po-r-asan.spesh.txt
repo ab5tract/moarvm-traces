@@ -1,0 +1,41 @@
+--- x11 get_bigint_offset composed: P6O_CASE=composed uncomposed-bool.nqp
+AddressSanitizer:DEADLYSIGNAL
+==PID==ERROR: AddressSanitizer: SEGV on unknown address (pc ADDRESS bp ADDRESS sp ADDRESS T0)
+==PID==The signal is caused by a READ memory access.
+==PID==HINT: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+    #0 ADDRESS  (<unknown module>)
+    #1 MVM_jit_code_enter src/jit/interface.c:12:5
+    #2 MVM_interp_run src/core/interp.c:6536:17
+    #3 main src/vm/moar/runner/main.c:369:5
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (<unknown module>) 
+exit: 66
+--- x11 get_bigint_offset uncomposed: P6O_CASE=uncomposed uncomposed-bool.nqp
+AddressSanitizer:DEADLYSIGNAL
+==PID==ERROR: AddressSanitizer: SEGV on unknown address ADDRESS (pc ADDRESS bp ADDRESS sp ADDRESS T1)
+==PID==The signal is caused by a READ memory access.
+==PID==HINT: address points to the zero page.
+    #0 MVM_p6opaque_get_bigint_offset src/6model/reprs/P6opaque.c:2828:20
+    #1 optimize_bigint_bool_op src/spesh/optimize.c:1945:28
+    #2 optimize_bb_switch src/spesh/optimize.c:2308:13
+    #3 optimize_bb src/spesh/optimize.c:2420:9
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c:2828:20 in MVM_p6opaque_get_bigint_offset
+Thread T1 created by T0 here:
+    #0 pthread_create src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_interceptors.cpp:317:3
+    #1 uv_thread_create_ex src/unix/thread.c:181:9
+    #2 uv_thread_create src/unix/thread.c:129:10
+    #3 MVM_thread_run src/core/threads.c:186:18
+exit: 66
+--- x13 composed without the JIT: P6O_CASE=composed MVM_JIT_DISABLE=1 uncomposed-bool.nqp
+AddressSanitizer:DEADLYSIGNAL
+==PID==ERROR: AddressSanitizer: SEGV on unknown address (pc ADDRESS bp ADDRESS sp ADDRESS T0)
+==PID==The signal is caused by a READ memory access.
+==PID==HINT: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+    #0 MVM_interp_run src/core/interp.c
+    #1 main src/vm/moar/runner/main.c:369:5
+    #2 ADDRESS  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #3 ADDRESS in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c in MVM_interp_run
+exit: 66

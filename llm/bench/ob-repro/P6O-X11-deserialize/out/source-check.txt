@@ -1,0 +1,10 @@
+--- src/6model/reprs/P6opaque.c 1638-1646 (MoarVM 0db6c385c)
+/* Deserializes the data. */
+static void deserialize(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void *data, MVMSerializationReader *reader) {
+    MVMP6opaqueREPRData *repr_data = (MVMP6opaqueREPRData *)st->REPR_data;
+    MVMuint16 num_attributes = repr_data->num_attributes;
+    MVMuint16 i;
+    if (root->header.size != st->size && !((MVMP6opaque*)root)->body.replaced) {
+        allocate_replaced_body(tc, root, st);
+    }
+    data = MVM_p6opaque_real_data(tc, data);

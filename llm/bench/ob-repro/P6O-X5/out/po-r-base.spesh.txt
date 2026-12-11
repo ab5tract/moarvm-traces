@@ -1,0 +1,32 @@
+--- x5 none: P6O_DO=box-i use-bigbox.nqp
+loaded without an exception
+box_i -1, unbox_i: caught after 0 runs: This type cannot box a native integer: P6opaque, P6OUintBox
+box_i -1, unbox_u: caught after 0 runs: This type cannot box a native integer: P6opaque, P6OUintBox
+box_i 5, unbox_i: caught after 0 runs: This type cannot box a native integer: P6opaque, P6OUintBox
+box_i 5, unbox_u: caught after 0 runs: This type cannot box a native integer: P6opaque, P6OUintBox
+end
+exit: 0
+P6OBigBoxLoaded.moarvm: version 24, STable 4 of 14 is the P6opaque type with 1 attributes; REPR data 28 bytes
+mode int-box-to-uint: the int box slot, 0 -> -1
+mode int-box-to-uint: the uint box slot, -1 -> 0
+--- x5 int-box-to-uint: P6O_DO=box-u use-bigbox.nqp
+loaded without an exception
+box_u 0: 0
+box_u 2147483647: 2147483647
+box_u 2147483648: 2147483648
+box_u 9223372036854775807: 9223372036854775807
+box_u 9223372036854775808: -9223372036854775808
+box_u 18446744073709551615: -1
+end
+exit: 0
+P6OBigBoxLoaded.moarvm: version 24, STable 5 of 14 is the P6opaque type with 2 attributes; REPR data 42 bytes
+mode uint-box-to-int: the uint box slot, 0 -> -1
+mode uint-box-to-int: the int box slot, -1 -> 0
+--- x5 uint-box-to-int: P6O_DO=box-i use-bigbox.nqp
+loaded without an exception
+box_i -1, unbox_i: -1
+box_i -1, unbox_u: 18446744073709551615
+box_i 5, unbox_i: 5
+box_i 5, unbox_u: 5
+end
+exit: 0

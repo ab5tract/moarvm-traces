@@ -1,0 +1,6 @@
+--- x7:  num32-box.nqp
+P6ONum64Box: box_n 1.5 in a loop, then getattr_n: 1.5
+P6ONum32Box: box_n 1.5 in a loop, then getattr_n: 1.5
+P6ONum64Box: bindattr_n 2.5, then unbox_n in a loop: 2.5
+P6ONum32Box: bindattr_n 2.5, then unbox_n in a loop: 2.5
+exit: 0

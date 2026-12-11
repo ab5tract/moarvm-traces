@@ -1,0 +1,29 @@
+roast 9d4a9873c <rakudo>/t/spec/S02-types/signed-unsigned-native.t lines 60-70:
+my uint8  $u8  = -1;
+my uint16 $u16 = -1;
+my uint32 $u32 = -1;
+my uint64 $u64 = -1;
+my uint   $u   = -1;
+
+is $u8,                   255, 'is unsigned 8 ok';
+is $u16,                65535, 'is unsigned 16 ok';
+is $u32,           4294967295, 'is unsigned 32 ok';
+is $u64, 18446744073709551615, 'is unsigned 64 ok';
+is $u,   18446744073709551615, 'is unsigned ok';
+--- gdb, rakudo-m on po-r-dbug:
+No source file named P6bigint.c.
+Breakpoint 1 (P6bigint.c:get_uint) pending.
+process 973275 is executing new program: <home>/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/p6/runner/bin/moar
+P6bigint get_uint: smallint flag ffffffff value 192
+#0  get_uint (tc=ADDRESS, st=ADDRESS, root=ADDRESS, data=ADDRESS) at ./src/6model/reprs/P6bigint.c:141
+#1  ADDRESS in get_uint (tc=ADDRESS, st=ADDRESS, root=ADDRESS, data=ADDRESS) at ./src/6model/reprs/P6opaque.c:676
+#2  ADDRESS in MVM_repr_get_uint (tc=ADDRESS, obj=ADDRESS) at ./src/6model/reprconv.c:770
+P6bigint get_uint: smallint flag ffffffff value -1
+#0  get_uint (tc=ADDRESS, st=ADDRESS, root=ADDRESS, data=ADDRESS) at ./src/6model/reprs/P6bigint.c:141
+#1  ADDRESS in get_uint (tc=ADDRESS, st=ADDRESS, root=ADDRESS, data=ADDRESS) at ./src/6model/reprs/P6opaque.c:676
+#2  ADDRESS in MVM_repr_get_uint (tc=ADDRESS, obj=ADDRESS) at ./src/6model/reprconv.c:770
+P6bigint get_uint: smallint flag ffffffff value -1
+#0  get_uint (tc=ADDRESS, st=ADDRESS, root=ADDRESS, data=ADDRESS) at ./src/6model/reprs/P6bigint.c:141
+#1  ADDRESS in get_uint (tc=ADDRESS, st=ADDRESS, root=ADDRESS, data=ADDRESS) at ./src/6model/reprs/P6opaque.c:676
+#2  ADDRESS in MVM_repr_get_uint (tc=ADDRESS, obj=ADDRESS) at ./src/6model/reprconv.c:770
+255 18446744073709551615
