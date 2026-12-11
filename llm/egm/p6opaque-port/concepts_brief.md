@@ -509,3 +509,8 @@ missing readers are serialization.c 2704-2732, interp.c's `sp_p6o*` ops, contain
 optimize.c and reprconv.c.
 
 **Author's rulings on the refresh:** (recorded below as they are given)
+
+1. **The cut (2026-12-11): "C"** — port the hook too, as the campaign's last task. This replaces the
+   2026-12-06 decision "keep the file compiled behind guards" (B1). P6opaque.c is then dropped whole by the
+   existing `[zig-reprs]` line, as for VMArray and the P6 family; the name lookup has one owner (Zig), so
+   ruling 3 is moot, and every export moves to Zig (ruling 4 reduces to the `DEBUG_HELPERS` dump).
