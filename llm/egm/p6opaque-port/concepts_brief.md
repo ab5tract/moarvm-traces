@@ -545,3 +545,22 @@ optimize.c and reprconv.c.
    refusal: the records task probes for a non-mixin object with a replaced body; if none can be built after
    OB81's fix, M10 is recorded as closed by it; if one can, the specialised reads (`sp_add_I`, `sp_bool_I`,
    the hook's non-mixin arms, `get_bigint_offset`) follow the replaced body, in C first.
+10. **The `DEBUG_HELPERS` dump (2026-12-11): "A"** — ported to Zig, compiled under a new zig build option
+    `-Ddebug-helpers` that defines `DEBUG_HELPERS` for the C files that use it (`bytecodedump.c`,
+    `spesh/dump.c`, `strings/utf8.c`) with the same meaning as Perl's `--debug`; one test calls it.
+
+**Consequences of the rulings, not separately asked:**
+- With the hook ported (ruling 1), M11 (the departure from precedent) is moot, and the docs need no
+  "split REPR" subsection; the spesh hook is the campaign's last port task, with the census and the
+  specialiser-off/blocking runs of M7 as its evidence.
+- The allocator decision of 2026-12-06 stands with M5's wording: the raw length-ignoring calls of
+  `moar.mvm_allocator` as VMArray uses them, plus two named helpers beside it, calloc and the safepoint free
+  (`moar.freeAtSafepoint`). The later Zig-allocator step can cover only blocks that never leave Zig;
+  replaced bodies and exchanged REPR data stay `MVM_malloc`-backed. The per-slot table, if ever built
+  (ruling 2), is valid only under the `MVM_malloc` allocator and is retired before that step.
+- The interlude before the port therefore holds: OB79/OB80 (reader refusals), OB116/X4/X5 (reader check,
+  unsigned arms), X1-X3 and X6-X10 (probe, register, fix), OB67, OB81, the X11 sites that reproduce, and
+  M10's probe; each one commit per root cause with a test that fails first, in C (and in the merged Zig
+  REPRs where they share the code).
+- The synthesis's Stage 1 (the C baseline: `p6opaque_vtable_c.tsv`, a `--programs=p6opaque` set in
+  `diff.sh`, a P6opaque spesh census, layout probes) needs no ruling.
