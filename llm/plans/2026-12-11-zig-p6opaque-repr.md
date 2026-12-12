@@ -167,6 +167,18 @@ form, which compares the child's output. Messages are the exact text the fix add
 - **X6 (OB206): the proposed message is accepted** (R18).
 - **Row 4 (X10 + L): kept** (R19), with its new message.
 
+**The author's rulings after Task 2's fixes (2026-12-12; spec R20-R23):**
+- **X3's type-object case (OB203 remainder): register only** (R20). A delegate bound to a type object stays
+  open in the register; no fix in this campaign; the Zig copies the C there (the case is recorded, not
+  reproduced on purpose by any test).
+- **X3's nqp `@!list` case: the refusal is accepted** (R21). Auto-vivification applies only where the REPR
+  has an auto-viv value; otherwise "Null does not support positional access".
+- **OB217 (specialiser drops a write before a `try`): register only** (R22).
+- **OB81's mechanism** (R23, after the review found the `type_has_been_used` test never set for P6opaque):
+  `stub_object` in `src/6model/serialization.c` marks the type used (`MVM_6model_note_type_used`) when it
+  allocates stub objects; the unit row no longer sets the flag by hand; the list in `6model.h` 362-386
+  gains the new setter.
+
 ### Task 3: The C baseline
 
 **Files:**

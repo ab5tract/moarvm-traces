@@ -35,6 +35,10 @@ review the same day. R8 is the controller's mechanical decision, not the author'
 | R17 | X13 (new: bigint lowerings without a concreteness fact) | fixed in the interlude: `optimize.c` declines unless the operands are known concrete |
 | R18 | X6 | the new message as proposed in the amendment |
 | R19 | X10 + L | the reader's explicit refusal is kept although neither reproduced |
+| R20 | X3, a delegate bound to a type object | register only; stays open |
+| R21 | X3, nqp `@!list` without an auto-viv value | the refusal is accepted |
+| R22 | OB217 (specialiser, write before `try` dropped) | register only |
+| R23 | OB81's "stub already has objects" | `stub_object` marks the type used; replaces the spec's reliance on P6opaque setting `type_has_been_used` |
 
 Task split: one task for everything but the hook (the author, 2026-12-11). Hunt bound: three hypotheses
 (the author, 2026-12-11).
