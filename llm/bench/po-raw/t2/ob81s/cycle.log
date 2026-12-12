@@ -1,0 +1,15 @@
+2026-12-12 08:31:46 load 1.39 build po-r-base at 586313d49
+2026-12-12 08:32:32 CET	po-r-base	exit 0	46s	load 1.39	opts 	This is MoarVM version 2026.11-684-g586313d49 built with JIT support	586313d49
+2026-12-12 08:32:32 load 1.32 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-12 08:42:59 load 1.10 probe OB81
+cut: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/ob-repro/P6O-OB81/out-t2-ob81s/summary.tsv: No such file or directory
+2026-12-12 08:43:01 load 1.10 build po-r-prnt at 586313d49
+2026-12-12 08:43:37 CET	po-r-prnt	exit 0	36s	load 1.10	opts 	This is MoarVM version 2026.11-684-g586313d49 built with JIT support	586313d49
+2026-12-12 08:43:37 load 1.05 done

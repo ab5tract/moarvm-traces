@@ -1,0 +1,13 @@
+2026-12-12 08:47:22 load 1.61 build po-r-base at 5b1767821
+2026-12-12 08:48:11 CET	po-r-base	exit 0	49s	load 1.61	opts 	This is MoarVM version 2026.11-686-g5b1767821 built with JIT support	5b1767821
+2026-12-12 08:48:11 load 1.60 compare
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-12 08:58:20 load 1.07 build po-r-prnt at 5b1767821
+2026-12-12 08:58:56 CET	po-r-prnt	exit 0	36s	load 1.07	opts 	This is MoarVM version 2026.11-686-g5b1767821 built with JIT support	5b1767821
+2026-12-12 08:58:56 load 1.04 done

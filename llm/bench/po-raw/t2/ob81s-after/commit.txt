@@ -1,0 +1,6 @@
+9b66c8693
+ src/6model/6model.h                               |  6 ++-
+ src/6model/serialization.c                        | 12 +++--
+ src/zig/6model/reprs/p6/shared.zig                |  4 +-
+ src/zig/6model/test/serialization_demand_test.zig | 60 ++++++++++++++++-------
+ 4 files changed, 60 insertions(+), 22 deletions(-)

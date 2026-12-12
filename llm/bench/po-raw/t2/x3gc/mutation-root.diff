@@ -1,0 +1,13 @@
+diff --git a/src/6model/reprs/P6opaque.c b/src/6model/reprs/P6opaque.c
+index e99d0f748..606de2535 100644
+--- a/src/6model/reprs/P6opaque.c
++++ b/src/6model/reprs/P6opaque.c
+@@ -1896,7 +1896,7 @@ static MVMObject * get_delegate(MVMThreadContext *tc, MVMP6opaqueREPRData *repr_
+             MVM_gc_root_temp_push(tc, (MVMCollectable **)key);
+             num_kept_roots++;
+         }
+-        MVMROOT2(tc, auto_viv_value, root) {
++        MVMROOT(tc, auto_viv_value) {
+             delegate = REPR(auto_viv_value)->allocate(tc, STABLE(auto_viv_value));
+             MVMROOT(tc, delegate) {
+                 REPR(auto_viv_value)->copy_to(tc, STABLE(auto_viv_value), OBJECT_BODY(auto_viv_value),

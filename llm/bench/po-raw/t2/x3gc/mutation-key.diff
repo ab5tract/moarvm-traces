@@ -1,0 +1,13 @@
+diff --git a/src/6model/reprs/P6opaque.c b/src/6model/reprs/P6opaque.c
+index e99d0f748..837b19ada 100644
+--- a/src/6model/reprs/P6opaque.c
++++ b/src/6model/reprs/P6opaque.c
+@@ -1892,7 +1892,7 @@ static MVMObject * get_delegate(MVMThreadContext *tc, MVMP6opaqueREPRData *repr_
+             MVM_gc_root_temp_push(tc, (MVMCollectable **)&(value->o));
+             num_kept_roots++;
+         }
+-        if (key) {
++        if (0 /* key not rooted */) {
+             MVM_gc_root_temp_push(tc, (MVMCollectable **)key);
+             num_kept_roots++;
+         }

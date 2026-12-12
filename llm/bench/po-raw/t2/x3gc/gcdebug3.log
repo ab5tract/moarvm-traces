@@ -1,0 +1,135 @@
+load 1.80 2026-12-12 09:02:32 zig build unit-test --summary all -Dgc-debug=3
+unit-test
++- run test hash-str-test 102 pass, 7 skip, 1 fail (110 total)
+error: 'test.str_test.test.hash of a string equals MVM_string_hash_code and is stable across calls' failed:
+       expected 0, found 17289301308300324847
+failed command: ./.zig-cache/o/a4a2f9dcbde8b7e5b9583d7b849a7cdf/hash-str-test --cache-dir=./.zig-cache --seed=0xb4a6feaf --listen=-
+
+unit-test
++- run test repr-test 163 pass, 22 fail, 20 crash (205 total)
+error: 'test.vmarray_elements_test.test.aslice copies the inclusive range, negative ends from the end' terminated with signal SEGV
+error: 'test.vmarray_elements_test.test.asplice inserts, deletes and replaces, also at offset 0 with start > 0' terminated with signal SEGV
+error: 'test.vmarray_elements_test.test.asplice and aslice copy from another kind as the C's at_pos and bind_pos convert' terminated with signal SEGV
+error: 'test.vmarray_elements_test.test.a collection marks exactly the live range' exited with code 1 with stderr:
+       MoarVM panic: Invalid owner in item added to GC worklist
+error: 'test.vmarray_elements_test.test.gcMark presizes and adds in index order' exited with code 1 with stderr:
+       MoarVM panic: Invalid owner in item added to GC worklist
+error: 'test.vmarray_elements_test.test.elems, dimensions, multidim access, storage specs, atomics, unmanaged size, copyTo and gcFree' terminated with signal SEGV
+error: 'test.vmarray_elements_test.test.growing to within 4096 of 2**64 elements throws instead of wrapping, and leaves the array' terminated with signal SEGV
+error: 'test.vmarray_elements_test.test.where the C reads through NULL the Zig array faults with SIGSEGV too' failed:
+       expected 2, found 17289301308300324847
+error: 'test.vmarray_elements_test.test.a splice from a non-empty source that is not a VMArray throws before changing anything' terminated with signal SEGV
+error: 'test.vmarray_elements_test.test.a splice between kinds whose registers would be reinterpreted throws; the others copy' failed:
+       child output lacks "state: elems=2 start=0 ssize=8 bytes=0104":
+       Unhandled exception: MVMArray: Cannot splice from an array of objects into an array of unsigned integers
+       state: elems=0 start=13510798882111489 ssize=3516793883520 bytes=
+error: 'test.vmarray_elements_test.test.on a stubbed STable without REPR data an empty array is left alone where the C does not read it' failed:
+       expected 0, found 17289301308300324847
+error: 'test.vmarray_elements_test.test.the linked library's array and E keep elems, start and ssize alike, step by step' terminated with signal SEGV
+error: 'test.vmarray_elements_test.test.a pop or unshift with the wrong register kind throws and leaves the array as it was' failed:
+       child output lacks "Unhandled exception: MVMArray: pop expected object register
+       ":
+       
+       (signal .ALRM, exit null)
+error: 'test.vmarray_elements_test.test.a rejected push leaves the array as it was' terminated with signal SEGV
+error: 'test.vmarray_elements_test.test.a rejected bind_pos leaves the array as it was' failed:
+       child output lacks "Unhandled exception: MVMArray: bindpos expected object register
+       ":
+       
+       (signal .ALRM, exit null)
+error: 'test.vmarray_elements_test.test.bind_pos with a negative index and the wrong kind' failed:
+       child output lacks "Unhandled exception: MVMArray: bindpos expected object register
+       ":
+       
+       (signal .ALRM, exit null)
+error: 'test.vmarray_elements_test.test.asplice refuses a type object as source' terminated with signal SEGV
+error: 'test.vmarray_elements_test.test.aslice refuses a type object as source' failed:
+       child output lacks "Unhandled exception: MVMArray: Cannot slice from a type object
+       ":
+       
+       (signal .ALRM, exit null)
+error: 'test.vmarray_elements_test.test.read_buf and write_buf compare the offset with elems first: nothing past the window, no wrapped byte offset' failed:
+       child output lacks "Unhandled exception: MVMArray: read_buf out of bounds offset 2 start 2 elems 2 count 8
+       ":
+       read 6192531093061645
+       returned
+       state: elems=6 start=2 ssize=8 bytes=f00617e133040000d00617e133040000000717e133040000e00617e133040000100717e133040000f00617e133040000
+       
+       (signal null, exit 0)
+error: 'test.vmarray_elements_test.test.a composed array type may not change its element kind; a failed compose changes nothing' failed:
+       child output lacks "Unhandled exception: MVMArray: Type <anon> is already composed with another element kind
+       ":
+       
+       (signal .ALRM, exit null)
+error: 'test.vmarray_elements_test.test.compose refuses integer element types narrower than 8 bits' failed:
+       child output lacks "Unhandled exception: MVMArray: Cannot compose an array of 4-bit integers, element types need at least 8 bits
+       ":
+       
+       (signal .ALRM, exit null)
+error: 'test.vmarray_elements_test.test.recompose message names an anonymous type <anon>' failed:
+       child output lacks "Unhandled exception: MVMArray: Type <anon> is already composed with another element kind
+       ":
+       
+       (signal .ALRM, exit null)
+error: 'test.vmarray_elements_test.test.an array type's used byte is set where an array is allocated and where the type is read; an element type's where an array type takes its kind from it' exited with code 1 with stderr:
+       MoarVM panic: Invalid assignment (maybe of heap frame to stack frame?)
+error: 'test.vmarray_elements_test.test.read_buf and write_buf name integer or num' failed:
+       child output lacks "Unhandled exception: MVMArray: write_buf requires an integer or num type
+       ":
+       
+       (signal .ALRM, exit null)
+error: 'test.vmarray_elements_test.test.deserialize refuses a size it cannot allocate' failed:
+       child output lacks "Unhandled exception: Unable to allocate an array of 9223372036854775808 elements
+       ":
+       
+       (signal .ALRM, exit null)
+       kind obj, library false, count 9223372036854775808
+error: 'test.vmarray_serial_test.test.an empty array deserialized has no storage and then behaves as a fresh one' terminated with signal SEGV
+error: 'test.vmarray_serial_test.test.serialize writes the library's bytes and deserialize reads them back, for every numeric kind' terminated with signal SEGV
+error: 'test.vmarray_serial_test.test.the Zig table's allocate slot marks the type as used before it allocates' exited with code 1 with stderr:
+       MoarVM panic: Invalid assignment (maybe of heap frame to stack frame?)
+error: 'test.p6int_test.test.the type's used byte and the REPR data's composed byte are set where the type is used and composed' exited with code 1 with stderr:
+       MoarVM panic: Invalid assignment (maybe of heap frame to stack frame?)
+error: 'test.p6num_test.test.the type's used byte and the REPR data's composed byte are set where the type is used and composed' exited with code 1 with stderr:
+       MoarVM panic: Invalid assignment (maybe of heap frame to stack frame?)
+error: 'test.p6str_test.test.the write barriers of set_str and copy_to are on the root, whose body the slot lies in' exited with code 1 with stderr:
+       MoarVM panic: Collectable 0x25172000100 in fromspace accessed
+error: 'test.p6str_test.test.a collection moves the string of a live box and the box reads it at its new place (gc_mark)' exited with code 1 with stderr:
+       MoarVM panic: Invalid owner in item added to GC worklist
+error: 'test.p6str_test.test.an old box that copy_to gives a young string still reads it after collections (copy_to's write barrier)' failed without output
+error: 'test.p6str_test.test.an old box that deserialize gives a young string still reads it after collections (deserialize's write barrier)' terminated with signal SEGV
+error: 'test.p6opaque_test.test.a delegate auto-vivified in a collection keeps the object, the value and the key' failed:
+       child output lacks "returned
+       " (signal .ALRM, exit null):
+       
+       case 0
+error: 'test.p6opaque_test.test.change_type copies no more of an object than the object holds' failed:
+       expected 4938977510592, found 4938977510528
+error: 'test.p6opaque_test.test.an object whose STable has no REPR data is marked and freed by full collections (OB193)' failed:
+       child output lacks "marked: the object kept
+       " (signal .ALRM, exit null):
+       REPR data: none
+error: 'test.serialization_unwind_test.test.entries one inside the other: the readers are removed once each, the rest is put back' failed:
+       expected 35760288, found 35770912
+error: 'test.serialization_demand_test.test.an empty slot of a context without a reader is refused, with the mutex released' failed:
+       child output lacks "Unhandled exception: No object at index 1 of serialization context 'a context of the test': the slot is empty and the context has no reader (a load of it failed, or nothing was stored there)
+       " (signal .ALRM, exit null):
+       slot 2: the object stored
+       
+       row 0
+error: 'test.serialization_demand_test.test.a refused demand leaves no stub in its slot, nor its closure in the code list (OB78, OB194)' failed:
+       child output lacks "Unhandled exception: Read past end of serialization data buffer
+       " (signal .ALRM, exit null):
+       
+       row 1
+error: 'test.serialization_demand_test.test.a repossession of another size over a sized stub with objects is refused' failed:
+       child output lacks "object of Held: 48 bytes; Held used: yes
+       " (signal .ALRM, exit null):
+       row size 40
+error: 'test.reprconv_test.test.the positional and associative functions refuse a type object with the op's text' failed:
+       child output lacks "Unhandled exception: atpos_i requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal .ALRM, exit null):
+       
+       function of atpos_i
+failed command: ./.zig-cache/o/c829e391ccbdc545ecc4597a216ab821/repr-test --cache-dir=./.zig-cache --seed=0xb4a6feaf --listen=-
+

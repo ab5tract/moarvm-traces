@@ -193,3 +193,74 @@ Deviations from the plan:
 - X11's and X13's probe rows use `handler-sets.nqp`, a variant of the probe's program, because of the
   specialiser fault above.
 - The X7 census was taken on the fix only (po-r-prnt had been rebuilt at the fix when it was taken).
+
+### Fix wave after the review (2026-12-12; rulings R20-R23)
+
+```
+MoarVM:     zig-p6opaque, 9b66c8693 to 6b556bd1d (4 commits)
+Rulings:    R20-R23 (plan, before "### Task 3"; spec R20-R23; traces 6b91927)
+Scripts:    po-raw/t2/ as above, and unit-options.sh (zig build unit-test with build options),
+            x3-mutations.sh (one root of get_delegate taken out in the working tree for a unit run, put back)
+Records:    po-raw/t2/ob81s-before, ob81s-after, ob81s (cycle, maketest), x4f (unit, cycle, maketest, nox5),
+            x3gc and x3gc2 (unit runs, gc-debug runs, mutations)
+```
+
+| Item | Commit | Row | Comparison (parent prefix → fix prefix) |
+|---|---|---|---|
+| 1. OB81 / R23 | `586313d49` | "a repossession of another size over a sized stub with objects is refused", rewritten: no hand-set flag; an object of `Held` is written into a context of its own and read back while `Held` is a 48-byte stub, so the reader's `stub_object` allocates it. Without the C change (`ob81s-before`, the row on `9b66c8693`): "object of Held: 48 bytes; Held used: no", then "held size 40, REPR data the row's" (the 40-byte row installed over a 48-byte object), returned. With it (`ob81s-after`): "Held used: yes", refused, "Serialization error: the repossessed type Held already has objects of 48 bytes and the row needs 40."; a 40-byte stub takes the row. Both selections pass. | po-r-prnt `f9781d4a8` → po-r-base `586313d49`: diff.sh `--programs=all` exit 0; KB2 rows, KB2 part 2, KB3, spesh and nospesh: 0 differing lines each; `P6O-OB81` report identical to `out-t2-ob81`; nqp `make test` PASS (150 files, 13746 tests) |
+| 2. fastcreate comment | `07e21f294` | none (a move: `bigint_operand_body` before the comment that describes `fastcreate`) | covered by item 3's comparison |
+| 3. X4 facts | `5b1767821` | none (spesh arm); unit tests pass in both selections (`x4f`) | po-r-prnt `586313d49` → po-r-base `5b1767821` (items 2 and 3): diff.sh exit 0; the six reports 0 differing lines; nqp `make test` PASS (13746); `P6O-X4` on po-r-nox5 at `5b1767821` (X5 reverted for the build only, prefix removed afterwards): summary identical to `out-t2-x4-nox5` (spesh = nospesh; 2**63, 2**64-1 right, -5 wraps, -2**70 refused) |
+| 4. X3 GC rooting | `6b556bd1d` | new row "a delegate auto-vivified in a collection keeps the object, the value and the key" (push, elems, at_key with a hash auto-viv value; the object, value and key in the nursery; the nursery's limit set so the first allocation inside the operation collects; the row checks that the object moved) | unit only (test code); see below |
+
+Item 1, the readers of `type_has_been_used` (`grep -rn` over `src/`): P6int.c 202 and P6num.c 147 (compose
+refusals), VMArray.c 1543 and `vmarray/serial.zig` 359 (first compose of an array type), `spesh/optimize.c` 568,
+2622, 2627 (P6int/P6num storage spec and box target are final), `serialization.c` 2923 (the exchange copies the
+read-aside STable's byte; a read-aside STable never has stub objects) and 3135 (OB81's check). P6int, P6num and
+VMArray note their own type in `allocate` (which `stub_object` calls) and in `deserialize_repr_data` already, so
+for them the byte is unchanged; every other reader looks only at those REPRs. The new mark reaches OB81's check
+only: there it can fire for a type of another REPR (P6opaque first) whose STable has no REPR data, a size, and a
+row of another size. A type object stub is not marked (it has no body of the type's size). The comparison above
+found no difference. Only concrete stubs are marked; the ruling's "when it allocates stub objects" is read so.
+
+Item 4, the result:
+- the new row passes in both selections (`x3gc2/unit.tsv`) and on a `-Dgc-debug=1` build (`x3gc2/gcdebug1.log`,
+  where `MVM_ASSIGN_REF` panics on a pointer into the nursery's old space: the bind of the delegate, the push of
+  the value). That build's four other failures are tests that bind into zeroed STables on the stack (owner 0,
+  "Invalid assignment"): `p6int_test`, `p6num_test`, `vmarray_elements_test`, `vmarray_serial_test`, the "used
+  byte" rows; not the wave's;
+- mutations (`x3gc/mutation-*.diff`, default selection): without the root of the object the row fails ("the
+  delegate bound has 0 elements, the first another; elems 0": the clone was bound into the old copy); without the
+  value's root it fails ("the first another"; a first run with a boxed 1 as the value passed, as small boxed
+  integers come from the integer cache and never move: `mutation-value-intcache`, the row now pushes a list);
+  without the key's root it passes: the key's old copy reads as the key until the next collection, so the row does
+  not see that root;
+- `-Dgc-debug=3` (old space overwritten with 0xef after each collection) is not usable for the unit tests: the
+  suite has 43 failures there across 11 files (`x3gc/gcdebug3.log`; `str_test` reads a fresh string's
+  `cached_hash_code` as 0xEFEFEFEFEFEFEFEF, the VMArray files crash), and a child that collects stalls until the
+  60-second alarm, the new row's push case and OB193's collection row alike. Not looked into (not P6opaque).
+
+Item 5, records:
+- **OB81's commit message (`f9781d4a8`) overstates "The STable keeps what it held".** The refusal comes after
+  `deserialize_stable` has read the row's HOW (lazily), WHAT, WHO, mode flags, HLL owner and role, the parametric
+  type's lookup and parameterizer or the parameterized type's parametric type and parameters (with the type pushed
+  onto the parametric type's lookup) and `is_mixin_type` into the STable itself, and cleared `being_repossessed`.
+  What the STable keeps is its layout: REPR data, size, and the read-aside fields (type check cache,
+  boolification and container specs, debug name). The register's OB81 row says so.
+- **`sp_p6oget_bu` is `w(uint64)`**, not the plan's `w(int64)`: a deviation, and the correct type (the register
+  holds the uint64 `get_uint` gives).
+- **`sp_p6oget_bu` has no expression-JIT template** (`core_templates.expr` has `sp_p6oget_bi` only); the lego
+  JIT emits it (`emit.dasc` 772-773, 869, beside `sp_p6oget_bi`; `jit/graph.c` 1742-1743). An asymmetry, not a
+  fault.
+- **P6bigint's `set_uint` keeps a value as a small integer only below 2147483647** (`P6bigint.c` 139, `<`), while
+  `sp_fastbox_bu` (`interp.c` 6400, 6469) and the JIT keep 2147483647 itself small (`<=`). 2147483647 is then an
+  `mp_int` through one path and a small integer through the other: two representations of the same value, read
+  alike. Recorded; no change.
+- **M10's add/sub/mul JIT hop has never run.** The lowering asks that all three types are the language's int box
+  type, which a reblessed object is not (section 3, row 16); the hop in `emit.dasc` for `sp_add_I`, `sp_sub_I`,
+  `sp_mul_I` is unrun (its `bool_I` sibling ran).
+- **X3: the vivification of a type-object auto-viv value reaches the open type-object case.** `get_delegate`
+  binds such a value as it is (as `get_attribute` does) and then calls its REPR with a type object; for nqp's
+  `NQPMu` that REPR refuses, for an array type it would read an absent body as `push-typeobject` does. Added to
+  OB203's open remainder (R20: register only).
+- **States**: OB203's remainder and OB217 are register only (R20, R22); OB81 stays "fixed in the port", now with
+  `586313d49` (item 1's row passed).
