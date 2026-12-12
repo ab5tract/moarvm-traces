@@ -1,0 +1,45 @@
+## per run
+run	side	exit	wall_s	rss_kB	user_s	system_s	harness_cusr	harness_csys	result	all_successful	todo_passed_files	failing_lines
+1	base	2	353.84	775872	4005.03	2718.81	3965.55	2705.85	FAIL	False	1	3
+  Files=1365, Tests=138712, 345 wallclock secs (35.11 usr 10.20 sys + 3965.55 cusr 2705.85 csys = 6716.71 CPU)
+  FAIL t/spec/S03-sequence/misc.t                                  (Wstat: 65280 (exited 255) Tests: 32 Failed: 0)
+  FAIL   Non-zero exit status: 255
+  FAIL   Parse errors: Bad plan.  You planned 33 tests but ran 32.
+  TODO-passed t/spec/S02-types/native.rakudo.moar
+2	head	2	353.67	785916	3973.07	2754.29	3933.00	2741.48	FAIL	False	1	3
+  Files=1365, Tests=138712, 347 wallclock secs (35.59 usr 10.21 sys + 3933.00 cusr 2741.48 csys = 6720.28 CPU)
+  FAIL t/spec/S03-sequence/misc.t                                  (Wstat: 65280 (exited 255) Tests: 32 Failed: 0)
+  FAIL   Non-zero exit status: 255
+  FAIL   Parse errors: Bad plan.  You planned 33 tests but ran 32.
+  TODO-passed t/spec/S02-types/native.rakudo.moar
+3	head	2	354.60	790888	3977.37	2798.06	3937.54	2784.93	FAIL	False	1	3
+  Files=1365, Tests=138712, 347 wallclock secs (35.50 usr 10.40 sys + 3937.54 cusr 2784.93 csys = 6768.37 CPU)
+  FAIL t/spec/S03-sequence/misc.t                                  (Wstat: 65280 (exited 255) Tests: 32 Failed: 0)
+  FAIL   Non-zero exit status: 255
+  FAIL   Parse errors: Bad plan.  You planned 33 tests but ran 32.
+  TODO-passed t/spec/S02-types/native.rakudo.moar
+4	base	2	355.10	788304	3997.20	2786.01	3957.37	2773.28	FAIL	False	1	3
+  Files=1365, Tests=138712, 348 wallclock secs (35.30 usr 10.16 sys + 3957.37 cusr 2773.28 csys = 6776.11 CPU)
+  FAIL t/spec/S03-sequence/misc.t                                  (Wstat: 65280 (exited 255) Tests: 32 Failed: 0)
+  FAIL   Non-zero exit status: 255
+  FAIL   Parse errors: Bad plan.  You planned 33 tests but ran 32.
+  TODO-passed t/spec/S02-types/native.rakudo.moar
+
+## per side
+base wall: 353.84 355.10 median 354.47 min 353.84 max 355.10 spread 0.0036
+base rss: 775872.00 788304.00 median 782088.00 min 775872.00 max 788304.00 spread 0.0159
+base user: 4005.03 3997.20 median 4001.11 min 3997.20 max 4005.03 spread 0.0020
+base system: 2718.81 2786.01 median 2752.41 min 2718.81 max 2786.01 spread 0.0244
+head wall: 353.67 354.60 median 354.13 min 353.67 max 354.60 spread 0.0026
+head rss: 785916.00 790888.00 median 788402.00 min 785916.00 max 790888.00 spread 0.0063
+head user: 3973.07 3977.37 median 3975.22 min 3973.07 max 3977.37 spread 0.0011
+head system: 2754.29 2798.06 median 2776.18 min 2754.29 max 2798.06 spread 0.0158
+
+## head/base, ratio of medians
+wall 0.999
+rss 1.008
+user 0.994
+system 1.009
+
+## in run order (system time rising?)
+1:base:wall=353.84:sys=2718.81:user=4005.03 2:head:wall=353.67:sys=2754.29:user=3973.07 3:head:wall=354.60:sys=2798.06:user=3977.37 4:base:wall=355.10:sys=2786.01:user=3997.20

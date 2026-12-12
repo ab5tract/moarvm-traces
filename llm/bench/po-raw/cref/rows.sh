@@ -6,9 +6,10 @@
 # <MoarVM>/.superpowers/pb/. po-raw/t2/compare.sh without diff.sh and with
 # the two prefixes changed: the rows' reports of the two prefixes are
 # compared line by line after the prefix names are replaced by PREFIX.
-#   rows.sh
+#   rows.sh [RECORD]   RECORD: the directory under po-raw/ (default cref/rows;
+#   the second run of Step 6 used cref2/rows)
 # Work files under <MoarVM>/.superpowers/pb/po-t2/cref/; records under
-# po-raw/cref/rows/: the rows' logs and summaries, rows-compare.txt (one
+# po-raw/RECORD/: the rows' logs and summaries, rows-compare.txt (one
 # line per report: differing lines, lines) and rows-differences.txt.
 ulimit -c 0
 moarvm_dir=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM
@@ -16,7 +17,7 @@ prefix_root=$moarvm_dir/.superpowers/pb
 repro_dir=$moarvm_dir/traces/llm/bench/ob-repro
 base_name=po-b-base; head_name=po-r-base
 work_dir=$prefix_root/po-t2/cref
-record_dir=$moarvm_dir/traces/llm/bench/po-raw/cref/rows
+record_dir=$moarvm_dir/traces/llm/bench/po-raw/${1:-cref/rows}
 mkdir -p "$work_dir" "$record_dir" || exit 64
 step() { echo "$(date '+%F %T') load $(cut -d' ' -f1 /proc/loadavg) $*" >> "$record_dir/steps.log"; }
 for prefix_name in $base_name $head_name; do

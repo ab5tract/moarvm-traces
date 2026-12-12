@@ -265,7 +265,15 @@ Item 5, records:
 - **States**: OB203's remainder and OB217 are register only (R20, R22); OB81 stays "fixed in the port", now with
   `586313d49` (item 1's row passed).
 
-## 4. C reference (Task 2 Step 6): STOPPED, a new failure against 0db6c385c
+## 4. C reference (Task 2 Step 6): the C reference is `4af5a87b0`
+
+Two runs. The first (at `f36b7896b`, below as "First run") stopped on a new failure against `0db6c385c`
+(`S02-names/name.t`, `isrwcont` of a type object through OB67's reader); R24 and its fixes (OB218 `f5e3e1b30`,
+OB219 `4af5a87b0`; section 5) followed. The second run (at `a124b944e`, "Second run" at the end of this
+section) is clean: no failure against `0db6c385c`. **The C reference commit is `4af5a87b0`** (the last code
+commit; `a124b944e` changes only the traces pointer).
+
+### First run (STOPPED)
 
 ```
 Date:       2026-12-12 (CET)
@@ -284,12 +292,12 @@ Scripts:    po-raw/build-base.sh, po-raw/cref/rows.sh (KB2/KB3 on the two prefix
 Records:    po-raw/builds.tsv, po-raw/exports-po-b-base.txt; po-raw/cref/{rows,maketest,spectest,rerun-name,name-t}/
 ```
 
-**Result: the C reference is not established.** `t/spec/S02-names/name.t` fails on po-r-base and not on
+**Result of the first run: the C reference is not established.** `t/spec/S02-names/name.t` fails on po-r-base and not on
 po-b-base: a segmentation fault in `value_desc_cont_can_store`, reached by `isrwcont` on the `Scalar` type
 object, through the OB67 fix (`39ceccd1d`). Stopped here as the plan says (Step 6: "Any new failure against
 `0db6c385c` ... stops the task for a report"); nothing fixed. Everything else matches `0db6c385c`.
 
-### Builds
+#### Builds
 
 | Prefix | Commit | Options | Exit | Time | 1-min load before | `moar --version` |
 |---|---|---|---|---|---|---|
@@ -302,13 +310,13 @@ object, through the OB67 fix (`39ceccd1d`). Stopped here as the plan says (Step 
 equal to `po-raw/exports-po-r-base.txt` (Task 1); po-r-base at the tip adds the two P6bigint exports of
 section 3 (`po-raw/t2/exports-po-r-base-f9781d4a8.txt`).
 
-### KB2/KB3 rows (po-b-base against po-r-base)
+#### KB2/KB3 rows (po-b-base against po-r-base)
 
 `po-raw/cref/rows.sh`, 09:41-09:44 (load 2.0-2.3): KB2 rows 588 lines a side and setting, KB2 part 2 117,
 KB3 357 (spesh) and 350 (nospesh): **0 differing lines in all six reports** (`rows/rows-compare.txt`; the
 reports and summaries are in `rows/`). The interlude's fixes change no KB row, as every fix row expected.
 
-### nqp and Rakudo `make test`
+#### nqp and Rakudo `make test`
 
 `po-raw/maketest-driver.sh` (MemoryMax=10G, probe of the mapped libmoar.so before each run):
 
@@ -325,7 +333,7 @@ in z017-suites.md and every campaign since); the TODO-passed file is `t/12-rakua
 71-72 on both. (The template's list marks nqp's three skipped files `t/hll/02-modules.t`, `03-exports.t`,
 `04-import.t` "notok": a quirk of its awk, the same on both sides.)
 
-### The spectest
+#### The spectest
 
 `po-raw/spectest-driver.sh <out> po-b-base po-r-base`, order base head head base, `TEST_JOBS=24`,
 `make -o spectest_update spectest` through `timev.py`, `.precomp` under t/spec removed before each run, the
@@ -348,7 +356,7 @@ newer-roast-than-Rakudo file of pb-evidence.md section 9, on every run. TODO pas
 each run started with the 5- and 15-minute loads high from the run before (the driver waits on the 1-minute
 load only).
 
-### The one-sided file: `t/spec/S02-names/name.t`
+#### The one-sided file: `t/spec/S02-names/name.t`
 
 `po-raw/cref/rerun.sh <out> t/spec/S02-names/name.t 20`, alone, alternating sides, as the harness runs it
 (`./rakudo-m FILE`, `RAKULIB=./lib` as `t/harness5` sets it; a first attempt without `RAKULIB` could not load
@@ -388,9 +396,67 @@ were not all checked for type objects here: `decont` (interp.c 2881) and `spesh/
 concrete object first; `isrwcont` does not; `spesh/arg_guard.c` 514 (`DEREF_RW`) was not followed back. The out-of-bounds read at `0db6c385c` is
 a pre-existing defect the fix turned into a crash; neither is in the register yet.
 
-**C reference commit: none named.** The candidate was `6b556bd1d`; the author's ruling on the fix (for
+**C reference commit (first run): none named.** The candidate was `6b556bd1d`; the author's ruling on the fix (for
 example `can_store`/the readers answering for a type object without touching its body) comes first, then this
 step again.
+
+### Second run (after R24): clean
+
+```
+Date:       2026-12-12 (CET), 12:46-13:29
+MoarVM:     zig-p6opaque at a124b944e (last code commit 4af5a87b0); the tree: `? traces` and the two untracked
+            paths only
+Prefixes:   po-r-base and po-f-base rebuilt at a124b944e; po-b-base reused (0db6c385c, the first run's
+            build: `moar --version` "2026.11", libmoar.so of 09:41:02, its row in builds.tsv names 0db6c385c,
+            its exports equal po-raw/exports-po-b-base.txt)
+Roast:      9d4a9873ce59181809ab05b9b60995bbcb9d1430 again (fetched 12:58:02, origin/master unchanged;
+            po-raw/cref2/spectest-roast.txt); all four runs on it
+Scripts:    the first run's; po-raw/cref/rows.sh now takes its record directory as an argument (cref2/rows)
+Records:    po-raw/builds.tsv; po-raw/cref2/{rows,maketest,spectest}/, cref2/spectest-roast.txt
+```
+
+**Builds** (`PB_BUILD_MAX_LOAD=12`): po-r-base exit 0, 48 s, load 1.14; po-f-base (`-Dzig-reprs=false`) exit
+0, 39 s, load 1.42; both `2026.11-692-ga124b944e`, JIT. Each boots nqp (`say(42)`), po-b-base too. po-r-base
+exports 3049 (po-b-base's 3047 and the two P6bigint exports of section 3).
+
+**KB2/KB3 rows** (`rows.sh cref2/rows`, 12:47-12:50, load 1.1-1.3): 0 differing lines in all six reports
+(KB2 rows 588 lines, KB2 part 2 117, KB3 357 spesh and 350 nospesh), as in the first run.
+
+**make test** (`po-raw/maketest-driver.sh`):
+
+| Project | Prefix | Exit | Time | Load | Files / tests | Result |
+|---|---|---|---|---|---|---|
+| nqp | po-b-base | 0 | 17 s | 0.66 | 150 / 13746 | PASS |
+| nqp | po-r-base | 0 | 17 s | 0.80 | 150 / 13746 | PASS |
+| rakudo | po-b-base | 2 | 131 s | 0.83 | 600 / 11182 | FAIL (1 file) |
+| rakudo | po-r-base | 2 | 129 s | 1.08 | 600 / 11182 | FAIL (1 file) |
+
+The verdict lists are byte-identical between the sides (nqp 150 lines, rakudo 600) and to the first run's;
+Rakudo's one failing file on both is `t/04-nativecall/02-simple-args.t` 17-18, TODO passed
+`xx-fixed-in-rakuast.rakutest` 71-72 on both.
+
+**The spectest** (`po-raw/spectest-driver.sh`, as the first run; `MemoryMax=10G`: peak 6.08-6.32 GB, `oom` and
+`oom_kill` 0 in every run):
+
+| Run | Side | Start | Load before (1, 5, 15) | Exit | Files / tests | Failing files | Wall | Peak RSS |
+|---|---|---|---|---|---|---|---|---|
+| 1 | base | 12:59:08 | 1.76 3.49 2.79 | 2 | 1365 / 138712 | S03-sequence/misc.t | 353.84 s | 775,872 kB |
+| 2 | head | 13:07:05 | 1.87 12.29 9.20 | 2 | 1365 / 138712 | S03-sequence/misc.t | 353.67 s | 785,916 kB |
+| 3 | head | 13:15:02 | 1.97 13.79 12.76 | 2 | 1365 / 138712 | S03-sequence/misc.t | 354.60 s | 790,888 kB |
+| 4 | base | 13:22:59 | 1.96 14.57 15.18 | 2 | 1365 / 138712 | S03-sequence/misc.t | 355.10 s | 788,304 kB |
+
+- **The four verdict lists are byte-identical** (`cref2/spectest/lists-summary.txt`), and equal to the first
+  run's base list (`cref/spectest/run1-base.list`). No file fails on one side only, so none was run again.
+  `S02-names/name.t` passes in both head runs.
+- The one failing file, `S03-sequence/misc.t` (planned 33, ran 32), is the known newer-roast-than-Rakudo file
+  (pb-evidence.md section 9), on every run. TODO passed: `S02-types/native.rakudo.moar` 50, every run.
+- One SIGSEGV per run in `coredumpctl` (13:04:21, 13:12:17, 13:20:17, 13:28:13), all a NativeCall test's own
+  `rakudo -e 'use NativeCall; sub strdup(...` child, on both sides alike (the first run had the same one per run).
+- Wall medians: base 354.47 s, head 354.13 s (head/base 0.999); peak RSS 1.008; user 0.994, system 1.009
+  (`cref2/spectest/analysis.txt`; not a timing comparison).
+
+**C reference commit: `4af5a87b0`.** Against `0db6c385c` (po-b-base): no new failure in the KB2/KB3 rows,
+nqp and Rakudo `make test`, or the spectest.
 
 ## 5. R24: `isrwcont` of a type object (OB218, OB219)
 
