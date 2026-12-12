@@ -6,3 +6,4 @@ mutation-root	(none)	exit 1	87s	load 1.73	Build Summary: 91/93 steps succeeded (
 mutation-value-intcache	(none)	exit 0	88s	load 2.80	Build Summary: 93/93 steps succeeded; 383/395 tests passed (12 skipped)	run test repr-test 205 pass (205 total) 2s MaxRSS:61M
 mutation-key	(none)	exit 0	87s	load 3.00	Build Summary: 93/93 steps succeeded; 383/395 tests passed (12 skipped)	run test repr-test 205 pass (205 total) 2s MaxRSS:59M
 mutation-value	(none)	exit 1	87s	load 2.22	Build Summary: 91/93 steps succeeded (1 failed); 382/395 tests passed (12 skipped, 1 failed)	run test repr-test 204 pass, 1 fail (205 total)
+gcdebug3	-Dgc-debug=3	exit 143	13407s	load 1.80		run test repr-test 163 pass, 22 fail, 20 crash (205 total)
