@@ -179,6 +179,15 @@ form, which compares the child's output. Messages are the exact text the fix add
   allocates stub objects; the unit row no longer sets the flag by hand; the list in `6model.h` 362-386
   gains the new setter.
 
+**The author's ruling after Step 6 stopped (2026-12-12; spec R24):** `S02-names/name.t` crashed on the head
+only: the interpreter's `isrwcont` calls the container spec's `can_store` on a type object (the JIT's form
+goes through `MVM_6model_container_iscont_rw`, which checks `IS_CONCRETE`), and `value_desc_cont_can_store`
+reads past the type object, which OB67's `real_data` hop turned into a crash. Fix (R24): `isrwcont` in
+`src/core/interp.c` calls `MVM_6model_container_iscont_rw`, and `src/6model/containers.c`'s value/descriptor
+container functions refuse a non-concrete container (`can_store` gives 0); the `MVM_SPESH_GUARD_OP_DEREF_RW`
+caller in `src/spesh/arg_guard.c` is checked and given the same test if it can see a type object. Registered
+as new OB entries; then Step 6 runs again.
+
 ### Task 3: The C baseline
 
 **Files:**
