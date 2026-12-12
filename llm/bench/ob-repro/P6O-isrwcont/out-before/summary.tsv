@@ -1,0 +1,7 @@
+prefix	setting	exit	output
+po-b-base	default	0	ok 1 - x
+po-b-base	nospesh	0	ok 1 - x
+po-b-base	nojit	0	ok 1 - x
+po-r-base	default	139	timeout: the monitored command dumped core
+po-r-base	nospesh	139	timeout: the monitored command dumped core
+po-r-base	nojit	139	timeout: the monitored command dumped core

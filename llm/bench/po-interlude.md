@@ -391,3 +391,69 @@ a pre-existing defect the fix turned into a crash; neither is in the register ye
 **C reference commit: none named.** The candidate was `6b556bd1d`; the author's ruling on the fix (for
 example `can_store`/the readers answering for a type object without touching its body) comes first, then this
 step again.
+
+## 5. R24: `isrwcont` of a type object (OB218, OB219)
+
+```
+Date:       2026-12-12
+MoarVM:     zig-p6opaque, 6e33f86c9 (Step 6's pointer) to 4af5a87b0 (2 code commits)
+Ruling:     R24 (plan, before "### Task 3"; spec rulings table; traces b580056)
+Scripts:    ob-repro/P6O-isrwcont/run.sh (the reduced program of po-raw/cref/name-t/ on po-b-base and
+            po-r-base, settings default, MVM_SPESH_DISABLE=1, MVM_JIT_DISABLE=1); po-raw/cref/rerun.sh (name.t
+            alone, 20 runs a side, alternating, RAKULIB=./lib); po-raw/t2/ unit.sh, cycle.sh, maketest.sh
+Records:    ob-repro/P6O-isrwcont/out-before, out-ob218, out-ob219; po-raw/t2/ob218/ and ob219/ (cycle,
+            diff, rows, maketest, rerun-name), po-raw/t2/ob219-before/, ob219-after/ (unit)
+```
+
+Registered: OB218 (the three forms of `isrwcont` disagree: the interpreter and the expression JIT's template
+ask `can_store` of a type object, the lego JIT's `MVM_6model_container_iscont_rw` does not) and OB219
+(`value_desc_cont`'s `fetch` and `can_store` read the body of a type object). One commit each.
+
+| OB | Commit | Row (before → after) | Comparison (po-r-prnt = the parent, po-r-base = the fix) |
+|---|---|---|---|
+| 218 | `f5e3e1b30` | `P6O-isrwcont` on po-r-base at `f36b7896b` (the same code as `6e33f86c9`): exit 139 in all three settings, po-b-base `ok 1 - x` (`out-before`) → po-r-base at `f5e3e1b30`: `ok 1 - x`, exit 0, in all three (`out-ob218`); `S02-names/name.t` alone: po-r-base 20 of 20 exit 0, plan 1..28, 28 ok; po-b-base the same (`ob218/rerun-name/`) | po-r-prnt `5b1767821` (the code of `6e33f86c9`) → po-r-base `f5e3e1b30`: diff.sh `--programs=all` exit 0; KB2 rows, KB2 part 2, KB3, spesh and nospesh: 0 differing lines each; nqp `make test` PASS (150 files, 13746 tests); unit tests pass in both selections |
+| 219 | `4af5a87b0` | unit row "a container's type object is not read as a container" (`p6opaque_test.zig`; a type object of a `value_desc_cont` type with a list allocated right after it): "fetch gives another object, can store 1" on `f5e3e1b30` (`ob219-before`) → "fetch gives the type object, can store 0" (`ob219-after`, both selections) | po-r-prnt `f5e3e1b30` → po-r-base `4af5a87b0`: diff.sh exit 0; the six reports 0 differing lines; nqp `make test` PASS (13746); `P6O-isrwcont` `ok 1 - x` in all three settings; name.t alone 20 of 20 pass on both sides (`ob219/rerun-name/`) |
+
+OB218, the fix: the interpreter's `OP(isrwcont)` is now `MVM_6model_container_iscont_rw` (null, type object, no
+spec: 0), the lego JIT's function; the expression JIT's template (`core_templates.expr`) tests `^is_type_obj`
+after `^is_vmnull` and gives 0, as its `decont` template does. The specialiser's `optimize_container_check`
+answers `isrwcont` only from the `RW_CONT` fact, which the log sets only for a concrete object (`log.c` 98), so
+it already agreed. Before OB67's fix (`39ceccd1d`) the interpreter read the descriptor from the neighbour of the
+type object without a crash (a wrong answer); OB67's `real_data` hop follows the neighbour's first word as a
+replaced body (po-raw/cref/name-t/gdb-varname2.txt: the word 0x1d00000013).
+
+OB219, the entry points of `value_desc_cont` and who reaches them with a type object:
+- `fetch`: reached without a concrete check by `args.c` `decont_arg` (the unboxing of an object argument to a
+  native parameter, `autounbox`) and `decont_result` (an object result to a native return), a native callback's
+  result (`nativecall.c` 1876, `nativecall_libffi.c` 336, `nativecall_dyncall.c` 342) and the debug server's
+  decont (`debugserver.c` 2011). **Guarded**: a type object's fetch gives the type object, as `decont` and
+  `sp_decont` give it (interp.c, `IS_CONCRETE` test); the unboxing that follows then refuses it as any unbox of a
+  type object does. Not built as a program here (a Scalar type object passed to a native parameter);
+  the unit row shows the read.
+- `can_store`: reached with a type object by OB218's two forms only; `MVM_6model_container_iscont_rw`, the
+  specialiser's log (`log.c` 98, `IS_CONCRETE`) and the arg guard (below) ask for a concrete object.
+  **Guarded** (R24): 0 for a type object.
+- `fetch_i`, `fetch_u`, `fetch_n`, `fetch_s`: reached through `MVM_6model_container_decont_*` (`IS_CONCRETE`) and
+  the JIT's devirtualized `decont_*` (`jit/graph.c`, on facts of a known concrete type). **Not reachable** with a
+  type object; unchanged.
+- `atomic_load`: reached through `MVM_6model_container_atomic_load` (`IS_CONCRETE`, else "Cannot perform atomic
+  load from ... type object") and `sp_atomicload_o` (emitted on facts `CONCRETE` and `KNOWN_TYPE`, optimize.c
+  1855). **Not reachable**; unchanged.
+- `store`, `store_i/_u/_n/_s`, `store_unchecked`, `cas`, `atomic_store`: read no body in C; they pass the
+  container to the language's code (Rakudo's Scalar code then sees a type object). Unchanged.
+
+The arg guard (`src/spesh/arg_guard.c`), read for R24: `MVM_SPESH_GUARD_OP_DEREF_RW` (`can_store`) and
+`MVM_SPESH_GUARD_OP_DEREF_VALUE` (`fetch`) **cannot see a type object**, so they are unchanged. Both nodes are
+built only on the `yes` edge of a type-check node of a type with `rw` or `is_container` set
+(`add_nodes_for_typed_argument`: `add_rw_node` after the type node; the decont level is the `yes` of the type or
+rw node). Those flags come from the stats' type tuple: `rw_cont` from the same log entry as `type_concrete`
+(stats.c 565-568), set only for a concrete object (`log.c` 98-99: `cs && IS_CONCRETE(param) &&
+fetch_never_invokes`), and `decont_type` only from a `PARAMETER_DECONT` entry, logged only for a concrete object
+(`log.c` 102). So the type node before them is `STABLE_CONC`, whose `yes` needs `IS_CONCRETE(test)`
+(arg_guard.c 494-497). Within the decont level `search_rw` is 0 (no rw node there), and the `no` edges lead to
+other type nodes, never to a deref node.
+
+Note: the first chain of OB218 was stopped at 11:49 because the edit of `containers.c` (OB219's) was in the
+working tree for about 40 seconds while its po-r-base build ran; the edit was taken out (saved as a patch), the
+chain started again, and the edit put back after its builds (`ob218/cycle-stopped.log`). The OB219 "before" unit
+row ran between the two, on that tree (the row, without the `containers.c` change).
