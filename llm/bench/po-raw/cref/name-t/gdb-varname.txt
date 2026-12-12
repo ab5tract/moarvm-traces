@@ -1,0 +1,18 @@
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+Thread 1 "moar" received signal SIGSEGV, Segmentation fault.
+0x00007ffff7a47e95 in read_container_descriptor (tc=0x200000e0000, cont=0x2000150af08) at ./src/6model/containers.c:224
+224	    return *container_attribute_address(tc, cont, data->descriptor_offset);
+#0  0x00007ffff7a47e95 in read_container_descriptor (tc=0x200000e0000, cont=0x2000150af08) at ./src/6model/containers.c:224
+#1  0x00007ffff7a47a75 in value_desc_cont_can_store (tc=0x200000e0000, cont=0x2000150af08) at ./src/6model/containers.c:363
+#2  0x00007ffff79c3f41 in MVM_interp_run (tc=0x200000e0000, initial_invoke=0x7ffff7ba5710 <toplevel_initial_invoke>, invoke_data=0x20001394b00, outer_runloop=0x0) at ./src/core/interp.c:4693
+#3  0x00007ffff7ba5693 in MVM_vm_run_file (instance=0x200000d00c0, filename=0x7fffffffddd3 "/home/longwalker/code/raku/x.core/zmoarz/rakudo/rakudo.moarvm") at ./src/moar.c:631
+#4  0x0000000001002c9a in ?? ()
+#5  0x00007ffff6c27781 in ?? () from /usr/lib/libc.so.6
+#6  0x00007ffff6c278b9 in __libc_start_main () from /usr/lib/libc.so.6
+#7  0x0000000001002875 in ?? ()
+#0  0x00007ffff7a47e95 in read_container_descriptor (tc=0x200000e0000, cont=0x2000150af08) at ./src/6model/containers.c:224
+224	    return *container_attribute_address(tc, cont, data->descriptor_offset);
+data = 0x20004fd9ec0
+#1  0x00007ffff7a47a75 in value_desc_cont_can_store (tc=0x200000e0000, cont=0x2000150af08) at ./src/6model/containers.c:363
+363	    return !MVM_is_null(tc, read_container_descriptor(tc, cont));
+No locals.

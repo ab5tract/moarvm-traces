@@ -1,0 +1,14 @@
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+Thread 1 "moar" received signal SIGSEGV, Segmentation fault.
+0x00007ffff7a47e95 in read_container_descriptor (tc=0x200000e0000, cont=0x2000150af08) at ./src/6model/containers.c:224
+224	    return *container_attribute_address(tc, cont, data->descriptor_offset);
+#1  0x00007ffff7a47a75 in value_desc_cont_can_store (tc=0x200000e0000, cont=0x2000150af08) at ./src/6model/containers.c:363
+363	    return !MVM_is_null(tc, read_container_descriptor(tc, cont));
+$1 = {sc_forward_u = {forwarder = 0x1c00000013, sc = {sc_idx = 19, idx = 28}, st = 0x1c00000013}, owner = 1, flags1 = 1 '\001', flags2 = 2 '\002', size = 24}
+$2 = 0x2000540e440 "Scalar"
+$3 = 32
+$4 = 48
+$5 = (void *) 0x1d00000013
+#2  0x00007ffff79c3f41 in MVM_interp_run (tc=0x200000e0000, initial_invoke=0x7ffff7ba5710 <toplevel_initial_invoke>, invoke_data=0x20001394b00, outer_runloop=0x0) at ./src/core/interp.c:4693
+4693	                    is_rw = cs && cs->can_store(tc, obj);
+$6 = 0x7ffff73b1443 "isrwcont"

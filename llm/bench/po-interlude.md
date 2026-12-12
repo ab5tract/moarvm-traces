@@ -264,3 +264,130 @@ Item 5, records:
   OB203's open remainder (R20: register only).
 - **States**: OB203's remainder and OB217 are register only (R20, R22); OB81 stays "fixed in the port", now with
   `586313d49` (item 1's row passed).
+
+## 4. C reference (Task 2 Step 6): STOPPED, a new failure against 0db6c385c
+
+```
+Date:       2026-12-12 (CET)
+MoarVM:     zig-p6opaque at f36b7896b (last code commit 6b556bd1d; f36b7896b changes only the traces pointer)
+Prefixes:   po-r-base (default) and po-f-base (-Dzig-reprs=false) rebuilt at f36b7896b; po-b-base (default) at
+            0db6c385c from a `git archive` copy (po-raw/build-base.sh: the 3rdparty submodules at the
+            commits 0db6c385c records, P's zig-pkg/ copied in; nothing checked out in the main checkout);
+            po-r-tdbg (-Doptimize=debug at f36b7896b) for the backtrace below, kept for the follow-up
+Runner:     /tmp/claude-1000/tune-zig-prefix (nqp-m), <rakudo>/rakudo-m; nqp aedc16465, rakudo 96e42c25eb
+Roast:      9d4a9873ce59181809ab05b9b60995bbcb9d1430 (fetched 09:57:27, already origin/master; po-raw/cref/spectest-roast.txt)
+Scripts:    po-raw/build-base.sh, po-raw/cref/rows.sh (KB2/KB3 on the two prefixes, compare.sh's form),
+            po-raw/maketest-driver.sh (ob-repro/maketest-driver.sh re-pointed), po-raw/spectest-driver.sh
+            (p6-spectest-driver.sh re-pointed: four runs, MemoryMax=10G with the scope's memory.events read),
+            po-raw/cref/spectest-lists.sh (verdict lists), p6-spectest-raw/analyze.py (unchanged),
+            po-raw/cref/rerun.sh (one file alone N times a side, alternating)
+Records:    po-raw/builds.tsv, po-raw/exports-po-b-base.txt; po-raw/cref/{rows,maketest,spectest,rerun-name,name-t}/
+```
+
+**Result: the C reference is not established.** `t/spec/S02-names/name.t` fails on po-r-base and not on
+po-b-base: a segmentation fault in `value_desc_cont_can_store`, reached by `isrwcont` on the `Scalar` type
+object, through the OB67 fix (`39ceccd1d`). Stopped here as the plan says (Step 6: "Any new failure against
+`0db6c385c` ... stops the task for a report"); nothing fixed. Everything else matches `0db6c385c`.
+
+### Builds
+
+| Prefix | Commit | Options | Exit | Time | 1-min load before | `moar --version` |
+|---|---|---|---|---|---|---|
+| `po-r-base` | `f36b7896b` | (default) | 0 | 56 s | 1.64 | 2026.11-688-gf36b7896b, JIT |
+| `po-f-base` | `f36b7896b` | `-Dzig-reprs=false` | 0 | 46 s | 1.93 | the same |
+| `po-b-base` | `0db6c385c` (archive copy) | (default) | 0 | 76 s | 1.95 | 2026.11 (no .git in the copy; the row names the commit) |
+| `po-r-tdbg` | `f36b7896b` | `-Doptimize=debug` | 0 | 8 s (cache) | 2.09 | 2026.11-688-gf36b7896b |
+
+`PB_BUILD_MAX_LOAD=12` (no timing is compared here). Each boots nqp (`say(42)`). Exports: po-b-base 3047,
+equal to `po-raw/exports-po-r-base.txt` (Task 1); po-r-base at the tip adds the two P6bigint exports of
+section 3 (`po-raw/t2/exports-po-r-base-f9781d4a8.txt`).
+
+### KB2/KB3 rows (po-b-base against po-r-base)
+
+`po-raw/cref/rows.sh`, 09:41-09:44 (load 2.0-2.3): KB2 rows 588 lines a side and setting, KB2 part 2 117,
+KB3 357 (spesh) and 350 (nospesh): **0 differing lines in all six reports** (`rows/rows-compare.txt`; the
+reports and summaries are in `rows/`). The interlude's fixes change no KB row, as every fix row expected.
+
+### nqp and Rakudo `make test`
+
+`po-raw/maketest-driver.sh` (MemoryMax=10G, probe of the mapped libmoar.so before each run):
+
+| Project | Prefix | Exit | Time | Load | Files / tests | Result |
+|---|---|---|---|---|---|---|
+| nqp | po-b-base | 0 | 19 s | 1.72 | 150 / 13746 | PASS |
+| nqp | po-r-base | 0 | 20 s | 1.97 | 150 / 13746 | PASS |
+| rakudo | po-b-base | 2 | 211 s | 1.55 | 600 / 11182 | FAIL (1 file) |
+| rakudo | po-r-base | 2 | 223 s | 1.55 | 600 / 11182 | FAIL (1 file) |
+
+**The per-file verdict lists are byte-identical between the sides** (`cmp`: nqp 150 lines, rakudo 600).
+Rakudo's one failing file on both is the pre-existing `t/04-nativecall/02-simple-args.t` subtests 17-18 (as
+in z017-suites.md and every campaign since); the TODO-passed file is `t/12-rakuast/xx-fixed-in-rakuast.rakutest`
+71-72 on both. (The template's list marks nqp's three skipped files `t/hll/02-modules.t`, `03-exports.t`,
+`04-import.t` "notok": a quirk of its awk, the same on both sides.)
+
+### The spectest
+
+`po-raw/spectest-driver.sh <out> po-b-base po-r-base`, order base head head base, `TEST_JOBS=24`,
+`make -o spectest_update spectest` through `timev.py`, `.precomp` under t/spec removed before each run, the
+mapped libmoar.so probed, no `raku`/`moar` process before any run; each run under `MemoryMax=10G` (the
+dispatching session's rule; the earlier campaigns used 24G): peak 6.10-6.33 GB, `oom` and `oom_kill` 0 in
+every run (`runs.log`). The 1-minute load was waited down below 2.0 before each run (`loads.log`):
+
+| Run | Side | Start | Load before (1, 5, 15) | Exit | Files / tests | Failing files | Wall | Peak RSS |
+|---|---|---|---|---|---|---|---|---|
+| 1 | base | 09:59:37 | 1.85 5.01 4.42 | 2 | 1365 / 138712 | S03-sequence/misc.t | 501.84 s | 789,012 kB |
+| 2 | head | 10:10:00 | 1.86 12.75 11.67 | 2 | 1365 / 138712 | S03-sequence/misc.t | 500.91 s | 799,204 kB |
+| 3 | head | 10:20:22 | 1.95 13.75 15.30 | 2 | 1365 / 138710 | **S02-names/name.t** (SIGSEGV after 26 of 28), S03-sequence/misc.t | 502.42 s | 789,852 kB |
+| 4 | base | 10:30:50 | 1.87 13.79 17.21 | 2 | 1365 / 138712 | S03-sequence/misc.t | 500.54 s | 789,988 kB |
+
+Verdict lists (`spectest/run*.list`, `lists-summary.txt`): runs 1, 2 and 4 identical; run 3 differs in
+`t/spec/S02-names/name.t` only. `S03-sequence/misc.t` ("You planned 33 tests but ran 32") is the known
+newer-roast-than-Rakudo file of pb-evidence.md section 9, on every run. TODO passed:
+`S02-types/native.rakudo.moar` 50, every run. Wall medians: base 501.19 s, head 501.67 s (head/base 1.001;
+`spectest/analysis.txt`; not a timing comparison). The walls are 8:20 against 5:40 in earlier campaigns:
+each run started with the 5- and 15-minute loads high from the run before (the driver waits on the 1-minute
+load only).
+
+### The one-sided file: `t/spec/S02-names/name.t`
+
+`po-raw/cref/rerun.sh <out> t/spec/S02-names/name.t 20`, alone, alternating sides, as the harness runs it
+(`./rakudo-m FILE`, `RAKULIB=./lib` as `t/harness5` sets it; a first attempt without `RAKULIB` could not load
+Test on either side and was discarded):
+
+| Side | Runs | Exit | Plan / ok |
+|---|---|---|---|
+| po-b-base | 20 | 0 in all 20 | 1..28 / 28 |
+| po-r-base | 20 | 139 in all 20 | 1..28 / 26 (dies in test 27) |
+
+**Classification: a new failure of the head, deterministic when the file runs alone** (it passed on the head
+inside run 2 of the harness, so its outcome depends on what lies in memory next to an object, below). Not a
+roast or Rakudo matter, not the specialiser's: test 27 is `is-deeply $a.VAR.+name, ('$a',), ...`; the reduced
+program `name-t/varname.raku` (`use Test; my $a = 1; is-deeply $a.VAR.+name, ("$a",), "x";`) exits 0 on
+po-b-base and 139 on po-r-base in the default setting, with `MVM_SPESH_DISABLE=1` and with
+`MVM_JIT_DISABLE=1`; `say $a.VAR.+name` alone (without Test) prints `($a)` on both.
+
+Backtrace on po-r-tdbg (`name-t/gdb-varname.txt`, `gdb-varname2.txt`):
+
+```
+#0 read_container_descriptor (cont=0x2000150af08) at src/6model/containers.c:224
+     return *container_attribute_address(tc, cont, data->descriptor_offset);
+#1 value_desc_cont_can_store at src/6model/containers.c:363
+#2 MVM_interp_run at src/core/interp.c:4693          (the op: isrwcont)
+cont->header: flags1 1 (type object), size 24; debug name "Scalar"; descriptor_offset 32; STable size 48;
+the word at cont + 24 (read as the P6opaque body's replaced pointer): 0x1d00000013
+```
+
+The cause, by reading: `isrwcont` (interp.c 4688-4697) calls the container spec's `can_store` for any
+non-null object, a type object included. `value_desc_cont_can_store` reads the descriptor. At `0db6c385c`
+that was `*(MVMObject **)((char *)cont + 32)`: a read 8 bytes past the end of the 24-byte type object, whose
+value (the neighbour's memory, not NULL) decided the answer. Since `39ceccd1d` (OB67, row 15 of section 3)
+`container_attribute_address` first calls `MVM_p6opaque_real_data` on `OBJECT_BODY(cont)`, which reads the
+word at cont + 24 (the neighbour's header here) as the body's `replaced` pointer and follows it: the
+segmentation fault. The same helper is under `read_container_value` (fetch, fetch_i/u/n/s), whose callers
+were not all checked for type objects here: `decont` (interp.c 2881) and `spesh/log.c` 99 ask for a
+concrete object first; `isrwcont` does not; `spesh/arg_guard.c` 514 (`DEREF_RW`) was not followed back. The out-of-bounds read at `0db6c385c` is
+a pre-existing defect the fix turned into a crash; neither is in the register yet.
+
+**C reference commit: none named.** The candidate was `6b556bd1d`; the author's ruling on the fix (for
+example `can_store`/the readers answering for a type object without touching its body) comes first, then this
+step again.
