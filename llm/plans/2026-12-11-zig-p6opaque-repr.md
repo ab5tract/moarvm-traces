@@ -232,6 +232,11 @@ positional or multidim reference hand a type object's absent body to `pos_as_ato
 in VMArray's Zig alike (R28): `MVM_nativeref_as_atomic_positional_i` / `_multidim_i` refuse a type object
 with the concrete-object text `decont_i` of the same reference gives; then the Step 6 rerun.
 
+**After OB222 (2026-12-13; spec R29-R30):** OB222's multidim text "atposnd_i requires a concrete object (got
+a %s type object instead)" is accepted (R29). OB223 (the multi-index positional functions of `reprconv.c`
+never check concreteness) is fixed now in OB23's shape (R30): `CHECK_CONCRETE` in `at_pos_multidim`,
+`at_pos_2d`, `at_pos_3d` and the three bind forms; then the Step 6 rerun.
+
 ### Task 4: P6opaque in Zig, everything but the hook
 
 **Files:**
