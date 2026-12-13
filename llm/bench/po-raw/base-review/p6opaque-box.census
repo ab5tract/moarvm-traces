@@ -1,0 +1,523 @@
+<block>@119 #1: const_s r5(1), lits(refused)
+<block>@119 #1: const_s r3(1), lits([)
+<block>@119 #1: const_s r3(2), lits(])
+<block>@119 #1: sp_fastcreate r4(5), litui16(32), sslot(1) # box_s into a BOOTStr
+<block>@119 #1: sp_bind_s_nowb r4(5), litui16(24), r5(5)
+read_one@117 #1: (none)
+read_one@117 #2: (none)
+t@43 #1: sp_fastcreate r0(2), litui16(32), sslot(32) # box_s into a BOOTStr
+t@43 #1: sp_bind_s_nowb r0(2), litui16(24), r14(0)
+t@43 #1: sp_get_s r11(1), r10(7), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+t@43 #1: const_s r12(1), lits(: )
+t@43 #1: sp_get_s r11(2), r10(8), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+t@43 #1: sp_fastcreate r15(1), litui16(56), sslot(4) # inline of 'say' (102) candidate 0
+t@43 #1: sp_fastcreate r23(1), litui16(32), sslot(30)
+t@43 #1: sp_bind_s_nowb r23(1), litui16(24), r11(3)
+t@43 #1: sp_fastcreate r28(1), litui16(32), sslot(13)
+t@43 #1: sp_bind_s_nowb r28(1), litui16(24), r38(1)
+t@43 #1: sp_fastcreate r30(1), litui16(56), sslot(11)
+t@43 #1: sp_get_s r35(2), r31(6), litui16(24)
+t@43 #1: sp_get_s r36(1), r31(9), litui16(24)
+t@43 #1: sp_fastcreate r20(2), litui16(32), sslot(33) # box_s into a BOOTStr
+t@43 #1: sp_bind_s_nowb r20(2), litui16(24), r36(2)
+t@43 #1: sp_get_s r44(1), r20(3), litui16(24)
+t@43 #1: sp_fastcreate r49(1), litui16(32), sslot(29)
+t@43 #1: sp_bind_s_nowb r49(1), litui16(24), r59(1)
+t@43 #1: sp_getvt_o r52(1), r48(1), litui16(40), sslot(25)
+t@43 #1: sp_getvt_o r55(1), r48(1), litui16(32), sslot(26)
+t@43 #1: sp_getvt_o r56(1), r48(1), litui16(48), sslot(27)
+t@43 #1: sp_get_s r57(1), r56(2), litui16(24)
+t@43 #1: sp_fastcreate r56(5), litui16(56), sslot(28)
+t@43 #1: box_i r8(13), r21(1), r13(1) # not rewritten, type not known
+<block>@146 #1: const_s r37(1), lits(name)
+<block>@146 #1: getattr_o r35(5), r41(2), r42(4), lits($!name), liti16(0) # JIT: not devirtualized (type unknown)
+<block>@146 #1: sp_get_s r2(2), r4(38), litui16(24) # unbox_s from a BOOTStr
+<block>@146 #1: const_s r2(4), lits(.can_box)
+<block>@146 #1: const_s r2(7), lits(.fresh)
+<block>@146 #1: const_s r2(12), lits(.box_i.)
+<block>@146 #1: const_s r10(8), lits(.box_u.)
+<block>@146 #1: const_s r2(21), lits(.box_n.)
+<block>@146 #1: const_s r10(17), lits(.box_s.)
+<block>@146 #1: const_s r2(30), lits(.fromstr_I.)
+<block>@146 #1: const_s r10(21), lits(.typeobject)
+uint_text@89 #1: (none)
+hex_of_num@74 #1: sp_fastcreate r1(2), litui16(56), sslot(2)
+hex_of_num@74 #1: const_s r9(2), lits()
+<block>@112 #1: decont_s r0(2), r2(2) # JIT: not devirtualized (type unknown) # not rewritten, type not known
+<block>@106 #1: unbox_u r5(1), r3(2) # not rewritten, type not known
+<block>@106 #1: box_s r1(6), r6(1), r8(0) # not rewritten, type not known
+<block>@113 #1: (none)
+<block>@105 #1: unbox_i r2(1), r1(2) # not rewritten, type not known
+<block>@108 #1: unbox_s r0(2), r3(2) # not rewritten, type not known
+<block>@107 #1: unbox_n r4(1), r3(2) # not rewritten, type not known
+<block>@110 #1: decont_u r3(1), r2(2) # JIT: not devirtualized (type unknown) # not rewritten, type not known
+<block>@110 #1: box_s r1(6), r5(1), r7(0) # not rewritten, type not known
+<block>@111 #1: decont_n r3(1), r2(2) # JIT: not devirtualized (type unknown) # not rewritten, type not known
+<block>@109 #1: decont_i r1(1), r0(2) # JIT: not devirtualized (type unknown) # not rewritten, type not known
+<block>@45 #1: const_s r1(1), lits(DIED )
+<block>@45 #1: sp_fastcreate r2(4), litui16(32), sslot(1) # box_s into a BOOTStr
+<block>@45 #1: sp_bind_s_nowb r2(4), litui16(24), r3(2)
+reads@103 #1: sp_fastcreate r2(2), litui16(56), sslot(0)
+reads@103 #1: const_s r4(1), lits(i=)
+reads@103 #1: const_s r4(2), lits(u=)
+reads@103 #1: sp_get_s r7(2), r3(40), litui16(24) # unbox_s from a BOOTStr
+reads@103 #1: const_s r4(3), lits(n=)
+reads@103 #1: sp_get_s r9(2), r3(41), litui16(24) # unbox_s from a BOOTStr
+reads@103 #1: const_s r4(4), lits(s=)
+reads@103 #1: sp_get_s r11(2), r3(42), litui16(24) # unbox_s from a BOOTStr
+reads@103 #1: const_s r4(5), lits(di=)
+reads@103 #1: const_s r4(6), lits(du=)
+reads@103 #1: sp_get_s r15(2), r3(43), litui16(24) # unbox_s from a BOOTStr
+reads@103 #1: const_s r4(7), lits(dn=)
+reads@103 #1: sp_get_s r17(2), r3(44), litui16(24) # unbox_s from a BOOTStr
+reads@103 #1: const_s r4(8), lits(ds=)
+reads@103 #1: sp_get_s r19(2), r3(45), litui16(24) # unbox_s from a BOOTStr
+reads@103 #1: const_s r4(9), lits(I=)
+reads@103 #1: sp_get_s r21(2), r3(46), litui16(24) # unbox_s from a BOOTStr
+reads@103 #1: const_s r4(10), lits( )
+<block>@176 #1: (none)
+<block>@156 #1: box_i r2(4), r3(2), r2(3) # not rewritten, type not known
+negative_unbox_u@216 #1: unbox_u r2(1), r1(2) # not rewritten, type BigBox
+uint_text@89 #2: (none)
+negative_outcome@219 #1: const_s r2(1), lits()
+negative_outcome@219 #1: unbox_u r15(1), r1(2) # not rewritten, type BigBox
+negative_outcome@219 #1: box_u r11(15), r15(1), r16(0) # not rewritten, type not known
+negative_outcome@219 #1: sp_get_s r9(2), r11(6), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+negative_tally@224 #1: sp_fastcreate r2(2), litui16(32), sslot(3)
+negative_tally@224 #1: sp_fastcreate r6(5), litui16(56), sslot(4)
+negative_tally@224 #1: sp_get_s r9(4), r10(9), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+negative_tally@224 #1: sp_get_i64 r13(3), r6(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+negative_tally@224 #1: sp_fastbox_i_ic r6(15), litui16(32), sslot(10), litui16(24), r14(4), liti16(0) # box_i into a BOOTInt
+negative_tally@224 #1: sp_fastbox_i_ic r12(7), litui16(32), sslot(11), litui16(24), r14(5), liti16(0) # box_i into a BOOTInt
+negative_tally@224 #1: sp_fastcreate r5(3), litui16(56), sslot(5)
+negative_tally@224 #1: const_s r17(3), lits( x)
+negative_tally@224 #1: const_s r17(6), lits( | )
+<block>@221 #1: const_s r1(1), lits([)
+<block>@221 #1: const_s r1(2), lits(])
+negative_into_int_box@218 #1: sp_get_s r0(1), r4(0), litui16(24) # decont_s from a BOOTStr
+negative_into_int_box@218 #1: unbox_u r3(1), r2(2) # not rewritten, type IntBox
+negative_outcome@219 #2: const_s r2(1), lits()
+negative_outcome@219 #2: sp_get_s r13(1), r1(2), litui16(24)
+negative_outcome@219 #2: unbox_u r16(1), r15(1) # not rewritten, type IntBox
+negative_outcome@219 #2: box_u r11(14), r16(1), r18(0) # not rewritten, type not known
+negative_outcome@219 #2: sp_get_s r9(2), r11(15), litui16(24) # unbox_s from a BOOTStr
+negative_decont_u@217 #1: decont_u r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type BigBox
+negative_tally@224 #2: sp_fastcreate r2(2), litui16(32), sslot(3)
+negative_tally@224 #2: sp_fastcreate r6(5), litui16(56), sslot(4)
+negative_tally@224 #2: sp_get_s r9(4), r10(9), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+negative_tally@224 #2: sp_get_i64 r13(3), r6(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+negative_tally@224 #2: sp_fastbox_i_ic r6(15), litui16(32), sslot(11), litui16(24), r14(4), liti16(0) # box_i into a BOOTInt
+negative_tally@224 #2: sp_fastbox_i_ic r12(7), litui16(32), sslot(12), litui16(24), r14(5), liti16(0) # box_i into a BOOTInt
+negative_tally@224 #2: sp_fastcreate r5(3), litui16(56), sslot(5)
+negative_tally@224 #2: sp_get_s r9(7), r10(23), litui16(24) # unbox_s from a BOOTStr
+negative_tally@224 #2: const_s r17(3), lits( x)
+negative_tally@224 #2: sp_get_s r9(8), r10(24), litui16(24) # unbox_s from a BOOTStr
+negative_tally@224 #2: const_s r17(6), lits( | )
+truth_once@273 #1: (none)
+truth_loop@274 #1: box_i r6(10), r11(1), r13(0) # not rewritten, type not known
+truth_loop@274 #1: sp_get_i64 r1(4), r6(6), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+truth_loop@274 #1: const_s r5(2), lits(last )
+truth_loop@274 #1: const_s r5(3), lits( count )
+truth_loop@274 #2: box_i r6(10), r11(1), r13(0) # not rewritten, type not known
+truth_loop@274 #2: sp_get_i64 r1(4), r6(6), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+truth_loop@274 #2: const_s r5(2), lits(last )
+truth_loop@274 #2: const_s r5(3), lits( count )
+add_once@275 #1: (none)
+add_loop@276 #1: (none)
+census_box_IntBox_decont #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type IntBox
+census_box_IntBox_literal #1: (none)
+census_box_IntBox_box #1: box_i r2(2), r0(1), r1(2) # not rewritten, type IntBox
+census_box_IntBox_unbox #1: unbox_i r2(1), r1(2) # not rewritten, type IntBox
+census_box_IntBox_loop #1: const_i64 r10(3), liti64(2177342782468422677)
+census_box_IntBox_loop #1: box_i r9(27), r10(4), r15(1) # not rewritten, type IntBox
+census_box_IntBox_loop #1: unbox_i r20(1), r6(4) # not rewritten, type IntBox
+census_box_IntBox_loop #1: box_i r9(28), r20(1), r21(0) # not rewritten, type not known
+census_box_IntBox_loop #1: sp_get_i64 r7(3), r9(9), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_IntBox_loop #1: decont_i r23(1), r6(4) # JIT: not devirtualized (null container spec) # not rewritten, type IntBox
+census_box_IntBox_loop #1: box_i r9(29), r23(1), r21(1) # not rewritten, type not known
+census_box_IntBox_loop #1: sp_get_i64 r11(3), r9(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_IntBox_loop #1: box_i r9(30), r26(2), r21(2) # not rewritten, type not known
+census_box_IntBox_loop #1: sp_get_i64 r10(9), r9(17), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_IntBox_loop #1: const_s r8(2), lits(sum=)
+census_box_IntBox_loop #1: const_s r8(3), lits( xor=)
+census_box_Int32Box_decont #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type Int32Box
+census_box_Int32Box_literal #1: box_i r3(2), r1(1), r0(2) # not rewritten, type Int32Box
+census_box_Int32Box_literal #1: unbox_i r1(2), r3(2) # not rewritten, type Int32Box
+census_box_Int32Box_box #1: box_i r2(2), r0(1), r1(2) # not rewritten, type Int32Box
+census_box_Int32Box_unbox #1: unbox_i r2(1), r1(2) # not rewritten, type Int32Box
+census_box_Int32Box_loop #1: const_i64 r10(3), liti64(2177342782468422677)
+census_box_Int32Box_loop #1: box_i r9(27), r10(4), r0(5) # not rewritten, type Int32Box
+census_box_Int32Box_loop #1: unbox_i r20(1), r6(4) # not rewritten, type Int32Box
+census_box_Int32Box_loop #1: box_i r9(28), r20(1), r21(0) # not rewritten, type not known
+census_box_Int32Box_loop #1: sp_get_i64 r7(3), r9(9), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_Int32Box_loop #1: decont_i r23(1), r6(4) # JIT: not devirtualized (null container spec) # not rewritten, type Int32Box
+census_box_Int32Box_loop #1: box_i r9(29), r23(1), r21(1) # not rewritten, type not known
+census_box_Int32Box_loop #1: sp_get_i64 r11(3), r9(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_Int32Box_loop #1: box_i r28(1), r26(1), r0(5) # not rewritten, type Int32Box
+census_box_Int32Box_loop #1: unbox_i r26(2), r28(1) # not rewritten, type not known
+census_box_Int32Box_loop #1: box_i r9(30), r26(2), r21(2) # not rewritten, type not known
+census_box_Int32Box_loop #1: sp_get_i64 r10(9), r9(17), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_Int32Box_loop #1: const_s r8(2), lits(sum=)
+census_box_Int32Box_loop #1: const_s r8(3), lits( xor=)
+census_box_BigBox_decont #1: sp_p6oget_bi r1(1), r0(2), litui16(8) # decont_i a BigBox
+census_box_BigBox_literal #1: (none)
+census_box_BigBox_box #1: sp_fastbox_bi r2(2), litui16(40), sslot(0), litui16(32), r0(1) # box_i into a BigBox
+census_box_BigBox_unbox #1: sp_p6oget_bi r2(1), r1(2), litui16(8) # unbox_i a BigBox
+census_box_BigBox_loop #1: const_i64 r10(3), liti64(2177342782468422677)
+census_box_BigBox_loop #1: sp_fastbox_bi r9(27), litui16(40), sslot(4), litui16(32), r10(4)
+census_box_BigBox_loop #1: sp_p6oget_bi r20(1), r6(4), litui16(8)
+census_box_BigBox_loop #1: box_i r9(28), r20(1), r21(0) # not rewritten, type not known
+census_box_BigBox_loop #1: sp_get_i64 r7(3), r9(9), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_BigBox_loop #1: sp_p6oget_bi r23(1), r6(4), litui16(8)
+census_box_BigBox_loop #1: box_i r9(29), r23(1), r21(1) # not rewritten, type not known
+census_box_BigBox_loop #1: sp_get_i64 r11(3), r9(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_BigBox_loop #1: box_i r9(30), r26(2), r21(2) # not rewritten, type not known
+census_box_BigBox_loop #1: sp_get_i64 r10(9), r9(17), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_BigBox_loop #1: const_s r8(2), lits(sum=)
+census_box_BigBox_loop #1: const_s r8(3), lits( xor=)
+census_box_BigBoxExtra_decont #1: sp_p6oget_bi r1(1), r0(2), litui16(8) # decont_i a BigBoxExtra
+census_box_BigBoxExtra_literal #1: (none)
+census_box_BigBoxExtra_box #1: box_i r2(2), r0(1), r1(2) # not rewritten, type BigBoxExtra
+census_box_BigBoxExtra_unbox #1: sp_p6oget_bi r2(1), r1(2), litui16(8) # unbox_i a BigBoxExtra
+census_box_BigBoxExtra_loop #1: const_i64 r10(3), liti64(2177342782468422677)
+census_box_BigBoxExtra_loop #1: box_i r9(27), r10(4), r15(1) # not rewritten, type BigBoxExtra
+census_box_BigBoxExtra_loop #1: sp_p6oget_bi r20(1), r6(4), litui16(8)
+census_box_BigBoxExtra_loop #1: box_i r9(28), r20(1), r21(0) # not rewritten, type not known
+census_box_BigBoxExtra_loop #1: sp_get_i64 r7(3), r9(9), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_BigBoxExtra_loop #1: sp_p6oget_bi r23(1), r6(4), litui16(8)
+census_box_BigBoxExtra_loop #1: box_i r9(29), r23(1), r21(1) # not rewritten, type not known
+census_box_BigBoxExtra_loop #1: sp_get_i64 r11(3), r9(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_BigBoxExtra_loop #1: box_i r9(30), r26(2), r21(2) # not rewritten, type not known
+census_box_BigBoxExtra_loop #1: sp_get_i64 r10(9), r9(17), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_BigBoxExtra_loop #1: const_s r8(2), lits(sum=)
+census_box_BigBoxExtra_loop #1: const_s r8(3), lits( xor=)
+census_box_AllBox_int_decont #1: decont_i r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type AllBox
+census_box_AllBox_int_literal #1: (none)
+census_box_AllBox_int_box #1: box_i r2(2), r0(1), r1(2) # not rewritten, type AllBox
+census_box_AllBox_int_unbox #1: unbox_i r2(1), r1(2) # not rewritten, type AllBox
+census_box_AllBox_int_loop #1: const_i64 r10(3), liti64(2177342782468422677)
+census_box_AllBox_int_loop #1: box_i r9(27), r10(4), r15(1) # not rewritten, type AllBox
+census_box_AllBox_int_loop #1: unbox_i r20(1), r6(4) # not rewritten, type AllBox
+census_box_AllBox_int_loop #1: box_i r9(28), r20(1), r21(0) # not rewritten, type not known
+census_box_AllBox_int_loop #1: sp_get_i64 r7(3), r9(9), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_AllBox_int_loop #1: decont_i r23(1), r6(4) # JIT: not devirtualized (null container spec) # not rewritten, type AllBox
+census_box_AllBox_int_loop #1: box_i r9(29), r23(1), r21(1) # not rewritten, type not known
+census_box_AllBox_int_loop #1: sp_get_i64 r11(3), r9(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_AllBox_int_loop #1: box_i r9(30), r26(2), r21(2) # not rewritten, type not known
+census_box_AllBox_int_loop #1: sp_get_i64 r10(9), r9(17), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_AllBox_int_loop #1: const_s r8(2), lits(sum=)
+census_box_AllBox_int_loop #1: const_s r8(3), lits( xor=)
+census_box_UintBox_decont #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type UintBox
+census_box_UintBox_literal #1: (none)
+census_box_UintBox_box #1: box_u r4(2), r2(1), r1(2) # not rewritten, type UintBox
+census_box_UintBox_unbox #1: unbox_u r2(1), r3(2) # not rewritten, type UintBox
+census_box_UintBox_loop #1: const_i64 r10(3), liti64(2177342782468422677)
+census_box_UintBox_loop #1: box_u r9(27), r10(4), r15(1) # not rewritten, type UintBox
+census_box_UintBox_loop #1: unbox_u r22(1), r6(4) # not rewritten, type UintBox
+census_box_UintBox_loop #1: box_i r9(28), r22(1), r26(0) # not rewritten, type not known
+census_box_UintBox_loop #1: sp_get_i64 r7(3), r9(9), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_UintBox_loop #1: decont_u r30(1), r6(4) # JIT: not devirtualized (null container spec) # not rewritten, type UintBox
+census_box_UintBox_loop #1: box_i r9(29), r30(1), r26(1) # not rewritten, type not known
+census_box_UintBox_loop #1: sp_get_i64 r11(3), r9(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_UintBox_loop #1: box_i r9(30), r36(1), r26(2) # not rewritten, type not known
+census_box_UintBox_loop #1: sp_get_i64 r10(9), r9(17), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_UintBox_loop #1: const_s r8(2), lits(sum=)
+census_box_UintBox_loop #1: const_s r8(3), lits( xor=)
+census_box_IntUintBox_decont #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type IntUintBox
+census_box_IntUintBox_literal #1: (none)
+census_box_IntUintBox_box #1: box_u r4(2), r2(1), r1(2) # not rewritten, type IntUintBox
+census_box_IntUintBox_unbox #1: unbox_u r2(1), r3(2) # not rewritten, type IntUintBox
+census_box_IntUintBox_loop #1: const_i64 r10(3), liti64(2177342782468422677)
+census_box_IntUintBox_loop #1: box_u r9(27), r10(4), r15(1) # not rewritten, type IntUintBox
+census_box_IntUintBox_loop #1: unbox_u r22(1), r6(4) # not rewritten, type IntUintBox
+census_box_IntUintBox_loop #1: box_i r9(28), r22(1), r26(0) # not rewritten, type not known
+census_box_IntUintBox_loop #1: sp_get_i64 r7(3), r9(9), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_IntUintBox_loop #1: decont_u r30(1), r6(4) # JIT: not devirtualized (null container spec) # not rewritten, type IntUintBox
+census_box_IntUintBox_loop #1: box_i r9(29), r30(1), r26(1) # not rewritten, type not known
+census_box_IntUintBox_loop #1: sp_get_i64 r11(3), r9(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_IntUintBox_loop #1: box_i r9(30), r36(1), r26(2) # not rewritten, type not known
+census_box_IntUintBox_loop #1: sp_get_i64 r10(9), r9(17), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_IntUintBox_loop #1: const_s r8(2), lits(sum=)
+census_box_IntUintBox_loop #1: const_s r8(3), lits( xor=)
+census_box_BigBox_uint_decont #1: decont_u r3(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type BigBox
+census_box_BigBox_uint_literal #1: (none)
+census_box_BigBox_uint_box #1: box_u r4(2), r2(1), r1(2) # not rewritten, type BigBox
+census_box_BigBox_uint_unbox #1: unbox_u r2(1), r3(2) # not rewritten, type BigBox
+census_box_BigBox_uint_loop #1: const_i64 r10(3), liti64(2177342782468422677)
+census_box_BigBox_uint_loop #1: box_u r9(27), r10(4), r15(1) # not rewritten, type BigBox
+census_box_BigBox_uint_loop #1: unbox_u r22(1), r6(4) # not rewritten, type BigBox
+census_box_BigBox_uint_loop #1: box_i r9(28), r22(1), r26(0) # not rewritten, type not known
+census_box_BigBox_uint_loop #1: sp_get_i64 r7(3), r9(9), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_BigBox_uint_loop #1: decont_u r30(1), r6(4) # JIT: not devirtualized (null container spec) # not rewritten, type BigBox
+census_box_BigBox_uint_loop #1: box_i r9(29), r30(1), r26(1) # not rewritten, type not known
+census_box_BigBox_uint_loop #1: sp_get_i64 r11(3), r9(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_BigBox_uint_loop #1: box_i r9(30), r36(1), r26(2) # not rewritten, type not known
+census_box_BigBox_uint_loop #1: sp_get_i64 r10(9), r9(17), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_BigBox_uint_loop #1: const_s r8(2), lits(sum=)
+census_box_BigBox_uint_loop #1: const_s r8(3), lits( xor=)
+census_box_NumBox_decont #1: sp_p6oget_n r1(1), r0(2), litui16(8) # decont_n a NumBox
+census_box_NumBox_literal #1: const_n64 r1(1), litn64(2.5)
+census_box_NumBox_box #1: sp_fastcreate r2(2), litui16(40), sslot(0) # box_n into a NumBox
+census_box_NumBox_box #1: sp_bind_n r2(2), litui16(32), r0(1)
+census_box_NumBox_unbox #1: sp_p6oget_n r2(1), r1(2), litui16(8) # unbox_n a NumBox
+census_box_NumBox_loop #1: const_n64 r2(1), litn64(0)
+census_box_NumBox_loop #1: const_n64 r9(3), litn64(0.37)
+census_box_NumBox_loop #1: sp_fastcreate r15(1), litui16(40), sslot(4)
+census_box_NumBox_loop #1: sp_bind_n r15(1), litui16(32), r9(4)
+census_box_NumBox_loop #1: sp_p6oget_n r19(1), r6(4), litui16(8)
+census_box_NumBox_loop #1: box_n r8(28), r19(1), r20(0) # not rewritten, type not known
+census_box_NumBox_loop #1: sp_get_n r9(5), r8(9), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_box_NumBox_loop #1: sp_p6oget_n r22(1), r6(4), litui16(8)
+census_box_NumBox_loop #1: box_n r8(29), r22(1), r20(1) # not rewritten, type not known
+census_box_NumBox_loop #1: sp_get_n r4(5), r8(13), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_box_NumBox_loop #1: const_n64 r25(2), litn64(2.5) # inline of 'census_box_NumBox_literal' (224) candidate 0
+census_box_NumBox_loop #1: box_n r8(30), r25(2), r20(2) # not rewritten, type not known
+census_box_NumBox_loop #1: sp_get_n r10(3), r8(17), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_box_Num32Box_decont #1: decont_n r1(1), r0(2) # JIT: not devirtualized (null container spec) # not rewritten, type Num32Box
+census_box_Num32Box_literal #1: const_n64 r1(1), litn64(2.5)
+census_box_Num32Box_literal #1: box_n r3(2), r1(1), r0(2) # not rewritten, type Num32Box
+census_box_Num32Box_literal #1: unbox_n r1(2), r3(2) # not rewritten, type Num32Box
+census_box_Num32Box_box #1: box_n r2(2), r0(1), r1(2) # not rewritten, type Num32Box
+census_box_Num32Box_unbox #1: unbox_n r2(1), r1(2) # not rewritten, type Num32Box
+census_box_Num32Box_loop #1: const_n64 r2(1), litn64(0)
+census_box_Num32Box_loop #1: const_n64 r9(3), litn64(0.37)
+census_box_Num32Box_loop #1: box_n r8(27), r9(4), r0(5) # not rewritten, type Num32Box
+census_box_Num32Box_loop #1: unbox_n r19(1), r6(4) # not rewritten, type Num32Box
+census_box_Num32Box_loop #1: box_n r8(28), r19(1), r20(0) # not rewritten, type not known
+census_box_Num32Box_loop #1: sp_get_n r9(5), r8(9), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_box_Num32Box_loop #1: decont_n r22(1), r6(4) # JIT: not devirtualized (null container spec) # not rewritten, type Num32Box
+census_box_Num32Box_loop #1: box_n r8(29), r22(1), r20(1) # not rewritten, type not known
+census_box_Num32Box_loop #1: sp_get_n r4(5), r8(13), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_box_Num32Box_loop #1: const_n64 r25(1), litn64(2.5)
+census_box_Num32Box_loop #1: box_n r27(1), r25(1), r0(5) # not rewritten, type Num32Box
+census_box_Num32Box_loop #1: unbox_n r25(2), r27(1) # not rewritten, type not known
+census_box_Num32Box_loop #1: box_n r8(30), r25(2), r20(2) # not rewritten, type not known
+census_box_Num32Box_loop #1: sp_get_n r10(3), r8(17), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_box_AllBox_num_decont #1: sp_p6oget_n r1(1), r0(2), litui16(16) # decont_n a AllBox
+census_box_AllBox_num_literal #1: const_n64 r1(1), litn64(2.5)
+census_box_AllBox_num_box #1: box_n r2(2), r0(1), r1(2) # not rewritten, type AllBox
+census_box_AllBox_num_unbox #1: sp_p6oget_n r2(1), r1(2), litui16(16) # unbox_n a AllBox
+census_box_AllBox_num_loop #1: const_n64 r2(1), litn64(0)
+census_box_AllBox_num_loop #1: const_n64 r9(3), litn64(0.37)
+census_box_AllBox_num_loop #1: box_n r8(27), r9(4), r14(1) # not rewritten, type AllBox
+census_box_AllBox_num_loop #1: sp_p6oget_n r19(1), r6(4), litui16(16)
+census_box_AllBox_num_loop #1: box_n r8(28), r19(1), r20(0) # not rewritten, type not known
+census_box_AllBox_num_loop #1: sp_get_n r9(5), r8(9), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_box_AllBox_num_loop #1: sp_p6oget_n r22(1), r6(4), litui16(16)
+census_box_AllBox_num_loop #1: box_n r8(29), r22(1), r20(1) # not rewritten, type not known
+census_box_AllBox_num_loop #1: sp_get_n r4(5), r8(13), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_box_AllBox_num_loop #1: const_n64 r25(2), litn64(2.5) # inline of 'census_box_AllBox_num_literal' (244) candidate 0
+census_box_AllBox_num_loop #1: box_n r8(30), r25(2), r20(2) # not rewritten, type not known
+census_box_AllBox_num_loop #1: sp_get_n r10(3), r8(17), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_box_StrBox_decont #1: sp_p6oget_s r1(1), r0(2), litui16(8) # decont_s a StrBox
+census_box_StrBox_literal #1: const_s r1(1), lits(known)
+census_box_StrBox_box #1: sp_fastcreate r2(2), litui16(40), sslot(0) # box_s into a StrBox
+census_box_StrBox_box #1: sp_bind_s_nowb r2(2), litui16(32), r0(1)
+census_box_StrBox_unbox #1: sp_p6oget_s r2(1), r1(2), litui16(8) # unbox_s a StrBox
+census_box_StrBox_loop #1: sp_fastcreate r5(3), litui16(56), sslot(3)
+census_box_StrBox_loop #1: const_s r7(1), lits()
+census_box_StrBox_loop #1: const_s r7(2), lits(one)
+census_box_StrBox_loop #1: const_s r7(3), lits(three)
+census_box_StrBox_loop #1: const_s r7(4), lits(a longer text)
+census_box_StrBox_loop #1: sp_fastcreate r14(1), litui16(40), sslot(5)
+census_box_StrBox_loop #1: sp_bind_s_nowb r14(1), litui16(32), r7(9)
+census_box_StrBox_loop #1: sp_p6oget_s r18(1), r8(4), litui16(8)
+census_box_StrBox_loop #1: box_s r5(30), r18(1), r19(0) # not rewritten, type not known
+census_box_StrBox_loop #1: sp_get_s r7(11), r5(11), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_box_StrBox_loop #1: sp_p6oget_s r21(1), r8(4), litui16(8)
+census_box_StrBox_loop #1: box_s r5(31), r21(1), r19(1) # not rewritten, type not known
+census_box_StrBox_loop #1: sp_get_s r7(13), r5(15), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_box_StrBox_loop #1: const_s r24(2), lits(known) # inline of 'census_box_StrBox_literal' (254) candidate 0
+census_box_StrBox_loop #1: box_s r5(32), r24(2), r19(2) # not rewritten, type not known
+census_box_StrBox_loop #1: sp_get_s r7(15), r5(19), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_box_StrBox_loop #1: const_s r7(6), lits(sum=)
+census_box_AllBox_str_decont #1: sp_p6oget_s r1(1), r0(2), litui16(24) # decont_s a AllBox
+census_box_AllBox_str_literal #1: const_s r1(1), lits(known)
+census_box_AllBox_str_box #1: box_s r2(2), r0(1), r1(2) # not rewritten, type AllBox
+census_box_AllBox_str_unbox #1: sp_p6oget_s r2(1), r1(2), litui16(24) # unbox_s a AllBox
+census_box_AllBox_str_loop #1: sp_fastcreate r5(3), litui16(56), sslot(3)
+census_box_AllBox_str_loop #1: const_s r7(1), lits()
+census_box_AllBox_str_loop #1: const_s r7(2), lits(one)
+census_box_AllBox_str_loop #1: const_s r7(3), lits(three)
+census_box_AllBox_str_loop #1: const_s r7(4), lits(a longer text)
+census_box_AllBox_str_loop #1: box_s r5(29), r7(9), r13(1) # not rewritten, type AllBox
+census_box_AllBox_str_loop #1: sp_p6oget_s r18(1), r8(4), litui16(24)
+census_box_AllBox_str_loop #1: box_s r5(30), r18(1), r19(0) # not rewritten, type not known
+census_box_AllBox_str_loop #1: sp_get_s r7(11), r5(11), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_box_AllBox_str_loop #1: sp_p6oget_s r21(1), r8(4), litui16(24)
+census_box_AllBox_str_loop #1: box_s r5(31), r21(1), r19(1) # not rewritten, type not known
+census_box_AllBox_str_loop #1: sp_get_s r7(13), r5(15), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_box_AllBox_str_loop #1: const_s r24(2), lits(known) # inline of 'census_box_AllBox_str_literal' (264) candidate 0
+census_box_AllBox_str_loop #1: box_s r5(32), r24(2), r19(2) # not rewritten, type not known
+census_box_AllBox_str_loop #1: sp_get_s r7(15), r5(19), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_box_AllBox_str_loop #1: const_s r7(6), lits(sum=)
+census_box_HandBigMixin_decont #1: sp_p6oget_bi r1(1), r0(2), litui16(8) # decont_i a HandBigMixin
+census_box_HandBigMixin_literal #1: (none)
+census_box_HandBigMixin_box #1: box_i r2(2), r0(1), r1(2) # not rewritten, type HandBigMixin
+census_box_HandBigMixin_unbox #1: sp_p6oget_bi r2(1), r1(2), litui16(8) # unbox_i a HandBigMixin
+census_box_HandBigMixin_loop #1: const_i64 r10(3), liti64(2177342782468422677)
+census_box_HandBigMixin_loop #1: box_i r9(27), r10(4), r15(1) # not rewritten, type HandBigMixin
+census_box_HandBigMixin_loop #1: sp_p6oget_bi r20(1), r6(4), litui16(8)
+census_box_HandBigMixin_loop #1: box_i r9(28), r20(1), r21(0) # not rewritten, type not known
+census_box_HandBigMixin_loop #1: sp_get_i64 r7(3), r9(9), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_HandBigMixin_loop #1: sp_p6oget_bi r23(1), r6(4), litui16(8)
+census_box_HandBigMixin_loop #1: box_i r9(29), r23(1), r21(1) # not rewritten, type not known
+census_box_HandBigMixin_loop #1: sp_get_i64 r11(3), r9(13), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_HandBigMixin_loop #1: box_i r9(30), r26(2), r21(2) # not rewritten, type not known
+census_box_HandBigMixin_loop #1: sp_get_i64 r10(9), r9(17), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_HandBigMixin_loop #1: const_s r8(2), lits(sum=)
+census_box_HandBigMixin_loop #1: const_s r8(3), lits( xor=)
+census_box_del_PosDel_elems #1: elems r1(1), r0(2) # JIT: devirtualized # reprop elems unsupported in P6Opaque PosDel
+census_box_del_PosDel_existspos #1: existspos r2(1), r0(2), r1(1) # not devirtualized in JIT (unimplemented) # reprop existspos unsupported in P6Opaque PosDel
+census_box_del_PosDel_setelems #1: setelemspos r0(2), r1(1) # JIT: devirtualized # reprop setelemspos unsupported in P6Opaque PosDel
+census_box_del_PosDel_pop #1: pop_o r1(2), r0(2) # JIT: devirtualized # reprop pop_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_shift #1: shift_o r1(2), r0(2) # JIT: devirtualized # reprop shift_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_unshift #1: sp_fastbox_i_ic r1(2), litui16(32), sslot(0), litui16(24), r4(0), liti16(0) # box_i into a BOOTInt
+census_box_del_PosDel_unshift #1: unshift_o r0(2), r1(2) # JIT: devirtualized # reprop unshift_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_push #1: sp_fastbox_i_ic r1(2), litui16(32), sslot(0), litui16(24), r4(0), liti16(0) # box_i into a BOOTInt
+census_box_del_PosDel_push #1: push_o r0(2), r1(2) # JIT: devirtualized # reprop push_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_atpos #1: atpos_o r2(2), r0(2), r1(1) # JIT: devirtualized # reprop atpos_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_bindpos #1: sp_fastbox_i_ic r2(2), litui16(32), sslot(0), litui16(24), r5(0), liti16(0) # box_i into a BOOTInt
+census_box_del_PosDel_bindpos #1: bindpos_o r0(2), r1(1), r2(2) # JIT: devirtualized # reprop bindpos_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: sp_fastbox_i_ic r12(1), litui16(32), sslot(5), litui16(24), r3(3), liti16(0)
+census_box_del_PosDel_loop #1: push_o r11(1), r12(1) # JIT: devirtualized # reprop push_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: sp_fastbox_i_ic r17(1), litui16(32), sslot(7), litui16(24), r20(1), liti16(0)
+census_box_del_PosDel_loop #1: unshift_o r16(1), r17(1) # JIT: devirtualized # reprop unshift_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: sp_fastbox_i_ic r23(1), litui16(32), sslot(9), litui16(24), r26(1), liti16(0)
+census_box_del_PosDel_loop #1: bindpos_o r21(1), r22(1), r23(1) # JIT: devirtualized # reprop bindpos_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: atpos_o r6(66), r0(5), r28(1) # JIT: devirtualized # reprop atpos_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: sp_get_i64 r8(6), r6(16), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_loop #1: atpos_o r6(67), r0(5), r32(1) # JIT: devirtualized # reprop atpos_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: sp_get_i64 r7(7), r6(20), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_loop #1: existspos r37(1), r0(5), r36(1) # not devirtualized in JIT (unimplemented) # reprop existspos unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: box_i r6(68), r37(1), r39(0) # not rewritten, type not known
+census_box_del_PosDel_loop #1: sp_get_i64 r8(9), r6(24), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_loop #1: existspos r42(1), r0(5), r41(1) # not devirtualized in JIT (unimplemented) # reprop existspos unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: box_i r6(69), r42(1), r39(1) # not rewritten, type not known
+census_box_del_PosDel_loop #1: sp_get_i64 r9(7), r6(28), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_loop #1: elems r45(1), r0(5) # JIT: devirtualized # reprop elems unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: box_i r6(70), r45(1), r39(2) # not rewritten, type not known
+census_box_del_PosDel_loop #1: sp_get_i64 r8(11), r6(32), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_loop #1: pop_o r6(71), r0(5) # JIT: devirtualized # reprop pop_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: sp_get_i64 r8(13), r6(36), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_loop #1: shift_o r6(72), r0(5) # JIT: devirtualized # reprop shift_o unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: sp_get_i64 r8(14), r6(40), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_loop #1: setelemspos r53(1), r54(1) # JIT: devirtualized # reprop setelemspos unsupported in P6Opaque PosDel
+census_box_del_PosDel_loop #1: const_s r5(2), lits(sum=)
+census_box_del_PosDel_loop #1: const_s r5(3), lits( elems=)
+census_box_del_PosDel_loop #1: const_s r10(3), lits(&census_box_del_PosDel_elems)
+census_box_del_PosDel_int_elems #1: elems r1(1), r0(2) # JIT: devirtualized # reprop elems unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_atpos_i #1: atpos_i r2(1), r0(2), r1(1) # JIT: devirtualized # reprop atpos_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_shift_i #1: shift_i r1(1), r0(2) # JIT: devirtualized # reprop shift_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_pop_i #1: pop_i r1(1), r0(2) # JIT: devirtualized # reprop pop_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_push_i #1: push_i r0(2), r1(1) # JIT: devirtualized # reprop push_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_bindpos_i #1: bindpos_i r0(2), r1(1), r2(1) # JIT: devirtualized # reprop bindpos_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_unshift_i #1: unshift_i r0(2), r1(1) # JIT: devirtualized # reprop unshift_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_loop #1: push_i r11(1), r3(3) # JIT: devirtualized # reprop push_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_loop #1: unshift_i r14(1), r15(1) # JIT: devirtualized # reprop unshift_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_loop #1: bindpos_i r17(1), r18(1), r19(1) # JIT: devirtualized # reprop bindpos_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_loop #1: atpos_i r23(1), r0(5), r22(1) # JIT: devirtualized # reprop atpos_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_loop #1: box_i r6(47), r23(1), r25(0) # not rewritten, type not known
+census_box_del_PosDel_int_loop #1: sp_get_i64 r8(6), r6(16), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_int_loop #1: atpos_i r28(1), r0(5), r27(1) # JIT: devirtualized # reprop atpos_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_loop #1: box_i r6(48), r28(1), r25(1) # not rewritten, type not known
+census_box_del_PosDel_int_loop #1: sp_get_i64 r7(7), r6(20), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_int_loop #1: elems r31(1), r0(5) # JIT: devirtualized # reprop elems unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_loop #1: box_i r6(49), r31(1), r25(2) # not rewritten, type not known
+census_box_del_PosDel_int_loop #1: sp_get_i64 r8(8), r6(24), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_int_loop #1: pop_i r34(1), r0(5) # JIT: devirtualized # reprop pop_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_loop #1: box_i r6(50), r34(1), r25(3) # not rewritten, type not known
+census_box_del_PosDel_int_loop #1: sp_get_i64 r8(10), r6(28), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_int_loop #1: shift_i r37(1), r0(5) # JIT: devirtualized # reprop shift_i unsupported in P6Opaque PosDel
+census_box_del_PosDel_int_loop #1: box_i r6(51), r37(1), r25(4) # not rewritten, type not known
+census_box_del_PosDel_int_loop #1: sp_get_i64 r8(11), r6(32), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_PosDel_int_loop #1: const_s r5(2), lits(sum=)
+census_box_del_PosDel_int_loop #1: const_s r5(3), lits( elems=)
+census_box_del_PosDel_int_loop #1: const_s r10(3), lits(&census_box_del_PosDel_int_elems)
+census_box_del_VivDel_pop #1: pop_o r1(2), r0(2) # JIT: devirtualized # reprop pop_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_elems #1: elems r1(1), r0(2) # JIT: devirtualized # reprop elems unsupported in P6Opaque VivDel
+census_box_del_VivDel_setelems #1: setelemspos r0(2), r1(1) # JIT: devirtualized # reprop setelemspos unsupported in P6Opaque VivDel
+census_box_del_VivDel_shift #1: shift_o r1(2), r0(2) # JIT: devirtualized # reprop shift_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_unshift #1: sp_fastbox_i_ic r1(2), litui16(32), sslot(0), litui16(24), r4(0), liti16(0) # box_i into a BOOTInt
+census_box_del_VivDel_unshift #1: unshift_o r0(2), r1(2) # JIT: devirtualized # reprop unshift_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_push #1: sp_fastbox_i_ic r1(2), litui16(32), sslot(0), litui16(24), r4(0), liti16(0) # box_i into a BOOTInt
+census_box_del_VivDel_push #1: push_o r0(2), r1(2) # JIT: devirtualized # reprop push_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_existspos #1: existspos r2(1), r0(2), r1(1) # not devirtualized in JIT (unimplemented) # reprop existspos unsupported in P6Opaque VivDel
+census_box_del_VivDel_bindpos #1: sp_fastbox_i_ic r2(2), litui16(32), sslot(0), litui16(24), r5(0), liti16(0) # box_i into a BOOTInt
+census_box_del_VivDel_bindpos #1: bindpos_o r0(2), r1(1), r2(2) # JIT: devirtualized # reprop bindpos_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_atpos #1: atpos_o r2(2), r0(2), r1(1) # JIT: devirtualized # reprop atpos_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: sp_fastbox_i_ic r12(1), litui16(32), sslot(5), litui16(24), r3(3), liti16(0)
+census_box_del_VivDel_loop #1: push_o r11(1), r12(1) # JIT: devirtualized # reprop push_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: sp_fastbox_i_ic r17(1), litui16(32), sslot(7), litui16(24), r20(1), liti16(0)
+census_box_del_VivDel_loop #1: unshift_o r16(1), r17(1) # JIT: devirtualized # reprop unshift_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: sp_fastbox_i_ic r23(1), litui16(32), sslot(9), litui16(24), r26(1), liti16(0)
+census_box_del_VivDel_loop #1: bindpos_o r21(1), r22(1), r23(1) # JIT: devirtualized # reprop bindpos_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: atpos_o r6(66), r0(5), r28(1) # JIT: devirtualized # reprop atpos_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: sp_get_i64 r8(6), r6(16), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_VivDel_loop #1: atpos_o r6(67), r0(5), r32(1) # JIT: devirtualized # reprop atpos_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: sp_get_i64 r7(7), r6(20), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_VivDel_loop #1: existspos r37(1), r0(5), r36(1) # not devirtualized in JIT (unimplemented) # reprop existspos unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: box_i r6(68), r37(1), r39(0) # not rewritten, type not known
+census_box_del_VivDel_loop #1: sp_get_i64 r8(9), r6(24), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_VivDel_loop #1: existspos r42(1), r0(5), r41(1) # not devirtualized in JIT (unimplemented) # reprop existspos unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: box_i r6(69), r42(1), r39(1) # not rewritten, type not known
+census_box_del_VivDel_loop #1: sp_get_i64 r9(7), r6(28), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_VivDel_loop #1: elems r45(1), r0(5) # JIT: devirtualized # reprop elems unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: box_i r6(70), r45(1), r39(2) # not rewritten, type not known
+census_box_del_VivDel_loop #1: sp_get_i64 r8(11), r6(32), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_VivDel_loop #1: pop_o r6(71), r0(5) # JIT: devirtualized # reprop pop_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: sp_get_i64 r8(13), r6(36), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_VivDel_loop #1: shift_o r6(72), r0(5) # JIT: devirtualized # reprop shift_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: sp_get_i64 r8(14), r6(40), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_VivDel_loop #1: setelemspos r53(1), r54(1) # JIT: devirtualized # reprop setelemspos unsupported in P6Opaque VivDel
+census_box_del_VivDel_loop #1: const_s r5(2), lits(sum=)
+census_box_del_VivDel_loop #1: const_s r5(3), lits( elems=)
+census_box_del_VivDel_loop #1: const_s r10(3), lits(&census_box_del_VivDel_elems)
+census_box_del_AssDel_atkey #1: atkey_o r2(2), r0(2), r1(1) # JIT: devirtualized # reprop atkey_o unsupported in P6Opaque AssDel
+census_box_del_AssDel_existskey #1: existskey r2(1), r0(2), r1(1) # JIT: devirtualized # reprop existskey unsupported in P6Opaque AssDel
+census_box_del_AssDel_bindkey #1: sp_fastbox_i_ic r2(2), litui16(32), sslot(0), litui16(24), r5(0), liti16(0) # box_i into a BOOTInt
+census_box_del_AssDel_bindkey #1: bindkey_o r0(2), r1(1), r2(2) # JIT: devirtualized # reprop bindkey_o unsupported in P6Opaque AssDel
+census_box_del_AssDel_loop #1: sp_fastcreate r5(3), litui16(56), sslot(2)
+census_box_del_AssDel_loop #1: const_s r7(1), lits(north)
+census_box_del_AssDel_loop #1: const_s r7(2), lits(east)
+census_box_del_AssDel_loop #1: const_s r7(3), lits(south)
+census_box_del_AssDel_loop #1: const_s r7(4), lits(west)
+census_box_del_AssDel_loop #1: sp_fastbox_i_ic r15(1), litui16(32), sslot(6), litui16(24), r4(3), liti16(0)
+census_box_del_AssDel_loop #1: bindkey_o r13(1), r8(3), r15(1) # JIT: devirtualized # reprop bindkey_o unsupported in P6Opaque AssDel
+census_box_del_AssDel_loop #1: atkey_o r5(34), r0(5), r8(3) # JIT: devirtualized # reprop atkey_o unsupported in P6Opaque AssDel
+census_box_del_AssDel_loop #1: sp_get_i64 r9(5), r5(18), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_AssDel_loop #1: existskey r25(1), r0(5), r24(1) # JIT: devirtualized # reprop existskey unsupported in P6Opaque AssDel
+census_box_del_AssDel_loop #1: box_i r5(35), r25(1), r27(0) # not rewritten, type not known
+census_box_del_AssDel_loop #1: sp_get_i64 r11(5), r5(22), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_AssDel_loop #1: deletekey r28(2), r8(3) # not devirtualized in JIT (unimplemented) # reprop deletekey unsupported in P6Opaque AssDel # reprop deletekey unsupported in P6Opaque AssDel
+census_box_del_AssDel_loop #1: const_s r7(6), lits(sum=)
+census_box_del_AssDel_loop #1: const_s r7(7), lits( north=)
+census_box_del_AssDel_loop #1: const_s r12(3), lits(&census_box_del_AssDel_existskey)
+census_box_del_AssDel_loop #1: const_s r12(4), lits(north)
+census_box_del_AssDel_loop #1: const_s r7(9), lits( west=)
+census_box_del_AssDel_loop #1: const_s r12(7), lits(&census_box_del_AssDel_existskey)
+census_box_del_AssDel_loop #1: const_s r12(8), lits(west)
+census_box_del_VivDel_ass_atkey #1: atkey_o r2(2), r0(2), r1(1) # JIT: devirtualized # reprop atkey_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_ass_existskey #1: existskey r2(1), r0(2), r1(1) # JIT: devirtualized # reprop existskey unsupported in P6Opaque VivDel
+census_box_del_VivDel_ass_bindkey #1: sp_fastbox_i_ic r2(2), litui16(32), sslot(0), litui16(24), r5(0), liti16(0) # box_i into a BOOTInt
+census_box_del_VivDel_ass_bindkey #1: bindkey_o r0(2), r1(1), r2(2) # JIT: devirtualized # reprop bindkey_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_ass_loop #1: sp_fastcreate r5(3), litui16(56), sslot(2)
+census_box_del_VivDel_ass_loop #1: const_s r7(1), lits(north)
+census_box_del_VivDel_ass_loop #1: const_s r7(2), lits(east)
+census_box_del_VivDel_ass_loop #1: const_s r7(3), lits(south)
+census_box_del_VivDel_ass_loop #1: const_s r7(4), lits(west)
+census_box_del_VivDel_ass_loop #1: sp_fastbox_i_ic r15(1), litui16(32), sslot(6), litui16(24), r4(3), liti16(0)
+census_box_del_VivDel_ass_loop #1: bindkey_o r13(1), r8(3), r15(1) # JIT: devirtualized # reprop bindkey_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_ass_loop #1: atkey_o r5(34), r0(5), r8(3) # JIT: devirtualized # reprop atkey_o unsupported in P6Opaque VivDel
+census_box_del_VivDel_ass_loop #1: sp_get_i64 r9(5), r5(18), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_VivDel_ass_loop #1: existskey r25(1), r0(5), r24(1) # JIT: devirtualized # reprop existskey unsupported in P6Opaque VivDel
+census_box_del_VivDel_ass_loop #1: box_i r5(35), r25(1), r27(0) # not rewritten, type not known
+census_box_del_VivDel_ass_loop #1: sp_get_i64 r11(5), r5(22), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_box_del_VivDel_ass_loop #1: deletekey r28(2), r8(3) # not devirtualized in JIT (unimplemented) # reprop deletekey unsupported in P6Opaque VivDel # reprop deletekey unsupported in P6Opaque VivDel
+census_box_del_VivDel_ass_loop #1: const_s r7(6), lits(sum=)
+census_box_del_VivDel_ass_loop #1: const_s r7(7), lits( north=)
+census_box_del_VivDel_ass_loop #1: const_s r12(3), lits(&census_box_del_VivDel_ass_existskey)
+census_box_del_VivDel_ass_loop #1: const_s r12(4), lits(north)
+census_box_del_VivDel_ass_loop #1: const_s r7(9), lits( west=)
+census_box_del_VivDel_ass_loop #1: const_s r12(7), lits(&census_box_del_VivDel_ass_existskey)
+census_box_del_VivDel_ass_loop #1: const_s r12(8), lits(west)

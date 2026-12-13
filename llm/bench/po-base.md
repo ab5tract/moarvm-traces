@@ -23,6 +23,9 @@ This is the record of how the C P6opaque behaves before any Zig P6opaque exists.
 programs on builds with the Zig REPR and compare line by line, census line by census line, against what is
 kept here.
 
+Section 10, "After the review" (2026-12-13), corrects sections 5 and 6, changes the box program and the
+census, and records Steps 4 and 5 again on the C of f95602a80; sections 1 to 9 are kept as they were written.
+
 ## 1. What was measured, what was not done
 
 Measured (a file in the raw directory holds each):
@@ -331,3 +334,315 @@ changes no library code). The Zig P6opaque copies the C here until there is a ru
    run found their census not repeatable (section 3): the varying text was removed, the cases kept.
 8. **Step 5 was run three times in all** (one failed pair start, one passing pair, one passing pair on the
    final programs); the record's two runs are the last pair, the failed run's log is `repeat-failed.log`.
+
+## 10. After the review
+
+```
+Date:      2026-12-13
+What:      the follow-ups to the review of Task 3 (plan, "The author's rulings after Task 3 ... and the
+           review's follow-ups"), and Steps 4 and 5 again on the C as it is after OB221, OB222 and OB223
+C reference (candidate): MoarVM f95602a80; prefix .superpowers/pb/po-r-base, built at f95602a80
+           (po-raw/builds.tsv row of 2026-12-13 20:54:27, "2026.11-702-gf95602a80"). The commits after it
+           change tools, programs, the test-only layout_probe.c and the traces pointer, no library source.
+           P6opaque.c is what it was at 4af5a87b0 (git diff 4af5a87b0 f95602a80 --
+           src/6model/reprs/P6opaque.c is empty); the C that changed is reprconv.c and NativeRef.c
+           (po-interlude.md sections 6-8).
+nqp, Rakudo: as in the head of this file (the same installed nqp-m and in-tree rakudo-m, with
+           RAKUDO_NO_PRECOMPILATION=1; nothing was written into a precompilation store)
+Raw:       traces/llm/bench/po-raw/base-review/ (the files of po-raw/base/ are untouched; its old-sets.sh,
+           repeat.sh and sites.py were run as they are, with the new directory for their records):
+           old-sets.txt, old-sets-old.log, old-sets-new.log, old-sets-new.sha256 (Step 4); repeat-<n>.log
+           and their load, libmoar and sha256 files, one output and one census per program and the
+           cross-read from run 1 (Step 5); coverage.sh, coverage.txt; sites.txt; site-533.nqp and its two
+           outputs; unit-probes.log
+Commits:   MoarVM 0e1f7633c (spesh-census.py, diff.sh, README), f8c28e96f (p6opaque-box.nqp, README),
+           ac176277d (layout_probe.c), all on 842c650cb
+```
+
+Sections 1 to 9 are Task 3's record as it was written, at the C of 4af5a87b0. This section corrects what the
+review found wrong in them and records the runs again; where the two disagree, this section holds.
+
+### 10.1 What the review asked for, and what was done
+
+| Item | What was wrong | What was done |
+|---|---|---|
+| I1 | `spesh-census.py --ops=p6opaque` dropped two things the hook writes: the default arm's comment and the string fold's | the census keeps them (10.2); `p6opaque-box.nqp` got loops that reach the default arm from its own routines, because no program did (10.2) |
+| I3 | section 5's row "unbox_i, decont_i, unbox_u, decont_u: const_i64" mixes a reachable arm with a dead one | corrected in 10.5 |
+| section 6 | the reason given for site 533 was wrong at 4af5a87b0 | corrected in 10.6 |
+| M1 | OB81 (Review Focus 3, second half) is not driven by these programs, and the record did not say where it is | 10.7 |
+| M2 | the negatives into a uint (Review Focus 2) ran once | `uint.negative.loop.*` and `uint.negative.int.loop.*` in `p6opaque-box.nqp` (10.3) |
+| M3 | two comments in `p6opaque-box.nqp` said -1, -2**31 and -2**63 wrap | the comments say what the program prints: only -1 wraps (10.3) |
+| M4 | a census difference in autoviv's threaded closures could be read as a hook difference | the rule is in 10.7 |
+| M5 | `moar_probe_offsetof_p6opaque_body_replaced` was the offset within the body (0), unlike its P6 family siblings | 10.8 |
+| M7 | `diff.sh`'s help did not name `sp_getvc_o`/`sp_getvt_o`; stray blanks in README.md; "the settings nospesh print the same lines"; a type object's reads all printed `refused` | all four changed (10.2, 10.3, 10.9) |
+
+Not done here: no spectest and no `make test` (no library code changed); the Step 6 rerun of the C reference
+that R26, R28 and R30 ask for is not part of this section, so f95602a80 is the candidate, not the recorded,
+C reference; no safe, debug or sanitizer build; no Zig P6opaque exists, every run compares po-r-base with
+itself.
+
+### 10.2 The census keeps the default arm's and the string fold's comments (I1)
+
+**The rule.** With `--ops=p6opaque`, `spesh-census.py` now also keeps an instruction of any name when one of
+its comments contains `unsupported in P6Opaque ` or is exactly `unboxed literal string`. The first is the
+hook's default arm (P6opaque.c 2747, "reprop %s unsupported in P6Opaque %s"): the specialiser asks the hook
+about `elems`, `atpos_*`, `atkey_*`, `existskey`, `existspos`, `push_*`, `pop_*`, `shift_*`, `unshift_*`,
+`bindpos_*`, `bindkey_*`, `deletekey`, `setelemspos`, `splice` and `assign_*` on a P6opaque type
+(`optimize.c`, `optimize_repr_op`), the hook has no arm for them and leaves the instruction with that comment.
+The second is the fold of an `unbox_s`/`decont_s` of a known string box into `sp_getspeshslot` (2726).
+Neither instruction was in the census's list, so neither line was printed, and a hook that wrote another
+text, or none, would have passed. Without `--ops` the script does what it did (Step 4 below). `diff.sh`'s
+help and the README name everything the option keeps.
+
+**What the rule alone changes** (one blocking `spesh` run of each program on po-r-base with `MVM_SPESH_LOG`,
+the same log reduced with the script of 842c650cb and with the new one; scratch, not kept):
+
+| Program | Lines, old script | Lines, new script | Difference |
+|---|---:|---:|---|
+| `p6opaque-attrs.nqp` | 1480 | 1480 | none |
+| `p6opaque-autoviv.nqp` | 60 | 60 | none |
+| `p6opaque-box.nqp` with the changes of 10.3, before the delegate loops below | 369 | 369 | none |
+| `p6opaque-mixin.raku` | 196 | 196 | one line: `known_str@217 #1: (none)` is now `known_str@217 #1: sp_getspeshslot r1(1), sslot(1) # unboxed literal string` |
+| `p6opaque-errors.nqp` | 119 | 119 | none |
+
+So the string fold is in the census now, and **the default arm was in no census whatever the rule**: no
+routine of any program reached it in specialised code. Section 5's "written for every op the hook has no arm
+for, in every program" counted the whole log; every one of those comments was on nqp's or Rakudo's own code
+(`atkey_o ... # reprop atkey_o unsupported in P6Opaque NQP::Grammar` and the like), which the census does not
+keep, and `p6opaque-box.nqp`'s delegate cases (`del.*`) run once, so the specialiser never sees them.
+
+**The loops added for it.** `p6opaque-box.nqp` has five new cases, `loop.del.PosDel`, `loop.del.PosDel_int`,
+`loop.del.VivDel`, `loop.del.AssDel` and `loop.del.VivDel_ass`: each delegated operation in a routine of its
+own, compiled from text per delegate type (`census_box_del_<type>_<operation>`), called 100,000 times on one
+object (an object positional delegate, a native int one, an associative one, and the type whose delegates
+vivify from an auto-viv value, for both). The result is a checksum of what was read (`sum=... elems=...`).
+This is beyond what the review asked for; without it the rule had nothing to keep for the default arm, and
+Review Focus 5 ("each arm reached by a census program") had no line for it.
+
+With the loops and the rule, the box census has 69 lines with the default arm's comment, over 19 ops
+(`atkey_o`, `atpos_i`, `atpos_o`, `bindkey_o`, `bindpos_i`, `bindpos_o`, `deletekey`, `elems`, `existskey`,
+`existspos`, `pop_i`, `pop_o`, `push_i`, `push_o`, `setelemspos`, `shift_i`, `shift_o`, `unshift_i`,
+`unshift_o`) and the types `PosDel`, `AssDel` and `VivDel`: 31 in the routines of one operation, 38 where the
+loop has them inlined. Two forms of the line:
+
+    census_box_del_PosDel_elems #1: elems r1(1), r0(2) # JIT: devirtualized # reprop elems unsupported in P6Opaque PosDel
+    census_box_del_AssDel_loop #1: deletekey r28(2), r8(3) # not devirtualized in JIT (unimplemented) # reprop deletekey unsupported in P6Opaque AssDel # reprop deletekey unsupported in P6Opaque AssDel
+
+(the JIT's comment stands before the hook's; `deletekey`, which has no specialisation of its own in the log
+and stands only inlined in the loop, carries the hook's comment twice: the hook was asked twice about that
+instruction, which is the specialiser's doing, not looked into further and recorded as it is).
+`splice` and `assign_*` are not driven hot; they go through the same arm.
+
+**New census lines per program** (Step 5's censuses, 10.4, against section 3's):
+
+| Program | Task 3 | Now | What the lines are |
+|---|---:|---:|---|
+| attrs | 1480 | 1480 | the same file (sha256) |
+| autoviv | 60 | 60 | the same file |
+| box | 332 | 523 | +37 from the negative loops' routines (10.3); +108 from the delegate loops' routines as the old rule would print them (23 of them `(none)`); +46 from the rule (the 23 `(none)` lines and 46 more are the 69 lines above). Most other lines changed their key, `<name>@<line>`, because the program's lines moved |
+| mixin | 196 | 196 | one line replaced (`known_str`, above) |
+| errors | 119 | 119 | the same file |
+
+### 10.3 `p6opaque-box.nqp`: the negatives hot, the comments, a type object's reads (M2, M3, M7)
+
+706 lines became 719: 12 changed, 13 new (8 of this section, the 5 `loop.del.*` of 10.2).
+
+- **M2.** `uint.negative.loop.<value>` reads the box `nqp::fromstr_I(<value>, BigBox)` 100,000 times with
+  `unbox_u` and 100,000 times with `decont_u`, through `negative_unbox_u` and `negative_decont_u`, which the
+  specialiser compiles (census: `unbox_u ... # not rewritten, type BigBox`, `decont_u ... # not rewritten,
+  type BigBox`: the hook is asked and declines, a `BigBox` has no uint box target).
+  `uint.negative.int.loop.<value>` boxes the value into `IntBox` 100,000 times. The result of a loop is its
+  tally, every distinct outcome with its count in order of first appearance, so one iteration that gave
+  something else would show. On all four settings:
+
+      uint.negative.loop.-1: unbox_u 18446744073709551615 x100000; decont_u 18446744073709551615 x100000
+      uint.negative.loop.-2147483648: unbox_u [Cannot unbox negative bigint into native unsigned integer] x100000; decont_u [the same] x100000
+      uint.negative.int.loop.-1: [P6opaque: get_boxed_ref could not unbox for the representation 'P6bigint' of type IntBox] x100000
+
+  (-2**63 and -2**64 as -2**31.) The uint edges themselves (0 to 2**64-1) still run once by name; the
+  `loop.UintBox`, `loop.IntUintBox` and `loop.BigBox_uint` loops read 100,000 hashed 64-bit patterns each,
+  not the named edges.
+- **M3.** The header and the comment above the cases said -1, -2**31 and -2**63 wrap. The output never did:
+  only -1 wraps, -2**31 and below are refused (section 8.2). The comments now say so.
+- **M7, a type object's reads.** The twelve `<type>.typeobject` lines printed `refused` for all nine reads.
+  Only `unbox_i` and `unbox_u` have a text that depends on the path (section 8.2: the interpreter's own
+  texts against those of `MVM_repr_get_int` and `MVM_repr_get_uint`, which JIT-compiled code calls). The
+  other seven have one text everywhere: `unbox_n`'s is worded alike in interp.c and in `MVM_repr_get_num`;
+  `unbox_s` and the four deconts call the `MVM_repr_get_*` functions on every path; `tostr_I`'s is
+  bigintops.c's "Can only perform big integer operations on concrete objects". They print their message
+  now, `unbox_i` and `unbox_u` still `refused`:
+
+      IntBox.typeobject: i=refused u=refused n=[Cannot unbox a type object (IntBox) to a num.] s=[... to a str.] di=[... to int.] du=[... to an unsigned int.] dn=[... to a num.] ds=[... to a str.] I=[Can only perform big integer operations on concrete objects]
+
+  Checked before the change with a scratch loop of 100,000 reads of each kind on six types under the four
+  settings: one text each for the seven; `unbox_i` gave two under `spesh` and `spesh-async`.
+
+**A behaviour seen while writing the loops (not registered here; for the controller).** Whether `unbox_u` of
+a P6bigint box holding -2**31 wraps or is refused depends on how the box was made. `nqp::box_i(-2147483648,
+BigBox)` stores a small value and `unbox_u` gives 18446744071562067968; `nqp::fromstr_I('-2147483648',
+BigBox)`, and the result of a big-integer op (`sub_I`), hold the same number as a big value and `unbox_u`
+is refused. The cause is in `src/math/bigintops.c`: `can_be_smallint` (42-46) tests the magnitude
+(`MVM_IS_32BIT_INT(i->dp[0])`), and 2147483648 is not a 32-bit int, so -2**31 stays big after an op, while
+`set_int` stores any value of the int32 range small. Under R14 ("`get_uint` keeps wrapping a small negative
+and throwing for a big one") the outcome for this one value therefore follows the route. Nothing of
+P6opaque's is involved (the Zig P6opaque calls P6bigint's `get_uint` as the C does), and the program has
+had both lines since Task 3 (`BigBox.box_i.m2p31`: `u=18446744071562067968`; `BigBox.fromstr_I.m2p31`:
+`u=[Cannot unbox negative bigint ...]`). -2147483647 and -2147483649 behave alike on both routes (seen in a
+scratch run on po-r-base).
+
+### 10.4 Steps 4 and 5 again, at f95602a80
+
+**Step 4 (the old sets are unchanged).** `base/old-sets.sh 842c650cb <scratch> po-raw/base-review`: the
+scripts of 842c650cb (the parent of 0e1f7633c, the first commit of this section) against the working
+tree's, `diff.sh --programs=all` on po-r-base against itself with each. `old-sets.txt`: `diff.sh`
+c880a45c58fbfc16 against 02232244434963ca, `spesh-census.py` 3fc9e117fb40e8b4 against cc1f9aa59d6bfb10; the
+programs of the old tree the same in both but `p6opaque-box.nqp` (changed in 10.2 and 10.3; it is not in
+`--programs=all`); old run 21:36:25-21:43:52 exit 0, new run 21:43:52-21:51:21 exit 0; 266 files in each
+directory, **0 differing**. The checksum list of the new run (`old-sets-new.sha256`) is byte for byte Task
+3's (`base/old-sets-new.sha256`), so the old sets print on the C of f95602a80 what they printed on
+4af5a87b0. Load before the runs 0.54 to 1.40. (A first start of the script at 21:36:06 was stopped after
+seconds, because of how it had been launched, and started again; nothing of it is kept.)
+
+**Step 5 (repeatability on the C reference).** `base/repeat.sh <scratch> po-raw/base-review`, HEAD ac176277d:
+
+| Run | Start (CET) | Took | Exit | `diff.sh`'s last line |
+|---|---|---|---|---|
+| 1 | 2026-12-13 21:51:37 | 264 s | 0 | identical (3 runs a side; cross-read identical; spesh census identical; the settings spesh nospesh spesh-async nojit print the same lines) |
+| 2 | 2026-12-13 21:56:01 | 264 s | 0 | the same |
+
+Lines per run file, every setting alike: attrs 1520, autoviv 63, box 719, mixin 34, serial 52, errors 132;
+census lines: attrs 1480, autoviv 60, box 523, mixin 196, errors 119. All 342 output files have the same
+checksums in the two runs (`repeat-1-sha256.txt` and `repeat-2-sha256.txt` are equal), 13 distinct
+checksums in a run, as in section 3. `p6opaque-serial.nqp` prints the same bytes on all four settings (24
+run files, one checksum; 8 cross-reads, another). Against Task 3's run (`base/repeat-1-sha256.txt`): 306 of
+the 342 files have Task 3's checksum; the 36 others are the 24 outputs and 6 censuses of `p6opaque-box.nqp`
+and the 6 censuses of `p6opaque-mixin.raku`, all accounted for in 10.2 and 10.3. So nothing a program
+prints moved with OB221, OB222 or OB223, as po-interlude.md sections 6 to 8 found fix by fix. Load before
+the runs 0.86 to 1.18. One output and one census per program and the cross-read output, from run 1, are in
+`po-raw/base-review/`.
+
+`zig build unit-test --summary all` on the tree of ac176277d (default selection; `unit-probes.log`):
+`Build Summary: 93/93 steps succeeded; 388/400 tests passed (12 skipped)`, exit 0.
+
+### 10.5 The hook arms: the unsigned P6bigint part is dead (I3), and the counts again
+
+**Correction to section 5.** The whole unsigned P6bigint part of the hook cannot be reached by a program:
+`box_u`'s `sp_fastbox_bu` and `sp_fastbox_bu_ic` (P6opaque.c 2443-2478), and in `unbox_u`/`decont_u`
+(2614-2683) the decline of a known big negative, the fold into `const_i64` and `sp_p6oget_bu`. Each needs a
+type whose uint box target is a P6bigint. Compose makes a P6bigint the int box target only (its storage
+spec says `MVM_STORAGE_SPEC_BP_INT`; 877-890), and the reader refuses a uint slot that holds one (X5).
+Section 5 said this of `sp_fastbox_bu`, `_bu_ic` and `sp_p6oget_bu`, but its table row "unbox_i, decont_i,
+unbox_u, decont_u: const_i64 (unboxed literal) ... 14" put the dead fold in one row with the live one: the
+two folds write the same comment ("unboxed literal to value N"), so the log cannot tell them apart, and
+**all 14 are `unbox_i`/`decont_i`** (mixin: Rakudo's `Int`, whose int box target is the P6bigint). The row
+is "unbox_i/decont_i: const_i64" in `base-review/coverage.sh`. Per the plan ("Review follow-ups to Task
+3"), Task 5 covers the unsigned P6bigint arms by unit rows on the arm's decision (decline, fold(value) with
+the C's `%ld` comment text, emit), and Review Focus 5 holds for them by review and unit test only.
+
+**The counts again.** `base-review/coverage.sh` (section 5's script with that label, one more row, and a
+truer comment on how the log prints comments: after the operands when an instruction has one comment, each
+on a line of its own before it when it has more) on po-r-base at f95602a80, `coverage.txt`. attrs, autoviv,
+mixin, serial and errors: **every count is section 5's**. box, whose program changed (more routines, and
+more of nqp's compiler specialised while it compiles them):
+
+| Arm | box, section 5 | box, now |
+|---|---:|---:|
+| create: sp_fastcreate | 50 | 65 |
+| getattr_o: sp_getvt_o | 534 | 726 |
+| getattr_i: sp_p6oget_i | 182 | 215 |
+| getattr_u: sp_p6oget_u | 2 | 4 |
+| getattr_u: sp_p6oget_u32 | 6 | 9 |
+| getattr_s: sp_p6oget_s | 72 | 79 |
+| bindattr_o: sp_bind_o | 162 | 240 |
+| bindattr_i: sp_p6obind_i | 171 | 199 |
+| bindattr_i: sp_p6obind_i32 | 4 | 6 |
+| bindattr_s: sp_p6obind_s | 24 | 28 |
+| box_s: sp_fastcreate + sp_bind_s_nowb | 82 (81 BOOTStr, 1 StrBox) | 85 (84 BOOTStr, 1 StrBox) |
+| default: reprop unsupported (any type) | 68 | 145 |
+
+The other rows of box are section 5's. The new row, a commented `getattr`/`bindattr` `_i`/`_u` left as it
+is with the comment after the operands, is 0 in every program (the JIT's comment always stands beside the
+hook's there, so the log prints both on lines of their own, which section 5's row counts: 84 and 4).
+Reached by the programs' own routines, beyond section 5's list: the default arm (box, 10.2) and the string
+fold's line (mixin, 10.2). Not reached by any program: the unsigned P6bigint part, above.
+
+### 10.6 The throw sites: site 533 (correction to section 6)
+
+Section 6 lists 533 ("must compose ... before using get_attribute", the text `attribute_as_atomic` shares
+with 275) among the sites no program can reach, because "the interpreter refuses an attribute operation on
+a type object before it calls the REPR". At the C that section records, 4af5a87b0, that was wrong for the
+atomics: neither `casattr`, `atomicbindattr` nor the integer atomics of an attribute reference refused a
+type object (OB221), so `casattr` on the type object of an uncomposed type reached 533
+(`ob-repro/P6O-OB221/out`, case `cas-uncomposed`: 533's text, after a read past the type object). At
+4af5a87b0 the truth was 62 sites a program could reach, 61 of them reached by the six programs, and 15
+unreachable.
+
+Since OB221's fix (27e61ceb1) the three entry points refuse a type object before `attribute_as_atomic` is
+called: `MVM_repr_atomic_bind_attr_o` and `MVM_repr_casattr_o` (reprconv.c; "Cannot bind attributes in a %s
+type object. Did you forget a '.new'?") and `MVM_nativeref_as_atomic_attribute_i` (NativeRef.c; "Cannot look
+up attributes in a %s type object. ..."). `attribute_as_atomic` has no other caller, and a concrete object
+of an uncomposed type cannot exist. So **at f95602a80 533 is unreachable**, for the reason section 6 gives
+with one word changed: the refusal is in reprconv.c and NativeRef.c, not in the interpreter.
+`base-review/site-533.nqp` tries each atomic on the type object of an uncomposed and of a composed type on
+po-r-base, with and without the specialiser (`site-533-spesh.out`, `site-533-nospesh.out`, equal): `casattr`
+and `atomicbindattr` are refused with the bind text, `atomicload_i`, `atomicinc_i` and `cas_i` through an
+attribute reference with the lookup text; none prints 533's.
+
+The counts at f95602a80 are section 6's: P6opaque.c is byte for byte what it was (77 sites, the same
+lines), `sites.py` on run 1's outputs gives `sites.txt` equal to `base/sites.txt`, **61 sites reached, 16
+not**, the same 16 with the same reasons but for the wording above. The refusals OB221 added are not
+P6opaque.c's and no program drives them (po-interlude.md section 6: "No case of any comparison changed");
+their rows are the unit test's and the probe's.
+
+### 10.7 Notes for the tasks that follow (M1, M4)
+
+- **M1: where OB81 is covered.** The second half of Review Focus 3, "a repossessed STable over a stub that
+  already has objects ... OB81's refusal", is not driven by any of the six programs: no program can build
+  that state (the route of `ob-repro/P6O-OB81/` ends in "No STable at index 3 ..."; po-interlude.md section
+  2). The refusal ("the repossessed type %s already has objects of %u bytes and the row needs %u.",
+  serialization.c) is reached by the unit row "a repossession of another size over a sized stub with
+  objects is refused" (`src/zig/6model/test/serialization_demand_test.zig`), and the repossession exchange
+  it sits beside is driven by the KB2 rows (`ob-repro/KB2-repossession/`: 588 and 117 lines a side and
+  setting, which the interlude compared fix by fix on the C; their outputs do not contain the refusal's
+  text). Against the Zig P6opaque: the unit row runs in every selection of the gate's unit-test row, and
+  Task 7's KB rows run KB2 again on the control and the head. Spec 4.1's table and the plan's Task 7 do not
+  name the KB rows as this is written; that they are part of Task 7 is the controller's follow-up to the
+  review.
+- **M4: a census difference in autoviv's threaded closures.** The three bodies `run_threads` starts in
+  `p6opaque-autoviv.nqp` (the census's `<block>@300`, `<block>@306` and `<block>@317`: `atomicinc_i`,
+  `cas_i`, `casattr` from four threads) are specialised while four threads run them, and what the
+  specialiser has seen of such a body can depend on which thread got where first; section 3's first Step 5
+  run failed on exactly such a line. The bodies were restructured and have repeated since: the twelve
+  autoviv censuses of 10.4's two runs are one file, and it is section 3's. Still: a census line of one of
+  these three blocks that differs between a control and a head is run again (the same `diff.sh` command)
+  before it is read as a difference of the hook. A hook difference repeats on every run and shows in the
+  single-threaded routines too (`census_*` and the other blocks); a timing difference does not repeat, and
+  is then a finding about the program, to be reported as section 3 reports the first.
+
+### 10.8 The layout probe of `replaced` (M5)
+
+`moar_probe_offsetof_p6opaque_body_replaced` returned `offsetof(MVMP6opaqueBody, replaced)`, which is 0
+whatever lies before the body, while the probes of the same name for the P6 family
+(`moar_probe_offsetof_p6int_body_value`, `_p6num_body_value`, `_p6str_body_value`) are offsets within the
+whole object. Now (ac176277d):
+
+| Probe | Is |
+|---|---|
+| `moar_probe_offsetof_p6opaque_body_replaced` | `offsetof(MVMP6opaque, body.replaced)`: what the JIT hard-codes (`P6OPAQUE:reg->body.replaced` in emit.dasc, `(^getf ,a MVMP6opaque body.replaced)` in macro.expr), named as its P6 family siblings |
+| `moar_probe_offsetof_p6opaque_replaced_in_body` | `offsetof(MVMP6opaqueBody, replaced)` (0, the body's first field): what `MVM_p6opaque_real_data` and the REPR functions, which are handed the body, go by |
+| `moar_probe_offsetof_p6opaque_body` | `offsetof(MVMP6opaque, body)`, as before; the first is this plus the second |
+
+**Task 4's layout test compares the first** (the plan: "its layout test uses `offsetof(MVMP6opaque,
+body.replaced)` as the JIT does"); the second is there so that the test can also say where in the body the
+pointer lies. Section 7's count of probes is 31 now. No test reads them yet.
+
+### 10.9 `diff.sh` and README.md (M7)
+
+- `diff.sh --help` names everything `--ops=p6opaque` keeps: the three constants, `sp_getvc_o` and
+  `sp_getvt_o` (which were missing), and the two comments of 10.2.
+- The closing line of a run with one setting said "the settings nospesh print the same lines". It says "one
+  setting, nospesh: no two settings to compare" now. With the default list the text is what it was ("the
+  two settings print the same lines"), and with any other list of two or more too ("the settings nospesh
+  nojit print the same lines"); seen with `--compare-only` on run 1's directory.
+- README.md: the stray blanks in the P6opaque control's command line are gone; the rows of
+  `spesh-census.py` and `p6opaque-box.nqp` say what 10.2 and 10.3 changed.

@@ -1,0 +1,77 @@
+96	p6opaque-errors	p6opaque-errors allocate.uncomposed	P6opaque: must compose %s before allocating
+112	-	-	P6opaque: must compose %s before using initialize
+256	p6opaque-attrs,p6opaque-autoviv,p6opaque-errors	p6opaque-attrs single.unknown	P6opaque: no such attribute '%s' on type %s in a %s when trying to %s
+263	p6opaque-attrs,p6opaque-errors	p6opaque-attrs kind.getattr_i.of.obj	P6opaque: invalid %s attribute '%s' in type %s for kind %s
+275	-	-	P6opaque: must compose %s before using get_attribute
+318	-	-	P6opaque: invalid kind in attribute lookup in %s
+383	-	-	P6opaque: invalid kind in attribute lookup in %s (same text as 318)
+403	-	-	P6opaque: must compose %s before using bind_attribute_boxed
+419	p6opaque-attrs,p6opaque-errors	p6opaque-attrs bindbox.typeobject.i64	P6opaque: cannot store a type object (of type %s) into the flattened attribute '%s' of type %s
+428	p6opaque-attrs,p6opaque-errors	p6opaque-attrs bindbox.mismatch.int.into.num	P6opaque: representation mismatch when storing value (of type %s) to attribute (of type %s)
+474	-	-	P6opaque: invalid kind in attribute bind in %s
+495	-	-	P6opaque: must compose %s before using is_attribute_initialized
+533	-	-	P6opaque: must compose %s before using get_attribute (same text as 275)
+548	p6opaque-autoviv,p6opaque-errors	p6opaque-autoviv atomic.inc.big	Can only do an atomic integer operation on an atomicint attribute
+557	p6opaque-autoviv,p6opaque-errors	p6opaque-autoviv atomic.bindattr.int8	Can only perform atomic operations on object or atomicint attributes
+576	p6opaque-box,p6opaque-errors	p6opaque-box UintBox.box_i.0	This type cannot box a native integer: P6opaque, %s
+595	p6opaque-errors	p6opaque-errors box.get_int	This type cannot unbox to a native integer: P6opaque, %s
+610	p6opaque-box,p6opaque-errors	p6opaque-box IntBox.box_n.zero	This type cannot box a native number: P6opaque, %s
+625	p6opaque-errors	p6opaque-errors box.get_num	This type cannot unbox to a native number: P6opaque, %s
+640	p6opaque-box,p6opaque-errors	p6opaque-box IntBox.box_s.empty	This type cannot box a native string: P6opaque, %s
+655	p6opaque-errors	p6opaque-errors box.get_str	This type cannot unbox to a native string: P6opaque, %s
+674	p6opaque-box,p6opaque-errors	p6opaque-box NumBox.box_u.0	This type cannot box a native unsigned integer: P6opaque, %s
+693	p6opaque-errors	p6opaque-errors box.get_uint	This type cannot unbox to a native unsigned integer: P6opaque, %s
+707	p6opaque-box,p6opaque-errors	p6opaque-box IntBox.fromstr_I.0	P6opaque: get_boxed_ref could not unbox for the representation '%s' of type %s
+778	p6opaque-errors	p6opaque-errors compose.twice	Type %s is already composed
+783	p6opaque-errors	p6opaque-errors compose.no.protocol	P6opaque: missing attribute protocol in compose of %s
+798	p6opaque-errors	p6opaque-errors compose.too.many.classes	While composing %s: Too many classes (%lld); a type can have %d at most
+852	p6opaque-errors	p6opaque-errors compose.no.name	P6opaque: %s missing attribute name for attribute %lld
+857	p6opaque-errors	p6opaque-errors compose.no.name	P6opaque: %s missing attribute name for attribute %lld (same text as 852)
+872	-	-	While composing %s: The type of attribute %lld has a storage spec with an alignment of 0
+881	p6opaque-errors	p6opaque-errors compose.duplicate.int.box	While composing %s: Duplicate box_target for native int: attributes %lld and %lld
+887	p6opaque-errors	p6opaque-errors compose.duplicate.uint.box	While composing %s: Duplicate box_target for native uint: attributes %lld and %lld
+893	p6opaque-errors	p6opaque-errors compose.duplicate.num.box	While composing %s: Duplicate box_target for native num: attributes %lld and %lld
+899	p6opaque-errors	p6opaque-errors compose.duplicate.str.box	While composing %s: Duplicate box_target for native str: attributes %lld and %lld
+925	p6opaque-errors	p6opaque-errors compose.duplicate.positional	While composing %s: Duplicate positional delegate attributes: %lld and %lld
+928	p6opaque-errors	p6opaque-errors compose.flattened.positional	While composing %s: Positional delegate attribute must be a reference type
+934	p6opaque-errors	p6opaque-errors compose.duplicate.associative	While composing %s: Duplicate associative delegate attributes: %lld and %lld
+937	p6opaque-errors	p6opaque-errors compose.flattened.associative	While composing %s: Associative delegate attribute must be a reference type
+952	p6opaque-errors	p6opaque-errors compose.too.many.attributes	While composing %s: Too many attributes (%lld); a type can have %d at most
+958	p6opaque-errors	p6opaque-errors compose.too.large	While composing %s: Object too large (%lld bytes); an object can have %d at most
+1170	p6opaque-errors	p6opaque-errors reader.attributes.negative	Serialization error: P6opaque's number of attributes out of range (%lld).
+1178	-	-	Serialization error: Storage Spec of P6opaque must not have align set to 0.
+1197	p6opaque-errors	p6opaque-errors reader.object.too.large	Serialization error: P6opaque's object size out of range (%lld bytes).
+1210	p6opaque-serial,p6opaque-errors	p6opaque-serial opaque.uncomposed.blob	Representation for %s must be composed before it can be serialized
+1285	p6opaque-errors	p6opaque-errors reader.slot.int_box.-2	Serialization error: P6opaque's %s slot out of range (slot %lld, %lld attributes).
+1319	p6opaque-errors	p6opaque-errors reader.attributes.negative	Serialization error: P6opaque's number of attributes out of range (%lld). (same text as 1170)
+1332	p6opaque-errors	p6opaque-errors reader.flattened.not.inlineable	Serialization error: P6opaque's attribute %lld is flattened as a type that is not inlineable (%s).
+1336	-	-	Serialization error: Storage Spec of P6opaque must not have align set to 0. (same text as 1178)
+1348	p6opaque-errors	p6opaque-errors reader.object.too.large	Serialization error: P6opaque's object size out of range (%lld bytes). (same text as 1197)
+1358	-	-	Serialization error: P6opaque's layout needs an object of %lld bytes and the type's size is %u.
+1380	p6opaque-errors	p6opaque-errors reader.unbox.repr.64	Serialization error: P6opaque's unbox slot repr id out of range (repr id %lld >= %d).
+1383	p6opaque-errors	p6opaque-errors reader.unbox.repr.negative	Serialization error: P6opaque's unbox slot %lld holds no attribute of REPR id %lld.
+1390	p6opaque-errors	p6opaque-errors reader.classes.negative	Serialization error: P6opaque's number of classes out of range (%lld).
+1399	p6opaque-errors	p6opaque-errors reader.class.key.null	Serialization error: P6opaque's class %lld of the name map has no class key.
+1404	p6opaque-errors	p6opaque-errors reader.class.attributes.too.many	Serialization error: P6opaque's number of attributes of a class out of range (%lld).
+1411	p6opaque-errors	p6opaque-errors reader.name.null	Serialization error: P6opaque's name %lld of class %lld of the name map is null.
+1541	p6opaque-errors	p6opaque-errors reader.unbox.repr.negative	Serialization error: P6opaque's unbox slot %lld holds no attribute of REPR id %lld. (same text as 1383)
+1561	p6opaque-errors	p6opaque-errors reader.box.int.not.flattened	Serialization error: P6opaque's %s slot %d is not a flattened attribute.
+1570	p6opaque-errors	p6opaque-errors reader.box.num.of.int	Serialization error: P6opaque's %s slot %d is an attribute of REPR %s, which compose would not make the %s target.
+1578	p6opaque-errors	p6opaque-errors reader.positional.flattened	Serialization error: P6opaque's %s slot %d is a flattened attribute.
+1719	-	-	Representation of %s must be composed before it can be serialized
+1733	-	-	Missing serialize REPR function for REPR %s in type %s
+1754	p6opaque-errors	p6opaque-errors rebless.fewer.attributes	Incompatible attribute layouts in P6opaque rebless for types %s and %s (class %s has %u and %u attributes)
+1772	p6opaque-errors	p6opaque-errors rebless.renamed	Incompatible attribute layouts in P6opaque rebless for types %s and %s (class %s, attribute %d: %s and %s)
+1793	p6opaque-errors	p6opaque-errors rebless.typeobject	Cannot change the type of a %s type object
+1802	p6opaque-errors	p6opaque-errors rebless.other.repr	New type for %s must have a matching representation (P6opaque vs %s)
+1807	p6opaque-box,p6opaque-mixin,p6opaque-errors	p6opaque-box m10.rebless.nonmixin	New type %s for %s is not a mixin type
+1814	p6opaque-errors	p6opaque-errors rebless.uncomposed.mixin	P6opaque: must compose %s before using change_type
+1827	p6opaque-mixin,p6opaque-errors	p6opaque-mixin rebless.other.class	Incompatible MROs in P6opaque rebless for types %s and %s
+1864	p6opaque-errors	p6opaque-errors delegate.none.positional	This type (%s) does not support positional operations
+1993	p6opaque-errors	p6opaque-errors delegate.slice	This type (%s) does not support slice: its positional operations are delegated
+2008	p6opaque-errors	p6opaque-errors delegate.none.associative	This type (%s) does not support associative operations
+2063	p6opaque-errors	p6opaque-errors delegate.none.elems	This type (%s) does not support elems
+2836	p6opaque-errors	p6opaque-errors offset.other.repr	P6opaque: cannot get the offset of an attribute of %s, a type of the representation %s
+2840	p6opaque-errors	p6opaque-errors offset.uncomposed	P6opaque: must compose %s before asking for the offset of an attribute
+2865	p6opaque-errors	p6opaque-errors track.narrow	Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute %s is %d bits)
+2899	p6opaque-errors	p6opaque-errors track.big	Cannot use this kind of attribute like an argument

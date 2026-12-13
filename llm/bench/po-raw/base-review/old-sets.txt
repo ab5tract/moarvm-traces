@@ -1,0 +1,29 @@
+parent 842c650cb; prefix /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-r-base (This is MoarVM version 2026.11-702-gf95602a80 built with JIT support)
+old diff.sh c880a45c58fbfc16; new 02232244434963ca
+old spesh-census.py 3fc9e117fb40e8b4; new cc1f9aa59d6bfb10
+the programs of the old tree against the working tree's:
+  memmove-model.py same
+  p6-box-bench.nqp same
+  p6-diff.raku same
+  p6int-diff.nqp same
+  p6num-diff.nqp same
+  p6opaque-attrs.nqp same
+  p6opaque-autoviv.nqp same
+  p6opaque-box.nqp DIFFERS
+  p6opaque-errors.nqp same
+  p6opaque-mixin.raku same
+  p6opaque-serial.nqp same
+  p6-serial.nqp same
+  p6str-diff.nqp same
+  undefined-lines.txt same
+  vmarray-devirt.nqp same
+  vmarray-diff.nqp same
+  vmarray-diff.raku same
+  vmarray-push-bench.nqp same
+  vmarray-serial.nqp same
+old start 2026-12-13 21:36:25 CET load 0.54 0.66 0.67
+old exit 0 end 2026-12-13 21:43:52 CET
+new start 2026-12-13 21:43:52 CET load 1.19 1.06 0.87
+new exit 0 end 2026-12-13 21:51:21 CET
+files: old 266, new 266
+files compared (load.log excepted), each from both directories: differing 0

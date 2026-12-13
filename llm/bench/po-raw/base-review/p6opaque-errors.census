@@ -1,0 +1,119 @@
+<block>@148 #1: const_s r11(1), lits(ManyClasses)
+<block>@148 #1: const_s r15(1), lits(P6opaque)
+<block>@148 #1: sp_fastcreate r1(2), litui16(56), sslot(4)
+<block>@148 #1: const_s r4(4), lits(ManyClassesKey)
+<block>@148 #1: const_s r20(1), lits(P6opaque)
+<block>@148 #1: sp_fastcreate r5(13), litui16(56), sslot(6)
+<block>@148 #1: sp_fastcreate r8(8), litui16(56), sslot(7)
+<block>@148 #1: sp_fastcreate r8(10), litui16(56), sslot(8)
+<block>@148 #1: sp_fastcreate r8(4), litui16(32), sslot(5)
+<block>@148 #1: const_s r4(6), lits(attribute)
+<block>@148 #1: const_s r4(7), lits(composed)
+many_attributes@198 #1: sp_fastcreate r1(2), litui16(56), sslot(0)
+many_attributes@198 #1: sp_fastcreate r3(7), litui16(32), sslot(1)
+many_attributes@198 #1: const_s r5(3), lits(name)
+many_attributes@198 #1: const_s r6(3), lits($!a)
+many_attributes@198 #1: sp_fastcreate r8(5), litui16(32), sslot(2) # box_s into a BOOTStr
+many_attributes@198 #1: sp_bind_s_nowb r8(5), litui16(24), r7(4)
+bytes_to_base64@332 #1: sp_fastcreate r4(3), litui16(56), sslot(0)
+bytes_to_base64@332 #1: sp_get_i64 r2(1), r0(2), litui16(24) # specialized from elems on VMArray
+bytes_to_base64@332 #1: const_s r14(3), lits(=)
+bytes_to_base64@332 #1: const_s r13(8), lits(=)
+bytes_to_base64@332 #1: const_s r13(2), lits()
+with_repr_data@500 #1: sp_get_i64 r1(1), r33(0), litui16(24) # decont_i from a BOOTInt
+with_repr_data@500 #1: box_i r13(77), r36(7), r33(1) # not rewritten, type not known
+with_repr_data@500 #1: sp_get_i64 r3(1), r13(4), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+with_repr_data@500 #1: box_i r13(78), r42(7), r33(2) # not rewritten, type not known
+with_repr_data@500 #1: sp_get_i64 r4(1), r13(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+with_repr_data@500 #1: box_i r13(79), r48(7), r33(3) # not rewritten, type not known
+with_repr_data@500 #1: sp_get_i64 r5(1), r13(12), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+with_repr_data@500 #1: const_s r12(4), lits(&repr_data_at)
+with_repr_data@500 #1: sp_get_i64 r6(1), r13(17), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+with_repr_data@500 #1: sp_fastcreate r13(19), litui16(56), sslot(6)
+with_repr_data@500 #1: sp_get_i64 r17(8), r13(27), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+with_repr_data@500 #1: sp_fastcreate r13(37), litui16(56), sslot(9)
+with_repr_data@500 #1: sp_fastbox_i_ic r26(26), litui16(32), sslot(18), litui16(24), r25(14), liti16(0) # box_i into a BOOTInt
+with_repr_data@500 #1: sp_fastbox_i_ic r26(28), litui16(32), sslot(19), litui16(24), r25(15), liti16(0) # box_i into a BOOTInt
+with_repr_data@500 #1: sp_get_i64 r30(5), r13(43), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+with_repr_data@500 #1: const_s r12(16), lits(&read_u32)
+with_repr_data@500 #1: box_i r13(80), r54(7), r33(6) # not rewritten, type not known
+with_repr_data@500 #1: sp_get_i64 r30(7), r13(46), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+with_repr_data@500 #1: const_s r12(17), lits(&write_u32)
+with_repr_data@500 #1: sp_fastcreate r13(33), litui16(56), sslot(8)
+with_repr_data@500 #1: sp_fastbox_i_ic r26(11), litui16(32), sslot(11), litui16(24), r25(4), liti16(0) # box_i into a BOOTInt
+with_repr_data@500 #1: sp_fastbox_i_ic r26(13), litui16(32), sslot(12), litui16(24), r25(5), liti16(0) # box_i into a BOOTInt
+with_repr_data@500 #1: sp_fastbox_i_ic r26(15), litui16(32), sslot(13), litui16(24), r25(6), liti16(0) # box_i into a BOOTInt
+with_repr_data@500 #1: sp_fastbox_i_ic r26(17), litui16(32), sslot(14), litui16(24), r25(7), liti16(0) # box_i into a BOOTInt
+with_repr_data@500 #1: sp_fastbox_i_ic r26(19), litui16(32), sslot(15), litui16(24), r25(8), liti16(0) # box_i into a BOOTInt
+with_repr_data@500 #1: sp_fastbox_i_ic r26(21), litui16(32), sslot(16), litui16(24), r25(9), liti16(0) # box_i into a BOOTInt
+with_repr_data@500 #1: sp_fastbox_i_ic r26(23), litui16(32), sslot(17), litui16(24), r25(10), liti16(0) # box_i into a BOOTInt
+with_repr_data@500 #1: const_s r12(22), lits(&write_u32)
+with_repr_data@500 #1: const_s r12(23), lits(&read_u32)
+with_repr_data@500 #1: sp_get_i64 r59(1), r32(18), litui16(24) # decont_i from a BOOTInt
+with_repr_data@500 #1: box_i r26(41), r60(7), r33(8) # not rewritten, type not known
+with_repr_data@500 #1: sp_get_i64 r25(30), r26(37), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+varint_bytes@360 #1: sp_fastcreate r8(3), litui16(56), sslot(0)
+varint_bytes@360 #1: sp_fastcreate r11(4), litui16(56), sslot(1)
+<block>@575 #1: const_s r3(2), lits(num_attributes)
+<block>@575 #1: const_s r5(1), lits(&varint_bytes)
+<block>@575 #1: sp_fastcreate r1(2), litui16(56), sslot(5)
+<block>@575 #1: const_s r3(4), lits(attributes)
+<block>@575 #1: const_s r3(5), lits(&read_crafted)
+append@479 #1: sp_get_i64 r5(4), r4(6), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+emit_row@480 #1: sp_fastcreate r1(2), litui16(56), sslot(3)
+emit_row@480 #1: const_s r3(2), lits(num_attributes)
+emit_row@480 #1: sp_get_i64 r21(4), r20(6), litui16(24)
+emit_row@480 #1: const_s r3(3), lits(attributes)
+emit_row@480 #1: const_s r3(6), lits(&append)
+emit_row@480 #1: sp_get_i64 r31(4), r30(6), litui16(24)
+emit_row@480 #1: const_s r3(9), lits(mi)
+emit_row@480 #1: sp_get_i64 r40(4), r39(6), litui16(24)
+emit_row@480 #1: const_s r3(11), lits(auto_viv)
+emit_row@480 #1: sp_get_i64 r49(4), r48(6), litui16(24)
+emit_row@480 #1: sp_fastcreate r4(12), litui16(56), sslot(18)
+emit_row@480 #1: const_s r3(12), lits(int_box)
+emit_row@480 #1: const_s r3(13), lits(uint_box)
+emit_row@480 #1: const_s r3(14), lits(num_box)
+emit_row@480 #1: const_s r3(15), lits(str_box)
+emit_row@480 #1: const_s r3(16), lits(unbox_slots)
+emit_row@480 #1: const_s r3(17), lits(num_classes)
+emit_row@480 #1: const_s r3(20), lits(&append)
+emit_row@480 #1: sp_get_s r3(21), r5(16), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+emit_row@480 #1: sp_get_i64 r58(4), r57(6), litui16(24)
+emit_row@480 #1: const_s r3(23), lits(classes)
+emit_row@480 #1: const_s r3(26), lits(&append)
+emit_row@480 #1: const_s r3(27), lits(key)
+emit_row@480 #1: sp_get_i64 r67(4), r66(6), litui16(24)
+emit_row@480 #1: const_s r3(28), lits(&append)
+emit_row@480 #1: const_s r3(29), lits(num_attrs)
+emit_row@480 #1: sp_get_i64 r76(4), r75(6), litui16(24)
+emit_row@480 #1: const_s r3(30), lits(names)
+emit_row@480 #1: const_s r3(33), lits(&append)
+emit_row@480 #1: sp_get_i64 r85(4), r84(6), litui16(24)
+emit_row@480 #1: const_s r3(34), lits(&append)
+emit_row@480 #1: sp_get_i64 r94(4), r93(6), litui16(24)
+emit_row@480 #1: const_s r3(38), lits(pos_del)
+emit_row@480 #1: sp_get_i64 r103(4), r102(6), litui16(24)
+emit_row@480 #1: const_s r3(40), lits(ass_del)
+emit_row@480 #1: sp_get_i64 r112(4), r111(6), litui16(24)
+write_u32@352 #1: sp_get_i64 r1(1), r10(0), litui16(24) # decont_i from a BOOTInt
+row_copy@540 #1: sp_fastcreate r0(2), litui16(32), sslot(4)
+row_copy@540 #1: const_s r7(3), lits(key)
+row_copy@540 #1: box_s r3(31), r27(1), r28(0) # not rewritten, type not known
+row_copy@540 #1: sp_get_s r7(4), r3(12), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+row_copy@540 #1: const_s r8(3), lits(value)
+row_copy@540 #1: sp_fastcreate r1(5), litui16(56), sslot(10)
+row_copy@540 #1: const_s r7(6), lits(classes)
+row_copy@540 #1: sp_fastcreate r14(7), litui16(32), sslot(12)
+row_copy@540 #1: const_s r7(11), lits(key)
+row_copy@540 #1: box_s r11(36), r34(1), r28(1) # not rewritten, type not known
+row_copy@540 #1: sp_get_s r7(12), r11(22), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+row_copy@540 #1: const_s r8(9), lits(value)
+row_copy@540 #1: sp_fastcreate r15(10), litui16(56), sslot(15)
+row_copy@540 #1: const_s r7(14), lits(names)
+row_copy@540 #1: sp_fastcreate r9(23), litui16(56), sslot(16)
+row_copy@540 #1: const_s r7(16), lits(names)
+row_copy@540 #1: const_s r7(19), lits(classes)
+row_copy@540 #1: sp_fastcreate r2(13), litui16(56), sslot(17)
+row_copy@540 #1: const_s r7(20), lits(attributes)
+row_copy@540 #1: const_s r7(22), lits(attributes)

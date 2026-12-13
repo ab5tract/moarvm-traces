@@ -1,0 +1,60 @@
+<block>@300 #1: (none)
+<block>@306 #1: (none)
+<block>@317 #1: sp_get_o r7(8), r5(4), litui16(32) # getattr_o of '$!object' in Atomic
+<block>@317 #1: sp_fastcreate r7(6), litui16(56), sslot(2)
+<block>@317 #1: const_s r10(3), lits($!object)
+census_autoviv_plain_get_object #1: sp_getvc_o r3(2), r0(2), litui16(48), sslot(2) # getattr_o of '$!av_object' in AutoKey of a Auto
+census_autoviv_plain_get_plain #1: sp_get_o r3(2), r0(2), litui16(64) # getattr_o of '$!plain' in AutoKey of a Auto
+census_autoviv_plain_get_type #1: sp_getvt_o r3(2), r0(2), litui16(56), sslot(2) # getattr_o of '$!av_type' in AutoKey of a Auto
+census_autoviv_plain_make #1: sp_fastcreate r2(2), litui16(88), sslot(0) # sp_fastcreate of a Auto
+census_autoviv_plain_get_hash #1: sp_getvc_o r3(2), r0(2), litui16(40), sslot(2) # getattr_o of '$!av_hash' in AutoKey of a Auto
+census_autoviv_plain_get_list #1: sp_getvc_o r3(2), r0(2), litui16(32), sslot(2) # getattr_o of '$!av_list' in AutoKey of a Auto
+census_autoviv_plain_loop #1: sp_fastcreate r11(17), litui16(88), sslot(8) # inline of 'census_autoviv_plain_make' (77) candidate 0
+census_autoviv_plain_loop #1: sp_getvc_o r11(18), r8(4), litui16(32), sslot(13)
+census_autoviv_plain_loop #1: sp_fastbox_i_ic r11(11), litui16(32), sslot(32), litui16(24), r6(3), liti16(0) # box_i into a BOOTInt
+census_autoviv_plain_loop #1: sp_getvc_o r13(26), r8(4), litui16(32), sslot(16)
+census_autoviv_plain_loop #1: sp_get_i64 r12(5), r13(6), litui16(24) # specialized from elems on VMArray
+census_autoviv_plain_loop #1: sp_getvc_o r13(27), r8(4), litui16(40), sslot(20)
+census_autoviv_plain_loop #1: sp_getvc_o r13(28), r8(4), litui16(48), sslot(24)
+census_autoviv_plain_loop #1: sp_p6oget_i r14(6), r13(12), litui16(16) # getattr_i of '$!i' in Template
+census_autoviv_plain_loop #1: sp_getvt_o r15(11), r8(4), litui16(56), sslot(28)
+census_autoviv_plain_loop #1: sp_get_o r13(29), r8(4), litui16(64)
+census_autoviv_plain_loop #1: const_s r10(2), lits(sum=)
+census_autoviv_mixin_get_object #1: sp_p6ogetvc_o r3(2), r0(2), litui16(24), sslot(2) # getattr_o of '$!av_object' in AutoKey of a AutoMixin
+census_autoviv_mixin_get_plain #1: sp_p6oget_o r3(2), r0(2), litui16(40) # getattr_o of '$!plain' in AutoKey of a AutoMixin
+census_autoviv_mixin_get_type #1: sp_p6ogetvt_o r3(2), r0(2), litui16(32), sslot(2) # getattr_o of '$!av_type' in AutoKey of a AutoMixin
+census_autoviv_mixin_make #1: sp_fastcreate r2(2), litui16(104), sslot(0) # sp_fastcreate of a AutoMixin
+census_autoviv_mixin_get_hash #1: sp_p6ogetvc_o r3(2), r0(2), litui16(16), sslot(2) # getattr_o of '$!av_hash' in AutoKey of a AutoMixin
+census_autoviv_mixin_get_list #1: sp_p6ogetvc_o r3(2), r0(2), litui16(8), sslot(2) # getattr_o of '$!av_list' in AutoKey of a AutoMixin
+census_autoviv_mixin_loop #1: sp_fastcreate r11(17), litui16(104), sslot(8) # inline of 'census_autoviv_mixin_make' (89) candidate 0
+census_autoviv_mixin_loop #1: sp_p6ogetvc_o r11(18), r8(4), litui16(8), sslot(13)
+census_autoviv_mixin_loop #1: sp_fastbox_i_ic r11(11), litui16(32), sslot(32), litui16(24), r6(3), liti16(0) # box_i into a BOOTInt
+census_autoviv_mixin_loop #1: sp_p6ogetvc_o r13(26), r8(4), litui16(8), sslot(16)
+census_autoviv_mixin_loop #1: sp_get_i64 r12(5), r13(6), litui16(24) # specialized from elems on VMArray
+census_autoviv_mixin_loop #1: sp_p6ogetvc_o r13(27), r8(4), litui16(16), sslot(20)
+census_autoviv_mixin_loop #1: sp_p6ogetvc_o r13(28), r8(4), litui16(24), sslot(24)
+census_autoviv_mixin_loop #1: sp_p6oget_i r14(6), r13(12), litui16(16) # getattr_i of '$!i' in Template
+census_autoviv_mixin_loop #1: sp_p6ogetvt_o r15(11), r8(4), litui16(32), sslot(28)
+census_autoviv_mixin_loop #1: sp_p6oget_o r13(29), r8(4), litui16(40)
+census_autoviv_mixin_loop #1: const_s r10(2), lits(sum=)
+census_autoviv_reblessed_get_object #1: sp_p6ogetvc_o r3(2), r0(2), litui16(24), sslot(2) # getattr_o of '$!av_object' in AutoKey of a AutoMixin
+census_autoviv_reblessed_get_plain #1: sp_p6oget_o r3(2), r0(2), litui16(40) # getattr_o of '$!plain' in AutoKey of a AutoMixin
+census_autoviv_reblessed_get_type #1: sp_p6ogetvt_o r3(2), r0(2), litui16(32), sslot(2) # getattr_o of '$!av_type' in AutoKey of a AutoMixin
+census_autoviv_reblessed_make #1: sp_fastcreate r2(2), litui16(88), sslot(2) # sp_fastcreate of a Auto
+census_autoviv_reblessed_get_hash #1: sp_p6ogetvc_o r3(2), r0(2), litui16(16), sslot(2) # getattr_o of '$!av_hash' in AutoKey of a AutoMixin
+census_autoviv_reblessed_get_list #1: sp_p6ogetvc_o r3(2), r0(2), litui16(8), sslot(2) # getattr_o of '$!av_list' in AutoKey of a AutoMixin
+census_autoviv_reblessed_loop #1: sp_p6ogetvc_o r11(17), r8(4), litui16(8), sslot(13)
+census_autoviv_reblessed_loop #1: sp_fastbox_i_ic r11(11), litui16(32), sslot(32), litui16(24), r6(3), liti16(0) # box_i into a BOOTInt
+census_autoviv_reblessed_loop #1: sp_p6ogetvc_o r13(26), r8(4), litui16(8), sslot(16)
+census_autoviv_reblessed_loop #1: sp_get_i64 r12(5), r13(6), litui16(24) # specialized from elems on VMArray
+census_autoviv_reblessed_loop #1: sp_p6ogetvc_o r13(27), r8(4), litui16(16), sslot(20)
+census_autoviv_reblessed_loop #1: sp_p6ogetvc_o r13(28), r8(4), litui16(24), sslot(24)
+census_autoviv_reblessed_loop #1: sp_p6oget_i r14(6), r13(12), litui16(16) # getattr_i of '$!i' in Template
+census_autoviv_reblessed_loop #1: sp_p6ogetvt_o r15(11), r8(4), litui16(32), sslot(28)
+census_autoviv_reblessed_loop #1: sp_p6oget_o r13(29), r8(4), litui16(40)
+census_autoviv_reblessed_loop #1: const_s r10(2), lits(sum=)
+classy_scalar@370 #1: sp_getvt_o r2(2), r0(2), litui16(32), sslot(2) # getattr_o of '$!scalar' in Classy
+classy_loop@371 #1: sp_fastcreate r3(4), litui16(72), sslot(3) # sp_fastcreate of a Classy
+classy_loop@371 #1: sp_getvt_o r4(11), r3(4), litui16(32), sslot(7)
+classy_loop@371 #1: sp_getvt_o r6(10), r3(4), litui16(32), sslot(10)
+classy_loop@371 #1: const_s r5(2), lits(sum=)
