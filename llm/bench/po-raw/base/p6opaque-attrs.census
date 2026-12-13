@@ -1,0 +1,1480 @@
+hex_of_num@190 #1: sp_fastcreate r1(2), litui16(56), sslot(2)
+hex_of_num@190 #1: const_s r9(2), lits()
+attribute_text@216 #1: sp_get_s r1(1), r24(0), litui16(24) # decont_s from a BOOTStr
+attribute_text@216 #1: sp_get_s r3(1), r6(5), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+attribute_text@216 #1: const_s r8(3), lits(obj)
+attribute_text@216 #1: const_s r8(4), lits(=)
+attribute_text@216 #1: getattrs_o r5(4), r0(2), r2(2), r1(1) # JIT: devirtualized
+attribute_text@216 #1: sp_get_s r11(2), r5(6), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+attribute_text@216 #1: const_s r8(6), lits(int)
+attribute_text@216 #1: const_s r8(7), lits(uint)
+attribute_text@216 #1: getattrs_i r14(1), r0(2), r2(2), r1(1) # JIT: devirtualized
+attribute_text@216 #1: getattrs_u r16(1), r0(2), r2(2), r1(1) # JIT: devirtualized
+attribute_text@216 #1: const_s r8(9), lits(=)
+attribute_text@216 #1: const_s r8(11), lits(/)
+attribute_text@216 #1: const_s r8(14), lits(num)
+attribute_text@216 #1: const_s r8(15), lits(=)
+attribute_text@216 #1: getattrs_n r20(1), r0(2), r2(2), r1(1) # JIT: devirtualized
+attribute_text@216 #1: sp_get_s r19(2), r5(12), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+attribute_text@216 #1: const_s r8(17), lits(str)
+attribute_text@216 #1: const_s r8(18), lits(=)
+attribute_text@216 #1: getattrs_s r25(1), r0(2), r2(2), r1(1) # JIT: devirtualized
+attribute_text@216 #1: const_s r28(1), lits(<null>)
+attribute_text@216 #1: const_s r28(2), lits(chars=)
+attribute_text@216 #1: const_s r28(3), lits(,sha1=)
+attribute_text@216 #1: box_s r5(31), r28(6), r24(1) # not rewritten, type not known
+attribute_text@216 #1: sp_get_s r22(3), r5(15), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+attribute_text@216 #1: const_s r8(21), lits(=)
+attribute_text@216 #1: getattrs_o r6(10), r0(2), r2(2), r1(1) # JIT: devirtualized
+layout_text@230 #1: sp_fastcreate r2(2), litui16(56), sslot(3)
+layout_text@230 #1: const_s r7(3), lits(&attribute_text)
+layout_text@230 #1: sp_get_s r7(4), r8(9), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+layout_text@230 #1: const_s r12(1), lits( )
+str_text@202 #1: const_s r3(1), lits(<null>)
+str_text@202 #1: const_s r3(2), lits(chars=)
+str_text@202 #1: const_s r3(3), lits(,sha1=)
+object_text@206 #1: const_s r18(1), lits(<null>)
+object_text@206 #2: const_s r8(2), lits(P6bigint)
+object_text@206 #2: const_s r8(3), lits(big )
+object_text@206 #2: const_s r8(6), lits(str )
+object_text@206 #2: sp_get_s r19(1), r0(2), litui16(24) # unbox_s from a str
+object_text@206 #2: const_s r22(1), lits(<null>)
+object_text@206 #2: const_s r22(2), lits(chars=)
+object_text@206 #2: const_s r22(3), lits(,sha1=)
+object_text@206 #2: box_s r3(26), r22(6), r26(0) # not rewritten, type not known
+object_text@206 #2: sp_get_s r13(3), r3(10), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+object_text@206 #2: const_s r8(9), lits(object )
+bind_value@263 #1: sp_get_s r3(1), r28(0), litui16(24) # decont_s from a BOOTStr
+bind_value@263 #1: sp_get_i64 r4(1), r28(1), litui16(24) # decont_i from a BOOTInt
+bind_value@263 #1: sp_get_s r5(1), r7(5), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+bind_value@263 #1: const_s r9(2), lits(obj)
+bind_value@263 #1: sp_fastcreate r8(5), litui16(56), sslot(6)
+bind_value@263 #1: sp_fastbox_i_ic r6(6), litui16(32), sslot(9), litui16(24), r13(3), liti16(0) # box_i into a BOOTInt
+bind_value@263 #1: sp_fastbox_i_ic r6(8), litui16(32), sslot(10), litui16(24), r13(4), liti16(0) # box_i into a BOOTInt
+bind_value@263 #1: sp_fastbox_i_ic r6(10), litui16(32), sslot(11), litui16(24), r13(5), liti16(0) # box_i into a BOOTInt
+bind_value@263 #1: sp_fastcreate r14(3), litui16(32), sslot(12) # box_s into a str
+bind_value@263 #1: sp_bind_s_nowb r14(3), litui16(24), r9(3)
+bind_value@263 #1: bindattrs_o r0(2), r2(2), r1(1), r6(16) # JIT: devirtualized
+bind_value@263 #1: const_s r9(6), lits(int)
+bind_value@263 #1: const_s r9(7), lits(uint)
+bind_value@263 #1: const_s r9(9), lits(u)
+bind_value@263 #1: bindattrs_u r0(2), r2(2), r1(1), r15(1) # JIT: devirtualized
+bind_value@263 #1: sp_fastbox_u_ic r14(9), litui16(32), sslot(13), litui16(24), r15(1), liti16(0) # box_u into a BOOTInt
+bind_value@263 #1: bindattrs_i r0(2), r2(2), r1(1), r16(2) # JIT: devirtualized
+bind_value@263 #1: sp_fastbox_i_ic r14(12), litui16(32), sslot(14), litui16(24), r16(2), liti16(0) # box_i into a BOOTInt
+bind_value@263 #1: const_s r9(10), lits(num)
+bind_value@263 #1: const_s r9(11), lits(&num_of_bits)
+bind_value@263 #1: bindattrs_n r0(2), r2(2), r1(1), r20(1) # JIT: devirtualized
+bind_value@263 #1: sp_fastcreate r19(4), litui16(32), sslot(15) # box_n into a BOOTNum
+bind_value@263 #1: sp_bind_n r19(4), litui16(24), r20(1)
+bind_value@263 #1: const_s r9(12), lits(str)
+bind_value@263 #1: bindattrs_s r0(2), r2(2), r1(1), r9(13) # JIT: devirtualized
+bind_value@263 #1: sp_fastcreate r18(10), litui16(32), sslot(16) # box_s into a BOOTStr
+bind_value@263 #1: sp_bind_s_nowb r18(10), litui16(24), r9(13)
+bind_value@263 #1: const_s r21(1), lits(i)
+bind_value@263 #1: bindattrs_i r0(2), r2(2), r1(1), r23(1) # JIT: devirtualized
+bind_value@263 #1: sp_fastbox_i_ic r19(5), litui16(32), sslot(17), litui16(24), r23(1), liti16(0) # box_i into a BOOTInt
+bind_value@263 #1: const_s r24(1), lits(&big_type_of)
+bind_value@263 #1: bindattrs_o r0(2), r2(2), r1(1), r18(17) # JIT: devirtualized
+<block>@322 #1: (none)
+t@32 #1: sp_fastcreate r0(2), litui16(32), sslot(33) # box_s into a BOOTStr
+t@32 #1: sp_bind_s_nowb r0(2), litui16(24), r14(0)
+t@32 #1: sp_get_s r11(1), r10(7), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+t@32 #1: const_s r12(1), lits(: )
+t@32 #1: sp_get_s r11(2), r10(8), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+t@32 #1: sp_fastcreate r15(1), litui16(56), sslot(5) # inline of 'say' (102) candidate 0
+t@32 #1: sp_fastcreate r23(1), litui16(32), sslot(31)
+t@32 #1: sp_bind_s_nowb r23(1), litui16(24), r11(3)
+t@32 #1: sp_fastcreate r28(1), litui16(32), sslot(14)
+t@32 #1: sp_bind_s_nowb r28(1), litui16(24), r38(1)
+t@32 #1: sp_fastcreate r30(1), litui16(56), sslot(12)
+t@32 #1: sp_get_s r35(2), r31(6), litui16(24)
+t@32 #1: sp_get_s r36(1), r31(9), litui16(24)
+t@32 #1: sp_fastcreate r20(2), litui16(32), sslot(34) # box_s into a BOOTStr
+t@32 #1: sp_bind_s_nowb r20(2), litui16(24), r36(2)
+t@32 #1: sp_get_s r44(1), r20(3), litui16(24)
+t@32 #1: sp_fastcreate r49(1), litui16(32), sslot(30)
+t@32 #1: sp_bind_s_nowb r49(1), litui16(24), r59(1)
+t@32 #1: sp_getvt_o r52(1), r48(1), litui16(40), sslot(26)
+t@32 #1: sp_getvt_o r55(1), r48(1), litui16(32), sslot(27)
+t@32 #1: sp_getvt_o r56(1), r48(1), litui16(48), sslot(28)
+t@32 #1: sp_get_s r57(1), r56(2), litui16(24)
+t@32 #1: sp_fastcreate r56(5), litui16(56), sslot(29)
+t@32 #1: box_i r8(13), r21(1), r13(1) # not rewritten, type not known
+<block>@321 #1: const_s r3(1), lits(.bind.)
+<block>@321 #1: const_s r3(3), lits(.)
+<block>@321 #1: sp_get_s r1(5), r6(5), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+attribute_text@216 #2: sp_get_s r1(1), r24(0), litui16(24) # decont_s from a BOOTStr
+attribute_text@216 #2: sp_get_s r3(1), r6(5), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+attribute_text@216 #2: const_s r8(3), lits(obj)
+attribute_text@216 #2: const_s r8(4), lits(=)
+attribute_text@216 #2: getattrs_o r5(4), r0(2), r7(4), r1(1) # JIT: devirtualized
+attribute_text@216 #2: sp_get_s r11(2), r5(6), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+attribute_text@216 #2: const_s r8(6), lits(int)
+attribute_text@216 #2: const_s r8(7), lits(uint)
+attribute_text@216 #2: getattrs_i r14(1), r0(2), r5(7), r1(1) # JIT: devirtualized
+attribute_text@216 #2: getattrs_u r16(1), r0(2), r5(8), r1(1) # JIT: devirtualized
+attribute_text@216 #2: const_s r8(9), lits(=)
+attribute_text@216 #2: const_s r8(11), lits(/)
+attribute_text@216 #2: const_s r8(14), lits(num)
+attribute_text@216 #2: const_s r8(15), lits(=)
+attribute_text@216 #2: getattrs_n r20(1), r0(2), r6(8), r1(1) # JIT: devirtualized
+attribute_text@216 #2: sp_get_s r19(2), r5(12), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+attribute_text@216 #2: const_s r8(17), lits(str)
+attribute_text@216 #2: const_s r8(18), lits(=)
+attribute_text@216 #2: getattrs_s r25(1), r0(2), r6(9), r1(1) # JIT: devirtualized
+attribute_text@216 #2: const_s r28(1), lits(<null>)
+attribute_text@216 #2: const_s r28(2), lits(chars=)
+attribute_text@216 #2: const_s r28(3), lits(,sha1=)
+attribute_text@216 #2: box_s r5(29), r28(6), r24(1) # not rewritten, type not known
+attribute_text@216 #2: sp_get_s r22(3), r5(15), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+attribute_text@216 #2: const_s r8(21), lits(=)
+attribute_text@216 #2: getattrs_o r6(10), r0(2), r5(17), r1(1) # JIT: devirtualized
+layout_text@230 #2: sp_fastcreate r2(2), litui16(56), sslot(3)
+layout_text@230 #2: const_s r7(3), lits(&attribute_text)
+layout_text@230 #2: sp_get_s r7(4), r8(9), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+layout_text@230 #2: const_s r12(1), lits( )
+values_of@280 #1: sp_get_s r0(1), r34(0), litui16(24) # decont_s from a BOOTStr
+values_of@280 #1: sp_fastcreate r2(3), litui16(56), sslot(4)
+values_of@280 #1: const_s r3(1), lits(obj)
+values_of@280 #1: sp_fastcreate r2(5), litui16(56), sslot(5)
+values_of@280 #1: sp_fastbox_i_ic r7(3), litui16(32), sslot(15), litui16(24), r6(3), liti16(0) # box_i into a BOOTInt
+values_of@280 #1: sp_fastbox_i_ic r7(5), litui16(32), sslot(16), litui16(24), r6(4), liti16(0) # box_i into a BOOTInt
+values_of@280 #1: sp_fastbox_i_ic r7(7), litui16(32), sslot(17), litui16(24), r6(5), liti16(0) # box_i into a BOOTInt
+values_of@280 #1: sp_fastbox_i_ic r7(9), litui16(32), sslot(18), litui16(24), r6(6), liti16(0) # box_i into a BOOTInt
+values_of@280 #1: sp_fastcreate r2(12), litui16(56), sslot(7)
+values_of@280 #1: const_s r3(9), lits(o)
+values_of@280 #1: sp_fastcreate r7(13), litui16(32), sslot(19) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r7(13), litui16(24), r3(9)
+values_of@280 #1: sp_fastcreate r7(16), litui16(32), sslot(20) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r7(16), litui16(24), r3(10)
+values_of@280 #1: const_s r3(2), lits(int)
+values_of@280 #1: const_s r3(3), lits(uint)
+values_of@280 #1: sp_get_i64 r9(5), r7(19), litui16(24) # specialized from elems on VMArray
+values_of@280 #1: sp_fastcreate r7(22), litui16(56), sslot(9)
+values_of@280 #1: const_s r3(14), lits(i)
+values_of@280 #1: sp_fastcreate r13(8), litui16(32), sslot(21) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r13(8), litui16(24), r3(14)
+values_of@280 #1: sp_fastbox_i_ic r13(10), litui16(32), sslot(22), litui16(24), r11(3), liti16(0) # box_i into a BOOTInt
+values_of@280 #1: const_s r3(15), lits(i.)
+values_of@280 #1: sp_fastcreate r13(13), litui16(32), sslot(23) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r13(13), litui16(24), r14(4)
+values_of@280 #1: sp_fastcreate r13(15), litui16(56), sslot(10)
+values_of@280 #1: const_s r14(5), lits(u)
+values_of@280 #1: sp_fastcreate r15(8), litui16(32), sslot(24) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r15(8), litui16(24), r14(5)
+values_of@280 #1: sp_fastbox_i_ic r15(10), litui16(32), sslot(25), litui16(24), r11(3), liti16(0) # box_i into a BOOTInt
+values_of@280 #1: const_s r14(6), lits(u.)
+values_of@280 #1: sp_fastcreate r15(13), litui16(32), sslot(26) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r15(13), litui16(24), r3(17)
+values_of@280 #1: const_s r3(5), lits(num)
+values_of@280 #1: sp_get_i64 r18(3), r15(15), litui16(24) # specialized from elems on VMArray
+values_of@280 #1: sp_fastcreate r15(18), litui16(56), sslot(11)
+values_of@280 #1: const_s r3(20), lits(n)
+values_of@280 #1: sp_fastcreate r20(10), litui16(32), sslot(27) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r20(10), litui16(24), r3(20)
+values_of@280 #1: sp_fastbox_i_ic r20(12), litui16(32), sslot(28), litui16(24), r17(3), liti16(0) # box_i into a BOOTInt
+values_of@280 #1: sp_fastcreate r20(15), litui16(32), sslot(29) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r20(15), litui16(24), r3(21)
+values_of@280 #1: const_s r3(6), lits(str)
+values_of@280 #1: sp_get_i64 r23(3), r20(17), litui16(24) # specialized from elems on VMArray
+values_of@280 #1: sp_fastcreate r20(20), litui16(56), sslot(12)
+values_of@280 #1: const_s r3(24), lits(s)
+values_of@280 #1: sp_fastcreate r25(12), litui16(32), sslot(30) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r25(12), litui16(24), r3(24)
+values_of@280 #1: sp_fastbox_i_ic r25(14), litui16(32), sslot(31), litui16(24), r22(3), liti16(0) # box_i into a BOOTInt
+values_of@280 #1: sp_fastcreate r25(17), litui16(32), sslot(32) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r25(17), litui16(24), r3(25)
+values_of@280 #1: sp_fastcreate r25(21), litui16(56), sslot(13)
+values_of@280 #1: const_s r3(28), lits(i)
+values_of@280 #1: sp_fastcreate r29(14), litui16(32), sslot(33) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r29(14), litui16(24), r3(28)
+values_of@280 #1: sp_fastbox_i_ic r29(16), litui16(32), sslot(34), litui16(24), r27(4), liti16(0) # box_i into a BOOTInt
+values_of@280 #1: const_s r3(29), lits(i.)
+values_of@280 #1: sp_fastcreate r29(19), litui16(32), sslot(35) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r29(19), litui16(24), r14(10)
+values_of@280 #1: sp_get_i64 r30(7), r29(21), litui16(24) # specialized from elems on VMArray
+values_of@280 #1: sp_fastcreate r29(24), litui16(56), sslot(14)
+values_of@280 #1: const_s r14(13), lits(b)
+values_of@280 #1: sp_fastcreate r32(16), litui16(32), sslot(36) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r32(16), litui16(24), r14(13)
+values_of@280 #1: sp_fastbox_i_ic r32(18), litui16(32), sslot(37), litui16(24), r27(7), liti16(0) # box_i into a BOOTInt
+values_of@280 #1: const_s r14(14), lits(b.)
+values_of@280 #1: sp_fastcreate r32(21), litui16(32), sslot(38) # box_s into a BOOTStr
+values_of@280 #1: sp_bind_s_nowb r32(21), litui16(24), r3(33)
+<block>@317 #1: sp_get_s r6(1), r4(5), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+<block>@317 #1: sp_get_s r1(1), r4(13), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+<block>@317 #1: const_s r14(1), lits(big)
+<block>@317 #1: const_s r16(1), lits(b)
+<block>@317 #1: const_s r16(2), lits(i)
+<block>@317 #1: const_s r15(3), lits(int)
+<block>@317 #1: const_s r15(4), lits(uint)
+<block>@317 #1: const_s r15(6), lits(num)
+<block>@317 #1: const_s r15(7), lits(big)
+layout_text@230 #3: sp_fastcreate r2(2), litui16(56), sslot(3)
+layout_text@230 #3: const_s r7(3), lits(&attribute_text)
+layout_text@230 #3: sp_get_s r7(4), r8(9), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+layout_text@230 #3: const_s r12(1), lits( )
+bind_value@263 #2: sp_get_s r3(1), r28(0), litui16(24) # decont_s from a BOOTStr
+bind_value@263 #2: sp_get_i64 r4(1), r28(1), litui16(24) # decont_i from a BOOTInt
+bind_value@263 #2: sp_get_s r5(1), r7(5), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+bind_value@263 #2: const_s r9(2), lits(obj)
+bind_value@263 #2: sp_fastcreate r8(5), litui16(56), sslot(9)
+bind_value@263 #2: sp_fastbox_i_ic r6(6), litui16(32), sslot(14), litui16(24), r13(3), liti16(0) # box_i into a BOOTInt
+bind_value@263 #2: sp_fastbox_i_ic r6(8), litui16(32), sslot(15), litui16(24), r13(4), liti16(0) # box_i into a BOOTInt
+bind_value@263 #2: sp_fastbox_i_ic r6(10), litui16(32), sslot(16), litui16(24), r13(5), liti16(0) # box_i into a BOOTInt
+bind_value@263 #2: sp_fastcreate r14(3), litui16(32), sslot(17) # box_s into a str
+bind_value@263 #2: sp_bind_s_nowb r14(3), litui16(24), r9(3)
+bind_value@263 #2: bindattrs_o r0(2), r14(6), r1(1), r6(16) # JIT: not devirtualized (type unknown)
+bind_value@263 #2: const_s r9(6), lits(int)
+bind_value@263 #2: const_s r9(7), lits(uint)
+bind_value@263 #2: const_s r9(9), lits(u)
+bind_value@263 #2: bindattrs_u r0(2), r14(8), r1(1), r15(1) # JIT: not devirtualized (type unknown)
+bind_value@263 #2: sp_fastbox_u_ic r14(9), litui16(32), sslot(18), litui16(24), r15(1), liti16(0) # box_u into a BOOTInt
+bind_value@263 #2: bindattrs_i r0(2), r14(11), r1(1), r16(2) # JIT: not devirtualized (type unknown)
+bind_value@263 #2: sp_fastbox_i_ic r14(12), litui16(32), sslot(19), litui16(24), r16(2), liti16(0) # box_i into a BOOTInt
+bind_value@263 #2: const_s r9(10), lits(num)
+bind_value@263 #2: box_n r18(33), r35(1), r28(2) # not rewritten, type not known
+bind_value@263 #2: sp_get_n r20(1), r18(5), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+bind_value@263 #2: bindattrs_n r0(2), r18(7), r1(1), r20(1)
+bind_value@263 #2: sp_fastcreate r19(4), litui16(32), sslot(20) # box_n into a BOOTNum
+bind_value@263 #2: sp_bind_n r19(4), litui16(24), r20(1)
+bind_value@263 #2: const_s r9(12), lits(str)
+bind_value@263 #2: bindattrs_s r0(2), r18(9), r1(1), r9(13)
+bind_value@263 #2: sp_fastcreate r18(10), litui16(32), sslot(21) # box_s into a BOOTStr
+bind_value@263 #2: sp_bind_s_nowb r18(10), litui16(24), r9(13)
+bind_value@263 #2: const_s r21(1), lits(i)
+bind_value@263 #2: bindattrs_i r0(2), r18(12), r1(1), r23(1)
+bind_value@263 #2: sp_fastbox_i_ic r19(5), litui16(32), sslot(22), litui16(24), r23(1), liti16(0) # box_i into a BOOTInt
+bind_value@263 #2: bindattrs_o r0(2), r19(6), r1(1), r18(17)
+layout_text@230 #4: sp_fastcreate r2(2), litui16(56), sslot(3)
+layout_text@230 #4: const_s r7(3), lits(&attribute_text)
+layout_text@230 #4: sp_get_s r7(4), r8(9), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+layout_text@230 #4: const_s r12(1), lits( )
+bind_value@263 #3: sp_get_s r3(1), r28(0), litui16(24) # decont_s from a BOOTStr
+bind_value@263 #3: sp_get_i64 r4(1), r28(1), litui16(24) # decont_i from a BOOTInt
+bind_value@263 #3: sp_get_s r5(1), r7(5), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+bind_value@263 #3: const_s r9(2), lits(obj)
+bind_value@263 #3: sp_fastcreate r8(5), litui16(56), sslot(9)
+bind_value@263 #3: sp_fastbox_i_ic r6(6), litui16(32), sslot(14), litui16(24), r13(3), liti16(0) # box_i into a BOOTInt
+bind_value@263 #3: sp_fastbox_i_ic r6(8), litui16(32), sslot(15), litui16(24), r13(4), liti16(0) # box_i into a BOOTInt
+bind_value@263 #3: sp_fastbox_i_ic r6(10), litui16(32), sslot(16), litui16(24), r13(5), liti16(0) # box_i into a BOOTInt
+bind_value@263 #3: sp_fastcreate r14(3), litui16(32), sslot(17) # box_s into a str
+bind_value@263 #3: sp_bind_s_nowb r14(3), litui16(24), r9(3)
+bind_value@263 #3: bindattrs_o r0(2), r14(6), r1(1), r6(16) # JIT: devirtualized
+bind_value@263 #3: const_s r9(6), lits(int)
+bind_value@263 #3: const_s r9(7), lits(uint)
+bind_value@263 #3: const_s r9(9), lits(u)
+bind_value@263 #3: bindattrs_u r0(2), r14(8), r1(1), r15(1) # JIT: devirtualized
+bind_value@263 #3: sp_fastbox_u_ic r14(9), litui16(32), sslot(18), litui16(24), r15(1), liti16(0) # box_u into a BOOTInt
+bind_value@263 #3: bindattrs_i r0(2), r14(11), r1(1), r16(2) # JIT: devirtualized
+bind_value@263 #3: sp_fastbox_i_ic r14(12), litui16(32), sslot(19), litui16(24), r16(2), liti16(0) # box_i into a BOOTInt
+bind_value@263 #3: const_s r9(10), lits(num)
+bind_value@263 #3: box_n r18(34), r35(1), r28(2) # not rewritten, type not known
+bind_value@263 #3: sp_get_n r20(1), r18(5), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+bind_value@263 #3: bindattrs_n r0(2), r18(7), r1(1), r20(1)
+bind_value@263 #3: sp_fastcreate r19(4), litui16(32), sslot(20) # box_n into a BOOTNum
+bind_value@263 #3: sp_bind_n r19(4), litui16(24), r20(1)
+bind_value@263 #3: const_s r9(12), lits(str)
+bind_value@263 #3: bindattrs_s r0(2), r18(9), r1(1), r9(13)
+bind_value@263 #3: sp_fastcreate r18(10), litui16(32), sslot(21) # box_s into a BOOTStr
+bind_value@263 #3: sp_bind_s_nowb r18(10), litui16(24), r9(13)
+bind_value@263 #3: const_s r21(1), lits(i)
+bind_value@263 #3: bindattrs_i r0(2), r18(12), r1(1), r23(1)
+bind_value@263 #3: sp_fastbox_i_ic r19(5), litui16(32), sslot(22), litui16(24), r23(1), liti16(0) # box_i into a BOOTInt
+bind_value@263 #3: bindattrs_o r0(2), r19(6), r1(1), r18(17)
+object_text@206 #3: const_s r6(1), lits(type )
+decont_once@539 #1: (none)
+<block>@540 #1: sp_get_s r5(8), r0(5), litui16(24) # unbox_s from a str
+<block>@540 #1: const_s r5(2), lits(&container_read)
+<block>@540 #1: const_s r9(1), lits( chars )
+census_single_obj_nbind #1: sp_bind_o r0(2), litui16(32), r2(2) # bindattrs_o of '$!obj' in Single
+census_single_obj_nget #1: sp_get_o r5(2), r0(2), litui16(32) # getattrs_o of '$!obj' in Single
+census_single_obj_bind #1: sp_bind_o r0(2), litui16(32), r2(2) # bindattr_o of '$!obj' in Single
+census_single_obj_get #1: sp_get_o r3(2), r0(2), litui16(32) # getattr_o of '$!obj' in Single
+census_single_obj_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_single_obj_loop #1: sp_fastcreate r8(3), litui16(56), sslot(3)
+census_single_obj_loop #1: sp_fastcreate r8(5), litui16(56), sslot(4)
+census_single_obj_loop #1: sp_fastbox_i_ic r9(3), litui16(32), sslot(18), litui16(24), r7(3), liti16(0) # box_i into a BOOTInt
+census_single_obj_loop #1: sp_fastcreate r8(7), litui16(56), sslot(5)
+census_single_obj_loop #1: sp_fastbox_i_ic r9(5), litui16(32), sslot(19), litui16(24), r7(6), liti16(0) # box_i into a BOOTInt
+census_single_obj_loop #1: sp_fastbox_i_ic r9(7), litui16(32), sslot(20), litui16(24), r7(7), liti16(0) # box_i into a BOOTInt
+census_single_obj_loop #1: sp_fastcreate r8(9), litui16(56), sslot(6)
+census_single_obj_loop #1: sp_fastbox_i_ic r9(9), litui16(32), sslot(21), litui16(24), r7(10), liti16(0) # box_i into a BOOTInt
+census_single_obj_loop #1: sp_fastbox_i_ic r9(11), litui16(32), sslot(22), litui16(24), r7(11), liti16(0) # box_i into a BOOTInt
+census_single_obj_loop #1: sp_fastbox_i_ic r9(13), litui16(32), sslot(23), litui16(24), r7(12), liti16(0) # box_i into a BOOTInt
+census_single_obj_loop #1: sp_bind_o r15(1), litui16(32), r17(1)
+census_single_obj_loop #1: sp_get_o r8(22), r0(5), litui16(32)
+census_single_obj_loop #1: sp_get_i64 r12(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_single_obj_loop #1: sp_bind_o r23(1), litui16(32), r25(1)
+census_single_obj_loop #1: sp_get_i64 r13(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_single_obj_loop #1: sp_get_o r6(16), r0(5), litui16(32)
+census_single_obj_loop #1: sp_get_i64 r13(6), r6(11), litui16(24) # specialized from elems on VMArray
+census_single_obj_loop #1: const_s r11(2), lits(sum=)
+census_single_i8_nbind #1: const_s r3(1), lits($!i8)
+census_single_i8_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_single_i8_nget #1: const_s r2(1), lits($!i8)
+census_single_i8_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!i8' in Single
+census_single_i8_bind #1: bindattr_i r0(2), r3(2), lits($!i8), r2(1), liti16(-1) # JIT: devirtualized
+census_single_i8_get #1: getattr_i r3(1), r0(2), r2(2), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in Single
+census_single_i8_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_single_i8_loop #1: bindattr_i r14(1), r1(5), lits($!i8), r11(4), liti16(-1) # JIT: devirtualized
+census_single_i8_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in Single
+census_single_i8_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_single_i8_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_i8_loop #1: const_s r26(1), lits($!i8)
+census_single_i8_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_single_i8_loop #1: const_s r31(1), lits($!i8)
+census_single_i8_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!i8' in Single
+census_single_i8_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_single_i8_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_i8_loop #1: const_s r9(2), lits(sum=)
+census_single_i8_loop #1: const_s r9(3), lits( xor=)
+census_single_i16_nbind #1: const_s r3(1), lits($!i16)
+census_single_i16_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_single_i16_nget #1: const_s r2(1), lits($!i16)
+census_single_i16_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!i16' in Single
+census_single_i16_bind #1: bindattr_i r0(2), r3(2), lits($!i16), r2(1), liti16(-1) # JIT: devirtualized
+census_single_i16_get #1: getattr_i r3(1), r0(2), r2(2), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_i of '$!i16' in Single
+census_single_i16_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_single_i16_loop #1: bindattr_i r14(1), r1(5), lits($!i16), r11(4), liti16(-1) # JIT: devirtualized
+census_single_i16_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_i of '$!i16' in Single
+census_single_i16_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_single_i16_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_i16_loop #1: const_s r26(1), lits($!i16)
+census_single_i16_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_single_i16_loop #1: const_s r31(1), lits($!i16)
+census_single_i16_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!i16' in Single
+census_single_i16_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_single_i16_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_i16_loop #1: const_s r9(2), lits(sum=)
+census_single_i16_loop #1: const_s r9(3), lits( xor=)
+census_single_i32_nbind #1: sp_p6obind_i32 r0(2), litui16(20), r2(1) # bindattrs_i of '$!i32' in Single
+census_single_i32_nget #1: sp_p6oget_i32 r5(1), r0(2), litui16(20) # getattrs_i of '$!i32' in Single
+census_single_i32_bind #1: sp_p6obind_i32 r0(2), litui16(20), r2(1) # bindattr_i of '$!i32' in Single
+census_single_i32_get #1: sp_p6oget_i32 r3(1), r0(2), litui16(20) # getattr_i of '$!i32' in Single
+census_single_i32_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_single_i32_loop #1: sp_p6obind_i32 r14(1), litui16(20), r11(4)
+census_single_i32_loop #1: sp_p6oget_i32 r21(1), r0(5), litui16(20)
+census_single_i32_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_single_i32_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_i32_loop #1: sp_p6obind_i32 r23(1), litui16(20), r25(1)
+census_single_i32_loop #1: sp_p6oget_i32 r34(1), r0(5), litui16(20)
+census_single_i32_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_single_i32_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_i32_loop #1: const_s r9(2), lits(sum=)
+census_single_i32_loop #1: const_s r9(3), lits( xor=)
+census_single_i64_nbind #1: sp_p6obind_i r0(2), litui16(24), r2(1) # bindattrs_i of '$!i64' in Single
+census_single_i64_nget #1: sp_p6oget_i r5(1), r0(2), litui16(24) # getattrs_i of '$!i64' in Single
+census_single_i64_bind #1: sp_p6obind_i r0(2), litui16(24), r2(1) # bindattr_i of '$!i64' in Single
+census_single_i64_get #1: sp_p6oget_i r3(1), r0(2), litui16(24) # getattr_i of '$!i64' in Single
+census_single_i64_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_single_i64_loop #1: sp_p6obind_i r14(1), litui16(24), r11(4)
+census_single_i64_loop #1: sp_p6oget_i r21(1), r0(5), litui16(24)
+census_single_i64_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_single_i64_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_i64_loop #1: sp_p6obind_i r23(1), litui16(24), r25(1)
+census_single_i64_loop #1: sp_p6oget_i r34(1), r0(5), litui16(24)
+census_single_i64_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_single_i64_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_i64_loop #1: const_s r9(2), lits(sum=)
+census_single_i64_loop #1: const_s r9(3), lits( xor=)
+census_single_u8_nbind #1: const_s r4(1), lits($!u8)
+census_single_u8_nbind #1: bindattrs_u r0(2), r7(2), r4(1), r3(1) # JIT: devirtualized
+census_single_u8_nget #1: const_s r2(1), lits($!u8)
+census_single_u8_nget #1: getattrs_u r4(1), r0(2), r6(2), r2(1) # JIT: devirtualized # getattrs_u of '$!u8' in Single
+census_single_u8_bind #1: bindattr_u r0(2), r5(2), lits($!u8), r3(1), liti16(-1) # JIT: devirtualized
+census_single_u8_get #1: getattr_u r3(1), r0(2), r4(2), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!u8' in Single
+census_single_u8_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_single_u8_loop #1: bindattr_u r14(1), r1(5), lits($!u8), r11(4), liti16(-1) # JIT: devirtualized
+census_single_u8_loop #1: getattr_u r23(1), r0(5), r1(5), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!u8' in Single
+census_single_u8_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_single_u8_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_u8_loop #1: const_s r32(1), lits($!u8)
+census_single_u8_loop #1: bindattrs_u r28(1), r1(5), r32(1), r31(1) # JIT: devirtualized
+census_single_u8_loop #1: const_s r38(1), lits($!u8)
+census_single_u8_loop #1: getattrs_u r40(1), r0(5), r1(5), r38(1) # JIT: devirtualized # getattrs_u of '$!u8' in Single
+census_single_u8_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_single_u8_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_u8_loop #1: const_s r9(2), lits(sum=)
+census_single_u8_loop #1: const_s r9(3), lits( xor=)
+census_single_u16_nbind #1: const_s r4(1), lits($!u16)
+census_single_u16_nbind #1: bindattrs_u r0(2), r7(2), r4(1), r3(1) # JIT: devirtualized
+census_single_u16_nget #1: const_s r2(1), lits($!u16)
+census_single_u16_nget #1: getattrs_u r4(1), r0(2), r6(2), r2(1) # JIT: devirtualized # getattrs_u of '$!u16' in Single
+census_single_u16_bind #1: bindattr_u r0(2), r5(2), lits($!u16), r3(1), liti16(-1) # JIT: devirtualized
+census_single_u16_get #1: getattr_u r3(1), r0(2), r4(2), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in Single
+census_single_u16_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_single_u16_loop #1: bindattr_u r14(1), r1(5), lits($!u16), r11(4), liti16(-1) # JIT: devirtualized
+census_single_u16_loop #1: getattr_u r23(1), r0(5), r1(5), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in Single
+census_single_u16_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_single_u16_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_u16_loop #1: const_s r32(1), lits($!u16)
+census_single_u16_loop #1: bindattrs_u r28(1), r1(5), r32(1), r31(1) # JIT: devirtualized
+census_single_u16_loop #1: const_s r38(1), lits($!u16)
+census_single_u16_loop #1: getattrs_u r40(1), r0(5), r1(5), r38(1) # JIT: devirtualized # getattrs_u of '$!u16' in Single
+census_single_u16_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_single_u16_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_u16_loop #1: const_s r9(2), lits(sum=)
+census_single_u16_loop #1: const_s r9(3), lits( xor=)
+census_single_u32_nbind #1: sp_p6obind_u32 r0(2), litui16(36), r3(1) # bindattrs_u of '$!u32' in Single
+census_single_u32_nget #1: sp_p6oget_u32 r4(1), r0(2), litui16(36) # getattrs_u of '$!u32' in Single
+census_single_u32_bind #1: bindattr_u r0(2), r5(2), lits($!u32), r3(1), liti16(-1) # JIT: devirtualized
+census_single_u32_get #1: sp_p6oget_u32 r3(1), r0(2), litui16(36) # getattr_u of '$!u32' in Single
+census_single_u32_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_single_u32_loop #1: bindattr_u r14(1), r19(1), lits($!u32), r11(4), liti16(-1) # JIT: devirtualized
+census_single_u32_loop #1: sp_p6oget_u32 r23(1), r0(5), litui16(36)
+census_single_u32_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_single_u32_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_u32_loop #1: sp_p6obind_u32 r28(1), litui16(36), r31(1)
+census_single_u32_loop #1: sp_p6oget_u32 r40(1), r0(5), litui16(36)
+census_single_u32_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_single_u32_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_u32_loop #1: const_s r9(2), lits(sum=)
+census_single_u32_loop #1: const_s r9(3), lits( xor=)
+census_single_u64_nbind #1: sp_p6obind_u r0(2), litui16(40), r3(1) # bindattrs_u of '$!u64' in Single
+census_single_u64_nget #1: sp_p6oget_u r4(1), r0(2), litui16(40) # getattrs_u of '$!u64' in Single
+census_single_u64_bind #1: bindattr_u r0(2), r5(2), lits($!u64), r3(1), liti16(-1) # JIT: devirtualized
+census_single_u64_get #1: sp_p6oget_u r3(1), r0(2), litui16(40) # getattr_u of '$!u64' in Single
+census_single_u64_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_single_u64_loop #1: bindattr_u r14(1), r19(1), lits($!u64), r11(4), liti16(-1) # JIT: devirtualized
+census_single_u64_loop #1: sp_p6oget_u r23(1), r0(5), litui16(40)
+census_single_u64_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_single_u64_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_u64_loop #1: sp_p6obind_u r28(1), litui16(40), r31(1)
+census_single_u64_loop #1: sp_p6oget_u r40(1), r0(5), litui16(40)
+census_single_u64_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_single_u64_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_u64_loop #1: const_s r9(2), lits(sum=)
+census_single_u64_loop #1: const_s r9(3), lits( xor=)
+census_single_n32_nbind #1: const_s r3(1), lits($!n32)
+census_single_n32_nbind #1: bindattrs_n r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_single_n32_nget #1: const_s r2(1), lits($!n32)
+census_single_n32_nget #1: getattrs_n r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized
+census_single_n32_bind #1: bindattr_n r0(2), r3(2), lits($!n32), r2(1), liti16(-1) # JIT: devirtualized
+census_single_n32_get #1: getattr_n r3(1), r0(2), r2(2), lits($!n32), liti16(-1) # JIT: devirtualized
+census_single_n32_loop #1: const_n64 r3(1), litn64(0)
+census_single_n32_loop #1: const_n64 r10(3), litn64(0.37)
+census_single_n32_loop #1: bindattr_n r13(1), r1(5), lits($!n32), r10(4), liti16(-1) # JIT: devirtualized
+census_single_n32_loop #1: getattr_n r20(1), r0(5), r1(5), lits($!n32), liti16(-1) # JIT: devirtualized
+census_single_n32_loop #1: box_n r9(22), r20(1), r21(0) # not rewritten, type not known
+census_single_n32_loop #1: sp_get_n r7(3), r9(8), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_single_n32_loop #1: const_n64 r10(6), litn64(1)
+census_single_n32_loop #1: const_s r25(1), lits($!n32)
+census_single_n32_loop #1: bindattrs_n r22(1), r1(5), r25(1), r24(1) # JIT: devirtualized
+census_single_n32_loop #1: const_s r30(1), lits($!n32)
+census_single_n32_loop #1: getattrs_n r33(1), r0(5), r1(5), r30(1) # JIT: devirtualized
+census_single_n32_loop #1: box_n r9(23), r33(1), r21(1) # not rewritten, type not known
+census_single_n32_loop #1: sp_get_n r10(8), r9(14), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_single_n64_nbind #1: sp_p6obind_n r0(2), litui16(56), r2(1) # bindattrs_n of '$!n64' in Single
+census_single_n64_nget #1: sp_p6oget_n r5(1), r0(2), litui16(56) # getattrs_n of '$!n64' in Single
+census_single_n64_bind #1: sp_p6obind_n r0(2), litui16(56), r2(1) # bindattr_n of '$!n64' in Single
+census_single_n64_get #1: sp_p6oget_n r3(1), r0(2), litui16(56) # getattr_n of '$!n64' in Single
+census_single_n64_loop #1: const_n64 r3(1), litn64(0)
+census_single_n64_loop #1: const_n64 r10(3), litn64(0.37)
+census_single_n64_loop #1: sp_p6obind_n r13(1), litui16(56), r10(4)
+census_single_n64_loop #1: sp_p6oget_n r20(1), r0(5), litui16(56)
+census_single_n64_loop #1: box_n r9(22), r20(1), r21(0) # not rewritten, type not known
+census_single_n64_loop #1: sp_get_n r7(3), r9(8), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_single_n64_loop #1: const_n64 r10(6), litn64(1)
+census_single_n64_loop #1: sp_p6obind_n r22(1), litui16(56), r24(1)
+census_single_n64_loop #1: sp_p6oget_n r33(1), r0(5), litui16(56)
+census_single_n64_loop #1: box_n r9(23), r33(1), r21(1) # not rewritten, type not known
+census_single_n64_loop #1: sp_get_n r10(8), r9(14), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_single_str_nbind #1: sp_p6obind_s r0(2), litui16(64), r2(1) # bindattrs_s of '$!str' in Single
+census_single_str_nget #1: sp_p6oget_s r3(2), r0(2), litui16(64) # getattrs_s of '$!str' in Single
+census_single_str_bind #1: sp_p6obind_s r0(2), litui16(64), r2(1) # bindattr_s of '$!str' in Single
+census_single_str_get #1: sp_p6oget_s r3(1), r0(2), litui16(64) # getattr_s of '$!str' in Single
+census_single_str_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_single_str_loop #1: const_s r8(1), lits()
+census_single_str_loop #1: const_s r8(2), lits(one)
+census_single_str_loop #1: const_s r8(3), lits(three)
+census_single_str_loop #1: const_s r8(4), lits(a longer text)
+census_single_str_loop #1: sp_p6obind_s r13(1), litui16(64), r8(9)
+census_single_str_loop #1: sp_p6oget_s r20(1), r0(5), litui16(64)
+census_single_str_loop #1: box_s r6(24), r20(1), r21(0) # not rewritten, type not known
+census_single_str_loop #1: sp_get_s r9(3), r6(10), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_single_str_loop #1: sp_p6obind_s r22(1), litui16(64), r24(1)
+census_single_str_loop #1: sp_p6oget_s r31(1), r0(5), litui16(64)
+census_single_str_loop #1: box_s r6(25), r31(1), r21(1) # not rewritten, type not known
+census_single_str_loop #1: sp_get_s r8(15), r6(16), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_single_str_loop #1: const_s r8(6), lits(sum=)
+census_single_big_nbind #1: const_s r3(1), lits($!big)
+census_single_big_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_single_big_nget #1: const_s r2(1), lits($!big)
+census_single_big_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!big' in Single
+census_single_big_bind #1: bindattr_i r0(2), r3(2), lits($!big), r2(1), liti16(-1) # JIT: devirtualized
+census_single_big_get #1: getattr_i r3(1), r0(2), r2(2), lits($!big), liti16(-1) # JIT: devirtualized # getattr_i of '$!big' in Single
+census_single_big_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_single_big_loop #1: bindattr_i r14(1), r1(5), lits($!big), r11(4), liti16(-1) # JIT: devirtualized
+census_single_big_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!big), liti16(-1) # JIT: devirtualized # getattr_i of '$!big' in Single
+census_single_big_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_single_big_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_big_loop #1: const_s r26(1), lits($!big)
+census_single_big_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_single_big_loop #1: const_s r31(1), lits($!big)
+census_single_big_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!big' in Single
+census_single_big_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_single_big_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_single_big_loop #1: const_s r9(2), lits(sum=)
+census_single_big_loop #1: const_s r9(3), lits( xor=)
+census_single_tail_nbind #1: sp_bind_o r0(2), litui16(104), r2(2) # bindattrs_o of '$!tail' in Single
+census_single_tail_nget #1: sp_get_o r5(2), r0(2), litui16(104) # getattrs_o of '$!tail' in Single
+census_single_tail_bind #1: sp_bind_o r0(2), litui16(104), r2(2) # bindattr_o of '$!tail' in Single
+census_single_tail_get #1: sp_get_o r3(2), r0(2), litui16(104) # getattr_o of '$!tail' in Single
+census_single_tail_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_single_tail_loop #1: sp_fastcreate r8(3), litui16(56), sslot(3)
+census_single_tail_loop #1: sp_fastcreate r8(5), litui16(56), sslot(4)
+census_single_tail_loop #1: sp_fastbox_i_ic r9(3), litui16(32), sslot(18), litui16(24), r7(3), liti16(0) # box_i into a BOOTInt
+census_single_tail_loop #1: sp_fastcreate r8(7), litui16(56), sslot(5)
+census_single_tail_loop #1: sp_fastbox_i_ic r9(5), litui16(32), sslot(19), litui16(24), r7(6), liti16(0) # box_i into a BOOTInt
+census_single_tail_loop #1: sp_fastbox_i_ic r9(7), litui16(32), sslot(20), litui16(24), r7(7), liti16(0) # box_i into a BOOTInt
+census_single_tail_loop #1: sp_fastcreate r8(9), litui16(56), sslot(6)
+census_single_tail_loop #1: sp_fastbox_i_ic r9(9), litui16(32), sslot(21), litui16(24), r7(10), liti16(0) # box_i into a BOOTInt
+census_single_tail_loop #1: sp_fastbox_i_ic r9(11), litui16(32), sslot(22), litui16(24), r7(11), liti16(0) # box_i into a BOOTInt
+census_single_tail_loop #1: sp_fastbox_i_ic r9(13), litui16(32), sslot(23), litui16(24), r7(12), liti16(0) # box_i into a BOOTInt
+census_single_tail_loop #1: sp_bind_o r15(1), litui16(104), r17(1)
+census_single_tail_loop #1: sp_get_o r8(22), r0(5), litui16(104)
+census_single_tail_loop #1: sp_get_i64 r12(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_single_tail_loop #1: sp_bind_o r23(1), litui16(104), r25(1)
+census_single_tail_loop #1: sp_get_i64 r13(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_single_tail_loop #1: sp_get_o r6(16), r0(5), litui16(104)
+census_single_tail_loop #1: sp_get_i64 r13(6), r6(11), litui16(24) # specialized from elems on VMArray
+census_single_tail_loop #1: const_s r11(2), lits(sum=)
+census_inherit_obj_nbind #1: sp_bind_o r0(2), litui16(32), r2(2) # bindattrs_o of '$!obj' in Parent of a Child
+census_inherit_obj_nget #1: sp_get_o r5(2), r0(2), litui16(32) # getattrs_o of '$!obj' in Parent of a Child
+census_inherit_obj_bind #1: sp_bind_o r0(2), litui16(32), r2(2) # bindattr_o of '$!obj' in Parent of a Child
+census_inherit_obj_get #1: sp_get_o r3(2), r0(2), litui16(32) # getattr_o of '$!obj' in Parent of a Child
+census_inherit_obj_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_inherit_obj_loop #1: sp_fastcreate r8(3), litui16(56), sslot(3)
+census_inherit_obj_loop #1: sp_fastcreate r8(5), litui16(56), sslot(4)
+census_inherit_obj_loop #1: sp_fastbox_i_ic r9(3), litui16(32), sslot(19), litui16(24), r7(3), liti16(0) # box_i into a BOOTInt
+census_inherit_obj_loop #1: sp_fastcreate r8(7), litui16(56), sslot(5)
+census_inherit_obj_loop #1: sp_fastbox_i_ic r9(5), litui16(32), sslot(20), litui16(24), r7(6), liti16(0) # box_i into a BOOTInt
+census_inherit_obj_loop #1: sp_fastbox_i_ic r9(7), litui16(32), sslot(21), litui16(24), r7(7), liti16(0) # box_i into a BOOTInt
+census_inherit_obj_loop #1: sp_fastcreate r8(9), litui16(56), sslot(6)
+census_inherit_obj_loop #1: sp_fastbox_i_ic r9(9), litui16(32), sslot(22), litui16(24), r7(10), liti16(0) # box_i into a BOOTInt
+census_inherit_obj_loop #1: sp_fastbox_i_ic r9(11), litui16(32), sslot(23), litui16(24), r7(11), liti16(0) # box_i into a BOOTInt
+census_inherit_obj_loop #1: sp_fastbox_i_ic r9(13), litui16(32), sslot(24), litui16(24), r7(12), liti16(0) # box_i into a BOOTInt
+census_inherit_obj_loop #1: sp_bind_o r15(1), litui16(32), r17(1)
+census_inherit_obj_loop #1: sp_get_o r8(22), r0(5), litui16(32)
+census_inherit_obj_loop #1: sp_get_i64 r12(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_inherit_obj_loop #1: sp_bind_o r23(1), litui16(32), r25(1)
+census_inherit_obj_loop #1: sp_get_i64 r13(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_inherit_obj_loop #1: sp_get_o r6(16), r0(5), litui16(32)
+census_inherit_obj_loop #1: sp_get_i64 r13(6), r6(11), litui16(24) # specialized from elems on VMArray
+census_inherit_obj_loop #1: const_s r11(2), lits(sum=)
+census_inherit_i8_nbind #1: const_s r3(1), lits($!i8)
+census_inherit_i8_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_inherit_i8_nget #1: const_s r2(1), lits($!i8)
+census_inherit_i8_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!i8' in Parent of a Child
+census_inherit_i8_bind #1: bindattr_i r0(2), r3(2), lits($!i8), r2(1), liti16(-1) # JIT: devirtualized
+census_inherit_i8_get #1: getattr_i r3(1), r0(2), r2(2), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in Parent of a Child
+census_inherit_i8_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_inherit_i8_loop #1: bindattr_i r14(1), r1(5), lits($!i8), r11(4), liti16(-1) # JIT: devirtualized
+census_inherit_i8_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in Parent of a Child
+census_inherit_i8_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_inherit_i8_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_i8_loop #1: const_s r26(1), lits($!i8)
+census_inherit_i8_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_inherit_i8_loop #1: const_s r31(1), lits($!i8)
+census_inherit_i8_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!i8' in Parent of a Child
+census_inherit_i8_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_inherit_i8_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_i8_loop #1: const_s r9(2), lits(sum=)
+census_inherit_i8_loop #1: const_s r9(3), lits( xor=)
+census_inherit_u16_nbind #1: const_s r4(1), lits($!u16)
+census_inherit_u16_nbind #1: bindattrs_u r0(2), r7(2), r4(1), r3(1) # JIT: devirtualized
+census_inherit_u16_nget #1: const_s r2(1), lits($!u16)
+census_inherit_u16_nget #1: getattrs_u r4(1), r0(2), r6(2), r2(1) # JIT: devirtualized # getattrs_u of '$!u16' in Parent of a Child
+census_inherit_u16_bind #1: bindattr_u r0(2), r5(2), lits($!u16), r3(1), liti16(-1) # JIT: devirtualized
+census_inherit_u16_get #1: getattr_u r3(1), r0(2), r4(2), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in Parent of a Child
+census_inherit_u16_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_inherit_u16_loop #1: bindattr_u r14(1), r1(5), lits($!u16), r11(4), liti16(-1) # JIT: devirtualized
+census_inherit_u16_loop #1: getattr_u r23(1), r0(5), r1(5), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in Parent of a Child
+census_inherit_u16_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_inherit_u16_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_u16_loop #1: const_s r32(1), lits($!u16)
+census_inherit_u16_loop #1: bindattrs_u r28(1), r1(5), r32(1), r31(1) # JIT: devirtualized
+census_inherit_u16_loop #1: const_s r38(1), lits($!u16)
+census_inherit_u16_loop #1: getattrs_u r40(1), r0(5), r1(5), r38(1) # JIT: devirtualized # getattrs_u of '$!u16' in Parent of a Child
+census_inherit_u16_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_inherit_u16_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_u16_loop #1: const_s r9(2), lits(sum=)
+census_inherit_u16_loop #1: const_s r9(3), lits( xor=)
+census_inherit_n32_nbind #1: const_s r3(1), lits($!n32)
+census_inherit_n32_nbind #1: bindattrs_n r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_inherit_n32_nget #1: const_s r2(1), lits($!n32)
+census_inherit_n32_nget #1: getattrs_n r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized
+census_inherit_n32_bind #1: bindattr_n r0(2), r3(2), lits($!n32), r2(1), liti16(-1) # JIT: devirtualized
+census_inherit_n32_get #1: getattr_n r3(1), r0(2), r2(2), lits($!n32), liti16(-1) # JIT: devirtualized
+census_inherit_n32_loop #1: const_n64 r3(1), litn64(0)
+census_inherit_n32_loop #1: const_n64 r10(3), litn64(0.37)
+census_inherit_n32_loop #1: bindattr_n r13(1), r1(5), lits($!n32), r10(4), liti16(-1) # JIT: devirtualized
+census_inherit_n32_loop #1: getattr_n r20(1), r0(5), r1(5), lits($!n32), liti16(-1) # JIT: devirtualized
+census_inherit_n32_loop #1: box_n r9(22), r20(1), r21(0) # not rewritten, type not known
+census_inherit_n32_loop #1: sp_get_n r7(3), r9(8), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_inherit_n32_loop #1: const_n64 r10(6), litn64(1)
+census_inherit_n32_loop #1: const_s r25(1), lits($!n32)
+census_inherit_n32_loop #1: bindattrs_n r22(1), r1(5), r25(1), r24(1) # JIT: devirtualized
+census_inherit_n32_loop #1: const_s r30(1), lits($!n32)
+census_inherit_n32_loop #1: getattrs_n r33(1), r0(5), r1(5), r30(1) # JIT: devirtualized
+census_inherit_n32_loop #1: box_n r9(23), r33(1), r21(1) # not rewritten, type not known
+census_inherit_n32_loop #1: sp_get_n r10(8), r9(14), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_inherit_str_nbind #1: sp_p6obind_s r0(2), litui16(24), r2(1) # bindattrs_s of '$!str' in Parent of a Child
+census_inherit_str_nget #1: sp_p6oget_s r3(2), r0(2), litui16(24) # getattrs_s of '$!str' in Parent of a Child
+census_inherit_str_bind #1: sp_p6obind_s r0(2), litui16(24), r2(1) # bindattr_s of '$!str' in Parent of a Child
+census_inherit_str_get #1: sp_p6oget_s r3(1), r0(2), litui16(24) # getattr_s of '$!str' in Parent of a Child
+census_inherit_str_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_inherit_str_loop #1: const_s r8(1), lits()
+census_inherit_str_loop #1: const_s r8(2), lits(one)
+census_inherit_str_loop #1: const_s r8(3), lits(three)
+census_inherit_str_loop #1: const_s r8(4), lits(a longer text)
+census_inherit_str_loop #1: sp_p6obind_s r13(1), litui16(24), r8(9)
+census_inherit_str_loop #1: sp_p6oget_s r20(1), r0(5), litui16(24)
+census_inherit_str_loop #1: box_s r6(24), r20(1), r21(0) # not rewritten, type not known
+census_inherit_str_loop #1: sp_get_s r9(3), r6(10), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_inherit_str_loop #1: sp_p6obind_s r22(1), litui16(24), r24(1)
+census_inherit_str_loop #1: sp_p6oget_s r31(1), r0(5), litui16(24)
+census_inherit_str_loop #1: box_s r6(25), r31(1), r21(1) # not rewritten, type not known
+census_inherit_str_loop #1: sp_get_s r8(15), r6(16), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_inherit_str_loop #1: const_s r8(6), lits(sum=)
+census_inherit_big_nbind #1: const_s r3(1), lits($!big)
+census_inherit_big_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_inherit_big_nget #1: const_s r2(1), lits($!big)
+census_inherit_big_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!big' in Parent of a Child
+census_inherit_big_bind #1: bindattr_i r0(2), r3(2), lits($!big), r2(1), liti16(-1) # JIT: devirtualized
+census_inherit_big_get #1: getattr_i r3(1), r0(2), r2(2), lits($!big), liti16(-1) # JIT: devirtualized # getattr_i of '$!big' in Parent of a Child
+census_inherit_big_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_inherit_big_loop #1: bindattr_i r14(1), r1(5), lits($!big), r11(4), liti16(-1) # JIT: devirtualized
+census_inherit_big_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!big), liti16(-1) # JIT: devirtualized # getattr_i of '$!big' in Parent of a Child
+census_inherit_big_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_inherit_big_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_big_loop #1: const_s r26(1), lits($!big)
+census_inherit_big_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_inherit_big_loop #1: const_s r31(1), lits($!big)
+census_inherit_big_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!big' in Parent of a Child
+census_inherit_big_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_inherit_big_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_big_loop #1: const_s r9(2), lits(sum=)
+census_inherit_big_loop #1: const_s r9(3), lits( xor=)
+census_inherit_i64_nbind #1: sp_p6obind_i r0(2), litui16(40), r2(1) # bindattrs_i of '$!i64' in Child
+census_inherit_i64_nget #1: sp_p6oget_i r5(1), r0(2), litui16(40) # getattrs_i of '$!i64' in Child
+census_inherit_i64_bind #1: sp_p6obind_i r0(2), litui16(40), r2(1) # bindattr_i of '$!i64' in Child
+census_inherit_i64_get #1: sp_p6oget_i r3(1), r0(2), litui16(40) # getattr_i of '$!i64' in Child
+census_inherit_i64_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_inherit_i64_loop #1: sp_p6obind_i r14(1), litui16(40), r11(4)
+census_inherit_i64_loop #1: sp_p6oget_i r21(1), r0(5), litui16(40)
+census_inherit_i64_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_inherit_i64_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_i64_loop #1: sp_p6obind_i r23(1), litui16(40), r25(1)
+census_inherit_i64_loop #1: sp_p6oget_i r34(1), r0(5), litui16(40)
+census_inherit_i64_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_inherit_i64_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_i64_loop #1: const_s r9(2), lits(sum=)
+census_inherit_i64_loop #1: const_s r9(3), lits( xor=)
+census_inherit_u64_nbind #1: sp_p6obind_u r0(2), litui16(48), r3(1) # bindattrs_u of '$!u64' in Child
+census_inherit_u64_nget #1: sp_p6oget_u r4(1), r0(2), litui16(48) # getattrs_u of '$!u64' in Child
+census_inherit_u64_bind #1: bindattr_u r0(2), r5(2), lits($!u64), r3(1), liti16(-1) # JIT: devirtualized
+census_inherit_u64_get #1: sp_p6oget_u r3(1), r0(2), litui16(48) # getattr_u of '$!u64' in Child
+census_inherit_u64_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_inherit_u64_loop #1: bindattr_u r14(1), r19(1), lits($!u64), r11(4), liti16(-1) # JIT: devirtualized
+census_inherit_u64_loop #1: sp_p6oget_u r23(1), r0(5), litui16(48)
+census_inherit_u64_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_inherit_u64_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_u64_loop #1: sp_p6obind_u r28(1), litui16(48), r31(1)
+census_inherit_u64_loop #1: sp_p6oget_u r40(1), r0(5), litui16(48)
+census_inherit_u64_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_inherit_u64_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_u64_loop #1: const_s r9(2), lits(sum=)
+census_inherit_u64_loop #1: const_s r9(3), lits( xor=)
+census_inherit_n64_nbind #1: sp_p6obind_n r0(2), litui16(56), r2(1) # bindattrs_n of '$!n64' in Child
+census_inherit_n64_nget #1: sp_p6oget_n r5(1), r0(2), litui16(56) # getattrs_n of '$!n64' in Child
+census_inherit_n64_bind #1: sp_p6obind_n r0(2), litui16(56), r2(1) # bindattr_n of '$!n64' in Child
+census_inherit_n64_get #1: sp_p6oget_n r3(1), r0(2), litui16(56) # getattr_n of '$!n64' in Child
+census_inherit_n64_loop #1: const_n64 r3(1), litn64(0)
+census_inherit_n64_loop #1: const_n64 r10(3), litn64(0.37)
+census_inherit_n64_loop #1: sp_p6obind_n r13(1), litui16(56), r10(4)
+census_inherit_n64_loop #1: sp_p6oget_n r20(1), r0(5), litui16(56)
+census_inherit_n64_loop #1: box_n r9(22), r20(1), r21(0) # not rewritten, type not known
+census_inherit_n64_loop #1: sp_get_n r7(3), r9(8), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_inherit_n64_loop #1: const_n64 r10(6), litn64(1)
+census_inherit_n64_loop #1: sp_p6obind_n r22(1), litui16(56), r24(1)
+census_inherit_n64_loop #1: sp_p6oget_n r33(1), r0(5), litui16(56)
+census_inherit_n64_loop #1: box_n r9(23), r33(1), r21(1) # not rewritten, type not known
+census_inherit_n64_loop #1: sp_get_n r10(8), r9(14), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_inherit_i16_nbind #1: const_s r3(1), lits($!i16)
+census_inherit_i16_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_inherit_i16_nget #1: const_s r2(1), lits($!i16)
+census_inherit_i16_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!i16' in Child
+census_inherit_i16_bind #1: bindattr_i r0(2), r3(2), lits($!i16), r2(1), liti16(-1) # JIT: devirtualized
+census_inherit_i16_get #1: getattr_i r3(1), r0(2), r2(2), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_i of '$!i16' in Child
+census_inherit_i16_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_inherit_i16_loop #1: bindattr_i r14(1), r1(5), lits($!i16), r11(4), liti16(-1) # JIT: devirtualized
+census_inherit_i16_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_i of '$!i16' in Child
+census_inherit_i16_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_inherit_i16_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_i16_loop #1: const_s r26(1), lits($!i16)
+census_inherit_i16_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_inherit_i16_loop #1: const_s r31(1), lits($!i16)
+census_inherit_i16_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!i16' in Child
+census_inherit_i16_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_inherit_i16_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_i16_loop #1: const_s r9(2), lits(sum=)
+census_inherit_i16_loop #1: const_s r9(3), lits( xor=)
+census_inherit_u8_nbind #1: const_s r4(1), lits($!u8)
+census_inherit_u8_nbind #1: bindattrs_u r0(2), r7(2), r4(1), r3(1) # JIT: devirtualized
+census_inherit_u8_nget #1: const_s r2(1), lits($!u8)
+census_inherit_u8_nget #1: getattrs_u r4(1), r0(2), r6(2), r2(1) # JIT: devirtualized # getattrs_u of '$!u8' in Child
+census_inherit_u8_bind #1: bindattr_u r0(2), r5(2), lits($!u8), r3(1), liti16(-1) # JIT: devirtualized
+census_inherit_u8_get #1: getattr_u r3(1), r0(2), r4(2), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!u8' in Child
+census_inherit_u8_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_inherit_u8_loop #1: bindattr_u r14(1), r1(5), lits($!u8), r11(4), liti16(-1) # JIT: devirtualized
+census_inherit_u8_loop #1: getattr_u r23(1), r0(5), r1(5), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!u8' in Child
+census_inherit_u8_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_inherit_u8_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_u8_loop #1: const_s r32(1), lits($!u8)
+census_inherit_u8_loop #1: bindattrs_u r28(1), r1(5), r32(1), r31(1) # JIT: devirtualized
+census_inherit_u8_loop #1: const_s r38(1), lits($!u8)
+census_inherit_u8_loop #1: getattrs_u r40(1), r0(5), r1(5), r38(1) # JIT: devirtualized # getattrs_u of '$!u8' in Child
+census_inherit_u8_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_inherit_u8_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_u8_loop #1: const_s r9(2), lits(sum=)
+census_inherit_u8_loop #1: const_s r9(3), lits( xor=)
+census_inherit_i32_nbind #1: sp_p6obind_i32 r0(2), litui16(68), r2(1) # bindattrs_i of '$!i32' in Child
+census_inherit_i32_nget #1: sp_p6oget_i32 r5(1), r0(2), litui16(68) # getattrs_i of '$!i32' in Child
+census_inherit_i32_bind #1: sp_p6obind_i32 r0(2), litui16(68), r2(1) # bindattr_i of '$!i32' in Child
+census_inherit_i32_get #1: sp_p6oget_i32 r3(1), r0(2), litui16(68) # getattr_i of '$!i32' in Child
+census_inherit_i32_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_inherit_i32_loop #1: sp_p6obind_i32 r14(1), litui16(68), r11(4)
+census_inherit_i32_loop #1: sp_p6oget_i32 r21(1), r0(5), litui16(68)
+census_inherit_i32_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_inherit_i32_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_i32_loop #1: sp_p6obind_i32 r23(1), litui16(68), r25(1)
+census_inherit_i32_loop #1: sp_p6oget_i32 r34(1), r0(5), litui16(68)
+census_inherit_i32_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_inherit_i32_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_i32_loop #1: const_s r9(2), lits(sum=)
+census_inherit_i32_loop #1: const_s r9(3), lits( xor=)
+census_inherit_u32_nbind #1: sp_p6obind_u32 r0(2), litui16(72), r3(1) # bindattrs_u of '$!u32' in Child
+census_inherit_u32_nget #1: sp_p6oget_u32 r4(1), r0(2), litui16(72) # getattrs_u of '$!u32' in Child
+census_inherit_u32_bind #1: bindattr_u r0(2), r5(2), lits($!u32), r3(1), liti16(-1) # JIT: devirtualized
+census_inherit_u32_get #1: sp_p6oget_u32 r3(1), r0(2), litui16(72) # getattr_u of '$!u32' in Child
+census_inherit_u32_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_inherit_u32_loop #1: bindattr_u r14(1), r19(1), lits($!u32), r11(4), liti16(-1) # JIT: devirtualized
+census_inherit_u32_loop #1: sp_p6oget_u32 r23(1), r0(5), litui16(72)
+census_inherit_u32_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_inherit_u32_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_u32_loop #1: sp_p6obind_u32 r28(1), litui16(72), r31(1)
+census_inherit_u32_loop #1: sp_p6oget_u32 r40(1), r0(5), litui16(72)
+census_inherit_u32_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_inherit_u32_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_inherit_u32_loop #1: const_s r9(2), lits(sum=)
+census_inherit_u32_loop #1: const_s r9(3), lits( xor=)
+census_inherit_tail_nbind #1: sp_bind_o r0(2), litui16(104), r2(2) # bindattrs_o of '$!tail' in Child
+census_inherit_tail_nget #1: sp_get_o r5(2), r0(2), litui16(104) # getattrs_o of '$!tail' in Child
+census_inherit_tail_bind #1: sp_bind_o r0(2), litui16(104), r2(2) # bindattr_o of '$!tail' in Child
+census_inherit_tail_get #1: sp_get_o r3(2), r0(2), litui16(104) # getattr_o of '$!tail' in Child
+census_inherit_tail_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_inherit_tail_loop #1: sp_fastcreate r8(3), litui16(56), sslot(3)
+census_inherit_tail_loop #1: sp_fastcreate r8(5), litui16(56), sslot(4)
+census_inherit_tail_loop #1: sp_fastbox_i_ic r9(3), litui16(32), sslot(18), litui16(24), r7(3), liti16(0) # box_i into a BOOTInt
+census_inherit_tail_loop #1: sp_fastcreate r8(7), litui16(56), sslot(5)
+census_inherit_tail_loop #1: sp_fastbox_i_ic r9(5), litui16(32), sslot(19), litui16(24), r7(6), liti16(0) # box_i into a BOOTInt
+census_inherit_tail_loop #1: sp_fastbox_i_ic r9(7), litui16(32), sslot(20), litui16(24), r7(7), liti16(0) # box_i into a BOOTInt
+census_inherit_tail_loop #1: sp_fastcreate r8(9), litui16(56), sslot(6)
+census_inherit_tail_loop #1: sp_fastbox_i_ic r9(9), litui16(32), sslot(21), litui16(24), r7(10), liti16(0) # box_i into a BOOTInt
+census_inherit_tail_loop #1: sp_fastbox_i_ic r9(11), litui16(32), sslot(22), litui16(24), r7(11), liti16(0) # box_i into a BOOTInt
+census_inherit_tail_loop #1: sp_fastbox_i_ic r9(13), litui16(32), sslot(23), litui16(24), r7(12), liti16(0) # box_i into a BOOTInt
+census_inherit_tail_loop #1: sp_bind_o r15(1), litui16(104), r17(1)
+census_inherit_tail_loop #1: sp_get_o r8(22), r0(5), litui16(104)
+census_inherit_tail_loop #1: sp_get_i64 r12(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_inherit_tail_loop #1: sp_bind_o r23(1), litui16(104), r25(1)
+census_inherit_tail_loop #1: sp_get_i64 r13(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_inherit_tail_loop #1: sp_get_o r6(16), r0(5), litui16(104)
+census_inherit_tail_loop #1: sp_get_i64 r13(6), r6(11), litui16(24) # specialized from elems on VMArray
+census_inherit_tail_loop #1: const_s r11(2), lits(sum=)
+census_mi_a_i32_nbind #1: sp_p6obind_i32 r0(2), litui16(32), r2(1) # bindattrs_i of '$!a_i32' in MIA of a MIChild
+census_mi_a_i32_nget #1: sp_p6oget_i32 r5(1), r0(2), litui16(32) # getattrs_i of '$!a_i32' in MIA of a MIChild
+census_mi_a_i32_bind #1: sp_p6obind_i32 r0(2), litui16(32), r2(1) # bindattr_i of '$!a_i32' in MIA of a MIChild
+census_mi_a_i32_get #1: sp_p6oget_i32 r3(1), r0(2), litui16(32) # getattr_i of '$!a_i32' in MIA of a MIChild
+census_mi_a_i32_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_mi_a_i32_loop #1: sp_p6obind_i32 r14(1), litui16(32), r11(4)
+census_mi_a_i32_loop #1: sp_p6oget_i32 r21(1), r0(5), litui16(32)
+census_mi_a_i32_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_mi_a_i32_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_mi_a_i32_loop #1: sp_p6obind_i32 r23(1), litui16(32), r25(1)
+census_mi_a_i32_loop #1: sp_p6oget_i32 r34(1), r0(5), litui16(32)
+census_mi_a_i32_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_mi_a_i32_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_mi_a_i32_loop #1: const_s r9(2), lits(sum=)
+census_mi_a_i32_loop #1: const_s r9(3), lits( xor=)
+census_mi_a_obj_nbind #1: sp_bind_o r0(2), litui16(64), r2(2) # bindattrs_o of '$!a_obj' in MIA of a MIChild
+census_mi_a_obj_nget #1: sp_get_o r5(2), r0(2), litui16(64) # getattrs_o of '$!a_obj' in MIA of a MIChild
+census_mi_a_obj_bind #1: sp_bind_o r0(2), litui16(64), r2(2) # bindattr_o of '$!a_obj' in MIA of a MIChild
+census_mi_a_obj_get #1: sp_get_o r3(2), r0(2), litui16(64) # getattr_o of '$!a_obj' in MIA of a MIChild
+census_mi_a_obj_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_mi_a_obj_loop #1: sp_fastcreate r8(3), litui16(56), sslot(3)
+census_mi_a_obj_loop #1: sp_fastcreate r8(5), litui16(56), sslot(4)
+census_mi_a_obj_loop #1: sp_fastbox_i_ic r9(3), litui16(32), sslot(19), litui16(24), r7(3), liti16(0) # box_i into a BOOTInt
+census_mi_a_obj_loop #1: sp_fastcreate r8(7), litui16(56), sslot(5)
+census_mi_a_obj_loop #1: sp_fastbox_i_ic r9(5), litui16(32), sslot(20), litui16(24), r7(6), liti16(0) # box_i into a BOOTInt
+census_mi_a_obj_loop #1: sp_fastbox_i_ic r9(7), litui16(32), sslot(21), litui16(24), r7(7), liti16(0) # box_i into a BOOTInt
+census_mi_a_obj_loop #1: sp_fastcreate r8(9), litui16(56), sslot(6)
+census_mi_a_obj_loop #1: sp_fastbox_i_ic r9(9), litui16(32), sslot(22), litui16(24), r7(10), liti16(0) # box_i into a BOOTInt
+census_mi_a_obj_loop #1: sp_fastbox_i_ic r9(11), litui16(32), sslot(23), litui16(24), r7(11), liti16(0) # box_i into a BOOTInt
+census_mi_a_obj_loop #1: sp_fastbox_i_ic r9(13), litui16(32), sslot(24), litui16(24), r7(12), liti16(0) # box_i into a BOOTInt
+census_mi_a_obj_loop #1: sp_bind_o r15(1), litui16(64), r17(1)
+census_mi_a_obj_loop #1: sp_get_o r8(22), r0(5), litui16(64)
+census_mi_a_obj_loop #1: sp_get_i64 r12(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_mi_a_obj_loop #1: sp_bind_o r23(1), litui16(64), r25(1)
+census_mi_a_obj_loop #1: sp_get_i64 r13(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_mi_a_obj_loop #1: sp_get_o r6(16), r0(5), litui16(64)
+census_mi_a_obj_loop #1: sp_get_i64 r13(6), r6(11), litui16(24) # specialized from elems on VMArray
+census_mi_a_obj_loop #1: const_s r11(2), lits(sum=)
+census_mi_b_u8_nbind #1: const_s r4(1), lits($!b_u8)
+census_mi_b_u8_nbind #1: bindattrs_u r0(2), r7(2), r4(1), r3(1) # JIT: devirtualized
+census_mi_b_u8_nget #1: const_s r2(1), lits($!b_u8)
+census_mi_b_u8_nget #1: getattrs_u r4(1), r0(2), r6(2), r2(1) # JIT: devirtualized # getattrs_u of '$!b_u8' in MIB of a MIChild
+census_mi_b_u8_bind #1: bindattr_u r0(2), r5(2), lits($!b_u8), r3(1), liti16(-1) # JIT: devirtualized
+census_mi_b_u8_get #1: getattr_u r3(1), r0(2), r4(2), lits($!b_u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!b_u8' in MIB of a MIChild
+census_mi_b_u8_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_mi_b_u8_loop #1: bindattr_u r14(1), r1(5), lits($!b_u8), r11(4), liti16(-1) # JIT: devirtualized
+census_mi_b_u8_loop #1: getattr_u r23(1), r0(5), r1(5), lits($!b_u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!b_u8' in MIB of a MIChild
+census_mi_b_u8_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_mi_b_u8_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_mi_b_u8_loop #1: const_s r32(1), lits($!b_u8)
+census_mi_b_u8_loop #1: bindattrs_u r28(1), r1(5), r32(1), r31(1) # JIT: devirtualized
+census_mi_b_u8_loop #1: const_s r38(1), lits($!b_u8)
+census_mi_b_u8_loop #1: getattrs_u r40(1), r0(5), r1(5), r38(1) # JIT: devirtualized # getattrs_u of '$!b_u8' in MIB of a MIChild
+census_mi_b_u8_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_mi_b_u8_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_mi_b_u8_loop #1: const_s r9(2), lits(sum=)
+census_mi_b_u8_loop #1: const_s r9(3), lits( xor=)
+census_mi_b_n64_nbind #1: sp_p6obind_n r0(2), litui16(16), r2(1) # bindattrs_n of '$!b_n64' in MIB of a MIChild
+census_mi_b_n64_nget #1: sp_p6oget_n r5(1), r0(2), litui16(16) # getattrs_n of '$!b_n64' in MIB of a MIChild
+census_mi_b_n64_bind #1: sp_p6obind_n r0(2), litui16(16), r2(1) # bindattr_n of '$!b_n64' in MIB of a MIChild
+census_mi_b_n64_get #1: sp_p6oget_n r3(1), r0(2), litui16(16) # getattr_n of '$!b_n64' in MIB of a MIChild
+census_mi_b_n64_loop #1: const_n64 r3(1), litn64(0)
+census_mi_b_n64_loop #1: const_n64 r10(3), litn64(0.37)
+census_mi_b_n64_loop #1: sp_p6obind_n r13(1), litui16(16), r10(4)
+census_mi_b_n64_loop #1: sp_p6oget_n r20(1), r0(5), litui16(16)
+census_mi_b_n64_loop #1: box_n r9(22), r20(1), r21(0) # not rewritten, type not known
+census_mi_b_n64_loop #1: sp_get_n r7(3), r9(8), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_mi_b_n64_loop #1: const_n64 r10(6), litn64(1)
+census_mi_b_n64_loop #1: sp_p6obind_n r22(1), litui16(16), r24(1)
+census_mi_b_n64_loop #1: sp_p6oget_n r33(1), r0(5), litui16(16)
+census_mi_b_n64_loop #1: box_n r9(23), r33(1), r21(1) # not rewritten, type not known
+census_mi_b_n64_loop #1: sp_get_n r10(8), r9(14), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_mi_b_str_nbind #1: sp_p6obind_s r0(2), litui16(24), r2(1) # bindattrs_s of '$!b_str' in MIB of a MIChild
+census_mi_b_str_nget #1: sp_p6oget_s r3(2), r0(2), litui16(24) # getattrs_s of '$!b_str' in MIB of a MIChild
+census_mi_b_str_bind #1: sp_p6obind_s r0(2), litui16(24), r2(1) # bindattr_s of '$!b_str' in MIB of a MIChild
+census_mi_b_str_get #1: sp_p6oget_s r3(1), r0(2), litui16(24) # getattr_s of '$!b_str' in MIB of a MIChild
+census_mi_b_str_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_mi_b_str_loop #1: const_s r8(1), lits()
+census_mi_b_str_loop #1: const_s r8(2), lits(one)
+census_mi_b_str_loop #1: const_s r8(3), lits(three)
+census_mi_b_str_loop #1: const_s r8(4), lits(a longer text)
+census_mi_b_str_loop #1: sp_p6obind_s r13(1), litui16(24), r8(9)
+census_mi_b_str_loop #1: sp_p6oget_s r20(1), r0(5), litui16(24)
+census_mi_b_str_loop #1: box_s r6(24), r20(1), r21(0) # not rewritten, type not known
+census_mi_b_str_loop #1: sp_get_s r9(3), r6(10), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_mi_b_str_loop #1: sp_p6obind_s r22(1), litui16(24), r24(1)
+census_mi_b_str_loop #1: sp_p6oget_s r31(1), r0(5), litui16(24)
+census_mi_b_str_loop #1: box_s r6(25), r31(1), r21(1) # not rewritten, type not known
+census_mi_b_str_loop #1: sp_get_s r8(15), r6(16), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_mi_b_str_loop #1: const_s r8(6), lits(sum=)
+census_mi_mi_i64_nbind #1: sp_p6obind_i r0(2), litui16(48), r2(1) # bindattrs_i of '$!mi_i64' in MIChild
+census_mi_mi_i64_nget #1: sp_p6oget_i r5(1), r0(2), litui16(48) # getattrs_i of '$!mi_i64' in MIChild
+census_mi_mi_i64_bind #1: sp_p6obind_i r0(2), litui16(48), r2(1) # bindattr_i of '$!mi_i64' in MIChild
+census_mi_mi_i64_get #1: sp_p6oget_i r3(1), r0(2), litui16(48) # getattr_i of '$!mi_i64' in MIChild
+census_mi_mi_i64_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_mi_mi_i64_loop #1: sp_p6obind_i r14(1), litui16(48), r11(4)
+census_mi_mi_i64_loop #1: sp_p6oget_i r21(1), r0(5), litui16(48)
+census_mi_mi_i64_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_mi_mi_i64_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_mi_mi_i64_loop #1: sp_p6obind_i r23(1), litui16(48), r25(1)
+census_mi_mi_i64_loop #1: sp_p6oget_i r34(1), r0(5), litui16(48)
+census_mi_mi_i64_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_mi_mi_i64_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_mi_mi_i64_loop #1: const_s r9(2), lits(sum=)
+census_mi_mi_i64_loop #1: const_s r9(3), lits( xor=)
+census_hinted_obj_nbind #1: sp_bind_o r0(2), litui16(32), r2(2) # bindattrs_o of '$!obj' in Hinted
+census_hinted_obj_nget #1: sp_getvt_o r5(2), r0(2), litui16(32), sslot(2) # getattrs_o of '$!obj' in Hinted
+census_hinted_obj_bind #1: sp_bind_o r0(2), litui16(32), r2(2) # bindattr_o of '$!obj' in Hinted
+census_hinted_obj_get #1: sp_getvt_o r3(2), r0(2), litui16(32), sslot(2) # getattr_o of '$!obj' in Hinted
+census_hinted_obj_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_hinted_obj_loop #1: sp_fastcreate r8(3), litui16(56), sslot(3)
+census_hinted_obj_loop #1: sp_fastcreate r8(5), litui16(56), sslot(4)
+census_hinted_obj_loop #1: sp_fastbox_i_ic r9(3), litui16(32), sslot(20), litui16(24), r7(3), liti16(0) # box_i into a BOOTInt
+census_hinted_obj_loop #1: sp_fastcreate r8(7), litui16(56), sslot(5)
+census_hinted_obj_loop #1: sp_fastbox_i_ic r9(5), litui16(32), sslot(21), litui16(24), r7(6), liti16(0) # box_i into a BOOTInt
+census_hinted_obj_loop #1: sp_fastbox_i_ic r9(7), litui16(32), sslot(22), litui16(24), r7(7), liti16(0) # box_i into a BOOTInt
+census_hinted_obj_loop #1: sp_fastcreate r8(9), litui16(56), sslot(6)
+census_hinted_obj_loop #1: sp_fastbox_i_ic r9(9), litui16(32), sslot(23), litui16(24), r7(10), liti16(0) # box_i into a BOOTInt
+census_hinted_obj_loop #1: sp_fastbox_i_ic r9(11), litui16(32), sslot(24), litui16(24), r7(11), liti16(0) # box_i into a BOOTInt
+census_hinted_obj_loop #1: sp_fastbox_i_ic r9(13), litui16(32), sslot(25), litui16(24), r7(12), liti16(0) # box_i into a BOOTInt
+census_hinted_obj_loop #1: sp_bind_o r15(1), litui16(32), r17(1)
+census_hinted_obj_loop #1: sp_getvt_o r8(22), r0(5), litui16(32), sslot(13)
+census_hinted_obj_loop #1: sp_get_i64 r12(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_hinted_obj_loop #1: sp_bind_o r23(1), litui16(32), r25(1)
+census_hinted_obj_loop #1: sp_get_i64 r13(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_hinted_obj_loop #1: sp_getvt_o r6(16), r0(5), litui16(32), sslot(19)
+census_hinted_obj_loop #1: sp_get_i64 r13(6), r6(11), litui16(24) # specialized from elems on VMArray
+census_hinted_obj_loop #1: const_s r11(2), lits(sum=)
+census_hinted_i8_nbind #1: const_s r3(1), lits($!i8)
+census_hinted_i8_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_hinted_i8_nget #1: const_s r2(1), lits($!i8)
+census_hinted_i8_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!i8' in Hinted
+census_hinted_i8_bind #1: bindattr_i r0(2), r3(2), lits($!i8), r2(1), liti16(-1) # JIT: devirtualized
+census_hinted_i8_get #1: getattr_i r3(1), r0(2), r2(2), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in Hinted
+census_hinted_i8_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_hinted_i8_loop #1: bindattr_i r14(1), r1(5), lits($!i8), r11(4), liti16(-1) # JIT: devirtualized
+census_hinted_i8_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in Hinted
+census_hinted_i8_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_hinted_i8_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_i8_loop #1: const_s r26(1), lits($!i8)
+census_hinted_i8_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_hinted_i8_loop #1: const_s r31(1), lits($!i8)
+census_hinted_i8_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!i8' in Hinted
+census_hinted_i8_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_hinted_i8_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_i8_loop #1: const_s r9(2), lits(sum=)
+census_hinted_i8_loop #1: const_s r9(3), lits( xor=)
+census_hinted_i16_nbind #1: const_s r3(1), lits($!i16)
+census_hinted_i16_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_hinted_i16_nget #1: const_s r2(1), lits($!i16)
+census_hinted_i16_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!i16' in Hinted
+census_hinted_i16_bind #1: bindattr_i r0(2), r3(2), lits($!i16), r2(1), liti16(-1) # JIT: devirtualized
+census_hinted_i16_get #1: getattr_i r3(1), r0(2), r2(2), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_i of '$!i16' in Hinted
+census_hinted_i16_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_hinted_i16_loop #1: bindattr_i r14(1), r1(5), lits($!i16), r11(4), liti16(-1) # JIT: devirtualized
+census_hinted_i16_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!i16), liti16(-1) # JIT: devirtualized # getattr_i of '$!i16' in Hinted
+census_hinted_i16_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_hinted_i16_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_i16_loop #1: const_s r26(1), lits($!i16)
+census_hinted_i16_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_hinted_i16_loop #1: const_s r31(1), lits($!i16)
+census_hinted_i16_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!i16' in Hinted
+census_hinted_i16_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_hinted_i16_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_i16_loop #1: const_s r9(2), lits(sum=)
+census_hinted_i16_loop #1: const_s r9(3), lits( xor=)
+census_hinted_i32_nbind #1: sp_p6obind_i32 r0(2), litui16(20), r2(1) # bindattrs_i of '$!i32' in Hinted
+census_hinted_i32_nget #1: sp_p6oget_i32 r5(1), r0(2), litui16(20) # getattrs_i of '$!i32' in Hinted
+census_hinted_i32_bind #1: sp_p6obind_i32 r0(2), litui16(20), r2(1) # bindattr_i of '$!i32' in Hinted
+census_hinted_i32_get #1: sp_p6oget_i32 r3(1), r0(2), litui16(20) # getattr_i of '$!i32' in Hinted
+census_hinted_i32_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_hinted_i32_loop #1: sp_p6obind_i32 r14(1), litui16(20), r11(4)
+census_hinted_i32_loop #1: sp_p6oget_i32 r21(1), r0(5), litui16(20)
+census_hinted_i32_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_hinted_i32_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_i32_loop #1: sp_p6obind_i32 r23(1), litui16(20), r25(1)
+census_hinted_i32_loop #1: sp_p6oget_i32 r34(1), r0(5), litui16(20)
+census_hinted_i32_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_hinted_i32_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_i32_loop #1: const_s r9(2), lits(sum=)
+census_hinted_i32_loop #1: const_s r9(3), lits( xor=)
+census_hinted_i64_nbind #1: sp_p6obind_i r0(2), litui16(24), r2(1) # bindattrs_i of '$!i64' in Hinted
+census_hinted_i64_nget #1: sp_p6oget_i r5(1), r0(2), litui16(24) # getattrs_i of '$!i64' in Hinted
+census_hinted_i64_bind #1: sp_p6obind_i r0(2), litui16(24), r2(1) # bindattr_i of '$!i64' in Hinted
+census_hinted_i64_get #1: sp_p6oget_i r3(1), r0(2), litui16(24) # getattr_i of '$!i64' in Hinted
+census_hinted_i64_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_hinted_i64_loop #1: sp_p6obind_i r14(1), litui16(24), r11(4)
+census_hinted_i64_loop #1: sp_p6oget_i r21(1), r0(5), litui16(24)
+census_hinted_i64_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_hinted_i64_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_i64_loop #1: sp_p6obind_i r23(1), litui16(24), r25(1)
+census_hinted_i64_loop #1: sp_p6oget_i r34(1), r0(5), litui16(24)
+census_hinted_i64_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_hinted_i64_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_i64_loop #1: const_s r9(2), lits(sum=)
+census_hinted_i64_loop #1: const_s r9(3), lits( xor=)
+census_hinted_u8_nbind #1: const_s r4(1), lits($!u8)
+census_hinted_u8_nbind #1: bindattrs_u r0(2), r7(2), r4(1), r3(1) # JIT: devirtualized
+census_hinted_u8_nget #1: const_s r2(1), lits($!u8)
+census_hinted_u8_nget #1: getattrs_u r4(1), r0(2), r6(2), r2(1) # JIT: devirtualized # getattrs_u of '$!u8' in Hinted
+census_hinted_u8_bind #1: bindattr_u r0(2), r5(2), lits($!u8), r3(1), liti16(-1) # JIT: devirtualized
+census_hinted_u8_get #1: getattr_u r3(1), r0(2), r4(2), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!u8' in Hinted
+census_hinted_u8_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_hinted_u8_loop #1: bindattr_u r14(1), r1(5), lits($!u8), r11(4), liti16(-1) # JIT: devirtualized
+census_hinted_u8_loop #1: getattr_u r23(1), r0(5), r1(5), lits($!u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!u8' in Hinted
+census_hinted_u8_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_hinted_u8_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_u8_loop #1: const_s r32(1), lits($!u8)
+census_hinted_u8_loop #1: bindattrs_u r28(1), r1(5), r32(1), r31(1) # JIT: devirtualized
+census_hinted_u8_loop #1: const_s r38(1), lits($!u8)
+census_hinted_u8_loop #1: getattrs_u r40(1), r0(5), r1(5), r38(1) # JIT: devirtualized # getattrs_u of '$!u8' in Hinted
+census_hinted_u8_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_hinted_u8_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_u8_loop #1: const_s r9(2), lits(sum=)
+census_hinted_u8_loop #1: const_s r9(3), lits( xor=)
+census_hinted_u16_nbind #1: const_s r4(1), lits($!u16)
+census_hinted_u16_nbind #1: bindattrs_u r0(2), r7(2), r4(1), r3(1) # JIT: devirtualized
+census_hinted_u16_nget #1: const_s r2(1), lits($!u16)
+census_hinted_u16_nget #1: getattrs_u r4(1), r0(2), r6(2), r2(1) # JIT: devirtualized # getattrs_u of '$!u16' in Hinted
+census_hinted_u16_bind #1: bindattr_u r0(2), r5(2), lits($!u16), r3(1), liti16(-1) # JIT: devirtualized
+census_hinted_u16_get #1: getattr_u r3(1), r0(2), r4(2), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in Hinted
+census_hinted_u16_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_hinted_u16_loop #1: bindattr_u r14(1), r1(5), lits($!u16), r11(4), liti16(-1) # JIT: devirtualized
+census_hinted_u16_loop #1: getattr_u r23(1), r0(5), r1(5), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in Hinted
+census_hinted_u16_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_hinted_u16_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_u16_loop #1: const_s r32(1), lits($!u16)
+census_hinted_u16_loop #1: bindattrs_u r28(1), r1(5), r32(1), r31(1) # JIT: devirtualized
+census_hinted_u16_loop #1: const_s r38(1), lits($!u16)
+census_hinted_u16_loop #1: getattrs_u r40(1), r0(5), r1(5), r38(1) # JIT: devirtualized # getattrs_u of '$!u16' in Hinted
+census_hinted_u16_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_hinted_u16_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_u16_loop #1: const_s r9(2), lits(sum=)
+census_hinted_u16_loop #1: const_s r9(3), lits( xor=)
+census_hinted_u32_nbind #1: sp_p6obind_u32 r0(2), litui16(36), r3(1) # bindattrs_u of '$!u32' in Hinted
+census_hinted_u32_nget #1: sp_p6oget_u32 r4(1), r0(2), litui16(36) # getattrs_u of '$!u32' in Hinted
+census_hinted_u32_bind #1: bindattr_u r0(2), r5(2), lits($!u32), r3(1), liti16(-1) # JIT: devirtualized
+census_hinted_u32_get #1: sp_p6oget_u32 r3(1), r0(2), litui16(36) # getattr_u of '$!u32' in Hinted
+census_hinted_u32_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_hinted_u32_loop #1: bindattr_u r14(1), r19(1), lits($!u32), r11(4), liti16(-1) # JIT: devirtualized
+census_hinted_u32_loop #1: sp_p6oget_u32 r23(1), r0(5), litui16(36)
+census_hinted_u32_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_hinted_u32_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_u32_loop #1: sp_p6obind_u32 r28(1), litui16(36), r31(1)
+census_hinted_u32_loop #1: sp_p6oget_u32 r40(1), r0(5), litui16(36)
+census_hinted_u32_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_hinted_u32_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_u32_loop #1: const_s r9(2), lits(sum=)
+census_hinted_u32_loop #1: const_s r9(3), lits( xor=)
+census_hinted_u64_nbind #1: sp_p6obind_u r0(2), litui16(40), r3(1) # bindattrs_u of '$!u64' in Hinted
+census_hinted_u64_nget #1: sp_p6oget_u r4(1), r0(2), litui16(40) # getattrs_u of '$!u64' in Hinted
+census_hinted_u64_bind #1: bindattr_u r0(2), r5(2), lits($!u64), r3(1), liti16(-1) # JIT: devirtualized
+census_hinted_u64_get #1: sp_p6oget_u r3(1), r0(2), litui16(40) # getattr_u of '$!u64' in Hinted
+census_hinted_u64_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_hinted_u64_loop #1: bindattr_u r14(1), r19(1), lits($!u64), r11(4), liti16(-1) # JIT: devirtualized
+census_hinted_u64_loop #1: sp_p6oget_u r23(1), r0(5), litui16(40)
+census_hinted_u64_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_hinted_u64_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_u64_loop #1: sp_p6obind_u r28(1), litui16(40), r31(1)
+census_hinted_u64_loop #1: sp_p6oget_u r40(1), r0(5), litui16(40)
+census_hinted_u64_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_hinted_u64_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_u64_loop #1: const_s r9(2), lits(sum=)
+census_hinted_u64_loop #1: const_s r9(3), lits( xor=)
+census_hinted_n32_nbind #1: const_s r3(1), lits($!n32)
+census_hinted_n32_nbind #1: bindattrs_n r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_hinted_n32_nget #1: const_s r2(1), lits($!n32)
+census_hinted_n32_nget #1: getattrs_n r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized
+census_hinted_n32_bind #1: bindattr_n r0(2), r3(2), lits($!n32), r2(1), liti16(-1) # JIT: devirtualized
+census_hinted_n32_get #1: getattr_n r3(1), r0(2), r2(2), lits($!n32), liti16(-1) # JIT: devirtualized
+census_hinted_n32_loop #1: const_n64 r3(1), litn64(0)
+census_hinted_n32_loop #1: const_n64 r10(3), litn64(0.37)
+census_hinted_n32_loop #1: bindattr_n r13(1), r1(5), lits($!n32), r10(4), liti16(-1) # JIT: devirtualized
+census_hinted_n32_loop #1: getattr_n r20(1), r0(5), r1(5), lits($!n32), liti16(-1) # JIT: devirtualized
+census_hinted_n32_loop #1: box_n r9(22), r20(1), r21(0) # not rewritten, type not known
+census_hinted_n32_loop #1: sp_get_n r7(3), r9(8), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_hinted_n32_loop #1: const_n64 r10(6), litn64(1)
+census_hinted_n32_loop #1: const_s r25(1), lits($!n32)
+census_hinted_n32_loop #1: bindattrs_n r22(1), r1(5), r25(1), r24(1) # JIT: devirtualized
+census_hinted_n32_loop #1: const_s r30(1), lits($!n32)
+census_hinted_n32_loop #1: getattrs_n r33(1), r0(5), r1(5), r30(1) # JIT: devirtualized
+census_hinted_n32_loop #1: box_n r9(23), r33(1), r21(1) # not rewritten, type not known
+census_hinted_n32_loop #1: sp_get_n r10(8), r9(14), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_hinted_n64_nbind #1: sp_p6obind_n r0(2), litui16(56), r2(1) # bindattrs_n of '$!n64' in Hinted
+census_hinted_n64_nget #1: sp_p6oget_n r5(1), r0(2), litui16(56) # getattrs_n of '$!n64' in Hinted
+census_hinted_n64_bind #1: sp_p6obind_n r0(2), litui16(56), r2(1) # bindattr_n of '$!n64' in Hinted
+census_hinted_n64_get #1: sp_p6oget_n r3(1), r0(2), litui16(56) # getattr_n of '$!n64' in Hinted
+census_hinted_n64_loop #1: const_n64 r3(1), litn64(0)
+census_hinted_n64_loop #1: const_n64 r10(3), litn64(0.37)
+census_hinted_n64_loop #1: sp_p6obind_n r13(1), litui16(56), r10(4)
+census_hinted_n64_loop #1: sp_p6oget_n r20(1), r0(5), litui16(56)
+census_hinted_n64_loop #1: box_n r9(22), r20(1), r21(0) # not rewritten, type not known
+census_hinted_n64_loop #1: sp_get_n r7(3), r9(8), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_hinted_n64_loop #1: const_n64 r10(6), litn64(1)
+census_hinted_n64_loop #1: sp_p6obind_n r22(1), litui16(56), r24(1)
+census_hinted_n64_loop #1: sp_p6oget_n r33(1), r0(5), litui16(56)
+census_hinted_n64_loop #1: box_n r9(23), r33(1), r21(1) # not rewritten, type not known
+census_hinted_n64_loop #1: sp_get_n r10(8), r9(14), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_hinted_str_nbind #1: sp_p6obind_s r0(2), litui16(64), r2(1) # bindattrs_s of '$!str' in Hinted
+census_hinted_str_nget #1: sp_p6oget_s r3(2), r0(2), litui16(64) # getattrs_s of '$!str' in Hinted
+census_hinted_str_bind #1: sp_p6obind_s r0(2), litui16(64), r2(1) # bindattr_s of '$!str' in Hinted
+census_hinted_str_get #1: sp_p6oget_s r3(1), r0(2), litui16(64) # getattr_s of '$!str' in Hinted
+census_hinted_str_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_hinted_str_loop #1: const_s r8(1), lits()
+census_hinted_str_loop #1: const_s r8(2), lits(one)
+census_hinted_str_loop #1: const_s r8(3), lits(three)
+census_hinted_str_loop #1: const_s r8(4), lits(a longer text)
+census_hinted_str_loop #1: sp_p6obind_s r13(1), litui16(64), r8(9)
+census_hinted_str_loop #1: sp_p6oget_s r20(1), r0(5), litui16(64)
+census_hinted_str_loop #1: box_s r6(24), r20(1), r21(0) # not rewritten, type not known
+census_hinted_str_loop #1: sp_get_s r9(3), r6(10), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_hinted_str_loop #1: sp_p6obind_s r22(1), litui16(64), r24(1)
+census_hinted_str_loop #1: sp_p6oget_s r31(1), r0(5), litui16(64)
+census_hinted_str_loop #1: box_s r6(25), r31(1), r21(1) # not rewritten, type not known
+census_hinted_str_loop #1: sp_get_s r8(15), r6(16), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_hinted_str_loop #1: const_s r8(6), lits(sum=)
+census_hinted_big_nbind #1: const_s r3(1), lits($!big)
+census_hinted_big_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_hinted_big_nget #1: const_s r2(1), lits($!big)
+census_hinted_big_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!big' in Hinted
+census_hinted_big_bind #1: bindattr_i r0(2), r3(2), lits($!big), r2(1), liti16(-1) # JIT: devirtualized
+census_hinted_big_get #1: getattr_i r3(1), r0(2), r2(2), lits($!big), liti16(-1) # JIT: devirtualized # getattr_i of '$!big' in Hinted
+census_hinted_big_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_hinted_big_loop #1: bindattr_i r14(1), r1(5), lits($!big), r11(4), liti16(-1) # JIT: devirtualized
+census_hinted_big_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!big), liti16(-1) # JIT: devirtualized # getattr_i of '$!big' in Hinted
+census_hinted_big_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_hinted_big_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_big_loop #1: const_s r26(1), lits($!big)
+census_hinted_big_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_hinted_big_loop #1: const_s r31(1), lits($!big)
+census_hinted_big_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!big' in Hinted
+census_hinted_big_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_hinted_big_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_hinted_big_loop #1: const_s r9(2), lits(sum=)
+census_hinted_big_loop #1: const_s r9(3), lits( xor=)
+census_hinted_tail_nbind #1: sp_bind_o r0(2), litui16(104), r2(2) # bindattrs_o of '$!tail' in Hinted
+census_hinted_tail_nget #1: sp_getvt_o r5(2), r0(2), litui16(104), sslot(2) # getattrs_o of '$!tail' in Hinted
+census_hinted_tail_bind #1: sp_bind_o r0(2), litui16(104), r2(2) # bindattr_o of '$!tail' in Hinted
+census_hinted_tail_get #1: sp_getvt_o r3(2), r0(2), litui16(104), sslot(2) # getattr_o of '$!tail' in Hinted
+census_hinted_tail_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_hinted_tail_loop #1: sp_fastcreate r8(3), litui16(56), sslot(3)
+census_hinted_tail_loop #1: sp_fastcreate r8(5), litui16(56), sslot(4)
+census_hinted_tail_loop #1: sp_fastbox_i_ic r9(3), litui16(32), sslot(20), litui16(24), r7(3), liti16(0) # box_i into a BOOTInt
+census_hinted_tail_loop #1: sp_fastcreate r8(7), litui16(56), sslot(5)
+census_hinted_tail_loop #1: sp_fastbox_i_ic r9(5), litui16(32), sslot(21), litui16(24), r7(6), liti16(0) # box_i into a BOOTInt
+census_hinted_tail_loop #1: sp_fastbox_i_ic r9(7), litui16(32), sslot(22), litui16(24), r7(7), liti16(0) # box_i into a BOOTInt
+census_hinted_tail_loop #1: sp_fastcreate r8(9), litui16(56), sslot(6)
+census_hinted_tail_loop #1: sp_fastbox_i_ic r9(9), litui16(32), sslot(23), litui16(24), r7(10), liti16(0) # box_i into a BOOTInt
+census_hinted_tail_loop #1: sp_fastbox_i_ic r9(11), litui16(32), sslot(24), litui16(24), r7(11), liti16(0) # box_i into a BOOTInt
+census_hinted_tail_loop #1: sp_fastbox_i_ic r9(13), litui16(32), sslot(25), litui16(24), r7(12), liti16(0) # box_i into a BOOTInt
+census_hinted_tail_loop #1: sp_bind_o r15(1), litui16(104), r17(1)
+census_hinted_tail_loop #1: sp_getvt_o r8(22), r0(5), litui16(104), sslot(13)
+census_hinted_tail_loop #1: sp_get_i64 r12(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_hinted_tail_loop #1: sp_bind_o r23(1), litui16(104), r25(1)
+census_hinted_tail_loop #1: sp_get_i64 r13(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_hinted_tail_loop #1: sp_getvt_o r6(16), r0(5), litui16(104), sslot(19)
+census_hinted_tail_loop #1: sp_get_i64 r13(6), r6(11), litui16(24) # specialized from elems on VMArray
+census_hinted_tail_loop #1: const_s r11(2), lits(sum=)
+census_replaced_obj_nbind #1: sp_p6obind_o r0(2), litui16(8), r2(2) # bindattrs_o of '$!obj' in BaseKey of a Mixin6
+census_replaced_obj_nget #1: sp_p6oget_o r5(2), r0(2), litui16(8) # getattrs_o of '$!obj' in BaseKey of a Mixin6
+census_replaced_obj_bind #1: sp_p6obind_o r0(2), litui16(8), r2(2) # bindattr_o of '$!obj' in BaseKey of a Mixin6
+census_replaced_obj_get #1: sp_p6oget_o r3(2), r0(2), litui16(8) # getattr_o of '$!obj' in BaseKey of a Mixin6
+census_replaced_obj_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_replaced_obj_loop #1: sp_fastcreate r8(3), litui16(56), sslot(3)
+census_replaced_obj_loop #1: sp_fastcreate r8(5), litui16(56), sslot(4)
+census_replaced_obj_loop #1: sp_fastbox_i_ic r9(3), litui16(32), sslot(19), litui16(24), r7(3), liti16(0) # box_i into a BOOTInt
+census_replaced_obj_loop #1: sp_fastcreate r8(7), litui16(56), sslot(5)
+census_replaced_obj_loop #1: sp_fastbox_i_ic r9(5), litui16(32), sslot(20), litui16(24), r7(6), liti16(0) # box_i into a BOOTInt
+census_replaced_obj_loop #1: sp_fastbox_i_ic r9(7), litui16(32), sslot(21), litui16(24), r7(7), liti16(0) # box_i into a BOOTInt
+census_replaced_obj_loop #1: sp_fastcreate r8(9), litui16(56), sslot(6)
+census_replaced_obj_loop #1: sp_fastbox_i_ic r9(9), litui16(32), sslot(22), litui16(24), r7(10), liti16(0) # box_i into a BOOTInt
+census_replaced_obj_loop #1: sp_fastbox_i_ic r9(11), litui16(32), sslot(23), litui16(24), r7(11), liti16(0) # box_i into a BOOTInt
+census_replaced_obj_loop #1: sp_fastbox_i_ic r9(13), litui16(32), sslot(24), litui16(24), r7(12), liti16(0) # box_i into a BOOTInt
+census_replaced_obj_loop #1: sp_p6obind_o r15(1), litui16(8), r17(1)
+census_replaced_obj_loop #1: sp_p6oget_o r8(22), r0(5), litui16(8)
+census_replaced_obj_loop #1: sp_get_i64 r12(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_replaced_obj_loop #1: sp_p6obind_o r23(1), litui16(8), r25(1)
+census_replaced_obj_loop #1: sp_get_i64 r13(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_replaced_obj_loop #1: sp_p6oget_o r6(16), r0(5), litui16(8)
+census_replaced_obj_loop #1: sp_get_i64 r13(6), r6(11), litui16(24) # specialized from elems on VMArray
+census_replaced_obj_loop #1: const_s r11(2), lits(sum=)
+census_replaced_i8_nbind #1: const_s r3(1), lits($!i8)
+census_replaced_i8_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_replaced_i8_nget #1: const_s r2(1), lits($!i8)
+census_replaced_i8_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!i8' in BaseKey of a Mixin6
+census_replaced_i8_bind #1: bindattr_i r0(2), r3(2), lits($!i8), r2(1), liti16(-1) # JIT: devirtualized
+census_replaced_i8_get #1: getattr_i r3(1), r0(2), r2(2), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in BaseKey of a Mixin6
+census_replaced_i8_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_replaced_i8_loop #1: bindattr_i r14(1), r1(5), lits($!i8), r11(4), liti16(-1) # JIT: devirtualized
+census_replaced_i8_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!i8), liti16(-1) # JIT: devirtualized # getattr_i of '$!i8' in BaseKey of a Mixin6
+census_replaced_i8_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_replaced_i8_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_i8_loop #1: const_s r26(1), lits($!i8)
+census_replaced_i8_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_replaced_i8_loop #1: const_s r31(1), lits($!i8)
+census_replaced_i8_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!i8' in BaseKey of a Mixin6
+census_replaced_i8_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_replaced_i8_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_i8_loop #1: const_s r9(2), lits(sum=)
+census_replaced_i8_loop #1: const_s r9(3), lits( xor=)
+census_replaced_i64_nbind #1: sp_p6obind_i r0(2), litui16(24), r2(1) # bindattrs_i of '$!i64' in BaseKey of a Mixin6
+census_replaced_i64_nget #1: sp_p6oget_i r5(1), r0(2), litui16(24) # getattrs_i of '$!i64' in BaseKey of a Mixin6
+census_replaced_i64_bind #1: sp_p6obind_i r0(2), litui16(24), r2(1) # bindattr_i of '$!i64' in BaseKey of a Mixin6
+census_replaced_i64_get #1: sp_p6oget_i r3(1), r0(2), litui16(24) # getattr_i of '$!i64' in BaseKey of a Mixin6
+census_replaced_i64_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_replaced_i64_loop #1: sp_p6obind_i r14(1), litui16(24), r11(4)
+census_replaced_i64_loop #1: sp_p6oget_i r21(1), r0(5), litui16(24)
+census_replaced_i64_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_replaced_i64_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_i64_loop #1: sp_p6obind_i r23(1), litui16(24), r25(1)
+census_replaced_i64_loop #1: sp_p6oget_i r34(1), r0(5), litui16(24)
+census_replaced_i64_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_replaced_i64_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_i64_loop #1: const_s r9(2), lits(sum=)
+census_replaced_i64_loop #1: const_s r9(3), lits( xor=)
+census_replaced_u16_nbind #1: const_s r4(1), lits($!u16)
+census_replaced_u16_nbind #1: bindattrs_u r0(2), r7(2), r4(1), r3(1) # JIT: devirtualized
+census_replaced_u16_nget #1: const_s r2(1), lits($!u16)
+census_replaced_u16_nget #1: getattrs_u r4(1), r0(2), r6(2), r2(1) # JIT: devirtualized # getattrs_u of '$!u16' in BaseKey of a Mixin6
+census_replaced_u16_bind #1: bindattr_u r0(2), r5(2), lits($!u16), r3(1), liti16(-1) # JIT: devirtualized
+census_replaced_u16_get #1: getattr_u r3(1), r0(2), r4(2), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in BaseKey of a Mixin6
+census_replaced_u16_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_replaced_u16_loop #1: bindattr_u r14(1), r1(5), lits($!u16), r11(4), liti16(-1) # JIT: devirtualized
+census_replaced_u16_loop #1: getattr_u r23(1), r0(5), r1(5), lits($!u16), liti16(-1) # JIT: devirtualized # getattr_u of '$!u16' in BaseKey of a Mixin6
+census_replaced_u16_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_replaced_u16_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_u16_loop #1: const_s r32(1), lits($!u16)
+census_replaced_u16_loop #1: bindattrs_u r28(1), r1(5), r32(1), r31(1) # JIT: devirtualized
+census_replaced_u16_loop #1: const_s r38(1), lits($!u16)
+census_replaced_u16_loop #1: getattrs_u r40(1), r0(5), r1(5), r38(1) # JIT: devirtualized # getattrs_u of '$!u16' in BaseKey of a Mixin6
+census_replaced_u16_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_replaced_u16_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_u16_loop #1: const_s r9(2), lits(sum=)
+census_replaced_u16_loop #1: const_s r9(3), lits( xor=)
+census_replaced_u64_nbind #1: sp_p6obind_u r0(2), litui16(40), r3(1) # bindattrs_u of '$!u64' in BaseKey of a Mixin6
+census_replaced_u64_nget #1: sp_p6oget_u r4(1), r0(2), litui16(40) # getattrs_u of '$!u64' in BaseKey of a Mixin6
+census_replaced_u64_bind #1: bindattr_u r0(2), r5(2), lits($!u64), r3(1), liti16(-1) # JIT: devirtualized
+census_replaced_u64_get #1: sp_p6oget_u r3(1), r0(2), litui16(40) # getattr_u of '$!u64' in BaseKey of a Mixin6
+census_replaced_u64_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_replaced_u64_loop #1: bindattr_u r14(1), r19(1), lits($!u64), r11(4), liti16(-1) # JIT: devirtualized
+census_replaced_u64_loop #1: sp_p6oget_u r23(1), r0(5), litui16(40)
+census_replaced_u64_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_replaced_u64_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_u64_loop #1: sp_p6obind_u r28(1), litui16(40), r31(1)
+census_replaced_u64_loop #1: sp_p6oget_u r40(1), r0(5), litui16(40)
+census_replaced_u64_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_replaced_u64_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_u64_loop #1: const_s r9(2), lits(sum=)
+census_replaced_u64_loop #1: const_s r9(3), lits( xor=)
+census_replaced_n32_nbind #1: const_s r3(1), lits($!n32)
+census_replaced_n32_nbind #1: bindattrs_n r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_replaced_n32_nget #1: const_s r2(1), lits($!n32)
+census_replaced_n32_nget #1: getattrs_n r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized
+census_replaced_n32_bind #1: bindattr_n r0(2), r3(2), lits($!n32), r2(1), liti16(-1) # JIT: devirtualized
+census_replaced_n32_get #1: getattr_n r3(1), r0(2), r2(2), lits($!n32), liti16(-1) # JIT: devirtualized
+census_replaced_n32_loop #1: const_n64 r3(1), litn64(0)
+census_replaced_n32_loop #1: const_n64 r10(3), litn64(0.37)
+census_replaced_n32_loop #1: bindattr_n r13(1), r1(5), lits($!n32), r10(4), liti16(-1) # JIT: devirtualized
+census_replaced_n32_loop #1: getattr_n r20(1), r0(5), r1(5), lits($!n32), liti16(-1) # JIT: devirtualized
+census_replaced_n32_loop #1: box_n r9(22), r20(1), r21(0) # not rewritten, type not known
+census_replaced_n32_loop #1: sp_get_n r7(3), r9(8), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_replaced_n32_loop #1: const_n64 r10(6), litn64(1)
+census_replaced_n32_loop #1: const_s r25(1), lits($!n32)
+census_replaced_n32_loop #1: bindattrs_n r22(1), r1(5), r25(1), r24(1) # JIT: devirtualized
+census_replaced_n32_loop #1: const_s r30(1), lits($!n32)
+census_replaced_n32_loop #1: getattrs_n r33(1), r0(5), r1(5), r30(1) # JIT: devirtualized
+census_replaced_n32_loop #1: box_n r9(23), r33(1), r21(1) # not rewritten, type not known
+census_replaced_n32_loop #1: sp_get_n r10(8), r9(14), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_replaced_n64_nbind #1: sp_p6obind_n r0(2), litui16(56), r2(1) # bindattrs_n of '$!n64' in BaseKey of a Mixin6
+census_replaced_n64_nget #1: sp_p6oget_n r5(1), r0(2), litui16(56) # getattrs_n of '$!n64' in BaseKey of a Mixin6
+census_replaced_n64_bind #1: sp_p6obind_n r0(2), litui16(56), r2(1) # bindattr_n of '$!n64' in BaseKey of a Mixin6
+census_replaced_n64_get #1: sp_p6oget_n r3(1), r0(2), litui16(56) # getattr_n of '$!n64' in BaseKey of a Mixin6
+census_replaced_n64_loop #1: const_n64 r3(1), litn64(0)
+census_replaced_n64_loop #1: const_n64 r10(3), litn64(0.37)
+census_replaced_n64_loop #1: sp_p6obind_n r13(1), litui16(56), r10(4)
+census_replaced_n64_loop #1: sp_p6oget_n r20(1), r0(5), litui16(56)
+census_replaced_n64_loop #1: box_n r9(22), r20(1), r21(0) # not rewritten, type not known
+census_replaced_n64_loop #1: sp_get_n r7(3), r9(8), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_replaced_n64_loop #1: const_n64 r10(6), litn64(1)
+census_replaced_n64_loop #1: sp_p6obind_n r22(1), litui16(56), r24(1)
+census_replaced_n64_loop #1: sp_p6oget_n r33(1), r0(5), litui16(56)
+census_replaced_n64_loop #1: box_n r9(23), r33(1), r21(1) # not rewritten, type not known
+census_replaced_n64_loop #1: sp_get_n r10(8), r9(14), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_replaced_str_nbind #1: sp_p6obind_s r0(2), litui16(64), r2(1) # bindattrs_s of '$!str' in BaseKey of a Mixin6
+census_replaced_str_nget #1: sp_p6oget_s r3(2), r0(2), litui16(64) # getattrs_s of '$!str' in BaseKey of a Mixin6
+census_replaced_str_bind #1: sp_p6obind_s r0(2), litui16(64), r2(1) # bindattr_s of '$!str' in BaseKey of a Mixin6
+census_replaced_str_get #1: sp_p6oget_s r3(1), r0(2), litui16(64) # getattr_s of '$!str' in BaseKey of a Mixin6
+census_replaced_str_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_replaced_str_loop #1: const_s r8(1), lits()
+census_replaced_str_loop #1: const_s r8(2), lits(one)
+census_replaced_str_loop #1: const_s r8(3), lits(three)
+census_replaced_str_loop #1: const_s r8(4), lits(a longer text)
+census_replaced_str_loop #1: sp_p6obind_s r13(1), litui16(64), r8(9)
+census_replaced_str_loop #1: sp_p6oget_s r20(1), r0(5), litui16(64)
+census_replaced_str_loop #1: box_s r6(24), r20(1), r21(0) # not rewritten, type not known
+census_replaced_str_loop #1: sp_get_s r9(3), r6(10), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_replaced_str_loop #1: sp_p6obind_s r22(1), litui16(64), r24(1)
+census_replaced_str_loop #1: sp_p6oget_s r31(1), r0(5), litui16(64)
+census_replaced_str_loop #1: box_s r6(25), r31(1), r21(1) # not rewritten, type not known
+census_replaced_str_loop #1: sp_get_s r8(15), r6(16), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_replaced_str_loop #1: const_s r8(6), lits(sum=)
+census_replaced_big_nbind #1: const_s r3(1), lits($!big)
+census_replaced_big_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_replaced_big_nget #1: const_s r2(1), lits($!big)
+census_replaced_big_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!big' in BaseKey of a Mixin6
+census_replaced_big_bind #1: bindattr_i r0(2), r3(2), lits($!big), r2(1), liti16(-1) # JIT: devirtualized
+census_replaced_big_get #1: getattr_i r3(1), r0(2), r2(2), lits($!big), liti16(-1) # JIT: devirtualized # getattr_i of '$!big' in BaseKey of a Mixin6
+census_replaced_big_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_replaced_big_loop #1: bindattr_i r14(1), r1(5), lits($!big), r11(4), liti16(-1) # JIT: devirtualized
+census_replaced_big_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!big), liti16(-1) # JIT: devirtualized # getattr_i of '$!big' in BaseKey of a Mixin6
+census_replaced_big_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_replaced_big_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_big_loop #1: const_s r26(1), lits($!big)
+census_replaced_big_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_replaced_big_loop #1: const_s r31(1), lits($!big)
+census_replaced_big_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!big' in BaseKey of a Mixin6
+census_replaced_big_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_replaced_big_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_big_loop #1: const_s r9(2), lits(sum=)
+census_replaced_big_loop #1: const_s r9(3), lits( xor=)
+census_replaced_m1_i32_nbind #1: sp_p6obind_i32 r0(2), litui16(80), r2(1) # bindattrs_i of '$!m1_i32' in MixinKey1 of a Mixin6
+census_replaced_m1_i32_nget #1: sp_p6oget_i32 r5(1), r0(2), litui16(80) # getattrs_i of '$!m1_i32' in MixinKey1 of a Mixin6
+census_replaced_m1_i32_bind #1: sp_p6obind_i32 r0(2), litui16(80), r2(1) # bindattr_i of '$!m1_i32' in MixinKey1 of a Mixin6
+census_replaced_m1_i32_get #1: sp_p6oget_i32 r3(1), r0(2), litui16(80) # getattr_i of '$!m1_i32' in MixinKey1 of a Mixin6
+census_replaced_m1_i32_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_replaced_m1_i32_loop #1: sp_p6obind_i32 r14(1), litui16(80), r11(4)
+census_replaced_m1_i32_loop #1: sp_p6oget_i32 r21(1), r0(5), litui16(80)
+census_replaced_m1_i32_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_replaced_m1_i32_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_m1_i32_loop #1: sp_p6obind_i32 r23(1), litui16(80), r25(1)
+census_replaced_m1_i32_loop #1: sp_p6oget_i32 r34(1), r0(5), litui16(80)
+census_replaced_m1_i32_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_replaced_m1_i32_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_m1_i32_loop #1: const_s r9(2), lits(sum=)
+census_replaced_m1_i32_loop #1: const_s r9(3), lits( xor=)
+census_replaced_m2_str_nbind #1: sp_p6obind_s r0(2), litui16(88), r2(1) # bindattrs_s of '$!m2_str' in MixinKey2 of a Mixin6
+census_replaced_m2_str_nget #1: sp_p6oget_s r3(2), r0(2), litui16(88) # getattrs_s of '$!m2_str' in MixinKey2 of a Mixin6
+census_replaced_m2_str_bind #1: sp_p6obind_s r0(2), litui16(88), r2(1) # bindattr_s of '$!m2_str' in MixinKey2 of a Mixin6
+census_replaced_m2_str_get #1: sp_p6oget_s r3(1), r0(2), litui16(88) # getattr_s of '$!m2_str' in MixinKey2 of a Mixin6
+census_replaced_m2_str_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_replaced_m2_str_loop #1: const_s r8(1), lits()
+census_replaced_m2_str_loop #1: const_s r8(2), lits(one)
+census_replaced_m2_str_loop #1: const_s r8(3), lits(three)
+census_replaced_m2_str_loop #1: const_s r8(4), lits(a longer text)
+census_replaced_m2_str_loop #1: sp_p6obind_s r13(1), litui16(88), r8(9)
+census_replaced_m2_str_loop #1: sp_p6oget_s r20(1), r0(5), litui16(88)
+census_replaced_m2_str_loop #1: box_s r6(24), r20(1), r21(0) # not rewritten, type not known
+census_replaced_m2_str_loop #1: sp_get_s r9(3), r6(10), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_replaced_m2_str_loop #1: sp_p6obind_s r22(1), litui16(88), r24(1)
+census_replaced_m2_str_loop #1: sp_p6oget_s r31(1), r0(5), litui16(88)
+census_replaced_m2_str_loop #1: box_s r6(25), r31(1), r21(1) # not rewritten, type not known
+census_replaced_m2_str_loop #1: sp_get_s r8(15), r6(16), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+census_replaced_m2_str_loop #1: const_s r8(6), lits(sum=)
+census_replaced_m3_n64_nbind #1: sp_p6obind_n r0(2), litui16(96), r2(1) # bindattrs_n of '$!m3_n64' in MixinKey3 of a Mixin6
+census_replaced_m3_n64_nget #1: sp_p6oget_n r5(1), r0(2), litui16(96) # getattrs_n of '$!m3_n64' in MixinKey3 of a Mixin6
+census_replaced_m3_n64_bind #1: sp_p6obind_n r0(2), litui16(96), r2(1) # bindattr_n of '$!m3_n64' in MixinKey3 of a Mixin6
+census_replaced_m3_n64_get #1: sp_p6oget_n r3(1), r0(2), litui16(96) # getattr_n of '$!m3_n64' in MixinKey3 of a Mixin6
+census_replaced_m3_n64_loop #1: const_n64 r3(1), litn64(0)
+census_replaced_m3_n64_loop #1: const_n64 r10(3), litn64(0.37)
+census_replaced_m3_n64_loop #1: sp_p6obind_n r13(1), litui16(96), r10(4)
+census_replaced_m3_n64_loop #1: sp_p6oget_n r20(1), r0(5), litui16(96)
+census_replaced_m3_n64_loop #1: box_n r9(22), r20(1), r21(0) # not rewritten, type not known
+census_replaced_m3_n64_loop #1: sp_get_n r7(3), r9(8), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_replaced_m3_n64_loop #1: const_n64 r10(6), litn64(1)
+census_replaced_m3_n64_loop #1: sp_p6obind_n r22(1), litui16(96), r24(1)
+census_replaced_m3_n64_loop #1: sp_p6oget_n r33(1), r0(5), litui16(96)
+census_replaced_m3_n64_loop #1: box_n r9(23), r33(1), r21(1) # not rewritten, type not known
+census_replaced_m3_n64_loop #1: sp_get_n r10(8), r9(14), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+census_replaced_m4_obj_nbind #1: sp_p6obind_o r0(2), litui16(104), r2(2) # bindattrs_o of '$!m4_obj' in MixinKey4 of a Mixin6
+census_replaced_m4_obj_nget #1: sp_p6oget_o r5(2), r0(2), litui16(104) # getattrs_o of '$!m4_obj' in MixinKey4 of a Mixin6
+census_replaced_m4_obj_bind #1: sp_p6obind_o r0(2), litui16(104), r2(2) # bindattr_o of '$!m4_obj' in MixinKey4 of a Mixin6
+census_replaced_m4_obj_get #1: sp_p6oget_o r3(2), r0(2), litui16(104) # getattr_o of '$!m4_obj' in MixinKey4 of a Mixin6
+census_replaced_m4_obj_loop #1: sp_fastcreate r6(3), litui16(56), sslot(2)
+census_replaced_m4_obj_loop #1: sp_fastcreate r8(3), litui16(56), sslot(3)
+census_replaced_m4_obj_loop #1: sp_fastcreate r8(5), litui16(56), sslot(4)
+census_replaced_m4_obj_loop #1: sp_fastbox_i_ic r9(3), litui16(32), sslot(19), litui16(24), r7(3), liti16(0) # box_i into a BOOTInt
+census_replaced_m4_obj_loop #1: sp_fastcreate r8(7), litui16(56), sslot(5)
+census_replaced_m4_obj_loop #1: sp_fastbox_i_ic r9(5), litui16(32), sslot(20), litui16(24), r7(6), liti16(0) # box_i into a BOOTInt
+census_replaced_m4_obj_loop #1: sp_fastbox_i_ic r9(7), litui16(32), sslot(21), litui16(24), r7(7), liti16(0) # box_i into a BOOTInt
+census_replaced_m4_obj_loop #1: sp_fastcreate r8(9), litui16(56), sslot(6)
+census_replaced_m4_obj_loop #1: sp_fastbox_i_ic r9(9), litui16(32), sslot(22), litui16(24), r7(10), liti16(0) # box_i into a BOOTInt
+census_replaced_m4_obj_loop #1: sp_fastbox_i_ic r9(11), litui16(32), sslot(23), litui16(24), r7(11), liti16(0) # box_i into a BOOTInt
+census_replaced_m4_obj_loop #1: sp_fastbox_i_ic r9(13), litui16(32), sslot(24), litui16(24), r7(12), liti16(0) # box_i into a BOOTInt
+census_replaced_m4_obj_loop #1: sp_p6obind_o r15(1), litui16(104), r17(1)
+census_replaced_m4_obj_loop #1: sp_p6oget_o r8(22), r0(5), litui16(104)
+census_replaced_m4_obj_loop #1: sp_get_i64 r12(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_replaced_m4_obj_loop #1: sp_p6obind_o r23(1), litui16(104), r25(1)
+census_replaced_m4_obj_loop #1: sp_get_i64 r13(5), r10(4), litui16(24) # specialized from elems on VMArray
+census_replaced_m4_obj_loop #1: sp_p6oget_o r6(16), r0(5), litui16(104)
+census_replaced_m4_obj_loop #1: sp_get_i64 r13(6), r6(11), litui16(24) # specialized from elems on VMArray
+census_replaced_m4_obj_loop #1: const_s r11(2), lits(sum=)
+census_replaced_m5_u8_nbind #1: const_s r4(1), lits($!m5_u8)
+census_replaced_m5_u8_nbind #1: bindattrs_u r0(2), r7(2), r4(1), r3(1) # JIT: devirtualized
+census_replaced_m5_u8_nget #1: const_s r2(1), lits($!m5_u8)
+census_replaced_m5_u8_nget #1: getattrs_u r4(1), r0(2), r6(2), r2(1) # JIT: devirtualized # getattrs_u of '$!m5_u8' in MixinKey5 of a Mixin6
+census_replaced_m5_u8_bind #1: bindattr_u r0(2), r5(2), lits($!m5_u8), r3(1), liti16(-1) # JIT: devirtualized
+census_replaced_m5_u8_get #1: getattr_u r3(1), r0(2), r4(2), lits($!m5_u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!m5_u8' in MixinKey5 of a Mixin6
+census_replaced_m5_u8_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_replaced_m5_u8_loop #1: bindattr_u r14(1), r1(5), lits($!m5_u8), r11(4), liti16(-1) # JIT: devirtualized
+census_replaced_m5_u8_loop #1: getattr_u r23(1), r0(5), r1(5), lits($!m5_u8), liti16(-1) # JIT: devirtualized # getattr_u of '$!m5_u8' in MixinKey5 of a Mixin6
+census_replaced_m5_u8_loop #1: box_i r10(22), r23(1), r27(0) # not rewritten, type not known
+census_replaced_m5_u8_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_m5_u8_loop #1: const_s r32(1), lits($!m5_u8)
+census_replaced_m5_u8_loop #1: bindattrs_u r28(1), r1(5), r32(1), r31(1) # JIT: devirtualized
+census_replaced_m5_u8_loop #1: const_s r38(1), lits($!m5_u8)
+census_replaced_m5_u8_loop #1: getattrs_u r40(1), r0(5), r1(5), r38(1) # JIT: devirtualized # getattrs_u of '$!m5_u8' in MixinKey5 of a Mixin6
+census_replaced_m5_u8_loop #1: box_i r10(23), r40(1), r27(1) # not rewritten, type not known
+census_replaced_m5_u8_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_m5_u8_loop #1: const_s r9(2), lits(sum=)
+census_replaced_m5_u8_loop #1: const_s r9(3), lits( xor=)
+census_replaced_m6_big_nbind #1: const_s r3(1), lits($!m6_big)
+census_replaced_m6_big_nbind #1: bindattrs_i r0(2), r5(2), r3(1), r2(1) # JIT: devirtualized
+census_replaced_m6_big_nget #1: const_s r2(1), lits($!m6_big)
+census_replaced_m6_big_nget #1: getattrs_i r5(1), r0(2), r4(2), r2(1) # JIT: devirtualized # getattrs_i of '$!m6_big' in MixinKey6 of a Mixin6
+census_replaced_m6_big_bind #1: bindattr_i r0(2), r3(2), lits($!m6_big), r2(1), liti16(-1) # JIT: devirtualized
+census_replaced_m6_big_get #1: getattr_i r3(1), r0(2), r2(2), lits($!m6_big), liti16(-1) # JIT: devirtualized # getattr_i of '$!m6_big' in MixinKey6 of a Mixin6
+census_replaced_m6_big_loop #1: const_i64 r11(3), liti64(2177342782468422677)
+census_replaced_m6_big_loop #1: bindattr_i r14(1), r1(5), lits($!m6_big), r11(4), liti16(-1) # JIT: devirtualized
+census_replaced_m6_big_loop #1: getattr_i r21(1), r0(5), r1(5), lits($!m6_big), liti16(-1) # JIT: devirtualized # getattr_i of '$!m6_big' in MixinKey6 of a Mixin6
+census_replaced_m6_big_loop #1: box_i r10(22), r21(1), r22(0) # not rewritten, type not known
+census_replaced_m6_big_loop #1: sp_get_i64 r7(3), r10(8), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_m6_big_loop #1: const_s r26(1), lits($!m6_big)
+census_replaced_m6_big_loop #1: bindattrs_i r23(1), r1(5), r26(1), r25(1) # JIT: devirtualized
+census_replaced_m6_big_loop #1: const_s r31(1), lits($!m6_big)
+census_replaced_m6_big_loop #1: getattrs_i r34(1), r0(5), r1(5), r31(1) # JIT: devirtualized # getattrs_i of '$!m6_big' in MixinKey6 of a Mixin6
+census_replaced_m6_big_loop #1: box_i r10(23), r34(1), r22(1) # not rewritten, type not known
+census_replaced_m6_big_loop #1: sp_get_i64 r8(3), r10(14), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+census_replaced_m6_big_loop #1: const_s r9(2), lits(sum=)
+census_replaced_m6_big_loop #1: const_s r9(3), lits( xor=)
+hinted_get_u32@701 #1: sp_p6oget_u32 r2(1), r0(2), litui16(36) # getattr_u of '$!u32' in Hinted
+hinted_get_i64@699 #1: sp_p6oget_i r2(1), r0(2), litui16(24) # getattr_i of '$!i64' in Hinted
+hinted_get_i32@703 #1: sp_p6oget_i32 r2(1), r0(2), litui16(20) # getattr_i of '$!i32' in Hinted
+hinted_get_n64@705 #1: sp_p6oget_n r2(1), r0(2), litui16(56) # getattr_n of '$!n64' in Hinted
+hinted_get_str@707 #1: sp_p6oget_s r2(1), r0(2), litui16(64) # getattr_s of '$!str' in Hinted
+hinted_get_obj@709 #1: sp_getvt_o r2(2), r0(2), litui16(32), sslot(2) # getattr_o of '$!obj' in Hinted
+hinted_bind_u32@702 #1: bindattr_u r0(2), r4(2), lits($!u32), r2(1), liti16(7) # JIT: devirtualized
+hinted_bind_i64@698 #1: sp_p6obind_i r0(2), litui16(24), r1(1) # bindattr_i of '$!i64' in Hinted
+hinted_bind_i32@700 #1: sp_p6obind_i32 r0(2), litui16(20), r1(1) # bindattr_i of '$!i32' in Hinted
+hinted_bind_obj@708 #1: sp_bind_o r0(2), litui16(32), r1(2) # bindattr_o of '$!obj' in Hinted
+hinted_bind_n64@704 #1: sp_p6obind_n r0(2), litui16(56), r1(1) # bindattr_n of '$!n64' in Hinted
+hinted_bind_str@706 #1: sp_p6obind_s r0(2), litui16(64), r1(1) # bindattr_s of '$!str' in Hinted
+hinted_loop@710 #1: sp_fastcreate r5(3), litui16(56), sslot(5)
+hinted_loop@710 #1: sp_fastcreate r7(3), litui16(56), sslot(6)
+hinted_loop@710 #1: sp_fastcreate r7(5), litui16(56), sslot(7)
+hinted_loop@710 #1: sp_fastbox_i_ic r8(3), litui16(32), sslot(36), litui16(24), r6(3), liti16(0) # box_i into a BOOTInt
+hinted_loop@710 #1: const_n64 r3(1), litn64(0)
+hinted_loop@710 #1: sp_p6obind_i r17(1), litui16(24), r11(4)
+hinted_loop@710 #1: sp_p6obind_i32 r20(1), litui16(20), r21(1)
+hinted_loop@710 #1: bindattr_u r23(1), r27(1), lits($!u32), r25(1), liti16(7) # JIT: devirtualized
+hinted_loop@710 #1: const_n64 r12(3), litn64(0.5)
+hinted_loop@710 #1: sp_p6obind_n r28(1), litui16(56), r29(1)
+hinted_loop@710 #1: const_s r14(6), lits(odd)
+hinted_loop@710 #1: const_s r13(8), lits(even)
+hinted_loop@710 #1: sp_p6obind_s r31(1), litui16(64), r14(8)
+hinted_loop@710 #1: sp_bind_o r34(1), litui16(32), r35(1)
+hinted_loop@710 #1: sp_p6oget_i r39(1), r0(5), litui16(24)
+hinted_loop@710 #1: box_i r7(49), r39(1), r40(0) # not rewritten, type not known
+hinted_loop@710 #1: sp_get_i64 r11(13), r7(15), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+hinted_loop@710 #1: sp_p6oget_i32 r43(1), r0(5), litui16(20)
+hinted_loop@710 #1: box_i r7(50), r43(1), r40(1) # not rewritten, type not known
+hinted_loop@710 #1: sp_get_i64 r11(14), r7(19), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+hinted_loop@710 #1: sp_p6oget_u32 r46(1), r0(5), litui16(36)
+hinted_loop@710 #1: box_i r7(51), r46(1), r40(2) # not rewritten, type not known
+hinted_loop@710 #1: sp_get_i64 r15(5), r7(23), litui16(24) # unbox_i from a BOOTInt # Start of dispatch program translation
+hinted_loop@710 #1: sp_p6oget_s r52(1), r0(5), litui16(64)
+hinted_loop@710 #1: box_s r7(52), r52(1), r40(3) # not rewritten, type not known
+hinted_loop@710 #1: sp_get_s r14(14), r7(27), litui16(24) # unbox_s from a BOOTStr # Start of dispatch program translation
+hinted_loop@710 #1: sp_getvt_o r7(53), r0(5), litui16(32), sslot(33)
+hinted_loop@710 #1: sp_get_i64 r11(18), r7(31), litui16(24) # specialized from elems on VMArray
+hinted_loop@710 #1: sp_p6oget_n r58(1), r0(5), litui16(56)
+hinted_loop@710 #1: box_n r7(54), r58(1), r40(4) # not rewritten, type not known
+hinted_loop@710 #1: sp_get_n r12(5), r7(34), litui16(24) # unbox_n from a BOOTNum # Start of dispatch program translation
+hinted_loop@710 #1: const_s r14(2), lits(sum=)
+hinted_loop@710 #1: const_s r14(3), lits( num_sum=)
+hinted_loop@710 #1: const_s r13(4), lits(&hex_of_num)
+census_create_plain_create #1: sp_fastcreate r1(2), litui16(72), sslot(0) # sp_fastcreate of a Plain
+census_create_plain_loop #1: sp_fastcreate r8(9), litui16(72), sslot(3) # inline of 'census_create_plain_create' (743) candidate 0
+census_create_plain_loop #1: const_s r7(2), lits(created=)
+census_create_single_create #1: (none)
+census_create_single_loop #1: const_s r7(2), lits(created=)
+census_create_child_create #1: (none)
+census_create_child_loop #1: const_s r7(2), lits(created=)
+census_create_mixin6_create #1: (none)
+census_create_mixin6_loop #1: const_s r7(2), lits(created=)

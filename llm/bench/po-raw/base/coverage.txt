@@ -1,0 +1,252 @@
+== p6opaque-attrs (exit 0, stderr 0 bytes)
+91	create: sp_fastcreate
+35	getattr_o: sp_get_o
+995	getattr_o: sp_getvt_o
+0	getattr_o: sp_getvc_o
+4	getattr_o: sp_p6oget_o (mixin)
+2	getattr_o: sp_p6ogetvt_o (mixin)
+0	getattr_o: sp_p6ogetvc_o (mixin)
+351	getattr_i: sp_p6oget_i
+27	getattr_i: sp_p6oget_i32
+12	getattr_u: sp_p6oget_u
+16	getattr_u: sp_p6oget_u32
+13	getattr_n: sp_p6oget_n
+123	getattr_s: sp_p6oget_s
+306	bindattr_o: sp_bind_o
+4	bindattr_o: sp_p6obind_o (mixin)
+363	bindattr_i: sp_p6obind_i
+17	bindattr_i: sp_p6obind_i32
+4	bindattr_u: sp_p6obind_u
+3	bindattr_u: sp_p6obind_u32
+17	bindattr_n: sp_p6obind_n
+55	bindattr_s: sp_p6obind_s
+84	getattr/bindattr _i/_u commented, left as it is (the comment on its own line)
+0	box_i: sp_fastbox_bi
+0	box_i: sp_fastbox_bi_ic
+0	box_u: sp_fastbox_bu
+0	box_u: sp_fastbox_bu_ic
+0	box_i/box_u: could have made literal
+3	box_n: sp_fastcreate + sp_bind_n (P6num writes the same comment; types below)
+129	box_s: sp_fastcreate + sp_bind_s_nowb (P6str writes the same comment; types below)
+0	box_s: would have known literal value
+0	unbox_i, decont_i, unbox_u, decont_u: const_i64 (unboxed literal)
+0	unbox_i/decont_i: sp_p6oget_bi
+0	unbox_u/decont_u: sp_p6oget_bu
+0	unbox_n/decont_n: const_n64 (unboxed literal)
+0	unbox_n/decont_n: sp_p6oget_n
+0	unbox_s/decont_s: sp_getspeshslot (unboxed literal string)
+0	unbox_s/decont_s: sp_p6oget_s
+131	default: reprop unsupported (any type)
+-- the types of the box_n and box_s comments (a P6opaque box type is P6opaque's arm, BOOTNum and BOOTStr are P6num's and P6str's):
+      3 box_n into a BOOTNum
+    126 box_s into a BOOTStr
+      3 box_s into a str
+== p6opaque-autoviv (exit 0, stderr 0 bytes)
+39	create: sp_fastcreate
+25	getattr_o: sp_get_o
+374	getattr_o: sp_getvt_o
+3	getattr_o: sp_getvc_o
+2	getattr_o: sp_p6oget_o (mixin)
+2	getattr_o: sp_p6ogetvt_o (mixin)
+6	getattr_o: sp_p6ogetvc_o (mixin)
+176	getattr_i: sp_p6oget_i
+15	getattr_i: sp_p6oget_i32
+2	getattr_u: sp_p6oget_u
+6	getattr_u: sp_p6oget_u32
+0	getattr_n: sp_p6oget_n
+61	getattr_s: sp_p6oget_s
+128	bindattr_o: sp_bind_o
+0	bindattr_o: sp_p6obind_o (mixin)
+149	bindattr_i: sp_p6obind_i
+1	bindattr_i: sp_p6obind_i32
+0	bindattr_u: sp_p6obind_u
+0	bindattr_u: sp_p6obind_u32
+0	bindattr_n: sp_p6obind_n
+14	bindattr_s: sp_p6obind_s
+0	getattr/bindattr _i/_u commented, left as it is (the comment on its own line)
+0	box_i: sp_fastbox_bi
+0	box_i: sp_fastbox_bi_ic
+0	box_u: sp_fastbox_bu
+0	box_u: sp_fastbox_bu_ic
+0	box_i/box_u: could have made literal
+0	box_n: sp_fastcreate + sp_bind_n (P6num writes the same comment; types below)
+52	box_s: sp_fastcreate + sp_bind_s_nowb (P6str writes the same comment; types below)
+0	box_s: would have known literal value
+0	unbox_i, decont_i, unbox_u, decont_u: const_i64 (unboxed literal)
+0	unbox_i/decont_i: sp_p6oget_bi
+0	unbox_u/decont_u: sp_p6oget_bu
+0	unbox_n/decont_n: const_n64 (unboxed literal)
+0	unbox_n/decont_n: sp_p6oget_n
+0	unbox_s/decont_s: sp_getspeshslot (unboxed literal string)
+0	unbox_s/decont_s: sp_p6oget_s
+65	default: reprop unsupported (any type)
+-- the types of the box_n and box_s comments (a P6opaque box type is P6opaque's arm, BOOTNum and BOOTStr are P6num's and P6str's):
+     52 box_s into a BOOTStr
+== p6opaque-box (exit 0, stderr 0 bytes)
+50	create: sp_fastcreate
+25	getattr_o: sp_get_o
+534	getattr_o: sp_getvt_o
+0	getattr_o: sp_getvc_o
+0	getattr_o: sp_p6oget_o (mixin)
+0	getattr_o: sp_p6ogetvt_o (mixin)
+0	getattr_o: sp_p6ogetvc_o (mixin)
+182	getattr_i: sp_p6oget_i
+16	getattr_i: sp_p6oget_i32
+2	getattr_u: sp_p6oget_u
+6	getattr_u: sp_p6oget_u32
+0	getattr_n: sp_p6oget_n
+72	getattr_s: sp_p6oget_s
+162	bindattr_o: sp_bind_o
+0	bindattr_o: sp_p6obind_o (mixin)
+171	bindattr_i: sp_p6obind_i
+4	bindattr_i: sp_p6obind_i32
+0	bindattr_u: sp_p6obind_u
+0	bindattr_u: sp_p6obind_u32
+0	bindattr_n: sp_p6obind_n
+24	bindattr_s: sp_p6obind_s
+0	getattr/bindattr _i/_u commented, left as it is (the comment on its own line)
+1	box_i: sp_fastbox_bi
+0	box_i: sp_fastbox_bi_ic
+0	box_u: sp_fastbox_bu
+0	box_u: sp_fastbox_bu_ic
+0	box_i/box_u: could have made literal
+1	box_n: sp_fastcreate + sp_bind_n (P6num writes the same comment; types below)
+82	box_s: sp_fastcreate + sp_bind_s_nowb (P6str writes the same comment; types below)
+0	box_s: would have known literal value
+0	unbox_i, decont_i, unbox_u, decont_u: const_i64 (unboxed literal)
+6	unbox_i/decont_i: sp_p6oget_bi
+0	unbox_u/decont_u: sp_p6oget_bu
+0	unbox_n/decont_n: const_n64 (unboxed literal)
+4	unbox_n/decont_n: sp_p6oget_n
+0	unbox_s/decont_s: sp_getspeshslot (unboxed literal string)
+4	unbox_s/decont_s: sp_p6oget_s
+68	default: reprop unsupported (any type)
+-- the types of the box_n and box_s comments (a P6opaque box type is P6opaque's arm, BOOTNum and BOOTStr are P6num's and P6str's):
+      1 box_n into a NumBox
+     81 box_s into a BOOTStr
+      1 box_s into a StrBox
+== p6opaque-mixin (exit 0, stderr 0 bytes)
+111	create: sp_fastcreate
+44	getattr_o: sp_get_o
+1072	getattr_o: sp_getvt_o
+24	getattr_o: sp_getvc_o
+0	getattr_o: sp_p6oget_o (mixin)
+51	getattr_o: sp_p6ogetvt_o (mixin)
+4	getattr_o: sp_p6ogetvc_o (mixin)
+288	getattr_i: sp_p6oget_i
+10	getattr_i: sp_p6oget_i32
+2	getattr_u: sp_p6oget_u
+6	getattr_u: sp_p6oget_u32
+0	getattr_n: sp_p6oget_n
+129	getattr_s: sp_p6oget_s
+315	bindattr_o: sp_bind_o
+34	bindattr_o: sp_p6obind_o (mixin)
+322	bindattr_i: sp_p6obind_i
+6	bindattr_i: sp_p6obind_i32
+0	bindattr_u: sp_p6obind_u
+0	bindattr_u: sp_p6obind_u32
+0	bindattr_n: sp_p6obind_n
+28	bindattr_s: sp_p6obind_s
+4	getattr/bindattr _i/_u commented, left as it is (the comment on its own line)
+0	box_i: sp_fastbox_bi
+11	box_i: sp_fastbox_bi_ic
+0	box_u: sp_fastbox_bu
+0	box_u: sp_fastbox_bu_ic
+1	box_i/box_u: could have made literal
+8	box_n: sp_fastcreate + sp_bind_n (P6num writes the same comment; types below)
+167	box_s: sp_fastcreate + sp_bind_s_nowb (P6str writes the same comment; types below)
+1	box_s: would have known literal value
+14	unbox_i, decont_i, unbox_u, decont_u: const_i64 (unboxed literal)
+7	unbox_i/decont_i: sp_p6oget_bi
+0	unbox_u/decont_u: sp_p6oget_bu
+1	unbox_n/decont_n: const_n64 (unboxed literal)
+9	unbox_n/decont_n: sp_p6oget_n
+1	unbox_s/decont_s: sp_getspeshslot (unboxed literal string)
+4	unbox_s/decont_s: sp_p6oget_s
+66	default: reprop unsupported (any type)
+-- the types of the box_n and box_s comments (a P6opaque box type is P6opaque's arm, BOOTNum and BOOTStr are P6num's and P6str's):
+      8 box_n into a Num
+    160 box_s into a BOOTStr
+      7 box_s into a Str
+== p6opaque-serial (exit 0, stderr 0 bytes)
+54	create: sp_fastcreate
+23	getattr_o: sp_get_o
+585	getattr_o: sp_getvt_o
+0	getattr_o: sp_getvc_o
+0	getattr_o: sp_p6oget_o (mixin)
+0	getattr_o: sp_p6ogetvt_o (mixin)
+0	getattr_o: sp_p6ogetvc_o (mixin)
+228	getattr_i: sp_p6oget_i
+20	getattr_i: sp_p6oget_i32
+2	getattr_u: sp_p6oget_u
+6	getattr_u: sp_p6oget_u32
+0	getattr_n: sp_p6oget_n
+77	getattr_s: sp_p6oget_s
+158	bindattr_o: sp_bind_o
+0	bindattr_o: sp_p6obind_o (mixin)
+207	bindattr_i: sp_p6obind_i
+6	bindattr_i: sp_p6obind_i32
+0	bindattr_u: sp_p6obind_u
+0	bindattr_u: sp_p6obind_u32
+2	bindattr_n: sp_p6obind_n
+23	bindattr_s: sp_p6obind_s
+0	getattr/bindattr _i/_u commented, left as it is (the comment on its own line)
+0	box_i: sp_fastbox_bi
+0	box_i: sp_fastbox_bi_ic
+0	box_u: sp_fastbox_bu
+0	box_u: sp_fastbox_bu_ic
+0	box_i/box_u: could have made literal
+0	box_n: sp_fastcreate + sp_bind_n (P6num writes the same comment; types below)
+64	box_s: sp_fastcreate + sp_bind_s_nowb (P6str writes the same comment; types below)
+0	box_s: would have known literal value
+0	unbox_i, decont_i, unbox_u, decont_u: const_i64 (unboxed literal)
+0	unbox_i/decont_i: sp_p6oget_bi
+0	unbox_u/decont_u: sp_p6oget_bu
+0	unbox_n/decont_n: const_n64 (unboxed literal)
+0	unbox_n/decont_n: sp_p6oget_n
+0	unbox_s/decont_s: sp_getspeshslot (unboxed literal string)
+0	unbox_s/decont_s: sp_p6oget_s
+75	default: reprop unsupported (any type)
+-- the types of the box_n and box_s comments (a P6opaque box type is P6opaque's arm, BOOTNum and BOOTStr are P6num's and P6str's):
+     64 box_s into a BOOTStr
+== p6opaque-errors (exit 0, stderr 0 bytes)
+65	create: sp_fastcreate
+22	getattr_o: sp_get_o
+794	getattr_o: sp_getvt_o
+0	getattr_o: sp_getvc_o
+0	getattr_o: sp_p6oget_o (mixin)
+0	getattr_o: sp_p6ogetvt_o (mixin)
+0	getattr_o: sp_p6ogetvc_o (mixin)
+275	getattr_i: sp_p6oget_i
+18	getattr_i: sp_p6oget_i32
+4	getattr_u: sp_p6oget_u
+9	getattr_u: sp_p6oget_u32
+0	getattr_n: sp_p6oget_n
+89	getattr_s: sp_p6oget_s
+227	bindattr_o: sp_bind_o
+0	bindattr_o: sp_p6obind_o (mixin)
+242	bindattr_i: sp_p6obind_i
+6	bindattr_i: sp_p6obind_i32
+0	bindattr_u: sp_p6obind_u
+0	bindattr_u: sp_p6obind_u32
+2	bindattr_n: sp_p6obind_n
+31	bindattr_s: sp_p6obind_s
+0	getattr/bindattr _i/_u commented, left as it is (the comment on its own line)
+0	box_i: sp_fastbox_bi
+0	box_i: sp_fastbox_bi_ic
+0	box_u: sp_fastbox_bu
+0	box_u: sp_fastbox_bu_ic
+0	box_i/box_u: could have made literal
+0	box_n: sp_fastcreate + sp_bind_n (P6num writes the same comment; types below)
+69	box_s: sp_fastcreate + sp_bind_s_nowb (P6str writes the same comment; types below)
+0	box_s: would have known literal value
+0	unbox_i, decont_i, unbox_u, decont_u: const_i64 (unboxed literal)
+0	unbox_i/decont_i: sp_p6oget_bi
+0	unbox_u/decont_u: sp_p6oget_bu
+0	unbox_n/decont_n: const_n64 (unboxed literal)
+0	unbox_n/decont_n: sp_p6oget_n
+0	unbox_s/decont_s: sp_getspeshslot (unboxed literal string)
+0	unbox_s/decont_s: sp_p6oget_s
+75	default: reprop unsupported (any type)
+-- the types of the box_n and box_s comments (a P6opaque box type is P6opaque's arm, BOOTNum and BOOTStr are P6num's and P6str's):
+     69 box_s into a BOOTStr
