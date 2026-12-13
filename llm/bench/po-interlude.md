@@ -265,13 +265,16 @@ Item 5, records:
 - **States**: OB203's remainder and OB217 are register only (R20, R22); OB81 stays "fixed in the port", now with
   `586313d49` (item 1's row passed).
 
-## 4. C reference (Task 2 Step 6): the C reference is `4af5a87b0`
+## 4. C reference (Task 2 Step 6): the C reference is `f95602a80`
 
-Two runs. The first (at `f36b7896b`, below as "First run") stopped on a new failure against `0db6c385c`
+Three runs. The first (at `f36b7896b`, below as "First run") stopped on a new failure against `0db6c385c`
 (`S02-names/name.t`, `isrwcont` of a type object through OB67's reader); R24 and its fixes (OB218 `f5e3e1b30`,
-OB219 `4af5a87b0`; section 5) followed. The second run (at `a124b944e`, "Second run" at the end of this
-section) is clean: no failure against `0db6c385c`. **The C reference commit is `4af5a87b0`** (the last code
-commit; `a124b944e` changes only the traces pointer).
+OB219 `4af5a87b0`; section 5) followed. The second run (at `a124b944e`, "Second run") was clean and named
+`4af5a87b0`. The library's C changed again after it (R26-R30: OB221 `27e61ceb1`, OB222 `c4238bbb2`, OB223
+`f95602a80`; sections 6-8), so the step ran a third time (at `9db531de3`, "Third run" at the end of this
+section): clean, no failure against `0db6c385c`. **The C reference commit is `f95602a80`** (the last commit
+that changes the library's C; the commits after it to `9db531de3` change tests, tools, probes and the traces
+pointer only).
 
 ### First run (STOPPED)
 
@@ -400,7 +403,7 @@ a pre-existing defect the fix turned into a crash; neither is in the register ye
 example `can_store`/the readers answering for a type object without touching its body) comes first, then this
 step again.
 
-### Second run (after R24): clean
+### Second run (after R24): clean (superseded by the third run)
 
 ```
 Date:       2026-12-12 (CET), 12:46-13:29
@@ -455,8 +458,66 @@ Rakudo's one failing file on both is `t/04-nativecall/02-simple-args.t` 17-18, T
 - Wall medians: base 354.47 s, head 354.13 s (head/base 0.999); peak RSS 1.008; user 0.994, system 1.009
   (`cref2/spectest/analysis.txt`; not a timing comparison).
 
-**C reference commit: `4af5a87b0`.** Against `0db6c385c` (po-b-base): no new failure in the KB2/KB3 rows,
-nqp and Rakudo `make test`, or the spectest.
+**C reference commit (second run): `4af5a87b0`.** Against `0db6c385c` (po-b-base): no new failure in the KB2/KB3
+rows, nqp and Rakudo `make test`, or the spectest. Superseded by the third run.
+
+### Third run (after R26-R30): clean
+
+```
+Date:       2026-12-13 (CET), 22:06-22:54
+MoarVM:     zig-p6opaque at 9db531de3 (last commit changing the library's C: f95602a80; then 0e1f7633c,
+            f8c28e96f, ac176277d: tests, tools, probes; and traces pointers); the tree: `? traces` and the two
+            untracked paths only
+Prefixes:   po-r-base and po-f-base rebuilt at 9db531de3; po-b-base reused (0db6c385c: `moar --version`
+            "2026.11", libmoar.so of 2026-12-12 09:41:02, its exports equal po-raw/exports-po-b-base.txt)
+Roast:      9d4a9873ce59181809ab05b9b60995bbcb9d1430 again (fetched 22:18:24, origin/master unchanged;
+            po-raw/cref3/spectest-roast.txt); all four runs on it
+Scripts:    the second run's (rows.sh cref3/rows)
+Records:    po-raw/builds.tsv; po-raw/cref3/{rows,maketest,spectest}/, cref3/spectest-roast.txt
+```
+
+**Builds** (`PB_BUILD_MAX_LOAD=12`): po-r-base exit 0, 46 s, load 0.06; po-f-base (`-Dzig-reprs=false`) exit
+0, 38 s, load 1.15; both `2026.11-707-g9db531de3`, JIT. Each boots nqp (`say(42)`), po-b-base too. po-r-base
+exports 3049, as in the second run.
+
+**KB2/KB3 rows** (`rows.sh cref3/rows`, 22:07-22:10, load 1.1-1.3): 0 differing lines in all six reports
+(KB2 rows 588 lines, KB2 part 2 117, KB3 357 spesh and 350 nospesh).
+
+**make test** (`po-raw/maketest-driver.sh`):
+
+| Project | Prefix | Exit | Time | Load | Files / tests | Result |
+|---|---|---|---|---|---|---|
+| nqp | po-b-base | 0 | 17 s | 0.96 | 150 / 13746 | PASS |
+| nqp | po-r-base | 0 | 17 s | 0.89 | 150 / 13746 | PASS |
+| rakudo | po-b-base | 2 | 146 s | 1.54 | 600 / 11182 | FAIL (1 file) |
+| rakudo | po-r-base | 2 | 149 s | 0.94 | 600 / 11182 | FAIL (1 file) |
+
+The verdict lists are byte-identical between the sides (nqp 150 lines, rakudo 600) and to the second run's;
+Rakudo's one failing file on both is `t/04-nativecall/02-simple-args.t` 17-18, TODO passed
+`xx-fixed-in-rakuast.rakutest` 71-72 on both.
+
+**The spectest** (`po-raw/spectest-driver.sh`; `MemoryMax=10G`: peak 6.01-6.15 GB, `oom` and `oom_kill` 0 in
+every run; the 1-minute load waited below 2.0 before each run, `loads.log`):
+
+| Run | Side | Start | Load before (1, 5, 15) | Exit | Files / tests | Failing files | Wall | Peak RSS |
+|---|---|---|---|---|---|---|---|---|
+| 1 | base | 22:20:29 | 1.01 3.29 2.45 | 2 | 1365 / 138712 | S03-sequence/misc.t | 360.58 s | 796,916 kB |
+| 2 | head | 22:29:31 | 0.94 10.25 8.53 | 2 | 1365 / 138712 | S03-sequence/misc.t | 359.55 s | 784,316 kB |
+| 3 | head | 22:38:33 | 0.82 11.28 11.84 | 2 | 1365 / 138712 | S03-sequence/misc.t | 362.81 s | 793,004 kB |
+| 4 | base | 22:47:40 | 0.80 11.84 13.96 | 2 | 1365 / 138712 | S03-sequence/misc.t | 362.59 s | 780,888 kB |
+
+- **The four verdict lists are byte-identical** (`cref3/spectest/lists-summary.txt`), and equal to the second
+  run's (`cref2/spectest/run1-base.list`). No file fails on one side only, so none was run again.
+- The one failing file, `S03-sequence/misc.t` (planned 33, ran 32), is the known newer-roast-than-Rakudo file
+  (pb-evidence.md section 9), on every run. TODO passed: `S02-types/native.rakudo.moar` 50, every run.
+- One SIGSEGV per run in `coredumpctl` (22:25:50, 22:34:52, 22:43:56, 22:53:04), each the NativeCall test's own
+  `rakudo -e 'use NativeCall; sub strdup(int64) ...` child, on both sides alike, as in the earlier runs.
+- Wall medians: base 361.58 s, head 361.18 s (head/base 0.999); peak RSS 1.000; user 0.992, system 1.006
+  (`cref3/spectest/analysis.txt`; not a timing comparison).
+
+**C reference commit: `f95602a80`.** Against `0db6c385c` (po-b-base): no new failure in the KB2/KB3 rows, nqp
+and Rakudo `make test`, or the spectest. (`po-base.md`, Task 3's record, names `4af5a87b0` as the C reference
+it was taken at; not changed here.)
 
 ## 5. R24: `isrwcont` of a type object (OB218, OB219)
 
