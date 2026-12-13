@@ -1,0 +1,4 @@
+default	(none)	exit 0	68s	load 1.63	Build Summary: 93/93 steps succeeded; 386/398 tests passed (12 skipped)	run test repr-test 208 pass (208 total) 1s MaxRSS:59M
+false	-Dzig-reprs=false	exit 0	69s	load 1.87	Build Summary: 93/93 steps succeeded; 386/398 tests passed (12 skipped)	run test repr-test 208 pass (208 total) 1s MaxRSS:59M
+VMArray,P6int,P6num,P6str	-Dzig-reprs=VMArray,P6int,P6num,P6str	exit 0	1s	load 1.87	Build Summary: 93/93 steps succeeded	run test repr-test cached
+unit.sh exit 0

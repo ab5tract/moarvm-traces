@@ -1,0 +1,56 @@
+--- ob222 pos-vmarray: P6O_CASE=pos-vmarray atomic-array-type-object.nqp
+atposref_i: returned a reference
+atomicload_i: refused: Index out of bounds in atomic operation on array
+cas_i: refused: Index out of bounds in atomic operation on array
+atomicinc_i: refused: Index out of bounds in atomic operation on array
+after two collections: 3 3 3
+end
+exit: 0
+--- ob222 pos-multidim: P6O_CASE=pos-multidim atomic-array-type-object.nqp
+atposref_i: returned a reference
+timeout: the monitored command dumped core
+exit: 139
+--- ob222 nd-vmarray: P6O_CASE=nd-vmarray atomic-array-type-object.nqp
+multidimref_i: returned a reference
+atomicload_i: refused: Index out of bounds in atomic operation on array
+cas_i: refused: Index out of bounds in atomic operation on array
+atomicinc_i: refused: Index out of bounds in atomic operation on array
+after two collections: 3 3 3
+end
+exit: 0
+--- ob222 nd-multidim: P6O_CASE=nd-multidim atomic-array-type-object.nqp
+multidimref_i: returned a reference
+timeout: the monitored command dumped core
+exit: 139
+--- ob222 plain: P6O_CASE=plain atomic-array-type-object.nqp
+atpos_i of the VMArray type object: refused: atpos_i requires a concrete object (got a  type object instead)
+bindpos_i of the VMArray type object: refused: bindpos_i requires a concrete object (got a  type object instead)
+decont_i of a positional reference to it: refused: atpos_i requires a concrete object (got a  type object instead)
+assign_i to a positional reference to it: refused: bindpos_i requires a concrete object (got a  type object instead)
+decont_i of a positional reference to the MultiDimArray type object: refused: atpos_i requires a concrete object (got a  type object instead)
+atposnd_i of the VMArray type object: returned 0
+decont_i of a multi-dimensional reference to it: returned 0
+after two collections: 3 3 3
+end
+exit: 0
+--- ob222 concrete: P6O_CASE=concrete atomic-array-type-object.nqp
+atomicload_i: returned 0
+cas_i: returned 0
+atomicinc_i: returned 5
+VMArray, positional: 6 41
+atomicinc_i: returned 41
+VMArray, multi-dimensional: 6 42
+atomicload_i: returned 0
+cas_i: returned 0
+atomicinc_i: returned 5
+MultiDimArray, multi-dimensional: 6 0
+atomicload_i: returned 0
+cas_i: returned 0
+atomicinc_i: returned 5
+MultiDimArray, positional: 6
+after two collections: 3 3 3
+end
+exit: 0
+--- ob222 nd-store: P6O_CASE=nd-store atomic-array-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139

@@ -618,3 +618,106 @@ Notes:
   this section does not contain (no spectest was run here).
 - The 1-minute load was 0.1 to 1.6 before every build and run (`builds.tsv`, `ob221/verify.log`, the probes'
   `load.log`); builds with `PB_BUILD_MAX_LOAD=12`, no timing compared.
+
+## 7. R28: OB222, the integer atomics of a reference into an array type object
+
+```
+Date:       2026-12-13
+MoarVM:     zig-p6opaque, 8ce1c97dd (R26's pointer) to c4238bbb2 (1 code commit)
+Rulings:    R27 (OB221's two texts accepted as committed), R28 (OB222 fixed now) (plan, "After OB221"; spec
+            rulings table; traces 4b32068)
+Scripts:    ob-repro/P6O-OB222/run.sh (atomic-array-type-object.nqp, seven cases, po-r-base and po-r-asan, spesh
+            and nospesh); po-raw/t2/ob222-verify.sh (ob221-verify.sh with the names changed); po-raw/t2/unit.sh
+Records:    ob-repro/P6O-OB222/out (before; po-r-base and po-r-asan at 27e61ceb1, the code of 8ce1c97dd) and
+            out-t2-ob222 (the fix); po-raw/t2/ob222-before, ob222-before-nd, ob222-after (unit);
+            po-raw/t2/ob222/ (verify.log, diff.log, diff-p6opaque*, the rows, cref-rows/, maketest/);
+            po-raw/builds.tsv
+Register:   OB222 (fixed, c4238bbb2), OB223 (new, open)
+```
+
+**The defect.** `atomicload_i`, `atomicstore_i`, `cas_i`, `atomicinc_i`, `atomicdec_i` and `atomicadd_i` on a
+positional or a multi-dimensional reference get the element's address from
+`MVM_nativeref_as_atomic_positional_i` or `MVM_nativeref_as_atomic_multidim_i` (`src/6model/reprs/NativeRef.c`
+776-789 at `8ce1c97dd`, through `native_ref_as_atomic_i` in `containers.c`). Both passed `OBJECT_BODY` of the referenced array
+to the REPR's `pos_as_atomic` / `pos_as_atomic_multidim` without asking whether it is concrete; `posref` and
+`multidimref` make a reference to a type object. VMArray's function (VMArray.c 1381; the Zig
+`vmarray/elements.zig` `posAsAtomic`) reads the element count, the start and the slots pointer from that
+"body", MultiDimArray's (MultiDimArray.c 820) the dimensions and the slots pointer.
+
+**The text to refuse with** (the ruling: what `decont_i` of the same reference gives). `decont_i` of a positional
+reference is `MVM_nativeref_read_positional_i`, which calls `MVM_repr_at_pos_i` (reprconv.c 109):
+`CHECK_CONCRETE(obj, "atpos_i")`, that is `MVM_exception_throw_not_concrete` (`src/core/exceptions.c` 974):
+"%s requires a concrete object (got a %s type object instead)" with the op's name. The fix calls the same
+function with "atpos_i". **For a multi-dimensional reference there is no such text**: `decont_i` of one is
+`MVM_repr_at_pos_multidim_i`, which does not check at all (OB223, below; the probe's `plain` case returns 0).
+The fix names the op of that read, `atposnd_i`, in the same text; this is the task's choice, for the author to
+confirm (it is the text OB223's fix would give the read if it follows OB23's shape).
+
+**Where the check belongs; the mirror rule.** In NativeRef.c only. The two functions are the only callers of
+`pos_as_atomic` and `pos_as_atomic_multidim` (`grep -rn 'pos_as_atomic\|posAsAtomic' src`: besides the table
+slots, VMArray's and MultiDimArray's own multidim/one-index forms calling each other on the body they were
+given, in C and in Zig). The REPR functions are unchanged: VMArray.c, MultiDimArray.c and the Zig VMArray
+leave concreteness to the caller, as `at_pos` and `bind_pos` do (reprconv.c's `CHECK_CONCRETE`, the
+interpreter's ops). NativeRef.c is C in every build, so **no Zig code has the fixed lines and none changed**;
+the ruling's "in C and in VMArray's Zig alike" holds through the caller: the unit row and the probe run the Zig
+VMArray (default selection, po-r-base) and the C one (`-Dzig-reprs=false`).
+
+**The other atomic entry points, read for the same gap** (none found):
+- `MVM_nativeref_as_atomic_lex_i`: a lexical of a frame, no object.
+- `MVM_nativeref_as_atomic_attribute_i`: OB221, fixed (`27e61ceb1`).
+- `native_ref_as_atomic_i` (containers.c 1086), under the six integer ops in the interpreter and the JIT
+  (`jit/graph.c` 407-414, the same C functions): asks that the reference itself is a concrete NativeRef.
+- `MVM_6model_container_cas`, `_atomic_load`, `_atomic_store` (the object atomics, interpreter and JIT):
+  `IS_CONCRETE(cont)`, else "Cannot perform atomic ... type object"; `sp_cas_o`, `sp_atomicload_o`,
+  `sp_atomicstore_o` are emitted only on the facts `CONCRETE` and `KNOWN_TYPE` (optimize.c 1855).
+- `MVM_repr_atomic_bind_attr_o`, `MVM_repr_casattr_o`: OB221, fixed.
+- reprconv.c has no positional atomic function; nothing else calls a REPR's `*_as_atomic`.
+
+**The probe before the fix** (`P6O-OB222/out`; each type object is made at run time with a list after it):
+
+| Case | po-r-base (spesh and nospesh) | po-r-asan (spesh and nospesh) |
+|---|---|---|
+| `pos-vmarray` (`atposref_i` of a VMArray type object; `atomicload_i`, `cas_i`, `atomicinc_i`) | each "Index out of bounds in atomic operation on array" (a count of 0 read after the type object), exit 0 | the same |
+| `pos-multidim` (the same for a one-dimensional MultiDimArray type) | exit 139 at the first atomic | "AddressSanitizer: SEGV", a READ at the zero page in `indices_to_flat_index` (MultiDimArray.c 27) from `pos_as_atomic_multidim`, `pos_as_atomic`, `MVM_6model_container_atomic_load_i`; exit 66 |
+| `nd-vmarray` (`multidimref_i`, one index, of the VMArray type object) | "Index out of bounds in atomic operation on array", exit 0 | the same |
+| `nd-multidim` (`multidimref_i`, two indices, of a two-dimensional MultiDimArray type object) | exit 139 | the same SEGV, from `MVM_nativeref_as_atomic_multidim_i` (NativeRef.c 787); exit 66 |
+| `plain` (control: the reads and writes that are no atomics) | `atpos_i`, `decont_i` of a positional reference (to the VMArray and to the MultiDimArray type object): "atpos_i requires a concrete object (got a  type object instead)"; `bindpos_i`, `assign_i`: "bindpos_i requires ..."; **`atposnd_i` of the VMArray type object: returned 0; `decont_i` of a multi-dimensional reference to it: returned 0** (OB223) | the same |
+| `concrete` (control: the atomics through both kinds of reference into arrays that exist, VMArray and MultiDimArray) | work | work |
+| `nd-store` (OB223's: `bindposnd_i` into the VMArray type object) | exit 139 | "AddressSanitizer: SEGV", a WRITE in `memset` under `vmarray/storage.zig` `setSize`; exit 66 |
+
+**The fix** (`c4238bbb2`, one commit): `MVM_nativeref_as_atomic_positional_i` throws through
+`MVM_exception_throw_not_concrete(tc, "atpos_i", obj)` for a type object, `MVM_nativeref_as_atomic_multidim_i`
+with "atposnd_i", before it reads the indices.
+
+| OB | Commit | Row (before → after) | Comparison (po-r-prnt = `8ce1c97dd`, po-r-base = `c4238bbb2`) |
+|---|---|---|---|
+| 222 | `c4238bbb2` | unit row "an integer atomic through a reference to an element of an array type object is refused" (`reprconv_test.zig`; `MVM_6model_container_atomic_load_i` of a positional and of a multi-dimensional reference into a VMArray and into a one-dimensional MultiDimArray; a type object in the nursery with a list right after it, and an array holding 41). On `8ce1c97dd` (`ob222-before`): the positional reference into the VMArray type object: "the list right after the type object: yes", then "Index out of bounds in atomic operation on array". With the positional check only (`ob222-before-nd`): the two positional cases pass, the multi-dimensional reference into the VMArray type object throws the same "Index out of bounds". With both (`ob222-after`): refused with "atpos_i requires a concrete object (got a BOOTIntArray type object instead)" / "... Grid ..." and "atposnd_i requires ...", the arrays' cases load 41; default and `-Dzig-reprs=false`: 386 of 398 tests pass, 12 skipped; `-Dzig-reprs=VMArray,P6int,P6num,P6str` is the default selection today and the build answers it from its cache ("93/93 steps succeeded", the test step cached) | diff.sh `--programs=all` exit 0 (identical); diff.sh `--programs=p6opaque`, the four settings, exit 0 (identical, census included), all 171 output and census files of the fix's side with the sha256 of Task 3's baseline (`ob222/diff-p6opaque-against-baseline.txt`); KB2 rows, KB2 part 2, KB3, spesh and nospesh: 0 differing lines each against po-r-prnt, and 0 each against po-b-base (`0db6c385c`; `ob222/cref-rows/`); nqp `make test` under po-r-base PASS (150 files, 13746 tests) |
+
+**No case of any comparison changed**: every output of both sides is identical, so no differential program
+or KB row runs an integer atomic through a reference into an array type object; the cases that now refuse
+are the probe's.
+
+**The probe on the fix** (`P6O-OB222/out-t2-ob222`, po-r-base and po-r-asan built at `c4238bbb2`, both
+settings): `pos-vmarray` and `pos-multidim`: `atomicload_i`, `cas_i`, `atomicinc_i` each "atpos_i requires a
+concrete object (got a  type object instead)" (the types have no name); `nd-vmarray` and `nd-multidim`: each
+"atposnd_i requires a concrete object (got a  type object instead)"; all four exit 0, the lists after the type
+objects keep their 3 elements over two collections, no AddressSanitizer report. `plain` and `concrete` as
+before. `nd-store` as before (exit 139; the SEGV under AddressSanitizer): it is OB223's, which this fix does
+not touch, and the only AddressSanitizer report left in the probe.
+
+**OB223 (new, open, not fixed).** reprconv.c's `at_pos_multidim`, `at_pos_2d`, `at_pos_3d`,
+`bind_pos_multidim`, `bind_pos_2d` and `bind_pos_3d` (197-430) call the REPR's `at_pos_multidim` /
+`bind_pos_multidim` with `OBJECT_BODY` of whatever they are given. The interpreter's `atposnd_*`, `atpos2d_*`,
+`atpos3d_*`, `bindposnd_*`, `bindpos2d_*`, `bindpos3d_*` (interp.c 4504-4663; no JIT form) call them with no
+check of their own, and so do the reads and writes through a multi-dimensional reference. OB23 gave the
+one-index functions `CHECK_CONCRETE`; these were left out. The probe's `plain` and `nd-store` cases show it, on
+the parent and on the fix alike: a read answers from the memory after the type object, a write grows an
+"array" whose body is the next object's header and crashes. Not in R28 (the integer atomics); registered for
+the author's ruling.
+
+Notes:
+
+- The 1-minute load was 0.0 to 2.1 before every build and run (`builds.tsv`, `ob222/verify.log`, the probes'
+  `load.log`); builds with `PB_BUILD_MAX_LOAD=12`, no timing compared.
+- The C reference is still section 4's (`4af5a87b0`); the Step 6 rerun the rulings ask for comes after this
+  fix and is not in this section (no spectest was run here).
