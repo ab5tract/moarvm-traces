@@ -227,6 +227,11 @@ as new OB entries; then Step 6 runs again.
   test only. Task 4 asserts pointer identity for the four `MVM_REPR_DEFAULT_*_NO_MULTIDIM` slots, and its
   layout test uses `offsetof(MVMP6opaque, body.replaced)` as the JIT does.
 
+**After OB221 (2026-12-13; spec R27-R28):** OB221's two texts are accepted (R27). OB222 (the int atomics of a
+positional or multidim reference hand a type object's absent body to `pos_as_atomic`) is fixed now in C and
+in VMArray's Zig alike (R28): `MVM_nativeref_as_atomic_positional_i` / `_multidim_i` refuse a type object
+with the concrete-object text `decont_i` of the same reference gives; then the Step 6 rerun.
+
 ### Task 4: P6opaque in Zig, everything but the hook
 
 **Files:**

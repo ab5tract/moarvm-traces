@@ -42,6 +42,8 @@ review the same day. R8 is the controller's mechanical decision, not the author'
 | R24 | `isrwcont` on a type object (exposed by OB67's fix, `S02-names/name.t`) | the interpreter's op uses `MVM_6model_container_iscont_rw` as the JIT does, and the value/descriptor container functions refuse a non-concrete container |
 | R25 | OB220 (casattr's NULL witness) | register only |
 | R26 | OB221 (attribute atomics on a type object) | fixed in the interlude; new C reference |
+| R27 | OB221's texts | accepted as committed (27e61ceb1) |
+| R28 | OB222 (positional/multidim reference int atomics on a type object) | fixed now, C and VMArray's Zig alike |
 
 Task split: one task for everything but the hook (the author, 2026-12-11). Hunt bound: three hypotheses
 (the author, 2026-12-11).
