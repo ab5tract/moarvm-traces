@@ -40,6 +40,8 @@ review the same day. R8 is the controller's mechanical decision, not the author'
 | R22 | OB217 (specialiser, write before `try` dropped) | register only |
 | R23 | OB81's "stub already has objects" | `stub_object` marks the type used; replaces the spec's reliance on P6opaque setting `type_has_been_used` |
 | R24 | `isrwcont` on a type object (exposed by OB67's fix, `S02-names/name.t`) | the interpreter's op uses `MVM_6model_container_iscont_rw` as the JIT does, and the value/descriptor container functions refuse a non-concrete container |
+| R25 | OB220 (casattr's NULL witness) | register only |
+| R26 | OB221 (attribute atomics on a type object) | fixed in the interlude; new C reference |
 
 Task split: one task for everything but the hook (the author, 2026-12-11). Hunt bound: three hypotheses
 (the author, 2026-12-11).

@@ -211,6 +211,22 @@ as new OB entries; then Step 6 runs again.
 - [ ] **Step 7: The layout probes** in `layout_probe.c`; `zig build unit-test` passes (the probes compile; their test comes in Task 4).
 - [ ] **Step 8: Record** in `po-base.md` (the nqp and Rakudo used, every repeat, the coverage list of hook arms and error sites each program reaches). **Step 9: Commit.**
 
+**The author's rulings after Task 3 (2026-12-13; spec R25-R26) and the review's follow-ups:**
+- **OB220 (`MVM_repr_casattr_o` returns a C NULL witness for an unbound slot; VMNull never matches it):
+  register only** (R25).
+- **OB221 (the attribute atomics reach `attribute_as_atomic` on a type object, which reads past its end):
+  fixed now** (R26): probe on `po-r-asan`, then a concreteness check where get/bind attribute already have
+  one (the ops and/or the reprconv atomic entry points, and the NativeRef attribute atomics); a new C
+  reference after a Step 6 rerun; the baseline's Steps 4-5 re-run at it.
+- **Review follow-ups to Task 3:** `spesh-census.py --ops=p6opaque` also keeps an instruction whose comments
+  include `unsupported in P6Opaque ` or are exactly `unboxed literal string` (the default arm and the string
+  fold); the censuses are re-recorded. The unsigned P6bigint arms (`box_u`'s `sp_fastbox_bu[_ic]`,
+  `unbox_u`/`decont_u`'s decline, fold and `sp_p6oget_bu`) are unreachable by any program (compose never
+  makes the slot, X5 refuses it from a file): Task 5 gives them unit rows on the arm's decision (decline /
+  fold(value) with the C's `%ld` comment text / emit) and Review Focus 5 holds for them by review and unit
+  test only. Task 4 asserts pointer identity for the four `MVM_REPR_DEFAULT_*_NO_MULTIDIM` slots, and its
+  layout test uses `offsetof(MVMP6opaque, body.replaced)` as the JIT does.
+
 ### Task 4: P6opaque in Zig, everything but the hook
 
 **Files:**
