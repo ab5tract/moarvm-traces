@@ -1,0 +1,29 @@
+2026-12-13 20:53:40 load 1.22 build po-r-base and po-r-asan at f95602a80
+2026-12-13 20:54:27 CET	po-r-base	exit 0	47s	load 1.22	opts 	This is MoarVM version 2026.11-702-gf95602a80 built with JIT support	f95602a80
+2026-12-13 20:56:14 CET	po-r-asan	exit 0	107s	load 2.09	opts -Dasan=true	This is MoarVM version 2026.11-702-gf95602a80 built with JIT support	f95602a80
+2026-12-13 20:56:14 load 1.22 compare (diff.sh --programs=all, KB2/KB3 rows; po-r-prnt against po-r-base)
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-13 21:06:23 load 1.24 diff.sh --programs=p6opaque
+diff.sh: identical (3 runs a side; lines: p6opaque-attrs/spesh 1520 p6opaque-attrs/nospesh 1520 p6opaque-attrs/spesh-async 1520 p6opaque-attrs/nojit 1520 p6opaque-autoviv/spesh 63 p6opaque-autoviv/nospesh 63 p6opaque-autoviv/spesh-async 63 p6opaque-autoviv/nojit 63 p6opaque-box/spesh 706 p6opaque-bo
+diff.sh exit 0
+diff exit 0
+2026-12-13 21:09:54 load 1.25 KB2/KB3 rows, po-b-base against po-r-base
+kb2-rows spesh: 0 differing lines; 588 lines (base), 588 (head)
+kb2-rows nospesh: 0 differing lines; 588 lines (base), 588 (head)
+kb2-part2 spesh: 0 differing lines; 117 lines (base), 117 (head)
+kb2-part2 nospesh: 0 differing lines; 117 lines (base), 117 (head)
+kb3 spesh: 0 differing lines; 357 lines (base), 357 (head)
+kb3 nospesh: 0 differing lines; 350 lines (base), 350 (head)
+2026-12-13 21:12:37 load 1.01 nqp make test on po-r-base
+nqp	po-r-base	exit 0	17s	load 1.01	Files=150, Tests=13746, 17 wallclock secs ( 0.40 usr  0.14 sys + 13.97 cusr  1.48 csys = 15.99 CPU) Result: PASS 
+2026-12-13 21:12:54 load 1.07 probe OB223 on po-r-base and po-r-asan
+probe rows: 421
+2026-12-13 21:15:44 load 1.03 probe OB222 again on po-r-base and po-r-asan
+probe rows: 29
+2026-12-13 21:15:52 load 1.03 done

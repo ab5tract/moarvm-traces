@@ -1,0 +1,19 @@
+po-r-base	vmarray	spesh+nospesh	exit 0: returned 0 [list as made]	atposnd_i atposnd_u atposnd_n read_i read_u read_n
+po-r-base	vmarray	spesh+nospesh	exit 0: returned a null string [list as made]	atposnd_s read_s
+po-r-base	vmarray	spesh+nospesh	exit 0: returned a null [list as made]	atposnd_o
+po-r-base	vmarray	spesh+nospesh	exit 0: refused: A dynamic array can only be indexed with a single dimension [list as made]	atpos2d_i atpos2d_u atpos2d_n atpos2d_s atpos2d_o atpos3d_i atpos3d_u atpos3d_n atpos3d_s atpos3d_o bindpos2d_i bindpos2d_u bindpos2d_n bindpos2d_s bindpos2d_o bindpos3d_i bindpos3d_u bindpos3d_n bindpos3d_s bindpos3d_o
+po-r-base	vmarray	spesh+nospesh	exit 139: timeout: the monitored command dumped core [did not reach the end]	bindposnd_i bindposnd_u bindposnd_n bindposnd_s bindposnd_o write_i write_u write_n write_s
+po-r-base	multidim	spesh+nospesh	exit 139: timeout: the monitored command dumped core [did not reach the end]	atposnd_i atposnd_u atposnd_n atposnd_s atposnd_o atpos2d_i atpos2d_u atpos2d_n atpos2d_s atpos2d_o atpos3d_i atpos3d_u atpos3d_n atpos3d_s atpos3d_o bindposnd_i bindposnd_u bindposnd_n bindposnd_s bindposnd_o bindpos2d_i bindpos2d_u bindpos2d_n bindpos2d_s bindpos2d_o bindpos3d_i bindpos3d_u bindpos3d_n bindpos3d_s bindpos3d_o read_i read_u read_n read_s write_i write_u write_n write_s
+po-r-base	concrete	spesh+nospesh	exit 0, 77 lines of output	all
+po-r-asan	vmarray	spesh+nospesh	exit 0: returned 0 [list as made]	atposnd_i atposnd_u atposnd_n read_i read_u read_n
+po-r-asan	vmarray	spesh+nospesh	exit 0: returned a null string [list as made]	atposnd_s read_s
+po-r-asan	vmarray	spesh+nospesh	exit 0: returned a null [list as made]	atposnd_o
+po-r-asan	vmarray	spesh+nospesh	exit 0: refused: A dynamic array can only be indexed with a single dimension [list as made]	atpos2d_i atpos2d_u atpos2d_n atpos2d_s atpos2d_o atpos3d_i atpos3d_u atpos3d_n atpos3d_s atpos3d_o bindpos2d_i bindpos2d_u bindpos2d_n bindpos2d_s bindpos2d_o bindpos3d_i bindpos3d_u bindpos3d_n bindpos3d_s bindpos3d_o
+po-r-asan	vmarray	spesh+nospesh	exit 66: AddressSanitizer SEGV, WRITE: memsetSmallPowerOf2__func_2 < memset < setSizeWith [did not reach the end]	bindposnd_i bindposnd_u bindposnd_n bindposnd_s bindposnd_o write_i write_u write_n write_s
+po-r-asan	multidim	spesh+nospesh	exit 66: AddressSanitizer SEGV, READ: indices_to_flat_index < at_pos_multidim < at_pos_multidim [did not reach the end]	atposnd_i atposnd_u atposnd_n atposnd_s atposnd_o read_i read_u read_n read_s
+po-r-asan	multidim	spesh+nospesh	exit 66: AddressSanitizer SEGV, READ: indices_to_flat_index < at_pos_multidim < at_pos_2d [did not reach the end]	atpos2d_i atpos2d_u atpos2d_n atpos2d_s atpos2d_o
+po-r-asan	multidim	spesh+nospesh	exit 66: AddressSanitizer SEGV, READ: indices_to_flat_index < at_pos_multidim < at_pos_3d [did not reach the end]	atpos3d_i atpos3d_u atpos3d_n atpos3d_s atpos3d_o
+po-r-asan	multidim	spesh+nospesh	exit 66: AddressSanitizer SEGV, READ: indices_to_flat_index < bind_pos_multidim < bind_pos_multidim [did not reach the end]	bindposnd_i bindposnd_u bindposnd_n bindposnd_s bindposnd_o write_i write_u write_n write_s
+po-r-asan	multidim	spesh+nospesh	exit 66: AddressSanitizer SEGV, READ: indices_to_flat_index < bind_pos_multidim < bind_pos_2d [did not reach the end]	bindpos2d_i bindpos2d_u bindpos2d_n bindpos2d_s bindpos2d_o
+po-r-asan	multidim	spesh+nospesh	exit 66: AddressSanitizer SEGV, READ: indices_to_flat_index < bind_pos_multidim < bind_pos_3d [did not reach the end]	bindpos3d_i bindpos3d_u bindpos3d_n bindpos3d_s bindpos3d_o
+po-r-asan	concrete	spesh+nospesh	exit 0, 77 lines of output	all

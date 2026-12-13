@@ -1,0 +1,37 @@
+po-r-base at f95602a80, 2026-12-13 21:19:30, load 0.21
+== atposnd_i: exit 0; atposnd_i, vmarray type object, 1000 times: refused: atposnd_i requires a concrete object (got a  type object instead)
+   the log's lines that name the op, spaces squeezed, counted (1036080 lines in all):
+      3  atposnd_i rN(V), rN(V), rN(V)
+      1  atposnd_i rN(V), rN(V), rN(V) # [000] JIT: bailed completely because of <atposnd_i>
+      1  atposnd_i rN(V), rN(V), rN(V) # [004] JIT: bailed completely because of <atposnd_i>
+      1  atposnd_i rN(V), rN(V), rN(V) # [007] JIT: bailed completely because of <atposnd_i>
+== atpos2d_i: exit 0; atpos2d_i, vmarray type object, 1000 times: refused: atpos2d_i requires a concrete object (got a  type object instead)
+   the log's lines that name the op, spaces squeezed, counted (1036081 lines in all):
+      3  atpos2d_i rN(V), rN(V), rN(V), rN(V)
+      1  atpos2d_i rN(V), rN(V), rN(V), rN(V) # [000] JIT: bailed completely because of <atpos2d_i>
+      1  atpos2d_i rN(V), rN(V), rN(V), rN(V) # [004] JIT: bailed completely because of <atpos2d_i>
+      1  atpos2d_i rN(V), rN(V), rN(V), rN(V) # [007] JIT: bailed completely because of <atpos2d_i>
+== atpos3d_i: exit 0; atpos3d_i, vmarray type object, 1000 times: refused: atpos3d_i requires a concrete object (got a  type object instead)
+   the log's lines that name the op, spaces squeezed, counted (1036102 lines in all):
+      3  atpos3d_i rN(V), rN(V), rN(V), rN(V), rN(V)
+      1  atpos3d_i rN(V), rN(V), rN(V), rN(V), rN(V) # [000] JIT: bailed completely because of <atpos3d_i>
+      1  atpos3d_i rN(V), rN(V), rN(V), rN(V), rN(V) # [004] JIT: bailed completely because of <atpos3d_i>
+      1  atpos3d_i rN(V), rN(V), rN(V), rN(V), rN(V) # [007] JIT: bailed completely because of <atpos3d_i>
+== bindposnd_i: exit 0; bindposnd_i, vmarray type object, 1000 times: refused: bindposnd_i requires a concrete object (got a  type object instead)
+   the log's lines that name the op, spaces squeezed, counted (1036113 lines in all):
+      3  bindposnd_i rN(V), rN(V), rN(V)
+      1  bindposnd_i rN(V), rN(V), rN(V) # [000] JIT: bailed completely because of <bindposnd_i>
+      1  bindposnd_i rN(V), rN(V), rN(V) # [004] JIT: bailed completely because of <bindposnd_i>
+      1  bindposnd_i rN(V), rN(V), rN(V) # [007] JIT: bailed completely because of <bindposnd_i>
+== bindpos2d_i: exit 0; bindpos2d_i, vmarray type object, 1000 times: refused: bindpos2d_i requires a concrete object (got a  type object instead)
+   the log's lines that name the op, spaces squeezed, counted (1036124 lines in all):
+      3  bindpos2d_i rN(V), rN(V), rN(V), rN(V)
+      1  bindpos2d_i rN(V), rN(V), rN(V), rN(V) # [000] JIT: bailed completely because of <bindpos2d_i>
+      1  bindpos2d_i rN(V), rN(V), rN(V), rN(V) # [004] JIT: bailed completely because of <bindpos2d_i>
+      1  bindpos2d_i rN(V), rN(V), rN(V), rN(V) # [007] JIT: bailed completely because of <bindpos2d_i>
+== bindpos3d_i: exit 0; bindpos3d_i, vmarray type object, 1000 times: refused: bindpos3d_i requires a concrete object (got a  type object instead)
+   the log's lines that name the op, spaces squeezed, counted (1036145 lines in all):
+      3  bindpos3d_i rN(V), rN(V), rN(V), rN(V), rN(V)
+      1  bindpos3d_i rN(V), rN(V), rN(V), rN(V), rN(V) # [000] JIT: bailed completely because of <bindpos3d_i>
+      1  bindpos3d_i rN(V), rN(V), rN(V), rN(V), rN(V) # [004] JIT: bailed completely because of <bindpos3d_i>
+      1  bindpos3d_i rN(V), rN(V), rN(V), rN(V), rN(V) # [007] JIT: bailed completely because of <bindpos3d_i>

@@ -721,3 +721,116 @@ Notes:
   `load.log`); builds with `PB_BUILD_MAX_LOAD=12`, no timing compared.
 - The C reference is still section 4's (`4af5a87b0`); the Step 6 rerun the rulings ask for comes after this
   fix and is not in this section (no spectest was run here).
+
+## 8. R30: OB223, the multi-index positional functions on a type object
+
+```
+Date:       2026-12-13
+MoarVM:     zig-p6opaque, 1a1e9d7b2 (R28's pointer) to f95602a80 (1 code commit)
+Rulings:    R29 (OB222's "atposnd_i" text accepted), R30 (OB223 fixed now, in OB23's shape) (plan, "After OB222";
+            spec rulings table; traces 7ade76f)
+Scripts:    ob-repro/P6O-OB223/run.sh (multi-index-type-object.nqp: 76 cases on a type object, 28 of them again
+            1000 times in one process, one control; po-r-base and po-r-asan, spesh and nospesh) and groups.py;
+            po-raw/t2/ob223-verify.sh (ob222-verify.sh with the names changed and OB222's probe again);
+            po-raw/t2/ob223-spesh-log.sh; po-raw/t2/unit.sh
+Records:    ob-repro/P6O-OB223/out (before; po-r-base and po-r-asan at c4238bbb2, the code of 1a1e9d7b2; the 76
+            cases and the control, run before the 1000-times cases were written), out-t2-ob223-prnt (before,
+            every case; po-r-prnt at 1a1e9d7b2) and out-t2-ob223 (the fix), each with groups.tsv (the cases
+            that did the same thing on one line); ob-repro/P6O-OB222/out-t2-ob223 (OB222's probe on the fix);
+            po-raw/t2/ob223-before, ob223-before-bind, ob223-after (unit); po-raw/t2/ob223/ (verify.log,
+            diff.log, diff-p6opaque*, the rows, cref-rows/, maketest/, spesh-log.txt); po-raw/builds.tsv
+Register:   OB223 (fixed, f95602a80)
+```
+
+**The defect.** `atposnd_*`, `atpos2d_*`, `atpos3d_*`, `bindposnd_*`, `bindpos2d_*` and `bindpos3d_*` (`_i`, `_u`,
+`_n`, `_s`, `_o`: thirty ops, interp.c 4504-4663) call `MVM_repr_at_pos_multidim_*`, `MVM_repr_at_pos_2d_*`,
+`MVM_repr_at_pos_3d_*` and the three bind forms (`src/6model/reprconv.c`), whose six static helpers
+(`at_pos_multidim`, `at_pos_2d`, `at_pos_3d`, `bind_pos_multidim`, `bind_pos_2d`, `bind_pos_3d`; 197-430 at
+`1a1e9d7b2`) passed `OBJECT_BODY` of the object to the REPR's `at_pos_multidim` / `bind_pos_multidim` without
+asking whether it is concrete. A type object has no body: VMArray's functions (which take one index and
+answer any other count with "A dynamic array can only be indexed with a single dimension") read the element
+count, the start and the slots pointer from the memory after it, MultiDimArray's the dimensions and the slots
+pointer.
+
+**OB23's shape and its texts.** OB23's commit is `b65a073ba` ("The positional and associative ops refuse a
+type object in JIT-compiled code (OB23, OB117)"): each of the 39 one-index `MVM_repr_*` functions does
+`CHECK_CONCRETE(obj, "<op>")` before it calls the REPR, that is `MVM_exception_throw_not_concrete`
+(`src/core/exceptions.c` 974) with the name of the interpreter's op: "%s requires a concrete object (got a %s
+type object instead)". The fix does the same in the six helpers; the name of the op (`atposnd_i` ...
+`bindpos3d_o`, the interpreter's names) is passed by each of the thirty functions, since a helper serves five
+ops. OB23 kept `MVM_repr_at_pos_o` and `MVM_repr_at_key_o` handing a type object back as null because the
+interpreter's `atpos_o` and `atkey_o` do so; the interpreter's multi-index `_o` ops do nothing of the kind
+(they call the function straight), so **the `_o` forms refuse like the others**.
+
+**The paths that reach the REPR's two functions** (read for one that goes round the check; none found):
+- The interpreter: the thirty ops call the thirty functions and nothing else (interp.c 4504-4663); the only
+  other callers of the functions in `src` are NativeRef.c's below (a grep for the six name stems).
+- The REPRs' `at_pos_multidim` / `bind_pos_multidim` slots are called from the six helpers only; VMArray's (C
+  and Zig) and MultiDimArray's own functions call each other on the body they were given.
+- The JIT has no form of any of the ops (a grep of `src/jit` and `src/spesh` for the six op stems and for
+  "multidim" finds nothing): a frame with one is not compiled ("JIT: bailed completely because of
+  <atposnd_i>", `jit/graph.c` 1629).
+- The specialiser has no rewrite of them: the specialised code keeps the op and the interpreter runs it.
+  `ob223/spesh-log.txt` (the `_i` op of each family 1000 times on a type object, po-r-base at the fix,
+  `MVM_SPESH_BLOCKING=1`, `MVM_SPESH_LOG`): the op stands in three specialisations of the log, each with the
+  JIT's "bailed completely" comment on it, and all 1000 calls are refused.
+- The read forms are `:pure` in `src/core/oplist` (as `elems`, `existspos` and `unbox_i` are, which throw
+  too), so the specialiser's dead-instruction pass may remove one whose result nothing uses, and then
+  nothing is refused; so it was before the fix for their other throws (an index out of range). Not changed;
+  the probe uses every result.
+- A read through a multi-dimensional reference (`decont_*`: `MVM_nativeref_read_multidim_*`, NativeRef.c
+  606-621) calls `MVM_repr_at_pos_multidim_*`, a write (`assign_*`: `MVM_nativeref_write_multidim_*`, 734-749)
+  `MVM_repr_bind_pos_multidim_*`: **they get the check by reuse**, with `atposnd_*`'s and `bindposnd_*`'s
+  text. `decont_i` of a multi-dimensional reference into a type object so gives "atposnd_i requires a
+  concrete object ...", the very text OB222's check in `MVM_nativeref_as_atomic_multidim_i` names (R29).
+
+**The probe before the fix** (`P6O-OB223/out`, `out-t2-ob223-prnt`; each type object is made at run time with
+a list of three integers after it; each case a process of its own; spesh and nospesh alike):
+
+| Cases | po-r-base, po-r-prnt | po-r-asan |
+|---|---|---|
+| VMArray type object: `atposnd_i`, `_u`, `_n`; `decont_*` of a `multidimref_*` reference (`read_i`, `_u`, `_n`) | returned 0, exit 0 | the same |
+| `atposnd_s`, `read_s`; `atposnd_o` | returned a null string; a null; exit 0 | the same |
+| `atpos2d_*`, `atpos3d_*`, `bindpos2d_*`, `bindpos3d_*` (20) | "A dynamic array can only be indexed with a single dimension", exit 0 | the same |
+| `bindposnd_*` (5), `assign_*` to a reference (`write_*`, 4) | exit 139 | "AddressSanitizer: SEGV", a WRITE in `memset` under `vmarray/storage.zig` `setSizeWith`; exit 66 |
+| MultiDimArray type object (two dimensions, three for the three-index ops): all 38 | exit 139 | "AddressSanitizer: SEGV", a READ in `indices_to_flat_index` (MultiDimArray.c) from `at_pos_multidim` or `bind_pos_multidim`, from reprconv.c's helper of the op; exit 66 |
+| the `_i` and `_o` forms, `read_i`, `write_i` 1000 times (28; po-r-prnt) | VMArray: `atposnd_i`, `read_i` 1000 times returned 0, `atposnd_o` 1000 times a null, the two- and three-index forms 1000 times the text about one dimension, `bindposnd_i`, `bindposnd_o`, `write_i` exit 139; MultiDimArray: all 14 exit 139 | not run before the fix |
+| `concrete` (control: for each REPR and each pair of a storing and a reading op, an array that exists; the store, then the read) | works (VMArray answers the two- and three-index ops with its text about one dimension) | the same |
+
+**The fix** (`f95602a80`, one commit): the six helpers take the op's name and do `CHECK_CONCRETE(obj,
+op_name)` before the indices are read (reprconv.c 203, 241, 278, 370, 404, 437); each of the thirty functions
+passes its op's name. The REPRs, NativeRef.c and interp.c are unchanged; reprconv.c is C in every build, so no
+Zig code has the fixed lines.
+
+| OB | Commit | Row (before → after) | Comparison (po-r-prnt = `1a1e9d7b2`, po-r-base = `f95602a80`) |
+|---|---|---|---|
+| 223 | `f95602a80` | unit rows in `reprconv_test.zig`, each case in a forked child, the type object in the nursery with a list right after it. "the multi-index positional functions refuse a type object with the op's text": the thirty functions on a type object of the integer array type (VMArray) and of a one-dimensional MultiDimArray type "Grid". "a read or a write through a reference to an element of an array type object is refused": `MVM_nativeref_read_*_i` and `MVM_nativeref_write_*_i` of a positional and of a multi-dimensional reference into both type objects, and into arrays that exist. On `1a1e9d7b2` (`ob223-before`): 60 of 60 functions fail (VMArray: `atposnd_i` returned, `bindposnd_i` SEGV, the other eight one-index-list forms "MVMArray: atpos I64 expected int register" / "bindpos ...", the twenty others the text about one dimension; Grid: the ten `nd` forms SEGV, the twenty others "Cannot access 1 dimension array with 2 indices" / "3 indices"), and the four multi-dimensional reference cases (VMArray: "read 0", a SEGV on the write; Grid: two SEGVs); the positional reference cases pass (OB23). With the three read helpers' check only (`ob223-before-bind`): the thirty bind forms and the two writes through a multi-dimensional reference fail, the rest pass. With all six (`ob223-after`): every case refused with "<op> requires a concrete object (got a BOOTIntArray type object instead)" / "... Grid ...", the arrays' cases read 41 and write 7; default and `-Dzig-reprs=false`: 388 of 400 tests pass, 12 skipped | diff.sh `--programs=all` exit 0 (identical); diff.sh `--programs=p6opaque`, the four settings, exit 0 (identical, census included), all 171 output and census files of the fix's side with the sha256 of Task 3's baseline (`ob223/diff-p6opaque-against-baseline.txt`); KB2 rows, KB2 part 2, KB3, spesh and nospesh: 0 differing lines each against po-r-prnt, and 0 each against po-b-base (`0db6c385c`; `ob223/cref-rows/`); nqp `make test` under po-r-base PASS (150 files, 13746 tests) |
+
+**No case of any comparison changed**: every output of both sides is identical, so no differential program,
+KB row or nqp test gives a multi-index op, or a multi-dimensional reference, a type object; the cases that now
+refuse are the probes'.
+
+**The probe on the fix** (`P6O-OB223/out-t2-ob223`, po-r-base and po-r-asan built at `f95602a80`, both
+settings): each of the 76 cases on a type object is refused with its op's text, "atposnd_i requires a concrete
+object (got a  type object instead)" ... "bindpos3d_o requires ..." (the types have no name); `read_*` gives
+`atposnd_*`'s text and `write_*` `bindposnd_*`'s; the 28 cases of 1000 times are refused 1000 times with the
+same one text each; every case exits 0 with the list after the type object as made (3 elements, 7 8 9) before
+and after two collections; no AddressSanitizer report in any of the 420 runs. `concrete` gives the same 77
+lines as before the fix on both prefixes and both settings.
+
+**OB222's probe on the fix** (`P6O-OB222/out-t2-ob223` against `out-t2-ob222`): the two cases that were
+OB223's change, on both prefixes and both settings, and nothing else: in `plain`, `atposnd_i` of the VMArray
+type object and `decont_i` of a multi-dimensional reference to it are refused with "atposnd_i requires a
+concrete object (got a  type object instead)" (they returned 0); `nd-store` (`bindposnd_i`) is refused with
+"bindposnd_i requires ...", exit 0, the list after the type object with its 3 elements (it was exit 139, and
+the SEGV under AddressSanitizer). No AddressSanitizer report is left in that probe, and every case exits 0.
+
+Notes:
+
+- The 1-minute load was 0.2 to 2.1 before every build and run (`builds.tsv`, `ob223/verify.log`, the unit
+  logs, the probes' `load.log`); builds with `PB_BUILD_MAX_LOAD=12`, no timing compared.
+- `P6O-OB223/out` holds the first run of the probe (77 cases a prefix and setting); the 28 cases of 1000 times
+  were added after it, and `out-t2-ob223-prnt` is the whole probe on the parent's build (no AddressSanitizer
+  build of the parent was left by then: po-r-asan had been rebuilt at the fix).
+- The C reference is still section 4's (`4af5a87b0`); the Step 6 rerun the rulings ask for comes after this
+  fix and is not in this section (no spectest was run here).

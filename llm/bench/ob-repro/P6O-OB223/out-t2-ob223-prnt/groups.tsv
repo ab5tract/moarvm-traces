@@ -1,0 +1,12 @@
+po-r-prnt	vmarray	spesh+nospesh	exit 0: returned 0 [list as made]	atposnd_i atposnd_u atposnd_n read_i read_u read_n
+po-r-prnt	vmarray	spesh+nospesh	exit 0: returned a null string [list as made]	atposnd_s read_s
+po-r-prnt	vmarray	spesh+nospesh	exit 0: returned a null [list as made]	atposnd_o
+po-r-prnt	vmarray	spesh+nospesh	exit 0: refused: A dynamic array can only be indexed with a single dimension [list as made]	atpos2d_i atpos2d_u atpos2d_n atpos2d_s atpos2d_o atpos3d_i atpos3d_u atpos3d_n atpos3d_s atpos3d_o bindpos2d_i bindpos2d_u bindpos2d_n bindpos2d_s bindpos2d_o bindpos3d_i bindpos3d_u bindpos3d_n bindpos3d_s bindpos3d_o
+po-r-prnt	vmarray	spesh+nospesh	exit 139: timeout: the monitored command dumped core [did not reach the end]	bindposnd_i bindposnd_u bindposnd_n bindposnd_s bindposnd_o write_i write_u write_n write_s
+po-r-prnt	multidim	spesh+nospesh	exit 139: timeout: the monitored command dumped core [did not reach the end]	atposnd_i atposnd_u atposnd_n atposnd_s atposnd_o atpos2d_i atpos2d_u atpos2d_n atpos2d_s atpos2d_o atpos3d_i atpos3d_u atpos3d_n atpos3d_s atpos3d_o bindposnd_i bindposnd_u bindposnd_n bindposnd_s bindposnd_o bindpos2d_i bindpos2d_u bindpos2d_n bindpos2d_s bindpos2d_o bindpos3d_i bindpos3d_u bindpos3d_n bindpos3d_s bindpos3d_o read_i read_u read_n read_s write_i write_u write_n write_s
+po-r-prnt	vmarray, 1000 times	spesh+nospesh	exit 0: 1000 times: returned 0 [list as made]	atposnd_i read_i
+po-r-prnt	vmarray, 1000 times	spesh+nospesh	exit 0: 1000 times: returned a null [list as made]	atposnd_o
+po-r-prnt	vmarray, 1000 times	spesh+nospesh	exit 0: 1000 times: refused: A dynamic array can only be indexed with a single dimension [list as made]	atpos2d_i atpos2d_o atpos3d_i atpos3d_o bindpos2d_i bindpos2d_o bindpos3d_i bindpos3d_o
+po-r-prnt	vmarray, 1000 times	spesh+nospesh	exit 139: timeout: the monitored command dumped core [did not reach the end]	bindposnd_i bindposnd_o write_i
+po-r-prnt	multidim, 1000 times	spesh+nospesh	exit 139: timeout: the monitored command dumped core [did not reach the end]	atposnd_i atposnd_o atpos2d_i atpos2d_o atpos3d_i atpos3d_o bindposnd_i bindposnd_o bindpos2d_i bindpos2d_o bindpos3d_i bindpos3d_o read_i write_i
+po-r-prnt	concrete	spesh+nospesh	exit 0, 77 lines of output	all

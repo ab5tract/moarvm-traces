@@ -1,0 +1,511 @@
+--- ob223 atposnd_i vmarray: P6O_OP=atposnd_i P6O_ARRAY=vmarray multi-index-type-object.nqp
+atposnd_i, vmarray type object: returned 0
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atposnd_u vmarray: P6O_OP=atposnd_u P6O_ARRAY=vmarray multi-index-type-object.nqp
+atposnd_u, vmarray type object: returned 0
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atposnd_n vmarray: P6O_OP=atposnd_n P6O_ARRAY=vmarray multi-index-type-object.nqp
+atposnd_n, vmarray type object: returned 0
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atposnd_s vmarray: P6O_OP=atposnd_s P6O_ARRAY=vmarray multi-index-type-object.nqp
+atposnd_s, vmarray type object: returned a null string
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atposnd_o vmarray: P6O_OP=atposnd_o P6O_ARRAY=vmarray multi-index-type-object.nqp
+atposnd_o, vmarray type object: returned a null
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atpos2d_i vmarray: P6O_OP=atpos2d_i P6O_ARRAY=vmarray multi-index-type-object.nqp
+atpos2d_i, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atpos2d_u vmarray: P6O_OP=atpos2d_u P6O_ARRAY=vmarray multi-index-type-object.nqp
+atpos2d_u, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atpos2d_n vmarray: P6O_OP=atpos2d_n P6O_ARRAY=vmarray multi-index-type-object.nqp
+atpos2d_n, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atpos2d_s vmarray: P6O_OP=atpos2d_s P6O_ARRAY=vmarray multi-index-type-object.nqp
+atpos2d_s, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atpos2d_o vmarray: P6O_OP=atpos2d_o P6O_ARRAY=vmarray multi-index-type-object.nqp
+atpos2d_o, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atpos3d_i vmarray: P6O_OP=atpos3d_i P6O_ARRAY=vmarray multi-index-type-object.nqp
+atpos3d_i, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atpos3d_u vmarray: P6O_OP=atpos3d_u P6O_ARRAY=vmarray multi-index-type-object.nqp
+atpos3d_u, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atpos3d_n vmarray: P6O_OP=atpos3d_n P6O_ARRAY=vmarray multi-index-type-object.nqp
+atpos3d_n, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atpos3d_s vmarray: P6O_OP=atpos3d_s P6O_ARRAY=vmarray multi-index-type-object.nqp
+atpos3d_s, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 atpos3d_o vmarray: P6O_OP=atpos3d_o P6O_ARRAY=vmarray multi-index-type-object.nqp
+atpos3d_o, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 bindposnd_i vmarray: P6O_OP=bindposnd_i P6O_ARRAY=vmarray multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindposnd_u vmarray: P6O_OP=bindposnd_u P6O_ARRAY=vmarray multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindposnd_n vmarray: P6O_OP=bindposnd_n P6O_ARRAY=vmarray multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindposnd_s vmarray: P6O_OP=bindposnd_s P6O_ARRAY=vmarray multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindposnd_o vmarray: P6O_OP=bindposnd_o P6O_ARRAY=vmarray multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos2d_i vmarray: P6O_OP=bindpos2d_i P6O_ARRAY=vmarray multi-index-type-object.nqp
+bindpos2d_i, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 bindpos2d_u vmarray: P6O_OP=bindpos2d_u P6O_ARRAY=vmarray multi-index-type-object.nqp
+bindpos2d_u, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 bindpos2d_n vmarray: P6O_OP=bindpos2d_n P6O_ARRAY=vmarray multi-index-type-object.nqp
+bindpos2d_n, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 bindpos2d_s vmarray: P6O_OP=bindpos2d_s P6O_ARRAY=vmarray multi-index-type-object.nqp
+bindpos2d_s, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 bindpos2d_o vmarray: P6O_OP=bindpos2d_o P6O_ARRAY=vmarray multi-index-type-object.nqp
+bindpos2d_o, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 bindpos3d_i vmarray: P6O_OP=bindpos3d_i P6O_ARRAY=vmarray multi-index-type-object.nqp
+bindpos3d_i, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 bindpos3d_u vmarray: P6O_OP=bindpos3d_u P6O_ARRAY=vmarray multi-index-type-object.nqp
+bindpos3d_u, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 bindpos3d_n vmarray: P6O_OP=bindpos3d_n P6O_ARRAY=vmarray multi-index-type-object.nqp
+bindpos3d_n, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 bindpos3d_s vmarray: P6O_OP=bindpos3d_s P6O_ARRAY=vmarray multi-index-type-object.nqp
+bindpos3d_s, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 bindpos3d_o vmarray: P6O_OP=bindpos3d_o P6O_ARRAY=vmarray multi-index-type-object.nqp
+bindpos3d_o, vmarray type object: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 read_i vmarray: P6O_OP=read_i P6O_ARRAY=vmarray multi-index-type-object.nqp
+read_i, vmarray type object: returned 0
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 read_u vmarray: P6O_OP=read_u P6O_ARRAY=vmarray multi-index-type-object.nqp
+read_u, vmarray type object: returned 0
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 read_n vmarray: P6O_OP=read_n P6O_ARRAY=vmarray multi-index-type-object.nqp
+read_n, vmarray type object: returned 0
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 read_s vmarray: P6O_OP=read_s P6O_ARRAY=vmarray multi-index-type-object.nqp
+read_s, vmarray type object: returned a null string
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 write_i vmarray: P6O_OP=write_i P6O_ARRAY=vmarray multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 write_u vmarray: P6O_OP=write_u P6O_ARRAY=vmarray multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 write_n vmarray: P6O_OP=write_n P6O_ARRAY=vmarray multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 write_s vmarray: P6O_OP=write_s P6O_ARRAY=vmarray multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atposnd_i multidim: P6O_OP=atposnd_i P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atposnd_u multidim: P6O_OP=atposnd_u P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atposnd_n multidim: P6O_OP=atposnd_n P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atposnd_s multidim: P6O_OP=atposnd_s P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atposnd_o multidim: P6O_OP=atposnd_o P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atpos2d_i multidim: P6O_OP=atpos2d_i P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atpos2d_u multidim: P6O_OP=atpos2d_u P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atpos2d_n multidim: P6O_OP=atpos2d_n P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atpos2d_s multidim: P6O_OP=atpos2d_s P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atpos2d_o multidim: P6O_OP=atpos2d_o P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atpos3d_i multidim: P6O_OP=atpos3d_i P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atpos3d_u multidim: P6O_OP=atpos3d_u P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atpos3d_n multidim: P6O_OP=atpos3d_n P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atpos3d_s multidim: P6O_OP=atpos3d_s P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 atpos3d_o multidim: P6O_OP=atpos3d_o P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindposnd_i multidim: P6O_OP=bindposnd_i P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindposnd_u multidim: P6O_OP=bindposnd_u P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindposnd_n multidim: P6O_OP=bindposnd_n P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindposnd_s multidim: P6O_OP=bindposnd_s P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindposnd_o multidim: P6O_OP=bindposnd_o P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos2d_i multidim: P6O_OP=bindpos2d_i P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos2d_u multidim: P6O_OP=bindpos2d_u P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos2d_n multidim: P6O_OP=bindpos2d_n P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos2d_s multidim: P6O_OP=bindpos2d_s P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos2d_o multidim: P6O_OP=bindpos2d_o P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos3d_i multidim: P6O_OP=bindpos3d_i P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos3d_u multidim: P6O_OP=bindpos3d_u P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos3d_n multidim: P6O_OP=bindpos3d_n P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos3d_s multidim: P6O_OP=bindpos3d_s P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 bindpos3d_o multidim: P6O_OP=bindpos3d_o P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 read_i multidim: P6O_OP=read_i P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 read_u multidim: P6O_OP=read_u P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 read_n multidim: P6O_OP=read_n P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 read_s multidim: P6O_OP=read_s P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 write_i multidim: P6O_OP=write_i P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 write_u multidim: P6O_OP=write_u P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 write_n multidim: P6O_OP=write_n P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 write_s multidim: P6O_OP=write_s P6O_ARRAY=multidim multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot atposnd_i vmarray: P6O_OP=atposnd_i P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+atposnd_i, vmarray type object, 1000 times: returned 0
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot atposnd_o vmarray: P6O_OP=atposnd_o P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+atposnd_o, vmarray type object, 1000 times: returned a null
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot atpos2d_i vmarray: P6O_OP=atpos2d_i P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+atpos2d_i, vmarray type object, 1000 times: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot atpos2d_o vmarray: P6O_OP=atpos2d_o P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+atpos2d_o, vmarray type object, 1000 times: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot atpos3d_i vmarray: P6O_OP=atpos3d_i P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+atpos3d_i, vmarray type object, 1000 times: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot atpos3d_o vmarray: P6O_OP=atpos3d_o P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+atpos3d_o, vmarray type object, 1000 times: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot bindposnd_i vmarray: P6O_OP=bindposnd_i P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot bindposnd_o vmarray: P6O_OP=bindposnd_o P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot bindpos2d_i vmarray: P6O_OP=bindpos2d_i P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+bindpos2d_i, vmarray type object, 1000 times: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot bindpos2d_o vmarray: P6O_OP=bindpos2d_o P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+bindpos2d_o, vmarray type object, 1000 times: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot bindpos3d_i vmarray: P6O_OP=bindpos3d_i P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+bindpos3d_i, vmarray type object, 1000 times: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot bindpos3d_o vmarray: P6O_OP=bindpos3d_o P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+bindpos3d_o, vmarray type object, 1000 times: refused: A dynamic array can only be indexed with a single dimension
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot read_i vmarray: P6O_OP=read_i P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+read_i, vmarray type object, 1000 times: returned 0
+the list after the type object: returned 3 (7 8 9)
+after two collections: 3 (7 8 9)
+end
+exit: 0
+--- ob223 hot write_i vmarray: P6O_OP=write_i P6O_ARRAY=vmarray P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot atposnd_i multidim: P6O_OP=atposnd_i P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot atposnd_o multidim: P6O_OP=atposnd_o P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot atpos2d_i multidim: P6O_OP=atpos2d_i P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot atpos2d_o multidim: P6O_OP=atpos2d_o P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot atpos3d_i multidim: P6O_OP=atpos3d_i P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot atpos3d_o multidim: P6O_OP=atpos3d_o P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot bindposnd_i multidim: P6O_OP=bindposnd_i P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot bindposnd_o multidim: P6O_OP=bindposnd_o P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot bindpos2d_i multidim: P6O_OP=bindpos2d_i P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot bindpos2d_o multidim: P6O_OP=bindpos2d_o P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot bindpos3d_i multidim: P6O_OP=bindpos3d_i P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot bindpos3d_o multidim: P6O_OP=bindpos3d_o P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot read_i multidim: P6O_OP=read_i P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 hot write_i multidim: P6O_OP=write_i P6O_ARRAY=multidim P6O_ROUNDS=1000 multi-index-type-object.nqp
+timeout: the monitored command dumped core
+exit: 139
+--- ob223 concrete: P6O_OP=all P6O_ARRAY=concrete multi-index-type-object.nqp
+bindposnd_i, vmarray: returned stored
+atposnd_i, vmarray: returned 4
+bindposnd_u, vmarray: returned stored
+atposnd_u, vmarray: returned 4
+bindposnd_n, vmarray: returned stored
+atposnd_n, vmarray: returned 4.5
+bindposnd_s, vmarray: returned stored
+atposnd_s, vmarray: returned the string 'four'
+bindposnd_o, vmarray: returned stored
+atposnd_o, vmarray: returned an object
+bindpos2d_i, vmarray: refused: A dynamic array can only be indexed with a single dimension
+atpos2d_i, vmarray: refused: A dynamic array can only be indexed with a single dimension
+bindpos2d_u, vmarray: refused: A dynamic array can only be indexed with a single dimension
+atpos2d_u, vmarray: refused: A dynamic array can only be indexed with a single dimension
+bindpos2d_n, vmarray: refused: A dynamic array can only be indexed with a single dimension
+atpos2d_n, vmarray: refused: A dynamic array can only be indexed with a single dimension
+bindpos2d_s, vmarray: refused: A dynamic array can only be indexed with a single dimension
+atpos2d_s, vmarray: refused: A dynamic array can only be indexed with a single dimension
+bindpos2d_o, vmarray: refused: A dynamic array can only be indexed with a single dimension
+atpos2d_o, vmarray: refused: A dynamic array can only be indexed with a single dimension
+bindpos3d_i, vmarray: refused: A dynamic array can only be indexed with a single dimension
+atpos3d_i, vmarray: refused: A dynamic array can only be indexed with a single dimension
+bindpos3d_u, vmarray: refused: A dynamic array can only be indexed with a single dimension
+atpos3d_u, vmarray: refused: A dynamic array can only be indexed with a single dimension
+bindpos3d_n, vmarray: refused: A dynamic array can only be indexed with a single dimension
+atpos3d_n, vmarray: refused: A dynamic array can only be indexed with a single dimension
+bindpos3d_s, vmarray: refused: A dynamic array can only be indexed with a single dimension
+atpos3d_s, vmarray: refused: A dynamic array can only be indexed with a single dimension
+bindpos3d_o, vmarray: refused: A dynamic array can only be indexed with a single dimension
+atpos3d_o, vmarray: refused: A dynamic array can only be indexed with a single dimension
+write_i, vmarray: returned stored
+read_i, vmarray: returned 4
+write_u, vmarray: returned stored
+read_u, vmarray: returned 4
+write_n, vmarray: returned stored
+read_n, vmarray: returned 4.5
+write_s, vmarray: returned stored
+read_s, vmarray: returned the string 'four'
+bindposnd_i, multidim: returned stored
+atposnd_i, multidim: returned 4
+bindposnd_u, multidim: returned stored
+atposnd_u, multidim: returned 4
+bindposnd_n, multidim: returned stored
+atposnd_n, multidim: returned 4.5
+bindposnd_s, multidim: returned stored
+atposnd_s, multidim: returned the string 'four'
+bindposnd_o, multidim: returned stored
+atposnd_o, multidim: returned an object
+bindpos2d_i, multidim: returned stored
+atpos2d_i, multidim: returned 4
+bindpos2d_u, multidim: returned stored
+atpos2d_u, multidim: returned 4
+bindpos2d_n, multidim: returned stored
+atpos2d_n, multidim: returned 4.5
+bindpos2d_s, multidim: returned stored
+atpos2d_s, multidim: returned the string 'four'
+bindpos2d_o, multidim: returned stored
+atpos2d_o, multidim: returned an object
+bindpos3d_i, multidim: returned stored
+atpos3d_i, multidim: returned 4
+bindpos3d_u, multidim: returned stored
+atpos3d_u, multidim: returned 4
+bindpos3d_n, multidim: returned stored
+atpos3d_n, multidim: returned 4.5
+bindpos3d_s, multidim: returned stored
+atpos3d_s, multidim: returned the string 'four'
+bindpos3d_o, multidim: returned stored
+atpos3d_o, multidim: returned an object
+write_i, multidim: returned stored
+read_i, multidim: returned 4
+write_u, multidim: returned stored
+read_u, multidim: returned 4
+write_n, multidim: returned stored
+read_n, multidim: returned 4.5
+write_s, multidim: returned stored
+read_s, multidim: returned the string 'four'
+end
+exit: 0

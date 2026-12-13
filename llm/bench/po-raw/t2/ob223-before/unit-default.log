@@ -1,0 +1,545 @@
+load 0.18 2026-12-13 20:44:55 zig build unit-test --summary all 
+unit-test
++- run test repr-test 208 pass, 2 fail (210 total)
+error: 'test.reprconv_test.test.the multi-index positional functions refuse a type object with the op's text' failed:
+       child output lacks "Unhandled exception: atposnd_i requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 0):
+       the list right after the type object: yes
+       returned
+       
+       function of atposnd_i on a vmarray type object
+       child output lacks "Unhandled exception: atposnd_u requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: MVMArray: atpos I64 expected int register
+       
+       function of atposnd_u on a vmarray type object
+       child output lacks "Unhandled exception: atposnd_n requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: MVMArray: atpos I64 expected int register
+       
+       function of atposnd_n on a vmarray type object
+       child output lacks "Unhandled exception: atposnd_s requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: MVMArray: atpos I64 expected int register
+       
+       function of atposnd_s on a vmarray type object
+       child output lacks "Unhandled exception: atposnd_o requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: MVMArray: atpos I64 expected int register
+       
+       function of atposnd_o on a vmarray type object
+       child output lacks "Unhandled exception: atpos2d_i requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of atpos2d_i on a vmarray type object
+       child output lacks "Unhandled exception: atpos2d_u requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of atpos2d_u on a vmarray type object
+       child output lacks "Unhandled exception: atpos2d_n requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of atpos2d_n on a vmarray type object
+       child output lacks "Unhandled exception: atpos2d_s requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of atpos2d_s on a vmarray type object
+       child output lacks "Unhandled exception: atpos2d_o requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of atpos2d_o on a vmarray type object
+       child output lacks "Unhandled exception: atpos3d_i requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of atpos3d_i on a vmarray type object
+       child output lacks "Unhandled exception: atpos3d_u requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of atpos3d_u on a vmarray type object
+       child output lacks "Unhandled exception: atpos3d_n requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of atpos3d_n on a vmarray type object
+       child output lacks "Unhandled exception: atpos3d_s requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of atpos3d_s on a vmarray type object
+       child output lacks "Unhandled exception: atpos3d_o requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of atpos3d_o on a vmarray type object
+       child output lacks "Unhandled exception: bindposnd_i requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of bindposnd_i on a vmarray type object
+       child output lacks "Unhandled exception: bindposnd_u requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: MVMArray: bindpos I64 expected int register
+       
+       function of bindposnd_u on a vmarray type object
+       child output lacks "Unhandled exception: bindposnd_n requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: MVMArray: bindpos I64 expected int register
+       
+       function of bindposnd_n on a vmarray type object
+       child output lacks "Unhandled exception: bindposnd_s requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: MVMArray: bindpos I64 expected int register
+       
+       function of bindposnd_s on a vmarray type object
+       child output lacks "Unhandled exception: bindposnd_o requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: MVMArray: bindpos I64 expected int register
+       
+       function of bindposnd_o on a vmarray type object
+       child output lacks "Unhandled exception: bindpos2d_i requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of bindpos2d_i on a vmarray type object
+       child output lacks "Unhandled exception: bindpos2d_u requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of bindpos2d_u on a vmarray type object
+       child output lacks "Unhandled exception: bindpos2d_n requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of bindpos2d_n on a vmarray type object
+       child output lacks "Unhandled exception: bindpos2d_s requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of bindpos2d_s on a vmarray type object
+       child output lacks "Unhandled exception: bindpos2d_o requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of bindpos2d_o on a vmarray type object
+       child output lacks "Unhandled exception: bindpos3d_i requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of bindpos3d_i on a vmarray type object
+       child output lacks "Unhandled exception: bindpos3d_u requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of bindpos3d_u on a vmarray type object
+       child output lacks "Unhandled exception: bindpos3d_n requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of bindpos3d_n on a vmarray type object
+       child output lacks "Unhandled exception: bindpos3d_s requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of bindpos3d_s on a vmarray type object
+       child output lacks "Unhandled exception: bindpos3d_o requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: A dynamic array can only be indexed with a single dimension
+       
+       function of bindpos3d_o on a vmarray type object
+       child output lacks "Unhandled exception: atposnd_i requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of atposnd_i on a multidim_array type object
+       child output lacks "Unhandled exception: atposnd_u requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of atposnd_u on a multidim_array type object
+       child output lacks "Unhandled exception: atposnd_n requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of atposnd_n on a multidim_array type object
+       child output lacks "Unhandled exception: atposnd_s requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of atposnd_s on a multidim_array type object
+       child output lacks "Unhandled exception: atposnd_o requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of atposnd_o on a multidim_array type object
+       child output lacks "Unhandled exception: atpos2d_i requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 2 indices
+       
+       function of atpos2d_i on a multidim_array type object
+       child output lacks "Unhandled exception: atpos2d_u requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 2 indices
+       
+       function of atpos2d_u on a multidim_array type object
+       child output lacks "Unhandled exception: atpos2d_n requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 2 indices
+       
+       function of atpos2d_n on a multidim_array type object
+       child output lacks "Unhandled exception: atpos2d_s requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 2 indices
+       
+       function of atpos2d_s on a multidim_array type object
+       child output lacks "Unhandled exception: atpos2d_o requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 2 indices
+       
+       function of atpos2d_o on a multidim_array type object
+       child output lacks "Unhandled exception: atpos3d_i requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 3 indices
+       
+       function of atpos3d_i on a multidim_array type object
+       child output lacks "Unhandled exception: atpos3d_u requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 3 indices
+       
+       function of atpos3d_u on a multidim_array type object
+       child output lacks "Unhandled exception: atpos3d_n requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 3 indices
+       
+       function of atpos3d_n on a multidim_array type object
+       child output lacks "Unhandled exception: atpos3d_s requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 3 indices
+       
+       function of atpos3d_s on a multidim_array type object
+       child output lacks "Unhandled exception: atpos3d_o requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 3 indices
+       
+       function of atpos3d_o on a multidim_array type object
+       child output lacks "Unhandled exception: bindposnd_i requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of bindposnd_i on a multidim_array type object
+       child output lacks "Unhandled exception: bindposnd_u requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of bindposnd_u on a multidim_array type object
+       child output lacks "Unhandled exception: bindposnd_n requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of bindposnd_n on a multidim_array type object
+       child output lacks "Unhandled exception: bindposnd_s requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of bindposnd_s on a multidim_array type object
+       child output lacks "Unhandled exception: bindposnd_o requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       function of bindposnd_o on a multidim_array type object
+       child output lacks "Unhandled exception: bindpos2d_i requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 2 indices
+       
+       function of bindpos2d_i on a multidim_array type object
+       child output lacks "Unhandled exception: bindpos2d_u requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 2 indices
+       
+       function of bindpos2d_u on a multidim_array type object
+       child output lacks "Unhandled exception: bindpos2d_n requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 2 indices
+       
+       function of bindpos2d_n on a multidim_array type object
+       child output lacks "Unhandled exception: bindpos2d_s requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 2 indices
+       
+       function of bindpos2d_s on a multidim_array type object
+       child output lacks "Unhandled exception: bindpos2d_o requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 2 indices
+       
+       function of bindpos2d_o on a multidim_array type object
+       child output lacks "Unhandled exception: bindpos3d_i requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 3 indices
+       
+       function of bindpos3d_i on a multidim_array type object
+       child output lacks "Unhandled exception: bindpos3d_u requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 3 indices
+       
+       function of bindpos3d_u on a multidim_array type object
+       child output lacks "Unhandled exception: bindpos3d_n requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 3 indices
+       
+       function of bindpos3d_n on a multidim_array type object
+       child output lacks "Unhandled exception: bindpos3d_s requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 3 indices
+       
+       function of bindpos3d_s on a multidim_array type object
+       child output lacks "Unhandled exception: bindpos3d_o requires a concrete object (got a Grid type object instead)
+       " (signal null, exit 1):
+       the list right after the type object: yes
+       Unhandled exception: Cannot access 1 dimension array with 3 indices
+       
+       function of bindpos3d_o on a multidim_array type object
+       expected 0, found 60
+error: 'test.reprconv_test.test.a read or a write through a reference to an element of an array type object is refused' failed:
+       child output lacks "Unhandled exception: atposnd_i requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal null, exit 0):
+       the list right after the type object: yes
+       read 0
+       returned
+       
+       a read through a multidim reference into a vmarray type object
+       child output lacks "Unhandled exception: bindposnd_i requires a concrete object (got a BOOTIntArray type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       a write through a multidim reference into a vmarray type object
+       child output lacks "Unhandled exception: atposnd_i requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       a read through a multidim reference into a multidim_array type object
+       child output lacks "Unhandled exception: bindposnd_i requires a concrete object (got a Grid type object instead)
+       " (signal .SEGV, exit null):
+       the list right after the type object: yes
+       
+       a write through a multidim reference into a multidim_array type object
+       expected 0, found 4
+failed command: ./.zig-cache/o/934d957209f38a06e4f88054afca22eb/repr-test --cache-dir=./.zig-cache --seed=0x80c92123 --listen=-
+
+Build Summary: 91/93 steps succeeded (1 failed); 386/400 tests passed (12 skipped, 2 failed)
+unit-test transitive failure
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options cached
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 7ms MaxRSS:36M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:38M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 7ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 4ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:38M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test shim-test 13 pass (13 total) 49ms MaxRSS:55M
+|  +- compile test shim-test fast native-native success 12s MaxRSS:502M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h success
+|     +- WriteFile moar success
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- compile lib moar fast native-native success 41s MaxRSS:776M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile jit/core_templates.h cached
+|     |  |  +- run exe expr_template_compiler (core_templates.h) cached
+|     |  |  |  +- compile exe expr_template_compiler safe native cached 9ms MaxRSS:41M
+|     |  |  +- run exe tiler_table_generator (tile_pattern.h) cached
+|     |  |     +- compile exe tiler_table_generator safe native cached 3ms MaxRSS:41M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile obj moar_zig fast native-native success 2s MaxRSS:210M
+|     |  |  +- options cached
+|     |  |  +- translate-c moar_c success 1s
+|     |  |  |  +- compile exe translate-c debug native cached 6ms MaxRSS:41M
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- run exe generate-def (aarch64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native cached 6ms MaxRSS:41M
+|     |  |  |  |  +- run exe generate-def (amdgcn.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (arm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (bpf.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (common.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (hexagon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (loongarch.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (mips.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (neon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (nvptx.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (powerpc.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (riscv.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (s390x.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (ve.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (wasm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86_64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (xcore.zig) cached
+|     |  |  |  |     +- compile exe generate-def debug native (reused)
+|     |  |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile lib uv fast native-native cached 13ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib tommath fast native-native cached 12ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib dyncall fast native-native cached 12ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib sha1 fast native-native cached 15ms MaxRSS:37M
+|     |  +- WriteFile cached
+|     |  +- compile lib cmp fast native-native cached 14ms MaxRSS:38M
+|     |  +- run exe minilua (emit.c) cached
+|     |  |  +- compile exe minilua fast native cached 16ms MaxRSS:40M
+|     |  +- run exe fill_prefix (config.c) success 7ms
+|     |  |  +- compile exe fill_prefix debug native cached 5ms MaxRSS:36M
+|     |  |  +- WriteFile config.c.in success
+|     |  +- compile obj moar_zig fast native-native (+3 more reused dependencies)
+|     |  +- compile lib uv fast native-native (reused)
+|     |  +- compile lib tommath fast native-native (reused)
+|     |  +- compile lib dyncall fast native-native (reused)
+|     |  +- compile lib sha1 fast native-native (reused)
+|     |  +- compile lib cmp fast native-native (reused)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
++- run test hash-str-test 103 pass, 7 skip (110 total) 815ms MaxRSS:58M
+|  +- compile test hash-str-test fast native-native success 22s MaxRSS:779M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options cached
+|     +- options (reused)
++- run test gc-test 62 pass, 5 skip (67 total) 380ms MaxRSS:63M
+|  +- compile test gc-test fast native-native success 14s MaxRSS:568M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options (reused)
++- run test repr-test 208 pass, 2 fail (210 total)
+   +- compile test repr-test fast native-native success 29s MaxRSS:942M
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- WriteFile moar (+2 more reused dependencies)
+      +- compile lib moar fast native-native (+24 more reused dependencies)
+      +- compile lib moar fast native-native (+24 more reused dependencies)
+      +- translate-c moar_c (+2 more reused dependencies)
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- options (reused)
+
+exit 1 20:46:12
