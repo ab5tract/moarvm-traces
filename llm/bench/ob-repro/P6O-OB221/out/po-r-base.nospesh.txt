@@ -1,0 +1,42 @@
+--- ob221 cas-uncomposed: P6O_CASE=cas-uncomposed atomic-type-object.nqp
+casattr: refused: P6opaque: must compose  before using get_attribute
+end
+exit: 0
+--- ob221 bind-class: P6O_CASE=bind-class atomic-type-object.nqp
+atomicbindattr: returned stored
+MoarVM panic: Internal error: invalid thread ID -2140201120 in GC work pass
+exit: 17
+--- ob221 cas-class: P6O_CASE=cas-class atomic-type-object.nqp
+casattr: returned not null
+after two collections
+end
+exit: 0
+--- ob221 bind-neighbour: P6O_CASE=bind-neighbour atomic-type-object.nqp
+neighbour before: 3 elements
+atomicbindattr: returned stored
+neighbour after: 3 elements
+MoarVM panic: Internal error: invalid thread ID 1886329088 in GC work pass
+exit: 17
+--- ob221 int-ref: P6O_CASE=int-ref atomic-type-object.nqp
+getattrref_i: returned a reference
+atomicload_i: returned 6288926838120
+cas_i: returned 6288926838120
+atomicinc_i: returned 6288926838120
+timeout: the monitored command dumped core
+exit: 139
+--- ob221 plain: P6O_CASE=plain atomic-type-object.nqp
+getattr: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'?
+bindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'?
+attrinited: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'?
+decont_i of a reference: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'?
+assign_i to a reference: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'?
+end
+exit: 0
+--- ob221 concrete: P6O_CASE=concrete atomic-type-object.nqp
+atomicbindattr: returned stored, 2 elements
+casattr: returned the expected value, now 3 elements
+atomicinc_i: returned 0
+cas_i: returned 1, now 5
+atomicload_i: returned 5
+end
+exit: 0

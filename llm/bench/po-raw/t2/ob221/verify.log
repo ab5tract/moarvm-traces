@@ -1,0 +1,55 @@
+2026-12-13 19:41:03 load 0.76 build po-r-base and po-r-asan at 27e61ceb1
+2026-12-13 19:41:49 CET	po-r-base	exit 0	46s	load 0.76	opts 	This is MoarVM version 2026.11-698-g27e61ceb1 built with JIT support	27e61ceb1
+2026-12-13 19:43:36 CET	po-r-asan	exit 0	107s	load 1.55	opts -Dasan=true	This is MoarVM version 2026.11-698-g27e61ceb1 built with JIT support	27e61ceb1
+2026-12-13 19:43:36 load 1.20 compare (diff.sh --programs=all, KB2/KB3 rows; po-r-prnt against po-r-base)
+diff.sh exit 0
+kb2-rows spesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-rows nospesh: 0 differing lines; 588 lines (parent), 588 (fix)
+kb2-part2 spesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb2-part2 nospesh: 0 differing lines; 117 lines (parent), 117 (fix)
+kb3 spesh: 0 differing lines; 357 lines (parent), 357 (fix)
+kb3 nospesh: 0 differing lines; 350 lines (parent), 350 (fix)
+2026-12-13 19:53:37 load 1.24 diff.sh --programs=p6opaque
+diff.sh: identical (3 runs a side; lines: p6opaque-attrs/spesh 1520 p6opaque-attrs/nospesh 1520 p6opaque-attrs/spesh-async 1520 p6opaque-attrs/nojit 1520 p6opaque-autoviv/spesh 63 p6opaque-autoviv/nospesh 63 p6opaque-autoviv/spesh-async 63 p6opaque-autoviv/nojit 63 p6opaque-box/spesh 706 p6opaque-bo
+diff.sh exit 0
+diff exit 0
+2026-12-13 19:57:06 load 1.08 KB2/KB3 rows, po-b-base against po-r-base
+kb2-rows spesh: 0 differing lines; 588 lines (base), 588 (head)
+kb2-rows nospesh: 0 differing lines; 588 lines (base), 588 (head)
+kb2-part2 spesh: 0 differing lines; 117 lines (base), 117 (head)
+kb2-part2 nospesh: 0 differing lines; 117 lines (base), 117 (head)
+kb3 spesh: 0 differing lines; 357 lines (base), 357 (head)
+kb3 nospesh: 0 differing lines; 350 lines (base), 350 (head)
+2026-12-13 19:59:47 load 1.20 nqp make test on po-r-base
+nqp	po-r-base	exit 0	17s	load 1.20	Files=150, Tests=13746, 16 wallclock secs ( 0.37 usr  0.15 sys + 13.74 cusr  1.45 csys = 15.71 CPU) Result: PASS 
+2026-12-13 20:00:05 load 1.12 probe OB221 on po-r-base and po-r-asan
+prefix	setting	case	exit	output
+po-r-base	spesh	ob221 cas-uncomposed: P6O_CASE=cas-uncomposed atomic-type-object.nqp	0	casattr: refused: Cannot bind attributes in a  type object. Did you forget a '.new'? | end
+po-r-base	spesh	ob221 bind-class: P6O_CASE=bind-class atomic-type-object.nqp	0	atomicbindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-base	spesh	ob221 cas-class: P6O_CASE=cas-class atomic-type-object.nqp	0	casattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-base	spesh	ob221 bind-neighbour: P6O_CASE=bind-neighbour atomic-type-object.nqp	0	neighbour before: 3 elements | atomicbindattr: refused: Cannot bind attributes in a  type object. Did you forget a '.new'? | neighbour after: 3 elements | neighbour after two collections: 3 elements, the first a | end
+po-r-base	spesh	ob221 int-ref: P6O_CASE=int-ref atomic-type-object.nqp	0	getattrref_i: returned a reference | atomicload_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | cas_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | atomicinc_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-base	spesh	ob221 plain: P6O_CASE=plain atomic-type-object.nqp	0	getattr: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | bindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | attrinited: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | decont_i of a reference: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | assign_i to a reference: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | end
+po-r-base	spesh	ob221 concrete: P6O_CASE=concrete atomic-type-object.nqp	0	atomicbindattr: returned stored, 2 elements | casattr: returned the expected value, now 3 elements | atomicinc_i: returned 0 | cas_i: returned 1, now 5 | atomicload_i: returned 5 | end
+po-r-base	nospesh	ob221 cas-uncomposed: P6O_CASE=cas-uncomposed atomic-type-object.nqp	0	casattr: refused: Cannot bind attributes in a  type object. Did you forget a '.new'? | end
+po-r-base	nospesh	ob221 bind-class: P6O_CASE=bind-class atomic-type-object.nqp	0	atomicbindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-base	nospesh	ob221 cas-class: P6O_CASE=cas-class atomic-type-object.nqp	0	casattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-base	nospesh	ob221 bind-neighbour: P6O_CASE=bind-neighbour atomic-type-object.nqp	0	neighbour before: 3 elements | atomicbindattr: refused: Cannot bind attributes in a  type object. Did you forget a '.new'? | neighbour after: 3 elements | neighbour after two collections: 3 elements, the first a | end
+po-r-base	nospesh	ob221 int-ref: P6O_CASE=int-ref atomic-type-object.nqp	0	getattrref_i: returned a reference | atomicload_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | cas_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | atomicinc_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-base	nospesh	ob221 plain: P6O_CASE=plain atomic-type-object.nqp	0	getattr: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | bindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | attrinited: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | decont_i of a reference: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | assign_i to a reference: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | end
+po-r-base	nospesh	ob221 concrete: P6O_CASE=concrete atomic-type-object.nqp	0	atomicbindattr: returned stored, 2 elements | casattr: returned the expected value, now 3 elements | atomicinc_i: returned 0 | cas_i: returned 1, now 5 | atomicload_i: returned 5 | end
+po-r-asan	spesh	ob221 cas-uncomposed: P6O_CASE=cas-uncomposed atomic-type-object.nqp	0	casattr: refused: Cannot bind attributes in a  type object. Did you forget a '.new'? | end
+po-r-asan	spesh	ob221 bind-class: P6O_CASE=bind-class atomic-type-object.nqp	0	atomicbindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-asan	spesh	ob221 cas-class: P6O_CASE=cas-class atomic-type-object.nqp	0	casattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-asan	spesh	ob221 bind-neighbour: P6O_CASE=bind-neighbour atomic-type-object.nqp	0	neighbour before: 3 elements | atomicbindattr: refused: Cannot bind attributes in a  type object. Did you forget a '.new'? | neighbour after: 3 elements | neighbour after two collections: 3 elements, the first a | end
+po-r-asan	spesh	ob221 int-ref: P6O_CASE=int-ref atomic-type-object.nqp	0	getattrref_i: returned a reference | atomicload_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | cas_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | atomicinc_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-asan	spesh	ob221 plain: P6O_CASE=plain atomic-type-object.nqp	0	getattr: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | bindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | attrinited: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | decont_i of a reference: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | assign_i to a reference: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | end
+po-r-asan	spesh	ob221 concrete: P6O_CASE=concrete atomic-type-object.nqp	0	atomicbindattr: returned stored, 2 elements | casattr: returned the expected value, now 3 elements | atomicinc_i: returned 0 | cas_i: returned 1, now 5 | atomicload_i: returned 5 | end
+po-r-asan	nospesh	ob221 cas-uncomposed: P6O_CASE=cas-uncomposed atomic-type-object.nqp	0	casattr: refused: Cannot bind attributes in a  type object. Did you forget a '.new'? | end
+po-r-asan	nospesh	ob221 bind-class: P6O_CASE=bind-class atomic-type-object.nqp	0	atomicbindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-asan	nospesh	ob221 cas-class: P6O_CASE=cas-class atomic-type-object.nqp	0	casattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-asan	nospesh	ob221 bind-neighbour: P6O_CASE=bind-neighbour atomic-type-object.nqp	0	neighbour before: 3 elements | atomicbindattr: refused: Cannot bind attributes in a  type object. Did you forget a '.new'? | neighbour after: 3 elements | neighbour after two collections: 3 elements, the first a | end
+po-r-asan	nospesh	ob221 int-ref: P6O_CASE=int-ref atomic-type-object.nqp	0	getattrref_i: returned a reference | atomicload_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | cas_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | atomicinc_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | after two collections | end
+po-r-asan	nospesh	ob221 plain: P6O_CASE=plain atomic-type-object.nqp	0	getattr: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | bindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | attrinited: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | decont_i of a reference: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'? | assign_i to a reference: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'? | end
+po-r-asan	nospesh	ob221 concrete: P6O_CASE=concrete atomic-type-object.nqp	0	atomicbindattr: returned stored, 2 elements | casattr: returned the expected value, now 3 elements | atomicinc_i: returned 0 | cas_i: returned 1, now 5 | atomicload_i: returned 5 | end
+2026-12-13 20:00:13 load 1.11 done

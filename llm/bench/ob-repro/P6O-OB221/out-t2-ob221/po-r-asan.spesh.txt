@@ -1,0 +1,45 @@
+--- ob221 cas-uncomposed: P6O_CASE=cas-uncomposed atomic-type-object.nqp
+casattr: refused: Cannot bind attributes in a  type object. Did you forget a '.new'?
+end
+exit: 0
+--- ob221 bind-class: P6O_CASE=bind-class atomic-type-object.nqp
+atomicbindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'?
+after two collections
+end
+exit: 0
+--- ob221 cas-class: P6O_CASE=cas-class atomic-type-object.nqp
+casattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'?
+after two collections
+end
+exit: 0
+--- ob221 bind-neighbour: P6O_CASE=bind-neighbour atomic-type-object.nqp
+neighbour before: 3 elements
+atomicbindattr: refused: Cannot bind attributes in a  type object. Did you forget a '.new'?
+neighbour after: 3 elements
+neighbour after two collections: 3 elements, the first a
+end
+exit: 0
+--- ob221 int-ref: P6O_CASE=int-ref atomic-type-object.nqp
+getattrref_i: returned a reference
+atomicload_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'?
+cas_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'?
+atomicinc_i: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'?
+after two collections
+end
+exit: 0
+--- ob221 plain: P6O_CASE=plain atomic-type-object.nqp
+getattr: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'?
+bindattr: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'?
+attrinited: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'?
+decont_i of a reference: refused: Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'?
+assign_i to a reference: refused: Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'?
+end
+exit: 0
+--- ob221 concrete: P6O_CASE=concrete atomic-type-object.nqp
+atomicbindattr: returned stored, 2 elements
+casattr: returned the expected value, now 3 elements
+atomicinc_i: returned 0
+cas_i: returned 1, now 5
+atomicload_i: returned 5
+end
+exit: 0

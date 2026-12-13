@@ -523,3 +523,98 @@ Note: the first chain of OB218 was stopped at 11:49 because the edit of `contain
 working tree for about 40 seconds while its po-r-base build ran; the edit was taken out (saved as a patch), the
 chain started again, and the edit put back after its builds (`ob218/cycle-stopped.log`). The OB219 "before" unit
 row ran between the two, on that tree (the row, without the `containers.c` change).
+
+## 6. R26: OB221, the attribute atomics on a type object
+
+```
+Date:       2026-12-13
+MoarVM:     zig-p6opaque, 1bc60f5ed (Task 3's pointer) to 27e61ceb1 (1 code commit)
+Ruling:     R26 (plan, "The author's rulings after Task 3"; spec rulings table); R25 for OB220
+Scripts:    ob-repro/P6O-OB221/run.sh (atomic-type-object.nqp, seven cases, po-r-base and po-r-asan, spesh and
+            nospesh); po-raw/t2/ob221-verify.sh (the builds at the fix, compare.sh, diff.sh --programs=p6opaque,
+            cref/rows.sh, maketest.sh, probe.sh); po-raw/t2/unit.sh
+Records:    ob-repro/P6O-OB221/out (before, at 1bc60f5ed) and out-t2-ob221 (the fix); po-raw/t2/ob221-before,
+            ob221-before-cas, ob221-before-ref, ob221-after (unit); po-raw/t2/ob221/ (verify.log, diff.log,
+            diff-p6opaque*, the rows, cref-rows/, maketest/, posref-type-object.*); po-raw/builds.tsv
+Register:   OB220 (R25: open, register only), OB221 (fixed, 27e61ceb1), OB222 (new, open)
+```
+
+**The defect.** `atomicbindattr_o` and `casattr_o` (`src/core/interp.c` 5226-5237) call
+`MVM_repr_atomic_bind_attr_o` and `MVM_repr_casattr_o` (`src/6model/reprconv.c` 915-934), and the integer
+atomics of an attribute reference (`atomicload_i`, `atomicstore_i`, `cas_i`, `atomicinc_i`, `atomicdec_i`,
+`atomicadd_i`, through `native_ref_as_atomic_i` in `containers.c`) call `MVM_nativeref_as_atomic_attribute_i`
+(`src/6model/reprs/NativeRef.c` 764). Each passed `OBJECT_BODY` of its object to the REPR's
+`attribute_as_atomic` without asking whether the object is concrete; `attrref` (NativeRef.c 424) makes a
+reference to an attribute of a type object without asking. P6opaque's `attribute_as_atomic` (the only one)
+calls `MVM_p6opaque_real_data` on that "body" first: for a type object (24 bytes) it reads the word after it
+as the replaced pointer and answers an address after the type object, or wherever that word points.
+
+**Who reaches the three entry points** (read for the fix): the two ops have no specialised form and no JIT
+form (`grep casattr\|atomicbindattr src/spesh src/jit`: nothing; a frame with one is not compiled), so the
+interpreter's call is the only one; the integer atomics are `MVM_6model_container_*` functions in the
+interpreter and in the JIT alike (`jit/graph.c` 406-414), all through `native_ref_as_atomic_i`.
+`attribute_as_atomic` has no other caller (`grep -rn attribute_as_atomic src`).
+
+**The probe before the fix** (`P6O-OB221/out`, po-r-base and po-r-asan built at `1bc60f5ed`; spesh and nospesh):
+
+| Case | po-r-base | po-r-asan |
+|---|---|---|
+| `cas-uncomposed` (`casattr` on an uncomposed type object) | "P6opaque: must compose  before using get_attribute", after the read past the type object (both settings) | the same |
+| `bind-class` (`atomicbindattr` on the class's own type object, then two collections) | "stored", then spesh: no more output until the 120 s timeout (exit 124); nospesh: "MoarVM panic: Internal error: invalid thread ID -2140201120 in GC work pass" (exit 17) | "stored", then the timeout (exit 124) in both settings |
+| `cas-class` (`casattr`, expected null) | "returned not null" (the word found there; nothing stored), exit 0 | the same |
+| `bind-neighbour` (a type made at run time, a list allocated right after it) | "stored"; spesh: the list then reads as a type object ("elems requires a concrete object (got a NQPArray type object instead)", exit 1); nospesh: 3 elements, then the collection panics "invalid thread ID 1886329088" (exit 17) | "stored", then "elems requires a concrete object (got a NQPArray type object instead)" (exit 1), both settings |
+| `int-ref` (`getattrref_i` of `$!i` of the type object; `atomicload_i`, `cas_i`, `atomicinc_i`) | each returns a pointer's value (5678773046120 with spesh, 6288926838120 without), then exit 139 | each returns a pointer's value (139268275964392, 139197058779624), then "AddressSanitizer: SEGV on unknown address", a READ in `gc.collect.markCollectable` (`collect.zig:632`), exit 66 |
+| `plain` (control: `getattr`, `bindattr`, `attrinited`, `decont_i` and `assign_i` through a reference, all of the type object) | refused: "Cannot look up attributes in a P6OHolder type object. Did you forget a '.new'?" (getattr, attrinited, decont_i), "Cannot bind attributes in a P6OHolder type object. Did you forget a '.new'?" (bindattr, assign_i) | the same |
+| `concrete` (control: the atomics on an object) | work | work |
+
+AddressSanitizer sees none of the stores themselves (the nursery and the second generation's pages are the
+VM's own blocks); its one report is the crash that follows. What the stored pointer overwrites is the next
+object's header word of owner, flags and size (`$!x`, the first attribute, lies 8 bytes into the "body"),
+hence "invalid thread ID" and the list that reads as a type object; `$!i` lies on the next object's STable
+pointer, which `atomicinc_i` increments.
+
+**The fix** (`27e61ceb1`, one commit): the three entry points refuse a type object, as `get_attribute` and
+`bind_attribute` are guarded in the interpreter (interp.c 1850-2084) and in reprconv.c (829-901), with their
+texts. `MVM_repr_atomic_bind_attr_o` and `MVM_repr_casattr_o` (they store): "Cannot bind attributes in a %s
+type object. Did you forget a '.new'?". `MVM_nativeref_as_atomic_attribute_i` (one function under the loads
+and the stores): "Cannot look up attributes in a %s type object. Did you forget a '.new'?", what a read
+through the same reference gets from `MVM_repr_get_attr_i`. The checks are in the callers because
+`attribute_as_atomic` is given the body, not the object: P6opaque.c is unchanged, and the Zig P6opaque of
+Task 4 has nothing to mirror. Which of the two texts each entry point takes is this task's choice within the
+ruling ("the same check and message"); the author may want the lookup text for `casattr`, or the bind text
+for the reference.
+
+| OB | Commit | Row (before → after) | Comparison (po-r-prnt = `1bc60f5ed`, po-r-base = `27e61ceb1`) |
+|---|---|---|---|
+| 221 | `27e61ceb1` | unit row "an atomic operation on an attribute of a type object is refused" (`p6opaque_test.zig`; a type object of a composed type in the nursery with a list right after it; each of `MVM_repr_atomic_bind_attr_o`, `MVM_repr_casattr_o` and `MVM_6model_container_atomic_load_i` of an attribute reference, on the type object and on an object). On `1bc60f5ed` (`ob221-before`): atomic bind "the list right after the type object: yes", "the list's header and STable: changed", returned. With the bind's check only (`ob221-before-cas`): compare-and-swap returned. With both of reprconv.c's (`ob221-before-ref`): the integer load returned. With the three (`ob221-after`, default and `-Dzig-reprs=false`): refused with the texts above, the object's cases return; 385 of 397 tests pass, 12 skipped, in both selections | diff.sh `--programs=all` exit 0 (identical); diff.sh `--programs=p6opaque`, the four settings, exit 0 (identical, census included), and all 171 output and census files of the fix's side have the sha256 of Task 3's baseline (`po-raw/base/repeat-1-sha256.txt`; `ob221/diff-p6opaque-against-baseline.txt`); KB2 rows, KB2 part 2, KB3, spesh and nospesh: 0 differing lines each against po-r-prnt, and 0 each against po-b-base (`0db6c385c`; `ob221/cref-rows/`); nqp `make test` under po-r-base PASS (150 files, 13746 tests) |
+
+**No case of any comparison changed**: none of the differential programs or the KB rows runs an atomic on a
+type object (`p6opaque-autoviv.nqp`'s atomics are all on the object `$cell`), so nothing "now refuses"
+there; the cases that now refuse are the probe's.
+
+**The probe on the fix** (`P6O-OB221/out-t2-ob221`, po-r-base and po-r-asan built at `27e61ceb1`): every case
+exits 0 in both settings on both builds, no AddressSanitizer report. `cas-uncomposed`: "Cannot bind attributes
+in a  type object. Did you forget a '.new'?" (the type has no name); `bind-class`, `cas-class`: "Cannot bind
+attributes in a P6OHolder type object. Did you forget a '.new'?", then the two collections run;
+`bind-neighbour`: refused, the list has 3 elements before and after the collections; `int-ref`:
+`atomicload_i`, `cas_i`, `atomicinc_i` each "Cannot look up attributes in a P6OHolder type object. Did you
+forget a '.new'?"; `plain` and `concrete` as before.
+
+Notes:
+
+- `po-base.md` section 6 lists `attribute_as_atomic`'s "must compose ... before using get_attribute" (P6opaque.c
+  533) as unreachable because "the interpreter refuses an attribute operation on a type object before it calls
+  the REPR". For the atomics that was not so (`cas-uncomposed` reached it); since `27e61ceb1` it is.
+- **OB222 (new, open, not fixed).** The integer atomics of a positional or multi-dimensional reference have the
+  same gap: `MVM_nativeref_as_atomic_positional_i` and `MVM_nativeref_as_atomic_multidim_i` (NativeRef.c
+  770-783) pass a type object's absent body to `pos_as_atomic` (VMArray in C and in Zig, MultiDimArray), which
+  reads the element count from the memory after it. One run (`po-raw/t2/ob221/posref-type-object.nqp`, `.out`):
+  `atomicload_i` of `atposref_i` of an int array type object answers "Index out of bounds in atomic operation on
+  array" where `decont_i` of the same reference answers "atpos_i requires a concrete object". R26 names the
+  attribute atomics, and the text to refuse with is another ("... requires a concrete object"), so it is
+  registered and left for the author's ruling.
+- OB220 (R25) is in the register now, from `po-base.md` 8.1: open, register only.
+- The C reference of section 4 (`4af5a87b0`) predates this commit; R26 asks for Step 6 again at the fix, which
+  this section does not contain (no spectest was run here).
+- The 1-minute load was 0.1 to 1.6 before every build and run (`builds.tsv`, `ob221/verify.log`, the probes'
+  `load.log`); builds with `PB_BUILD_MAX_LOAD=12`, no timing compared.

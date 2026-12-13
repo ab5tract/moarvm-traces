@@ -1,0 +1,10 @@
+--- po-r-prnt (This is MoarVM version 2026.11-697-g1bc60f5ed built with JIT support)
+atposref_i: returned a reference
+atomicload_i: refused: Index out of bounds in atomic operation on array
+decont_i: refused: atpos_i requires a concrete object (got a  type object instead)
+end
+--- po-r-base (This is MoarVM version 2026.11-698-g27e61ceb1 built with JIT support)
+atposref_i: returned a reference
+atomicload_i: refused: Index out of bounds in atomic operation on array
+decont_i: refused: atpos_i requires a concrete object (got a  type object instead)
+end
