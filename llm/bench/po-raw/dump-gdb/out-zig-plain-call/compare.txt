@@ -1,0 +1,6 @@
+expected: 1952 bytes (the object's line: 966 bytes, twice; then (Mixin), Stub, (Base))
+actual:   0 bytes (main.stderr)
+different at byte 0:
+  expected: b''
+  actual:   b''
+compare.py exit 1

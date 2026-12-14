@@ -1,0 +1,13 @@
+//! A dump that prints nothing: the red run of the dump's tests.
+const builtin = @import("builtin");
+const moar = @import("moar");
+const c = moar.c;
+
+pub fn dumpP6opaque(tc: [*c]c.MVMThreadContext, object: [*c]c.MVMObject) callconv(.c) void {
+    _ = tc;
+    _ = object;
+}
+
+comptime {
+    if (!builtin.is_test) @export(&dumpP6opaque, .{ .name = "MVM_dump_p6opaque" });
+}

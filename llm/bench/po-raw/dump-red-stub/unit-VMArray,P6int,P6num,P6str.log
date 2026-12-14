@@ -1,0 +1,245 @@
+load 0.27 2026-12-14 21:28:03 zig build unit-test --summary all -Ddebug-helpers=true -Dzig-reprs=VMArray,P6int,P6num,P6str 
+unit-test
++- run test repr-test 229 pass, 4 fail (233 total)
+error: 'test.p6opaque_test.dump_tests__struct_1316.test.the dump prints a mixed-in object with an attribute of every kind, a nested object and a cycle as the C does' failed:
+       ====== expected this output: =========
+       Mixin.new(#`(from Shared) $!unset, $!nested=Inner.new(#`(from InnerKey) $!outer=<already seen>, $!depth=2, $!self=<already seen>), $!type=(Base), $!again=<already seen>, $!uncomposed=Stub, $!list=VMArray (BOOTArray) 0x33b9120c2c0, $!code=0x33b91505a00 routine (frame/cuuid 12), $!anonymous=0x33b91505a48 <null> (<null>/cuuid <null>), $!text='text', $!empty='<null>', $!long='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'(...300 bytes), $!count=-1099511627779, $!narrow=-8, $!short=-30000, $!word=-1073741824, $!unsigned=1099511627783, $!byte=100, $!ushort=30000, $!uword=1073741824, $!big=0x10000000000, $!negative=0x-10000000000, $!small=-42 (small), $!ratio[152]=Num64, $!single[160]=Num32, $!handle[168]=Handle, #`(from Added) $!added=<already seen>)
+       Mixin.new(#`(from Shared) $!unset, $!nested=Inner.new(#`(from InnerKey) $!outer=<already seen>, $!depth=2, $!self=<already seen>), $!type=(Base), $!again=<already seen>, $!uncomposed=Stub, $!list=VMArray (BOOTArray) 0x33b9120c2c0, $!code=0x33b91505a00 routine (frame/cuuid 12), $!anonymous=0x33b91505a48 <null> (<null>/cuuid <null>), $!text='text', $!empty='<null>', $!long='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'(...300 bytes), $!count=-1099511627779, $!narrow=-8, $!short=-30000, $!word=-1073741824, $!unsigned=1099511627783, $!byte=100, $!ushort=30000, $!uword=1073741824, $!big=0x10000000000, $!negative=0x-10000000000, $!small=-42 (small), $!ratio[152]=Num64, $!single[160]=Num32, $!handle[168]=Handle, #`(from Added) $!added=<already seen>)
+       (Mixin)
+       Stub
+       (Base)
+       returned
+       ␃
+       
+       ======== instead found this: =========
+       returned
+       ␃
+       
+       ======================================
+       First difference occurs on line 1:
+       expected:
+       Mixin.new(#`(from Shared) $!unset, $!nested=Inner.new(#`(from InnerKey) $!outer=<already seen>, $!depth=2, $!self=<already seen>), $!type=(Base), $!again=<already seen>, $!uncomposed=Stub, $!list=VMArray (BOOTArray) 0x33b9120c2c0, $!code=0x33b91505a00 routine (frame/cuuid 12), $!anonymous=0x33b91505a48 <null> (<null>/cuuid <null>), $!text='text', $!empty='<null>', $!long='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'(...300 bytes), $!count=-1099511627779, $!narrow=-8, $!short=-30000, $!word=-1073741824, $!unsigned=1099511627783, $!byte=100, $!ushort=30000, $!uword=1073741824, $!big=0x10000000000, $!negative=0x-10000000000, $!small=-42 (small), $!ratio[152]=Num64, $!single[160]=Num32, $!handle[168]=Handle, #`(from Added) $!added=<already seen>)
+       ^ ('\x4d')
+       found:
+       returned
+       ^ ('\x72')
+       side: the Zig table, dumped by the Zig function
+error: 'test.p6opaque_test.dump_tests__struct_1316.test.the dump prints a code type object and a code object without a frame as any other object' failed:
+       ====== expected this output: =========
+       Holder.new(#`(from HolderKey) $!code_type=MVMCode (BOOTCode) 0x33b91390318, $!frameless=MVMCode (BOOTCode) 0x33b91505a00)
+       returned
+       ␃
+       
+       ======== instead found this: =========
+       returned
+       ␃
+       
+       ======================================
+       First difference occurs on line 1:
+       expected:
+       Holder.new(#`(from HolderKey) $!code_type=MVMCode (BOOTCode) 0x33b91390318, $!frameless=MVMCode (BOOTCode) 0x33b91505a00)
+       ^ ('\x48')
+       found:
+       returned
+       ^ ('\x72')
+       side: the Zig table, dumped by the Zig function
+error: 'test.p6opaque_test.dump_tests__struct_1316.test.the dump prints an unsigned native attribute as unsigned' failed:
+       ====== expected this output: =========
+       Counters.new(#`(from CountersKey) $!byte=200, $!ushort=60000, $!uword=2147483648, $!unsigned=9223372036854775813, $!signed=-56)
+       returned
+       ␃
+       
+       ======== instead found this: =========
+       returned
+       ␃
+       
+       ======================================
+       First difference occurs on line 1:
+       expected:
+       Counters.new(#`(from CountersKey) $!byte=200, $!ushort=60000, $!uword=2147483648, $!unsigned=9223372036854775813, $!signed=-56)
+       ^ ('\x43')
+       found:
+       returned
+       ^ ('\x72')
+       side: the Zig table, dumped by the Zig function
+error: 'test.p6opaque_test.dump_tests__struct_1316.test.the dump separates the attributes of a type that has as many as a type can have' failed:
+       ====== expected to start with: =========
+       Wide.new(#`(from WideKey) $!a=0, $!a=0, $!a=0, ␃
+       
+       ====== instead started with: ===========
+       returned
+       ␃
+       
+       ========= full output: ==============
+       returned
+       ␃
+       
+       ======================================
+       side: the Zig table, dumped by the Zig function
+failed command: ./.zig-cache/o/67a4d9298a96a87f717893e0e8371a03/repr-test --cache-dir=./.zig-cache --seed=0x9a8c51c --listen=-
+
+Build Summary: 91/93 steps succeeded (1 failed); 407/423 tests passed (12 skipped, 4 failed)
+unit-test transitive failure
++- run test cached
+|  +- compile test debug native cached 8ms MaxRSS:41M
+|     +- options cached
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 9ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 8ms MaxRSS:35M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:40M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 10ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:39M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 6ms MaxRSS:41M
+|     +- options (reused)
++- run test cached
+|  +- compile test debug native cached 5ms MaxRSS:41M
+|     +- options (reused)
++- run test shim-test 13 pass (13 total) 118ms MaxRSS:54M
+|  +- compile test shim-test fast native-native success 12s MaxRSS:502M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h cached
+|     +- WriteFile moar cached
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- compile lib moar fast native-native success 35s MaxRSS:779M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile jit/core_templates.h cached
+|     |  |  +- run exe expr_template_compiler (core_templates.h) cached
+|     |  |  |  +- compile exe expr_template_compiler safe native cached 7ms MaxRSS:41M
+|     |  |  +- run exe tiler_table_generator (tile_pattern.h) cached
+|     |  |     +- compile exe tiler_table_generator safe native cached 6ms MaxRSS:38M
+|     |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile obj moar_zig fast native-native success 2s MaxRSS:210M
+|     |  |  +- options cached
+|     |  |  +- translate-c moar_c cached
+|     |  |  |  +- compile exe translate-c debug native cached 8ms MaxRSS:41M
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- options cached
+|     |  |  |  |  +- run exe generate-def (aarch64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native cached 7ms MaxRSS:41M
+|     |  |  |  |  +- run exe generate-def (amdgcn.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (arm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (bpf.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (common.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (hexagon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (loongarch.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (mips.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (neon.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (nvptx.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (powerpc.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (riscv.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (s390x.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (ve.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (wasm.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86_64.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (x86.zig) cached
+|     |  |  |  |  |  +- compile exe generate-def debug native (reused)
+|     |  |  |  |  +- run exe generate-def (xcore.zig) cached
+|     |  |  |  |     +- compile exe generate-def debug native (reused)
+|     |  |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  |  +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     |  +- WriteFile cached
+|     |  +- compile lib uv fast native-native cached 16ms MaxRSS:34M
+|     |  +- WriteFile cached
+|     |  +- compile lib tommath fast native-native cached 15ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib dyncall fast native-native cached 12ms MaxRSS:40M
+|     |  +- WriteFile cached
+|     |  +- compile lib sha1 fast native-native cached 12ms MaxRSS:37M
+|     |  +- WriteFile cached
+|     |  +- compile lib cmp fast native-native cached 11ms MaxRSS:40M
+|     |  +- run exe minilua (emit.c) cached
+|     |  |  +- compile exe minilua fast native cached 14ms MaxRSS:40M
+|     |  +- run exe fill_prefix (config.c) cached
+|     |  |  +- compile exe fill_prefix debug native cached 9ms MaxRSS:41M
+|     |  |  +- WriteFile config.c.in cached
+|     |  +- compile obj moar_zig fast native-native (+3 more reused dependencies)
+|     |  +- compile lib uv fast native-native (reused)
+|     |  +- compile lib tommath fast native-native (reused)
+|     |  +- compile lib dyncall fast native-native (reused)
+|     |  +- compile lib sha1 fast native-native (reused)
+|     |  +- compile lib cmp fast native-native (reused)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
++- run test hash-str-test 103 pass, 7 skip (110 total) 801ms MaxRSS:58M
+|  +- compile test hash-str-test fast native-native success 22s MaxRSS:774M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options cached
+|     +- options (reused)
++- run test gc-test 62 pass, 5 skip (67 total) 398ms MaxRSS:63M
+|  +- compile test gc-test fast native-native success 14s MaxRSS:528M
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- WriteFile moar (+2 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- compile lib moar fast native-native (+24 more reused dependencies)
+|     +- translate-c moar_c (+2 more reused dependencies)
+|     +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+|     +- options (reused)
++- run test repr-test 229 pass, 4 fail (233 total)
+   +- compile test repr-test fast native-native success 32s MaxRSS:1G
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- WriteFile moar (+2 more reused dependencies)
+      +- compile lib moar fast native-native (+24 more reused dependencies)
+      +- compile lib moar fast native-native (+24 more reused dependencies)
+      +- translate-c moar_c (+2 more reused dependencies)
+      +- configure autoconf_at header build/config.h.in to gen/config.h (reused)
+      +- options (reused)
+
+exit 1 21:29:17

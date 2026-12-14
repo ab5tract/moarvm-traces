@@ -1,0 +1,35 @@
+perl Configure.pl --debug --zig=/usr/bin/zig --prefix=<scratch>/po-dump-z && make -j12 install, at c1324b6d9 + the held-back line, under systemd-run --user --scope -p MemoryMax=10G
+
+== Makefile
+19:ZIG             = /usr/bin/zig
+21:ZIG_BUILD_FLAGS = -Dconfig-h=src/gen/config.h -Dzstd=true -Doptimize=debug -Djit=true -Dlto=false -Ddebug-helpers=true
+CFLAGS    = -fwrapv -std=gnu99 -Wextra -Wall -Wno-unused-parameter -Wno-unused-function -Wno-missing-braces -Werror=pointer-arith -O3 -DNDEBUG -g3  -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC -DDEBUG_HELPERS -DMVM_HEAPSNAPSHOT_FORMAT=3 -D_GNU_SOURCE -DMVM_TRACING=$(TRACING) -DMVM_CGOTO=$(CGOTO)
+LDFLAGS   =  -O3 -DNDEBUG -g3 -Wl,-rpath,"/<scratch>/po-dump-z/lib"
+
+== first make: exit
+exit 2
+4757:linking libmoar.so
+4758:linking moar
+4759:/usr/bin/ld: ./libmoar.so: undefined reference to `__assert_single_arg'
+4760:collect2: error: ld returned 1 exit status
+4761:make: *** [Makefile:725: moar] Error 1
+
+== the in-tree libmoar.so of that make (linked; the executable was not)
+0000000000581420 T MVM_dump_p6opaque
+                 U __assert_single_arg
+
+== zig-out/lib/moar_zig.o of that make
+                 U __assert_single_arg
+0000000000180330 T MVM_dump_p6opaque
+
+== the same object built without -Ddebug-helpers (zig build zig-objects with the Makefile's other flags, to a scratch prefix)
+                 U __assert_single_arg
+(no MVM_dump_p6opaque)
+
+== second make, with LDFLAGS=<the Makefile's> -Wl,--allow-shlib-undefined on make's command line: exit 0
+1:linking moar
+moar --version: This is MoarVM version 2026.11-733-gc1324b6d9 built with JIT support
+nm -D --defined-only <scratch>/po-dump-z/lib/libmoar.so | grep -i dump_p6opaque:
+0000000000581420 T MVM_dump_p6opaque
+exported symbols: 3056
+moar nqp.moarvm -e 'say(6*7)' (stage0 of nqp): 42

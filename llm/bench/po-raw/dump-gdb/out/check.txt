@@ -1,0 +1,16 @@
+commit: f9f1f6178
+moar --version: This is MoarVM version 2026.11-729-gf9f1f6178 built with JIT support
+Makefile CFLAGS: CFLAGS    = -fwrapv -std=gnu99 -Wextra -Wall -Wno-unused-parameter -Wno-unused-function -Wno-missing-braces -Werror=pointer-arith -O3 -DNDEBUG -g3  -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC -DDEBUG_HELPERS -DMVM_HEAPSNAPSHOT_FORMAT=3 -D_GNU_SOURCE -DMVM_TRACING=$(TRACING) -DMVM_CGOTO=$(CGOTO)
+DEBUG_HELPERS in CFLAGS: 1
+dynamic symbols of libmoar.so with dump_p6opaque in the name:
+0000000000aabf08 B dump_p6opaque_seen
+0000000000aabef8 B dump_p6opaque_seen_alloc
+0000000000aabf00 B dump_p6opaque_seen_num
+00000000002e4950 T MVM_dump_p6opaque
+gdb: GNU gdb (GDB) 18.1
+main: gdb exit 0
+code-type: gdb exit 1
+frameless: gdb exit 1
+unsigned: gdb exit 0
+wide: gdb exit 0
+wide.stderr: 163868 bytes, 0 times ", ", 32768 times "$!a=0"
