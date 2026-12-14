@@ -46,6 +46,8 @@ review the same day. R8 is the controller's mechanical decision, not the author'
 | R28 | OB222 (positional/multidim reference int atomics on a type object) | fixed now, C and VMArray's Zig alike |
 | R29 | OB222's multidim text | accepted ("atposnd_i requires a concrete object ...") |
 | R30 | OB223 (reprconv multi-index positionals on a type object) | fixed now, OB23's shape |
+| R31 | OB224 (P6bigint -2**31 small or big by origin) | a bug, register only |
+| R32 | OB81 in the gate | its unit row in every selection is enough; no KB row |
 
 Task split: one task for everything but the hook (the author, 2026-12-11). Hunt bound: three hypotheses
 (the author, 2026-12-11).

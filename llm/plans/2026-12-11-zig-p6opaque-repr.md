@@ -237,6 +237,11 @@ a %s type object instead)" is accepted (R29). OB223 (the multi-index positional 
 never check concreteness) is fixed now in OB23's shape (R30): `CHECK_CONCRETE` in `at_pos_multidim`,
 `at_pos_2d`, `at_pos_3d` and the three bind forms; then the Step 6 rerun.
 
+**After Task 3's follow-ups (2026-12-14; spec R31-R32):** OB224 (P6bigint keeps -2**31 small or big by origin,
+so `unbox_u` wraps or refuses it) is a bug, register only (R31). OB81 is evidenced by its unit row in every
+selection; the gate gets no KB row for it (R32). The C reference is `f95602a80` (Step 6's third run, clean);
+the baseline to compare against is `po-base.md` section 10.
+
 ### Task 4: P6opaque in Zig, everything but the hook
 
 **Files:**
