@@ -1,0 +1,4 @@
+exported dynamic symbols (nm -D --defined-only | awk '{print $3}' | sort):
+  3049 exports-po-c-base.txt
+  3049 exports-po-o-base.txt
+cmp: equal

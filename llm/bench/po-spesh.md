@@ -1,0 +1,327 @@
+# P6opaque in Zig: the specialiser hook (Task 5)
+
+```
+Date:      2026-12-14
+Campaign:  P6opaque in Zig, Task 5 "The hook" (plan traces/llm/plans/2026-12-11-zig-p6opaque-repr.md; spec
+           traces/llm/specs/2026-12-11-zig-p6opaque-repr-design.md, section 3.9 and Review Focus 5)
+Measured:  MoarVM 8d4f9bac0 + the held-back line (branch zig-p6opaque)
+C reference: P6opaque.c of f95602a80, lines 2067-2751 (unchanged since; no C file of the library changes in
+           this task)
+Prefixes:  .superpowers/pb/po-c-base  -Dzig-reprs=VMArray,P6int,P6num,P6str           (the control: the hook is C)
+           .superpowers/pb/po-o-base  -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque  (the head: the hook is Zig)
+           both built at 8d4f9bac0 + the held-back line (po-raw/builds.tsv, rows of 2026-12-14 13:49 and 13:50;
+           po-raw/spesh-8d4f9bac0/build.tsv)
+nqp:       /tmp/claude-1000/tune-zig-prefix/bin/nqp-m with LD_LIBRARY_PATH=<prefix>/lib
+Rakudo:    /home/longwalker/code/raku/x.core/zmoarz/rakudo/rakudo-m, RAKUDO_NO_PRECOMPILATION=1
+Raw:       traces/llm/bench/po-raw/spesh-8d4f9bac0/, po-raw/spesh-before-hook/,
+           ob-repro/P6O-decont-container/
+Commits:   MoarVM 4b7e3a4d9 (the hook), 4707038b4 (the decision rows), 8d4f9bac0 (the slot, the emptied
+           list, the hook tests), all on 575413e4f
+```
+
+## 1. Result
+
+Every check of Step 3 passes. One defect of the C's hook was found and is not in the port (section 5); it
+needs the author's ruling, and so does what the table test now tells the linked table by (section 6).
+
+| Check | Result | Raw (`po-raw/spesh-8d4f9bac0/`) |
+|---|---|---|
+| `diff.sh --programs=p6opaque --settings="spesh nospesh spesh-async nojit"`, po-c-base against po-o-base, 3 runs a side | exit 0: identical; cross-read identical; **spesh census identical** (attrs 1480, autoviv 60, box 523, mixin 196, errors 119 lines); the four settings print the same lines | `diff-p6opaque.log`, `diff-p6opaque/` |
+| `diff.sh --programs=all`, the same settings | exit 0: identical; cross-read identical; spesh census identical (p6int 1855, p6num 178, p6str 133, p6-raku 490 lines); the four settings print the same lines | `diff-all.log`, `diff-all/` |
+| the control's census against the C baseline's (`base-review/*.census`, po-base.md 10) | equal, all five programs | `verify.log` |
+| `po-raw/unit.sh`, four selections, fresh cache | exit 0; in each 621 of 637 passed, 16 skipped; repr-test 226 of 226 | `unit/` |
+| the same with `-Doptimize=safe -Dstrip=false` | exit 0; the same counts; no "panic" in any of the eight logs | `unit-safe/` |
+| the table test's assertion on the linked table (section 6) | holds in the four selections | the same |
+| boot, `nqp-m -e 'say(42)'` under po-o-base (and po-c-base) | 42, exit 0 | `boot.txt` |
+| exported dynamic symbols, po-o-base against po-c-base | equal, 3049 names each | `exports*.txt` |
+| nqp `make test` under po-o-base | PASS, Files=150, Tests=13746 | `maketest/` |
+| the hook arms reached, po-o-base against po-c-base | every count equal, and equal to the C baseline's (section 2) | `coverage-po-*.txt` |
+| `zig fmt --check src/zig build.zig build/zig tools/zig` | clean | `verify.log` |
+| no `MVM_malloc`/`calloc`/`realloc`/`free` call under `src/zig/6model/reprs/` | none | `verify.log` |
+
+That po-o-base holds the Zig hook and po-c-base the C's: the probe of section 5 reads `own` once
+specialised on po-c-base and `held` on po-o-base (`ob-repro/P6O-decont-container/out/summary.tsv`), and the
+string `P6opaque copy_to: no REPR data`, which only the Zig P6opaque has, is in po-o-base's `libmoar.so`
+and not in po-c-base's (`spesh-8d4f9bac0/which-p6opaque.txt`).
+
+## 2. The steps
+
+### Step 1: the tests, failing first
+
+Three records under `po-raw/spesh-before-hook/`, each `po-raw/unit.sh` on the control selection:
+
+| Record | State of the tree | Result |
+|---|---|---|
+| `vtable/` | 575413e4f with `p6opaque_vtable_intended.tsv` emptied, no hook | exit 1: the table test fails, `spesh null` where the C dump has `spesh own`; 220 of 221 pass |
+| `rows/` | the decision rows and the twin test written, `spesh.zig` moved away | exit 1: repr-test does not compile, `unable to load "spesh.zig": FileNotFound` (the two other errors there, a parameter and a local named `box` that shadowed the import, were the test file's own and are fixed) |
+| `container/` | everything in place, the hook's `decontIsAFetch` line switched off | exit 1: the container test fails (`expected 632, found 905`: `decont_i` expected, `sp_p6oget_bi` found); 225 of 226 pass |
+
+What `p6opaque_test.zig` gained (226 tests in repr-test; 221 before):
+
+- **The decision of the unsigned big-integer unbox arm, row by row** (`bigIntegerUnboxDecision(.unsigned,
+  ...)`, the function the arm's decision was factored into: decline, fold a value, emit the read). Each
+  row runs with the object known to be concrete and not.
+
+  | Known body | Decision | The comment, as the C's `snprintf` prints it |
+  |---|---|---|
+  | small 5 | fold 5 | `unboxed literal to value 5` |
+  | small -1 | fold -1, the bits of 2\*\*64 - 1 | `unboxed literal to value -1` |
+  | small -2\*\*31 | fold -2147483648 | `unboxed literal to value -2147483648` |
+  | big 2\*\*63 | fold, the bits of 2\*\*63 | `unboxed literal to value -9223372036854775808` |
+  | big 2\*\*64 - 1 | fold, the bits of 2\*\*64 - 1 | `unboxed literal to value -1` |
+  | big 2\*\*64 | emit for a concrete object, decline for one not known to be | none |
+  | big -2\*\*63, big -2\*\*64, big -2\*\*31 | decline, concrete or not | none |
+  | no known body | emit for a concrete object, decline otherwise | none |
+
+  The comment of a fold is not compared with a string written in the test. `expectFoldComment` calls the C
+  library's `snprintf` twice: with the C's format literal and the C's argument (`body->u.smallint.value`,
+  or `mp_get_mag_u64(i)` converted to the `MVMint64` the C stores it in), and with the hook's format
+  constant (`spesh.zig`'s `unboxed_integer_comment`, the one the arm passes to
+  `MVM_spesh_graph_add_comment`) and the value the decision folds; the two texts must be equal. The C
+  prints the unsigned value with `%ld`, so 2\*\*63 reads as -9223372036854775808 and 2\*\*64 - 1 as -1:
+  reproduced, not corrected.
+- **The signed half of the same function** (`unbox_i`/`decont_i`, which programs reach): small -1; big
+  ±2\*\*62, 2\*\*63 - 1, -2\*\*63 fold; 2\*\*63, -(2\*\*63 + 1), ±2\*\*64 emit (decline when not known to be
+  concrete).
+- **`box_u`'s instruction** (`bigIntegerBoxOp`): `sp_fastbox_bu` for a type outside the int cache (place
+  -1), `sp_fastbox_bu_ic` for places 0 and 3; `sp_fastbox_bi` and `sp_fastbox_bi_ic` for `box_i`; each
+  opcode also held to the name the VM's op table has for it.
+- **A twin test on the hooks themselves** (beyond what the plan asks): the Zig hook and the linked
+  library's, which is the C's in the control selection, are handed the same made-up instructions, and what
+  each leaves is compared as text: the instruction and its operands, its comments in the order written,
+  each register's facts, whether its guard is kept and whether the instruction still reads it, what the
+  target is known to be, the spesh slots. The instruction is a specialiser graph made by hand with one
+  instruction and three registers (`MadeUpInstruction`); the type is one composed with a big integer as
+  its box target and then given that slot as its uint box target by hand, since compose never makes one.
+  24 rows: `unbox_u` and `decont_u` of a known 5, -1, 2\*\*63, 2\*\*64 - 1, 2\*\*64 (with and without the
+  concreteness fact), -2\*\*63, -2\*\*31 read from a string, an object known to be concrete and one not;
+  `box_u` of a known and an unknown value into a type outside and inside the int cache. The transcript
+  the two sides agree on is `spesh-8d4f9bac0/twin-transcript.txt`. It shows R14 and OB116 as ruled: the
+  declined rows keep no guard ("guard not used"), the folded and the emitted ones do.
+- **The container test** (section 5), on the Zig hook only.
+- **The table test's tail** (section 6).
+
+### Step 2: the port
+
+`src/zig/6model/reprs/p6opaque/spesh.zig`, 762 lines (the C's hook with its two helpers is 685,
+P6opaque.c 2067-2751), about 270 of them doc comments. `table.zig` declares
+`pub const spesh = spesh_file.spesh;`; `p6opaque_vtable_intended.tsv` is empty. No other file of the port
+changed but for header comments (`P6opaque.zig`, `table.zig`). `repr.zig` did not change.
+
+The arms, and where the port has one body for several of the C's:
+
+| C arms (P6opaque.c) | Zig |
+|---|---|
+| `create` 2106-2128 | `create` |
+| `getattr_o`/`getattrs_o` 2129-2178, `bindattr_o`/`bindattrs_o` 2278-2304 | `referenceAttribute(access, ...)`, one function per `Access` (get, bind) |
+| the eight native attribute arms, `getattr_i` ... `bindattrs_s`, 2179-2277 and 2305-2407 | `nativeAttribute(access, native, ...)`, driven by `nativeArm(access, native)`: the REPR, the instruction per width, and whether the comment is written before the arm decides |
+| `box_i` 2408-2442, `box_u` 2443-2478 | `boxBigInteger(signedness, ...)`; the instruction from `bigIntegerBoxOp` |
+| `box_n` 2479-2512, `box_s` 2513-2550 | `boxNative(native, ...)` |
+| `unbox_i`/`decont_i` 2551-2613, `unbox_u`/`decont_u` 2614-2683 | `unboxBigInteger(signedness, ...)`; the decision from `bigIntegerUnboxDecision` |
+| `unbox_n`/`decont_n` 2684-2716 | `unboxNum` |
+| `unbox_s`/`decont_s` 2717-2745 | `unboxStr` |
+| `default` 2746-2750 | the `else` of `spesh`'s switch |
+| `add_slot_name_comment` 2068-2087, `spesh_attr_name` 2088-2099 | `addSlotNameComment`, `attributeName` |
+
+Kept as the C has it, because the census reads it:
+
+- every comment's format, byte for byte: "%s of '%s' in %s of a %s", "%s of '%s' in %s", "%s of a %s"
+  (create: the op's name is read after the change, so it says `sp_fastcreate`), "box_i into a %s", "box_u
+  into a %s", "could have made literal", "box_n into a %s", "box_s into a %s", "would have known literal
+  value", "unboxed literal to value %ld", "%s a %s", "unboxed literal to value %f", "unboxed literal
+  string", "reprop %s unsupported in P6Opaque %s" (capital O);
+- the order of the calls that number things (`MVM_spesh_add_spesh_slot`, the comments);
+- which facts are relied on and when (`MVM_spesh_get_and_use_facts` against `MVM_spesh_get_facts`): the
+  attribute arms use the object's and the handle's facts before they decide; the signed unbox arm uses
+  the object's at once, the unsigned one only where it rewrites (R14, 5b1767821); the box arms use none;
+- the quirk of the integer reads: `getattr_i` and `getattr_u` write the slot-name comment before they look
+  at the REPR and the width, so a narrow attribute's instruction is commented and left; the other eight
+  native arms comment only what they rewrite (`NativeArm.comments_before_deciding`);
+- the decline conditions: X7 (a num32 box target is not lowered by `box_n` nor read by `sp_p6oget_n`),
+  R14, OB116 (`sp_fastbox_bu`), a type with a finalizer, more than one attribute, `initialize_slots`.
+
+The hook calls the Zig name lookup, `layout.tryGetSlot`. Its allocations are the graph's
+(`MVM_spesh_alloc`: operands and the inserted `sp_fastcreate`; the comments, which
+`MVM_spesh_graph_add_comment` copies). There is no `MVM_malloc`, `MVM_calloc`, `MVM_realloc` or `MVM_free`
+call under `src/zig/6model/reprs/` (`grep` in `spesh-8d4f9bac0/verify.log`).
+
+### Step 3: verification
+
+Both prefixes were rebuilt at 8d4f9bac0 + the held-back line with `po-raw/build.sh` (`PB_BUILD_MAX_LOAD=12`;
+no timed run in this task). Everything below ran one job at a time, the long ones under
+`systemd-run --user --scope -q -p MemoryMax=...`, with `ulimit -c 0`. `verify.log` has the order and the
+exit statuses.
+
+- **`diff.sh`, both sets, four settings.** The table of section 1 has the result lines. `diff.sh` compares
+  the census of every spesh run of the head with the base's; beside that, `verify.log` has a `cmp` of each
+  of the 27 census files of the head against the base's (15 of the p6opaque set, 12 of the old sets): all
+  equal. The control's census of run 1 is, for each of the five p6opaque programs, the file
+  `base-review/p6opaque-<program>.census` that Task 3 recorded on the C reference at f95602a80. No stderr
+  file of the 360 runs and the cross-reads has a byte. M4's caution (po-base.md 10.7: a difference in
+  autoviv's threaded blocks is rerun before it is read as the hook's) did not come up: there was no
+  difference. The outputs are kept as checksums (`diff-*/sha256.txt`, with `libmoar.log` and `load.log`),
+  as in Task 4's record.
+- **Unit tests.** `unit/unit.tsv` and `unit-safe/unit.tsv`, one row per selection; a fresh cache directory
+  each, so no test is reported from the checkout's cache.
+- **Exports, boot, make test, fmt, the allocator rule:** as the table says.
+
+### The hook's arms: reached by the census, or by unit rows only (Review Focus 5)
+
+`spesh-8d4f9bac0/coverage.sh` is `base-review/coverage.sh` (po-base.md 10.5) with the prefix as an
+argument: the whole specialiser log of one blocking run of each p6opaque program, every comment the hook
+writes counted with the instruction it stands on. Run on po-c-base (the C hook) and on po-o-base (the Zig
+hook): **the two files are equal, byte for byte** (`cmp`), and equal to `base-review/coverage.txt`, the C
+reference at f95602a80. So every arm the baseline reached is reached by the Zig hook the same number of
+times, with the same comment on the same instruction. The counts (the same for both prefixes):
+
+| Arm: what the instruction becomes | attrs | autoviv | box | mixin | serial | errors | total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| create: sp_fastcreate | 91 | 39 | 65 | 111 | 54 | 65 | 425 |
+| getattr_o: sp_get_o | 35 | 25 | 25 | 44 | 23 | 22 | 174 |
+| getattr_o: sp_getvt_o | 995 | 374 | 726 | 1072 | 585 | 794 | 4546 |
+| getattr_o: sp_getvc_o | 0 | 3 | 0 | 24 | 0 | 0 | 27 |
+| getattr_o: sp_p6oget_o (mixin) | 4 | 2 | 0 | 0 | 0 | 0 | 6 |
+| getattr_o: sp_p6ogetvt_o (mixin) | 2 | 2 | 0 | 51 | 0 | 0 | 55 |
+| getattr_o: sp_p6ogetvc_o (mixin) | 0 | 6 | 0 | 4 | 0 | 0 | 10 |
+| getattr_i: sp_p6oget_i | 351 | 176 | 215 | 288 | 228 | 275 | 1533 |
+| getattr_i: sp_p6oget_i32 | 27 | 15 | 16 | 10 | 20 | 18 | 106 |
+| getattr_u: sp_p6oget_u | 12 | 2 | 4 | 2 | 2 | 4 | 26 |
+| getattr_u: sp_p6oget_u32 | 16 | 6 | 9 | 6 | 6 | 9 | 52 |
+| getattr_n: sp_p6oget_n | 13 | 0 | 0 | 0 | 0 | 0 | 13 |
+| getattr_s: sp_p6oget_s | 123 | 61 | 79 | 129 | 77 | 89 | 558 |
+| bindattr_o: sp_bind_o | 306 | 128 | 240 | 315 | 158 | 227 | 1374 |
+| bindattr_o: sp_p6obind_o (mixin) | 4 | 0 | 0 | 34 | 0 | 0 | 38 |
+| bindattr_i: sp_p6obind_i | 363 | 149 | 199 | 322 | 207 | 242 | 1482 |
+| bindattr_i: sp_p6obind_i32 | 17 | 1 | 6 | 6 | 6 | 6 | 42 |
+| bindattr_u: sp_p6obind_u | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
+| bindattr_u: sp_p6obind_u32 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
+| bindattr_n: sp_p6obind_n | 17 | 0 | 0 | 0 | 2 | 2 | 21 |
+| bindattr_s: sp_p6obind_s | 55 | 14 | 28 | 28 | 23 | 31 | 179 |
+| getattr_i/_u of a narrow attribute: commented and left | 84 | 0 | 0 | 4 | 0 | 0 | 88 |
+| box_i: sp_fastbox_bi | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| box_i: sp_fastbox_bi_ic | 0 | 0 | 0 | 11 | 0 | 0 | 11 |
+| box_i: "could have made literal" | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| box_n: sp_fastcreate + sp_bind_n, into a P6opaque type (NumBox, Rakudo's Num) | 0 | 0 | 1 | 8 | 0 | 0 | 9 |
+| box_s: sp_fastcreate + sp_bind_s_nowb, into a P6opaque type (StrBox, Rakudo's Str) | 0 | 0 | 1 | 7 | 0 | 0 | 8 |
+| box_s: "would have known literal value" | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| unbox_i/decont_i: const_i64 (the fold) | 0 | 0 | 0 | 14 | 0 | 0 | 14 |
+| unbox_i/decont_i: sp_p6oget_bi | 0 | 0 | 6 | 7 | 0 | 0 | 13 |
+| unbox_n/decont_n: const_n64 (the fold) | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| unbox_n/decont_n: sp_p6oget_n | 0 | 0 | 4 | 9 | 0 | 0 | 13 |
+| unbox_s/decont_s: sp_getspeshslot (the fold) | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| unbox_s/decont_s: sp_p6oget_s | 0 | 0 | 4 | 4 | 0 | 0 | 8 |
+| default: "reprop ... unsupported in P6Opaque" | 131 | 65 | 145 | 66 | 75 | 75 | 557 |
+| **box_u: sp_fastbox_bu** | 0 | 0 | 0 | 0 | 0 | 0 | **0** |
+| **box_u: sp_fastbox_bu_ic** | 0 | 0 | 0 | 0 | 0 | 0 | **0** |
+| **unbox_u/decont_u: sp_p6oget_bu** (and its fold and its decline, which the log cannot name) | 0 | 0 | 0 | 0 | 0 | 0 | **0** |
+
+The box_n and box_s rows count only the comments that name a P6opaque type; the script's own rows count
+P6num's and P6str's too (`box_n into a BOOTNum` 3, `box_s into a BOOTStr` 555, `box_s into a str` 3,
+the same on both prefixes), since those hooks write the same text. The script's row for a commented
+attribute instruction that carries the comment after its operands is 0 in every program, as in the
+baseline. These counts are of the whole log, nqp's and Rakudo's own frames included; the census, which
+keeps the programs' own routines, is what `diff.sh` holds equal line for line.
+
+**Evidenced by the census and the coverage counts:** every arm but the three in bold: create; the
+reference reads in their six forms and the reference binds in their two; the native reads and binds of
+every kind at 64 bits and of the integers at 32; the narrow integer read that is commented and left; box_i
+in both forms and its literal comment; box_n and box_s and the string's literal comment; the folds and the
+reads of unbox/decont for i, n and s; the default arm.
+
+**Not counted by the log:** the paths on which an arm declines without a comment (a flattened attribute
+read as a reference, a num32 attribute or box target, a narrow integer bind, a type with a finalizer or
+with more than one attribute at a box, an object not known to be concrete). They write nothing, so the
+coverage script cannot count them, and this record does not list which of them the programs carry. Where
+a program has such an instruction, the census shows it unchanged in the same place on both sides; where
+none has, the path is held by reading the port against the C only.
+
+Unit rows only (no program can make the type; the author's ruling after Task 3, po-base.md 10.5):
+`box_u`'s `sp_fastbox_bu` and `sp_fastbox_bu_ic`, and of `unbox_u`/`decont_u` the decline of a known big
+negative, the fold into `const_i64` and `sp_p6oget_bu`. They are held by the decision rows and, beyond the
+ruling, by the twin test on the hooks themselves (Step 1), which compares the Zig arm with the C arm in
+the control selection.
+
+## 3. What `repr.zig` needed
+
+Nothing.
+
+## 4. Built differently from the plan
+
+- **The slot is set in `p6opaque/table.zig`, not `P6opaque.zig`** (po-port.md section 4: the table lives
+  there so that the tests can build it).
+- **Three commits in another grouping than the plan's** ("tests; spesh.zig + the slot; tsv"), so that every
+  commit builds and passes its tests in the four selections: the hook's file first, referenced by nothing
+  (4b7e3a4d9); the decision rows, which import it (4707038b4); then the slot, the emptied list, the twin
+  and container tests and the table test's tail together (8d4f9bac0), because emptying the list and
+  setting the slot change what the table test can go by (section 6).
+- **`freeEncodedName` frees through `moar.mvm_allocator`**, not through the REPR's `Source`: the block is
+  `MVM_string_utf8_encode_C_string`'s, the VM's, whatever allocator the REPR's own blocks have. It is
+  encoded only when the specialiser logs, as in the C.
+- **The unused argument of one comment is not passed.** The C's "unboxed literal string" call hands
+  `MVM_spesh_graph_add_comment` a format without a directive and one argument (`result`), which the
+  function never reads. The Zig call passes none; the text is the same.
+- **The twin test on made-up instructions** is more than the plan's unit rows (Step 1). It needs one field
+  of the instance set in the test (`spesh_log_fh`, opened on /dev/null, so that the comments are written)
+  and a REPR data patched by hand.
+
+## 5. The standing rule: a defect of the C's hook
+
+**The decont of a container type is rewritten into a read of the type's own box target.**
+
+- *What the C does.* `decont_i`, `decont_u`, `decont_n` and `decont_s` are, for a concrete object whose
+  type has a container spec, the spec's `fetch_i`/`_u`/`_n`/`_s` (`MVM_6model_container_decont_*`,
+  containers.c 934-970): the native value of what the container holds. For any other object they are the
+  unbox. The specialiser hands every `decont_*` of a known type to the REPR's hook without asking for a
+  container spec (optimize.c `post_inline_visit_bb`, "possible decont that would be an unbox", 2733-2745),
+  and P6opaque's hook does not ask either (P6opaque.c 2551-2745): for a type with the box target it
+  rewrites the instruction into `sp_p6oget_bi`/`_bu`/`_n`/`_s`, or folds a known object's own box target.
+- *Reproduced.* `ob-repro/P6O-decont-container/decont-container-box.nqp`: a P6opaque type with
+  `value_desc_cont`, `$!value`, `$!descriptor` and a str and a num box target of its own; a container
+  holding a box of "held" (99.5) whose own box targets are "own" (7.5). On po-c-base `decont_s` and
+  `decont_n` read held and 99.5 without the specialiser and on the first call, and **own and 7.5 once
+  specialised** (`out/summary.tsv`; the same with the JIT off, in a run that was not kept).
+- *Reach.* A type that is a container and has a box target. Rakudo's `Scalar` has no box target and its
+  box types no container spec, so nothing in Rakudo or nqp is known to reach it; a hand-made type does.
+  The signed big-integer arm (`decont_i` of a container with a P6bigint box target) has the same shape and
+  was not run. The sibling in the P6 family's hooks (a P6str type with the `code_pair` spec,
+  `decont-container-p6str.nqp`) reads held in every setting: not reproduced there by that program, and
+  not looked into further.
+- *The port.* Not copied: `spesh.zig`'s `decontIsAFetch` leaves a `decont_*` of a type with a container
+  spec as it is (no comment, no fact relied on); `unbox_*` of the same type is lowered as before, since
+  the unbox reads the box target whatever the type is. On po-o-base the probe reads held and 99.5 in
+  every setting. The C is not changed.
+- *What it costs the comparison.* Nothing in the census: no program has such a type, and the census of
+  the two prefixes is equal (section 2). The two hooks differ on that one shape only; the container test
+  holds the Zig side to it.
+- *For the author to rule:* whether this is a bug (then: a number in `cfix-open-bugs.md`, the fix in the
+  C, in the hook or at the caller in optimize.c, which would cover the P6 family's hooks too), or the
+  hook's contract (then `decontIsAFetch` and its test go, a five-line change).
+
+Nothing else in the hook was found to be wrong.
+
+## 6. What the table test tells the linked table by
+
+Task 4's fix wave (po-port.md section 7, M2) made the table test hold the library side to the build's
+selection: the linked table must be the C's exactly when the selection does not name P6opaque, or the twin
+tests would compare the Zig code with itself. It told the two tables apart by the dump, which differed in
+the one slot the Zig table lacked. With the hook ported the two tables dump alike, slot for slot, and the
+libraries are stripped and export the same names: nothing structural tells them apart from the test binary.
+
+The test now asks the linked hook the one thing the two hooks do differently (section 5): the `decont_s`
+of a container type on a made-up instruction. The C's rewrites it, the Zig one leaves it
+(`hookRewritesTheDecontOfAContainer`). The assertion holds in the four selections (Step 3).
+
+This rests on a defect that is recorded and not fixed. If the C is fixed, the test fails in the two
+selections whose P6opaque is C (it expects the C to rewrite), loudly, and needs another way to tell. One
+that would not rest on behaviour: a constant exported by the Zig object in every selection that names the
+selected REPRs (one more exported name, in both prefixes alike). That is a shape the spec does not give,
+so it is not built here.
+
+## 7. State at hand-back
+
+- MoarVM `zig-p6opaque` at 8d4f9bac0 plus the traces pointer commit after it; nothing pushed, nothing
+  merged.
+- `git diff --stat`: `build/sources.list | 1 +`, the held-back line, in the working tree and not committed.
+- Prefixes `po-c-base` and `po-o-base` are at 8d4f9bac0 + the held-back line.
+- Untracked and not added: `.superpowers/`, `tools/lib/MAST/Ops.rakumod`; in traces,
+  `ob-repro/KB2-repossession/out-part2-final*`.

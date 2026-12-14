@@ -1,0 +1,178 @@
+# What the Zig hook and the C hook (the linked library's; control selection
+# VMArray,P6int,P6num,P6str, at 8d4f9bac0 + the held-back line) both leave of the made-up
+# instructions of the twin test. From the repr-test binary of that selection run with
+# P6OPAQUE_TEST_TRANSCRIPTS=1 (all 226 tests passed).
+unbox_u of a known 5, stored small (5):
+    const_i64 r0, 5 (as unsigned 5)
+    # unboxed literal to value 5
+    r0: flags 2, guard used, not read by the instruction
+    r1: flags 11, guard used, not read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    r0 is known to be 5
+    spesh slots: 0
+unbox_u of a known -1, stored small (-1):
+    const_i64 r0, -1 (as unsigned 18446744073709551615)
+    # unboxed literal to value -1
+    r0: flags 2, guard used, not read by the instruction
+    r1: flags 11, guard used, not read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    r0 is known to be -1
+    spesh slots: 0
+unbox_u of a known 2**63, stored big (not negative, 64 bits):
+    const_i64 r0, -9223372036854775808 (as unsigned 9223372036854775808)
+    # unboxed literal to value -9223372036854775808
+    r0: flags 2, guard used, not read by the instruction
+    r1: flags 11, guard used, not read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    r0 is known to be -9223372036854775808
+    spesh slots: 0
+unbox_u of a known 2**64 - 1, stored big (not negative, 64 bits):
+    const_i64 r0, -1 (as unsigned 18446744073709551615)
+    # unboxed literal to value -1
+    r0: flags 2, guard used, not read by the instruction
+    r1: flags 11, guard used, not read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    r0 is known to be -1
+    spesh slots: 0
+unbox_u of a known 2**64, stored big (not negative, 65 bits):
+    sp_p6oget_bu r0, r1, offset 8
+    # unbox_u a UintBigBox
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 11, guard used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+unbox_u of a known 2**64 without the fact that it is concrete, stored big (not negative, 65 bits):
+    unbox_u (left as it is: its operands are the ones it had)
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 3, guard not used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+unbox_u of a known -2**63, stored big (negative, 64 bits):
+    unbox_u (left as it is: its operands are the ones it had)
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 11, guard not used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+unbox_u of a known -2**31 read from a string, stored big (negative, 32 bits):
+    unbox_u (left as it is: its operands are the ones it had)
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 11, guard not used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+unbox_u of an object known to be concrete:
+    sp_p6oget_bu r0, r1, offset 8
+    # unbox_u a UintBigBox
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 9, guard used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+unbox_u of an object not known to be concrete:
+    unbox_u (left as it is: its operands are the ones it had)
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 1, guard not used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+decont_u of a known 5, stored small (5):
+    const_i64 r0, 5 (as unsigned 5)
+    # unboxed literal to value 5
+    r0: flags 2, guard used, not read by the instruction
+    r1: flags 11, guard used, not read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    r0 is known to be 5
+    spesh slots: 0
+decont_u of a known -1, stored small (-1):
+    const_i64 r0, -1 (as unsigned 18446744073709551615)
+    # unboxed literal to value -1
+    r0: flags 2, guard used, not read by the instruction
+    r1: flags 11, guard used, not read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    r0 is known to be -1
+    spesh slots: 0
+decont_u of a known 2**63, stored big (not negative, 64 bits):
+    const_i64 r0, -9223372036854775808 (as unsigned 9223372036854775808)
+    # unboxed literal to value -9223372036854775808
+    r0: flags 2, guard used, not read by the instruction
+    r1: flags 11, guard used, not read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    r0 is known to be -9223372036854775808
+    spesh slots: 0
+decont_u of a known 2**64 - 1, stored big (not negative, 64 bits):
+    const_i64 r0, -1 (as unsigned 18446744073709551615)
+    # unboxed literal to value -1
+    r0: flags 2, guard used, not read by the instruction
+    r1: flags 11, guard used, not read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    r0 is known to be -1
+    spesh slots: 0
+decont_u of a known 2**64, stored big (not negative, 65 bits):
+    sp_p6oget_bu r0, r1, offset 8
+    # decont_u a UintBigBox
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 11, guard used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+decont_u of a known 2**64 without the fact that it is concrete, stored big (not negative, 65 bits):
+    decont_u (left as it is: its operands are the ones it had)
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 3, guard not used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+decont_u of a known -2**63, stored big (negative, 64 bits):
+    decont_u (left as it is: its operands are the ones it had)
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 11, guard not used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+decont_u of a known -2**31 read from a string, stored big (negative, 32 bits):
+    decont_u (left as it is: its operands are the ones it had)
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 11, guard not used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+decont_u of an object known to be concrete:
+    sp_p6oget_bu r0, r1, offset 8
+    # decont_u a UintBigBox
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 9, guard used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+decont_u of an object not known to be concrete:
+    decont_u (left as it is: its operands are the ones it had)
+    r0: flags 0, guard not used, not read by the instruction
+    r1: flags 1, guard not used, read by the instruction
+    r2: flags 0, guard not used, not read by the instruction
+    spesh slots: 0
+box_u of a value that is not known into a type outside the int cache:
+    sp_fastbox_bu r0, size 40, spesh slot 0 (the STable), offset 32, r1, int cache place -1
+    # box_u into a UintBigBox
+    r0: flags 2057, guard not used, not read by the instruction
+    r1: flags 0, guard not used, read by the instruction
+    r2: flags 19, guard not used, not read by the instruction
+    r0 is known to be of the box type
+    spesh slots: 1
+box_u of a known value into a type outside the int cache:
+    sp_fastbox_bu r0, size 40, spesh slot 0 (the STable), offset 32, r1, int cache place -1
+    # box_u into a UintBigBox
+    # could have made literal
+    r0: flags 2057, guard not used, not read by the instruction
+    r1: flags 2, guard not used, read by the instruction
+    r2: flags 19, guard not used, not read by the instruction
+    r0 is known to be of the box type
+    spesh slots: 1
+box_u of a value that is not known into a type in the int cache:
+    sp_fastbox_bu_ic r0, size 40, spesh slot 0 (the STable), offset 32, r1, int cache place 1
+    # box_u into a CachedUintBigBox
+    r0: flags 2057, guard not used, not read by the instruction
+    r1: flags 0, guard not used, read by the instruction
+    r2: flags 19, guard not used, not read by the instruction
+    r0 is known to be of the box type
+    spesh slots: 1
+box_u of a known value into a type in the int cache:
+    sp_fastbox_bu_ic r0, size 40, spesh slot 0 (the STable), offset 32, r1, int cache place 1
+    # box_u into a CachedUintBigBox
+    # could have made literal
+    r0: flags 2057, guard not used, not read by the instruction
+    r1: flags 2, guard not used, read by the instruction
+    r2: flags 19, guard not used, not read by the instruction
+    r0 is known to be of the box type
+    spesh slots: 1

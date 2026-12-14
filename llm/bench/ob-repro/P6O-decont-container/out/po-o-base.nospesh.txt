@@ -1,0 +1,10 @@
+--- p6opaque-container:  decont-container-box.nqp
+decont_s once: held
+decont_n once: 99.5
+decont_s after 200000 calls: held
+decont_n after 200000 calls: 99.5
+exit: 0
+--- p6str-container:  decont-container-p6str.nqp
+decont_s once: held
+decont_s after 200000 calls: held
+exit: 0

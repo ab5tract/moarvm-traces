@@ -1,0 +1,9 @@
+prefix	setting	case	exit	output
+po-c-base	spesh	p6opaque-container:  decont-container-box.nqp	0	decont_s once: held | decont_n once: 99.5 | decont_s after 200000 calls: own | decont_n after 200000 calls: 7.5
+po-c-base	spesh	p6str-container:  decont-container-p6str.nqp	0	decont_s once: held | decont_s after 200000 calls: held
+po-c-base	nospesh	p6opaque-container:  decont-container-box.nqp	0	decont_s once: held | decont_n once: 99.5 | decont_s after 200000 calls: held | decont_n after 200000 calls: 99.5
+po-c-base	nospesh	p6str-container:  decont-container-p6str.nqp	0	decont_s once: held | decont_s after 200000 calls: held
+po-o-base	spesh	p6opaque-container:  decont-container-box.nqp	0	decont_s once: held | decont_n once: 99.5 | decont_s after 200000 calls: held | decont_n after 200000 calls: 99.5
+po-o-base	spesh	p6str-container:  decont-container-p6str.nqp	0	decont_s once: held | decont_s after 200000 calls: held
+po-o-base	nospesh	p6opaque-container:  decont-container-box.nqp	0	decont_s once: held | decont_n once: 99.5 | decont_s after 200000 calls: held | decont_n after 200000 calls: 99.5
+po-o-base	nospesh	p6str-container:  decont-container-p6str.nqp	0	decont_s once: held | decont_s after 200000 calls: held

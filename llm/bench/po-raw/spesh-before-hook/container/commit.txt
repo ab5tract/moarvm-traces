@@ -1,0 +1,8 @@
+575413e4f
+ build/sources.list                               |   1 +
+ src/zig/6model/reprs/P6opaque.zig                |   6 +-
+ src/zig/6model/reprs/p6opaque/table.zig          |  10 +-
+ src/zig/6model/test/p6opaque_test.zig            | 504 ++++++++++++++++++++++-
+ src/zig/6model/test/p6opaque_vtable_intended.tsv |   1 -
+ traces                                           |   2 +-
+ 6 files changed, 509 insertions(+), 15 deletions(-)

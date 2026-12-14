@@ -1,0 +1,56 @@
+diff-p6opaque exit 0
+diff-all exit 0
+14:12:11 start unit
+unit exit 0
+14:18:35 start safe
+safe exit 0
+14:26:39 start coverage
+coverage po-c-base exit 0
+coverage po-o-base exit 0
+14:27:25 start maketest
+nqp	po-o-base	exit 0	18s	load 1.48	2026-12-14 14:27:43	Files=150, Tests=13746, 17 wallclock secs ( 0.37 usr  0.16 sys + 13.86 cusr  1.57 csys = 15.96 CPU)	Result: PASS
+maketest exit 0
+14:27:43 verify done
+zig fmt --check src/zig build.zig build/zig tools/zig:
+exit 0
+grep -rnE 'MVM_(malloc|calloc|realloc|free)' src/zig/6model/reprs/ (calls; comment lines excluded):
+matches: 0
+git diff --stat (MoarVM, at 8d4f9bac0):
+ build/sources.list | 1 +
+ 1 file changed, 1 insertion(+)
+census files, head against base, per program and run (cmp):
+equal 1480 lines  diff-p6opaque/base-p6opaque-attrs-spesh-1.census
+equal 1480 lines  diff-p6opaque/base-p6opaque-attrs-spesh-2.census
+equal 1480 lines  diff-p6opaque/base-p6opaque-attrs-spesh-3.census
+equal 60 lines  diff-p6opaque/base-p6opaque-autoviv-spesh-1.census
+equal 60 lines  diff-p6opaque/base-p6opaque-autoviv-spesh-2.census
+equal 60 lines  diff-p6opaque/base-p6opaque-autoviv-spesh-3.census
+equal 523 lines  diff-p6opaque/base-p6opaque-box-spesh-1.census
+equal 523 lines  diff-p6opaque/base-p6opaque-box-spesh-2.census
+equal 523 lines  diff-p6opaque/base-p6opaque-box-spesh-3.census
+equal 119 lines  diff-p6opaque/base-p6opaque-errors-spesh-1.census
+equal 119 lines  diff-p6opaque/base-p6opaque-errors-spesh-2.census
+equal 119 lines  diff-p6opaque/base-p6opaque-errors-spesh-3.census
+equal 196 lines  diff-p6opaque/base-p6opaque-mixin-spesh-1.census
+equal 196 lines  diff-p6opaque/base-p6opaque-mixin-spesh-2.census
+equal 196 lines  diff-p6opaque/base-p6opaque-mixin-spesh-3.census
+equal 1855 lines  diff-all/base-p6int-spesh-1.census
+equal 1855 lines  diff-all/base-p6int-spesh-2.census
+equal 1855 lines  diff-all/base-p6int-spesh-3.census
+equal 178 lines  diff-all/base-p6num-spesh-1.census
+equal 178 lines  diff-all/base-p6num-spesh-2.census
+equal 178 lines  diff-all/base-p6num-spesh-3.census
+equal 490 lines  diff-all/base-p6-raku-spesh-1.census
+equal 490 lines  diff-all/base-p6-raku-spesh-2.census
+equal 490 lines  diff-all/base-p6-raku-spesh-3.census
+equal 133 lines  diff-all/base-p6str-spesh-1.census
+equal 133 lines  diff-all/base-p6str-spesh-2.census
+equal 133 lines  diff-all/base-p6str-spesh-3.census
+the control's census of run 1 against po-raw/base-review/<program>.census (the C baseline of po-base.md 10):
+equal p6opaque-attrs
+equal p6opaque-autoviv
+equal p6opaque-box
+equal p6opaque-mixin
+equal p6opaque-errors
+stderr files that are not empty: 0
+coverage: cmp coverage-po-c-base.txt coverage-po-o-base.txt: equal; against base-review/coverage.txt: equal
