@@ -48,6 +48,7 @@ review the same day. R8 is the controller's mechanical decision, not the author'
 | R30 | OB223 (reprconv multi-index positionals on a type object) | fixed now, OB23's shape |
 | R31 | OB224 (P6bigint -2**31 small or big by origin) | a bug, register only |
 | R32 | OB81 in the gate | its unit row in every selection is enough; no KB row |
+| R33 | the two layout starts (stable_size from the object, compose/reader from the body; differ only for an alignment above 8, none exists) | not a bug; recorded only; the Zig keeps both starts |
 
 Task split: one task for everything but the hook (the author, 2026-12-11). Hunt bound: three hypotheses
 (the author, 2026-12-11).
