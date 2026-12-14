@@ -1,0 +1,36 @@
+20:04:07 start build
+build exit 0
+20:05:32 start probes
+probe run.sh exit 0
+probe spesh-log.sh exit 0
+20:05:54 start diff p6opaque (po-c-base, po-o-base)
+diff-p6opaque exit 0
+20:13:29 start diff all (po-c-base, po-o-base)
+diff-all exit 0
+20:28:59 start diff all (po-f-base, po-c-base)
+diff-all-f-c exit 0
+20:45:31 start unit
+unit exit 0
+20:53:35 start safe
+safe exit 0
+21:01:11 start maketest
+maketest exit 0
+21:02:28 verify done
+zig fmt --check src/zig build.zig build/zig tools/zig:
+exit 0
+grep -rnE 'MVM_(malloc|calloc|realloc|free)' src/zig/6model/reprs/ (calls; comment lines excluded):
+matches: 0
+grep -rn 'set_container_spec\|configure_container_spec' src/zig (OB226's shape):
+src/zig/6model/test/p6opaque_test.zig:2273:    configurer.*.set_container_spec.?(tc, st);
+src/zig/6model/test/p6opaque_test.zig:2280:    configurer.*.configure_container_spec.?(tc, st, config);
+exported dynamic symbols (nm -D --defined-only | awk '{print $3}' | sort):
+  3049 exports-po-f-base.txt
+  3049 exports-po-c-base.txt
+  3049 exports-po-o-base.txt
+po-c-base, po-o-base: equal
+po-f-base, po-c-base: equal
+'panic' in the eight unit logs: 0
+census: census.txt (equal lines 39, DIFFER 0, same as before 270, NOT AS BEFORE 0)
+git diff --stat (MoarVM working tree, without traces):
+ build/sources.list | 1 +
+ 1 file changed, 1 insertion(+)

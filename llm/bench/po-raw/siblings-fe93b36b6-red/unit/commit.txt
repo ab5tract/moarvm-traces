@@ -1,0 +1,8 @@
+3c2252829
+ build/sources.list                    |   1 +
+ src/zig/6model/test/p6_support.zig    | 152 ++++++++++++++++++++++++++++++
+ src/zig/6model/test/p6int_test.zig    |  59 +++++++++++-
+ src/zig/6model/test/p6num_test.zig    |  52 ++++++++++-
+ src/zig/6model/test/p6opaque_test.zig | 171 ++++++++++++----------------------
+ src/zig/6model/test/p6str_test.zig    |  35 ++++++-
+ 6 files changed, 345 insertions(+), 125 deletions(-)

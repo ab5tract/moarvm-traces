@@ -5,28 +5,28 @@ decont_s after 200000 calls: held
 decont_n after 200000 calls: 99.5
 exit: 0
 --- p6family-container:  decont-container-p6family.nqp
-round 1, decont_i of a P6int container from a lexical: first call held, after 200000 calls own
+round 1, decont_i of a P6int container from a lexical: first call held, after 200000 calls held
 round 1, decont_i of a P6int container from a call: first call held, after 200000 calls held
 round 1, decont_i of a P6int container from a list: first call held, after 200000 calls held
-round 1, decont_u of an unsigned P6int container from a lexical: first call held, after 200000 calls own
+round 1, decont_u of an unsigned P6int container from a lexical: first call held, after 200000 calls held
 round 1, decont_u of an unsigned P6int container from a call: first call held, after 200000 calls held
 round 1, decont_u of an unsigned P6int container from a list: first call held, after 200000 calls held
-round 1, decont_n of a P6num container from a lexical: first call held, after 200000 calls own
+round 1, decont_n of a P6num container from a lexical: first call held, after 200000 calls held
 round 1, decont_n of a P6num container from a call: first call held, after 200000 calls held
 round 1, decont_n of a P6num container from a list: first call held, after 200000 calls held
-round 1, decont_s of a P6str container from a lexical: first call held, after 200000 calls own
+round 1, decont_s of a P6str container from a lexical: first call held, after 200000 calls held
 round 1, decont_s of a P6str container from a call: first call held, after 200000 calls held
 round 1, decont_s of a P6str container from a list: first call held, after 200000 calls held
-round 2, decont_i of a P6int container from a lexical: first call own, after 200000 calls own
-round 2, decont_i of a P6int container from a call: first call own, after 200000 calls own
+round 2, decont_i of a P6int container from a lexical: first call held, after 200000 calls held
+round 2, decont_i of a P6int container from a call: first call held, after 200000 calls held
 round 2, decont_i of a P6int container from a list: first call held, after 200000 calls held
-round 2, decont_u of an unsigned P6int container from a lexical: first call own, after 200000 calls own
-round 2, decont_u of an unsigned P6int container from a call: first call own, after 200000 calls own
+round 2, decont_u of an unsigned P6int container from a lexical: first call held, after 200000 calls held
+round 2, decont_u of an unsigned P6int container from a call: first call held, after 200000 calls held
 round 2, decont_u of an unsigned P6int container from a list: first call held, after 200000 calls held
-round 2, decont_n of a P6num container from a lexical: first call own, after 200000 calls own
-round 2, decont_n of a P6num container from a call: first call own, after 200000 calls own
+round 2, decont_n of a P6num container from a lexical: first call held, after 200000 calls held
+round 2, decont_n of a P6num container from a call: first call held, after 200000 calls held
 round 2, decont_n of a P6num container from a list: first call held, after 200000 calls held
-round 2, decont_s of a P6str container from a lexical: first call own, after 200000 calls own
+round 2, decont_s of a P6str container from a lexical: first call held, after 200000 calls held
 round 2, decont_s of a P6str container from a call: first call held, after 200000 calls held
 round 2, decont_s of a P6str container from a list: first call held, after 200000 calls held
 exit: 0

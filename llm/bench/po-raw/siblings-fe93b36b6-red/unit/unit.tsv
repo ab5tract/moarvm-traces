@@ -1,0 +1,2 @@
+VMArray,P6int,P6num,P6str	 -Dzig-reprs=VMArray,P6int,P6num,P6str --cache-dir /home/longwalker/.claude/jobs/141b3e12/tmp/t5/unit-cache-fw	exit 1	81s	load 0.09	Build Summary: 91/93 steps succeeded (1 failed); 404/419 tests passed (12 skipped, 3 failed)	run test gc-test 62 pass, 5 skip (67 total) 365ms MaxRSS:64M	run test repr-test 226 pass, 3 fail (229 total)	run test shim-test 13 pass (13 total) 128ms MaxRSS:54M	run test hash-str-test 103 pass, 7 skip (110 total) 840ms MaxRSS:58M
+unit.sh exit 1

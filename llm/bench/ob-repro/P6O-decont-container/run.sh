@@ -12,9 +12,12 @@
 # decont-container-p6family.nqp: the siblings in the P6 family's hooks, on
 # P6int, P6num and P6str types with the code_pair container spec, the
 # operand read from a lexical, from a call and from a list, in two rounds.
-# Specialised, the lexical shape reads the box's own value in C and in Zig
-# alike (the hooks of the P6 family are not changed by OB225's
-# registration).
+# Specialised, the lexical shape reads the box's own value with the C
+# hooks (po-f-base). The Zig ports did the same until 73015a25d
+# (out-8d4f9bac0/ has the outputs of the three prefixes before that, C and
+# Zig alike); since then, by the author's ruling of 2026-12-14, they leave
+# the decont to the fetch and read held everywhere (po-c-base, po-o-base;
+# po-spesh.md section 9).
 #
 # decont-container-p6str.nqp: the first form of the sibling's probe, the
 # container as an ARGUMENT. It reads held in every setting, because the
@@ -25,8 +28,9 @@
 # other-specs.nqp: why code_pair is the spec the sibling's probe uses. The
 # two other specs the VM has cannot usefully sit on a P6str or P6int type:
 # value_desc_cont's configuration refuses a type that is not a P6opaque
-# (after setcontspec has already made the type a container), and
-# native_ref is accepted but its fetch refuses the box.
+# (after setcontspec has already made the type a container: OB226), and
+# native_ref is accepted but its fetch refuses the box (OB227). The two
+# have a probe of their own, ../P6O-contspec-setup/.
 #
 # Prefixes: po-f-base (every REPR is C), po-c-base (P6opaque is C, the P6
 # family is Zig) and po-o-base (P6opaque is Zig too). Settings: spesh

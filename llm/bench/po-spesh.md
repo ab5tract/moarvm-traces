@@ -19,6 +19,9 @@ Commits:   MoarVM 4b7e3a4d9 (the hook), 4707038b4 (the decision rows), 8d4f9bac0
            list, the hook tests), all on 575413e4f
 After the review: MoarVM ba87694e2 (comments only), dbc6059c5 (tests only); the author's rulings, OB225 and
            the probes of its siblings in section 8; raw po-raw/spesh-dbc6059c5/
+The siblings: MoarVM fe93b36b6 (tests), 73015a25d (the P6 family's Zig hooks leave a container's decont);
+           OB226 and OB227 registered; section 9; raw po-raw/siblings-73015a25d/, po-raw/siblings-fe93b36b6-red/,
+           ob-repro/P6O-contspec-setup/; po-c-base and po-o-base rebuilt at 73015a25d + the held-back line
 ```
 
 ## 1. Result
@@ -467,4 +470,148 @@ rules on them.
 - Prefixes `po-c-base` and `po-o-base` are still at 8d4f9bac0 + the held-back line (no library code changed).
 - Waiting for the author: the siblings of OB225 in the P6 family's hooks, C and Zig; and, seen on the way and
   not registered, the two things `other-specs.nqp` shows of `setcontspec` (a refused `value_desc_cont`
-  leaves the type a container; `native_ref` is accepted on a type that is no NativeRef).
+  leaves the type a container; `native_ref` is accepted on a type that is no NativeRef). (Ruled the same
+  day: section 9.)
+
+## 9. The P6 family siblings (author's ruling)
+
+**The ruling (2026-12-14).** The P6 family's Zig hooks are fixed now; the C is not. A `decont_i`, `decont_u`,
+`decont_n` or `decont_s` of a type with a container spec is declined, as P6opaque's hook declines it;
+`unbox_*` is still lowered. The C hooks of P6int, P6num and P6str stay as they are: OB225 remains register
+only for the C. Tests first. The two things seen of `setcontspec` are registered as OB226 and OB227, both
+register only.
+
+### The fix (73015a25d)
+
+One helper, shared by the four hooks:
+
+- `decontIsAFetch(st, opcode)` moved from `p6opaque/spesh.zig` into `p6/shared.zig`, as it was (a `decont_*`
+  of a type whose `container_spec` is not null).
+- `shared.lowerToDirectRead`, which is the one place the three native box REPRs lower an unbox or a decont
+  through, asks it first, before it reads the operand's facts: a declined instruction keeps its operands,
+  gets no comment and keeps no guard. P6int's, P6num's and P6str's own files change in their comments only.
+- P6opaque's hook asks the same helper where it asked its own (`shared.decontIsAFetch`), first thing.
+- **Shared without a new import.** `p6opaque/spesh.zig` already imported `../p6/shared.zig` (for the pointer
+  types of the hook's signature), as `layout.zig`, `compose.zig` and `serial.zig` do. So nothing new crosses
+  the REPR families, and the two are not kept separate.
+- `unbox_i`, `unbox_u`, `unbox_n` and `unbox_s` are lowered as before, on a container type too.
+- No C file changes. P6int.c 348-396, P6num.c 266-284 and P6str.c 102-121 lower the decont of a container as
+  they did.
+
+### The tests (fe93b36b6, first)
+
+One test per REPR, in `p6int_test.zig`, `p6num_test.zig` and `p6str_test.zig`, over
+`expectUnboxLoweredAndContainerDecontLeft` of `p6_support.zig`. For a type and a pair of instructions
+(`decont_X`, `unbox_X`) it calls the hook on an instruction made by hand whose operand is known to be a
+concrete object of the type, four times:
+
+| The type has | `decont_X` | `unbox_X` |
+|---|---|---|
+| no container spec | lowered: `sp_get_*`, the operand, the value's offset; a comment; the guard kept | the same |
+| a container spec | **left**: the op, its operands, no comment, no guard kept, the target's facts untouched | lowered as above |
+
+A type the hook lowers nothing of (a P6int of 4, 2 or 1 bits; a P6num of 32) is left in all four.
+
+- P6int: the seven widths, a signed and an unsigned type of each, the pairs `decont_i`/`unbox_i` and
+  `decont_u`/`unbox_u` (the instruction's signedness picks the read, not the type's).
+- P6num: 64 and 32 bits. P6str: a type of the Zig table and one of the library's.
+- Each asks the Zig table's hook in every selection, and the linked library's hook too where the selection
+  makes that REPR the Zig one (`support.libraryHasZig`). The C library's hook is not asked: it lowers the
+  decont (OB225, open in the C), and nothing here is held to that.
+- The instruction made by hand (`MadeUpInstruction`) moved from `p6opaque_test.zig` to `p6_support.zig`, so
+  that the four test files share it; what prints it for P6opaque's transcripts stayed, as a function.
+
+**Red, then green.** At fe93b36b6, before the fix, the three tests fail on the row of the table's lower left
+cell and on nothing else (`po-raw/siblings-fe93b36b6-red/`, the control selection: repr-test 226 pass, 3
+fail; "decont_i of a type with a container spec, which the hook left as sp_get_i64", and the same with
+`sp_get_n` and `sp_get_s`). At 73015a25d repr-test has 229 tests and all pass.
+
+### The probe again
+
+`ob-repro/P6O-decont-container/`, the same programs, after the rebuild of `po-c-base` and `po-o-base` at
+73015a25d (`out/`; the outputs of section 8, with the prefixes at 8d4f9bac0, are kept as `out-8d4f9bac0/`).
+`po-f-base` is the all-C prefix, not rebuilt: no C file changed.
+
+`decont-container-p6family.nqp` (P6int, unsigned P6int, P6num and P6str types with `code_pair`):
+
+| Operand from | Unspecialised (three prefixes) | Specialised, `po-f-base` (the C hooks) | Specialised, `po-c-base` and `po-o-base` (the Zig hooks) |
+|---|---|---|---|
+| an outer lexical | held | **own**, `decont_i`/`_u`/`_n`/`_s`, from the first round on | held |
+| a call's result | held | **own** in the second round for `decont_i`/`_u`/`_n`; held for `decont_s` | held |
+| a list (`atpos`) | held | held | held |
+| an argument (`decont-container-p6str.nqp`, s only) | held | held | held |
+
+- `po-f-base`: its four output files and its log extract are byte for byte what they were (12 lines read
+  "own" specialised).
+- `po-c-base`, `po-o-base`: no line of the P6 family program reads "own" in either setting. In the
+  specialiser's log (`out/spesh-log.<prefix>.txt`) the routines that had `sp_get_i64`, `sp_get_u64`,
+  `sp_get_n` and `sp_get_s` with the hook's comment now have `decont_i`, `decont_u`, `decont_n` and
+  `decont_s` ("JIT: devirtualized": the compiled code calls the container's fetch), nine lines in each
+  extract; the `sp_getlex_o` and the `sp_guardconc` before them are as they were, and nothing else differs
+  but the number of a comment on three `atpos_o` lines.
+- The unspecialised outputs are the same on the three prefixes and the same as before.
+- `decont-container-box.nqp`, P6opaque's own case, is as in section 8: own / 7.5 once specialised where
+  P6opaque is C (`po-f-base`, `po-c-base`), held / 99.5 where it is Zig (`po-o-base`). So on `po-o-base`
+  every specialised output of the directory now equals the unspecialised one.
+
+### OB226 and OB227
+
+Registered in `cfix-open-bugs.md`, both "open, register only (author 2026-12-14)". Their probe is
+`ob-repro/P6O-contspec-setup/` (`run.sh`; each case a process of its own; `out/summary.tsv`); the three
+prefixes give the same lines.
+
+| | What | The probe shows |
+|---|---|---|
+| OB226 | `setcontspec` sets the spec, then configures it (interp.c 2905-2906); a configuration that throws leaves the type a container, and a second `setcontspec` is refused | `refused-configure.nqp`. A P6opaque type whose configuration lacks a key: a container afterwards, cannot be given the spec again, and `decont` of an object gives a null in place of the value its attribute holds (the offsets are 0). A P6str type: `decont` of a box gives something that is neither null nor the box without the specialiser, and ends the process on SIGSEGV with `MVM_SPESH_BLOCKING=1` |
+| OB227 | `native_ref` is accepted on a type of any REPR, and its fetches read the type's REPR data as a NativeRef's | `native-ref-on-a-box.nqp`. A P6int of 64 bits: `decont_i` dies with "This container does not reference a native integer". An unsigned P6int of 1 bit (whose REPR data reads as "an int, a lexical reference"): SIGSEGV. A P6str type (no REPR data): SIGSEGV |
+
+So both reach further than the two lines `other-specs.nqp` showed. Each can end a process on a signal:
+OB226 after an error the program caught, OB227 without any error before it. That is for the author to weigh;
+they stay register only.
+
+**In the Zig port?** Neither. The op is interp.c's and the configurers and fetches are containers.c's; no Zig
+file ports either. Looked for the same shapes in the port:
+
+- OB226's (a state set before a step that can throw): `grep -rn 'set_container_spec\|configure_container_spec'
+  src/zig` finds one place, a helper of `p6opaque_test.zig` that makes a container type for a test, in the
+  op's order, with a configuration that is accepted. `MVM_p6opaque_attr_offset`'s refusal of a type that is
+  not a P6opaque (in `p6opaque/attrs.zig` where P6opaque is Zig) is one of the throws that reach the shape,
+  and is right in itself.
+- OB227's (a REPR's data read as another REPR's on the strength of a container spec): nothing ported puts
+  a container spec on a type or reads REPR data because of one; the casts are containers.c's. Not audited
+  beyond that. Of the functions of P6opaque.h that are handed a type from outside, the two offset functions
+  ask for its REPR first (`attrs.zig` `reprDataForAttrOffset`, as P6opaque.c does);
+  `MVM_p6opaque_box_keeps_value`, `MVM_p6opaque_get_bigint_offset` and `MVM_p6opaque_offset_to_attr_idx`
+  leave that to their callers, in the C and in the port alike.
+
+### Checks at 73015a25d + the held-back line
+
+`po-c-base` and `po-o-base` rebuilt through `po-raw/build.sh` (both carry the P6 family in Zig, so both carry
+the fix); `po-f-base` as it was.
+
+| Check | Result | Raw (`po-raw/siblings-73015a25d/`) |
+|---|---|---|
+| `diff.sh --programs=p6opaque --settings="spesh nospesh spesh-async nojit"`, po-c-base against po-o-base, 3 runs a side | exit 0: identical; cross-read identical; spesh census identical (attrs 1480, autoviv 60, box 523, mixin 196, errors 119 lines); the four settings print the same lines | `diff-p6opaque.log`, `diff-p6opaque/` |
+| `diff.sh --programs=all`, the same settings and prefixes | exit 0: identical; cross-read identical; spesh census identical (p6int 1855, p6num 178, p6str 133, p6-raku 490 lines); the four settings print the same lines | `diff-all.log`, `diff-all/` |
+| `diff.sh --programs=all`, the same settings, **po-f-base against po-c-base** (the all-C reference against the fixed P6 family in Zig) | exit 0: identical; cross-read identical; **spesh census identical**, the C hooks against the fixed Zig ones (p6int 1855, p6num 178, p6str 133, p6-raku 490 lines); no line to report | `diff-all-f-c.log`, `diff-all-f-c/` |
+| the censuses against those of 8d4f9bac0 (`po-raw/spesh-8d4f9bac0/`) | every census file and every first output of the three runs has the checksum it had there (270 files; 0 differ): no program of the two sets has a decont of a container type with a box value of its own, so the fix changes no line of theirs | `census.txt` |
+| `po-raw/unit.sh`, four selections, fresh cache | exit 0; in each 624 of 640 passed, 16 skipped; repr-test 229 of 229 (three more than at dbc6059c5: the three tests) | `unit/` |
+| the same with `-Doptimize=safe -Dstrip=false` | exit 0; the same counts; no "panic" in any of the eight logs | `unit-safe/` |
+| exported dynamic symbols | 3049 names in each of po-f-base, po-c-base and po-o-base; the three lists are equal | `exports-*.txt` |
+| nqp `make test` under po-o-base | PASS: 150 files, 13746 tests (the probe before it maps `po-o-base/lib/libmoar.so`) | `maketest/` |
+| the probes | as above | `ob-repro/P6O-decont-container/out/`, `ob-repro/P6O-contspec-setup/out/` |
+| `zig fmt --check src/zig build.zig build/zig tools/zig` | clean | `verify.log` |
+| `MVM_malloc`/`calloc`/`realloc`/`free` called under `src/zig/6model/reprs/` | none | `verify.log` |
+
+The raw outputs of the three `diff.sh` runs are not kept: each directory has `sha256.txt` (every output and
+census file), `libmoar.log` and `load.log`, as `po-raw/spesh-8d4f9bac0/` does, and `census.txt` has the
+comparisons. The red run of the tests is `po-raw/siblings-fe93b36b6-red/`: it ran on the tests' tree just
+before it was committed as fe93b36b6 (its `commit.txt` names 3c2252829 and the five changed test files).
+
+### State after the siblings
+
+- MoarVM `zig-p6opaque` at 73015a25d plus the traces pointer commit after it; nothing pushed, nothing merged.
+- `git diff --stat`: `build/sources.list | 1 +`, the held-back line, in the working tree and not committed.
+- Prefixes `po-c-base` and `po-o-base` are at 73015a25d + the held-back line; `po-f-base` at 9db531de3.
+- OB225: open in the C (P6opaque.c, P6int.c, P6num.c, P6str.c), register only; not in any Zig hook.
+  OB226, OB227: open, register only; C only.

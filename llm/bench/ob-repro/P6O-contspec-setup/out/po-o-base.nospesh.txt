@@ -1,0 +1,32 @@
+--- refused value_desc_cont, P6opaque: PROBE_CASE=p6opaque-missing-key refused-configure.nqp
+a container before setcontspec: 0
+setcontspec: DIED Container spec must be configured with a 'descriptor_attr'
+a container after the refused setcontspec: 1
+a second setcontspec, with every key: DIED Cannot change a type's container specification
+the attribute that holds the value, read as an attribute: held
+decont of the container gives a null: 1
+decont of the container gives the container: 0
+exit: 0
+--- refused value_desc_cont, P6str: PROBE_CASE=p6str refused-configure.nqp
+a container before setcontspec: 0
+setcontspec: DIED P6opaque: cannot get the offset of an attribute of , a type of the representation P6str
+a container after the refused setcontspec: 1
+a second setcontspec, with every key: DIED Cannot change a type's container specification
+decont of the container gives a null: 0
+decont of the container gives the container: 0
+exit: 0
+--- native_ref, P6int of 64 bits: PROBE_CASE=p6int-64 native-ref-on-a-box.nqp
+setcontspec native_ref: did not die
+the box is a container afterwards: 1
+decont_i of the box: DIED This container does not reference a native integer
+exit: 0
+--- native_ref, unsigned P6int of 1 bit: PROBE_CASE=p6int-1-unsigned native-ref-on-a-box.nqp
+setcontspec native_ref: did not die
+the box is a container afterwards: 1
+timeout: the monitored command dumped core
+exit: 139
+--- native_ref, P6str: PROBE_CASE=p6str native-ref-on-a-box.nqp
+setcontspec native_ref: did not die
+the box is a container afterwards: 1
+timeout: the monitored command dumped core
+exit: 139
