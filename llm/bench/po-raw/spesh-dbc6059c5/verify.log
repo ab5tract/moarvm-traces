@@ -1,0 +1,16 @@
+17:23:42 start unit
+unit exit 0
+17:30:36 start safe
+safe exit 0
+17:38:14 verify done
+zig fmt --check src/zig build.zig build/zig tools/zig:
+exit 0
+git diff --stat 8d4f9bac0 dbc6059c5 (MoarVM, without traces):
+ src/zig/6model/reprs/p6opaque/spesh.zig | 22 ++++++++---
+ src/zig/6model/test/p6opaque_test.zig   | 69 +++++++++++++++++++++++++--------
+ 2 files changed, 69 insertions(+), 22 deletions(-)
+changed lines of src/zig/6model/reprs between 8d4f9bac0 and dbc6059c5 that are not comment lines:
+0
+git diff --stat (working tree, without traces):
+ build/sources.list | 1 +
+ 1 file changed, 1 insertion(+)

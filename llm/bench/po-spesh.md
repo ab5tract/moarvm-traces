@@ -17,12 +17,16 @@ Raw:       traces/llm/bench/po-raw/spesh-8d4f9bac0/, po-raw/spesh-before-hook/,
            ob-repro/P6O-decont-container/
 Commits:   MoarVM 4b7e3a4d9 (the hook), 4707038b4 (the decision rows), 8d4f9bac0 (the slot, the emptied
            list, the hook tests), all on 575413e4f
+After the review: MoarVM ba87694e2 (comments only), dbc6059c5 (tests only); the author's rulings, OB225 and
+           the probes of its siblings in section 8; raw po-raw/spesh-dbc6059c5/
 ```
 
 ## 1. Result
 
 Every check of Step 3 passes. One defect of the C's hook was found and is not in the port (section 5); it
-needs the author's ruling, and so does what the table test now tells the linked table by (section 6).
+needed the author's ruling, and so did what the table test now tells the linked table by (section 6). Both
+are ruled (2026-12-14, section 8): the defect is OB225, registered and left open in the C, the port keeps
+its decline, and the table test keeps telling by it.
 
 | Check | Result | Raw (`po-raw/spesh-8d4f9bac0/`) |
 |---|---|---|
@@ -235,6 +239,14 @@ coverage script cannot count them, and this record does not list which of them t
 a program has such an instruction, the census shows it unchanged in the same place on both sides; where
 none has, the path is held by reading the port against the C only.
 
+**Review Focus 2 (unsigned values at the edge).** `p6opaque-box.nqp` carries them: 0, 2\*\*31 - 1, 2\*\*31,
+2\*\*63 - 1, 2\*\*63 and 2\*\*64 - 1 through `box_u`, `unbox_u` and `decont_u` of a uint, an int and a
+big-integer box target, and -1, -2\*\*31, -2\*\*63 and -2\*\*64 into a uint, once and hot. Its 719 lines
+are the same on spesh, nospesh, spesh-async and nojit and the same on the two prefixes (the first row of
+section 1), so each value reads back the same, or is refused with the same text, specialised and not, with
+the C hook and with the Zig one. What a program cannot reach of it, the hook's arms for a P6bigint as the
+uint box target, is held by the unit rows and the twin rows only.
+
 Unit rows only (no program can make the type; the author's ruling after Task 3, po-base.md 10.5):
 `box_u`'s `sp_fastbox_bu` and `sp_fastbox_bu_ic`, and of `unbox_u`/`decont_u` the decline of a known big
 negative, the fold into `const_i64` and `sp_p6oget_bu`. They are held by the decision rows and, beyond the
@@ -254,6 +266,18 @@ Nothing.
   (4b7e3a4d9); the decision rows, which import it (4707038b4); then the slot, the emptied list, the twin
   and container tests and the table test's tail together (8d4f9bac0), because emptying the list and
   setting the slot change what the table test can go by (section 6).
+- **At 4b7e3a4d9 the hook's file is not compiled.** Nothing refers to `spesh.zig` there, and Zig analyses
+  only what is referred to: the commit builds because the file is not looked at, not because it was
+  checked. 4707038b4 compiles the two public decision functions the rows call
+  (`bigIntegerUnboxDecision`, `bigIntegerBoxOp`). `spesh()` and every arm are compiled for the first time
+  at 8d4f9bac0, where the table takes the slot; that is the first commit at which the port as a whole is
+  known to build, and the one everything was measured at.
+- **4707038b4's message says more than the test did.** It says the comment of each fold "is compared with
+  what the C library's snprintf prints for the C's format and the C's argument, not with a string written
+  here". The C library does print both texts, but the format on the C's side is a copy by hand of the
+  literal at P6opaque.c 2594 and 2663: a test cannot reach the string in the C file. And the signed rows
+  printed the row's expected value on both sides. The history is not rewritten; the test's comment says
+  what is compared, and the signed rows compare against the C's own argument since dbc6059c5 (section 8).
 - **`freeEncodedName` frees through `moar.mvm_allocator`**, not through the REPR's `Source`: the block is
   `MVM_string_utf8_encode_C_string`'s, the VM's, whatever allocator the REPR's own blocks have. It is
   encoded only when the specialiser logs, as in the C.
@@ -283,9 +307,10 @@ Nothing.
 - *Reach.* A type that is a container and has a box target. Rakudo's `Scalar` has no box target and its
   box types no container spec, so nothing in Rakudo or nqp is known to reach it; a hand-made type does.
   The signed big-integer arm (`decont_i` of a container with a P6bigint box target) has the same shape and
-  was not run. The sibling in the P6 family's hooks (a P6str type with the `code_pair` spec,
-  `decont-container-p6str.nqp`) reads held in every setting: not reproduced there by that program, and
-  not looked into further.
+  was not run. The sibling in the P6 family's hooks was first asked with a P6str type with the `code_pair`
+  spec handed to a routine as an argument (`decont-container-p6str.nqp`), which reads held in every
+  setting. That was the probe's shape and not the hooks': section 8 has the probe that reaches them, and
+  they have the defect, in C and in Zig.
 - *The port.* Not copied: `spesh.zig`'s `decontIsAFetch` leaves a `decont_*` of a type with a container
   spec as it is (no comment, no fact relied on); `unbox_*` of the same type is lowered as before, since
   the unbox reads the box target whatever the type is. On po-o-base the probe reads held and 99.5 in
@@ -293,9 +318,8 @@ Nothing.
 - *What it costs the comparison.* Nothing in the census: no program has such a type, and the census of
   the two prefixes is equal (section 2). The two hooks differ on that one shape only; the container test
   holds the Zig side to it.
-- *For the author to rule:* whether this is a bug (then: a number in `cfix-open-bugs.md`, the fix in the
-  C, in the hook or at the caller in optimize.c, which would cover the P6 family's hooks too), or the
-  hook's contract (then `decontIsAFetch` and its test go, a five-line change).
+- *Ruled (2026-12-14):* a bug, register only. It is OB225 of `cfix-open-bugs.md`; the C stays as it is,
+  and the Zig hook keeps `decontIsAFetch`.
 
 Nothing else in the hook was found to be wrong.
 
@@ -311,17 +335,136 @@ The test now asks the linked hook the one thing the two hooks do differently (se
 of a container type on a made-up instruction. The C's rewrites it, the Zig one leaves it
 (`hookRewritesTheDecontOfAContainer`). The assertion holds in the four selections (Step 3).
 
-This rests on a defect that is recorded and not fixed. If the C is fixed, the test fails in the two
-selections whose P6opaque is C (it expects the C to rewrite), loudly, and needs another way to tell. One
-that would not rest on behaviour: a constant exported by the Zig object in every selection that names the
-selected REPRs (one more exported name, in both prefixes alike). That is a shape the spec does not give,
-so it is not built here.
+This rests on OB225, a defect that is registered and not fixed. The author ruled (2026-12-14) that the
+test keeps this way of telling. When it stops telling, and how that shows:
+
+| What changes | What the table test does |
+|---|---|
+| OB225 is fixed inside the C's hook (P6opaque.c) | fails in the two selections whose P6opaque is C (`false` and the control): it expects the linked hook to rewrite, and the hook no longer does |
+| OB225 is fixed at the hook's caller instead (optimize.c `post_inline_visit_bb`) | goes on passing and telling: the test calls the hook itself on a made-up instruction, and the specialiser's passes do not run |
+| `decontIsAFetch` is taken out of the Zig hook | fails in every selection: its first assertion is that the Zig table's hook does not rewrite |
+
+Each failure is an assertion that fails. In none of the three does the test pass without telling the tables
+apart.
+
+The way that would not rest on behaviour: a table of the selected Zig REPRs' ops exported with default
+visibility from `src/zig/root.zig` (`MVM_zig_repr_ops`), about ten lines, which the test would compare the
+linked table's address with. It adds one exported name, 3050 for 3049, in both prefixes alike. The author
+ruled it out for now; it is not built.
 
 ## 7. State at hand-back
 
 - MoarVM `zig-p6opaque` at 8d4f9bac0 plus the traces pointer commit after it; nothing pushed, nothing
-  merged.
+  merged. (After the review: section 8.)
 - `git diff --stat`: `build/sources.list | 1 +`, the held-back line, in the working tree and not committed.
 - Prefixes `po-c-base` and `po-o-base` are at 8d4f9bac0 + the held-back line.
 - Untracked and not added: `.superpowers/`, `tools/lib/MAST/Ops.rakumod`; in traces,
   `ob-repro/KB2-repossession/out-part2-final*`.
+
+## 8. Fix wave after the review
+
+The review (Opus, 2026-12-14) read the port arm by arm against the C and raised nothing against it: no
+Critical finding, three Important ones on registration and tests, six Minor. With it came the author's two
+rulings on sections 5 and 6:
+
+- **The container decont lowering is a bug, register only.** The C stays as it is; the Zig hook keeps
+  `decontIsAFetch`.
+- **The table test keeps the behavioural discriminator.** The structural marker is not built.
+
+No library code changed in the wave: `spesh.zig` changed in comments only (ba87694e2; the diff has no line
+that is not a comment), and the tests changed (dbc6059c5). So the prefixes were not rebuilt, and the
+differential runs, the exports and nqp's `make test` of section 1 stand as measured at 8d4f9bac0.
+
+| Finding | What was done |
+|---|---|
+| I1: the defect of section 5 had no number | **OB225** in `cfix-open-bugs.md`, a row in the summary table and one in the state table ("open, register only (author 2026-12-14)"), with the three C sites, the probe and the sibling sites of I3. `spesh.zig`'s header and `decontIsAFetch`, and the comments of the container test, of `hookRewritesTheDecontOfAContainer` and of the table test, cite OB225 where they pointed at this record |
+| I2, M6: the table test's comment and section 6 did not say when the discriminator breaks | both say it now, case by case (the table of section 6): a fix in the C's hook fails the selections with a C P6opaque; a fix at the caller in optimize.c leaves the test passing and telling; removing `decontIsAFetch` fails every selection; each failure is a failing assertion; the structural alternative and its cost are named, ruled out for now |
+| I3: the P6 family's hooks have the same shape | probed, below. Nothing of the P6 family was changed |
+| M1: `Access.objectOperand` and `nameOperand` had no doc comment, `handleOperand`'s did not say what it generates | each says which operand it is and that it generates a constant per `access`, with the two values |
+| M2: `lowerToRead`'s comment covered only an object that is not a known one | it names the second way in: a known object of the two big-integer arms whose value is too big to fold |
+| M3: the signed fold rows compared the row's expected value with itself; the claim "not with a string written here" | the signed rows print the value the hook's decision folds against the C's argument, computed in the test from the C's two expressions (`signedFoldArgumentOfTheC`: P6opaque.c 2576 and 2582), as the unsigned rows did with theirs; the small -1 row is compared too. `expectFoldComment`'s comment says the C's format is a copy by hand of the literal at 2594 and 2663. The claim in 4707038b4's message is corrected by the note in section 4, not in the history |
+| M4: Review Focus 2 was not named | the paragraph before "Unit rows only" in section 2 |
+| M5: at 4b7e3a4d9 the hook's file was unreferenced | the first note of section 4 |
+
+### I3: the siblings in the P6 family's hooks
+
+The P6 family's hooks lower `decont_*` the same way, and do not ask for a container spec either:
+P6int.c 348-370 (`decont_i`) and 373-396 (`decont_u`), P6num.c 266-284 (`decont_n`), P6str.c 102-121
+(`decont_s`), and their merged Zig ports, `p6/int.zig` 681-682, `p6/num.zig` 431 and `p6/str.zig` 211, all
+through `p6/shared.zig`'s `lowerToDirectRead`.
+
+**Which container spec can sit on a P6int, P6num or P6str type.** The VM has three (`containers.c`
+887-889). `ob-repro/P6O-decont-container/other-specs.nqp`:
+
+- `value_desc_cont`: its configuration asks P6opaque for the offsets of two attributes and refuses any other
+  REPR ("P6opaque: cannot get the offset of an attribute of ..., a type of the representation P6str"). Its
+  fetch never runs code, which would have made it the easy probe. Seen on the way and not registered:
+  `setcontspec` sets the spec before it configures it (interp.c 2905-2906), so after that refusal the type
+  is a container all the same (`iscont` of a box gives 1), with offsets that were never computed.
+- `native_ref`: accepted on a P6int type without a check, and `decont_i` of a box then throws "This
+  container does not reference a native integer": the fetch reads the type's REPR data as a NativeRef's.
+  Also seen on the way and not registered.
+- `code_pair`: can be set, and its fetch is code the program gives. This is the one the probe uses.
+
+**Why the first probe showed nothing.** `code_pair`'s fetch may run code (`fetch_never_invokes` is 0), so
+the specialiser's log records no decontainerized type for such an object, and the statistics drop a type
+tuple that has a concrete container without one (`spesh/stats.c` `incomplete_type_tuple`). A routine that
+takes the container as an ARGUMENT therefore gets only a specialization without types ("Certain
+specialization"), in which the operand's type is not known and the `decont_s` is never handed to the hook:
+`decont-container-p6str.nqp` reads held in every setting, on every prefix. The type has to become known
+another way.
+
+**The probe that reaches the hooks.** `decont-container-p6family.nqp`: a P6int, an unsigned P6int, a P6num
+and a P6str type, each with `code_pair` whose fetch gives the "held" value (99, 99, 99.5, "held"), and a box
+of each that holds its "own" (7, 7, 7.5, "own"). Each `decont_*` takes its operand from an outer lexical,
+from a call's result, or from a list, 200,000 calls a round, two rounds (a routine may be specialised only
+after its first round has ended). Prefixes: `po-f-base` (every REPR is C; built at 9db531de3, and no file of
+the P6 family, of `src/spesh` or `containers.c` changed since), `po-c-base` (the P6 family is Zig, P6opaque
+C) and `po-o-base` (P6opaque Zig too), the last two at 8d4f9bac0. `MVM_SPESH_BLOCKING=1` for the specialised
+runs, `MVM_SPESH_DISABLE=1` for the others; `spesh-log.sh` reads the routines out of `MVM_SPESH_LOG`.
+
+| Operand from | Unspecialised (all three prefixes) | Specialised: `decont_i`, `decont_u`, `decont_n` | Specialised: `decont_s` | What the log shows |
+|---|---|---|---|---|
+| an outer lexical | held | **own** (from the first round on) | **own** (from the first round on) | `sp_getlex_o`, `sp_guardconc`, then `sp_get_i64` / `sp_get_u64` / `sp_get_n` / `sp_get_s` with the hook's comment ("decont_i from a ..."), the operand KnTyp Concr |
+| a call's result | held | **own** in the second round (held in the first, whose loop ends before the routine is specialised) | held in both rounds | i, u, n: the callee inlined, `sp_guardconc` on its result, then `sp_get_*` with the hook's comment, KnTyp Concr; s: no specialization of the routine in the log |
+| a list (`atpos`) | held | held | held | `atpos_o`, then the `decont_*` unchanged ("type unknown"); s: no specialization in the log |
+| an argument (the first probe, s only) | held | | held | "Certain specialization", `decont_s` unchanged ("type unknown") |
+
+The three prefixes print the same lines for this program in each setting (`out/<prefix>.<setting>.txt`;
+`out/spesh-log.po-f-base.txt` and `...po-c-base.txt` are equal, and `...po-o-base.txt` differs from them
+only in the two routines of the P6opaque program). So:
+
+- **Is `decont_s` / `decont_i` specialised with KNOWN_TYPE and CONCRETE?** Yes, when the type reaches the
+  operand through a guard on a logged value (an outer lexical; a call's result for i, u and n). Not when the
+  container is an argument, and not from `atpos`.
+- **Does the result differ unspecialised against specialised?** Yes: the fetch's value unspecialised, the
+  box's own value specialised, for all four ops.
+- **C against Zig:** the same. The C hooks of P6int, P6num and P6str (`po-f-base`) and their Zig ports
+  (`po-c-base`, `po-o-base`) lower alike and read the same wrong value. The Zig ports carry the defect as
+  the C has it; it was not known when they were ported.
+- **P6opaque again, on the three prefixes** (`decont-container-box.nqp`): own / 7.5 once specialised with
+  the C hook (`po-f-base`, `po-c-base`: `sp_p6oget_s`, `sp_p6oget_n`, KnTyp Concr), held / 99.5 with the Zig
+  hook (`po-o-base`: the `decont_s` and `decont_n` stay).
+
+Nothing of the P6 family was changed. OB225's row names the sibling sites and these results; the author
+rules on them.
+
+### Checks at dbc6059c5 + the held-back line
+
+| Check | Result | Raw (`po-raw/spesh-dbc6059c5/`) |
+|---|---|---|
+| `po-raw/unit.sh`, four selections, fresh cache | exit 0; in each 621 of 637 passed, 16 skipped; repr-test 226 of 226 | `unit/` |
+| the same with `-Doptimize=safe -Dstrip=false` | exit 0; the same counts; no "panic" in any of the eight logs | `unit-safe/` |
+| the table test's assertion on the linked table | holds in the four selections | the same |
+| `zig fmt --check src/zig build.zig build/zig tools/zig` | clean | `verify.log` |
+| library code changed since 8d4f9bac0 | none: `git diff 8d4f9bac0 dbc6059c5 -- src/zig/6model/reprs` has comment lines only | `verify.log` |
+| the probes of OB225 and its siblings | as above | `ob-repro/P6O-decont-container/out/` |
+
+### State after the wave
+
+- MoarVM `zig-p6opaque` at dbc6059c5 plus the traces pointer commit after it; nothing pushed, nothing merged.
+- `git diff --stat`: `build/sources.list | 1 +`, the held-back line, in the working tree and not committed.
+- Prefixes `po-c-base` and `po-o-base` are still at 8d4f9bac0 + the held-back line (no library code changed).
+- Waiting for the author: the siblings of OB225 in the P6 family's hooks, C and Zig; and, seen on the way and
+  not registered, the two things `other-specs.nqp` shows of `setcontspec` (a refused `value_desc_cont`
+  leaves the type a container; `native_ref` is accepted on a type that is no NativeRef).
