@@ -20,6 +20,11 @@ Prefixes:  .superpowers/pb/po-c-base  -Dzig-reprs=VMArray,P6int,P6num,P6str     
 Scratch:   two Perl builds of the checkout, each made, used and removed in this task: `perl Configure.pl
            --debug` at f9f1f6178 (the C's dump, section 2) and `perl Configure.pl --debug --zig=/usr/bin/zig`
            at c1324b6d9 + the held-back line (section 4)
+Fix wave:  after the review and the author's rulings of 2026-12-14 (section 8): MoarVM 6a13e4869, 1adadb866,
+           d9ba7d382, a04c326bb (the C's dump, OB228 to OB231), 607172f42 and be0cf7b22 (OB232), 4c3ab3384,
+           edc931716 (the review's items), 7eecc5948 (the gdb call's texts); measured at 7eecc5948 + the
+           held-back line; raw po-raw/dump-fix/, po-raw/dump-fix-7eecc5948/, po-raw/dump-fix-edc931716/,
+           po-raw/dump-gdb/out-c-fixed/, out-zig-fixed/, out-zig-fixed-plain-call/, void-call/
 Raw:       traces/llm/bench/po-raw/dump-gdb/ (the harness, the gdb scripts, the sessions: out/ the C's,
            out-zig/ the Zig one's, out-zig-plain-call/ the call gdb refuses), po-raw/dump-red/,
            po-raw/dump-red-stub/, po-raw/dump-c1324b6d9/, po-raw/dump-6c3b391cb/
@@ -49,6 +54,10 @@ Every check of Step 3 passes, the last one with two things to rule on.
 Four defects of the C's dump were found. The port has none of them; the C is as found. They are OB228 to
 OB231 of `cfix-open-bugs.md`, and each waits for the author's ruling (section 5). The root import depends on
 P6opaque's selection as well as on the option, which the spec's line did not say (section 6).
+
+Sections 1 to 7 are the record as it was handed back. The author has ruled since: the four are bugs and are
+fixed in the C too, OB232 is fixed, and the cast of the gdb call is enough. Section 8 has that fix wave, and
+what the review corrected in this record is marked where it stands.
 
 | What | Lines |
 |---|---|
@@ -281,6 +290,12 @@ nothing, however it is exported, and a stripped build has no return types at all
 change it short of returning a value. 6c3b391cb puts the cast in the option's help, in the header of
 `dump.zig` and in Configure.pl's help.
 
+(Corrected by the fix wave, section 8.4: this is the debug info of Zig's own x86_64 backend, which made the
+Debug object then and which this experiment used without saying so, `zig build-obj -ODebug` picking it by
+default. LLVM's debug info has no such type, and since the Debug object is made by LLVM the plain call works
+on a `--debug --zig` build. `void-call/out-first.txt` is the run this table was written from; `out.txt` now
+has the three cases.)
+
 **Cleaning up after the Perl builds.** Each was followed by `make realclean`, the removal of the linked
 `moar` and `libmoar.so` and of `src/gen/config.c` and `config.h`, and the removal of the scratch prefix;
 `git status` and `git submodule status` are as before the builds. One thing is not as before: the
@@ -394,13 +409,20 @@ the same logic; named here so that the author can rule otherwise):
   whose P6opaque is C, `-Ddebug-helpers=true` adds no symbol (the comparison of po-c-dbgh in section 4);
   the option's help and the field's comment say so. The dump's unit tests are compiled with the option in
   every selection: where the library's P6opaque is C they run the Zig function on the C's objects.
-- **The record is this file**, not a section of `po-spesh.md` (the plan allows either).
+- **The record is this file**, not a section of `po-spesh.md`, which is the file the plan names for Task 6
+  (its line 285, "Modify: `traces/llm/bench/po-spesh.md`"). The task as it was given to the implementer
+  allowed either. (Corrected after the review: this line said that the plan allows either.)
 - **`P6opaque.zig` changed** by five comment lines: its header lists the files of `p6opaque/`, and says of
   `dump.zig` that the root does not import it. The plan's file list does not name the file.
 - **The tests ask for the option in two steps.** The tests' commit (781b57a8d) is before the option's, so
   it asks with `@hasDecl(zig_options, "debug_helpers")`; the option's commit (fcf2d15e0) turns that into
-  the plain field. At 781b57a8d and 11c4e1901 nothing compiles the tests or `dump.zig`; fcf2d15e0 is the
-  first commit at which the dump is built and its tests run.
+  the plain field. fcf2d15e0 is the first commit at which the dump is built and its tests run.
+  **781b57a8d is red as a commit** (corrected after the review: this paragraph said that nothing compiles
+  the tests or `dump.zig` at 781b57a8d and 11c4e1901). Zig loads every file an `@import` names, in a branch
+  that is taken or not, so the test file of 781b57a8d, which names `dump.zig` inside the namespace of the
+  option, does not build without that file: the red run of section 2 shows the same error
+  (`po-raw/dump-red/`), and section 8 has a run of the commit itself. 11c4e1901 adds the file and builds.
+  History is not rewritten; fe93b36b6 of Task 5 is red as a commit too, on purpose.
 - **Three tests beyond the plan's one**, for OB229 to OB231 (section 5).
 - **A fourth prefix, po-c-dbgh,** built for the comparison of section 4 and removed.
 - **The export is left out of a test binary** (`builtin.is_test`): the unit test imports `dump.zig` for
@@ -413,6 +435,7 @@ the same logic; named here so that the author can rule otherwise):
   value, which the C's function does not have and which was not given to it. The help of the option, the
   header of `dump.zig` and Configure.pl's help give the call with the cast (6c3b391cb). Whether that is
   enough, or the helper should return something, or a gdb command should wrap it, is the author's to say.
+  (The author: the documented cast is enough. Then OB232's fix changed the fact: section 8.4.)
 - **The Perl `--debug --zig` build's executable was linked with a flag by hand** (OB232, section 5), on
   make's command line and for the session only; no file of the tree has the flag.
 - **A fifth commit**, 6c3b391cb, after the four of the plan's order (tests, implementation, option,
@@ -431,3 +454,186 @@ the same logic; named here so that the author can rule otherwise):
   cache is the one the builds at 6c3b391cb made.
 - Open for the author: OB228 to OB231 (is each a bug; is the C fixed), OB232 (the fix), the cast of the
   gdb call, and the root import's dependence on the selection (section 6).
+
+## 8. Fix wave after the review (2026-12-14)
+
+The review (Opus) found no critical issue. The author ruled the same day on what sections 5 and 6 left open,
+and this section is what followed. Measured at 7eecc5948 + the held-back line; the whole set of checks was
+also run two commits earlier, at edc931716 (8.6).
+
+### 8.1 The rulings, the review's items, and the commits
+
+| Item | Ruling or finding | Done | MoarVM |
+|---|---|---|---|
+| OB228 | a bug; fix the C's dump too | the body is read after the concreteness test | 6a13e4869 |
+| OB229 | a bug; the Zig's fallback in the C | the code arm asks for a concrete object with a frame; the rest falls to `=%s (%s) %p` | 1adadb866 |
+| OB230 | a bug | an unsigned type is read with `get_uint` and printed with `PRIu64` | d9ba7d382 |
+| OB231 | a bug | both counts are `MVMuint32`; `++cur_attribute < num_attributes` | a04c326bb |
+| OB232 | fix it now; a hidden definition in `root.zig`, or the `--debug` object in safe mode: pick the sound one | **neither works** (8.3); the Debug object is built by LLVM, without stack probes | 607172f42, be0cf7b22 |
+| the gdb cast | the documented `call (void)` is enough, no change | no change was planned; OB232's fix then made the plain call work, and the three texts were corrected (8.4) | 7eecc5948 |
+| the root import's dependence on the selection | the review: sound; reported to the author as a deviation | nothing | |
+| I1 | 781b57a8d does not compile; do not rewrite history | section 6 corrected; "compiles" is "analyses" in `p6opaque_test.zig` and `dump.zig`; a run of the commit (8.5) | 4c3ab3384, edc931716 |
+| M1 | the same free three times | one helper, `layout.freeBlock(allocator, block)` | 4c3ab3384 |
+| M2 | "the four things the C gets wrong" | three show in the output; all of it reworded as what the C did before its fixes | 4c3ab3384, edc931716 |
+| M3 | a broken line in the expected text's comment | reflowed | edc931716 |
+| M4 | "the plan allows either" | section 6 corrected: the plan names `po-spesh.md` | (this record) |
+| Siblings-M3 | `library_has_zig_p6opaque` repeats `support.libraryHasZig` | it is that helper's answer for P6opaque | edc931716 |
+
+Commit order: the four C commits, one per OB; then the build (607172f42), the Zig files (4c3ab3384), the
+tests (edc931716), the build again (be0cf7b22) and the texts (7eecc5948); then traces and the pointer.
+
+### 8.2 The C's dump prints what the Zig dump prints
+
+**The four fixes** are inside `#ifdef DEBUG_HELPERS` of `src/6model/reprs/P6opaque.c` (2971-3131 of the
+fixed file), each written as the Zig has it.
+
+**Under gdb** (`po-raw/dump-gdb/out-c-fixed/`): `perl Configure.pl --debug --prefix=<scratch>` and
+`make -j12 install` of a copy of the source (`po-raw/dump-fix/source-copy.sh`: `git archive` of 015480b87 and
+the fixed `P6opaque.c`, which is the file of a04c326bb), every REPR in C, `-DDEBUG_HELPERS` in `CFLAGS`;
+then `dump-gdb/run.sh` with `call MVM_dump_p6opaque(tc, obj)` on the same harness and scenarios as section 2.
+
+| Scenario | The C before the fixes (`out/`) | The fixed C (`out-c-fixed/`) | Against the Zig dump (`out-zig-fixed/`), addresses aside |
+|---|---|---|---|
+| main (the first test's object) | 1952 bytes, the expected text | 1952 bytes, the expected text (`compare.txt`: identical) | the same |
+| code-type (OB229) | SIGSEGV in `MVM_string_check_arg` | `Holder.new(#`(from HolderKey) $!code_type=MVMCode (BOOTCode) <address>)` | the same |
+| frameless (OB229) | SIGSEGV at `sf->body.name` | `Holder.new(#`(from HolderKey) $!frameless=MVMCode (BOOTCode) <address>)` | the same |
+| unsigned (OB230) | `$!byte=-56, $!ushort=-5536, $!uword=-2147483648, $!unsigned=-9223372036854775803` | `$!byte=200, $!ushort=60000, $!uword=2147483648, $!unsigned=9223372036854775813, $!signed=-56` | the same |
+| wide (OB231) | 163,868 bytes, no `, ` | 229,402 bytes, 32,767 times `, `, 32,768 attributes | the same |
+
+`dump-gdb/compare-outs.sh out-c-fixed out-zig-fixed` holds the last column (exit 0); the same script on the
+unfixed C's session (`out`) reports the four scenarios as different, so it does tell them apart. The unit
+test's second object has the code type object and the frameless code object in one holder; the harness has
+one holder for each.
+
+**A build without `--debug` is untouched** (`po-raw/dump-fix/non-debug-object.sh`, `.txt`). The file
+before the fixes and after each of the four, compiled with the Perl build's flags without `-DDEBUG_HELPERS`
+and `-g3`: the preprocessed text (`-E -P`) is the same 17,123 lines five times (sha256 `db280a7025ec0815`)
+and the object the same 101,760 bytes five times (`ffa7aa80a4faeb8d`). With `-DDEBUG_HELPERS` each of the
+five compiles without a warning. The C reference's spectest was not repeated. po-c-base, whose P6opaque is
+this file, was rebuilt, and its differential runs are in 8.6.
+
+### 8.3 OB232: the Debug object is built by LLVM, without stack probes
+
+**What was wrong.** In Debug Zig picks its own x86_64 backend for an object. That backend's debug info
+refers, by a relocation in `.debug_info`, to the symbol of every function the object merely declares. One is
+glibc's `__assert_single_arg` (translate-c gives each `assert` of a C inline function a
+`@sizeOf(@TypeOf(__assert_single_arg(...)))`, which is not evaluated). `libmoar.so` was linked with the
+symbol undefined; gcc's link of `moar` against it then failed. The zig build's own Debug `moar` did link
+before the fix, with the same undefined symbol in its `libmoar.so` (`dump-fix/zig-debug-before.txt`).
+
+**Neither shape the ruling named works**, and the record of each is kept:
+
+| Tried | Result | Evidence |
+|---|---|---|
+| a definition in `root.zig`, Debug only, exported with `.visibility = .hidden` | defined, and **not hidden**: `GLOBAL DEFAULT` in the object, which has no hidden symbol at all. That backend does not make an export hidden (weak is not hidden either; internal is a compile error), so libmoar would export a name of glibc's | `dump-fix/hidden-definition-tried.txt`; `dump-fix/backend/out.txt` (a small case with each backend: LLVM hides the export and has no reference to begin with) |
+| the `--debug` object in safe mode (`-Doptimize=safe -Dstrip=false`) | not built into a Perl prefix: a safe object without LTO, and LLVM's Debug object alike, leaves `__zig_probe_stack` undefined, which is in Zig's compiler-rt and which gcc's link has not. It would fail as the next row did | `dump-fix/object-undefined.txt` (what the object leaves undefined, per mode, at 7eecc5948: the safe object has `__zig_probe_stack`); the next row |
+| the Debug object by LLVM, nothing else (607172f42 alone) | `__assert_single_arg` is gone from the object; the Perl build's `moar` then fails on `undefined reference to `__zig_probe_stack'` | `dump-fix-edc931716/perl-debug-zig-llvm-only/perl-debug-zig.txt` |
+
+**The fix** (`build/zig/zigimpl.zig`): the object is built with `.use_llvm = true` in every mode, as the
+test roots are since OB27, and in Debug its three modules (the translated C, `moar`, the root) are compiled
+with `.stack_check = false`.
+
+- LLVM's Debug object has no reference to a function that is only declared, so nothing is defined for
+  the linker and no name of glibc's is exported.
+- Without the stack check LLVM's Debug code does not ask for `__zig_probe_stack`. Zig's own backend emitted
+  no probes either, so a Debug build is checked as it was. What the Debug object then leaves undefined is
+  glibc's and libgcc's (`__divti3`, `__modti3`).
+- The other modes used LLVM already and keep their default stack check: the fast object is byte for byte
+  the same with and without the two commits (8.6).
+- The first two of the three modules are also imported by the test roots, so in Debug the tests' copies of
+  them have no probes either.
+
+**Not taken:** bundling compiler-rt into the object (its 465 symbols are weak and hidden, `memcpy` and
+`memset` among them: libmoar's C code would get Zig's); a default-visibility definition as the collector's
+test root has (works with one line, and exports `__assert_single_arg` from a Debug libmoar: the review said
+no); linking Zig's compiler-rt from the Perl Makefile. The definition in `gc_test.zig` (OB26) is untouched:
+that root is built by LLVM since OB27 and may no longer need it; not tried.
+
+**This is neither of the two shapes the ruling offered**, because neither links. It is the author's to
+confirm; the two commits are small and separate from the rest.
+
+### 8.4 The gdb call after OB232's fix
+
+The author's ruling was that the documented `call (void)MVM_dump_p6opaque(tc, obj)` is enough. The reason
+this record and 6c3b391cb gave for the cast was wrong in its generality: the unspecified `void` type is in
+the debug info of Zig's own backend, which the Debug object had then; LLVM's debug info has `void` as a base
+type. With the Debug object built by LLVM:
+
+| Build | `call MVM_dump_p6opaque(tc, obj)` | `call (void)MVM_dump_p6opaque(tc, obj)` |
+|---|---|---|
+| `perl Configure.pl --debug --zig` before 607172f42 (`out-zig-plain-call/`, `out-zig/`) | refused | prints |
+| the same after be0cf7b22 (`out-zig-fixed-plain-call/`, `out-zig-fixed/`) | **prints**, the bytes of the fixed C's session | prints, the same |
+| a zig build without debug info (the default; `void-call/out.txt`, the third case, on four small functions) | refused, as gdb refuses any function it has no type for | prints |
+
+So the spec's and the plan's `call MVM_dump_p6opaque(tc, obj)` holds on the build that has the debug
+helpers by default, the Perl `--debug` one. 7eecc5948 corrects the three texts: the option's help and
+`dump.zig`'s header keep the call with the cast and say that it is for a build without debug info;
+Configure.pl's help gives the plain call. That goes one step past "no change": the texts stated a reason
+that is no longer true. `void-call/run.sh` now runs the three cases and says which backend each is;
+`out-first.txt` is the run section 4 was written from.
+
+### 8.5 The review's items
+
+- **I1, 781b57a8d is red as a commit.** Run in a copy made by `git archive`
+  (`dump-fix/source-copy.sh <scratch> 781b57a8d`), `zig build unit-test --summary all` in the control
+  selection (`dump-fix-7eecc5948/commit-781b57a8d-unit.log`): exit 1; the repr-test root does not compile,
+  `src/zig/6model/reprs/p6opaque/dump.zig:1:1: error: unable to load "dump.zig": FileNotFound`; the other
+  roots pass (90 of 93 steps, 395 of 411 tests, 16 skipped). The library builds: no file of it names
+  `dump.zig` yet. The same run of 11c4e1901, which adds the file: exit 0, 93/93 steps, 624 of 640 tests,
+  repr-test 229 pass (`commit-11c4e1901-unit.log`). So one commit of the branch is red, and section 6 and
+  the two comments now say why.
+- **M1.** `layout.freeBlock(allocator, block)` is the one free of the P6opaque files, inline;
+  `Blocks(Source).free` calls it with its namespace's allocator, the hook and the dump with
+  `moar.mvm_allocator`. `freeEncodedName` (spesh.zig) and `freeBlock` (dump.zig) are gone. The census of
+  8.6 is the check that the hook and the REPR are as they were.
+- **M2, M3, Siblings-M3, the wording of I1.** In `p6opaque_test.zig` and `dump.zig`, comments only but for
+  `library_has_zig_p6opaque`, which is now `support.libraryHasZig("P6opaque")`.
+- **M4.** Section 6.
+
+### 8.6 The checks
+
+At 7eecc5948 + the held-back line, one after the other (`po-raw/dump-fix/verify.sh`; records
+`po-raw/dump-fix-7eecc5948/`, steps in `verify.log`). An earlier run of the script at edc931716, before
+be0cf7b22 and 7eecc5948 and without the steps of the last three rows but one, passed every row it had but
+the Perl build, which did not link there (8.3); `po-raw/dump-fix-edc931716/`.
+
+| Check | Result | Raw |
+|---|---|---|
+| po-c-base, po-o-base, po-o-dbgh rebuilt with `build.sh` | exit 0, three times; `moar --version` names 7eecc5948 | `build.out`, `build.tsv` |
+| exports | 3049, 3049, 3050; po-c-base and po-o-base the same list; po-o-dbgh has `MVM_dump_p6opaque` more; each list the one of 6c3b391cb; no `__assert_single_arg` in any | `exports-*.txt` |
+| `diff.sh --programs=p6opaque --settings="spesh nospesh spesh-async nojit"`, po-c-base against po-o-base, 3 runs a side | exit 0: identical | `diff-p6opaque.log`, `diff-p6opaque/` |
+| `diff.sh --programs=all`, the same settings and prefixes | exit 0: identical | `diff-all.log`, `diff-all/` |
+| the spesh censuses of both runs | head against base: 27 files equal, 0 differ; against the record of 73015a25d (`siblings-73015a25d/`): 174 censuses and first outputs the same, 0 not; no stderr file with content | `census.txt` |
+| `unit.sh`, the four selections, no option | exit 0, four times; 93/93 steps; 465 of 477 tests passed, 12 skipped, in each; repr-test 229 pass | `unit/` |
+| `unit.sh -Ddebug-helpers=true`, the four selections | exit 0, four times; 93/93 steps; 469 of 481 passed, 12 skipped, in each; repr-test 233 pass | `unit-dbgh/` |
+| `unit.sh -Ddebug-helpers=true -Doptimize=safe -Dstrip=false`, the four selections | exit 0, four times; 93/93 steps; 411 of 423 passed, 12 skipped, in each; repr-test 233 pass | `unit-dbgh-safe/` |
+| nqp `make test` under po-o-base | PASS: 150 files, 13,746 tests (the probe before it maps `po-o-base/lib/libmoar.so`) | `maketest/` |
+| the fast Zig object with and without OB232's fix (in a copy: `.use_llvm = true` taken out, the stack check left to the mode) | the same 882,228 bytes (sha256 `b355b26542423624`) | `perl-debug-zig/perl-debug-zig.txt`, part 1 |
+| `perl Configure.pl --debug --zig=/usr/bin/zig --prefix=<scratch>` and `make -j12 install`, in a copy of the source, **nothing added to the link** | exit 0; `linking libmoar.so`, `linking moar`, no error; `ZIG_BUILD_FLAGS` ends with `-Ddebug-helpers=true`; no `__assert_single_arg` in the object or in `libmoar.so`; `T MVM_dump_p6opaque` exported; `moar --version` answers (2026.11: the copy has no git); nqp's stage0 says 42 | part 2 |
+| gdb on that build, the call cast | 1952 bytes identical to the expected text; every scenario the same as the fixed C's session | part 3; `dump-gdb/out-zig-fixed/` |
+| gdb on that build, the plain call | the same: 1952 bytes identical; every scenario the same as the fixed C's session | part 4; `dump-gdb/out-zig-fixed-plain-call/` |
+| the zig build's own `-Doptimize=debug` `moar` (`build.sh`, a scratch prefix, removed) | exit 0; neither `__assert_single_arg` nor `__zig_probe_stack` in `libmoar.so`'s dynamic symbols; 3051 exported symbols, as before the fix; `nqp-m -e 'say(42)'` says 42 | `zig-debug.txt`; before the fix `dump-fix/zig-debug-before.txt` |
+| what the Zig object leaves undefined, per mode | Debug: glibc's and libgcc's (`__assert_fail`, `__divti3`, `__modti3`, `__stack_chk_fail`, ...); safe: `__zig_probe_stack` among them; fast: none of Zig's | `dump-fix/object-undefined.txt` |
+| 781b57a8d and 11c4e1901, each in a copy | red, and green (8.5) | `commit-*-unit.log` |
+| `zig fmt --check src/zig build.zig build/zig tools/zig`; `perl -c Configure.pl`, `podchecker`; `sh -n` on the new scripts | clean | |
+
+- The counts of tests differ from section 4's (465 and 469 against 627 and 631) by the small test roots
+  that the build reports as cached; repr-test, gc-test (62 pass, 5 skipped), shim-test (13) and
+  hash-str-test (103 pass, 7 skipped) ran in every row.
+- The raw outputs of the two `diff.sh` runs are not kept: each directory has `sha256.txt`, `libmoar.log`
+  and `load.log`.
+- No scratch build was made in the checkout, and nothing in it was cleaned: the two Perl builds and the two
+  runs of old commits were in copies under the scratch directory, which are removed with their prefixes.
+
+### 8.7 State after the fix wave
+
+- MoarVM `zig-p6opaque`: nine commits on 015480b87 (6a13e4869, 1adadb866, d9ba7d382, a04c326bb, 607172f42,
+  4c3ab3384, edc931716, be0cf7b22, 7eecc5948) and the commit that points at this record. Nothing pushed,
+  nothing merged.
+- `git diff --stat`: `build/sources.list | 1 +`, the held-back line, in the working tree and in no commit.
+- Prefixes under `.superpowers/pb/`: po-c-base, po-o-base and po-o-dbgh at 7eecc5948 + the held-back line.
+  No scratch prefix and no copy of the source remains.
+- `cfix-open-bugs.md`: OB228 to OB231 fixed in the C (and never in the Zig); OB232 fixed in the build.
+- For the author: OB232's fix is neither of the two shapes the ruling named (8.3); Configure.pl's help now
+  gives the plain gdb call, and the other two texts say when the cast is needed (8.4); 781b57a8d stays red
+  as a commit (8.5); the four C commits are on this branch only, no upstream PR.

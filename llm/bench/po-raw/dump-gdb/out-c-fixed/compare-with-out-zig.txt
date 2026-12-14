@@ -1,0 +1,9 @@
+main.stderr: the same, 1952 bytes
+code-type.stderr: the same, 76 bytes
+frameless.stderr: the same, 76 bytes
+unsigned.stderr: the same, 128 bytes
+wide.stderr.head: the same, 120 bytes
+wide.stderr.tail: the same, 60 bytes
+wide: wide.stderr: 229402 bytes, 32767 times ", ", 32768 times "$!a=0"
+wide: wide.stderr: 229402 bytes, 32767 times ", ", 32768 times "$!a=0"
+compare-outs.sh out-c-fixed out-zig: exit 0

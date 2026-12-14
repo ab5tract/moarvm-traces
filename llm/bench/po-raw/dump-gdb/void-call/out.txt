@@ -1,6 +1,7 @@
 zig: 0.17.1
 gdb: GNU gdb (GDB) 18.1
 
+==== zig build-obj -fPIC -ODebug -fno-llvm
 (gdb) call void_other_name(1)
 'exports.otherName' has unknown return type; cast the call to its declared return type
 (gdb) call void_same_name(2)
@@ -16,7 +17,6 @@ void_other_name 5
 void_same_name 6
 (gdb) call (void)void_export_fn(7)
 void_export_fn 7
-
 readelf --debug-dump=info libexports.so: the entry of void_export_fn and the type its DW_AT_type names
     <1e9>   DW_AT_accessibility: 3	(private)
     <1ea>   DW_AT_name        : (indirect string, offset: 0x3a552): void_export_fn
@@ -26,3 +26,50 @@ readelf --debug-dump=info libexports.so: the entry of void_export_fn and the typ
     <1fe>   DW_AT_high_pc     : 0x2d
  <2><1e5cf>: Abbrev Number: 61 (DW_TAG_unspecified_type)
     <1e5d0>   DW_AT_name        : (indirect string, offset: 0xb8d2): void
+
+==== zig build-obj -fPIC -ODebug -fllvm -fno-stack-check
+(gdb) call void_other_name(1)
+void_other_name 1
+$1 = 0
+(gdb) call void_same_name(2)
+void_same_name 2
+$1 = 0
+(gdb) call void_export_fn(3)
+void_export_fn 3
+$1 = 0
+(gdb) call int_export_fn(4)
+int_export_fn 4
+$1 = 5
+(gdb) call (void)void_other_name(5)
+void_other_name 5
+(gdb) call (void)void_same_name(6)
+void_same_name 6
+(gdb) call (void)void_export_fn(7)
+void_export_fn 7
+readelf --debug-dump=info libexports.so: the entry of void_export_fn and the type its DW_AT_type names
+    <45862>   DW_AT_linkage_name: (indirect string, offset: 0xc12b): exports.void_export_fn
+    <45866>   DW_AT_name        : (indirect string, offset: 0xc133): void_export_fn
+    <4586a>   DW_AT_decl_file   : 69
+    <4586b>   DW_AT_decl_line   : 25
+    <4586c>   DW_AT_type        : <0x688>
+ <2><45870>: Abbrev Number: 37 (DW_TAG_formal_parameter)
+ <1><688>: Abbrev Number: 5 (DW_TAG_base_type)
+    <689>   DW_AT_name        : (indirect string, offset: 0x10b2d): void
+
+==== zig build-obj -fPIC -OReleaseFast -fllvm -fstrip
+(gdb) call void_other_name(1)
+'void_other_name' has unknown return type; cast the call to its declared return type
+(gdb) call void_same_name(2)
+'void_same_name' has unknown return type; cast the call to its declared return type
+(gdb) call void_export_fn(3)
+'void_export_fn' has unknown return type; cast the call to its declared return type
+(gdb) call int_export_fn(4)
+'int_export_fn' has unknown return type; cast the call to its declared return type
+(gdb) call (void)void_other_name(5)
+void_other_name 5
+(gdb) call (void)void_same_name(6)
+void_same_name 6
+(gdb) call (void)void_export_fn(7)
+void_export_fn 7
+readelf --debug-dump=info libexports.so: the entry of void_export_fn and the type its DW_AT_type names
+(no DW_AT_type, or no debug info)

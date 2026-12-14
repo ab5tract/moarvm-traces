@@ -89,3 +89,12 @@
 2026-12-14 21:56:32 CET	po-c-base	exit 0	62s	load 1.03	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-734-g6c3b391cb built with JIT support	6c3b391cb
 2026-12-14 21:58:11 CET	po-o-base	exit 0	39s	load 0.95	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-734-g6c3b391cb built with JIT support	6c3b391cb
 2026-12-14 21:58:50 CET	po-o-dbgh	exit 0	39s	load 1.13	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque -Ddebug-helpers=true	This is MoarVM version 2026.11-734-g6c3b391cb built with JIT support	6c3b391cb
+2026-12-14 22:35:37 CET	po-dbgz-before	exit 0	7s	load 0.11	opts -Doptimize=debug	This is MoarVM version 2026.11-735-g015480b87 built with JIT support	015480b87
+2026-12-14 22:41:52 CET	po-dbgz-after	exit 0	5s	load 0.58	opts -Doptimize=debug	This is MoarVM version 2026.11-739-ga04c326bb built with JIT support	a04c326bb
+2026-12-14 22:47:21 CET	po-c-base	exit 0	46s	load 0.54	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-742-gedc931716 built with JIT support	edc931716
+2026-12-14 22:48:00 CET	po-o-base	exit 0	39s	load 1.00	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-742-gedc931716 built with JIT support	edc931716
+2026-12-14 22:48:39 CET	po-o-dbgh	exit 0	39s	load 1.00	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque -Ddebug-helpers=true	This is MoarVM version 2026.11-742-gedc931716 built with JIT support	edc931716
+2026-12-14 23:36:49 CET	po-c-base	exit 0	49s	load 0.49	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-744-g7eecc5948 built with JIT support	7eecc5948
+2026-12-14 23:37:28 CET	po-o-base	exit 0	39s	load 0.96	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-744-g7eecc5948 built with JIT support	7eecc5948
+2026-12-14 23:38:08 CET	po-o-dbgh	exit 0	40s	load 1.02	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque -Ddebug-helpers=true	This is MoarVM version 2026.11-744-g7eecc5948 built with JIT support	7eecc5948
+2026-12-15 00:23:03 CET	po-dbgz-final	exit 0	8s	load 1.17	opts -Doptimize=debug	This is MoarVM version 2026.11-744-g7eecc5948 built with JIT support	7eecc5948

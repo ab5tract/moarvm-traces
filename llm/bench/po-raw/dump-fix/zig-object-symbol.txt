@@ -1,0 +1,8 @@
+zig build zig-objects -Doptimize=debug: exit 0
+  file: ELF 64-bit LSB relocatable, x86-64, version 1 (SYSV), with d
+  nm moar_zig.o | grep assert_single:
+  (end)
+zig build zig-objects -Doptimize=fast: exit 0
+  file: LLVM IR bitcode
+  nm moar_zig.o | grep assert_single:
+  (end)

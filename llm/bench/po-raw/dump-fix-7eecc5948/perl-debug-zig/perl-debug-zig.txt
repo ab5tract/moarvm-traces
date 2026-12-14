@@ -1,0 +1,55 @@
+MoarVM 7eecc5948, and from the working tree:
+ build/sources.list | 1 +
+ 1 file changed, 1 insertion(+)
+
+== 1. the fast object, with and without OB232's fix (.use_llvm = true, no stack check in Debug)
+with: exit 0, b355b26542423624, 882228 bytes, LLVM IR bitcode
+51:    const object_stack_check: ?bool = null;
+119:    const object = b.addObject(.{ .name = "moar_zig", .root_module = root_mod });
+without: exit 0, b355b26542423624, 882228 bytes
+the two objects: the same bytes
+
+== 2. perl Configure.pl --debug --zig=/usr/bin/zig --prefix=<scratch>/po-dump-zfix && make -j12 install
+exit 0
+21:ZIG_BUILD_FLAGS = -Dconfig-h=src/gen/config.h -Dzstd=true -Doptimize=debug -Djit=true -Dlto=false -Ddebug-helpers=true
+LDFLAGS   =  -O3 -DNDEBUG -g3 -Wl,-rpath,"/<scratch>/po-dump-zfix/lib"
+4757:linking libmoar.so
+4758:linking moar
+nm zig-out/lib/moar_zig.o | grep assert_single:
+nm -D <prefix>/lib/libmoar.so | grep assert_single:
+nm -D --defined-only <prefix>/lib/libmoar.so | grep -i dump_p6opaque:
+000000000051caf0 T MVM_dump_p6opaque
+moar --version: This is MoarVM version 2026.11 built with JIT support
+moar nqp.moarvm -e 'say(6*7)' (nqp's stage0): 42
+
+== 3. gdb on that build (dump-gdb/run.sh, the call cast), and against the fixed C's session
+expected: 1952 bytes (the object's line: 966 bytes, twice; then (Mixin), Stub, (Base))
+actual:   1952 bytes (main.stderr)
+identical
+compare.py exit 0
+main.stderr: the same, 1952 bytes
+code-type.stderr: the same, 76 bytes
+frameless.stderr: the same, 76 bytes
+unsigned.stderr: the same, 128 bytes
+wide.stderr.head: the same, 120 bytes
+wide.stderr.tail: the same, 60 bytes
+wide: wide.stderr: 229402 bytes, 32767 times ", ", 32768 times "$!a=0"
+wide: wide.stderr: 229402 bytes, 32767 times ", ", 32768 times "$!a=0"
+compare-outs.sh out-zig-fixed out-c-fixed: exit 0
+
+== 4. the same with the plain call (dump.gdb), and against the fixed C's session
+expected: 1952 bytes (the object's line: 966 bytes, twice; then (Mixin), Stub, (Base))
+actual:   1952 bytes (main.stderr)
+identical
+compare.py exit 0
+main.stderr: the same, 1952 bytes
+code-type.stderr: the same, 76 bytes
+frameless.stderr: the same, 76 bytes
+unsigned.stderr: the same, 128 bytes
+wide.stderr.head: the same, 120 bytes
+wide.stderr.tail: the same, 60 bytes
+wide: wide.stderr: 229402 bytes, 32767 times ", ", 32768 times "$!a=0"
+wide: wide.stderr: 229402 bytes, 32767 times ", ", 32768 times "$!a=0"
+compare-outs.sh out-zig-fixed-plain-call out-c-fixed: exit 0
+
+removed: the copy and the prefix

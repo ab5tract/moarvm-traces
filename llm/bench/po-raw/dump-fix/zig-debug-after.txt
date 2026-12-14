@@ -1,0 +1,5 @@
+zig build install --prefix <scratch>/po-dbgz-after -Doptimize=debug at a04c326bb + the held-back line + build/zig/zigimpl.zig's use_llvm (po-raw/builds.tsv)
+nm -D libmoar.so | grep assert_single:
+(end)
+exported symbols: 3051
+nqp-m -e 'say(42)': 42

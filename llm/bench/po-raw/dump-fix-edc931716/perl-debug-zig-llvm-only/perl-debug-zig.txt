@@ -1,0 +1,48 @@
+MoarVM edc931716, and from the working tree:
+ build/sources.list | 1 +
+ 1 file changed, 1 insertion(+)
+
+== 1. the fast object, with and without .use_llvm = true
+with: exit 0, b355b26542423624, 882228 bytes, LLVM IR bitcode
+lines of the copy that still say use_llvm = true (the test roots): 0
+104:    const object = b.addObject(.{ .name = "moar_zig", .root_module = root_mod });
+without: exit 0, b355b26542423624, 882228 bytes
+the two objects: the same bytes
+
+== 2. perl Configure.pl --debug --zig=/usr/bin/zig --prefix=<scratch>/po-dump-zfix && make -j12 install
+exit 2
+21:ZIG_BUILD_FLAGS = -Dconfig-h=src/gen/config.h -Dzstd=true -Doptimize=debug -Djit=true -Dlto=false -Ddebug-helpers=true
+LDFLAGS   =  -O3 -DNDEBUG -g3 -Wl,-rpath,"/<scratch>/po-dump-zfix/lib"
+4757:linking libmoar.so
+4758:linking moar
+4759:/usr/bin/ld: ./libmoar.so: undefined reference to `__zig_probe_stack'
+4760:collect2: error: ld returned 1 exit status
+4761:make: *** [Makefile:725: moar] Error 1
+nm zig-out/lib/moar_zig.o | grep assert_single:
+nm -D <prefix>/lib/libmoar.so | grep assert_single:
+nm: '<scratch>/po-dump-zfix/lib/libmoar.so': No such file
+nm -D --defined-only <prefix>/lib/libmoar.so | grep -i dump_p6opaque:
+nm: '<scratch>/po-dump-zfix/lib/libmoar.so': No such file
+moar --version: /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/po-raw/dump-fix/perl-debug-zig.sh: line 53: <scratch>/po-dump-zfix/bin/moar: No such file or directory
+moar nqp.moarvm -e 'say(6*7)' (nqp's stage0): /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/po-raw/dump-fix/perl-debug-zig.sh: line 54: <scratch>/po-dump-zfix/bin/moar: No such file or directory
+
+== 3. gdb on that build (dump-gdb/run.sh, the call cast), and against the fixed C's session
+/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/po-raw/dump-gdb/run.sh: line 38: <scratch>/po-dump-zfix/bin/moar: No such file or directory
+nm: '<scratch>/po-dump-zfix/lib/libmoar.so': No such file
+Traceback (most recent call last):
+  File "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/po-raw/dump-gdb/compare.py", line 33, in <module>
+    line = line.replace(placeholder, addresses[key])
+                                     ~~~~~~~~~^^^^^
+KeyError: 'list'
+compare.py exit 1
+main.stderr: DIFFERENT
+code-type.stderr: DIFFERENT
+frameless.stderr: DIFFERENT
+unsigned.stderr: DIFFERENT
+wide.stderr.head: DIFFERENT
+wide.stderr.tail: DIFFERENT
+wide: wide.stderr: 92 bytes, 0 times ", ", 0 times "$!a=0"
+wide: wide.stderr: 229402 bytes, 32767 times ", ", 32768 times "$!a=0"
+compare-outs.sh out-zig-fixed out-c-fixed: exit 1
+
+removed: the copy and the prefix

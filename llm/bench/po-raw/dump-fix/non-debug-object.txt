@@ -1,0 +1,16 @@
+gcc: gcc (GCC) 16.2.1 20260810
+flags: -fwrapv -std=gnu99 -Wextra -Wall -Wno-unused-parameter -Wno-unused-function -Wno-missing-braces -Werror=pointer-arith -O3 -DNDEBUG   -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC  -DMVM_HEAPSNAPSHOT_FORMAT=3 -D_GNU_SOURCE -DMVM_TRACING=0 -DMVM_CGOTO=1
+
+without DEBUG_HELPERS:
+v0: exit 0; preprocessed db280a7025ec0815, 17123 lines; object ffa7aa80a4faeb8d, 101760 bytes; warnings 0
+v1: exit 0; preprocessed db280a7025ec0815, 17123 lines; object ffa7aa80a4faeb8d, 101760 bytes; warnings 0
+v2: exit 0; preprocessed db280a7025ec0815, 17123 lines; object ffa7aa80a4faeb8d, 101760 bytes; warnings 0
+v3: exit 0; preprocessed db280a7025ec0815, 17123 lines; object ffa7aa80a4faeb8d, 101760 bytes; warnings 0
+v4: exit 0; preprocessed db280a7025ec0815, 17123 lines; object ffa7aa80a4faeb8d, 101760 bytes; warnings 0
+
+with -DDEBUG_HELPERS:
+v0: exit 0; object b92b27e153dd2b74; warnings 0
+v1: exit 0; object a4f747daa675dcc5; warnings 0
+v2: exit 0; object 142eb799ccfec738; warnings 0
+v3: exit 0; object aee19b034d43a604; warnings 0
+v4: exit 0; object da8b503272f2ab75; warnings 0

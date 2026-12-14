@@ -1,0 +1,13 @@
+MoarVM 7eecc5948 + the held-back line
+
+== zig build zig-objects -Doptimize=debug -Dlto=false -Ddebug-helpers=true: exit 0
+undefined symbols whose name starts with __ or has zig in it:
+__assert_fail __divti3 __errno_location __modti3 __stack_chk_fail __tls_get_addr 
+
+== zig build zig-objects -Doptimize=safe -Dstrip=false -Dlto=false -Ddebug-helpers=true: exit 0
+undefined symbols whose name starts with __ or has zig in it:
+__divti3 __errno_location __stack_chk_fail __tls_get_addr __zig_probe_stack 
+
+== zig build zig-objects -Doptimize=fast -Dlto=false -Ddebug-helpers=true: exit 0
+undefined symbols whose name starts with __ or has zig in it:
+__divti3 __errno_location __tls_get_addr 

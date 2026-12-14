@@ -1,0 +1,28 @@
+zig: 0.17.1
+gdb: GNU gdb (GDB) 18.1
+
+(gdb) call void_other_name(1)
+'exports.otherName' has unknown return type; cast the call to its declared return type
+(gdb) call void_same_name(2)
+'exports.void_same_name' has unknown return type; cast the call to its declared return type
+(gdb) call void_export_fn(3)
+'void_export_fn' has unknown return type; cast the call to its declared return type
+(gdb) call int_export_fn(4)
+int_export_fn 4
+$1 = 5
+(gdb) call (void)void_other_name(5)
+void_other_name 5
+(gdb) call (void)void_same_name(6)
+void_same_name 6
+(gdb) call (void)void_export_fn(7)
+void_export_fn 7
+
+readelf --debug-dump=info libexports.so: the entry of void_export_fn and the type its DW_AT_type names
+    <1e9>   DW_AT_accessibility: 3	(private)
+    <1ea>   DW_AT_name        : (indirect string, offset: 0x3a552): void_export_fn
+    <1ee>   DW_AT_linkage_name: (indirect string, offset: 0x3a552): void_export_fn
+    <1f2>   DW_AT_type        : <0x1e5cf>
+    <1f6>   DW_AT_low_pc      : 0x1951a0
+    <1fe>   DW_AT_high_pc     : 0x2d
+ <2><1e5cf>: Abbrev Number: 61 (DW_TAG_unspecified_type)
+    <1e5d0>   DW_AT_name        : (indirect string, offset: 0xb8d2): void

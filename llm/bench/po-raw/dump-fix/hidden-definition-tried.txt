@@ -1,0 +1,10 @@
+The hidden definition tried first: src/zig/root.zig with
+  comptime { if (builtin.mode == .debug) @export(&assertSingleArgForTheLinker, .{ .name = "__assert_single_arg", .visibility = .hidden }); }
+zig build zig-objects -Doptimize=debug, then readelf -sW moar_zig.o:
+    50: 0000000000000000    20 FUNC    LOCAL  DEFAULT   11 root.assertSingleArgForTheLinker
+  5707: 0000000000000000    20 FUNC    GLOBAL DEFAULT   11 __assert_single_arg
+symbols of the object that are HIDDEN: 0
+relocations that name the symbol, by section:
+      1 '.rela.debug_info'
+
+The symbol is defined GLOBAL DEFAULT: the visibility asked for is not in the object.

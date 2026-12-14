@@ -1,0 +1,5 @@
+2026-12-15 00:23:03 CET	po-dbgz-final	exit 0	8s	load 1.17	opts -Doptimize=debug	This is MoarVM version 2026.11-744-g7eecc5948 built with JIT support	7eecc5948
+nm -D libmoar.so | grep 'assert_single\|zig_probe_stack':
+(end)
+exported symbols: 3051
+nqp-m -e 'say(42)': 42

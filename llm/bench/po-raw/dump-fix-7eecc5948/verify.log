@@ -1,0 +1,22 @@
+23:36:00 start build
+build exit 0
+23:38:08 start diff p6opaque (po-c-base, po-o-base)
+diff-p6opaque exit 0
+23:44:43 start diff all (po-c-base, po-o-base)
+diff-all exit 0
+00:01:12 start unit
+unit exit 0
+00:07:42 start unit with the option
+unit-dbgh exit 0
+00:13:38 start safe with the option
+unit-dbgh-safe exit 0
+00:21:04 start maketest
+maketest exit 0
+00:21:21 start the Perl --debug --zig build
+perl-debug-zig exit 0
+00:21:55 start the zig build's own Debug link
+zig debug build exit 0
+00:23:03 start the two first commits of the task, each in a copy (git archive)
+commit 781b57a8d unit-test: exit 1
+commit 11c4e1901 unit-test: exit 0
+00:26:06 verify done

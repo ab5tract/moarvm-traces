@@ -1,0 +1,17 @@
+22:46:35 start build
+build exit 0
+22:48:39 start diff p6opaque (po-c-base, po-o-base)
+diff-p6opaque exit 0
+22:54:15 start diff all (po-c-base, po-o-base)
+diff-all exit 0
+23:08:45 start unit
+unit exit 0
+23:16:20 start unit with the option
+unit-dbgh exit 0
+23:21:16 start safe with the option
+unit-dbgh-safe exit 0
+23:27:43 start maketest
+maketest exit 0
+23:28:00 start the Perl --debug --zig build
+perl-debug-zig exit 0
+23:28:31 verify done
