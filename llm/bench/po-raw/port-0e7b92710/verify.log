@@ -1,0 +1,17 @@
+12:05:19 start unit
+unit exit 0
+12:12:40 end unit
+12:12:40 start safe
+safe exit 0
+12:21:14 end safe
+12:21:14 start diffp
+diffp exit 0
+12:22:34 end diffp
+12:22:34 start diffall
+diffall exit 0
+12:26:39 end diffall
+12:26:39 start maketest
+nqp	po-o-base	exit 0	18s	load 1.36	2026-12-14 12:26:57	Files=150, Tests=13746, 17 wallclock secs ( 0.42 usr  0.13 sys + 14.81 cusr  1.54 csys = 16.90 CPU)	Result: PASS
+maketest exit 0
+12:26:57 end maketest
+verify done

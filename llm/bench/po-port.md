@@ -15,6 +15,8 @@ nqp:       /tmp/claude-1000/tune-zig-prefix/bin/nqp-m with LD_LIBRARY_PATH=<pref
 Raw:       traces/llm/bench/po-raw/port-5ee2908fd/, po-raw/unit-before-port/, po-raw/unit.sh
 Commits:   MoarVM ee56a12f8 (moar.allocZeroed), 3845fb5d0 (the port), f31c3b2bc (the tests), 5ee2908fd (the
            root import), b28bfe3db (header comment), all on 7c7a5a710
+After the review: MoarVM 3e08f1f5d, abbf7a87e, 0e7b92710; everything measured again at 0e7b92710 + the
+           held-back line (section 7; raw po-raw/port-0e7b92710/)
 ```
 
 ## 1. Result
@@ -63,9 +65,11 @@ What the test file holds now (52 tests; 41 before):
     NULL, every entry of every table, the name map with its `names`/`slots` NULL-ness, the three slot
     lists, the storage spec;
   - a type that is not composed: no REPR data, a size of 0, the default storage spec;
-  - the row: each side writes the bytes the other writes, each side reads the row (with the stub's size
-    held and without) into REPR data equal to the composed one and to the other side's, and each side's
-    `gc_free_repr_data` frees what the other side made and leaves `st->REPR_data` as it was;
+  - the row: each side writes its type's row, and the two rows are asserted byte-identical; each side
+    then reads its own row (with the stub's size held and without) into REPR data equal to the composed
+    one and to what the other side read from its row. No side is handed bytes the other side wrote: that
+    the bytes are the same is what makes the two reads one case. Each side's `gc_free_repr_data` then
+    frees what the other side read and leaves `st->REPR_data` as it was;
   - the attribute functions and the six functions of P6opaque.h, the box functions, the delegate
     functions, `copy_to` / `serialize` / `deserialize` / `change_type` (to a mixin with a replaced body,
     then a clone of it and a full collection), and a collection that moves an object: each as a text
@@ -219,19 +223,86 @@ Nothing else differs: no `spesh.zig` and no `dump.zig` in this task, as planned.
 None. Nothing in P6opaque.c of f95602a80 was found to be wrong, and nothing was left out or changed in
 the port on that ground.
 
-One observation, not a defect and not reachable, for the author's eyes: `deserialize_stable_size` lays a
-type out from `sizeof(MVMP6opaque)` (32) and compose and the REPR-data reader from
-`sizeof(MVMP6opaqueBody)` (8), adding the header afterwards. The two give the same size for every
-alignment that divides 24, so for 1, 2, 4 and 8, which is every alignment a REPR reports; a flattened type
-with an alignment of 16 would get two sizes, and the reader's own check would refuse its row ("P6opaque's
-layout needs an object of ... bytes and the type's size is ..."). The port keeps the two starting points
-(`Cursor.at_instance_start`, `Cursor.at_body_start`).
+One observation for the author's eyes, which no REPR of the tree reaches today:
+`deserialize_stable_size` lays a type out from `sizeof(MVMP6opaque)` (32), and compose and the REPR-data
+reader from `sizeof(MVMP6opaqueBody)` (8), adding the header afterwards. The two give the same size for
+every alignment that divides 24, so for 1, 2, 4 and 8, which is every alignment an inlined storage spec
+of the tree reports (P6int 1 to 8, P6num 4 or 8, with 8 for a long double too, P6str, P6bigint and
+NativeCall 8). Nothing bounds a spec's `align`, though, and a flattened type can report 16. Then the two
+disagree, whatever else the type has. The example: one attribute of 16 bytes aligned to 16.
+
+- compose and the reader: the cursor goes from 8 to 16, the attribute ends at 32, and the size is
+  32 + (32 - 8) = **56**;
+- `deserialize_stable_size`: 32 is aligned already, the attribute ends at 48, and the size is **48**.
+
+So the stub of such a type gets 48 bytes, and the reader refuses the type's row with its own check
+("P6opaque's layout needs an object of 56 bytes and the type's size is 48."): the type can be composed and
+written and not loaded again. And neither layout aligns the attribute in memory: compose's is relative to
+the body, so the attribute lies at offset 16 of the body, which is offset 24 + 16 = **40** of the object,
+not a multiple of 16 (and an object's own address is aligned to 8 only). The port keeps the two starting
+points as they are (`Cursor.at_instance_start`, `Cursor.at_body_start`); whether this is a defect of the
+C is the author's ruling.
 
 ## 6. State at hand-back
 
-- MoarVM `zig-p6opaque` at b28bfe3db plus the traces pointer commit after it; nothing pushed, nothing
+(As of the fix wave, section 7.)
+
+- MoarVM `zig-p6opaque` at 0e7b92710 plus the traces pointer commit after it; nothing pushed, nothing
   merged.
 - The held-back line: in the working tree of `build/sources.list`, in no commit.
-- Prefixes `po-c-base` and `po-o-base` are at 5ee2908fd + the held-back line (b28bfe3db differs by a
-  comment).
+- Prefixes `po-c-base` and `po-o-base` are at 0e7b92710 + the held-back line.
 - Task 4 is complete; Task 5 (the hook) starts from `p6opaque/table.zig`'s undeclared `spesh` slot.
+
+## 7. Fix wave after the review
+
+The review of Task 4 (read-only) found nothing Critical and nothing Important; its seven Minors and one
+note are taken here. Three commits on 91a218700, then everything of Step 4 again.
+
+| Item | What | Where |
+|---|---|---|
+| M1 | The NULL table said "never NULL" for the reader's `attribute_offsets` and `gc_obj_mark_offsets`. They are allocated with the three slot lists after the reader's table checks (P6opaque.c 1586-1590, the checks at 1539-1583), so a row those checks refuse has its block freed with all five NULL. One note in the table for the five. | abbf7a87e, `P6opaque.zig` header |
+| M2 | Nothing held the library side of the twin tests to the selection: the table test accepted the linked table as the C's or as the Zig one. It now expects the linked table to dump as the C's exactly when the build's selection does not name P6opaque. **Plumbing added:** the repr-test root could not see the selection, so `build.zig` puts `zig_reprs` (the names `-Dzig-reprs` selected, as the library's root gets them) into the options module the test roots already import as `zig_options`; three lines. A side effect: the other roots that import that module (hash-str-test, gc-test, the stats roots) are rebuilt per selection, so `unit.sh` no longer reports them as cached after the first selection. | 0e7b92710, `build.zig`, `p6opaque_test.zig` |
+| M3 | Twin cases for the narrow natives: five cases (17 now) with P6ints of 16 and 32 bits, unsigned ones of 8, 16 and 32 bits and a P6num of 32 bits, as attributes between wider ones over two classes and as box targets (int16 after a byte; int32 with uint8; uint16; uint32 with num32), bound with values that fit and values that do not. They run through every twin test: compose, the row, the attribute, box and copy transcripts, the collection. | 0e7b92710, `p6opaque_test.zig` |
+| M4 | Section 5 rewritten: a flattened type can report an alignment of 16, the example (56 by compose, 48 by `deserialize_stable_size`), and the attribute at object offset 40. | this file |
+| M5 | The deferred note below. | this file |
+| M6 | compose's four duplicate-box-target arms are one unrolled loop over `layout.box_slot_kinds`, the table the reader's checks use too (it was `serial.zig`'s); the same messages in the same order, each still its own format string. | 3e08f1f5d, `layout.zig`, `compose.zig`, `serial.zig` |
+| M7 | Section 2's wording of the row test corrected: the two rows are asserted byte-identical and each side reads its own. | this file |
+
+**Deferred, for the Zig-allocator campaign (M5).** `layout.allocZeroed` (`p6opaque/layout.zig`) allocates
+through `moar.allocZeroed`, which is `MVM_calloc`, and does not go through `Source`; `Blocks(Source).free`
+and `freeReprData` free every block, the zeroed ones too, through `Source`'s allocator. That is correct
+only because `Source` is the VM's allocator (`moar.mvm_allocator`), which frees with `MVM_free`. The same
+holds for a replaced body: `body.allocateReplacedBody` allocates it with `moar.allocZeroed`, `gc_free`
+frees it through `Source`, and `moar.freeAtSafepoint` frees an earlier one with the VM's free. An
+allocator of another kind behind `Source` would free blocks it did not allocate. Before one is tried, the
+zeroed allocations have to go through `Source` too (an `alloc` followed by `@memset`, or a zeroing entry
+on `Source`), and the exchange in serialization.c and `MVM_free_at_safepoint` have to free with the same
+allocator.
+
+**Noted: the port is 64-bit only at compile time.** `layout.zig`'s comptime block asserts
+`pointer_alignment == 8 and pointer_bits == 64`, beside the struct layouts it asserts. The C compiles for
+a 32-bit target and the Zig port does not: its arithmetic was written and tested for 8-byte references
+only. A 32-bit build of the port needs that assertion lifted and the layout tests run there.
+
+### Results at 0e7b92710 + the held-back line
+
+Both prefixes were rebuilt (M6 changes library code): `po-raw/builds.tsv`, rows of 2026-12-14 12:04 and
+12:05. Raw: `po-raw/port-0e7b92710/`.
+
+| Check | Result |
+|---|---|
+| `po-raw/unit.sh`, four selections, fresh cache | exit 0; in each 616 of 632 passed, 16 skipped; repr-test 221 of 221 |
+| the same with `-Doptimize=safe -Dstrip=false` | exit 0; in each 616 of 632 passed, 16 skipped; repr-test 221 of 221; no "panic" in any of the eight logs |
+| M2's assertion | holds in all four selections: the linked table is the C's in `false` and in the control, the Zig one in the two selections with P6opaque |
+| boot under po-o-base (and po-c-base) | 42, exit 0 |
+| exported dynamic symbols | equal, 3049 names each |
+| `diff.sh --settings=nospesh --programs=p6opaque` | exit 0, identical, cross-read identical (1520, 63, 719, 34, 52, 132 lines); the six checksums are still those of the C baseline's outputs |
+| `diff.sh --settings=nospesh --programs=all` | exit 0, identical, cross-read identical |
+| nqp `make test` under po-o-base | PASS, Files=150, Tests=13746 |
+| `zig fmt --check src/zig build.zig build/zig tools/zig` | clean |
+
+repr-test still has 221 tests: the wave adds cases to the twin tests and an assertion to the table test,
+no test.
+
+Lines after the wave: the port 2684 (`P6opaque.zig` 183, `layout.zig` 336, `compose.zig` 406, `serial.zig`
+538, the others as in section 2); `p6opaque_test.zig` 4095; `build.zig` +3.
