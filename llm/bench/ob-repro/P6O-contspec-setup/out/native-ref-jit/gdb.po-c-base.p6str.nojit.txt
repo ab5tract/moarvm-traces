@@ -1,0 +1,10 @@
+setcontspec native_ref: did not die
+warm-up done, the decont not run: skipped
+Thread 1 "nqp-m" received signal SIGSEGV, Segmentation fault.
+0x00007ffff7c55f21 in ?? () from po-c-base/lib/libmoar.so
+=> 0x7ffff7c55f21:	cmpw   $0x3,(%rax)
+   0x7ffff7c55f25:	jne    0x7ffff7c56024
+rax            0x0                 0
+#0  0x00007ffff7c55f21 in ?? () from po-c-base/lib/libmoar.so
+#1  0x00007ffff7bf7ed3 in MVM_interp_run () from po-c-base/lib/libmoar.so
+#2  0x00000000010022fd in main (argc=<optimized out>, argv=0x7fffffffd908) at src/vm/moar/runner/main.c:369

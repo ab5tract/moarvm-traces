@@ -521,10 +521,13 @@ A type the hook lowers nothing of (a P6int of 4, 2 or 1 bits; a P6num of 32) is 
 - The instruction made by hand (`MadeUpInstruction`) moved from `p6opaque_test.zig` to `p6_support.zig`, so
   that the four test files share it; what prints it for P6opaque's transcripts stayed, as a function.
 
-**Red, then green.** At fe93b36b6, before the fix, the three tests fail on the row of the table's lower left
-cell and on nothing else (`po-raw/siblings-fe93b36b6-red/`, the control selection: repr-test 226 pass, 3
-fail; "decont_i of a type with a container spec, which the hook left as sp_get_i64", and the same with
-`sp_get_n` and `sp_get_s`). At 73015a25d repr-test has 229 tests and all pass.
+**Red, then green.** At fe93b36b6, before the fix, the three tests fail, each on the row of the table's lower
+left cell (`po-raw/siblings-fe93b36b6-red/`, one selection, the control: repr-test 226 pass, 3 fail; "decont_i
+of a type with a container spec, which the hook left as sp_get_i64", and the same with `sp_get_n` and
+`sp_get_s`). Each test stops at its first failing `try`, so what the red run observed is that row failing and
+the rows the test runs before it passing (the two rows without a container spec, of the first type the test
+asks); the `unbox_X` row with a container spec and every later type were not run at red, and no other
+selection was run red. At 73015a25d repr-test has 229 tests and all pass.
 
 ### The probe again
 
@@ -615,3 +618,145 @@ before it was committed as fe93b36b6 (its `commit.txt` names 3c2252829 and the f
 - Prefixes `po-c-base` and `po-o-base` are at 73015a25d + the held-back line; `po-f-base` at 9db531de3.
 - OB225: open in the C (P6opaque.c, P6int.c, P6num.c, P6str.c), register only; not in any Zig hook.
   OB226, OB227: open, register only; C only.
+
+## 10. Probes after the siblings review
+
+A review of the siblings work (section 9) raised two points to probe: a site of OB225 outside the REPR hooks
+(P1), and whether the hooks' decline moved OB227 into the JIT (P2). Probes only: no code changed and nothing
+is ruled here. Prefixes as they stand (`po-f-base`: every REPR C; `po-c-base`: the P6 family Zig, P6opaque C;
+`po-o-base`: P6opaque Zig too), run 2026-12-15 with `/tmp/claude-1000/tune-zig-prefix/bin/nqp-m`.
+`P6O-lib.sh` gained `P6O_OUT_DIR`, so that a second run script of a probe directory keeps its outputs apart
+from the first's (default unchanged).
+
+### P1: the box/unbox elimination turns a decont of a box into a set
+
+**The site.** `post_inline_visit_bb` (optimize.c 2714-2725) hands every `box_X` to
+`try_eliminate_box_unbox_pair` (2635-2658) with `decont_X` as well as `unbox_X`. When `box_keeps_value`
+(2599-2634) says the box keeps the value, every `decont_X` of the box's result (directly, or through `set`s:
+`walk_set_looking_for_unbox`, 2582-2594) becomes `set` of the boxed native (`try_eliminate_one_box_unbox`,
+2567-2581), and the box goes once unused. `box_keeps_value` says yes for a str box of any type; for P6int and
+P6num, a composed 64-bit type; for P6opaque it asks `MVM_p6opaque_box_keeps_value` (P6opaque.c 2907-2945;
+Zig `p6opaque/box.zig` `boxKeepsValue`, 188-212, on `po-o-base`): yes for a 64-bit int or num box target
+(or big integer for int/uint). Nothing on that path asks for a container spec, and none of it is a REPR hook,
+so `decontIsAFetch` is not on it. Unspecialised, `decont_X` of a box of a container type is the container's
+fetch (containers.c 934-970).
+
+**The probe.** `ob-repro/P6O-decont-container/run-box-then-decont.sh` (outputs `out/box-then-decont/`):
+one routine per op, `nqp::decont_X(nqp::box_X(own, $type))`, the type an outer lexical (logged, so the box's
+type operand has a known type), 200,000 calls a round, two rounds; the fetch gives "held".
+
+- `box-then-decont.nqp`: P6int (`decont_i`), unsigned P6int (`decont_u`), P6num, P6str, each with `code_pair`.
+- `box-then-decont-p6opaque.nqp`: P6opaque types with `code_pair` and one box target each: int (for `decont_i`
+  and `decont_u`), num, str.
+
+Each cell is "first call / after 200,000 calls", round 1 then round 2. The three prefixes print the same lines
+in each setting (`out/box-then-decont/<prefix>.<setting>.txt`, `summary.tsv`).
+
+| Routine | Unspecialised (`MVM_SPESH_DISABLE=1`), all three | Specialised (`MVM_SPESH_BLOCKING=1`), `po-f-base` | `po-c-base` | `po-o-base` |
+|---|---|---|---|---|
+| `decont_i` of `box_i`, P6int | held/held, held/held | held/**own**, **own**/**own** | the same | the same |
+| `decont_u` of `box_u`, unsigned P6int | held/held, held/held | held/held, **own**/**own** | the same | the same |
+| `decont_n` of `box_n`, P6num | held/held, held/held | held/held, **own**/**own** | the same | the same |
+| `decont_s` of `box_s`, P6str | held/held, held/held | held/**own**, **own**/**own** | the same | the same |
+| `decont_i` of `box_i`, P6opaque (int box target) | held/held, held/held | held/**own**, **own**/**own** | the same | the same |
+| `decont_u` of `box_u`, P6opaque (int box target) | held/held, held/held | held/held, held/**own** | the same | the same |
+| `decont_n` of `box_n`, P6opaque (num box target) | held/held, held/held | held/held, **own**/**own** | the same | the same |
+| `decont_s` of `box_s`, P6opaque (str box target) | held/held, held/held | held/held, **own**/**own** | the same | the same |
+
+**It reproduces**, for all eight routines, on all three prefixes alike: specialised, each reads the box's own
+value where unspecialised it reads the fetch's. The Zig hooks' decline does not reach it (`po-c-base`,
+`po-o-base`), and on `po-o-base` the Zig `boxKeepsValue` says yes as the C does.
+
+**The log** (`out/box-then-decont/spesh-log.<prefix>.txt`; the three extracts are equal but for addresses).
+Each routine has one "Observed type specialization"; before optimization it has the pair, after it the pair is
+gone and the decont is a `set` of the boxed native's register; the box's result register is left with no user
+and a dead writer. `box_decont_s` of the P6str program, the same shape in all eight:
+
+    before: box_s             r1(3),   r0(1),   r1(2)
+    before: decont_s          r0(2),   r1(3)
+    after:  sp_getlex_o       r1(4), lex(idx=8,outers=1,$str_type)
+    after:  sp_guardtype      r1(2),   r1(4), sslot(0), litui32(0)
+    after:  set               r0(2),   r0(1)
+    after:  return_s          r0(2)
+    facts   r1(3): usages=0, flags=2057  KnTyp Concr KBxSr DeadWriter (type: )
+
+(`r0(1)` is the `const_s` of "own".) The same with `box_i`/`decont_i` → `set` + `return_i`, `box_u`/`decont_u`
+→ `return_u`, `box_n`/`decont_n` → `return_n`, in both programs.
+
+**For the author** (not ruled here): whether this is a bug of OB225's kind (a decont of a container type read
+as an unbox) and, if so, what the Zig `boxKeepsValue` should do. The site is optimize.c's, which no Zig file
+ports; `boxKeepsValue` is the one Zig function on the path, and it is reached for P6opaque int, uint and num
+only (a str box is answered in `box_keeps_value` itself, for any type).
+
+### P2: OB227 reaches the JIT's devirtualization at compile time
+
+**The path.** The JIT's `consume_reprop` (jit/graph.c 757-760, then 1197-1253) takes a `decont_*` whose
+operand is known by type and concrete; when the type has a container spec (the null check is 1217-1220)
+it calls `MVM_container_devirtualize_fetch_for_jit` (1222; containers.c 766), which for the `native_ref` spec casts the
+STable's REPR data to `MVMNativeRefREPRData` and switches on `ref_kind`. On `po-f-base` the C hooks lower a
+concrete P6str's `decont_s` (and a P6int's of 8, 16, 32 or 64 bits) before the JIT sees it; since the Zig
+hooks decline a decont of a container type, on `po-c-base` and `po-o-base` the decont reaches the JIT.
+
+**The probe.** `ob-repro/P6O-contspec-setup/run-native-ref-jit.sh` (outputs `out/native-ref-jit/`),
+`MVM_SPESH_BLOCKING=1`, the JIT on (jit) or `MVM_JIT_DISABLE=1` (nojit):
+
+- `native-ref-on-a-box.nqp`, OB227's probe as it is: the decont once, in the mainline ("once").
+- `native-ref-hot.nqp`: the same types; a routine reads the box from an outer lexical on every call and
+  decont-s it only when a flag is set, so the 200,000 calls of the warm-up specialise and compile it without
+  ever running the decont; then the flag is set and the routine called once ("hot"). A process that ends
+  before "warm-up done" ended while the routine was specialised or compiled.
+
+| Case | `po-f-base` jit | `po-f-base` nojit | `po-c-base` jit | `po-c-base` nojit | `po-o-base` jit | `po-o-base` nojit |
+|---|---|---|---|---|---|---|
+| once, P6int 64 | dies "This container does not reference a native integer", 0 | the same | the same | the same | the same | the same |
+| once, unsigned P6int 1 | SIGSEGV, 139 | 139 | 139 | 139 | 139 | 139 |
+| once, P6str | SIGSEGV, 139 | 139 | 139 | 139 | 139 | 139 |
+| hot, P6int 64 | warm-up done; reads 1 (the box's own, OB225), 0 | the same | warm-up done; dies "This container does not reference a native integer", 0 | the same | the same as `po-c-base` | the same |
+| hot, unsigned P6int 1 | warm-up done; SIGSEGV in `MVM_nativeref_read_lex_i` called from compiled code, 139 | warm-up done; SIGSEGV in the interpreter's fetch, 139 | the same as `po-f-base` jit | the same as `po-f-base` nojit | the same | the same |
+| hot, P6str | warm-up done; reads "own" (OB225), 0 | the same | **SIGSEGV during the warm-up, on the spesh thread, in `MVM_container_devirtualize_fetch_for_jit`**, 139 | warm-up done; SIGSEGV in the interpreter's fetch, 139 | **the same as `po-c-base` jit** | the same as `po-c-base` nojit |
+
+**Where it crashes** (`out/native-ref-jit/gdb.<prefix>.<case>.<jit|nojit>.txt`, gdb on the host; the
+libraries have no debug information, so static functions show as `??`):
+
+- P6str, jit, `po-c-base` and `po-o-base`: thread "spesh optimizer", `MVM_container_devirtualize_fetch_for_jit+20`,
+  `movzwl 0x2(%rax),%eax` with rax 0: the read of `ref_kind` (offset 2 of `MVMNativeRefREPRData`) from the
+  P6str type's REPR data, which is NULL. Backtrace: `MVM_container_devirtualize_fetch_for_jit` ← two frames
+  without a symbol ← `MVM_jit_try_make_graph` ← `MVM_spesh_candidate_add` ← ... ← `MVM_interp_run` of the
+  spesh thread. **A crash at JIT compile time**, before the program ran the decont once.
+- P6str, nojit, `po-c-base` and `po-o-base`: main thread, a function without a symbol called from
+  `MVM_interp_run`, `cmpw $0x3,(%rax)` with rax 0: `native_ref_fetch_s` comparing `primitive_type` with
+  `MVM_STORAGE_SPEC_BP_STR` (3) through the NULL REPR data (containers.c 558-561). The crash OB227's probe has.
+- Unsigned P6int of 1 bit, all three prefixes: no compile-time crash (its REPR data is there). With the JIT,
+  `MVM_container_devirtualize_fetch_for_jit` returns `MVM_nativeref_read_lex_i` (the REPR data read as "an
+  int, a lexical reference") and the compiled code calls it: SIGSEGV in it at `mov 0x10(%rax),%rax`, rax 1.
+  Without, the same instruction in the interpreter's fetch. The C hook does not lower it either (P6int.c
+  348-370 lowers 8, 16, 32 and 64 bits only), so `po-f-base` already compiled this decont through the
+  devirtualization before the Zig hooks declined anything.
+- P6int of 64 bits, `po-c-base` and `po-o-base`: the devirtualization finds no `ref_kind` it knows (it reads
+  the P6int REPR data's `is_unsigned`, 0) and returns NULL, and the compiled code calls the spec's `fetch_i`, which
+  throws as the interpreter's does.
+
+**So**: yes, OB227 moved. With the Zig hooks, a hot `decont_s` of a P6str box whose type has `native_ref`
+ends the process while the routine is JIT-compiled, on the spesh thread, before the decont first runs; the C
+hooks (`po-f-base`) lower that decont into a read of the box's own string (OB225), so the same program
+completes there and reads "own". With the JIT off the Zig prefixes crash where the interpreter does, when
+the decont runs. `po-c-base` and `po-o-base` agree in every case (P6opaque is not involved). The reach is
+OB227's: a `native_ref` spec put by hand on a type that is no NativeRef.
+
+### Records
+
+- `cfix-open-bugs.md` OB225: the description no longer says that nothing asks for a container spec (the Zig
+  hooks do, by `decontIsAFetch`; the C hooks and their caller do not); the box/unbox elimination is added as a
+  further site, with P1's result; a note that the decline reads `container_spec` when the routine is
+  specialised and leaves no guard, so a type given its spec after a routine was specialised keeps a stale
+  lowering, in the C and the Zig alike (by the code; not probed).
+- OB227: P2's result; its citation of the check that is there corrected to containers.c 897-930.
+- Section 9's red run: worded as what it observed (above).
+
+### State after the probes
+
+- MoarVM `zig-p6opaque` at 37876565d plus the traces pointer commit after it; nothing pushed, nothing merged.
+- `git diff --stat`: `build/sources.list | 1 +`, the held-back line, in the working tree and not committed.
+- No prefix rebuilt. Waiting for the author: P1 (whether the elimination of a decont of a box of a container
+  type is OB225's bug, and what the Zig `boxKeepsValue` should do); P2 is recorded on OB227, register only as
+  ruled.

@@ -11,6 +11,8 @@
 #                 probe where the specialiser does not matter uses
 #                 "default"): spesh is MVM_SPESH_BLOCKING=1, nospesh is
 #                 MVM_SPESH_DISABLE=1, default sets neither
+#   P6O_OUT_DIR   where the outputs go (default probe_dir/out): a second
+#                 run script of a probe directory keeps its own there
 # Then it defines probe_cases (the cases of one prefix and setting, run in
 # the work directory $work_dir with the helpers below) and calls
 # p6o_run_all.
@@ -36,7 +38,7 @@ asan_nqp_bin=$prefix_root/kba-zz/bin/nqp-m
 asan_options=${P6O_ASAN_OPTIONS:-detect_leaks=0:allocator_may_return_null=1:exitcode=66}
 p6o_prefixes=${P6O_PREFIXES:-po-r-base po-r-asan po-r-dbug}
 p6o_settings=${P6O_SETTINGS:-spesh nospesh}
-out_dir=$probe_dir/out
+out_dir=${P6O_OUT_DIR:-$probe_dir/out}
 mkdir -p "$out_dir"
 scrub_options="-u LD_PRELOAD"
 for variable_name in $(env | sed -n 's/^\(MVM_[A-Za-z0-9_]*\|NQP_[A-Za-z0-9_]*\|RAKU[A-Za-z0-9_]*\|PERL6[A-Za-z0-9_]*\|MIMALLOC_[A-Za-z0-9_]*\|MALLOC_[A-Za-z0-9_]*\|P6O_[A-Za-z0-9_]*\)=.*/\1/p'); do

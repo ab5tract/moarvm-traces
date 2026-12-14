@@ -1,0 +1,20 @@
+--- p6family-box-then-decont:  box-then-decont.nqp
+round 1, decont_i of a box_i into a P6int container type: first call held, after 200000 calls held
+round 1, decont_u of a box_u into an unsigned P6int container type: first call held, after 200000 calls held
+round 1, decont_n of a box_n into a P6num container type: first call held, after 200000 calls held
+round 1, decont_s of a box_s into a P6str container type: first call held, after 200000 calls held
+round 2, decont_i of a box_i into a P6int container type: first call held, after 200000 calls held
+round 2, decont_u of a box_u into an unsigned P6int container type: first call held, after 200000 calls held
+round 2, decont_n of a box_n into a P6num container type: first call held, after 200000 calls held
+round 2, decont_s of a box_s into a P6str container type: first call held, after 200000 calls held
+exit: 0
+--- p6opaque-box-then-decont:  box-then-decont-p6opaque.nqp
+round 1, decont_i of a box_i into a P6opaque container type (int box target): first call held, after 200000 calls held
+round 1, decont_u of a box_u into a P6opaque container type (int box target): first call held, after 200000 calls held
+round 1, decont_n of a box_n into a P6opaque container type (num box target): first call held, after 200000 calls held
+round 1, decont_s of a box_s into a P6opaque container type (str box target): first call held, after 200000 calls held
+round 2, decont_i of a box_i into a P6opaque container type (int box target): first call held, after 200000 calls held
+round 2, decont_u of a box_u into a P6opaque container type (int box target): first call held, after 200000 calls held
+round 2, decont_n of a box_n into a P6opaque container type (num box target): first call held, after 200000 calls held
+round 2, decont_s of a box_s into a P6opaque container type (str box target): first call held, after 200000 calls held
+exit: 0
