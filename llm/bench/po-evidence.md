@@ -190,6 +190,24 @@ process before any run, each run under `MemoryMax=10G` (peak 5.86-6.23 GB, `oom`
 
 **Pass condition: zero new failures against the control. Pass.**
 
+### 3.7 The full-cleanup runs
+
+`stage.sh cleanup`, 17:36:13-17:37:24 (`po-raw/evidence/cleanup/`): `tools/bench/gc/cleanup.sh --runs=20`, then
+`--stress --runs=20`, on `po-c-base` and `po-o-base` (the three programs, each run `moar --full-cleanup` under
+`MemoryMax=8G` and `timeout 60`; a run passes when it exits 0 and its last line is `main returning`):
+
+| Side | Programs | running.nqp | blocked.nqp | three.nqp | Total | Exit | Load before |
+|---|---|---:|---:|---:|---:|---:|---:|
+| po-c-base | plain | 20/20 | 20/20 | 20/20 | 60/60 | 0 | 1.84 |
+| po-o-base | plain | 20/20 | 20/20 | 20/20 | 60/60 | 0 | 1.74 |
+| po-c-base | `--stress` | 20/20 | 20/20 | 20/20 | 60/60 | 0 | 1.61 |
+| po-o-base | `--stress` | 20/20 | 20/20 | 20/20 | 60/60 | 0 | 1.48 |
+
+No run failed, so OB61's signature (or OB13's) was not seen: its rate here is 0 of 120 a side. The plan names
+`po-c-base` and `po-o-base` for both, so `--stress` ran on the ordinary builds, not on `-Dgc-debug=1
+-Dnursery-size=524288` builds as the P6 family's stress prefixes were. **Pass condition: every run passes,
+apart from OB61's signature. Pass.**
+
 ### 3.C The cost row: method, fixed before its data
 
 Spec 4.1: "`perf stat` user instructions, spesh off and on, per kind (attribute get/bind per width, auto-viv,
