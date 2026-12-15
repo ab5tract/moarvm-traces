@@ -93,6 +93,28 @@ library), `load.log` (1-minute load before each run) and `sha256.txt` (every out
 earlier records keep them; the 91 MB of outputs stay on disk for the sanitizer rows, which compare against
 them. **Pass conditions: exit 0 for both sets; census equal line for line. Pass.**
 
+### 3.3 The unit tests, on `-Doptimize=safe`, and the dump's unit test
+
+`stage.sh unit`, 16:09:45-16:18:55 (`po-raw/evidence/unit/`): `po-raw/unit.sh` (`zig build unit-test --summary
+all` per selection, `MemoryMax=10G`, load under 2.0 before each), in the checkout's tree (the commit then was
+aa674b11a, a traces pointer after cfff11084, + the held-back line; `commit.txt`):
+
+| Run | Selection | Options | Exit | Build Summary | repr-test |
+|---|---|---|---|---|---|
+| `four/` | `false` | | 0 | 93/93 steps; 408/420 tests passed (12 skipped) | 230 pass |
+| `four/` | `VMArray,P6int,P6num,P6str` (control) | | 0 | the same | 230 pass |
+| `four/` | `VMArray,P6int,P6num,P6str,P6opaque` (head) | | 0 | the same | 230 pass |
+| `four/` | `P6opaque` | | 0 | the same | 230 pass |
+| `safe/` | head | `-Doptimize=safe -Dstrip=false` | 0 | the same, no panic | 230 pass |
+| `dbgh/` | head | `-Ddebug-helpers=true` | 0 | 93/93 steps; 412/424 tests passed (12 skipped) | 234 pass |
+
+gc-test 62 pass, 5 skip; shim-test 13; hash-str-test 103 pass, 7 skip, in every run. The four tests more under
+`-Ddebug-helpers=true` are the dump's (`p6opaque_test.zig`, "the dump prints a mixed-in object with an attribute
+of every kind, a nested object and a cycle as the C does" and the three after it), compiled only with the
+option. The twin tests compare the Zig functions with the library's table in each selection (the C's in
+`false` and the control, the Zig's in the head and `P6opaque`), and OB81's unit row runs in all four (R32).
+**Pass conditions: every step passes; the dump's test passes. Pass (both rows).**
+
 ### 3.C The cost row: method, fixed before its data
 
 Spec 4.1: "`perf stat` user instructions, spesh off and on, per kind (attribute get/bind per width, auto-viv,
