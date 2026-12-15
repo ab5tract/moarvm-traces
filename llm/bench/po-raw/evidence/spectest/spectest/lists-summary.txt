@@ -1,0 +1,7 @@
+run1-base.list: 1365 files, 1 notok; identical to run1-base.list
+run2-head.list: 1365 files, 1 notok; identical to run1-base.list
+run3-head.list: 1365 files, 1 notok; identical to run1-base.list
+run4-base.list: 1365 files, 1 notok; identical to run1-base.list
+run5-base.list: 1365 files, 2 notok; differs from run1-base.list
+run6-head.list: 1365 files, 1 notok; identical to run1-base.list
+differs between runs: t/spec/S17-channel/basic.t  notok ok

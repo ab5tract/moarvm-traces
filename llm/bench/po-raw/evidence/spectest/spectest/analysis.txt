@@ -1,0 +1,60 @@
+## per run
+run	side	exit	wall_s	rss_kB	user_s	system_s	harness_cusr	harness_csys	result	all_successful	todo_passed_files	failing_lines
+1	base	2	358.60	793452	4002.80	2847.45	3962.91	2834.30	FAIL	False	1	3
+  Files=1365, Tests=138712, 350 wallclock secs (35.47 usr 10.50 sys + 3962.91 cusr 2834.30 csys = 6843.18 CPU)
+  FAIL t/spec/S03-sequence/misc.t                                  (Wstat: 65280 (exited 255) Tests: 32 Failed: 0)
+  FAIL   Non-zero exit status: 255
+  FAIL   Parse errors: Bad plan.  You planned 33 tests but ran 32.
+  TODO-passed t/spec/S02-types/native.rakudo.moar
+2	head	2	361.62	795332	4017.31	2861.29	3977.44	2848.20	FAIL	False	1	3
+  Files=1365, Tests=138712, 355 wallclock secs (35.44 usr 10.43 sys + 3977.44 cusr 2848.20 csys = 6871.51 CPU)
+  FAIL t/spec/S03-sequence/misc.t                                  (Wstat: 65280 (exited 255) Tests: 32 Failed: 0)
+  FAIL   Non-zero exit status: 255
+  FAIL   Parse errors: Bad plan.  You planned 33 tests but ran 32.
+  TODO-passed t/spec/S02-types/native.rakudo.moar
+3	head	2	360.65	779664	4012.71	2871.50	3972.65	2858.65	FAIL	False	1	3
+  Files=1365, Tests=138712, 353 wallclock secs (35.59 usr 10.20 sys + 3972.65 cusr 2858.65 csys = 6877.09 CPU)
+  FAIL t/spec/S03-sequence/misc.t                                  (Wstat: 65280 (exited 255) Tests: 32 Failed: 0)
+  FAIL   Non-zero exit status: 255
+  FAIL   Parse errors: Bad plan.  You planned 33 tests but ran 32.
+  TODO-passed t/spec/S02-types/native.rakudo.moar
+4	base	2	361.92	788244	4007.12	2898.23	3967.12	2884.69	FAIL	False	1	3
+  Files=1365, Tests=138712, 355 wallclock secs (35.69 usr 10.70 sys + 3967.12 cusr 2884.69 csys = 6898.20 CPU)
+  FAIL t/spec/S03-sequence/misc.t                                  (Wstat: 65280 (exited 255) Tests: 32 Failed: 0)
+  FAIL   Non-zero exit status: 255
+  FAIL   Parse errors: Bad plan.  You planned 33 tests but ran 32.
+  TODO-passed t/spec/S02-types/native.rakudo.moar
+5	base	2	360.11	776156	3995.90	2877.45	3955.66	2864.22	FAIL	False	1	6
+  Files=1365, Tests=138712, 353 wallclock secs (35.84 usr 10.48 sys + 3955.66 cusr 2864.22 csys = 6866.20 CPU)
+  FAIL t/spec/S03-sequence/misc.t                                  (Wstat: 65280 (exited 255) Tests: 32 Failed: 0)
+  FAIL   Non-zero exit status: 255
+  FAIL   Parse errors: Bad plan.  You planned 33 tests but ran 32.
+  FAIL t/spec/S17-channel/basic.t                                  (Wstat: 256 (exited 1) Tests: 29 Failed: 1)
+  FAIL   Failed test:  29
+  FAIL   Non-zero exit status: 1
+  TODO-passed t/spec/S02-types/native.rakudo.moar
+6	head	2	361.98	783872	4017.86	2875.24	3977.70	2861.88	FAIL	False	1	3
+  Files=1365, Tests=138712, 355 wallclock secs (35.76 usr 10.66 sys + 3977.70 cusr 2861.88 csys = 6886.00 CPU)
+  FAIL t/spec/S03-sequence/misc.t                                  (Wstat: 65280 (exited 255) Tests: 32 Failed: 0)
+  FAIL   Non-zero exit status: 255
+  FAIL   Parse errors: Bad plan.  You planned 33 tests but ran 32.
+  TODO-passed t/spec/S02-types/native.rakudo.moar
+
+## per side
+base wall: 358.60 361.92 360.11 median 360.11 min 358.60 max 361.92 spread 0.0092
+base rss: 793452.00 788244.00 776156.00 median 788244.00 min 776156.00 max 793452.00 spread 0.0219
+base user: 4002.80 4007.12 3995.90 median 4002.80 min 3995.90 max 4007.12 spread 0.0028
+base system: 2847.45 2898.23 2877.45 median 2877.45 min 2847.45 max 2898.23 spread 0.0176
+head wall: 361.62 360.65 361.98 median 361.62 min 360.65 max 361.98 spread 0.0037
+head rss: 795332.00 779664.00 783872.00 median 783872.00 min 779664.00 max 795332.00 spread 0.0200
+head user: 4017.31 4012.71 4017.86 median 4017.31 min 4012.71 max 4017.86 spread 0.0013
+head system: 2861.29 2871.50 2875.24 median 2871.50 min 2861.29 max 2875.24 spread 0.0049
+
+## head/base, ratio of medians
+wall 1.004
+rss 0.994
+user 1.004
+system 0.998
+
+## in run order (system time rising?)
+1:base:wall=358.60:sys=2847.45:user=4002.80 2:head:wall=361.62:sys=2861.29:user=4017.31 3:head:wall=360.65:sys=2871.50:user=4012.71 4:base:wall=361.92:sys=2898.23:user=4007.12 5:base:wall=360.11:sys=2877.45:user=3995.90 6:head:wall=361.98:sys=2875.24:user=4017.86

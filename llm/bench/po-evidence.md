@@ -155,6 +155,41 @@ failing file on both sides is the pre-existing `t/04-nativecall/02-simple-args.t
 `t/12-rakuast/xx-fixed-in-rakuast.rakutest` 71-72 on both. **Pass condition: the same per-file verdicts as the
 control. Pass.**
 
+### 3.6 The spectest
+
+Roast fetched at 16:44:11 and detached at `origin/master`: **9d4a9873ce59181809ab05b9b60995bbcb9d1430** (origin/master
+had not moved since the C reference's runs; `po-raw/evidence/spectest/spectest-roast.txt`); all six runs on it.
+`stage.sh spectest`, 16:44:14-17:33:40: `po-raw/spectest-driver.sh` with `PO_SPECTEST_ORDER="base head head base
+base head"`, base `po-c-base`, head `po-o-base`; `TEST_JOBS=24 timev.py make -o spectest_update spectest` in the
+Rakudo checkout, `.precomp` under t/spec removed before each run, the mapped library probed, no `raku` or `moar`
+process before any run, each run under `MemoryMax=10G` (peak 5.86-6.23 GB, `oom` and `oom_kill` 0 in every run;
+`runs.log`), the 1-minute load waited below 2.0 (`loads.log`):
+
+| Run | Side | Start | Load before (1, 5, 15) | Exit | Files / tests | Failing files | Wall | Peak RSS |
+|---|---|---|---|---|---|---|---|---|
+| 1 | base | 16:46:14 | 0.96 3.59 3.03 | 2 | 1365 / 138712 | S03-sequence/misc.t | 358.60 s | 793,452 kB |
+| 2 | head | 16:55:16 | 0.86 10.28 8.90 | 2 | 1365 / 138712 | S03-sequence/misc.t | 361.62 s | 795,332 kB |
+| 3 | head | 17:03:23 | 1.72 13.64 12.91 | 2 | 1365 / 138712 | S03-sequence/misc.t | 360.65 s | 779,664 kB |
+| 4 | base | 17:11:25 | 1.94 14.44 15.30 | 2 | 1365 / 138712 | S03-sequence/misc.t | 361.92 s | 788,244 kB |
+| 5 | base | 17:19:32 | 1.98 14.78 16.78 | 2 | 1365 / 138712 | S03-sequence/misc.t, **S17-channel/basic.t** (test 29) | 360.11 s | 776,156 kB |
+| 6 | head | 17:27:34 | 1.90 14.51 17.51 | 2 | 1365 / 138712 | S03-sequence/misc.t | 361.98 s | 783,872 kB |
+
+- Verdict lists (`po-raw/cref/spectest-lists.sh`, `lists-summary.txt`): runs 1, 2, 3, 4 and 6 identical, and equal to
+  the C reference's fourth run (`po-raw/cref4/spectest/run1-base.list`). Run 5 (base, the control) differs in
+  `t/spec/S17-channel/basic.t` only. **The three head runs fail exactly the control's file and nothing else.**
+- `S17-channel/basic.t` failed once, on the control. Run alone 20 times a side, alternating, as the harness runs it
+  (`rerun.sh`, the C reference's `po-raw/cref/rerun.sh` with the sides changed; `rerun-channel-basic/runs.tsv`):
+  29 of 29 in all 40 runs on both sides. A flaky threaded test, seen on the C side only; not a head difference.
+- `S03-sequence/misc.t` ("You planned 33 tests but ran 32") is the known newer-roast-than-Rakudo file
+  (pb-evidence.md section 9), every run; TODO passed `S02-types/native.rakudo.moar` 50, every run.
+- One SIGSEGV per run in `coredumpctl` (16:51:35, 17:00:37, 17:08:44, 17:16:47, 17:24:53, 17:32:55), each in the
+  runner's `moar` at the time of the NativeCall test's own `strdup` child, on both sides alike, as in every
+  earlier run.
+- Wall medians: base 360.11 s, head 361.62 s (head/base 1.004); peak RSS 0.994; user 1.004, system 0.998
+  (`analysis.txt`, `p6-spectest-raw/analyze.py`; not a timing gate).
+
+**Pass condition: zero new failures against the control. Pass.**
+
 ### 3.C The cost row: method, fixed before its data
 
 Spec 4.1: "`perf stat` user instructions, spesh off and on, per kind (attribute get/bind per width, auto-viv,
