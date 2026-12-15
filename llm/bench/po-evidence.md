@@ -208,6 +208,25 @@ No run failed, so OB61's signature (or OB13's) was not seen: its rate here is 0 
 -Dnursery-size=524288` builds as the P6 family's stress prefixes were. **Pass condition: every run passes,
 apart from OB61's signature. Pass.**
 
+### 3.8 The Perl `Configure.pl --zig` build
+
+`stage.sh perl`, 17:37:48-17:39:25 (`po-raw/evidence/perl/`): the checkout's source (HEAD 2b3e4caa6 plus the
+held-back line, `source-copy.txt`) copied to the scratch directory, then `perl Configure.pl --zig=/usr/bin/zig
+--prefix=.superpowers/pb/po-p-perl && make -j12 install` under `MemoryMax=10G` (exit 0, 18 s; the copy removed
+after). The Makefile's `ZIG_BUILD_FLAGS` are `-Dconfig-h=src/gen/config.h -Dzstd=true -Doptimize=fast -Djit=true
+-Dlto=false`: no `-Dzig-reprs`, so the default selection applies, and with the held-back line present it holds
+P6opaque.
+
+| Check | Result |
+|---|---|
+| `moar --version` | `This is MoarVM version 2026.11 built with JIT support` |
+| `nqp-m -e 'say(42)'` | `42` |
+| `MVM_zig_repr_ops` | VMArray, P6int, P6num, P6str, P6opaque all Zig (as `po-o-base`; `po-c-base` P6opaque C) |
+| Exports | 3050 names, equal to `po-o-base`'s (diff exit 0) |
+| nqp `make test` | Files=150, Tests=13746, PASS; per-file verdicts identical to `po-o-base`'s (150 files) |
+
+**Pass condition: the build installs and nqp's `make test` gives the head's verdicts. Pass.**
+
 ### 3.C The cost row: method, fixed before its data
 
 Spec 4.1: "`perf stat` user instructions, spesh off and on, per kind (attribute get/bind per width, auto-viv,

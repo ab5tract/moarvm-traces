@@ -22,3 +22,9 @@
 2026-12-15 17:36:13 cleanup start; load 1.84 13.47 17.58; HEAD 0d9e018c7; diff:  2 files changed, 1 insertion(+)
 2026-12-15 17:37:24 cleanup end exit 0; load 1.43 10.76 16.31
 2026-12-15 17:37:48 perl start; load 1.10 10.07 15.97; HEAD 2b3e4caa6; diff:  2 files changed, 1 insertion(+)
+2026-12-15 17:38:48 perl build start; load 0.84
+2026-12-15 17:39:06 perl build exit 0
+2026-12-15 17:39:25 perl end exit 0; load 1.71 7.74 14.53
+2026-12-15 17:39:36 asan start; load 1.44 7.48 14.37; HEAD 2b3e4caa6; diff:  2 files changed, 2 insertions(+), 1 deletion(-)
+2026-12-15 17:40:23 asan nqp-build exit 0
+2026-12-15 17:40:42 asan nqp-test (leaks) exit 0
