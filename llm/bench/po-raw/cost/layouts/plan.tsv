@@ -1,0 +1,16 @@
+po-c-lay1	control	-Dzig-reprs=VMArray,P6int,P6num,P6str	src/core/callsite.c:2928:section src/io/signals.c:2704:function src/strings/gb18030.c:1104:function src/6model/reprs/MVMNull.c:1904:function
+po-c-lay2	control	-Dzig-reprs=VMArray,P6int,P6num,P6str	src/core/callsite.c:544:section src/6model/reprs/ConcBlockingQueue.c:384:function src/io/syncfile.c:2048:function src/6model/reprs/Decoder.c:896:function
+po-c-lay3	control	-Dzig-reprs=VMArray,P6int,P6num,P6str	src/core/callsite.c:3376:section src/strings/gb2312.c:2704:function src/6model/reprs/MVMHash.c:2336:function src/strings/parse_num.c:528:function
+po-c-lay4	control	-Dzig-reprs=VMArray,P6int,P6num,P6str	src/core/callsite.c:496:section src/6model/reprs/MVMIter.c:3200:function src/6model/reprs/Semaphore.c:1200:function src/strings/normalize.c:3648:function
+po-c-lay5	control	-Dzig-reprs=VMArray,P6int,P6num,P6str	src/core/callsite.c:2992:section src/io/eventloop.c:1824:function src/spesh/arg_guard.c:1952:function src/6model/reprs/CArray.c:1536:function
+po-c-lay6	control	-Dzig-reprs=VMArray,P6int,P6num,P6str	src/core/callsite.c:2576:section src/debug/debugserver.c:4048:function src/spesh/disp.c:928:function src/profiler/instrument.c:3952:function
+po-c-lay7	control	-Dzig-reprs=VMArray,P6int,P6num,P6str	src/core/callsite.c:608:section src/6model/reprs/MVMHash.c:480:function src/spesh/codegen.c:2160:function src/6model/reprs/CPPStruct.c:720:function
+po-c-lay8	control	-Dzig-reprs=VMArray,P6int,P6num,P6str	src/core/callsite.c:4032:section src/6model/reprs/MVMTracked.c:3376:function src/strings/normalize.c:1088:function src/core/validation.c:496:function
+po-o-lay1	head	-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	src/core/callsite.c:3344:section src/instrument/line_coverage.c:1440:function src/disp/registry.c:3616:function src/6model/reprs/MultiDimArray.c:2320:function
+po-o-lay2	head	-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	src/core/callsite.c:2944:section src/6model/reprs/P6bigint.c:3744:function src/6model/6model.c:336:function src/io/syncfile.c:2368:function
+po-o-lay3	head	-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	src/core/callsite.c:1152:section src/platform/sys.c:2976:function src/strings/ascii.c:848:function src/spesh/disp.c:1440:function
+po-o-lay4	head	-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	src/core/callsite.c:3248:section src/core/exceptions.c:1696:function src/spesh/disp.c:1776:function src/core/hll.c:2032:function
+po-o-lay5	head	-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	src/core/callsite.c:3856:section src/6model/reprs/KnowHOWAttributeREPR.c:3808:function src/spesh/threshold.c:816:function src/spesh/dump.c:688:function
+po-o-lay6	head	-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	src/core/callsite.c:3152:section src/6model/reprs/MVMHash.c:2064:function src/spesh/graph.c:2176:function src/core/frame.c:1280:function
+po-o-lay7	head	-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	src/core/callsite.c:3168:section src/spesh/plan.c:2848:function src/strings/shiftjis.c:1648:function src/platform/sys.c:2912:function
+po-o-lay8	head	-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	src/core/callsite.c:3712:section src/core/interp.c:832:function src/io/io.c:224:function src/6model/reprs/MVMStaticFrame.c:352:function

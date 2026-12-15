@@ -68,3 +68,76 @@ sixteen layouts of the cost row, and two prefixes built in the container for val
 
 `po-c-asan` has 2476 (an AddressSanitizer build without LTO exports other names: 597 of the base's are not
 there, 23 are new); it has no head of its own and is not part of the row. **Pass condition: equal. Pass.**
+
+### 3.2 The differential and the census
+
+`stage.sh diff`, 15:49:08-16:09:25 (`po-raw/evidence/diff/`): `tools/bench/repr/diff.sh --base=po-c-base
+--head=po-o-base --settings="spesh nospesh spesh-async nojit"`, first `--programs=p6opaque` (15:49-15:53, 4 min
+40 s), then `--programs=all` (15:53-16:09). Three runs a side of each program in each setting, the
+serialization cross-read in each setting, the spesh census of every `spesh` run.
+
+- `--programs=p6opaque`: **exit 0**, "identical (3 runs a side; ... cross-read identical; spesh census
+  identical, lines: p6opaque-attrs 1480 p6opaque-autoviv 60 p6opaque-box 523 p6opaque-mixin 196
+  p6opaque-errors 119; the settings spesh nospesh spesh-async nojit print the same lines)". Lines per setting:
+  attrs 1520, autoviv 63, box 719, mixin 34, serial 52, errors 132: po-base.md section 10's numbers.
+- `--programs=all`: **exit 0**, "identical (...; cross-read identical; spesh census identical, lines: p6int
+  1855 p6num 178 p6str 133 p6-raku 490; the settings spesh nospesh spesh-async nojit print the same lines)".
+- The census, file by file (`census.txt`, `po-raw/dump-fix/census-check.sh`): the 27 census files of the base
+  (nine programs, three runs) each equal, line for line, to the head's (`cmp`); no stderr file is non-empty;
+  against the last record at this library source (`po-raw/cstr-d82d6761b/`, whose sha256 lists hold the same
+  files): every census file and every first output (`-1.out`) that both have, the same bytes (174 files, none
+  "NOT AS BEFORE"). So the head prints what the C printed at the C reference, on all four settings.
+
+Kept: the two logs, `census.txt`, and of each directory `libmoar.log` (each side mapped its own prefix's
+library), `load.log` (1-minute load before each run) and `sha256.txt` (every output file's checksum), as the
+earlier records keep them; the 91 MB of outputs stay on disk for the sanitizer rows, which compare against
+them. **Pass conditions: exit 0 for both sets; census equal line for line. Pass.**
+
+### 3.C The cost row: method, fixed before its data
+
+Spec 4.1: "`perf stat` user instructions, spesh off and on, per kind (attribute get/bind per width, auto-viv,
+short-lived allocation on a small nursery, `does`/`but`, `raku -e ''`), then wall and RSS over eight layouts a
+side (`p6-bench-layouts-raw/build-all.sh`'s method)". Recorded; no bar. Written, with the scripts and the
+layout plan, before the first cost build and the first cost run; the traces commit is the timestamp.
+
+**The programs.** No P6opaque benchmark existed. The attribute kinds per width are the P6 family's
+`tools/bench/repr/p6-box-bench.nqp` `attr_<t>_bind` and `attr_<t>_read` (one P6opaque object with an attribute
+of each native width, i8 to u64, n32, n64, str: with P6opaque in Zig these are P6opaque's get and bind with the
+P6 REPRs flattened into it). The kinds it lacks are in `po-raw/cost/p6opaque-bench.nqp` (`attr_o_bind`,
+`attr_o_read`, `autoviv_type`, `autoviv_obj`, `alloc`) and `po-raw/cost/p6opaque-bench.raku` (`does`, `but`);
+their headers say what each does. Each kind's loop sits in a routine called once per 1,000 iterations (the P6
+program's pattern, so that with the specialiser the routine is specialised on its argument types), checks
+what it did, and prints `<kind> <seconds>`. The iteration counts are set once, before the runs, so that a kind
+lasts about 1 to 3 seconds on `po-c-base` without the specialiser (a calibration run of each kind; kept as
+`po-raw/cost/calibration.txt`). Kept in traces, not in `tools/`: they are this row's instruments only.
+
+**Instructions** (`po-raw/cost/instructions.sh`, from `p6-bench-instructions.sh`): one process per run of a
+kind, pinned to CPU 1, `perf stat -e instructions:u,cycles:u`, under `MemoryMax=10G`, 1-minute load under 2.0
+before each; settings `nospesh` (`MVM_SPESH_DISABLE=1`) and `spesh` (`MVM_SPESH_BLOCKING=1`); three runs a side
+per kind and setting, the sides alternating run by run. Control `po-c-base`, head `po-o-base`; the kind
+`alloc_small` (the `alloc` kind) on `po-c-nsml` and `po-o-nsml`, the same two selections built with
+`-Dnursery-size=524288` (the small nursery; the size the P6 family's stress prefixes used). `startup_nqp` is
+`nqp-m -e ''`, `startup_raku` is `rakudo-m -e ''`. The count is the whole process's; the two startup kinds say
+how much of it is the start. Reported: per kind and setting, each side's median, minimum and maximum and the
+ratio of the medians (`instructions.tsv`).
+
+**Wall and RSS over eight layouts a side** (`po-raw/cost/layouts/`; the P6 family's many-layouts method,
+`p6-bench-layouts.md` section 1, with these changes): `plan.py 20261215 > plan.tsv` draws eight layouts of
+the control's code (`po-c-lay1` to `8`) and eight of the head's (`po-o-lay1` to `8`), each four pads (one
+section pad, three function pads in C files drawn from the 134 candidates; `P6opaque.c` is not one, since the
+head does not compile it). `layout-build.sh` builds each from the gate's tree (it refuses a tree that is not
+the commit plus the held-back line, and checks it again afterwards) through `po-raw/build.sh` at its default
+load bound of 2.0; `build-all.sh` checks each build (exit, the export list and checksum, `.text` grown by the
+pads' sum, `nqp-m` boots, the tree). One padded build a side gets `diff.sh --programs=p6opaque` against
+`po-c-base`. `run.py` runs eight kinds (`attr_o_read`, `attr_o_bind`, `attr_i64_read`, `attr_s_bind`,
+`autoviv_obj`, `alloc`, `does`, `startup_raku`) on the 16 padded and the two unpadded builds (`po-c-base`,
+`po-o-base`), **five rounds** a setting (the P6 experiment ran ten; five keeps the row near an hour), both
+settings, in the P6 experiment's interleaved and rotated order, pinned to CPU 1, under `MemoryMax=10G`, the
+load under 2.0 before each process. Per process: the kind's own seconds, the process's wall (the start of
+`taskset` to its end), the largest resident set of the process tree (`wait4`'s `ru_maxrss`, as
+`tools/bench/timev.py` reads it), cycles and instructions. `analyse.py`: the P6 experiment's statistic (a
+build's value is the median of its processes, a side's value the mean of its eight layouts, the ratio head
+over control with a 10,000-resample bootstrap interval seeded `20261215 <setting> <kind> <measure>`, the
+layouts' spread, the unpadded builds beside), for the measures seconds, wall, maxrss_kb, cycles and
+instructions. With eight layouts a side the interval is somewhat too narrow (`p6-bench-layouts.md` section
+1); an effect of a few percent per kind is not resolved.
