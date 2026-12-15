@@ -18,6 +18,9 @@ Scripts:   po-raw/evidence/stage.sh (one stage of the gate at a time; master.log
            po-raw/spectest-driver.sh (PO_SPECTEST_ORDER added for six runs), po-raw/maketest-driver.sh,
            po-raw/unit.sh, po-raw/evidence/valgrind.sh, po-raw/evidence/marker.py, po-raw/cost/
 Raw:       po-raw/evidence/<stage>/, po-raw/cost/
+Status:    STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
+           3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
+           line not committed
 ```
 
 The gate's rows (spec 4.1) are run one at a time, each written here when it completes. The outcome table
@@ -43,12 +46,34 @@ of the plan, one at a time through `po-raw/build.sh`, each exit 0, each `moar --
 | `po-f-base` | `-Dzig-reprs=false` | 38 s | 1.37 |
 
 Beyond the plan's eight, made for single rows and named in them: `po-p-perl` (the Perl `Configure.pl --zig`
-build, its row), `po-c-nsml` and `po-o-nsml` (`-Dnursery-size=524288`, the cost row's small nursery), the
-sixteen layouts of the cost row, and two prefixes built in the container for valgrind (its row).
+build, its row). The cost row's `po-c-nsml`/`po-o-nsml` and sixteen layouts and the valgrind row's two container
+prefixes were planned and are not built: the gate stopped at 3.9 (section 2).
 
 ## 2. The outcome
 
-(written at the end, Step 5)
+**The gate stopped at the ASan row (3.9), which fails on the control: two leaks that no record holds, both in
+shared C, both placed (OB234, OB235).** A placed cause that needs a code fix is the author's to rule on, a C bug
+is the author's ruling, so the hunt of spec 4.2 did not start and the rows after 3.9 were not run. The held-back
+line is not committed; `build/sources.list` still carries it uncommitted, as R11 has it.
+
+| Row (spec 4.1) | Pass condition | Result |
+|---|---|---|
+| 3.1 the export set | equal | pass (3050 a side; `po-o-dbgh` 3051) |
+| 3.2 `diff.sh` all and p6opaque, four settings; the census | exit 0 for both; equal | pass |
+| 3.3 unit tests, four selections and `-Doptimize=safe`; the dump test | every step passes | pass |
+| 3.4 the collector oracle | exit 0 | pass (8/8) |
+| 3.5 nqp and Rakudo `make test` | the control's per-file verdicts | pass |
+| 3.6 the spectest (roast `9d4a9873ce59`) | zero new failures | pass (six runs) |
+| 3.7 `cleanup.sh` plain and `--stress`, 20 runs | every run passes but OB61 | pass (240/240) |
+| 3.8 Perl `Configure.pl --zig`, nqp `make test` | builds; the head's results | pass |
+| 3.9 ASan with LeakSanitizer on the control | no report but the recorded | **fail**: OB234, OB235 (new, shared C); nqp `make test` clean |
+| valgrind on the safe head in podman | no invalid read or write; leaks as the control's | not run (stopped) |
+| cost: instructions per kind; wall and RSS over eight layouts | recorded, no bar | not run (stopped) |
+
+Neither leak tells the head from the control: P6bigint.c and serialization.c are C on both sides, and the
+programs' outputs on `po-c-asan` are the control's of 3.2 byte for byte. Whether they count against the gate (a
+recorded C bug passes the row, as OB57 would have), are fixed first, or are fixed in the C and the Zig alike is
+the author's ruling.
 
 ## 3. The rows
 
@@ -227,7 +252,54 @@ P6opaque.
 
 **Pass condition: the build installs and nqp's `make test` gives the head's verdicts. Pass.**
 
+### 3.9 ASan with LeakSanitizer on the control
+
+`stage.sh asan` (`po-raw/evidence/asan/`). Two parts on `po-c-asan` (the control, `-Dasan=true`):
+
+**nqp's suite** (`kb-asan-raw/run-suites.sh`, 17:39:36-17:40:42; `suite/`): nqp `aedc16465` built against
+`po-c-asan` in the scratch directory (exit 0, 47 s, no report), then its `make test` with
+`ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66` (label `leaks`): Files=150,
+Tests=13746, PASS, **no report**. OB57's two files (`t/nqp/102-multidim.t`, `t/nativecall/01-basic.t`) are
+clean, as OB57's fix on `zig-known-bugs` has it.
+
+**The p6opaque programs** (17:41:56-17:44:33; `programs/`): each program once with `MVM_SPESH_BLOCKING=1` and once
+with `MVM_SPESH_DISABLE=1`, LeakSanitizer on, a report file a run. The nqp programs run through `po-c-asan`'s
+`moar` with the scratch build's `nqp.moarvm` named absolutely (the build tree's `nqp-m` names it relatively and
+works only from that directory; the first attempt, which ran nothing, was stopped and its results replaced),
+the Raku one through `kba-zz`'s `rakudo-m`; `probe.txt` shows both map `po-c-asan`'s `libmoar.so`.
+The column "stdout" compares with the control's output of 3.2 (`diff-p6opaque/base-<program>-<setting>-1.out`).
+
+| Program | spesh | nospesh | stdout | Report |
+|---|---|---|---|---|
+| p6opaque-attrs | exit 66, 1 report | exit 66, 1 report | same, both | leaks, ~280 MB in ~2,000,000 allocations a run: OB234 |
+| p6opaque-autoviv | exit 0 | exit 0 | same | none |
+| p6opaque-box | exit 0 | exit 0 | same | none |
+| p6opaque-mixin | exit 0 | exit 0 | same | none |
+| p6opaque-serial | exit 66, 1 report | exit 66, 1 report | same, both | leaks, 6,288 bytes in 11 allocations: OB235 |
+| p6opaque-errors | exit 66, 1 report | exit 66, 1 report | same, both | leaks, 6,288 bytes in 11 allocations: OB235 |
+
+No report is an invalid access; every one is LeakSanitizer's, and every stack is one of two:
+
+- **OB234**: `MVM_p6bigint_store_as_mp_int` from P6bigint's `set_int`, and `copy_to` (P6bigint.c 81), each called
+  by P6opaque's `bind_attribute`, with their digit arrays as the indirect leaks. Both write a fresh `mp_int` into a
+  flattened P6bigint attribute without freeing the one already there. The probe `asan/bigint-rebind/` (`run.sh`,
+  `probe.nqp`, `out/`) places it: one object, N binds of `2**32 + i` into its flattened `BigStore` attribute,
+  nospesh: N = 1 clean, N = 2 one direct leak of 24 bytes (280 with its digits), N = 1000 999 direct and 999
+  indirect leaks, 279,720 bytes. Upstream code (P6bigint.c, not ported).
+- **OB235**: the serializer's writer (`MVM_serialization_serialize`, serialization.c 1394, and its nine tables,
+  1399-1424), one a run, leaked when P6opaque's `serialize_repr_data` refuses the uncomposed type of the case
+  `opaque.uncomposed` / `serialize.uncomposed` and the throw skips the writer's frees. Upstream code.
+
+Neither is in the register before this row (searched for P6bigint, `set_int`, `store_as_mp_int`, the writer and
+`MVM_serialization_serialize`; OB74 is the same throw's `allocate_in_gen2`, not the leak); both are now OB234 and
+OB235 in `cfix-open-bugs.md`, open, the author's ruling pending. **Pass condition: no report other than those
+recorded on the C reference. Fail: two unrecorded leaks, both in shared C, both placed.** No hunt: the causes are
+named with their evidence here (spec 4.2), and a C bug is the author's ruling, so the gate stops at this row.
+
 ### 3.C The cost row: method, fixed before its data
+
+**Not run**: the gate stopped at 3.9 (section 2). The method below stands for when the gate resumes; its scripts
+(`po-raw/cost/`) are written, the benchmark counts not yet calibrated, no prefix of its own built.
 
 Spec 4.1: "`perf stat` user instructions, spesh off and on, per kind (attribute get/bind per width, auto-viv,
 short-lived allocation on a small nursery, `does`/`but`, `raku -e ''`), then wall and RSS over eight layouts a

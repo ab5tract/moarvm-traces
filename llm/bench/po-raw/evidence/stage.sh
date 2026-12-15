@@ -161,20 +161,31 @@ case $stage in
         ;;
     asan)
         work=$scratch/asan-work
-        [ -e "$work" ] && { echo "$work exists" >&2; exit 64; }
-        KBA_BUILD_MEMORY=10G KBA_TEST_MEMORY=10G sh $B/kb-asan-raw/run-suites.sh po-c-asan $work nqp-build > $R/nqp-build.out 2>&1 < /dev/null
-        asan_build=$?
-        note "asan nqp-build exit $asan_build"
-        KBA_BUILD_MEMORY=10G KBA_TEST_MEMORY=10G KBA_RUN_LABEL=leaks KBA_ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 \
-            sh $B/kb-asan-raw/run-suites.sh po-c-asan $work nqp-test > $R/nqp-test.out 2>&1 < /dev/null
-        note "asan nqp-test (leaks) exit $?"
+        # PO_ASAN_SKIP_SUITES=1 reuses a finished $work (nqp built, nqp-test
+        # with leaks on run) and runs the programs only.
+        if [ "${PO_ASAN_SKIP_SUITES:-0}" = 1 ]; then
+            [ -e "$work/nqp/nqp.moarvm" ] || { echo "$work has no nqp.moarvm" >&2; exit 64; }
+            note "asan suites skipped (PO_ASAN_SKIP_SUITES=1), $work reused"
+        else
+            [ -e "$work" ] && { echo "$work exists" >&2; exit 64; }
+            KBA_BUILD_MEMORY=10G KBA_TEST_MEMORY=10G sh $B/kb-asan-raw/run-suites.sh po-c-asan $work nqp-build > $R/nqp-build.out 2>&1 < /dev/null
+            asan_build=$?
+            note "asan nqp-build exit $asan_build"
+            KBA_BUILD_MEMORY=10G KBA_TEST_MEMORY=10G KBA_RUN_LABEL=leaks KBA_ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66 \
+                sh $B/kb-asan-raw/run-suites.sh po-c-asan $work nqp-test > $R/nqp-test.out 2>&1 < /dev/null
+            note "asan nqp-test (leaks) exit $?"
+        fi
+        rm -rf $R/programs
         mkdir -p $R/programs
-        nqp_asan=$work/nqp/nqp-m
+        # The build tree's nqp-m runner passes a relative nqp.moarvm, so it
+        # only works from that directory; call its moar line with the file
+        # absolute instead, from the MoarVM root as diff.sh does.
+        nqp_asan="$P/po-c-asan/bin/moar --execname=$work/nqp/nqp-m --libpath=$work/nqp $work/nqp/nqp.moarvm"
         rakudo_asan=$P/kba-zz/bin/rakudo-m
         nqp_probe='for nqp::split("\n", slurp("/proc/self/maps")) { if nqp::index($_, "libmoar") >= 0 { say(nqp::substr($_, nqp::index($_, "/"))); last } }'
         raku_probe='say "/proc/self/maps".IO.lines.first(*.contains("libmoar")).words[*-1]'
         {
-            echo "nqp-m ($work/nqp/nqp-m) maps: $(env ASAN_OPTIONS=detect_leaks=0 LD_LIBRARY_PATH=$P/po-c-asan/lib $nqp_asan -e "$nqp_probe" 2>&1)"
+            echo "nqp ($work/nqp, through po-c-asan moar) maps: $(env ASAN_OPTIONS=detect_leaks=0 LD_LIBRARY_PATH=$P/po-c-asan/lib $nqp_asan -e "$nqp_probe" 2>&1)"
             echo "rakudo-m (kba-zz) maps: $(env ASAN_OPTIONS=detect_leaks=0 RAKUDO_NO_PRECOMPILATION=1 LD_LIBRARY_PATH=$P/po-c-asan/lib $rakudo_asan -e "$raku_probe" 2>&1)"
         } | sed "s|$scratch|<scratch>|g" > $R/programs/probe.txt
         printf 'program\tsetting\texit\tseconds\treports\tstdout\n' > $R/programs/summary.tsv
@@ -187,7 +198,7 @@ case $stage in
                 esac
                 report_dir=$R/programs/reports-$program-$setting
                 mkdir -p $report_dir
-                until awk '{ exit !($1 < 2.0) }' /proc/loadavg; do timeout 60 tail -f /dev/null; done
+                until awk '{ exit !($1 < 4.0) }' /proc/loadavg; do timeout 60 tail -f /dev/null; done
                 start_seconds=$(date +%s)
                 env -u RAKULIB $setting_env RAKUDO_NO_PRECOMPILATION=1 LD_LIBRARY_PATH=$P/po-c-asan/lib \
                     ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66:log_path=$report_dir/report \

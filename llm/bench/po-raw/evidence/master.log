@@ -28,3 +28,6 @@
 2026-12-15 17:39:36 asan start; load 1.44 7.48 14.37; HEAD 2b3e4caa6; diff:  2 files changed, 2 insertions(+), 1 deletion(-)
 2026-12-15 17:40:23 asan nqp-build exit 0
 2026-12-15 17:40:42 asan nqp-test (leaks) exit 0
+2026-12-15 17:41:56 asan start; load 0.82 5.11 12.53; HEAD 308e04b5a; diff:  2 files changed, 1 insertion(+)
+2026-12-15 17:41:56 asan suites skipped (PO_ASAN_SKIP_SUITES=1), /home/longwalker/.claude/jobs/141b3e12/tmp/asan-work reused
+2026-12-15 17:44:33 asan end exit 1; load 1.25 3.57 10.80

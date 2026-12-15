@@ -1,0 +1,78 @@
+
+=================================================================
+==4036530==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 11999880 byte(s) in 499995 object(s) allocated from:
+    #0 0x7f1edcd1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7f1edc1cfb09 in MVM_malloc /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:30:17
+    #2 0x7f1edc1cfb09 in MVM_p6bigint_store_as_mp_int /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6bigint.c:95:17
+    #3 0x7f1edc1cfb09 in set_int.6487 /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6bigint.c:123:9
+    #4 0x7f1edc1a52ba in bind_attribute /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c
+    #5 0x7f1edc0a9bb8 in MVM_interp_run /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #6 0x000001003931 in main /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #7 0x7f1edaa27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x7f1edaa278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #9 0x000001003294 in _start (/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-asan/bin/moar+0x1003294)
+
+Direct leak of 11999760 byte(s) in 499990 object(s) allocated from:
+    #0 0x7f1edcd1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7f1edc1cfb09 in MVM_malloc /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:30:17
+    #2 0x7f1edc1cfb09 in MVM_p6bigint_store_as_mp_int /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6bigint.c:95:17
+    #3 0x7f1edc1cfb09 in set_int.6487 /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6bigint.c:123:9
+    #4 0x7f1edc1a52ba in bind_attribute /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c
+    #5 0x7f1edc0a4879 in MVM_interp_run /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #6 0x000001003931 in main /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #7 0x7f1edaa27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x7f1edaa278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #9 0x000001003294 in _start (/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-asan/bin/moar+0x1003294)
+
+Direct leak of 744 byte(s) in 31 object(s) allocated from:
+    #0 0x7f1edcd1d564 in malloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:109:3
+    #1 0x7f1edc1cf932 in MVM_malloc /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/src/core/alloc.h:30:17
+    #2 0x7f1edc1cf932 in copy_to.6486 /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6bigint.c:81:31
+    #3 0x7f1edc1a52ba in bind_attribute /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c
+    #4 0x7f1edc0a4879 in MVM_interp_run /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #5 0x000001003931 in main /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #6 0x7f1edaa27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #7 0x7f1edaa278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x000001003294 in _start (/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-asan/bin/moar+0x1003294)
+
+Indirect leak of 127998720 byte(s) in 499995 object(s) allocated from:
+    #0 0x7f1edcd1d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7f1edbfa9e97 in mp_init /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libtommath/bn_mp_init.c:10:25
+    #2 0x7f1edbfc9921 in mp_init_i64 /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libtommath/bn_mp_init_i64.c:6:1
+    #3 0x7f1edc1cfb1c in MVM_p6bigint_store_as_mp_int /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6bigint.c:96:16
+    #4 0x7f1edc1cfb1c in set_int.6487 /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6bigint.c:123:9
+    #5 0x7f1edc1a52ba in bind_attribute /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c
+    #6 0x7f1edc0a9bb8 in MVM_interp_run /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #7 0x000001003931 in main /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #8 0x7f1edaa27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #9 0x7f1edaa278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x000001003294 in _start (/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-asan/bin/moar+0x1003294)
+
+Indirect leak of 127997440 byte(s) in 499990 object(s) allocated from:
+    #0 0x7f1edcd1d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7f1edbfa9e97 in mp_init /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libtommath/bn_mp_init.c:10:25
+    #2 0x7f1edbfc9921 in mp_init_i64 /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libtommath/bn_mp_init_i64.c:6:1
+    #3 0x7f1edc1cfb1c in MVM_p6bigint_store_as_mp_int /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6bigint.c:96:16
+    #4 0x7f1edc1cfb1c in set_int.6487 /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6bigint.c:123:9
+    #5 0x7f1edc1a52ba in bind_attribute /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c
+    #6 0x7f1edc0a4879 in MVM_interp_run /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #7 0x000001003931 in main /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #8 0x7f1edaa27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #9 0x7f1edaa278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #10 0x000001003294 in _start (/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-asan/bin/moar+0x1003294)
+
+Indirect leak of 520 byte(s) in 31 object(s) allocated from:
+    #0 0x7f1edcd1d75e in calloc /usr/src/debug/llvm/llvm-project-23.1.5.src/compiler-rt/lib/asan/asan_malloc_linux.cpp:116:3
+    #1 0x7f1edbfc6dab in mp_init_size /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libtommath/bn_mp_init_size.c:17:25
+    #2 0x7f1edbfc6d39 in mp_init_copy /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/3rdparty/libtommath/bn_mp_init_copy.c:11:15
+    #3 0x7f1edc1cf96d in copy_to.6486 /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6bigint.c:82:20
+    #4 0x7f1edc1a52ba in bind_attribute /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/6model/reprs/P6opaque.c
+    #5 0x7f1edc0a4879 in MVM_interp_run /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/core/interp.c
+    #6 0x000001003931 in main /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/./src/main.c:308:10
+    #7 0x7f1edaa27780  (/usr/lib/libc.so.6+0x27780) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #8 0x7f1edaa278b8 in __libc_start_main (/usr/lib/libc.so.6+0x278b8) (BuildId: d320029ad1a23be2f4bce117fd321cbd23a2014b)
+    #9 0x000001003294 in _start (/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-asan/bin/moar+0x1003294)
+
+SUMMARY: AddressSanitizer: 279997064 byte(s) leaked in 2000032 allocation(s).
