@@ -1,0 +1,4 @@
+nqp	po-b-base	exit 0	17s	load 1.84	2026-12-15 14:55:36	Files=150, Tests=13746, 16 wallclock secs ( 0.39 usr  0.14 sys + 13.97 cusr  1.36 csys = 15.86 CPU)	Result: PASS
+nqp	po-c-base	exit 0	18s	load 1.71	2026-12-15 14:55:54	Files=150, Tests=13746, 17 wallclock secs ( 0.41 usr  0.14 sys + 13.88 cusr  1.42 csys = 15.85 CPU)	Result: PASS
+rakudo	po-b-base	exit 2	147s	load 1.49	2026-12-15 14:58:21	Files=600, Tests=11182, 147 wallclock secs ( 3.55 usr  1.04 sys + 825.93 cusr 328.04 csys = 1158.56 CPU)	Result: FAIL
+rakudo	po-c-base	exit 2	152s	load 1.30	2026-12-15 15:02:53	Files=600, Tests=11182, 152 wallclock secs ( 3.44 usr  1.09 sys + 818.97 cusr 368.89 csys = 1192.39 CPU)	Result: FAIL

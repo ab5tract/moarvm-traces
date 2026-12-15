@@ -1,6 +1,8 @@
 # P6opaque: what the C REPR prints (the C baseline)
 
-> **Current C reference: `f95602a80`** (po-interlude.md section 4, third run, 2026-12-13). The baseline below was first taken at
+> **Current C reference: `d82d6761b`** (po-interlude.md section 4, fourth run, 2026-12-15, with P6opaque in C on po-c-base; the
+> third run of 2026-12-13 named `f95602a80`). The library's C changed between the two (OB225, OB233 (a), the DEBUG_HELPERS dump
+> fixes OB228-OB231); the baseline below was not re-run at `d82d6761b` by the fourth run. The baseline below was first taken at
 > `4af5a87b0`; section 10 ("After the review") re-ran Steps 4-5 on po-r-base at `f95602a80`, and the vtable dump and probes are
 > unaffected (P6opaque.c is unchanged between the two). Section 10's outputs and censuses are the ones Tasks 4-7 compare against.
 
