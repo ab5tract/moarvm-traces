@@ -19,6 +19,9 @@
 # upstream commit before a comparison); each run's commit is in runs.log, and
 # a commit that changes between the runs stops the driver.
 # BASE equal to HEAD is refused (exit 64).
+# PO_SPECTEST_ORDER (environment) gives the sides in run order; the default
+# is the four runs above. Task 7 (the gate) runs six: base head head base
+# base head (plan, Global Constraints, "Measurement").
 ulimit -c 0
 out_dir=$1; base_name=$2; head_name=$3
 { [ -n "$out_dir" ] && [ -n "$base_name" ] && [ -n "$head_name" ]; } || { echo "usage: spectest-driver.sh OUTDIR BASE HEAD" >&2; exit 64; }
@@ -35,7 +38,8 @@ cd /home/longwalker/code/raku/x.core/zmoarz/rakudo || exit 1
 scrub=$(env | sed -n 's/^\(\(MVM_\|RAKUDO_\|NQP_\|RAKU_\|PERL6\)[A-Za-z0-9_]*\|RAKULIB\)=.*/-u \1/p')
 run_number=0
 first_roast=
-for side in base head head base; do
+for side in ${PO_SPECTEST_ORDER:-base head head base}; do
+  case $side in base|head) ;; *) echo "PO_SPECTEST_ORDER: $side is neither base nor head" >&2; exit 64 ;; esac
   run_number=$((run_number + 1))
   case $side in base) lib_dir=$prefix_root/$base_name/lib ;; head) lib_dir=$prefix_root/$head_name/lib ;; esac
   until awk '{ exit !($1 < 2.0) }' /proc/loadavg; do echo "run $run_number: $(date '+%T') load $(cut -d' ' -f1 /proc/loadavg), waiting" >> "$out_dir/loads.log"; timeout 60 tail -f /dev/null; done

@@ -1,0 +1,7 @@
+po-c-base/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque C
+po-c-orcl/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque C
+po-o-base/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque Zig
+po-o-orcl/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque Zig
+po-o-safe/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque Zig
+po-o-dbgh/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque Zig
+po-f-base/lib/libmoar.so: VMArray C, P6int C, P6num C, P6str C, P6opaque C

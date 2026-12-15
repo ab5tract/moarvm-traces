@@ -125,3 +125,11 @@
 2026-12-15 14:00:50 CET	po-c-base	exit 0	39s	load 0.91	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-760-gd82d6761b built with JIT support	d82d6761b
 2026-12-15 14:01:29 CET	po-o-base	exit 0	39s	load 1.75	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-760-gd82d6761b built with JIT support	d82d6761b
 2026-12-15 14:02:08 CET	po-o-dbgh	exit 0	39s	load 1.42	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque -Ddebug-helpers=true	This is MoarVM version 2026.11-760-gd82d6761b built with JIT support	d82d6761b
+2026-12-15 15:41:59 CET	po-c-base	exit 0	50s	load 0.08	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-762-gcfff11084 built with JIT support	cfff11084
+2026-12-15 15:42:47 CET	po-c-orcl	exit 0	48s	load 0.60	opts -Dzig-reprs=VMArray,P6int,P6num,P6str -Dgc-debug=1	This is MoarVM version 2026.11-762-gcfff11084 built with JIT support	cfff11084
+2026-12-15 15:44:36 CET	po-c-asan	exit 0	109s	load 0.86	opts -Dzig-reprs=VMArray,P6int,P6num,P6str -Dasan=true	This is MoarVM version 2026.11-762-gcfff11084 built with JIT support	cfff11084
+2026-12-15 15:45:16 CET	po-o-base	exit 0	40s	load 1.55	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-762-gcfff11084 built with JIT support	cfff11084
+2026-12-15 15:45:57 CET	po-o-orcl	exit 0	41s	load 1.28	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque -Dgc-debug=1	This is MoarVM version 2026.11-762-gcfff11084 built with JIT support	cfff11084
+2026-12-15 15:47:06 CET	po-o-safe	exit 0	69s	load 1.30	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque -Doptimize=safe -Dstrip=false	This is MoarVM version 2026.11-762-gcfff11084 built with JIT support	cfff11084
+2026-12-15 15:47:45 CET	po-o-dbgh	exit 0	39s	load 1.48	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque -Ddebug-helpers=true	This is MoarVM version 2026.11-762-gcfff11084 built with JIT support	cfff11084
+2026-12-15 15:48:23 CET	po-f-base	exit 0	38s	load 1.37	opts -Dzig-reprs=false	This is MoarVM version 2026.11-762-gcfff11084 built with JIT support	cfff11084

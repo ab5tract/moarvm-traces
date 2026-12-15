@@ -42,3 +42,25 @@ Each prefix boots nqp (`say(42)`; the ASan one through the `kba-zz` nqp-m).
 
 **Exports of `po-r-base`:** 3047 (`nm -D --defined-only lib/libmoar.so | awk '{print $3}' | sort`, in
 `po-raw/exports-po-r-base.txt`).
+
+## Task 7 (the gate), Step 1: the eight prefixes at cfff11084 + the held-back line
+
+2026-12-15, `po-raw/evidence/stage.sh builds` (po-raw/build.sh, one at a time, `PB_BUILD_MAX_LOAD=12`: none of
+these builds is timed, and the cost row's builds are made separately at the default 2.0; po-evidence.md). The
+tree: MoarVM `cfff11084` with the held-back line (R11) in `build/sources.list`; the library's source is the C
+reference's, `d82d6761b`. Rows in `builds.tsv` (15:41:59 to 15:48:23) and `po-raw/evidence/builds/builds.tsv`:
+
+| Prefix | Options | Exit | Time | 1-min load before | REPRs in Zig (the library's `MVM_zig_repr_ops`) |
+|---|---|---|---|---|---|
+| `po-c-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str` | 0 | 50 s | 0.08 | VMArray, P6int, P6num, P6str; P6opaque C |
+| `po-c-orcl` | the same, `-Dgc-debug=1` | 0 | 48 s | 0.60 | the same |
+| `po-c-asan` | the same, `-Dasan=true` | 0 | 109 s | 0.86 | (not read: the library needs the sanitizer's runtime first) |
+| `po-o-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque` | 0 | 40 s | 1.55 | all five |
+| `po-o-orcl` | the same, `-Dgc-debug=1` | 0 | 41 s | 1.28 | all five |
+| `po-o-safe` | the same, `-Doptimize=safe -Dstrip=false` | 0 | 69 s | 1.30 | all five |
+| `po-o-dbgh` | the same, `-Ddebug-helpers=true` | 0 | 39 s | 1.48 | all five |
+| `po-f-base` | `-Dzig-reprs=false` | 0 | 38 s | 1.37 | none |
+
+Every `moar --version`: "2026.11-762-gcfff11084", JIT. Each boots nqp (`say(42)` through the runner's nqp-m;
+po-c-asan through the `kba-zz` nqp-m): `po-raw/evidence/builds/boot.txt`. The marker readings are
+`po-raw/evidence/exports/marker.txt` (`po-raw/evidence/marker.py`). Exports: po-evidence.md, the exports row.

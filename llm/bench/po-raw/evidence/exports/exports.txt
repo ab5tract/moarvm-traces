@@ -1,0 +1,13 @@
+po-o-base (3050 names) equal to po-c-base (3050)
+po-o-orcl (3052 names) equal to po-c-orcl (3052)
+po-o-safe (3050 names) equal to po-c-base (3050)
+po-f-base (3050 names) equal to po-c-base (3050)
+po-c-orcl minus po-c-base: MVM_gc_debug_find_region MVM_gc_debug_log_collection 
+po-c-asan: 2476 names; po-c-base minus po-c-asan: 597, po-c-asan minus po-c-base: 23
+po-o-dbgh minus po-o-base: MVM_dump_p6opaque 
+po-o-base minus po-o-dbgh: (end)
+po-c-base against cstr-d82d6761b: equal
+po-o-base against cstr-d82d6761b: equal
+po-o-dbgh against cstr-d82d6761b: equal
+po-f-base against cstr-d82d6761b: equal
+MVM_zig_repr_ops in po-c-base: 1, po-o-base: 1
