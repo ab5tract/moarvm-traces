@@ -1,0 +1,9 @@
+HEAD d362b00b2 (the OB234 and OB235 fixes) + the held-back line
+po-o-base (3050 names) equal to po-c-base (3050)
+po-c-base against cstr-d82d6761b: equal
+po-c-base against the gate's row 3.1 (evidence/exports): equal
+po-o-base against cstr-d82d6761b: equal
+po-o-base against the gate's row 3.1 (evidence/exports): equal
+po-c-asan: 2476 names; against the gate's row 3.1: equal
+po-c-base/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque C
+po-o-base/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque Zig

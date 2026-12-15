@@ -64,3 +64,18 @@ reference's, `d82d6761b`. Rows in `builds.tsv` (15:41:59 to 15:48:23) and `po-ra
 Every `moar --version`: "2026.11-762-gcfff11084", JIT. Each boots nqp (`say(42)` through the runner's nqp-m;
 po-c-asan through the `kba-zz` nqp-m): `po-raw/evidence/builds/boot.txt`. The marker readings are
 `po-raw/evidence/exports/marker.txt` (`po-raw/evidence/marker.py`). Exports: po-evidence.md, the exports row.
+
+## After the gate's stop: three prefixes at d362b00b2 + the held-back line
+
+2026-12-15, `po-raw/build.sh` at its default load bound, after the fixes of OB234 (`9d6ce945b`) and OB235
+(`d362b00b2`); po-evidence.md section 4. Rows in `builds.tsv` (19:37:21 to 19:42:04):
+
+| Prefix | Options | Exit | Time | 1-min load before | REPRs in Zig (the library's `MVM_zig_repr_ops`) |
+|---|---|---|---|---|---|
+| `po-c-asan` | `-Dzig-reprs=VMArray,P6int,P6num,P6str -Dasan=true` | 0 | 107 s | 0.05 | (not read) |
+| `po-c-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str` | 0 | 47 s | 0.93 | VMArray, P6int, P6num, P6str; P6opaque C |
+| `po-o-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque` | 0 | 39 s | 0.97 | all five |
+
+Every `moar --version`: "2026.11-771-gd362b00b2", JIT. The base pair boots nqp (`say(42)`); exports 3050 each,
+equal to the lists of the gate (`po-raw/evidence/fixes/exports/`). The other prefixes of the gate are still
+the library of `cfff11084`.

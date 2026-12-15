@@ -21,6 +21,9 @@ Raw:       po-raw/evidence/<stage>/, po-raw/cost/
 Status:    STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
            3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
            line not committed
+After:     the author ruled both fixed in the C; fixed at 9d6ce945b (OB234) and d362b00b2 (OB235), the
+           ASan programs and nqp's suite then report nothing (section 4). The gate is not resumed here:
+           the library's source changed, so the C reference runs a fifth time first
 ```
 
 The gate's rows (spec 4.1) are run one at a time, each written here when it completes. The outcome table
@@ -74,6 +77,8 @@ Neither leak tells the head from the control: P6bigint.c and serialization.c are
 programs' outputs on `po-c-asan` are the control's of 3.2 byte for byte. Whether they count against the gate (a
 recorded C bug passes the row, as OB57 would have), are fixed first, or are fixed in the C and the Zig alike is
 the author's ruling.
+
+The ruling (2026-12-15): fix both in the C now. Section 4 has the fixes and what was run after them.
 
 ## 3. The rows
 
@@ -347,3 +352,98 @@ over control with a 10,000-resample bootstrap interval seeded `20261215 <setting
 layouts' spread, the unpadded builds beside), for the measures seconds, wall, maxrss_kb, cycles and
 instructions. With eight layouts a side the interval is somewhat too narrow (`p6-bench-layouts.md` section
 1); an effect of a few percent per kind is not resolved.
+
+## 4. Fixes after the ASan row
+
+The author's ruling on the stop (2026-12-15): OB234 and OB235 are fixed in the C now. Neither file is ported
+(P6bigint.c, serialization.c), and both P6opaques reach P6bigint's `set_int`, `set_uint` and `copy_to` through
+the attribute's STable, so there is no Zig change. Two commits on `zig-p6opaque`, one a bug:
+
+- **OB234, `9d6ce945b`** (P6bigint.c). `set_int`, `set_uint` and `copy_to` free the `mp_int` the body holds
+  before they store (`free_held_big_integer`: only a body that tests as big and has a pointer; a small integer
+  holds nothing and a body of all zeroes is a new object's). The new value is made first and the held one freed
+  after. A small value written over a big one leaked too and is fixed with it. The other writers of a body were
+  read and left: `MVM_p6bigint_store_as_mp_int` and `MVM_p6bigint_store_uint64_as_mp_int` (the `sp_fastbox_b*`
+  ops call them on the object they have just made; `set_int` and `set_uint` now on a local body), the results
+  of bigintops.c (`store_int64_result`, `store_bigint_result`, `MVM_bigint_from_str`, `MVM_bigint_from_bigint`,
+  the fallbacks of `sp_add_I`, `sp_sub_I`, `sp_mul_I`: each into an object made for the result) and
+  `deserialize` (a stub's zeroed body, or a repossessed object's after the reader's `gc_free` and `memset`).
+- **OB235, `d362b00b2`** (serialization.c and .h, exceptions.c, interp.c, threadcontext.h).
+  `MVM_serialization_serialize` keeps its writer in `tc->serialization_writer` for the time of the call, and
+  the ad hoc throw frees it (`MVM_serialization_unwind_writer`) after it has popped the temporary roots and
+  unwound the reader's entries: the mechanism the reader has (`MVM_serialization_unwind_reader_entries`), since
+  the throw seen is a REPR's and `MVM_exception_throw_adhoc_free` frees only at its own throw site. The writer
+  roots nothing. The two new functions are inline in serialization.h, so the export set is unchanged. OB74
+  (the same throw leaves `allocate_in_gen2` raised) is not touched. Seen while reading and registered as
+  OB236, open: `concatenate_outputs`' `output` and `write_hash_str_var`'s `keys` are still lost when a call
+  between their allocation and their free throws.
+
+**Prefixes rebuilt** at `d362b00b2` + the held-back line, through `po-raw/build.sh` (`builds.tsv`, 19:37:21 to
+19:42:04): `po-c-asan` (107 s), `po-c-base` (47 s), `po-o-base` (39 s); each `moar --version`
+"2026.11-771-gd362b00b2", the base pair boots nqp, the marker reads P6opaque C in `po-c-base` and Zig in
+`po-o-base`. The gate's other prefixes (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`,
+`po-p-perl`) are still the library of `cfff11084`.
+
+**The ASan row, before and after** (`stage.sh asan` on the rebuilt `po-c-asan`, 20:05:55-20:09:35, exit 0;
+before it the programs part alone with `PO_ASAN_SKIP_SUITES=1`, 19:37:42-19:40:16, the same twelve results).
+Before: `asan/programs-before-fix/`, `asan/suite-before-fix/` (section 3.9). After: `asan/programs/`,
+`asan/suite/`.
+
+| Program | Before (`cfff11084`), spesh and nospesh | After (`d362b00b2`), spesh and nospesh | stdout after |
+|---|---|---|---|
+| p6opaque-attrs | exit 66, 1 report each: ~280 MB in ~2,000,000 allocations (OB234) | exit 0, no report | same, both |
+| p6opaque-autoviv | exit 0, no report | exit 0, no report | same |
+| p6opaque-box | exit 0, no report | exit 0, no report | same |
+| p6opaque-mixin | exit 0, no report | exit 0, no report | same |
+| p6opaque-serial | exit 66, 1 report each: 6,288 bytes in 11 allocations (OB235) | exit 0, no report | same, both |
+| p6opaque-errors | exit 66, 1 report each: 6,288 bytes in 11 allocations (OB235) | exit 0, no report | same, both |
+
+"stdout" is against the control's output of 3.2, as in 3.9. No report file in any of the twelve runs
+(`reports-*/` empty). nqp's suite on the rebuilt `po-c-asan` (nqp `aedc16465` built again in the scratch
+directory: exit 0, 47 s, no report; `make test` with LeakSanitizer on): Files=150, Tests=13746, PASS, **no
+report**, the per-file verdicts those of 3.9 (`cmp`, 150 files).
+
+The probe `asan/bigint-rebind/` now takes `PROBE_KIND` (`int`: `bindattr_i`, `set_int`; `uint`: `bindattr_u`,
+`set_uint`; `copy`: `bindattr` of one boxed 2**32, `copy_to`; `shrink`: `bindattr_i` of a big value, then of a
+small one). One object, N writes into its flattened `BigStore` attribute, nospesh. `out-before-fix/` is the
+`po-c-asan` of the gate (`cfff11084`), `out-after-fix/` the rebuilt one; the value read back is the same before
+and after in every cell.
+
+| Kind | N | Before: exit, LeakSanitizer's summary | After |
+|---|---|---|---|
+| int | 1 | 0, no report | 0, no report |
+| int | 2 | 66, 280 bytes in 2 allocations | 0, no report |
+| int | 1000 | 66, 279,720 bytes in 1,998 allocations | 0, no report |
+| uint | 1 | 0, no report | 0, no report |
+| uint | 2 | 66, 280 bytes in 2 | 0, no report |
+| uint | 1000 | 66, 279,720 bytes in 1,998 | 0, no report |
+| copy | 1 | 0, no report | 0, no report |
+| copy | 2 | 66, 40 bytes in 2 | 0, no report |
+| copy | 1000 | 66, 39,960 bytes in 1,998 | 0, no report |
+| shrink | 1 | 66, 280 bytes in 2 | 0, no report |
+| shrink | 2 | 66, 560 bytes in 4 | 0, no report |
+| shrink | 1000 | 66, 280,000 bytes in 2,000 | 0, no report |
+
+No run on the rebuilt build reports an invalid access either (a free of a body that held nothing, or a second
+free, would be one).
+
+**The checks on the rebuilt base pair** (`po-raw/evidence/fixes/`; the gate's own directories of 3.1-3.5 are
+left as they were):
+
+| Check | Result |
+|---|---|
+| exports (`exports/`) | `po-o-base` equal to `po-c-base`, **3050** names each; each equal to `cstr-d82d6761b`'s list and to 3.1's; `po-c-asan` 2476, equal to 3.1's |
+| `diff.sh --programs=p6opaque`, four settings, `po-c-base` against `po-o-base` (`diff/`, 19:42:16-19:46:37) | **exit 0**, identical, cross-read identical, spesh census identical; lines attrs 1520, autoviv 63, box 719, mixin 34, serial 52, errors 132 (3.2's) |
+| `diff.sh --programs=all`, four settings (19:46:45-19:58:54) | **exit 0**, identical, cross-read identical, spesh census identical (p6int 1855, p6num 178, p6str 133, p6-raku 490) |
+| the census (`diff/census.txt`, `census-check.sh`) | the 27 census files of the base equal to the head's; no stderr file non-empty; every census file and every first output the same bytes as `cstr-d82d6761b`'s (174 files, none "NOT AS BEFORE") |
+| `unit.sh`, four selections (`unit/`, 19:59:25-20:04:45) | each exit 0, 93/93 steps, 408/420 tests passed (12 skipped), repr-test 230 pass; gc-test 62 pass 5 skip, shim-test 13, hash-str-test 103 pass 7 skip (3.3's) |
+| nqp `make test` (`maketest/`) | `po-o-base` and `po-c-base`: Files=150, Tests=13746, PASS; the verdict lists identical to each other and to 3.5's |
+
+The outputs of the two `diff.sh` runs (91 MB) stay in the scratch directory; `diff/` keeps the logs, the census
+and each directory's `libmoar.log`, `load.log` and `sha256.txt`.
+
+**What this does not do.** The gate is not resumed and the held-back line is not committed. Rows 3.1 to 3.8
+were run on the library of `d82d6761b`; the two fixes change shared C, so the C reference must run a fifth
+time on the new source before the gate's rows are run again (the controller dispatches it). Not rerun here:
+the `-Doptimize=safe` and `-Ddebug-helpers` unit rows, the oracle, Rakudo's `make test`, the spectest, the
+cleanup runs, the Perl build.

@@ -1,0 +1,12 @@
+kind int times 1 exit 0; value 4294967296; no report
+kind int times 2 exit 66; value 4294967297; SUMMARY: AddressSanitizer: 280 byte(s) leaked in 2 allocation(s).
+kind int times 1000 exit 66; value 4294968295; SUMMARY: AddressSanitizer: 279720 byte(s) leaked in 1998 allocation(s).
+kind uint times 1 exit 0; value 4294967296; no report
+kind uint times 2 exit 66; value 4294967297; SUMMARY: AddressSanitizer: 280 byte(s) leaked in 2 allocation(s).
+kind uint times 1000 exit 66; value 4294968295; SUMMARY: AddressSanitizer: 279720 byte(s) leaked in 1998 allocation(s).
+kind copy times 1 exit 0; value 4294967296; no report
+kind copy times 2 exit 66; value 4294967296; SUMMARY: AddressSanitizer: 40 byte(s) leaked in 2 allocation(s).
+kind copy times 1000 exit 66; value 4294967296; SUMMARY: AddressSanitizer: 39960 byte(s) leaked in 1998 allocation(s).
+kind shrink times 1 exit 66; value 0; SUMMARY: AddressSanitizer: 280 byte(s) leaked in 2 allocation(s).
+kind shrink times 2 exit 66; value 1; SUMMARY: AddressSanitizer: 560 byte(s) leaked in 4 allocation(s).
+kind shrink times 1000 exit 66; value 999; SUMMARY: AddressSanitizer: 280000 byte(s) leaked in 2000 allocation(s).
