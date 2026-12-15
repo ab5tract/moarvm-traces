@@ -1,0 +1,9 @@
+HEAD 87cc76f7e + the held-back line; This is MoarVM version 2026.11-775-g87cc76f7e built with JIT support
+po-o-base (3050 names) equal to po-c-base (3050)
+po-c-base against cstr-d82d6761b: equal
+po-c-base against the gate's row 3.1: equal
+po-o-base against cstr-d82d6761b: equal
+po-o-base against the gate's row 3.1: equal
+po-c-asan: 2476 names; against the gate's row 3.1: equal
+po-c-base/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque C
+po-o-base/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque Zig

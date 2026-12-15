@@ -7,12 +7,17 @@
 #   copy    nqp::bindattr of one boxed 2**32 (an object)     copy_to
 #   shrink  nqp::bindattr_i of 2**32 + i, then of i          set_int, the
 #           small value written over the big one
+# With PROBE_ALLOCATE=1 each turn of the loop also makes an empty list, so
+# that the loop allocates in the nursery and reaches collections; without
+# it the loop allocates nothing on the collector's heap (growth.sh).
 class BigStore is repr('P6bigint') { }
 class Holder { has BigStore $!big; }
 my int $times := +(nqp::getenvhash()<PROBE_TIMES> // 1000);
 my str $kind := nqp::getenvhash()<PROBE_KIND> // 'int';
 my $holder := nqp::create(Holder);
+my int $allocate := +(nqp::getenvhash()<PROBE_ALLOCATE> // 0);
 my $boxed_big := nqp::box_i(4294967296, BigStore);
+my $made_list;
 my int $i := 0;
 while $i < $times {
     if $kind eq 'int' {
@@ -32,6 +37,7 @@ while $i < $times {
     else {
         nqp::die("PROBE_KIND $kind: not int, uint, copy or shrink");
     }
+    if $allocate { $made_list := nqp::list(); }
     $i++;
 }
 say(nqp::getattr_i($holder, Holder, '$!big'));

@@ -1,0 +1,63 @@
+plain.inited.fresh: av_list=0 av_hash=0 av_object=0 av_type=0 plain=0 int=1 str=0
+plain.read.av_list: list 1,2,3
+plain.read.av_hash: hash k=v elems 1
+plain.read.av_object: template o=shared i=42 n=2.5 s=template
+plain.read.av_type: type VMArray
+plain.read.plain: <null>
+plain.inited.after.reads: av_list=1 av_hash=1 av_object=1 av_type=1 plain=0 int=1 str=0
+plain.copy.is.copy: list 1,2,3,4; hash k=changed elems 1; template o=shared i=-1 n=2.5 s=template; next list 1,2,3; template o=shared i=42 n=2.5 s=template; template list 1,2,3; template o=shared i=42 n=2.5 s=template
+plain.copy.shallow: shares $!o
+plain.bind.null: inited 1 then <null> inited 1
+plain.bind.then.read: list bound av_list=1 av_hash=1 av_object=1 av_type=1 plain=1 int=1 str=1
+plain.str.bound.null: inited 0
+plain.clone: av_list=1 av_hash=1 av_object=1 av_type=1 plain=1 int=1 str=0 template o=shared i=-1 n=2.5 s=template
+plain.collections: template o=shared i=-1 n=2.5 s=template list bound
+mixin.inited.fresh: av_list=0 av_hash=0 av_object=0 av_type=0 plain=0 int=1 str=0
+mixin.read.av_list: list 1,2,3
+mixin.read.av_hash: hash k=v elems 1
+mixin.read.av_object: template o=shared i=42 n=2.5 s=template
+mixin.read.av_type: type VMArray
+mixin.read.plain: <null>
+mixin.inited.after.reads: av_list=1 av_hash=1 av_object=1 av_type=1 plain=0 int=1 str=0
+mixin.copy.is.copy: list 1,2,3,4; hash k=changed elems 1; template o=shared i=-1 n=2.5 s=template; next list 1,2,3; template o=shared i=42 n=2.5 s=template; template list 1,2,3; template o=shared i=42 n=2.5 s=template
+mixin.copy.shallow: shares $!o
+mixin.bind.null: inited 1 then <null> inited 1
+mixin.bind.then.read: list bound av_list=1 av_hash=1 av_object=1 av_type=1 plain=1 int=1 str=1
+mixin.str.bound.null: inited 0
+mixin.clone: av_list=1 av_hash=1 av_object=1 av_type=1 plain=1 int=1 str=0 template o=shared i=-1 n=2.5 s=template
+mixin.collections: template o=shared i=-1 n=2.5 s=template list bound
+mixin.extra: 9 <null> list 1,2,3
+bare.read: <null>
+bare.inited: 0
+inited.unknown: DIED P6opaque: no such attribute '$!nonesuch' on type AutoKey in a Auto when trying to check if it's initialized
+inited.wrong.key: DIED P6opaque: no such attribute '$!plain' on type Auto in a Auto when trying to check if it's initialized
+nqp.inited.fresh: 00010
+nqp.getattr.fresh: type P6opaque <null> <null>
+atomic.casattr.empty: <null> now <null>
+atomic.bindattr.first: list first
+atomic.casattr.mismatch: list first now list first
+atomic.casattr.match: list first now list second
+atomic.bindattr: list first
+atomic.int.ops: inc 0 inc 1 dec 2 add 1 cas.miss 101 cas.hit 101 load -5 store.load 9223372036854775807 wrap 9223372036854775807 -9223372036854775808
+atomic.bindattr.int8: DIED Can only perform atomic operations on object or atomicint attributes
+atomic.casattr.int8: DIED Can only perform atomic operations on object or atomicint attributes
+atomic.bindattr.str: DIED Can only perform atomic operations on object or atomicint attributes
+atomic.bindattr.num: DIED Can only perform atomic operations on object or atomicint attributes
+atomic.bindattr.big: DIED Can only perform atomic operations on object or atomicint attributes
+atomic.inc.big: DIED Can only do an atomic integer operation on an atomicint attribute
+atomic.inc.int32: DIED Can only do an atomic integer operation on an atomicint attribute
+atomic.inc.int8: DIED Can only do an atomic integer operation on an atomicint attribute
+atomic.cas.big: DIED Can only do an atomic integer operation on an atomicint attribute
+atomic.load.big: DIED Can only do an atomic integer operation on an atomicint attribute
+atomic.unknown: DIED P6opaque: no such attribute '$!nonesuch' on type Atomic in a Atomic when trying to get atomic reference to
+atomic.unknown.int: DIED P6opaque: no such attribute '$!nonesuch' on type Atomic in a Atomic when trying to get atomic reference to
+atomic.neighbours: before=7 tiny=0 after=9 str=kept big=0
+threads.atomicinc: total 100000
+threads.cas_i: total 300000
+threads.casattr: total 100000
+threads.neighbours: before=7 tiny=0 after=9 str=kept big=0
+loop.plain: sum=6050000
+loop.mixin: sum=6050000
+loop.reblessed: sum=6050000
+loop.nqp.class: sum=100000
+done: p6opaque-autoviv

@@ -1,0 +1,6 @@
+What one collection adds to the probe's peak RSS (po-c-base at 87cc76f7e, PROBE_KIND=int PROBE_TIMES=1, nospesh,
+three runs each, kB): the probe as it is 33732 33832 33724; the probe with nqp::force_gc() before its say
+52416 52584 52436. The counted build's loop that allocates nothing ends with the nursery's limit at its
+allocation pointer, so the say after the loop starts the process's first collection while the million
+entries still wait (the list is drained after the collection, orchestrate.c): its peak is the deferred-only
+build's plus this, about 18.7 MB.

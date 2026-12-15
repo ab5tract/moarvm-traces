@@ -79,3 +79,28 @@ po-c-asan through the `kba-zz` nqp-m): `po-raw/evidence/builds/boot.txt`. The ma
 Every `moar --version`: "2026.11-771-gd362b00b2", JIT. The base pair boots nqp (`say(42)`); exports 3050 each,
 equal to the lists of the gate (`po-raw/evidence/fixes/exports/`). The other prefixes of the gate are still
 the library of `cfff11084`.
+
+## After the review of OB234's fix: three prefixes at 87cc76f7e + the held-back line, and po-p-perl
+
+2026-12-15, `po-raw/build.sh` at its default load bound, after the held big integer was moved to the safe
+point (`c4e847233`, `87cc76f7e`) and `set_uint`'s bound changed (`ec1848876`); po-evidence.md section 4.1.
+Rows in `builds.tsv` (20:59:55 to 21:03:14; the two rows before them, 20:57:10 and 20:57:57, are `po-c-asan`
+and `po-c-base` at `ec1848876`, built for the growth measurement and since built over):
+
+| Prefix | Options | Exit | Time | 1-min load before | REPRs in Zig (the library's `MVM_zig_repr_ops`) |
+|---|---|---|---|---|---|
+| `po-c-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str` | 0 | 47 s | 0.61 | VMArray, P6int, P6num, P6str; P6opaque C |
+| `po-c-asan` | the same, `-Dasan=true` | 0 | 107 s | 0.46 | (not read) |
+| `po-o-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque` | 0 | 39 s | 0.97 | all five |
+
+Every `moar --version`: "2026.11-775-g87cc76f7e", JIT. `a09dc3288`, HEAD after them, adds test files only.
+The base pair runs nqp's stage0 (`say(6 * 7)`); exports 3050 each, equal to the lists of the gate
+(`po-raw/evidence/fixes-deferred/exports/`).
+
+`po-p-perl` was removed and built again from a copy of HEAD's tree (`a09dc3288` + the held-back line) by
+`perl Configure.pl --zig=/usr/bin/zig` and `make -j12 install` (`po-raw/evidence/fixes-deferred/perl/`): exit
+0, all five REPRs Zig, exports 3050, `moar --version` "2026.11" (the copy has no git). It is no longer the
+gate's library of row 3.8.
+
+The other prefixes of the gate (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still the
+library of `cfff11084`.

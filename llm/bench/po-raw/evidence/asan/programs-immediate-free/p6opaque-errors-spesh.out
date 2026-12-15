@@ -1,0 +1,132 @@
+allocate.uncomposed: DIED P6opaque: must compose Uncomposed before allocating
+allocate.uncomposed.mixin: DIED P6opaque: must compose UncomposedMixin before allocating
+lookup.get: DIED P6opaque: no such attribute '$!nonesuch' on type Plain in a Plain when trying to get a value
+lookup.get_i: DIED P6opaque: no such attribute '$!nonesuch' on type Plain in a Plain when trying to get a value
+lookup.bind: DIED P6opaque: no such attribute '$!nonesuch' on type Plain in a Plain when trying to bind a value
+lookup.bind_s: DIED P6opaque: no such attribute '$!nonesuch' on type Plain in a Plain when trying to bind a value
+lookup.inited: DIED P6opaque: no such attribute '$!nonesuch' on type Plain in a Plain when trying to check if it's initialized
+lookup.atomic: DIED P6opaque: no such attribute '$!nonesuch' on type Plain in a Plain when trying to get atomic reference to
+lookup.wrong.handle: DIED P6opaque: no such attribute '$!obj' on type int64_type in a Plain when trying to get a value
+lookup.hint: -1
+kind.get_i: DIED P6opaque: invalid native access attribute '$!obj' in type Plain for kind int64
+kind.get_u: DIED P6opaque: invalid native access attribute '$!obj' in type Plain for kind uint64
+kind.get_n: DIED P6opaque: invalid native access attribute '$!obj' in type Plain for kind num64
+kind.get_s: DIED P6opaque: invalid native access attribute '$!obj' in type Plain for kind str
+kind.bind_i: DIED P6opaque: invalid native bind to attribute '$!obj' in type Plain for kind int64
+kind.bind_u: DIED P6opaque: invalid native bind to attribute '$!obj' in type Plain for kind uint64
+kind.bind_n: DIED P6opaque: invalid native bind to attribute '$!obj' in type Plain for kind num64
+kind.bind_s: DIED P6opaque: invalid native bind to attribute '$!obj' in type Plain for kind str
+flattened.typeobject.int: DIED P6opaque: cannot store a type object (of type int64_type) into the flattened attribute '$!int' of type int64_type
+flattened.typeobject.num: DIED P6opaque: cannot store a type object (of type num_type) into the flattened attribute '$!num' of type num_type
+flattened.typeobject.str: DIED P6opaque: cannot store a type object (of type str_type) into the flattened attribute '$!str' of type str_type
+flattened.typeobject.big: DIED P6opaque: cannot store a type object (of type big_type) into the flattened attribute '$!big' of type big_type
+flattened.mismatch.num.into.int: DIED P6opaque: representation mismatch when storing value (of type num_type) to attribute (of type int64_type)
+flattened.mismatch.int32.into.int: DIED P6opaque: representation mismatch when storing value (of type int32_type) to attribute (of type int64_type)
+flattened.mismatch.list.into.str: DIED P6opaque: representation mismatch when storing value (of type NQPArray) to attribute (of type str_type)
+atomic.object.into.int: DIED Can only perform atomic operations on object or atomicint attributes
+atomic.cas.into.str: DIED Can only perform atomic operations on object or atomicint attributes
+atomic.int.of.int32: DIED Can only do an atomic integer operation on an atomicint attribute
+atomic.int.of.big: DIED Can only do an atomic integer operation on an atomicint attribute
+atomic.int.of.object: DIED Can only do an atomic integer operation on an atomicint attribute
+box.set_int: DIED This type cannot box a native integer: P6opaque, Plain
+box.get_int: DIED This type cannot unbox to a native integer: P6opaque, Plain
+box.set_num: DIED This type cannot box a native number: P6opaque, Plain
+box.get_num: DIED This type cannot unbox to a native number: P6opaque, Plain
+box.set_str: DIED This type cannot box a native string: P6opaque, Plain
+box.get_str: DIED This type cannot unbox to a native string: P6opaque, Plain
+box.set_uint: DIED This type cannot box a native unsigned integer: P6opaque, Plain
+box.get_uint: DIED This type cannot unbox to a native unsigned integer: P6opaque, Plain
+box.boxed_ref: DIED P6opaque: get_boxed_ref could not unbox for the representation 'P6bigint' of type Plain
+box.boxed_ref.bool: DIED P6opaque: get_boxed_ref could not unbox for the representation 'P6bigint' of type Plain
+compose.twice: DIED Type Plain is already composed
+compose.no.protocol: DIED P6opaque: missing attribute protocol in compose of NoProtocol
+compose.too.many.classes: DIED While composing ManyClasses: Too many classes (65536); a type can have 65535 at most
+compose.no.name: DIED P6opaque: NoName missing attribute name for attribute 0
+compose.name.typeobject: DIED Cannot unbox a type object (str_type) to a str.
+compose.name.null.str.box: DIED P6opaque: NameNullBox missing attribute name for attribute 0
+compose.duplicate.int.box: DIED While composing TwoIntBoxes: Duplicate box_target for native int: attributes 0 and 1
+compose.duplicate.uint.box: DIED While composing TwoUintBoxes: Duplicate box_target for native uint: attributes 0 and 1
+compose.duplicate.num.box: DIED While composing TwoNumBoxes: Duplicate box_target for native num: attributes 0 and 1
+compose.duplicate.str.box: DIED While composing TwoStrBoxes: Duplicate box_target for native str: attributes 0 and 1
+compose.duplicate.positional: DIED While composing TwoPositional: Duplicate positional delegate attributes: 0 and 1
+compose.flattened.positional: DIED While composing FlatPositional: Positional delegate attribute must be a reference type
+compose.duplicate.associative: DIED While composing TwoAssociative: Duplicate associative delegate attributes: 0 and 1
+compose.flattened.associative: DIED While composing FlatAssociative: Associative delegate attribute must be a reference type
+compose.too.many.attributes: DIED While composing ManyAttributes: Too many attributes (32769); a type can have 32768 at most
+compose.too.large: DIED While composing TooLarge: Object too large (65632 bytes); an object can have 65528 at most
+compose.largest: created
+compose.after.refusal: 1
+rebless.good: 7
+rebless.typeobject: DIED Cannot change the type of a Base type object
+rebless.other.repr: DIED New type for Base must have a matching representation (P6opaque vs VMArray)
+rebless.not.mixin: DIED New type Plain for Base is not a mixin type
+rebless.uncomposed.mixin: DIED P6opaque: must compose UncomposedTarget before using change_type
+rebless.other.mro: DIED Incompatible MROs in P6opaque rebless for types Base and OtherMro
+rebless.fewer.attributes: DIED Incompatible attribute layouts in P6opaque rebless for types Base and FewerAttributes (class BaseKey has 2 and 1 attributes)
+rebless.renamed: DIED Incompatible attribute layouts in P6opaque rebless for types Base and Renamed (class BaseKey, attribute 1: $!b and $!c)
+rebless.retyped: DIED Incompatible attribute layouts in P6opaque rebless for types Base and Retyped (class BaseKey, attribute 1: $!b and $!b)
+rebless.unflattened: DIED Incompatible attribute layouts in P6opaque rebless for types Base and Unflattened (class BaseKey, attribute 1: $!b and $!b)
+rebless.swapped: DIED Incompatible attribute layouts in P6opaque rebless for types Base and Swapped (class BaseKey, attribute 0: $!a and $!b)
+delegate.none.positional: DIED This type (Plain) does not support positional operations
+delegate.none.bindpos: DIED This type (Plain) does not support positional operations
+delegate.none.push: DIED This type (Plain) does not support positional operations
+delegate.none.pop: DIED This type (Plain) does not support positional operations
+delegate.none.unshift: DIED This type (Plain) does not support positional operations
+delegate.none.shift: DIED This type (Plain) does not support positional operations
+delegate.none.setelems: DIED This type (Plain) does not support positional operations
+delegate.none.splice: DIED This type (Plain) does not support positional operations
+delegate.none.slice: DIED This type (Plain) does not support positional operations
+delegate.none.associative: DIED This type (Plain) does not support associative operations
+delegate.none.bindkey: DIED This type (Plain) does not support associative operations
+delegate.none.existskey: DIED This type (Plain) does not support associative operations
+delegate.none.deletekey: DIED This type (Plain) does not support associative operations
+delegate.none.elems: DIED This type (Plain) does not support elems
+delegate.slice: DIED This type (Positional) does not support slice: its positional operations are delegated
+offset.other.repr: DIED P6opaque: cannot get the offset of an attribute of ArrayContainer, a type of the representation VMArray
+offset.uncomposed: DIED P6opaque: must compose UncomposedContainer before asking for the offset of an attribute
+offset.other.handle: DIED P6opaque: no such attribute '$!value' on type  in a Container1 when trying to get the offset of
+offset.no.such.attribute: DIED P6opaque: no such attribute '$!nonesuch' on type ContainerAttrs in a Container2 when trying to get the offset of
+track.int: 42
+track.narrow: DIED Cannot use dispatcher-track-attr on a native attribute narrower than 64 bits (attribute $!narrow is 32 bits)
+track.num: 2.5
+track.str: tracked
+track.obj: list of 2
+track.big: DIED Cannot use this kind of attribute like an argument
+track.nonesuch: DIED P6opaque: no such attribute '$!nonesuch' on type Plain in a Plain when trying to get a value
+serialize.uncomposed: DIED Representation for UncomposedSerialized must be composed before it can be serialized
+reader.control: read: int 5
+reader.attributes.negative: DIED Serialization error: P6opaque's number of attributes out of range (-1).
+reader.attributes.too.many: DIED Serialization error: P6opaque's number of attributes out of range (32769).
+reader.object.too.large: DIED Serialization error: P6opaque's object size out of range (65632 bytes).
+reader.flattened.not.inlineable: DIED Serialization error: P6opaque's attribute 0 is flattened as a type that is not inlineable (P6opaque).
+reader.slot.int_box.-2: DIED Serialization error: P6opaque's int box slot out of range (slot -2, 3 attributes).
+reader.slot.uint_box.3: DIED Serialization error: P6opaque's uint box slot out of range (slot 3, 3 attributes).
+reader.slot.num_box.-2: DIED Serialization error: P6opaque's num box slot out of range (slot -2, 3 attributes).
+reader.slot.str_box.3: DIED Serialization error: P6opaque's str box slot out of range (slot 3, 3 attributes).
+reader.slot.pos_del.3: DIED Serialization error: P6opaque's positional delegate slot out of range (slot 3, 3 attributes).
+reader.slot.ass_del.-2: DIED Serialization error: P6opaque's associative delegate slot out of range (slot -2, 3 attributes).
+reader.slot.unbox.3: DIED Serialization error: P6opaque's unbox slot out of range (slot 3, 3 attributes).
+reader.slot.unbox.m1: DIED Serialization error: P6opaque's unbox slot out of range (slot -1, 3 attributes).
+reader.slot.attribute.name.3: DIED Serialization error: P6opaque's attribute name slot out of range (slot 3, 3 attributes).
+reader.slot.attribute.name.m1: DIED Serialization error: P6opaque's attribute name slot out of range (slot -1, 3 attributes).
+reader.unbox.repr.64: DIED Serialization error: P6opaque's unbox slot repr id out of range (repr id 64 >= 64).
+reader.unbox.repr.negative: DIED Serialization error: P6opaque's unbox slot 1 holds no attribute of REPR id -1.
+reader.unbox.not.flattened: DIED Serialization error: P6opaque's unbox slot 0 holds no attribute of REPR id 13.
+reader.unbox.other.repr: DIED Serialization error: P6opaque's unbox slot 1 holds no attribute of REPR id 13.
+reader.unbox.taken: read: int 5
+reader.classes.negative: DIED Serialization error: P6opaque's number of classes out of range (-1).
+reader.classes.too.many: DIED Serialization error: P6opaque's number of classes out of range (65536).
+reader.class.key.null: DIED Serialization error: P6opaque's class 0 of the name map has no class key.
+reader.class.attributes.too.many: DIED Serialization error: P6opaque's number of attributes of a class out of range (4).
+reader.class.attributes.negative: DIED Serialization error: P6opaque's number of attributes of a class out of range (-1).
+reader.name.null: DIED Serialization error: P6opaque's name 2 of class 0 of the name map is null.
+reader.box.int.not.flattened: DIED Serialization error: P6opaque's int box slot 0 is not a flattened attribute.
+reader.box.num.of.int: DIED Serialization error: P6opaque's num box slot 1 is an attribute of REPR P6int, which compose would not make the num box target.
+reader.box.str.of.int: DIED Serialization error: P6opaque's str box slot 1 is an attribute of REPR P6int, which compose would not make the str box target.
+reader.box.uint.of.int: DIED Serialization error: P6opaque's uint box slot 1 is an attribute of REPR P6int, which compose would not make the uint box target.
+reader.box.int.of.str: DIED Serialization error: P6opaque's int box slot 2 is an attribute of REPR P6str, which compose would not make the int box target.
+reader.box.int: read: int 5
+reader.positional.flattened: DIED Serialization error: P6opaque's positional delegate slot 1 is a flattened attribute.
+reader.associative.flattened: DIED Serialization error: P6opaque's associative delegate slot 2 is a flattened attribute.
+reader.positional: read: int 5
+done: p6opaque-errors

@@ -22,8 +22,11 @@ Status:    STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the
            3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
            line not committed
 After:     the author ruled both fixed in the C; fixed at 9d6ce945b (OB234) and d362b00b2 (OB235), the
-           ASan programs and nqp's suite then report nothing (section 4). The gate is not resumed here:
-           the library's source changed, so the C reference runs a fifth time first
+           ASan programs and nqp's suite then report nothing (section 4). After the review of that
+           fix the held big integer is freed at a safe point and not at once (c4e847233, 87cc76f7e),
+           and set_uint's bound is the fast box's (OB237, ec1848876): section 4.1, which also says
+           what still grows. The gate is not resumed here: the library's source changed, so the C
+           reference runs a fifth time first
 ```
 
 The gate's rows (spec 4.1) are run one at a time, each written here when it completes. The outcome table
@@ -386,8 +389,9 @@ the attribute's STable, so there is no Zig change. Two commits on `zig-p6opaque`
 
 **The ASan row, before and after** (`stage.sh asan` on the rebuilt `po-c-asan`, 20:05:55-20:09:35, exit 0;
 before it the programs part alone with `PO_ASAN_SKIP_SUITES=1`, 19:37:42-19:40:16, the same twelve results).
-Before: `asan/programs-before-fix/`, `asan/suite-before-fix/` (section 3.9). After: `asan/programs/`,
-`asan/suite/`.
+Before: `asan/programs-before-fix/`, `asan/suite-before-fix/` (section 3.9). After:
+`asan/programs-immediate-free/`, `asan/suite-immediate-free/` (so named since 4.1, whose run `asan/programs/`
+and `asan/suite/` now are).
 
 | Program | Before (`cfff11084`), spesh and nospesh | After (`d362b00b2`), spesh and nospesh | stdout after |
 |---|---|---|---|
@@ -447,3 +451,170 @@ were run on the library of `d82d6761b`; the two fixes change shared C, so the C 
 time on the new source before the gate's rows are run again (the controller dispatches it). Not rerun here:
 the `-Doptimize=safe` and `-Ddebug-helpers` unit rows, the oracle, Rakudo's `make test`, the spectest, the
 cleanup runs, the Perl build.
+
+### 4.1 After the review: the held big integer waits for a safe point (OB234); `set_uint`'s bound (OB237)
+
+The review of `9d6ce945b` (the controller's message dates it 2026-12-16; this machine's clock read 2026-12-15
+while the work below ran) found the fix right in what it frees and wrong in when. Freed at once, the held
+`mp_int` can still be in the hands of a thread that read the body's pointer before the write: another thread
+that reads the attribute, or the specialiser's thread folding an unbox of a known object (P6opaque.c's spesh
+hook; spesh.zig's). Before the fix such a reader read a leaked `mp_int`; after it, freed memory. The author's
+ruling: **the `mp_int` and its digits are both freed at a safe point**, and (the review's M2) `set_uint` takes
+the bound of the fast box. Not ruled and not done: M1, M3, OB236.
+
+Four commits on `zig-p6opaque`:
+
+- **`c4e847233`** (alloc.h, P6bigint.c, moar.zig). An entry of the list of what is freed at a safe point
+  (`MVMAllocSafepointFreeListEntry`) gains a `free_function`; `MVM_free_at_safepoint_with_function` adds an
+  entry with one, `MVM_free_at_safepoint` adds one without (null: `MVM_free`, as before), and
+  `MVM_alloc_safepoint` calls the function when there is one. `free_held_big_integer` gives the held `mp_int`
+  to the list with `free_big_integer` (`mp_clear`, then `MVM_free`), and carries the comment that says why it
+  waits. The Zig twin of the adder (`freeAtSafepoint`, moar.zig) sets the field null; a unit row frees an entry
+  that has a function.
+- **`ec1848876`** (P6bigint.c). `set_uint`: `value <= 2147483647ULL`. **OB237**, registered and fixed by it.
+- **`87cc76f7e`** (P6bigint.c). The bytes that wait (the `mp_int`, its digits, the list's entry) are taken off
+  the room left in the thread's nursery, as bigintops.c's `adjust_nursery` takes a result's digits off it, so
+  that writes over big integers bring the next collection nearer. The collector sets the limit again when it
+  runs.
+- **`a09dc3288`** (tests only: `p6bigint_test.zig`, two rows in repr-test). The bound of `set_uint` and
+  `set_int`; a write over a big integer queues the held one with a function, whole, and lowers the nursery's
+  limit; a write over a small integer queues nothing; `MVM_alloc_safepoint` empties the list.
+
+**The route, and why.** The review's route was to map libtommath's `MP_MALLOC`, `MP_REALLOC`, `MP_CALLOC` and
+`MP_FREE` onto the VM's allocator in both build systems, so that the digits could go on the list as a plain
+block. The typed entry was taken instead:
+
+- `Configure.pl --has-libtommath` links the system's libtommath, whose allocator the VM cannot choose: the
+  macro route would free its digits with `MVM_free` (`mi_free` under mimalloc) there. The typed entry frees
+  the digits through `mp_clear`, which is libtommath's own free in every build, and the `mp_int` through
+  `MVM_free`, which pairs with the `MVM_malloc` that made it.
+- The macro route changes the allocator of every big integer in the VM (all of bigintops.c, serialization,
+  the bundled library's internals) for the sake of one deferred free; the typed entry changes none: every
+  other user of libtommath allocates and frees as it did.
+- The macros need allocator functions that libtommath's own files can call: the VM's headers inside the
+  3rdparty code, or new wrappers the library exports. The export set must stay as it is (3050). The typed
+  entry adds one inline function and no export.
+- No build system changes: neither `build.zig` nor the Perl Makefile is touched, so the plain Perl C build has
+  nothing new to prove (it was not run).
+
+**Which allocator each build uses.** `zig build`: mimalloc unless `-Dmimalloc=false`; off under `-Dasan`
+(`mimallocChoice`, build/zig/options.zig). Perl `Configure.pl`: mimalloc by default when `<stdatomic.h>` works
+(`MVM_USE_MIMALLOC` is defined in this build's `src/gen/config.h`, `fixes-deferred/perl/build.txt`). The
+checks below ran the deferred free in both: `po-c-asan` without mimalloc; `po-c-base`, `po-o-base` and
+`po-p-perl` with it.
+
+**At exit.** An entry that still waits when the process ends stays reachable from the instance's list, as
+every entry of that list always did: LeakSanitizer reports nothing. With `--full-cleanup`,
+`MVM_vm_destroy_instance` runs `MVM_alloc_safepoint`, which frees each with its function: the probe's four
+kinds at 1000 writes with `--full-cleanup` report nothing either
+(`out-deferred/out-<kind>-1000-full-cleanup.txt`).
+
+**Prefixes rebuilt** at `87cc76f7e` + the held-back line through `po-raw/build.sh` (`builds.tsv`, 20:59:55 to
+21:03:14): `po-c-base` (47 s), `po-c-asan` (107 s), `po-o-base` (39 s); `moar --version`
+"2026.11-775-g87cc76f7e". `a09dc3288` after it adds test files only, so the libraries are HEAD's.
+
+**The ASan row again** (`stage.sh asan` on the rebuilt `po-c-asan`, full, 21:06:28-21:10:09, exit 0; before it
+the programs part alone, the same twelve results). The state at `d362b00b2` is kept as
+`asan/programs-immediate-free/` and `asan/suite-immediate-free/`; `asan/programs/` and `asan/suite/` are this
+run. Twelve program runs (six programs, spesh and nospesh): each exit 0, no report, stdout the control's of
+3.2. nqp built again in the scratch directory (exit 0, 47 s, no report); `make test` with LeakSanitizer on:
+Files=150, Tests=13746, PASS, no report, the per-file verdicts those of 3.9 (`cmp`).
+
+The probe (`asan/bigint-rebind/out-deferred/`, `summary.txt`), on `po-c-asan` with LeakSanitizer, nospesh:
+kinds int, uint, copy, shrink at N = 1, 2, 1000: **each exit 0, no report**, the value read back that of the
+earlier records; the four kinds at 1000 with `--full-cleanup`: the same; the four kinds at N = 1,000,000,
+with and without `PROBE_ALLOCATE=1`: the same.
+
+**The growth, measured** (`asan/bigint-rebind/growth.sh`; peak RSS in kB from `tools/bench/timev.py`, one run
+a cell, nospesh, under `MemoryMax=10G`; at N = 1 every cell is 33,100 to 34,300). `PROBE_ALLOCATE=1` makes
+each turn of the loop allocate an empty list as well; without it the loop allocates nothing on the collector's
+heap. N = 1,000,000 writes over a big integer:
+
+| Library | Loop allocates nothing: int, uint, copy, shrink | Loop also allocates: int, uint, copy, shrink |
+|---|---|---|
+| the leak (`po-f-base` of the gate, `cfff11084`; `growth-leak-cfff11084/`) | 332,760; 332,204; 97,676; 332,008 | 359,032; 359,372; 125,084; 359,356 |
+| freed at once (`po-c-base` at `d362b00b2`; `growth-immediate-d362b00b2/`) | 33,660; 33,984; 33,844; 33,720 | 64,560; 64,680; 65,004; 64,548 |
+| freed at a safe point, not counted (`po-c-base` at `ec1848876`; `growth-deferred-ec1848876/`) | 362,900; 362,832; 128,384; 362,924 | 159,952; 160,492; 90,500; 160,792 |
+| freed at a safe point and counted (`po-c-base` at `87cc76f7e`, HEAD's library; `growth-counted-87cc76f7e/`) | **381,428; 381,420; 147,176; 381,100** | **79,276; 79,248; 77,064; 79,044** |
+
+The list's length (`asan/bigint-rebind/list-length/`: the probe with `--full-cleanup` under gdb on HEAD's
+`po-c-base`; the collections are counted at `MVM_profile_heap_take_snapshot`, which the coordinator calls once
+in each just before it drains the list, the frees at `mp_clear`, which the probe's writers reach only through
+the list):
+
+| Loop, N = 1,000,000 | Collections before exit | Big integers freed in them | Still on the list at exit |
+|---|---|---|---|
+| allocates nothing: int, uint, copy, shrink | **1** each (the `say` after the loop is the first allocation that looks at the limit) | 999,999 each (shrink 1,000,000): **the list held them all when it ran** | 0 |
+| also allocates: int, uint, shrink | 21 | 969,238 (shrink 969,239): about 46,150 a collection | 30,761 |
+| also allocates: copy | 7 | 950,335: about 135,800 a collection | 49,664 |
+
+At N = 1 and N = 1000 no cell reaches a collection; what was queued (0, and 999 or the shrink's 1000) is
+freed when `--full-cleanup` destroys the instance (`counts-after-exit-began.tsv`, less the 5 or 4 big integers
+of live objects).
+
+What the numbers say, plainly:
+
+- **A loop that writes over a big integer and allocates nothing on the collector's heap grows without bound,
+  as the leak did**: about 330 bytes a write for `set_int` and `set_uint` (the leak's 300 and the list's
+  entry), about 95 for `copy_to`. Nothing in such a loop reaches a safe point: this VM enters a collection
+  from an allocation in the nursery or at another thread's request, and `set_int` can start none itself (its
+  callers hold pointers that no collection may move under them). Counting the bytes does not change this: the
+  limit it lowers is only looked at by the next allocation. The counted build's cells are 18.5 MB above the
+  uncounted one's because the `say` after the loop then starts the process's first collection while the
+  million still wait (one collection costs this probe 18.7 MB: `growth-counted-87cc76f7e/collection-cost.txt`).
+  What waits is freed by that collection; the memory is held, not lost.
+- **A loop that allocates anything is bounded by the counting**: the waiting bytes and the loop's own
+  allocations together fill one nursery (16 MiB) between collections, about 46,150 big integers, 15 MB: the
+  peak is 79 MB against 64.5 MB for the free at once and 160 MB without the counting (where only the loop's
+  own lists brought a collection).
+- Another thread's collection drains the list too (it is the instance's), so only a program in which no
+  thread allocates is unbounded.
+
+**The remedy that is proposed and not made** (the ruling: nothing large; stop and report if it is not small).
+Two were weighed for the loop that allocates nothing:
+
+1. *Write into the held `mp_int`* when the body already holds one with room (`mp_set_i64`, `mp_set_u64`;
+   `mp_copy` in `copy_to` when the destination's `alloc` covers the source's `used`): about fifteen lines in
+   P6bigint.c, no growth for int, uint and copy. It gives up the property the ruling bought, in part: a reader
+   that races the write would see the `mp_int` half written (a wrong value; never freed memory, since nothing
+   is freed or reallocated). The shrink loop (a small value over a big one, then a big one again) would still
+   queue one `mp_int` a turn. Whether a torn value in a data race is acceptable is the author's ruling.
+2. *Ask for a collection at the next sync point* when the waiting bytes pass the nursery's size: sound for
+   every kind, but the VM has no way for a thread to ask this of itself: it needs a new state beside
+   `gc_status` that the interpreter's sync points, the JIT's (`gc_sync_point`, emit.dasc) and both
+   orchestrators (C and Zig) honour. Not small; not started.
+
+Rakudo's `Int` binds its big-integer attribute once, when the object is made; the loop above needs
+`nqp::bindattr_i`, `bindattr_u` or `bindattr` on a flattened big-integer attribute, again and again, in code
+that allocates nothing.
+
+**Seen while this was made, registered as OB238 (open, read only):** the race has a second half that a
+deferred free does not close. A small value written over a big one is two 32-bit stores (flag, then value);
+a reader that tested the flag before them and loads the pointer between them takes a word that is half flag
+for an `mp_int`. It was so before any of these fixes.
+
+**The checks** (`po-raw/evidence/fixes-deferred/`, `checks.sh` and `checks.log`; the gate's own directories
+are left as they were, but for `po-p-perl`, below). The libraries are those of `87cc76f7e`; the unit rows and
+the Perl build are HEAD's tree (`a09dc3288` + the held-back line).
+
+| Check | Result |
+|---|---|
+| exports (`exports/`) | `po-o-base` equal to `po-c-base`, **3050** names each; each equal to `cstr-d82d6761b`'s list and to 3.1's; `po-c-asan` 2476, equal to 3.1's. No new exported name |
+| `diff.sh --programs=p6opaque`, four settings, `po-c-base` against `po-o-base` (`diff/`, 21:10:34-21:14:58) | **exit 0**, identical, cross-read identical, spesh census identical |
+| `diff.sh --programs=all`, four settings (21:14:58-21:27:16) | **exit 0**, identical, cross-read identical, spesh census identical |
+| the census (`diff/census.txt`, `census-check.sh`) | the 27 census files of the base equal to the head's; no stderr file non-empty; every census file and every first output the same bytes as `cstr-d82d6761b`'s (none "NOT AS BEFORE") |
+| `unit.sh`, four selections (`unit/`, 21:27:17-21:32:54) | each exit 0, 93/93 steps, **411/423** tests passed (12 skipped): repr-test 232 (230 and the two new rows), shim-test 14 (13 and the new one), gc-test 62 pass 5 skip, hash-str-test 103 pass 7 skip |
+| `unit.sh`, the head selection with `-Doptimize=safe -Dstrip=false` (`unit-safe/`, to 21:34:36) | exit 0, 93/93 steps, 411/423, the same four counts |
+| nqp `make test` (`maketest/`) | `po-o-base` and `po-c-base`: Files=150, Tests=13746, PASS; the verdict lists identical to each other and to 3.5's |
+| Perl `Configure.pl --zig` in a copy of the source (`perl/`; `source-copy.sh`; the checkout is not cleaned) | `perl Configure.pl --zig=/usr/bin/zig --prefix=<MoarVM>/.superpowers/pb/po-p-perl && make -j12 install`: exit 0 (17 s, zig's cache warm); `MVM_USE_MIMALLOC` defined; the marker reads all five REPRs Zig; exports 3050, equal to `po-o-base`'s; nqp's stage0 prints 42 under it (`perl/stage0.txt`, and under the base pair); nqp `make test` Files=150, Tests=13746, PASS, verdicts identical to `po-o-base`'s |
+
+The outputs of the two `diff.sh` runs stay in the scratch directory; `diff/` keeps the logs, the census and
+each directory's `libmoar.log`, `load.log` and `sha256.txt`. `po-p-perl` was removed and built again by this
+check: it is now the library of HEAD's tree (`moar --version` "2026.11": the copy has no git), not the gate's
+of 3.8.
+
+**What this does not do.** The gate is not resumed and the held-back line is not committed. The C reference
+must run again on the new source before the gate's rows are (as section 4 says; the source has changed
+again). The gate's other prefixes (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still
+the library of `cfff11084`. Not rerun here: the `-Ddebug-helpers` unit row, the oracle, Rakudo's `make test`,
+the spectest, the cleanup runs. The plain Perl C build was not run (no build file changed).
