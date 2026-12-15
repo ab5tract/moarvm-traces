@@ -1,0 +1,18 @@
+00:54:47 start diff p6opaque (po-c-base, po-o-base)
+diff-p6opaque exit 0
+01:01:22 start diff all (po-c-base, po-o-base)
+diff-all exit 0
+01:15:55 start diff all (po-f-base, po-c-base)
+diff-all-f-c exit 0
+01:31:27 start unit
+unit exit 0
+01:40:19 start maketest
+maketest exit 0
+01:41:37 verify done
+exported dynamic symbols (nm -D --defined-only | awk '{print $3}' | sort):
+  3049 exports-po-f-base.txt
+  3049 exports-po-c-base.txt
+  3049 exports-po-o-base.txt
+the three lists: equal
+census.txt: 39 census pairs equal, 270 files same as before, 0 differ
+probe run-box-then-decont.sh (three prefixes, after the build): exit 0; outputs ob-repro/P6O-decont-container/out/box-then-decont/

@@ -5,13 +5,23 @@
 # every box_X to try_eliminate_box_unbox_pair with decont_X as well as
 # unbox_X; a decont_X of the box's result becomes a set of the boxed value
 # whenever box_keeps_value (2599-2634) says the box keeps the value, which
-# asks nothing of a container spec. The decline in the REPR hooks
-# (p6/shared.zig decontIsAFetch) is not on this path.
+# asked nothing of a container spec until f398ebefa (the fix of this site:
+# no for a known type with a container spec). The decline in the REPR
+# hooks (p6/shared.zig decontIsAFetch) is not on this path.
 #
 # box-then-decont.nqp: P6int (int, uint), P6num and P6str types with the
 # code_pair container spec.
 # box-then-decont-p6opaque.nqp: P6opaque types with the code_pair
 # container spec and an int, num or str box target.
+# box-then-decont-unknown-type.nqp (since the fix of the site, f398ebefa,
+# po-spesh.md section 11): the P6 family's four again, each routine's type
+# an outer lexical that alternates between two container types, so the
+# box instruction's type operand has no facts and box_keeps_value cannot
+# ask the type for its container spec.
+#
+# The line numbers above are optimize.c's before f398ebefa; since it,
+# post_inline_visit_bb's box arms are 2716-2727 and box_keeps_value
+# 2602-2636.
 #
 # Prefixes po-f-base, po-c-base, po-o-base; settings spesh
 # (MVM_SPESH_BLOCKING=1) and nospesh (MVM_SPESH_DISABLE=1). Outputs in
@@ -30,6 +40,7 @@ P6O_OUT_DIR=$probe_dir/out/box-then-decont
 probe_cases() {
     p6o_run "p6family-box-then-decont" box-then-decont.nqp
     p6o_run "p6opaque-box-then-decont" box-then-decont-p6opaque.nqp
+    p6o_run "unknown-type-box-then-decont" box-then-decont-unknown-type.nqp
 }
 p6o_run_all
 
@@ -37,7 +48,7 @@ mkdir -p "$scratch_dir" || exit 1
 for prefix_name in $p6o_prefixes; do
     output_file=$out_dir/spesh-log.$prefix_name.txt
     : > "$output_file"
-    for program in box-then-decont box-then-decont-p6opaque; do
+    for program in box-then-decont box-then-decont-p6opaque box-then-decont-unknown-type; do
         log=$scratch_dir/$prefix_name.$program.spesh.log
         rm -f "$log"
         # shellcheck disable=SC2086

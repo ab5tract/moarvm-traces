@@ -22,6 +22,10 @@ After the review: MoarVM ba87694e2 (comments only), dbc6059c5 (tests only); the 
 The siblings: MoarVM fe93b36b6 (tests), 73015a25d (the P6 family's Zig hooks leave a container's decont);
            OB226 and OB227 registered; section 9; raw po-raw/siblings-73015a25d/, po-raw/siblings-fe93b36b6-red/,
            ob-repro/P6O-contspec-setup/; po-c-base and po-o-base rebuilt at 73015a25d + the held-back line
+The box/unbox site: MoarVM f398ebefa (optimize.c: box_keeps_value says no for a type with a container
+           spec), the author's ruling of 2026-12-15; section 11; raw po-raw/ob225-box-f398ebefa/,
+           ob-repro/P6O-decont-container/out/box-then-decont/; po-f-base, po-c-base and po-o-base rebuilt
+           at f398ebefa + the held-back line
 ```
 
 ## 1. Result
@@ -760,3 +764,156 @@ OB227's: a `native_ref` spec put by hand on a type that is no NativeRef.
 - No prefix rebuilt. Waiting for the author: P1 (whether the elimination of a decont of a box of a container
   type is OB225's bug, and what the Zig `boxKeepsValue` should do); P2 is recorded on OB227, register only as
   ruled.
+
+## 11. The box/unbox site fixed (author's ruling)
+
+**The ruling (2026-12-15).** P1 of section 10 is a bug, OB225's. It is fixed in the C `optimize.c`:
+`box_keeps_value` answers no for any type with a container spec (`st->container_spec != NULL`), before it
+asks anything else, the str shortcut included. optimize.c is not ported and the Zig `boxKeepsValue` is only
+reached through `box_keeps_value`, so the one C change is in every build. The hooks' site stays as ruled on
+2026-12-14: register only in the C.
+
+**In short.** The site is fixed for every type the specialiser knows, on all three prefixes: the pair stays.
+Two things are not as the ruling expected, and both are for the author (below): a prefix with a C hook still
+reads the box's own value, because that hook lowers the decont that now stays (the hooks' site, register
+only); and a str box into a type that is **not known** still loses its `decont_s`, on every prefix.
+
+### The fix (f398ebefa)
+
+- `box_keeps_value` (optimize.c 2602-2636, its comment from 2595) now reads the type that the box
+  instruction's facts know first (a known type, else a known value). When there is one and its STable has a
+  `container_spec`, it returns 0. The rest is as it was: a str box says yes; a type that is not known says
+  no; P6bigint, P6int, P6num and P6opaque answer by what they keep (OB29).
+- **Its callers: one.** `try_eliminate_box_unbox_pair` (2637-2660), which `post_inline_visit_bb` calls for
+  `box_i`, `box_n`, `box_s` and `box_u` (2716-2727). `walk_set_looking_for_unbox` and, for a box,
+  `try_eliminate_one_box_unbox` are reached only under its yes. The boolification pair
+  (`try_eliminate_bool_unbool_pair`, `walk_set_looking_for_unbool`) calls `try_eliminate_one_box_unbox`
+  without asking, as before; it has no decont in it. `MVM_p6opaque_box_keeps_value` (P6opaque.c 2907; Zig
+  `p6opaque/box.zig` `boxKeepsValue`) is called by `box_keeps_value` alone (2632), after the container spec
+  was asked for, and by the unit tests' table. No caller needs a container type to say yes. No Zig file
+  changes.
+- **The answer covers the pair's `unbox_X` too.** `unbox_X` reads the box's own value with a container spec
+  as without (interp.c 2106-2114), so a box/unbox pair of a container type could still be a `set`; with the
+  ruling's shape it stays a pair, which is correct and only not lowered. A narrower shape, declining the
+  `decont_X` users alone, would keep that lowering. The ruling's shape is what was implemented.
+- The commit was first made as ec75175e2 and then amended in its message only (the same tree). The
+  `builds.tsv` rows of 00:46 to 00:48 name ec75175e2; what was measured are the rows of 00:52 and 00:53, at
+  f398ebefa.
+
+### The probe, before and after
+
+`ob-repro/P6O-decont-container/run-box-then-decont.sh` on the three prefixes rebuilt at f398ebefa
+(`out/box-then-decont/`; the outputs of section 10 are kept as `out-7eecc5948/box-then-decont/`).
+Unspecialised (`MVM_SPESH_DISABLE=1`) every routine reads held/held in both rounds on all three prefixes,
+before and after. Specialised (`MVM_SPESH_BLOCKING=1`), each cell "first call / after 200,000 calls", round 1
+then round 2:
+
+| Routine | Before, all three prefixes | After, `po-f-base` (every hook C) | After, `po-c-base` (P6 family Zig, P6opaque C) | After, `po-o-base` (every hook Zig) |
+|---|---|---|---|---|
+| `decont_i` of `box_i`, P6int | held/**own**, **own**/**own** | held/**own**, **own**/**own** (`sp_get_i64`) | held/held, held/held | held/held, held/held |
+| `decont_u` of `box_u`, unsigned P6int | held/held, **own**/**own** | held/held, **own**/**own** (`sp_get_u64`) | held/held, held/held | held/held, held/held |
+| `decont_n` of `box_n`, P6num | held/held, **own**/**own** | held/held, **own**/**own** (`sp_get_n`) | held/held, held/held | held/held, held/held |
+| `decont_s` of `box_s`, P6str | held/**own**, **own**/**own** | held/**own**, **own**/**own** (`sp_get_s`) | held/held, held/held | held/held, held/held |
+| `decont_i` of `box_i`, P6opaque (int box target) | held/**own**, **own**/**own** | held/held, held/held | held/held, held/held | held/held, held/held |
+| `decont_u` of `box_u`, P6opaque (int box target) | held/held, held/**own** | held/held, held/held | held/held, held/held | held/held, held/held |
+| `decont_n` of `box_n`, P6opaque (num box target) | held/held, **own**/**own** | held/held, **own**/**own** (`sp_p6oget_n`) | held/held, **own**/**own** (`sp_p6oget_n`) | held/held, held/held |
+| `decont_s` of `box_s`, P6opaque (str box target) | held/held, **own**/**own** | held/held, **own**/**own** (`sp_p6oget_s`) | held/held, **own**/**own** (`sp_p6oget_s`) | held/held, held/held |
+
+**The site is fixed on all three prefixes.** In every one of the eight routines the log now has, after
+optimization, the box and the decont (or what a hook made of each) and no `set`; the box's result register
+has its user and no dead writer (`out/box-then-decont/spesh-log.<prefix>.txt`). `box_decont_s` of the P6str
+program:
+
+    before:               box_s             r1(3),   r0(1),   r1(2)
+    before:               decont_s          r0(2),   r1(3)
+    after, section 10:    set               r0(2),   r0(1)
+    after, po-o-base:     sp_fastcreate     r1(3), litui16(32), sslot(1)  # box_s into a
+                          sp_bind_s_nowb    r1(3), litui16(24),   r0(1)
+                          decont_s          r0(2),   r1(3)  # JIT: devirtualized
+    after, po-f-base:     sp_fastcreate, sp_bind_s_nowb as above
+                          sp_get_s          r0(2),   r1(3), litui16(24)  # decont_s from a
+    facts   r1(3): usages=2, flags=2057  KnTyp Concr KBxSr (type: )
+
+**Not every specialised result reads "held".** It does on `po-o-base`, all eight. Where a hook is C, the
+decont that now stays goes to that hook, as every `decont_X` of a known type does (`post_inline_visit_bb`,
+the `decont_*` arm, 2731-2747), and the C hooks lower a decont of a container type into a read of the box's
+own value: that is OB225's site in the hooks, which the ruling of 2026-12-14 leaves in the C. So:
+
+- `po-f-base`: the P6 family's four read own as before (`sp_get_i64`, `sp_get_u64`, `sp_get_n`, `sp_get_s`),
+  and P6opaque's `decont_n` and `decont_s` (`sp_p6oget_n`, `sp_p6oget_s`). P6opaque's `decont_i` and
+  `decont_u` now read held: its C hook lowers those only for a big-integer box target (P6opaque.c
+  2551-2640), and the box target here is a native int.
+- `po-c-base`: the P6 family's four read held (the Zig hooks decline); P6opaque's `decont_n` and `decont_s`
+  read own (the C hook).
+- In round 1 the first call reads held everywhere, and some of the routines that end on own still read held
+  after its 200,000 calls, as in section 10's table.
+
+The ruling's "that fixes the C and Zig builds alike" holds for the site, not for what a build with a C hook
+prints: there the same program still reads the box's own value, by the other site.
+
+### The type not known: a str box still loses its decont
+
+`box_keeps_value` can ask only a type that the box instruction's facts know. For int, uint and num a type
+that is not known was a no already (OB29). For str the shortcut says yes without a type, and it still does:
+the ruling's wording ("any type with a container spec") does not reach a type that cannot be asked.
+
+**Probed.** `box-then-decont-unknown-type.nqp` (run by `run-box-then-decont.sh`, the third case): the P6
+family's four routines, each type an outer lexical that alternates on every call between two container
+types of its kind, so the log gives the lexical no stable type, the routine gets no guard and the box's type
+operand has no facts. Specialised, on `po-f-base`, `po-c-base` and `po-o-base` alike (the same lines;
+unspecialised all held/held):
+
+| Routine | Round 1 | Round 2 | The log, after optimization |
+|---|---|---|---|
+| `decont_i` of `box_i`, one of two P6int types | held/held | held/held | `box_i`, `decont_i` ("JIT: not devirtualized (type unknown)") |
+| `decont_u` of `box_u`, one of two unsigned P6int types | held/held | held/held | `box_u`, `decont_u` |
+| `decont_n` of `box_n`, one of two P6num types | held/held | held/held | `box_n`, `decont_n` |
+| `decont_s` of `box_s`, one of two P6str types | held/**own** | **own**/**own** | `return_s r0(2)` alone; the box's result `usages=0 ... DeadWriter` |
+
+No hook is on that path (a hook is asked only for an operand of a known type), so the three prefixes agree,
+Zig hooks or C.
+
+**For the author** (not ruled; nothing was changed for it):
+
+- Whether the str shortcut should hold only for a type that is known and has no container spec. That closes
+  this shape; a `box_s`/`unbox_s` pair of a type that is not known would then stay a pair too. Or the
+  narrower shape: only the `decont_X` users need a known type without a container spec, and the `unbox_X`
+  users are lowered as before OB225's fix, container or not.
+- Whether the C hooks' site stays register only, now that the box/unbox site hands them the decont: on
+  `po-f-base` this probe prints what it printed before the fix, but for P6opaque's `decont_i` and `decont_u`.
+
+### Checks at f398ebefa + the held-back line
+
+`po-f-base` (`-Dzig-reprs=false`, as each time before), `po-c-base` and `po-o-base` rebuilt through
+`po-raw/build.sh` (`PB_BUILD_MAX_LOAD=12`); raw `po-raw/ob225-box-f398ebefa/`.
+
+| Check | Result | Raw |
+|---|---|---|
+| the probe | the table above; all 18 cases exit 0 | `ob-repro/P6O-decont-container/out/box-then-decont/` |
+| `diff.sh --programs=p6opaque --settings="spesh nospesh spesh-async nojit"`, po-c-base against po-o-base, 3 runs a side | exit 0: identical; cross-read identical; spesh census identical (attrs 1480, autoviv 60, box 523, mixin 196, errors 119 lines); the four settings print the same lines | `diff-p6opaque.log`, `diff-p6opaque/` |
+| `diff.sh --programs=all`, the same settings and prefixes | exit 0: identical; cross-read identical; spesh census identical (p6int 1855, p6num 178, p6str 133, p6-raku 490 lines); the four settings print the same lines | `diff-all.log`, `diff-all/` |
+| `diff.sh --programs=all`, the same settings, po-f-base against po-c-base | exit 0: identical; cross-read identical; spesh census identical (the same line counts); the four settings print the same lines | `diff-all-f-c.log`, `diff-all-f-c/` |
+| the censuses against the records before: po-c-base and po-o-base against `po-raw/dump-fix-7eecc5948/` (both sets), po-f-base and po-c-base against `po-raw/siblings-73015a25d/diff-all-f-c/` | every census file and every first output of the three runs has the checksum it had there (270 files; 0 differ); the 39 census pairs are equal head to base. **No census line changed**: no program of the two sets has a box/decont or box/unbox pair on a type with a container spec | `census.txt` |
+| `po-raw/unit.sh`, four selections, fresh cache | exit 0; in each 627 of 643 passed, 16 skipped; repr-test 229 of 229 | `unit/` |
+| exported dynamic symbols | 3049 names in each of po-f-base, po-c-base and po-o-base; the three lists are equal | `exports-*.txt`, `verify.log` |
+| nqp `make test` under po-o-base | PASS: 150 files, 13746 tests (the probe before it maps `po-o-base/lib/libmoar.so`) | `maketest/` |
+
+The raw outputs of the three `diff.sh` runs are not kept: each directory has `sha256.txt`, `libmoar.log` and
+`load.log`, and `census.txt` has the comparisons. The Zig sources did not change, so `zig fmt` and the
+`MVM_malloc` grep were not run again.
+
+### Records
+
+- `cfix-open-bugs.md` OB225: the box/unbox site is fixed in the C at f398ebefa (description, lines, the probe
+  after the fix, the fix column and the state row); the hooks' site stays register only in the C; the str
+  box into a type that is not known is recorded as left, not ruled.
+- `run-box-then-decont.sh` runs the third program; its header names the lines since the fix.
+
+### State after the fix of the site
+
+- MoarVM `zig-p6opaque` at f398ebefa plus the traces pointer commit after it; nothing pushed, nothing merged.
+- `git diff --stat`: `build/sources.list | 1 +`, the held-back line, in the working tree and not committed.
+- Prefixes `po-f-base`, `po-c-base` and `po-o-base` are at f398ebefa + the held-back line.
+- OB225: the box/unbox site fixed in the C for a known type; the hooks' site open in the C (P6opaque.c,
+  P6int.c, P6num.c, P6str.c), register only; not in any Zig hook. Waiting for the author on the two points
+  above.

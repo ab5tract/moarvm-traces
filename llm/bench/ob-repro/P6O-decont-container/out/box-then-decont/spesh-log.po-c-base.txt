@@ -5,36 +5,42 @@
       before: decont_i          r0(2),   r1(3)
       after:  sp_getlex_o       r1(4), lex(idx=5,outers=1,$int_type)
       after:  sp_guardtype      r1(2),   r1(4), sslot(0), litui32(0)
-      after:  set               r0(2),   r0(1)
+      after:  sp_fastbox_i      r1(3), litui16(32), sslot(1), litui16(24),   r0(1)  # [000] box_i into a 
+      after:  decont_i          r0(2),   r1(3)  # [001] JIT: devirtualized
       after:  return_i          r0(2)
-      facts   r1(3): usages=0, flags=2057  KnTyp Concr KBxSr DeadWriter (type: )
+      facts   r1(3): usages=1, flags=2057  KnTyp Concr KBxSr (type: )
 -- box_decont_u
    Observed type specialization of 'box_decont_u'
       before: box_u             r2(3),   r1(1),   r2(2)
       before: decont_u          r1(2),   r2(3)
       after:  sp_getlex_o       r2(4), lex(idx=6,outers=1,$uint_type)
       after:  sp_guardtype      r2(2),   r2(4), sslot(0), litui32(0)
-      after:  set               r1(2),   r1(1)
+      after:  sp_fastbox_u      r2(3), litui16(32), sslot(1), litui16(24),   r1(1)  # [000] box_u into a 
+      after:  decont_u          r1(2),   r2(3)  # [001] JIT: devirtualized
       after:  return_u          r1(2)
-      facts   r2(3): usages=0, flags=2057  KnTyp Concr KBxSr DeadWriter (type: )
+      facts   r2(3): usages=1, flags=2057  KnTyp Concr KBxSr (type: )
 -- box_decont_n
    Observed type specialization of 'box_decont_n'
       before: box_n             r1(3),   r0(1),   r1(2)
       before: decont_n          r0(2),   r1(3)
       after:  sp_getlex_o       r1(4), lex(idx=7,outers=1,$num_type)
       after:  sp_guardtype      r1(2),   r1(4), sslot(0), litui32(0)
-      after:  set               r0(2),   r0(1)
+      after:  sp_fastcreate     r1(3), litui16(32), sslot(1)  # [000] box_n into a 
+      after:  sp_bind_n         r1(3), litui16(24),   r0(1)
+      after:  decont_n          r0(2),   r1(3)  # [001] JIT: devirtualized
       after:  return_n          r0(2)
-      facts   r1(3): usages=0, flags=2057  KnTyp Concr KBxSr DeadWriter (type: )
+      facts   r1(3): usages=2, flags=2057  KnTyp Concr KBxSr (type: )
 -- box_decont_s
    Observed type specialization of 'box_decont_s'
       before: box_s             r1(3),   r0(1),   r1(2)
       before: decont_s          r0(2),   r1(3)
       after:  sp_getlex_o       r1(4), lex(idx=8,outers=1,$str_type)
       after:  sp_guardtype      r1(2),   r1(4), sslot(0), litui32(0)
-      after:  set               r0(2),   r0(1)
+      after:  sp_fastcreate     r1(3), litui16(32), sslot(1)  # [000] box_s into a 
+      after:  sp_bind_s_nowb    r1(3), litui16(24),   r0(1)
+      after:  decont_s          r0(2),   r1(3)  # [001] JIT: devirtualized
       after:  return_s          r0(2)
-      facts   r1(3): usages=0, flags=2057  KnTyp Concr KBxSr DeadWriter (type: )
+      facts   r1(3): usages=2, flags=2057  KnTyp Concr KBxSr (type: )
 ==== box-then-decont-p6opaque.nqp (exit 0)
 -- box_decont_i
    Observed type specialization of 'box_decont_i'
@@ -42,33 +48,73 @@
       before: decont_i          r0(2),   r1(3)
       after:  sp_getlex_o       r1(4), lex(idx=6,outers=1,$int_type)
       after:  sp_guardtype      r1(2),   r1(4), sslot(0), litui32(0)
-      after:  set               r0(2),   r0(1)
+      after:  box_i             r1(3),   r0(1),   r1(2)
+      after:  decont_i          r0(2),   r1(3)  # [000] JIT: devirtualized
       after:  return_i          r0(2)
-      facts   r1(3): usages=0, flags=2057  KnTyp Concr KBxSr DeadWriter (type: )
+      facts   r1(3): usages=1, flags=2057  KnTyp Concr KBxSr (type: )
 -- box_decont_u
    Observed type specialization of 'box_decont_u'
       before: box_u             r2(3),   r1(1),   r2(2)
       before: decont_u          r1(2),   r2(3)
       after:  sp_getlex_o       r2(4), lex(idx=6,outers=1,$int_type)
       after:  sp_guardtype      r2(2),   r2(4), sslot(0), litui32(0)
-      after:  set               r1(2),   r1(1)
+      after:  box_u             r2(3),   r1(1),   r2(2)
+      after:  decont_u          r1(2),   r2(3)  # [000] JIT: devirtualized
       after:  return_u          r1(2)
-      facts   r2(3): usages=0, flags=2057  KnTyp Concr KBxSr DeadWriter (type: )
+      facts   r2(3): usages=1, flags=2057  KnTyp Concr KBxSr (type: )
 -- box_decont_n
    Observed type specialization of 'box_decont_n'
       before: box_n             r1(3),   r0(1),   r1(2)
       before: decont_n          r0(2),   r1(3)
       after:  sp_getlex_o       r1(4), lex(idx=7,outers=1,$num_type)
       after:  sp_guardtype      r1(2),   r1(4), sslot(0), litui32(0)
-      after:  set               r0(2),   r0(1)
+      after:  sp_fastcreate     r1(3), litui16(40), sslot(1)  # [001] box_n into a 
+      after:  sp_bind_n         r1(3), litui16(32),   r0(1)
+      after:  sp_p6oget_n       r0(2),   r1(3), litui16(8)  # [000] decont_n a 
       after:  return_n          r0(2)
-      facts   r1(3): usages=0, flags=2057  KnTyp Concr KBxSr DeadWriter (type: )
+      facts   r1(3): usages=2, flags=2057  KnTyp Concr KBxSr (type: )
 -- box_decont_s
    Observed type specialization of 'box_decont_s'
       before: box_s             r1(3),   r0(1),   r1(2)
       before: decont_s          r0(2),   r1(3)
       after:  sp_getlex_o       r1(4), lex(idx=8,outers=1,$str_type)
       after:  sp_guardtype      r1(2),   r1(4), sslot(0), litui32(0)
-      after:  set               r0(2),   r0(1)
+      after:  sp_fastcreate     r1(3), litui16(40), sslot(1)  # [001] box_s into a 
+      after:  sp_bind_s_nowb    r1(3), litui16(32),   r0(1)  # [002] would have known literal value
+      after:  sp_p6oget_s       r0(2),   r1(3), litui16(8)  # [000] decont_s a 
       after:  return_s          r0(2)
-      facts   r1(3): usages=0, flags=2057  KnTyp Concr KBxSr DeadWriter (type: )
+      facts   r1(3): usages=2, flags=2057  KnTyp Concr KBxSr (type: )
+==== box-then-decont-unknown-type.nqp (exit 0)
+-- box_decont_i
+   Observed type specialization of 'box_decont_i'
+      before: box_i             r1(3),   r0(1),   r1(2)
+      before: decont_i          r0(2),   r1(3)
+      after:  sp_getlex_o       r1(2), lex(idx=5,outers=1,$current_int_type)
+      after:  box_i             r1(3),   r0(1),   r1(2)
+      after:  decont_i          r0(2),   r1(3)  # [000] JIT: not devirtualized (type unknown)
+      after:  return_i          r0(2)
+      facts   r1(3): usages=1, flags=2056  Concr KBxSr
+-- box_decont_u
+   Observed type specialization of 'box_decont_u'
+      before: box_u             r2(3),   r1(1),   r2(2)
+      before: decont_u          r1(2),   r2(3)
+      after:  sp_getlex_o       r2(2), lex(idx=6,outers=1,$current_uint_type)
+      after:  box_u             r2(3),   r1(1),   r2(2)
+      after:  decont_u          r1(2),   r2(3)  # [000] JIT: not devirtualized (type unknown)
+      after:  return_u          r1(2)
+      facts   r2(3): usages=1, flags=2056  Concr KBxSr
+-- box_decont_n
+   Observed type specialization of 'box_decont_n'
+      before: box_n             r1(3),   r0(1),   r1(2)
+      before: decont_n          r0(2),   r1(3)
+      after:  sp_getlex_o       r1(2), lex(idx=7,outers=1,$current_num_type)
+      after:  box_n             r1(3),   r0(1),   r1(2)
+      after:  decont_n          r0(2),   r1(3)  # [000] JIT: not devirtualized (type unknown)
+      after:  return_n          r0(2)
+      facts   r1(3): usages=1, flags=2056  Concr KBxSr
+-- box_decont_s
+   Observed type specialization of 'box_decont_s'
+      before: box_s             r1(3),   r0(1),   r1(2)
+      before: decont_s          r0(2),   r1(3)
+      after:  return_s          r0(2)
+      facts   r1(3): usages=0, flags=2056  Concr KBxSr DeadWriter
