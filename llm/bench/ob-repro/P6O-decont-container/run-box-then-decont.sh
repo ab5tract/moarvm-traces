@@ -19,9 +19,11 @@
 # box instruction's type operand has no facts and box_keeps_value cannot
 # ask the type for its container spec.
 #
-# The line numbers above are optimize.c's before f398ebefa; since it,
-# post_inline_visit_bb's box arms are 2716-2727 and box_keeps_value
-# 2602-2636.
+# The line numbers above are optimize.c's before f398ebefa. Since
+# 01f6c438a (a decont_X user is removed only when the box's type is
+# known), post_inline_visit_bb's box arms are 2729-2740, known_box_type
+# 2595-2604, box_keeps_value 2615-2644 and try_eliminate_box_unbox_pair
+# 2645-2673.
 #
 # Prefixes po-f-base, po-c-base, po-o-base; settings spesh
 # (MVM_SPESH_BLOCKING=1) and nospesh (MVM_SPESH_DISABLE=1). Outputs in

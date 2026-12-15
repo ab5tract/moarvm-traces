@@ -116,5 +116,8 @@
    Observed type specialization of 'box_decont_s'
       before: box_s             r1(3),   r0(1),   r1(2)
       before: decont_s          r0(2),   r1(3)
+      after:  sp_getlex_o       r1(2), lex(idx=8,outers=1,$current_str_type)
+      after:  box_s             r1(3),   r0(1),   r1(2)
+      after:  decont_s          r0(2),   r1(3)  # [000] JIT: not devirtualized (type unknown)
       after:  return_s          r0(2)
-      facts   r1(3): usages=0, flags=2056  Concr KBxSr DeadWriter
+      facts   r1(3): usages=1, flags=2056  Concr KBxSr

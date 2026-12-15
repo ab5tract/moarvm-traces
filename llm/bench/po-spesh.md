@@ -26,6 +26,9 @@ The box/unbox site: MoarVM f398ebefa (optimize.c: box_keeps_value says no for a 
            spec), the author's ruling of 2026-12-15; section 11; raw po-raw/ob225-box-f398ebefa/,
            ob-repro/P6O-decont-container/out/box-then-decont/; po-f-base, po-c-base and po-o-base rebuilt
            at f398ebefa + the held-back line
+           then MoarVM 01f6c438a (a decont_X user is removed only when the box's type is known), the
+           author's second ruling of 2026-12-15; section 11, the addendum; raw po-raw/ob225-box-01f6c438a/;
+           the three prefixes rebuilt at 01f6c438a + the held-back line
 ```
 
 ## 1. Result
@@ -776,7 +779,8 @@ reached through `box_keeps_value`, so the one C change is in every build. The ho
 **In short.** The site is fixed for every type the specialiser knows, on all three prefixes: the pair stays.
 Two things are not as the ruling expected, and both are for the author (below): a prefix with a C hook still
 reads the box's own value, because that hook lowers the decont that now stays (the hooks' site, register
-only); and a str box into a type that is **not known** still loses its `decont_s`, on every prefix.
+only); and a str box into a type that is **not known** still loses its `decont_s`, on every prefix. The
+second point is ruled and fixed since (01f6c438a, the addendum at the end of this section); the first stands.
 
 ### The fix (f398ebefa)
 
@@ -917,3 +921,97 @@ The raw outputs of the three `diff.sh` runs are not kept: each directory has `sh
 - OB225: the box/unbox site fixed in the C for a known type; the hooks' site open in the C (P6opaque.c,
   P6int.c, P6num.c, P6str.c), register only; not in any Zig hook. Waiting for the author on the two points
   above.
+
+### Addendum: a decont needs a known type (author's second ruling)
+
+**The ruling (2026-12-15), on the type that is not known:** "Decont needs known type". In the pair
+elimination a `decont_X` user may be removed only when the box's type is known and has no container spec. An
+`unbox_X` user keeps its answer, the str shortcut for a type that is not known included, so the ordinary str
+box/unbox elimination does not change. The other point put to the author, the C hooks' site, is not touched
+by it and stays register only.
+
+**The fix (01f6c438a).**
+
+- `try_eliminate_box_unbox_pair` (optimize.c 2645-2673) removes the `decont_X` users of the box, directly or
+  through `set`s (`walk_set_looking_for_unbox`), only when the box instruction's facts know the type. When
+  they do not, it looks for `unbox_X` users alone.
+- **f398ebefa's check is kept in `box_keeps_value` as it is** (2615-2644), not folded into the new one: a
+  known type with a container spec says no, for the decont and the unbox alike. So "known and without a
+  container spec" is the two together: `box_keeps_value` said yes, and the type is known.
+- The lookup of the type in the facts (a known type, else a known value) moved into `known_box_type`
+  (2595-2604), which both functions ask. The comment above `box_keeps_value` says that its yes for a type
+  that is not known holds for the `unbox_X` users only.
+- For int, uint and num a type that is not known was a no already, so the change is felt by str alone.
+- The commit was first made as 520b7c48b and amended in its message only (the same tree); the `builds.tsv`
+  rows of 08:47 and 08:48 name 520b7c48b, the measured prefixes are the rows of 08:50 and 08:51, at 01f6c438a.
+
+**The probe** (`run-box-then-decont.sh`, the three programs, the three prefixes rebuilt at 01f6c438a;
+`out/box-then-decont/`; the outputs at f398ebefa are kept as `out-f398ebefa/box-then-decont/`). Specialised,
+"first call / after 200,000 calls", round 1 then round 2; unspecialised all held/held as before:
+
+| Routine, the type not known | At f398ebefa, all three prefixes | At 01f6c438a, `po-f-base` | `po-c-base` | `po-o-base` |
+|---|---|---|---|---|
+| `decont_i` of `box_i`, one of two P6int types | held/held, held/held | the same | the same | the same |
+| `decont_u` of `box_u`, one of two unsigned P6int types | held/held, held/held | the same | the same | the same |
+| `decont_n` of `box_n`, one of two P6num types | held/held, held/held | the same | the same | the same |
+| `decont_s` of `box_s`, one of two P6str types | held/**own**, **own**/**own** | held/held, held/held | held/held, held/held | held/held, held/held |
+
+The log of `box_decont_s`, after optimization, the same on the three prefixes (no hook is asked about an
+operand whose type is not known):
+
+    at f398ebefa:   return_s          r0(2)
+                    facts   r1(3): usages=0, flags=2056  Concr KBxSr DeadWriter
+    at 01f6c438a:   sp_getlex_o       r1(2), lex(idx=8,outers=1,$current_str_type)
+                    box_s             r1(3),   r0(1),   r1(2)
+                    decont_s          r0(2),   r1(3)  # JIT: not devirtualized (type unknown)
+                    return_s          r0(2)
+                    facts   r1(3): usages=1, flags=2056  Concr KBxSr
+
+Every other line of the three programs' outputs and of the log extracts is as at f398ebefa (compared file by
+file with `out-f398ebefa/`). So, specialised:
+
+- `po-o-base` (every hook Zig): **all 24 lines read held/held**, as unspecialised.
+- `po-c-base`: held but for P6opaque's `decont_n` and `decont_s` in round 2 (the C hook's `sp_p6oget_n`,
+  `sp_p6oget_s`).
+- `po-f-base`: the P6 family's four and P6opaque's `decont_n` and `decont_s` read own as in the table above
+  (the C hooks); the rest held. Those are the hooks' site, register only in the C.
+
+**The unbox side, by the code and the censuses.** An `unbox_X` user is matched as before (the same
+comparison with `unbox_op`, in both functions), whatever is known of the type. It could not be shown by a
+probe of this shape from nqp: `nqp::unbox_s` deconts its operand first, so with a type that is not known the
+`unbox_s` reads the result of that `decont`, not the box, and the pair was not removed at f398ebefa either
+(tried in the scratch directory; not kept). The censuses below did not move.
+
+**Checks at 01f6c438a + the held-back line** (raw `po-raw/ob225-box-01f6c438a/`):
+
+| Check | Result | Raw |
+|---|---|---|
+| the builds through `po-raw/build.sh`, `po-f-base` with `-Dzig-reprs=false` | exit 0, three times | `build.tsv` |
+| the probe | above; all 18 cases exit 0 | `ob-repro/P6O-decont-container/out/box-then-decont/` |
+| `diff.sh --programs=p6opaque --settings="spesh nospesh spesh-async nojit"`, po-c-base against po-o-base, 3 runs a side | exit 0: identical; cross-read identical; spesh census identical (attrs 1480, autoviv 60, box 523, mixin 196, errors 119 lines); the four settings print the same lines | `diff-p6opaque.log`, `diff-p6opaque/` |
+| `diff.sh --programs=all`, the same settings and prefixes | exit 0: identical; cross-read identical; spesh census identical (p6int 1855, p6num 178, p6str 133, p6-raku 490 lines); the four settings print the same lines | `diff-all.log`, `diff-all/` |
+| `diff.sh --programs=all`, the same settings, po-f-base against po-c-base | exit 0: identical; cross-read identical; spesh census identical (the same line counts); the four settings print the same lines | `diff-all-f-c.log`, `diff-all-f-c/` |
+| the censuses against `po-raw/ob225-box-f398ebefa/`, each run against its own | every census file and every first output has the checksum it had there (270 files; 0 differ); the 39 census pairs are equal head to base. **No census line moved**: no program of the two sets has a `decont_s` of a str box into a type that is not known | `census.txt` |
+| `po-raw/unit.sh`, four selections, fresh cache | exit 0; in each 627 of 643 passed, 16 skipped; repr-test 229 of 229 | `unit/` |
+| exported dynamic symbols | 3049 names in each of po-f-base, po-c-base and po-o-base; the three lists are equal, and equal to those at f398ebefa | `exports-*.txt`, `verify.log` |
+| nqp `make test` under po-o-base | PASS: 150 files, 13746 tests (the probe before it maps `po-o-base/lib/libmoar.so`) | `maketest/` |
+
+The raw outputs of the three `diff.sh` runs are not kept, as above. Before these runs the runner's link
+`/tmp/claude-1000/tune-zig-prefix` was gone (the first probe run of the morning failed on it:
+`systemd-tmpfiles-clean` had run at 07:54 and the link was ten days old); it was made again as
+`p6-prefixes.md` has it (`ln -s <MoarVM>/.superpowers/p6/runner /tmp/claude-1000/tune-zig-prefix`), both
+runners print 42, and every result here is from after that.
+
+**Records.** `cfix-open-bugs.md` OB225: the str box into a type that is not known marked fixed in the C at
+01f6c438a (description, lines, the probe after it, the fix column, the state row). The probe program's and
+the run script's headers name the fix and the lines since it.
+
+**State after the addendum.**
+
+- MoarVM `zig-p6opaque` at 01f6c438a plus the traces pointer commit after it; nothing pushed, nothing merged.
+- `git diff --stat`: `build/sources.list | 1 +`, the held-back line, in the working tree and not committed.
+- Prefixes `po-f-base`, `po-c-base` and `po-o-base` are at 01f6c438a + the held-back line.
+- OB225: the box/unbox site fixed in the C, for a known type (f398ebefa) and for a type that is not known
+  (01f6c438a). The hooks' site open in the C (P6opaque.c, P6int.c, P6num.c, P6str.c), register only; not in
+  any Zig hook. Nothing of OB225 waits for the author but whether that register-only ruling stands now that
+  the site hands the C hooks the decont.

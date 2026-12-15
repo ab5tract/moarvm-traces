@@ -8,8 +8,13 @@
 # facts know and says no when it has a container spec. A type that is not
 # known cannot be asked: for int, uint and num the answer is then no (as it
 # was since OB29), and for str it is still yes, the shortcut that a string
-# box keeps its string. So the decont_s of a box_s into a container type
-# that is not known is still turned into a set of the boxed string.
+# box keeps its string. So at f398ebefa the decont_s of a box_s into a
+# container type that is not known was still turned into a set of the
+# boxed string (out-f398ebefa/box-then-decont/). Since 01f6c438a
+# try_eliminate_box_unbox_pair removes a decont_X user only when the
+# box's type is known, and the decont_s stays (the author's ruling of
+# 2026-12-15, "decont needs known type"; po-spesh.md section 11, the
+# addendum).
 class ContHOW { }
 sub container_type($repr, $compose, $fetch) {
     my $type := nqp::newtype(ContHOW, $repr);

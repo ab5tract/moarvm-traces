@@ -1,0 +1,19 @@
+08:52:12 start diff p6opaque (po-c-base, po-o-base)
+diff-p6opaque exit 0
+08:56:47 start diff all (po-c-base, po-o-base)
+diff-all exit 0
+09:11:19 start diff all (po-f-base, po-c-base)
+diff-all-f-c exit 0
+09:25:54 start unit
+unit exit 0
+09:32:46 start maketest
+maketest exit 0
+09:34:04 verify done
+exported dynamic symbols (nm -D --defined-only | awk '{print $3}' | sort):
+  3049 exports-po-f-base.txt
+  3049 exports-po-c-base.txt
+  3049 exports-po-o-base.txt
+the three lists: equal, and equal to those of ob225-box-f398ebefa
+census.txt (against ob225-box-f398ebefa): 39 census pairs equal, 270 files same as before, 0 differ
+probe run-box-then-decont.sh (three prefixes, three programs, after the build): exit 0; outputs ob-repro/P6O-decont-container/out/box-then-decont/
+the runner link /tmp/claude-1000/tune-zig-prefix was gone at 08:48 (systemd-tmpfiles-clean, 07:54) and was made again as p6-prefixes.md has it, before the probe and these runs
