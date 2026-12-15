@@ -115,6 +115,27 @@ option. The twin tests compare the Zig functions with the library's table in eac
 `false` and the control, the Zig's in the head and `P6opaque`), and OB81's unit row runs in all four (R32).
 **Pass conditions: every step passes; the dump's test passes. Pass (both rows).**
 
+### 3.4 The collector oracle
+
+`stage.sh oracle`, 16:19:13-16:35:07 (`po-raw/evidence/oracle/`): `po-raw/oracle-driver.sh` (the P6 family's
+`p6-oracle-driver.sh` re-pointed at `.superpowers/pb/`), group a, `po-c-orcl` against `po-o-orcl` (equal-length
+names, both `-Dgc-debug=1`): `tools/bench/gc/oracle.sh`, volumes 10,000 and 100,000, plain and
+`--bad-packages`, tiers 1 and 2, each cell under `MemoryMax=10G` after the load fell under 2.0:
+
+| Volume | Set | Tier | Exit | Seconds | Load before | Log lines | Raw logs (base-1 against head-1) |
+|---|---|---|---|---|---|---|---|
+| 10,000 | plain | 1 | 0 | 37 | 1.48 | 55 | same |
+| 10,000 | plain | 2 | 0 | 37 | 1.36 | 55 | same |
+| 10,000 | bad | 1 | 0 | 37 | 1.20 | 55 | same |
+| 10,000 | bad | 2 | 0 | 37 | 1.17 | 55 | same |
+| 100,000 | plain | 1 | 0 | 200 | 1.21 | 361 | same |
+| 100,000 | plain | 2 | 0 | 201 | 1.01 | 361 | same |
+| 100,000 | bad | 1 | 0 | 201 | 1.04 | 362 | same |
+| 100,000 | bad | 2 | 0 | 204 | 1.10 | 362 | same |
+
+Each cell's three runs a side repeat (oracle.sh's repeatability check) and the per-collection logs of the two
+sides are byte-identical, before the tier filter too. **Pass condition: exit 0. Pass, 8 of 8.**
+
 ### 3.C The cost row: method, fixed before its data
 
 Spec 4.1: "`perf stat` user instructions, spesh off and on, per kind (attribute get/bind per width, auto-viv,
