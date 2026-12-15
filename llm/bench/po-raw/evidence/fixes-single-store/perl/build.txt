@@ -1,0 +1,12 @@
+perl Configure.pl --zig=/usr/bin/zig --prefix=<MoarVM>/.superpowers/pb/po-p-perl && make -j12 install: exit 0, 18 s
+1:CC     = gcc
+21:ZIG_BUILD_FLAGS = -Dconfig-h=src/gen/config.h -Dzstd=true -Doptimize=fast -Djit=true -Dlto=false
+166:LDFLAGS   =  -O3 -DNDEBUG -Wl,-rpath,"//home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-p-perl/lib"
+124:#define MVM_USE_MIMALLOC
+moar --version: This is MoarVM version 2026.11 built with JIT support
+nqp-m -e 'say(42)': 42 
+po-p-perl/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque Zig
+po-o-base/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque Zig
+po-c-base/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque C
+nqp verdicts, po-p-perl against po-o-base (cmp):
+identical (150 files)

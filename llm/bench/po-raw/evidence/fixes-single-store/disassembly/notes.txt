@@ -1,0 +1,26 @@
+p6bigint-po-c-base.s: objdump -d --no-show-raw-insn of po-c-base's libmoar.so (01d8fc6c9, -Doptimize=fast,
+x86-64, clang through zig), from MVM_p6bigint_get_int64 to the last function of P6bigint.c (the library is
+stripped: the static functions follow MVMP6bigint_initialize and are named as offsets from it). Read for
+OB238: where a body is written there is one 8-byte store, and where it is read one 8-byte load.
+
+  MVM_p6bigint_get_int64               86f877  mov (%rsi),%rbx ; cmp $0xffffffff,%ebx ; sar $0x20,%rbx (the small arm)
+  MVM_p6bigint_store_as_mp_int         86f947  mov %r12,(%r15)
+  MVM_p6bigint_store_uint64_as_mp_int  86fa07  mov %r12,(%r15)
+  MVM_p6bigint_get_uint64              86fa64  mov (%rsi),%r14
+  initialize                           86fb90  mov $0xffffffff,%eax ; mov %rax,(%rcx)
+  copy_to                              86fbab  mov (%rdx),%r15        the source, one load
+                                       86fc00  mov (%rbx),%r14        the held body, one load
+                                       86fc03  mov %r15,(%rbx)        the new body, one store; then what was held is freed
+  set_int                              86fd0b  mov (%r14),%rbx        the held body, one load
+                                       86fd0e  mov %r12,(%r14)        the new body, one store
+                                       86fd11  cmp $0xffffffff,%ebx   then mp_clear and mi_free of what was held
+  get_int                              86fda8  mov (%rcx),%r15
+  set_uint                             86feac  mov (%r14),%rbx ; 86feaf  mov %r12,(%r14)
+  get_uint                             86ff44  mov (%rcx),%r14
+  serialize                            86fffe  mov (%rdx),%r15
+  deserialize                          87024d  mov %r12,(%r14)
+
+This is what one compiler made of one build; the source asks for it with atomic_store_explicit and
+atomic_load_explicit (memory_order_relaxed) on the word, which is what makes it so in any build. gcc's
+set_int, from the compile of the changed files in a copy of the source (../gcc/), has the same one load and
+one store.

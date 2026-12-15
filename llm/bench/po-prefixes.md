@@ -104,3 +104,26 @@ gate's library of row 3.8.
 
 The other prefixes of the gate (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still the
 library of `cfff11084`.
+
+## After the last rulings: three prefixes at 01d8fc6c9 + the held-back line, and po-p-perl
+
+2026-12-15, `po-raw/build.sh` at its default load bound, after OB234 went back to the free at once (reverts
+`c853263d2`, `a9b1c57f2`, `52d07eb51`) and a big integer's body became one word to write and to read (OB238,
+`19ac7e214`, `01d8fc6c9`); po-evidence.md section 4.2. Rows in `builds.tsv` (23:30:49 to 23:32:14; the three
+rows before them, 22:52:55 to 22:54:21, are the same prefixes at `59a1c0a37`, built over):
+
+| Prefix | Options | Exit | Time | 1-min load before | REPRs in Zig (the library's `MVM_zig_repr_ops`) |
+|---|---|---|---|---|---|
+| `po-c-asan` | `-Dzig-reprs=VMArray,P6int,P6num,P6str -Dasan=true` | 0 | 108 s | 0.64 | (not read) |
+| `po-c-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str` | 0 | 46 s | 1.58 | VMArray, P6int, P6num, P6str; P6opaque C |
+| `po-o-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque` | 0 | 39 s | 1.41 | all five |
+
+Every `moar --version`: "2026.11-784-g01d8fc6c9", JIT: HEAD's library. The base pair runs nqp's stage0
+(`say(6 * 7)`); exports 3050 each, equal to the lists of the gate
+(`po-raw/evidence/fixes-single-store/exports/`).
+
+`po-p-perl` was removed and built again from a copy of the same tree by `perl Configure.pl --zig=/usr/bin/zig`
+and `make -j12 install` (`po-raw/evidence/fixes-single-store/perl/`), as in the section above.
+
+The other prefixes of the gate (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still the
+library of `cfff11084`.

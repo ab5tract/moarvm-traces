@@ -1,0 +1,6 @@
+arm libatomic_ops: perl Configure.pl --no-c11-atomics --no-mimalloc (exit 0); make of the five changed C files: exit 0; warnings 0
+  config.h: #if 0 #define MVM_USE_MIMALLOC #if 0 #define MVM_USE_C11_ATOMICS 
+arm c11: perl Configure.pl  (exit 0); make of the five changed C files: exit 0; warnings 0
+  config.h: #if 1 #define MVM_USE_MIMALLOC #if 1 #define MVM_USE_C11_ATOMICS 
+gcc (GCC) 16.2.1 20260810
+Neither copy was linked or run.

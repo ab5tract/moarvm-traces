@@ -141,3 +141,9 @@
 2026-12-15 20:59:55 CET	po-c-base	exit 0	47s	load 0.61	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-775-g87cc76f7e built with JIT support	87cc76f7e
 2026-12-15 21:02:35 CET	po-c-asan	exit 0	107s	load 0.46	opts -Dzig-reprs=VMArray,P6int,P6num,P6str -Dasan=true	This is MoarVM version 2026.11-775-g87cc76f7e built with JIT support	87cc76f7e
 2026-12-15 21:03:14 CET	po-o-base	exit 0	39s	load 0.97	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-775-g87cc76f7e built with JIT support	87cc76f7e
+2026-12-15 22:52:55 CET	po-c-asan	exit 0	108s	load 0.76	opts -Dzig-reprs=VMArray,P6int,P6num,P6str -Dasan=true	This is MoarVM version 2026.11-783-g59a1c0a37 built with JIT support	59a1c0a37
+2026-12-15 22:53:43 CET	po-c-base	exit 0	48s	load 1.33	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-783-g59a1c0a37 built with JIT support	59a1c0a37
+2026-12-15 22:54:21 CET	po-o-base	exit 0	38s	load 1.96	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-783-g59a1c0a37 built with JIT support	59a1c0a37
+2026-12-15 23:30:49 CET	po-c-asan	exit 0	108s	load 0.64	opts -Dzig-reprs=VMArray,P6int,P6num,P6str -Dasan=true	This is MoarVM version 2026.11-784-g01d8fc6c9 built with JIT support	01d8fc6c9
+2026-12-15 23:31:35 CET	po-c-base	exit 0	46s	load 1.58	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-784-g01d8fc6c9 built with JIT support	01d8fc6c9
+2026-12-15 23:32:14 CET	po-o-base	exit 0	39s	load 1.41	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-784-g01d8fc6c9 built with JIT support	01d8fc6c9

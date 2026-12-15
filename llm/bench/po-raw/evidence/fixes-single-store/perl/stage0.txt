@@ -1,0 +1,5 @@
+nqp's stage0 (the checkout's src/vm/moar/stage0, read only) under each prefix:
+moar --libpath=<nqp>/src/vm/moar/stage0 <nqp>/src/vm/moar/stage0/nqp.moarvm -e 'say(6 * 7)'
+po-p-perl: 42 
+po-o-base: 42 
+po-c-base: 42 

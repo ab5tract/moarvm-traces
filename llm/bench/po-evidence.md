@@ -25,8 +25,10 @@ After:     the author ruled both fixed in the C; fixed at 9d6ce945b (OB234) and 
            ASan programs and nqp's suite then report nothing (section 4). After the review of that
            fix the held big integer is freed at a safe point and not at once (c4e847233, 87cc76f7e),
            and set_uint's bound is the fast box's (OB237, ec1848876): section 4.1, which also says
-           what still grows. The gate is not resumed here: the library's source changed, so the C
-           reference runs a fifth time first
+           what still grows. On that measurement the author ruled the free at once again (the
+           deferred free reverted) and OB238 fixed: a big integer's body is written with one store
+           and read with one load (19ac7e214): section 4.2. The gate is not resumed here: the
+           library's source changed, so the C reference runs a fifth time first
 ```
 
 The gate's rows (spec 4.1) are run one at a time, each written here when it completes. The outcome table
@@ -454,9 +456,8 @@ cleanup runs, the Perl build.
 
 ### 4.1 After the review: the held big integer waits for a safe point (OB234); `set_uint`'s bound (OB237)
 
-The review of `9d6ce945b` (the controller's message dates it 2026-12-16; this machine's clock read 2026-12-15
-while the work below ran) found the fix right in what it frees and wrong in when. Freed at once, the held
-`mp_int` can still be in the hands of a thread that read the body's pointer before the write: another thread
+The review of `9d6ce945b` (2026-12-15) found the fix right in what it frees and wrong in when. Freed at once,
+the held `mp_int` can still be in the hands of a thread that read the body's pointer before the write: another thread
 that reads the attribute, or the specialiser's thread folding an unbox of a known object (P6opaque.c's spesh
 hook; spesh.zig's). Before the fix such a reader read a leaked `mp_int`; after it, freed memory. The author's
 ruling: **the `mp_int` and its digits are both freed at a safe point**, and (the review's M2) `set_uint` takes
@@ -618,3 +619,144 @@ must run again on the new source before the gate's rows are (as section 4 says; 
 again). The gate's other prefixes (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still
 the library of `cfff11084`. Not rerun here: the `-Ddebug-helpers` unit row, the oracle, Rakudo's `make test`,
 the spectest, the cleanup runs. The plain Perl C build was not run (no build file changed).
+
+### 4.2 The last rulings: the free at once again (OB234), and the body as one word (OB238)
+
+On 4.1's measurement the author ruled (2026-12-15): **OB234 goes back to the free at once**, the behaviour
+of `9d6ce945b`, by `git revert` and no rewrite of history; and **OB238 is fixed now**: every transition of a
+big integer's body is a single store, and the readers read the word once, C and Zig alike.
+
+Seven commits on `zig-p6opaque`, after the pointer `e258f07a1`:
+
+- **`c853263d2`** reverts `a09dc3288` (the unit rows), **`a9b1c57f2`** reverts `87cc76f7e` (the nursery
+  accounting), **`52d07eb51`** reverts `c4e847233` (the free at a safe point). One conflict, in `set_uint`:
+  the bound stays `<=` (OB237's `ec1848876` is not reverted).
+- **`8b47532f1`** (P6bigint.c, a comment). `free_held_big_integer` says that it frees at once by the author's
+  ruling, that a racing reader can then read freed memory, and the measured reason: freed at a safe point, a
+  loop that allocates nothing grew by about 330 bytes a write without bound, and the only general cure, a
+  collection the thread asks of itself, is not small.
+- **`19ac7e214`** (OB238; moar.h, P6bigint.h, P6bigint.c, bigintops.c, interp.c, P6opaque.c, debugserver.c,
+  emit.dasc; layout.zig, spesh.zig, dump.zig). Below.
+- **`59a1c0a37`** (tests: `p6bigint_test.zig`, three rows in repr-test).
+- **`01d8fc6c9`** (OB238; P6bigint.h, P6bigint.c). The two inline stores of a small integer and of a pointer
+  compute the word and store it, with no local body: inlined into `MVM_interp_run`, which calls `setjmp`, the
+  local drew five `-Wclobbered` warnings from gcc (found by compiling the changed files with gcc, below).
+
+**What the reverts dropped and what was kept.** Dropped: the safe-point list's `free_function` and
+`MVM_free_at_safepoint_with_function` (alloc.h), the Zig twin's field and its unit row (moar.zig), the
+accounting of waiting bytes against the nursery, and `a09dc3288`'s row of the queueing. Kept: OB237's bound
+(`ec1848876`, never reverted), and `a09dc3288`'s first row (the bound of `set_uint` and `set_int`), which the
+revert took with its neighbour and `59a1c0a37` brings back as it was. New in its place: a row that a write
+over a big integer, by `set_int`, `set_uint` and `copy_to`, leaves nothing on the safe-point list and the
+nursery's limit where it was. The tree after the three reverts is `9d6ce945b`'s for these files, but for the
+bound.
+
+**The use after free under a race is known and accepted** (the ruling): a reader that took the body's pointer
+before a write can read the `mp_int` that the write then frees. The records of what decided it are 4.1's
+tables (`asan/bigint-rebind/growth-*/`, `list-length/`). One thing is better than at `9d6ce945b`: the new
+value is now stored before the held one is freed (`write_over_body`), so a reader that comes after the store
+never finds the freed pointer in the body; only one that loaded the body before the store is exposed.
+
+**OB238: one store.** A body is a flag and a 32-bit value, or a pointer whose low half lies where the flag
+does. A small value over a big one was two stores (flag, then value) and a reader tested the flag and then
+loaded the pointer, two loads: between them a reader could take a word that is half flag for an `mp_int`.
+
+- *The primitive.* `MVM_store_relaxed` and `MVM_load_relaxed`, new in moar.h beside `MVM_trycas`:
+  `atomic_store_explicit` and `atomic_load_explicit` with `memory_order_relaxed` under C11 atomics (what the
+  zig build sets, and the Perl build's default when `<stdatomic.h>` works), `AO_store` and `AO_load` under
+  libatomic_ops. `MVM_store`, the primitive the VM
+  has, was not taken: it is a full barrier (`xchg` on x86), `set_int` is on the path of every box that is
+  not specialised, and what is wanted is a word that is never torn, not an order. The relaxed forms are the
+  same atomic store without the barrier. No build of the port uses the libatomic_ops arm, so the five
+  changed C files were compiled with gcc in a copy of the source configured both ways (`perl Configure.pl
+  --no-c11-atomics --no-mimalloc`, and the defaults; gcc 16.2.1; `fixes-single-store/gcc/`): each compiles
+  with no warning at `01d8fc6c9`; neither was linked or run.
+- *The layout.* `MVM_p6bigint_body_store` and `MVM_p6bigint_body_load` (P6bigint.h, inline) move a whole body
+  through the word that holds the flag and the pointer. With 64-bit pointers that word is the body (either
+  byte order: the 64-bit big-endian layout puts the flag where the pointer's low half is). With 32-bit
+  pointers the body is two words, the flag and the pointer sharing the first, the value the second: a small
+  value is stored before its flag, so a reader that finds the flag finds a value that was stored as one, and
+  a reader that finds a pointer does not look at the second word. Not built here (no 32-bit target).
+- *The writers* (every C writer of a body): P6bigint.c's `initialize`, `set_int`, `set_uint`, `copy_to`,
+  `MVM_p6bigint_store_as_mp_int`, `MVM_p6bigint_store_uint64_as_mp_int` and `deserialize` (which now also
+  makes the big integer whole before the body is given it: the body pointed at one not yet read, and after
+  a failed read at one already freed); bigintops.c's `store_int64_result`, `store_bigint_result`,
+  `MVM_bigint_from_str` and `MVM_bigint_from_bigint`; interp.c's `sp_fastbox_bi`, `_bu`, `_bi_ic`, `_bu_ic`
+  and the results of `sp_add_I`, `sp_sub_I`, `sp_mul_I`.
+- *The readers that now load once:* P6bigint.c's `get_int`, `get_uint`, `copy_to` (its source), `serialize`,
+  `unmanaged_size`; `MVM_p6bigint_get_int64` and `MVM_p6bigint_get_uint64`, which a caller reaches after it
+  found a big integer and which now answer for a small one too; interp.c's `sp_p6oget_bi`, `sp_p6oget_bu`,
+  `sp_bool_I`; the x64 emitter's same three (the qword is loaded once, the flag is its low half, the value
+  its high half); P6opaque.c's spesh hook (the fold of a known object's unbox, signed and unsigned) and its
+  dump; the debug server's attribute read; `MVM_bigint_from_bigint`'s source.
+- *Zig.* Two Zig readers read the halves apart: spesh.zig's `bigIntegerUnboxDecision` (the same fold) and
+  dump.zig. Both now read through `loadBigIntegerBody` (layout.zig): one `@atomicLoad` of the word,
+  `.monotonic`, the answer made from it. No Zig code writes a body.
+- *Left, and why.* **bigintops.c's operations** still test an operand's flag and then load its pointer or
+  value (23 tests of the flag, through `force_bigint` and the operation macros): the arithmetic core, wide,
+  and not among the paths named for this fix. A reader there that races a small value written over a big
+  one can still take a torn pointer; it is the same race whose use after free is accepted above. Each
+  operation can take its operands through `MVM_p6bigint_body_load` at entry. `gc_free` and `gc_cleanup`
+  read a dead object's body. Two-load readers of a flag and a value (interp.c's and the emitter's `sp_add_I`,
+  `sp_sub_I`, `sp_mul_I`; the expression template of `sp_p6oget_bi`): a race gives a wrong value, never a
+  pointer. The emitter's own stores of a small integer are two, into an object it has just made.
+- *Seen in the build* (`fixes-single-store/disassembly/`): in `po-c-base` at `01d8fc6c9`, `set_int` loads the held body
+  with one `mov (%r14),%rbx`, stores the new one with one `mov %r12,(%r14)` and then frees; `initialize`,
+  `copy_to`, `set_uint` and `deserialize` store the same way; `MVM_p6bigint_get_int64` loads once
+  (`notes.txt` has each address). gcc's `set_int` has the same one load and one store (`gcc/set_int-*.s`).
+- *The unit rows.* After each write the body's eight bytes are a whole small integer or a whole pointer;
+  the Zig load answers what the fields say; the two getters answer for a small integer. A row with a second
+  thread watching the word was tried and is not kept: against a writer made to store the two halves apart
+  it found nothing in 600,000 writes (the stores are adjacent), so it could not have failed.
+
+**Prefixes rebuilt** at `01d8fc6c9` + the held-back line through `po-raw/build.sh` (`builds.tsv`,
+23:30:49 to 23:32:14): `po-c-asan` (108 s), `po-c-base` (46 s), `po-o-base` (39 s); `moar --version` "2026.11-784-g01d8fc6c9", HEAD's library. (The three were first built and the
+checks first run at `59a1c0a37`, all passing; the gcc warning then changed the two stores, and everything
+below was run again on the final source. The rows of 22:52:55 to 22:54:21 in `builds.tsv` are that first
+build.)
+
+**The ASan row again** (`stage.sh asan` on the rebuilt `po-c-asan`: the full stage, 23:32:14-23:35:54, exit 0,
+its programs' summary kept as `fixes-single-store/asan-full-stage-programs-summary.tsv`; then the programs
+part alone, 23:35:55-23:38:30, exit 0). The deferred state of 4.1 is kept as `asan/programs-deferred-free/` and
+`asan/suite-deferred-free/`; `asan/suite/` is this full stage and `asan/programs/` the programs part. Twelve
+program runs (six programs, spesh and nospesh), both times: each exit 0, no report, stdout the control's of
+3.2. nqp built again in the scratch directory (exit 0, 48 s, no report); `make test` with LeakSanitizer on: Files=150, Tests=13746, PASS, no report, the per-file
+verdicts those of 3.9 (`cmp`).
+
+The probe (`asan/bigint-rebind/out-single-store/`, `summary.txt`), on `po-c-asan` with LeakSanitizer,
+nospesh: kinds int, uint, copy, shrink at N = 1, 2, 1000, and the four at 1000 with `--full-cleanup`: **each
+exit 0, no report** (no leak, no second free, no read of freed memory in one thread), the values those of the
+earlier records.
+
+The growth, once more on HEAD's `po-c-base` (`asan/bigint-rebind/growth-single-store/`; peak RSS in kB at
+N = 1,000,000): with nothing allocated in the loop, int 33,788, uint 33,884, copy 33,652, shrink 33,244 (at
+one write: 34,108, 33,968, 33,788, 33,716): **flat**, where the free at a safe point stood at about 381,000
+(the copy 147,000) and the leak at about 332,000 (the copy 98,000), 4.1's table. With an allocation in the
+loop: 64,864, 64,860, 62,880, 64,796, as the free at once of that table (about 64,500 to 65,000).
+
+**The checks** (`po-raw/evidence/fixes-single-store/`, `checks.sh` and `checks.log`; the gate's own
+directories are left as they were, but for `po-p-perl`). They began at 23:38 on 2026-12-15 and ended at 00:05
+on 2026-12-16. Libraries, unit rows and the Perl build are all
+HEAD's tree (`01d8fc6c9` + the held-back line).
+
+| Check | Result |
+|---|---|
+| exports (`exports/`) | `po-o-base` equal to `po-c-base`, **3050** names each; each equal to `cstr-d82d6761b`'s list and to 3.1's; `po-c-asan` 2476, equal to 3.1's. No new exported name |
+| `diff.sh --programs=p6opaque`, four settings, `po-c-base` against `po-o-base` (`diff/`, 23:38:33-23:42:55) | **exit 0**, identical, cross-read identical, spesh census identical |
+| `diff.sh --programs=all`, four settings (23:42:55-23:55:04) | **exit 0**, identical, cross-read identical, spesh census identical |
+| the census (`diff/census.txt`, `census-check.sh`) | the 27 census files of the base equal to the head's; no stderr file non-empty; every census file and every first output the same bytes as `cstr-d82d6761b`'s (none "NOT AS BEFORE") |
+| `unit.sh`, four selections (`unit/`, 23:55:04-23:59:55) | each exit 0, 93/93 steps, **411/423** tests passed (12 skipped): repr-test 233 (230 and the three rows), shim-test 13, gc-test 62 pass 5 skip, hash-str-test 103 pass 7 skip |
+| `unit.sh`, the head selection with `-Doptimize=safe -Dstrip=false` (`unit-safe/`, 23:59:55-00:02:08) | exit 0, 93/93 steps, 411/423, the same four counts |
+| nqp `make test` (`maketest/`) | `po-o-base` and `po-c-base`: Files=150, Tests=13746, PASS; the verdict lists identical to each other and to 3.5's |
+| Perl `Configure.pl --zig` in a copy of the source (`perl/`; `source-copy.sh`; the checkout is not touched) | `perl Configure.pl --zig=/usr/bin/zig --prefix=<MoarVM>/.superpowers/pb/po-p-perl && make -j12 install`: exit 0 (18 s); `MVM_USE_MIMALLOC` defined; the marker reads all five REPRs Zig; exports 3050, equal to `po-o-base`'s; nqp's stage0 prints 42 under it (`perl/stage0.txt`, and under the base pair); nqp `make test` Files=150, Tests=13746, PASS, verdicts identical to `po-o-base`'s |
+
+The outputs of the two `diff.sh` runs stay in the scratch directory; `diff/` keeps the logs, the census and
+each directory's `libmoar.log`, `load.log` and `sha256.txt`. `po-p-perl` was removed and built again by this
+check, as in 4.1: it is the library of HEAD's tree (`moar --version` "2026.11": the copy has no git).
+
+**What this does not do.** The gate is not resumed and the held-back line is not committed. The C reference
+must run again on the new source before the gate's rows are: the shared C changed again, and this time the
+interpreter's and the x64 emitter's reads of a big integer with it. The gate's other prefixes (`po-c-orcl`,
+`po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still the library of `cfff11084`. Not rerun here: the
+`-Ddebug-helpers` unit row, the oracle, Rakudo's `make test`, the spectest, the cleanup runs, the cost row
+(never run), a whole build with libatomic_ops, a 32-bit build.
