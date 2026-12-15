@@ -1,0 +1,14 @@
+diff --git a/src/spesh/optimize.c b/src/spesh/optimize.c
+index 081e5f773..cf0b54779 100644
+--- a/src/spesh/optimize.c
++++ b/src/spesh/optimize.c
+@@ -2644,6 +2644,9 @@ static MVMint32 box_keeps_value(MVMThreadContext *tc, MVMObject *type, MVMuint16
+         }
+         case MVM_REPR_ID_P6str:
+             return kind == MVM_reg_str;
++        case MVM_REPR_ID_MVMCStr:
++            /* TRIAL (not committed): allow CStr. */
++            return kind == MVM_reg_str;
+         case MVM_REPR_ID_P6opaque:
+             if (kind == MVM_reg_str)
+                 return (REPR(type)->get_storage_spec(tc, STABLE(type))->can_box

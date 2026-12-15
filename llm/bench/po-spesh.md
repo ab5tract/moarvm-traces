@@ -40,6 +40,9 @@ The marker and OB233: MoarVM 2e665f7dd (tests), 8f3ef42b1 (MVM_zig_repr_ops, the
            facet b not fixed and back with the author; section 13; raw po-raw/ob233-d652a39bc/,
            po-raw/marker-2e665f7dd-red/; po-f-base, po-c-base, po-o-base and po-o-dbgh rebuilt at
            d652a39bc + the held-back line
+           then MoarVM d82d6761b (a comment: why CStr is not paired), after the audit of CStr the author
+           asked for; OB233 facet b ruled register only; section 13, the addendum; raw
+           po-raw/cstr-d82d6761b/; the four prefixes rebuilt at d82d6761b + the held-back line
 ```
 
 ## 1. Result
@@ -1448,3 +1451,93 @@ measured prefixes: 12:54:12 (named 8f3ef42b1; built with facet (a) in the tree b
 - OB233: (a) fixed in the C. **(b) open, for the author**: leave it to the dead instruction pass as
   upstream does; or keep an unread `box_X` there unless it cannot throw (the trial; with the table above
   and the question of the used mark); or take `:pure` off the four ops.
+
+### Addendum: facet (b) register only, and the audit of CStr (author's rulings)
+
+**The rulings (2026-12-15), on the two points this section put to the author.**
+
+1. **OB233 facet (b): register only.** Nothing is committed for it. The trial stays under
+   `po-raw/ob233-d652a39bc/trial-b/` as the record of the option. `cfix-open-bugs.md` has the state
+   "(a) fixed d652a39bc; (b) open, register only (author 2026-12-15)", and the (b) entry names the dead
+   instruction pass, the `:pure` box ops, the three options with the trials' results, and the question of the
+   type-used mark.
+2. **CStr: audit and allow.** Allow a known CStr type without a container spec in `box_keeps_value` only if
+   the audit finds that its box keeps every value and cannot throw where a `set` would not.
+
+**The audit's result: CStr stays a no.** The round trip keeps the value, but the box can throw where a
+`set` does not, for two inputs that `box_s` is given like any other string. Allowing it would be OB233 (a)
+again for those.
+
+**What was read** (`src/6model/reprs/CStr.c`, `src/strings/utf8.c`, `src/strings/ops.c`, `ops.h`):
+
+| Question | Finding |
+|---|---|
+| Does unboxing give back the same string? | Yes, for every box that was made. `set_str` stores the `MVMString` it is given in `body->orig` (35) and `get_str` returns `body->orig` (45): the same object, not a decoding of the C string. `unbox_s` and, with no container spec, `decont_s` both end in `get_str` |
+| Embedded NULs | Kept. The C string beside it ends at the first NUL for whoever reads it as C; `orig` is untouched. Probed: a string of 3 chars with a NUL in the middle comes back with 3 chars |
+| The encoding | UTF-8, by `MVM_string_utf8_encode_C_string_malloc` (with mimalloc) or `MVM_string_utf8_encode_C_string`. Only `body->cstr` is made from it; nothing reads it back |
+| **A string UTF-8 cannot encode** | **`set_str` throws.** `utf8_encode` (utf8.c 132-165) returns 0 for a codepoint that is neither a character nor a noncharacter, a surrogate among them, and the encoder then throws (`MVM_string_utf8_throw_encoding_exception`). Such a string exists: `MVM_string_chr` (ops.c 3098) takes every codepoint from 0 to 0x10FFFF, so `nqp::chr(0xD800)` is a string. Probed: "Error encoding UTF-8 string: could not encode Unicode Surrogate codepoint 55296 (0xD800)" |
+| **A null string** | **`set_str` throws.** The encoder starts with `MVM_string_graphs`, whose check refuses null (ops.h 43-46). Probed: "chars requires a concrete string, but got null". A P6str and a P6opaque's str box target store a null string and give it back (probed for P6str) |
+| A type object as the string | Not a case: a str register holds an `MVMString` or null |
+| `allocate`, `initialize` | `MVM_gc_allocate_object`, and none: no throw |
+| Running out of memory | The encoder throws when libc's `malloc` or `realloc` fails; not counted, as for the other REPRs |
+| Malformed or invalid encodings | Not a case on this path: the box encodes a string, it decodes nothing. A string made by decoding malformed bytes as utf8-c8 holds synthetics, which the codepoint iterator hands the encoder as their codepoints (0x10FFFD, `x` and two hex digits), all of which it can encode (read, not probed) |
+
+**The probe** (`ob-repro/P6O-box-s-no-str-target/`, seven routines added, 21 in all; the three prefixes at
+d82d6761b; the lines are the same on `po-f-base`, `po-c-base` and `po-o-base`, outputs and log extracts
+compared file by file):
+
+| Routine | Unspecialised, every call | Specialised, every call |
+|---|---|---|
+| `unbox_s` and `decont_s` of `box_s('own', CStr type)` | returns own | returns own (the pair stays: the log keeps `box_s` and its `unbox_s`/`decont_s`) |
+| `unbox_s` of a `box_s` of a string with a NUL in it | returns a string of 3 chars | the same |
+| `unbox_s` and `decont_s` of `box_s(chr(0xD800), CStr type)` | throws the encoding error | **throws the same** |
+| `unbox_s` of `box_s(null string, CStr type)` | throws "chars requires a concrete string, but got null" | **throws the same** |
+| control: `unbox_s` of `box_s(null string, P6str type)` | returns a null string | the same; the pair is a `set` |
+
+The fourteen routines of before read as in the table above (the eight pairs throw both ways, the four
+controls return own, the two unread boxes stop throwing once specialised: facet b, register only).
+
+**The counterexample, shown** (`po-raw/cstr-d82d6761b/trial-cstr-allow/`: the diff, the probe's summary and
+log extract; `po-o-base` only, not committed). With `case MVM_REPR_ID_MVMCStr: return kind == MVM_reg_str;`
+in `box_keeps_value`:
+
+| Routine, specialised with CStr allowed | First call | After 200,000 calls, and round 2 |
+|---|---|---|
+| `unbox_s` and `decont_s` of `box_s(chr(0xD800), CStr type)` | throws the encoding error | **returns** "a string that starts with codepoint 55296" |
+| `unbox_s` of `box_s(null string, CStr type)` | throws | **returns** "a null string" |
+
+**What changed in the tree (d82d6761b).** A comment only: the paragraph above `box_keeps_value` that said
+CStr "was not looked into" now gives the two inputs its `set_str` throws for. No behaviour changes. A test
+before it was not possible in the unit tests (optimize.c has none of its own); the probe's CStr rows are
+the test, and they were run at d652a39bc before the comment was written (the same lines).
+
+**Checks at d82d6761b + the held-back line** (raw `po-raw/cstr-d82d6761b/`):
+
+| Check | Result | Raw |
+|---|---|---|
+| the builds through `po-raw/build.sh`: `po-f-base`, `po-c-base`, `po-o-base`, `po-o-dbgh` | exit 0, four times (14:00 to 14:02) | `build.tsv` |
+| the probes: OB233's with the CStr rows, the hooks' probe, the box-then-decont probe | above; every case exit 0. The hooks' and the box-then-decont outputs and log extracts are byte for byte those of section 12 (all held) | `ob-repro/` |
+| `diff.sh --programs=p6opaque --settings="spesh nospesh spesh-async nojit"`, po-c-base against po-o-base, 3 runs a side | exit 0: identical; cross-read identical; spesh census identical; the four settings print the same lines | `diff-p6opaque.log`, `diff-p6opaque/` |
+| `diff.sh --programs=all`, the same settings and prefixes | exit 0: the same | `diff-all.log`, `diff-all/` |
+| `diff.sh --programs=all`, the same settings, po-f-base against po-c-base | exit 0: the same | `diff-all-f-c.log`, `diff-all-f-c/` |
+| the censuses against `po-raw/ob233-d652a39bc/`, each run against its own | every census file and every first output has the checksum it had there (270 files; 0 differ); the 39 census pairs are equal head to base. No census line moved | `census.txt` |
+| `po-raw/unit.sh`, four selections, fresh cache | exit 0; in each 628 of 644 passed, 16 skipped; repr-test 230 of 230 | `unit/` |
+| exported dynamic symbols | 3050 in each of po-f-base, po-c-base and po-o-base, 3051 in po-o-dbgh; each list the one of d652a39bc | `exports-*.txt`, `verify.log` |
+| nqp `make test` under po-o-base and under po-f-base | PASS, twice: 150 files, 13746 tests; the two lists of test files are equal | `maketest/` |
+| `zig fmt --check src/zig build.zig build/zig tools/zig` | exit 0 | `verify.log` |
+
+The raw outputs of the three `diff.sh` runs are not kept. One row of `builds.tsv` is not a measured prefix:
+13:58:00 (named b9f9fdf67, `po-o-base`), the trial that allowed CStr.
+
+**Records.** `cfix-open-bugs.md` OB233: the state row and the (b) entry as ruled; the fix cell has the
+audit of CStr. The probe program and `run.sh`: the seven routines and the headers; `out/` at d82d6761b (the
+fourteen routines of before print what they printed at d652a39bc). `po-raw/cstr-d82d6761b/`.
+
+**State after the addendum.**
+
+- MoarVM `zig-p6opaque` at d82d6761b (on b9f9fdf67) plus the traces pointer commit after it; nothing pushed,
+  nothing merged.
+- `git diff --stat`: `build/sources.list | 1 +`, the held-back line, in the working tree and not committed.
+- Prefixes `po-f-base`, `po-c-base`, `po-o-base` and `po-o-dbgh` are at d82d6761b + the held-back line.
+- OB233: (a) fixed d652a39bc; (b) open, register only. CStr audited and not allowed. Nothing of this
+  section waits for the author.

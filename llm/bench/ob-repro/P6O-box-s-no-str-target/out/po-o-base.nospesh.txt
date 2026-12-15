@@ -46,6 +46,34 @@ exit: 0
 round 1, control, decont_s of a box_s into a P6opaque type with a str box target: first call returns own; after 200000 calls returns own
 round 2, control, decont_s of a box_s into a P6opaque type with a str box target: first call returns own; after 200000 calls returns own
 exit: 0
+--- unbox_cstr: PROBE_CASE=unbox_cstr box-s-no-str-target.nqp
+round 1, CStr, unbox_s of a box_s into a CStr type: first call returns own; after 200000 calls returns own
+round 2, CStr, unbox_s of a box_s into a CStr type: first call returns own; after 200000 calls returns own
+exit: 0
+--- decont_cstr: PROBE_CASE=decont_cstr box-s-no-str-target.nqp
+round 1, CStr, decont_s of a box_s into a CStr type: first call returns own; after 200000 calls returns own
+round 2, CStr, decont_s of a box_s into a CStr type: first call returns own; after 200000 calls returns own
+exit: 0
+--- unbox_cstr_nul: PROBE_CASE=unbox_cstr_nul box-s-no-str-target.nqp
+round 1, CStr, unbox_s of a box_s of a string with a NUL in it into a CStr type: first call returns a string of 3 chars; after 200000 calls returns a string of 3 chars
+round 2, CStr, unbox_s of a box_s of a string with a NUL in it into a CStr type: first call returns a string of 3 chars; after 200000 calls returns a string of 3 chars
+exit: 0
+--- unbox_cstr_surrogate: PROBE_CASE=unbox_cstr_surrogate box-s-no-str-target.nqp
+round 1, CStr, unbox_s of a box_s of chr(0xD800) into a CStr type: first call throws "Error encoding UTF-8 string: could not encode Unicode Surrogate codepoint 55296 (0xD800)"; after 200000 calls throws "Error encoding UTF-8 string: could not encode Unicode Surrogate codepoint 55296 (0xD800)"
+round 2, CStr, unbox_s of a box_s of chr(0xD800) into a CStr type: first call throws "Error encoding UTF-8 string: could not encode Unicode Surrogate codepoint 55296 (0xD800)"; after 200000 calls throws "Error encoding UTF-8 string: could not encode Unicode Surrogate codepoint 55296 (0xD800)"
+exit: 0
+--- decont_cstr_surrogate: PROBE_CASE=decont_cstr_surrogate box-s-no-str-target.nqp
+round 1, CStr, decont_s of a box_s of chr(0xD800) into a CStr type: first call throws "Error encoding UTF-8 string: could not encode Unicode Surrogate codepoint 55296 (0xD800)"; after 200000 calls throws "Error encoding UTF-8 string: could not encode Unicode Surrogate codepoint 55296 (0xD800)"
+round 2, CStr, decont_s of a box_s of chr(0xD800) into a CStr type: first call throws "Error encoding UTF-8 string: could not encode Unicode Surrogate codepoint 55296 (0xD800)"; after 200000 calls throws "Error encoding UTF-8 string: could not encode Unicode Surrogate codepoint 55296 (0xD800)"
+exit: 0
+--- unbox_cstr_null: PROBE_CASE=unbox_cstr_null box-s-no-str-target.nqp
+round 1, CStr, unbox_s of a box_s of a null string into a CStr type: first call throws "chars requires a concrete string, but got null"; after 200000 calls throws "chars requires a concrete string, but got null"
+round 2, CStr, unbox_s of a box_s of a null string into a CStr type: first call throws "chars requires a concrete string, but got null"; after 200000 calls throws "chars requires a concrete string, but got null"
+exit: 0
+--- unbox_p6str_null: PROBE_CASE=unbox_p6str_null box-s-no-str-target.nqp
+round 1, control, unbox_s of a box_s of a null string into a P6str type: first call returns a null string; after 200000 calls returns a null string
+round 2, control, unbox_s of a box_s of a null string into a P6str type: first call returns a null string; after 200000 calls returns a null string
+exit: 0
 --- unused_box_s_p6int: PROBE_CASE=unused_box_s_p6int box-s-no-str-target.nqp
 round 1, a box_s into a P6int type that nobody reads: first call throws "This representation (P6int) cannot box a native string (for type )"; after 200000 calls throws "This representation (P6int) cannot box a native string (for type )"
 round 2, a box_s into a P6int type that nobody reads: first call throws "This representation (P6int) cannot box a native string (for type )"; after 200000 calls throws "This representation (P6int) cannot box a native string (for type )"

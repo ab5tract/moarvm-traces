@@ -1,0 +1,16 @@
+14:04:51 start diff p6opaque (po-c-base, po-o-base)
+diff-p6opaque exit 0
+14:11:28 start diff all (po-c-base, po-o-base)
+diff-all exit 0
+14:27:02 start diff all (po-f-base, po-c-base)
+diff-all-f-c exit 0
+14:41:38 start unit
+unit exit 0
+14:47:33 start maketest
+maketest exit 0
+14:49:08 verify done
+exported dynamic symbols: 3050 in each of po-f-base, po-c-base and po-o-base, 3051 in po-o-dbgh; each list the one of ob233-d652a39bc
+census.txt (against ob233-d652a39bc): 39 census pairs equal, 270 files same as before, 0 differ
+probes (three prefixes, after the build): P6O-decont-container run.sh, spesh-log.sh, run-box-then-decont.sh; P6O-box-s-no-str-target run.sh (21 routines): each exit 0
+zig fmt --check src/zig build.zig build/zig tools/zig: exit 0
+builds.tsv: the row of 13:58:00 (b9f9fdf67, po-o-base) is the trial that allowed CStr, not committed (trial-cstr-allow/); the rows of 14:00 to 14:02 are the measured prefixes
