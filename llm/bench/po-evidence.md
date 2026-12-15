@@ -136,6 +136,25 @@ names, both `-Dgc-debug=1`): `tools/bench/gc/oracle.sh`, volumes 10,000 and 100,
 Each cell's three runs a side repeat (oracle.sh's repeatability check) and the per-collection logs of the two
 sides are byte-identical, before the tier filter too. **Pass condition: exit 0. Pass, 8 of 8.**
 
+### 3.5 nqp and Rakudo `make test`
+
+`stage.sh maketest`, 16:35:39-16:43:43 (`po-raw/evidence/maketest/`): `po-raw/maketest-driver.sh` with the pairs
+nqp:po-c-base, nqp:po-o-base, rakudo:po-c-base, rakudo:po-o-base (the checkouts' `make test` with each side's
+`LD_LIBRARY_PATH`, the mapped library probed first, `MemoryMax=10G`, load under 2.0 before each):
+
+| Project | Side | Exit | Time | Load | Files / tests | Result |
+|---|---|---|---|---|---|---|
+| nqp | po-c-base | 0 | 18 s | 0.71 | 150 / 13746 | PASS |
+| nqp | po-o-base | 0 | 17 s | 0.76 | 150 / 13746 | PASS |
+| rakudo | po-c-base | 2 | 163 s | 0.87 | 600 / 11182 | FAIL (1 file) |
+| rakudo | po-o-base | 2 | 166 s | 1.03 | 600 / 11182 | FAIL (1 file) |
+
+**The per-file verdict lists are byte-identical between the sides** (`cmp`: nqp 150 lines, rakudo 600), and
+Rakudo's equals the C reference's fourth run (`po-raw/cref4/maketest/rakudo-po-c-base.list`). Rakudo's one
+failing file on both sides is the pre-existing `t/04-nativecall/02-simple-args.t` 17-18 (OB15a); TODO passed
+`t/12-rakuast/xx-fixed-in-rakuast.rakutest` 71-72 on both. **Pass condition: the same per-file verdicts as the
+control. Pass.**
+
 ### 3.C The cost row: method, fixed before its data
 
 Spec 4.1: "`perf stat` user instructions, spesh off and on, per kind (attribute get/bind per width, auto-viv,
