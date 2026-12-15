@@ -34,6 +34,12 @@ The C hooks: MoarVM b0d6c6d90 (tests), 0bbe7c736 (the C hooks of P6int, P6num, P
            comments), the author's third ruling of 2026-12-15; OB225 fixed at every site, OB233 registered;
            section 12; raw po-raw/c-hooks-4c15b2a89/, po-raw/c-hooks-b0d6c6d90-red/,
            ob-repro/P6O-box-s-no-str-target/; the three prefixes rebuilt at 4c15b2a89 + the held-back line
+The marker and OB233: MoarVM 2e665f7dd (tests), 8f3ef42b1 (MVM_zig_repr_ops, the library's marker of its
+           Zig REPR tables; exports 3050, 3051 with -Ddebug-helpers), d652a39bc (optimize.c: a str box is
+           paired only in a known type that boxes a str, OB233 facet a), the author's rulings of 2026-12-15;
+           facet b not fixed and back with the author; section 13; raw po-raw/ob233-d652a39bc/,
+           po-raw/marker-2e665f7dd-red/; po-f-base, po-c-base, po-o-base and po-o-dbgh rebuilt at
+           d652a39bc + the held-back line
 ```
 
 ## 1. Result
@@ -1236,3 +1242,209 @@ The raw outputs of the three `diff.sh` runs are not kept, as before (`sha256.txt
   1. the table test tells the linked P6opaque table from the Zig one by nothing now (above; section 6);
   2. OB233, open and not ruled, with its two facets;
   3. OB227 crashes at JIT compile time on the all-C build too, now that the C hooks do not hide it.
+
+## 13. The marker, and OB233 (author's rulings)
+
+**The rulings (2026-12-15).** Two of section 12's three points for the author:
+
+1. "Structural marker": the library exports a table of its Zig REPR tables, and the table test tells the
+   linked table by it.
+2. "Bug (a)+(b), fix now": OB233's two facets are bugs and are fixed in the C `optimize.c`: (a) the str
+   shortcut says yes only for a known type that boxes a str; (b) a box that nobody reads is deleted, at the
+   two places section 12 named, only when it cannot throw.
+
+**In short.** The marker is in and the tests hold every linked table to it; libmoar exports 3050 names, the
+same list on every selection (3051 with `-Ddebug-helpers`). Facet (a) is fixed: every pair of the probe
+throws when specialised as it does unspecialised, on the three prefixes, and no census line moved. **Facet
+(b) is not fixed and is back with the author**: the two places the ruling names are not what deletes the
+box. Section 12's account of (b) was incomplete, and that was this record's error: `box_i`, `box_n`, `box_s`
+and `box_u` are `:pure`, and the dead instruction pass deletes every unused pure instruction before the
+box/unbox elimination runs and after it. The ruled fix changes nothing that can be observed (tried), and a
+fix that works reaches a general pass, which is a wider shape than was ruled (below).
+
+### The marker (2e665f7dd tests, 8f3ef42b1)
+
+- **Shape.** `src/zig/root.zig` exports `MVM_zig_repr_ops`, a `repr.ZigReprOps` (`6model/repr.zig`): an
+  extern struct of five optional table pointers, one per REPR with a Zig port, the fields named as the
+  [zig-reprs] lines of `build/sources.list`: `VMArray`, `P6int`, `P6num`, `P6str`, `P6opaque`. An entry is
+  the address of the library's Zig table of that REPR where `-Dzig-reprs` selected it, and null where the
+  REPR is C.
+- It is exported **in every build with the Zig implementations, whatever the selection**:
+  `-Dzig-reprs=false` exports it with five nulls. Its visibility is default under `-Dlto` too (the Zig
+  functions are protected there; this is read from outside the library only). Nothing in the VM reads it,
+  and no C header declares it.
+- Each REPR file names its table's address as `ops_table`; an entry reads it under `reprSelected`, as the
+  import lines do, so an unselected REPR's file is still not compiled. `root.zig` refuses to compile a
+  selected REPR without an entry.
+- **The tests** (`test/p6_support.zig` `expectLinkedTableAsSelected(repr_name, linked_table)`): where the
+  build selected the REPR, the linked table must be the marker's entry; where it did not, the entry must be
+  null, and so differs from the linked table.
+  - `p6opaque_test.zig`: the table test asserts it for P6opaque, in place of the comment that section 12
+    left there. The assertion that b0d6c6d90 removed is back in this form.
+  - **VMArray and the P6 family too**; it was cheap: `repr_ops_test.zig` already dumps the linked tables of
+    the array, P6int, P6num and P6str, and one new test there asserts the four (and that what `initialize`
+    returns is what `MVM_repr_get_by_id` hands out). repr-test has 230 tests for 229.
+- **The red run** (`po-raw/marker-2e665f7dd-red/`, `unit.sh` at 2e665f7dd): exit 1 in the four selections,
+  one compile error each, `repr` "has no member named 'ZigReprOps'" (`p6_support.zig`); the other test
+  roots pass (398 of 414, 16 skipped). The tests cannot fail by assertion before the marker exists, so one
+  entry was pointed at another REPR's table to see them fail (P6int's at P6num's, the head's selection, not
+  kept): the new test of `repr_ops_test.zig` failed with "P6int: the build selected the Zig REPR, and the
+  linked table is not the library's Zig table (the marker's entry is another table)".
+- **Exports.** 3050 names in `po-f-base`, `po-c-base` and `po-o-base`, the three lists equal; the one more
+  name against section 12's lists is `MVM_zig_repr_ops`. `po-o-dbgh`, rebuilt for this, has 3051:
+  `MVM_dump_p6opaque` more than `po-o-base`, as before. **Task 7's gate compares a default build's exports
+  with `po-o-base`'s** (plan, Task 7 Step 6): the lists to compare with are those of
+  `po-raw/ob233-d652a39bc/exports-*.txt` from here on; the 3049 and 3050 of `po-dump.md`, `po-port.md` and
+  the earlier sections of this file are the counts before the marker. No script and no test hard-codes the
+  count (searched `tools/`, `build/`, `build.zig`, `src/zig`, the scripts of `po-raw/` and `ob-repro/`, the
+  plan and the spec); the one mention in the source was the comment this replaced.
+
+### OB233 facet (a): the str pair (d652a39bc)
+
+- `box_keeps_value` (optimize.c 2626-2655, its comment from 2605) has no str shortcut any more. A str box
+  says yes only when the type is known, has no container spec, and is
+  - a **P6str**, or
+  - a **P6opaque with a str box target**: its storage spec has `MVM_STORAGE_SPEC_CAN_BOX_STR`, asked
+    through the REPR table (`get_storage_spec`), so the C and the Zig P6opaque answer alike. P6opaque sets
+    that bit for a str box target alone.
+- That is what the interpreter's `box_s` takes (`MVM_repr_box_str`: `allocate`, `initialize`, `set_str`),
+  but for one REPR: **CStr** has a `set_str` too and says no here. It encodes the string for a native call,
+  which was not looked into, and the pair of such a type is not removed any more. Every other REPR has the
+  default `set_str`, which throws.
+- **A type that is not known says no for a str box too**, as it did for the other kinds. **This supersedes
+  01f6c438a's rule** (section 11, the addendum) that the `unbox_s` users of a str box into a type that is
+  not known are still removed. No user of such a box is removed now, so the `decont_users_removable` flag
+  of 143455958 is gone and `walk_set_looking_for_unbox` is as it was before 01f6c438a.
+- The P6int arm said yes for any kind but a num, a str included; only the shortcut above it kept a str from
+  reaching it. It now names int and uint.
+
+**The probe** (`ob-repro/P6O-box-s-no-str-target/`, the three prefixes at d652a39bc; `out/`; the outputs of
+section 12 kept as `out-4c15b2a89/`). Four control routines were added: the same pair into a type that does
+box a string. The lines are the same on `po-f-base`, `po-c-base` and `po-o-base` (outputs and log extracts
+compared file by file):
+
+| Routine | Unspecialised, every call | Specialised at 4c15b2a89, after 200,000 calls and in round 2 | Specialised at d652a39bc |
+|---|---|---|---|
+| `unbox_s` and `decont_s` of `box_s` into a P6int type | throws | returns own | **throws at every call** |
+| the same into a P6num type | throws | returns own | **throws at every call** |
+| the same into a P6opaque type with an int box target | throws | returns own | **throws at every call** |
+| the same into a P6opaque type without attributes | throws | returns own | **throws at every call** |
+| control: the same into a P6str type | returns own | (new) | returns own; the pair is a `set` |
+| control: the same into a P6opaque type with a str box target | returns own | (new) | returns own; the pair is a `set` |
+| a `box_s` into a P6int type that nobody reads | throws | no throw | **no throw still** (facet b) |
+| a `box_i` into a P6str type that nobody reads | throws | no throw | **no throw still** (facet b) |
+
+The log of `unbox_p6int`, after optimization:
+
+    at 4c15b2a89:   set               r0(2),   r0(1)
+                    return_s          r0(2)
+    at d652a39bc:   box_s             r2(2),   r0(1),   r1(2)
+                    unbox_s           r0(2),   r2(2)
+                    return_s          r0(2)
+
+The hooks' probe and the box-then-decont probe (`ob-repro/P6O-decont-container/`) were run again on the
+three prefixes: every output file and log extract is byte for byte the one of section 12 (all held).
+
+### OB233 facet (b): not fixed, and why
+
+**What deletes the box.** Section 12 named `try_eliminate_box_unbox_pair` (now 2680-2682) and
+`post_inline_pass` (2821-2824). There is a third and earlier place, and it is the one that acts:
+`box_i`, `box_n`, `box_s` and `box_u` are `:pure` in `src/core/oplist` (339-341, 771), and
+`MVM_spesh_eliminate_dead_ins` (`spesh/dead_ins_elimination.c` 21-29) deletes every instruction whose
+`info->pure` is set and whose result has no user. It runs in fact discovery, before the optimizer
+(`facts.c` 799), after the optimizer's first pass (`optimize.c` 2947) and after `post_inline_pass` (2963).
+A box that nobody reads is gone before the box/unbox elimination sees it.
+
+**Two trials on `po-o-base`**, neither committed (`po-raw/ob233-d652a39bc/trial-b/`: the two diffs, the
+probe's summaries, the log extract of the second):
+
+| Trial | The two unread rows, specialised |
+|---|---|
+| the ruling as worded: the two deletions in optimize.c only when the box cannot throw | **no throw still**, both rows, as without it |
+| the same, and the dead instruction pass keeps an unused `box_X` unless it cannot throw | **throw at every call**, both rows; the log keeps the box, and with it the read of the type and its guard (`sp_getlex_o`, `sp_guardtype`, `box_s`) |
+
+So the ruled change alone would be code that nothing reaches for these boxes, and it was not committed.
+
+**Why this went back to the author and was not widened here.**
+
+- The change that works is in a general pass (or in the ops' `:pure` mark), not at the two places ruled. It
+  keeps every unused box whose type is not known or not on the list below, in all specialised code. Its
+  cost was not measured (the censuses below are of facet a alone).
+- The same pass deletes every other unused pure instruction that can throw: an `unbox_X` of a type object,
+  a `decont_X`, and more. An unused instruction that would have thrown is dropped by design there, upstream
+  too. A rule for the four box ops alone would be a special case of that; whether OB233 (b) is to be such a
+  special case, a wider rule, or the pass's accepted behaviour, is the author's ruling.
+- After facet (a) every box that the *pair elimination itself* makes unused is one that `box_keeps_value`
+  said yes for, and those can be made. What is left of (b) is the box that was never read.
+
+**What "cannot throw" was taken to mean in the trial** (`MVM_spesh_box_cannot_throw` of the trial's diff;
+not in the tree). The interpreter's box is `allocate`, `initialize` and the kind's setter on the type
+operand's STable (`MVM_repr_box_int`, `_uint`, `_num`, `_str`; the int cache before the first two cannot
+throw). It was read for five REPRs, and every other REPR is a no:
+
+| The type | May be deleted unread | Why not more |
+|---|---|---|
+| not known to the box instruction's facts | never | nothing can be asked of it |
+| P6int | `box_i`, `box_u` | the default `set_num` and `set_str` throw |
+| P6bigint | `box_i`, `box_u` | the same |
+| P6num | `box_n` | the default `set_int`, `set_uint`, `set_str` throw |
+| P6str | `box_s` | the default `set_int`, `set_uint`, `set_num` throw |
+| P6opaque, composed (REPR data and a size; `allocate` throws before) | `box_i` with an int box target; `box_u` with a uint or an int box target; `box_n` with a num box target; `box_s` with a str box target | the setters throw without the target. The storage spec's `CAN_BOX_INT` is not enough for `box_i`: a uint box target sets it too, and `set_int` does not take that target |
+| any other REPR, CStr included | never | not read |
+
+Decided on the way, for the author to confirm or change if (b) is taken up:
+
+- **A type object or a concrete object as the type operand makes no difference**: the box uses the
+  operand's STable alone and never asks whether it is concrete.
+- **A container spec does not make a box throw**: the box does not fetch. The trial does not ask for it.
+- **Running out of memory is not counted** (P6bigint's `set_int` throws when libtommath cannot allocate; the
+  collector panics).
+- **Not a throw, but a side effect: the `allocate` of P6int and P6num marks the type as used**
+  (`MVM_6model_note_type_used`), after which a compose to another width is refused. Deleting an unread box
+  of such a type drops that mark. The trial does not account for it; for the pair elimination it does not
+  matter, since `box_keeps_value` asks for a type that is composed or used already.
+
+### Checks at d652a39bc + the held-back line
+
+Raw `po-raw/ob233-d652a39bc/`.
+
+| Check | Result | Raw |
+|---|---|---|
+| the builds through `po-raw/build.sh`: `po-f-base`, `po-c-base`, `po-o-base`, `po-o-dbgh` | exit 0, four times (12:59 to 13:01) | `build.tsv` |
+| the probes | above; every case exit 0 | `ob-repro/` |
+| `diff.sh --programs=p6opaque --settings="spesh nospesh spesh-async nojit"`, po-c-base against po-o-base, 3 runs a side | exit 0: identical; cross-read identical; spesh census identical; the four settings print the same lines | `diff-p6opaque.log`, `diff-p6opaque/` |
+| `diff.sh --programs=all`, the same settings and prefixes | exit 0: identical; cross-read identical; spesh census identical; the four settings print the same lines | `diff-all.log`, `diff-all/` |
+| `diff.sh --programs=all`, the same settings, po-f-base against po-c-base | exit 0: the same | `diff-all-f-c.log`, `diff-all-f-c/` |
+| the censuses against `po-raw/c-hooks-4c15b2a89/`, each run against its own | every census file and every first output has the checksum it had there (270 files; 0 differ); the 39 census pairs are equal head to base. **No census line moved, in any program or setting**: no program of the two sets has a str box into a type that is not known, or into one that boxes no string, whose pair was removed before | `census.txt` |
+| `po-raw/unit.sh`, four selections, fresh cache | exit 0; in each 628 of 644 passed, 16 skipped; repr-test 230 of 230 | `unit/` |
+| exported dynamic symbols | 3050 in each of po-f-base, po-c-base and po-o-base, the three lists equal; 3051 in po-o-dbgh | `exports-*.txt`, `verify.log` |
+| nqp `make test` under po-o-base | PASS: 150 files, 13746 tests (the probe maps `po-o-base/lib/libmoar.so`) | `maketest/` |
+| nqp `make test` under po-f-base | PASS: 150 files, 13746 tests (the probe maps `po-f-base/lib/libmoar.so`); the two lists of test files are equal | `maketest/` |
+| `zig fmt --check src/zig build.zig build/zig tools/zig` | exit 0 | `verify.log` |
+
+The census did not move, so there is nothing to judge for facet (a): the pairs it no longer removes do not
+occur in the measured programs. What facet (b) would move was not measured.
+
+The raw outputs of the three `diff.sh` runs are not kept, as before. Three rows of `builds.tsv` are not
+measured prefixes: 12:54:12 (named 8f3ef42b1; built with facet (a) in the tree before its commit) and
+12:56:46 and 12:57:56 (named d652a39bc; the two trials of facet (b) on `po-o-base`).
+
+### Records
+
+- `cfix-open-bugs.md` OB233: the description and the lines name the dead instruction pass; the repro cell
+  has the probe after (a) and the two trials; the fix cell and the state row say (a) fixed (d652a39bc), (b)
+  open and back with the author.
+- `ob-repro/P6O-box-s-no-str-target/`: the four control routines, the headers, `out/` at d652a39bc, the
+  outputs before as `out-4c15b2a89/`.
+- `po-raw/marker-2e665f7dd-red/` (the red run), `po-raw/ob233-d652a39bc/` (the checks, `trial-b/`),
+  `po-raw/builds.tsv`.
+
+### State after the marker and facet (a)
+
+- MoarVM `zig-p6opaque` at d652a39bc (on 8f3ef42b1, 2e665f7dd) plus the traces pointer commit after it;
+  nothing pushed, nothing merged.
+- `git diff --stat`: `build/sources.list | 1 +`, the held-back line, in the working tree and not committed.
+- Prefixes `po-f-base`, `po-c-base`, `po-o-base` and `po-o-dbgh` are at d652a39bc + the held-back line.
+- OB233: (a) fixed in the C. **(b) open, for the author**: leave it to the dead instruction pass as
+  upstream does; or keep an unread `box_X` there unless it cannot throw (the trial; with the table above
+  and the question of the used mark); or take `:pure` off the four ops.

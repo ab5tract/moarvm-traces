@@ -1,0 +1,61 @@
+diff --git a/src/spesh/optimize.c b/src/spesh/optimize.c
+index 081e5f773..c0fedf2de 100644
+--- a/src/spesh/optimize.c
++++ b/src/spesh/optimize.c
+@@ -2653,6 +2653,38 @@ static MVMint32 box_keeps_value(MVMThreadContext *tc, MVMObject *type, MVMuint16
+             return 0;
+     }
+ }
++/* TRIAL (OB233 facet b, not committed): whether making the box cannot throw.
++ * The type is known; its REPR is one whose allocate, initialize and setter
++ * were read; and it boxes the kind. */
++MVMint32 MVM_spesh_box_cannot_throw(MVMThreadContext *tc, MVMSpeshGraph *g, MVMSpeshIns *box_ins) {
++    MVMObject *type = known_box_type(tc, g, box_ins);
++    MVMuint16 opcode = box_ins->info->opcode;
++    if (!type)
++        return 0;
++    switch (REPR(type)->ID) {
++        case MVM_REPR_ID_P6bigint:
++        case MVM_REPR_ID_P6int:
++            return opcode == MVM_OP_box_i || opcode == MVM_OP_box_u;
++        case MVM_REPR_ID_P6num:
++            return opcode == MVM_OP_box_n;
++        case MVM_REPR_ID_P6str:
++            return opcode == MVM_OP_box_s;
++        case MVM_REPR_ID_P6opaque: {
++            MVMP6opaqueREPRData *repr_data = (MVMP6opaqueREPRData *)STABLE(type)->REPR_data;
++            if (!repr_data || !STABLE(type)->size)
++                return 0;
++            switch (opcode) {
++                case MVM_OP_box_i: return repr_data->unbox_int_slot >= 0;
++                case MVM_OP_box_u: return repr_data->unbox_uint_slot >= 0 || repr_data->unbox_int_slot >= 0;
++                case MVM_OP_box_n: return repr_data->unbox_num_slot >= 0;
++                case MVM_OP_box_s: return repr_data->unbox_str_slot >= 0;
++                default: return 0;
++            }
++        }
++        default:
++            return 0;
++    }
++}
+ static void try_eliminate_box_unbox_pair(MVMThreadContext *tc, MVMSpeshGraph *g, MVMSpeshBB *bb,
+                                          MVMSpeshIns *ins, MVMuint16 unbox_op, MVMuint16 decont_op,
+                                          MVMuint16 kind, PostInlinePassState *pips) {
+@@ -2677,7 +2709,7 @@ static void try_eliminate_box_unbox_pair(MVMThreadContext *tc, MVMSpeshGraph *g,
+         sb->ins = ins;
+         MVM_VECTOR_PUSH(pips->seen_box_ins, sb);
+     }
+-    else {
++    else if (MVM_spesh_box_cannot_throw(tc, g, ins)) {
+         MVM_spesh_manipulate_delete_ins(tc, g, bb, ins);
+     }
+ }
+@@ -2818,7 +2850,7 @@ static void post_inline_pass(MVMThreadContext *tc, MVMSpeshGraph *g, MVMSpeshBB
+             if ((type_facts-> flags & MVM_SPESH_FACT_KNOWN_TYPE) && REPR(type_facts->type)->spesh)
+                 REPR(type_facts->type)->spesh(tc, STABLE(type_facts->type), g, sb->bb, sb->ins);
+         }
+-        else {
++        else if (MVM_spesh_box_cannot_throw(tc, g, sb->ins)) {
+             /* Box instruction became unused; delete. */
+             MVM_spesh_manipulate_delete_ins(tc, g, sb->bb, sb->ins);
+         }

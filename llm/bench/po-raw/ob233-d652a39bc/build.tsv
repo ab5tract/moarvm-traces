@@ -1,0 +1,4 @@
+2026-12-15 12:59:28 CET	po-f-base	exit 0	39s	load 0.83	opts -Dzig-reprs=false	This is MoarVM version 2026.11-758-gd652a39bc built with JIT support	d652a39bc
+2026-12-15 13:00:06 CET	po-c-base	exit 0	38s	load 1.61	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-758-gd652a39bc built with JIT support	d652a39bc
+2026-12-15 13:00:42 CET	po-o-base	exit 0	36s	load 1.34	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-758-gd652a39bc built with JIT support	d652a39bc
+2026-12-15 13:01:21 CET	po-o-dbgh	exit 0	39s	load 1.17	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque -Ddebug-helpers=true	This is MoarVM version 2026.11-758-gd652a39bc built with JIT support	d652a39bc

@@ -1,34 +1,50 @@
 --- unbox_p6int: PROBE_CASE=unbox_p6int box-s-no-str-target.nqp
-round 1, unbox_s of a box_s into a P6int type: first call throws "This representation (P6int) cannot box a native string (for type )"; after 200000 calls returns own
-round 2, unbox_s of a box_s into a P6int type: first call returns own; after 200000 calls returns own
+round 1, unbox_s of a box_s into a P6int type: first call throws "This representation (P6int) cannot box a native string (for type )"; after 200000 calls throws "This representation (P6int) cannot box a native string (for type )"
+round 2, unbox_s of a box_s into a P6int type: first call throws "This representation (P6int) cannot box a native string (for type )"; after 200000 calls throws "This representation (P6int) cannot box a native string (for type )"
 exit: 0
 --- decont_p6int: PROBE_CASE=decont_p6int box-s-no-str-target.nqp
-round 1, decont_s of a box_s into a P6int type: first call throws "This representation (P6int) cannot box a native string (for type )"; after 200000 calls returns own
-round 2, decont_s of a box_s into a P6int type: first call returns own; after 200000 calls returns own
+round 1, decont_s of a box_s into a P6int type: first call throws "This representation (P6int) cannot box a native string (for type )"; after 200000 calls throws "This representation (P6int) cannot box a native string (for type )"
+round 2, decont_s of a box_s into a P6int type: first call throws "This representation (P6int) cannot box a native string (for type )"; after 200000 calls throws "This representation (P6int) cannot box a native string (for type )"
 exit: 0
 --- unbox_p6num: PROBE_CASE=unbox_p6num box-s-no-str-target.nqp
-round 1, unbox_s of a box_s into a P6num type: first call throws "This representation (P6num) cannot box a native string (for type )"; after 200000 calls returns own
-round 2, unbox_s of a box_s into a P6num type: first call returns own; after 200000 calls returns own
+round 1, unbox_s of a box_s into a P6num type: first call throws "This representation (P6num) cannot box a native string (for type )"; after 200000 calls throws "This representation (P6num) cannot box a native string (for type )"
+round 2, unbox_s of a box_s into a P6num type: first call throws "This representation (P6num) cannot box a native string (for type )"; after 200000 calls throws "This representation (P6num) cannot box a native string (for type )"
 exit: 0
 --- decont_p6num: PROBE_CASE=decont_p6num box-s-no-str-target.nqp
-round 1, decont_s of a box_s into a P6num type: first call throws "This representation (P6num) cannot box a native string (for type )"; after 200000 calls returns own
-round 2, decont_s of a box_s into a P6num type: first call returns own; after 200000 calls returns own
+round 1, decont_s of a box_s into a P6num type: first call throws "This representation (P6num) cannot box a native string (for type )"; after 200000 calls throws "This representation (P6num) cannot box a native string (for type )"
+round 2, decont_s of a box_s into a P6num type: first call throws "This representation (P6num) cannot box a native string (for type )"; after 200000 calls throws "This representation (P6num) cannot box a native string (for type )"
 exit: 0
 --- unbox_opaque_int: PROBE_CASE=unbox_opaque_int box-s-no-str-target.nqp
-round 1, unbox_s of a box_s into a P6opaque type with an int box target: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls returns own
-round 2, unbox_s of a box_s into a P6opaque type with an int box target: first call returns own; after 200000 calls returns own
+round 1, unbox_s of a box_s into a P6opaque type with an int box target: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls throws "This type cannot box a native string: P6opaque, "
+round 2, unbox_s of a box_s into a P6opaque type with an int box target: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls throws "This type cannot box a native string: P6opaque, "
 exit: 0
 --- decont_opaque_int: PROBE_CASE=decont_opaque_int box-s-no-str-target.nqp
-round 1, decont_s of a box_s into a P6opaque type with an int box target: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls returns own
-round 2, decont_s of a box_s into a P6opaque type with an int box target: first call returns own; after 200000 calls returns own
+round 1, decont_s of a box_s into a P6opaque type with an int box target: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls throws "This type cannot box a native string: P6opaque, "
+round 2, decont_s of a box_s into a P6opaque type with an int box target: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls throws "This type cannot box a native string: P6opaque, "
 exit: 0
 --- unbox_opaque_plain: PROBE_CASE=unbox_opaque_plain box-s-no-str-target.nqp
-round 1, unbox_s of a box_s into a P6opaque type without attributes: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls returns own
-round 2, unbox_s of a box_s into a P6opaque type without attributes: first call returns own; after 200000 calls returns own
+round 1, unbox_s of a box_s into a P6opaque type without attributes: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls throws "This type cannot box a native string: P6opaque, "
+round 2, unbox_s of a box_s into a P6opaque type without attributes: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls throws "This type cannot box a native string: P6opaque, "
 exit: 0
 --- decont_opaque_plain: PROBE_CASE=decont_opaque_plain box-s-no-str-target.nqp
-round 1, decont_s of a box_s into a P6opaque type without attributes: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls returns own
-round 2, decont_s of a box_s into a P6opaque type without attributes: first call returns own; after 200000 calls returns own
+round 1, decont_s of a box_s into a P6opaque type without attributes: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls throws "This type cannot box a native string: P6opaque, "
+round 2, decont_s of a box_s into a P6opaque type without attributes: first call throws "This type cannot box a native string: P6opaque, "; after 200000 calls throws "This type cannot box a native string: P6opaque, "
+exit: 0
+--- unbox_p6str: PROBE_CASE=unbox_p6str box-s-no-str-target.nqp
+round 1, control, unbox_s of a box_s into a P6str type: first call returns own; after 200000 calls returns own
+round 2, control, unbox_s of a box_s into a P6str type: first call returns own; after 200000 calls returns own
+exit: 0
+--- decont_p6str: PROBE_CASE=decont_p6str box-s-no-str-target.nqp
+round 1, control, decont_s of a box_s into a P6str type: first call returns own; after 200000 calls returns own
+round 2, control, decont_s of a box_s into a P6str type: first call returns own; after 200000 calls returns own
+exit: 0
+--- unbox_opaque_str: PROBE_CASE=unbox_opaque_str box-s-no-str-target.nqp
+round 1, control, unbox_s of a box_s into a P6opaque type with a str box target: first call returns own; after 200000 calls returns own
+round 2, control, unbox_s of a box_s into a P6opaque type with a str box target: first call returns own; after 200000 calls returns own
+exit: 0
+--- decont_opaque_str: PROBE_CASE=decont_opaque_str box-s-no-str-target.nqp
+round 1, control, decont_s of a box_s into a P6opaque type with a str box target: first call returns own; after 200000 calls returns own
+round 2, control, decont_s of a box_s into a P6opaque type with a str box target: first call returns own; after 200000 calls returns own
 exit: 0
 --- unused_box_s_p6int: PROBE_CASE=unused_box_s_p6int box-s-no-str-target.nqp
 round 1, a box_s into a P6int type that nobody reads: first call throws "This representation (P6int) cannot box a native string (for type )"; after 200000 calls returns no throw

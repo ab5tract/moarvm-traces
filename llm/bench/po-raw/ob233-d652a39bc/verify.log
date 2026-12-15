@@ -1,0 +1,18 @@
+13:03:37 start diff p6opaque (po-c-base, po-o-base)
+diff-p6opaque exit 0
+13:08:13 start diff all (po-c-base, po-o-base)
+diff-all exit 0
+13:24:48 start diff all (po-f-base, po-c-base)
+diff-all-f-c exit 0
+13:38:24 start unit
+unit exit 0
+13:45:48 start maketest
+maketest exit 0
+13:47:22 verify done
+exported dynamic symbols (nm -D --defined-only | awk '{print $3}' | sort): 3050 in each of po-f-base, po-c-base and po-o-base, 3051 in po-o-dbgh
+the three lists: equal; against c-hooks-4c15b2a89 the one more name is MVM_zig_repr_ops; po-o-dbgh has MVM_dump_p6opaque more than po-o-base
+census.txt (against c-hooks-4c15b2a89): 39 census pairs equal, 270 files same as before, 0 differ
+probes (three prefixes, after the build): P6O-decont-container run.sh, spesh-log.sh, run-box-then-decont.sh; P6O-box-s-no-str-target run.sh: each exit 0
+zig fmt --check src/zig build.zig build/zig tools/zig: exit 0
+the red run of the marker's tests (2e665f7dd, before the marker): po-raw/marker-2e665f7dd-red/
+builds.tsv: the row of 12:54:12 (8f3ef42b1) was built with facet (a) in the tree, not yet committed; the rows of 12:56:46 and 12:57:56 (d652a39bc, po-o-base) are the two trials of facet (b), not committed (trial-b/); the rows of 12:59 to 13:01 are the measured prefixes

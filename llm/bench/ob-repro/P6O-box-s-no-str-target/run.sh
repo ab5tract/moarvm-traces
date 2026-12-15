@@ -8,15 +8,23 @@
 # into a set of the boxed string and deletes the box once it has no user.
 # Unspecialised, the box_s throws in the REPR's set_str.
 #
+# That is OB233, facet a, fixed in the C since MoarVM d652a39bc (po-spesh.md
+# section 13): box_keeps_value says yes for a str box only into a known
+# type that boxes a string, so these pairs stay and the box throws. Facet
+# b, the box that nobody reads, is open: MVM_spesh_eliminate_dead_ins
+# deletes every unused :pure instruction, a box_* among them. The outputs
+# before the fix are kept as out-4c15b2a89/.
+#
 # box-s-no-str-target.nqp: eight routines (unbox_s and decont_s of a box_s
 # into a P6int, a P6num, a P6opaque with an int box target and a P6opaque
-# without attributes) and two with a box that nobody reads; one routine a
-# process, named by PROBE_CASE.
+# without attributes), four controls whose pair is still removed (the same
+# into a P6str and into a P6opaque with a str box target) and two with a
+# box that nobody reads; one routine a process, named by PROBE_CASE.
 #
 # Prefixes po-f-base, po-c-base, po-o-base; settings spesh
 # (MVM_SPESH_BLOCKING=1) and nospesh (MVM_SPESH_DISABLE=1). Outputs in out/
 # (P6O-lib.sh's form). Then, per prefix, what the specialiser's log says of
-# the ten routines (MVM_SPESH_LOG, MVM_SPESH_BLOCKING=1): the box, unbox and
+# the routines (MVM_SPESH_LOG, MVM_SPESH_BLOCKING=1): the box, unbox and
 # decont instructions before optimization and the instructions after it, in
 # out/spesh-log.<prefix>.txt. The whole logs are not kept.
 #   run.sh SCRATCH_DIR
@@ -24,7 +32,7 @@ probe_dir=$(cd "$(dirname "$0")" && pwd)
 scratch_dir=${1:?usage: run.sh SCRATCH_DIR}
 P6O_PREFIXES=${P6O_PREFIXES:-po-f-base po-c-base po-o-base}
 . "$probe_dir/../P6O-lib.sh"
-routines="unbox_p6int decont_p6int unbox_p6num decont_p6num unbox_opaque_int decont_opaque_int unbox_opaque_plain decont_opaque_plain unused_box_s_p6int unused_box_i_p6str"
+routines="unbox_p6int decont_p6int unbox_p6num decont_p6num unbox_opaque_int decont_opaque_int unbox_opaque_plain decont_opaque_plain unbox_p6str decont_p6str unbox_opaque_str decont_opaque_str unused_box_s_p6int unused_box_i_p6str"
 probe_cases() {
     for routine in $routines; do
         p6o_run "$routine" box-s-no-str-target.nqp PROBE_CASE=$routine
