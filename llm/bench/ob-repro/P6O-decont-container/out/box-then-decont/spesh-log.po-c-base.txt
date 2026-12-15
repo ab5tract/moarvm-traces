@@ -68,9 +68,9 @@
       before: decont_n          r0(2),   r1(3)
       after:  sp_getlex_o       r1(4), lex(idx=7,outers=1,$num_type)
       after:  sp_guardtype      r1(2),   r1(4), sslot(0), litui32(0)
-      after:  sp_fastcreate     r1(3), litui16(40), sslot(1)  # [001] box_n into a 
+      after:  sp_fastcreate     r1(3), litui16(40), sslot(1)  # [000] box_n into a 
       after:  sp_bind_n         r1(3), litui16(32),   r0(1)
-      after:  sp_p6oget_n       r0(2),   r1(3), litui16(8)  # [000] decont_n a 
+      after:  decont_n          r0(2),   r1(3)  # [001] JIT: devirtualized
       after:  return_n          r0(2)
       facts   r1(3): usages=2, flags=2057  KnTyp Concr KBxSr (type: )
 -- box_decont_s
@@ -79,9 +79,9 @@
       before: decont_s          r0(2),   r1(3)
       after:  sp_getlex_o       r1(4), lex(idx=8,outers=1,$str_type)
       after:  sp_guardtype      r1(2),   r1(4), sslot(0), litui32(0)
-      after:  sp_fastcreate     r1(3), litui16(40), sslot(1)  # [001] box_s into a 
-      after:  sp_bind_s_nowb    r1(3), litui16(32),   r0(1)  # [002] would have known literal value
-      after:  sp_p6oget_s       r0(2),   r1(3), litui16(8)  # [000] decont_s a 
+      after:  sp_fastcreate     r1(3), litui16(40), sslot(1)  # [000] box_s into a 
+      after:  sp_bind_s_nowb    r1(3), litui16(32),   r0(1)  # [001] would have known literal value
+      after:  decont_s          r0(2),   r1(3)  # [002] JIT: devirtualized
       after:  return_s          r0(2)
       facts   r1(3): usages=2, flags=2057  KnTyp Concr KBxSr (type: )
 ==== box-then-decont-unknown-type.nqp (exit 0)

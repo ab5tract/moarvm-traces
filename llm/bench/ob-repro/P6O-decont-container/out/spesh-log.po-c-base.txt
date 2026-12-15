@@ -2,12 +2,12 @@
 -- decont_s_once
    Observed type specialization of 'decont_s_once'
       sp_getarg_o       r0(2), liti16(0)
-      sp_p6oget_s       r1(1),   r0(2), litui16(24)  # [000] decont_s a 
+      decont_s          r1(1),   r0(2)  # [000] JIT: devirtualized
       facts r0(2): usages=1, flags=9     KnTyp Concr (type: )
 -- decont_n_once
    Observed type specialization of 'decont_n_once'
       sp_getarg_o       r0(2), liti16(0)
-      sp_p6oget_n       r1(1),   r0(2), litui16(32)  # [000] decont_n a 
+      decont_n          r1(1),   r0(2)  # [000] JIT: devirtualized
       facts r0(2): usages=1, flags=9     KnTyp Concr (type: )
 ==== decont-container-p6family.nqp (exit 0)
 -- lexical_i

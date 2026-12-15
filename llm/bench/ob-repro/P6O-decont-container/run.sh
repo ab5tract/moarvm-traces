@@ -32,6 +32,12 @@
 # native_ref is accepted but its fetch refuses the box (OB227). The two
 # have a probe of their own, ../P6O-contspec-setup/.
 #
+# Since 0bbe7c736 the C hooks leave the decont of a container type to the
+# fetch too (the author's ruling of 2026-12-15; po-spesh.md section 12):
+# every program reads held, and 99.5, in every setting on the three
+# prefixes. out-73015a25d/ has the outputs before that (the C hooks' own
+# and 7.5 on po-f-base, and for the P6opaque program on po-c-base).
+#
 # Prefixes: po-f-base (every REPR is C), po-c-base (P6opaque is C, the P6
 # family is Zig) and po-o-base (P6opaque is Zig too). Settings: spesh
 # (MVM_SPESH_BLOCKING=1) and nospesh. spesh-log.sh has what the

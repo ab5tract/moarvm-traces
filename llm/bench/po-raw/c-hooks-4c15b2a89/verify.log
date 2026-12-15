@@ -1,0 +1,20 @@
+10:21:24 start diff p6opaque (po-c-base, po-o-base)
+diff-p6opaque exit 0
+10:27:01 start diff all (po-c-base, po-o-base)
+diff-all exit 0
+10:41:34 start diff all (po-f-base, po-c-base)
+diff-all-f-c exit 0
+10:56:08 start unit
+unit exit 0
+11:02:33 start maketest
+maketest exit 0
+11:04:08 verify done
+exported dynamic symbols (nm -D --defined-only | awk '{print $3}' | sort):
+  3049 exports-po-f-base.txt
+  3049 exports-po-c-base.txt
+  3049 exports-po-o-base.txt
+the three lists: equal, and equal to those of ob225-box-01f6c438a
+census.txt (against ob225-box-01f6c438a): 39 census pairs equal, 270 files same as before, 0 differ
+probes (three prefixes, after the build): P6O-decont-container run.sh, spesh-log.sh, run-box-then-decont.sh; P6O-box-s-no-str-target run.sh; P6O-contspec-setup run-native-ref-jit.sh: each exit 0
+zig fmt --check src/zig build.zig build/zig tools/zig: exit 0
+the red run of the tests (b0d6c6d90, before the C fix): po-raw/c-hooks-b0d6c6d90-red/

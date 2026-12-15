@@ -1,0 +1,59 @@
+--- once, jit: PROBE_CASE=p6int-64 native-ref-on-a-box.nqp
+setcontspec native_ref: did not die
+the box is a container afterwards: 1
+decont_i of the box: DIED This container does not reference a native integer
+exit: 0
+--- once, nojit: PROBE_CASE=p6int-64 MVM_JIT_DISABLE=1 native-ref-on-a-box.nqp
+setcontspec native_ref: did not die
+the box is a container afterwards: 1
+decont_i of the box: DIED This container does not reference a native integer
+exit: 0
+--- hot, jit: PROBE_CASE=p6int-64 native-ref-hot.nqp
+setcontspec native_ref: did not die
+warm-up done, the decont not run: -1
+decont_i of the box, hot: DIED This container does not reference a native integer
+exit: 0
+--- hot, nojit: PROBE_CASE=p6int-64 MVM_JIT_DISABLE=1 native-ref-hot.nqp
+setcontspec native_ref: did not die
+warm-up done, the decont not run: -1
+decont_i of the box, hot: DIED This container does not reference a native integer
+exit: 0
+--- once, jit: PROBE_CASE=p6int-1-unsigned native-ref-on-a-box.nqp
+setcontspec native_ref: did not die
+the box is a container afterwards: 1
+timeout: the monitored command dumped core
+exit: 139
+--- once, nojit: PROBE_CASE=p6int-1-unsigned MVM_JIT_DISABLE=1 native-ref-on-a-box.nqp
+setcontspec native_ref: did not die
+the box is a container afterwards: 1
+timeout: the monitored command dumped core
+exit: 139
+--- hot, jit: PROBE_CASE=p6int-1-unsigned native-ref-hot.nqp
+setcontspec native_ref: did not die
+warm-up done, the decont not run: -1
+timeout: the monitored command dumped core
+exit: 139
+--- hot, nojit: PROBE_CASE=p6int-1-unsigned MVM_JIT_DISABLE=1 native-ref-hot.nqp
+setcontspec native_ref: did not die
+warm-up done, the decont not run: -1
+timeout: the monitored command dumped core
+exit: 139
+--- once, jit: PROBE_CASE=p6str native-ref-on-a-box.nqp
+setcontspec native_ref: did not die
+the box is a container afterwards: 1
+timeout: the monitored command dumped core
+exit: 139
+--- once, nojit: PROBE_CASE=p6str MVM_JIT_DISABLE=1 native-ref-on-a-box.nqp
+setcontspec native_ref: did not die
+the box is a container afterwards: 1
+timeout: the monitored command dumped core
+exit: 139
+--- hot, jit: PROBE_CASE=p6str native-ref-hot.nqp
+setcontspec native_ref: did not die
+timeout: the monitored command dumped core
+exit: 139
+--- hot, nojit: PROBE_CASE=p6str MVM_JIT_DISABLE=1 native-ref-hot.nqp
+setcontspec native_ref: did not die
+warm-up done, the decont not run: skipped
+timeout: the monitored command dumped core
+exit: 139

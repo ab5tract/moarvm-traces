@@ -1,15 +1,15 @@
 setcontspec native_ref: did not die
 Thread 2 "spesh optimizer" received signal SIGSEGV, Segmentation fault.
 [Switching to thread 2 (Thread ADDRESS (LWP))]
-0x00007ffff7c55654 in MVM_container_devirtualize_fetch_for_jit () from po-c-base/lib/libmoar.so
-=> 0x7ffff7c55654 <MVM_container_devirtualize_fetch_for_jit+20>:	movzwl 0x2(%rax),%eax
-   0x7ffff7c55658 <MVM_container_devirtualize_fetch_for_jit+24>:	dec    %eax
+0x00007ffff7c556c4 in MVM_container_devirtualize_fetch_for_jit () from po-c-base/lib/libmoar.so
+=> 0x7ffff7c556c4 <MVM_container_devirtualize_fetch_for_jit+20>:	movzwl 0x2(%rax),%eax
+   0x7ffff7c556c8 <MVM_container_devirtualize_fetch_for_jit+24>:	dec    %eax
 rax            0x0                 0
-#0  0x00007ffff7c55654 in MVM_container_devirtualize_fetch_for_jit () from po-c-base/lib/libmoar.so
-#1  0x00007ffff7d6f348 in ?? () from po-c-base/lib/libmoar.so
-#2  0x00007ffff7d67c0c in ?? () from po-c-base/lib/libmoar.so
-#3  0x00007ffff7d66fba in MVM_jit_try_make_graph () from po-c-base/lib/libmoar.so
-#4  0x00007ffff7cfdc3b in MVM_spesh_candidate_add () from po-c-base/lib/libmoar.so
-#5  0x00007ffff7cf1274 in ?? () from po-c-base/lib/libmoar.so
-#6  0x00007ffff7c13a54 in ?? () from po-c-base/lib/libmoar.so
-#7  0x00007ffff7be9cf7 in MVM_interp_run () from po-c-base/lib/libmoar.so
+#0  0x00007ffff7c556c4 in MVM_container_devirtualize_fetch_for_jit () from po-c-base/lib/libmoar.so
+#1  0x00007ffff7d6f1c8 in ?? () from po-c-base/lib/libmoar.so
+#2  0x00007ffff7d67a8c in ?? () from po-c-base/lib/libmoar.so
+#3  0x00007ffff7d66e3a in MVM_jit_try_make_graph () from po-c-base/lib/libmoar.so
+#4  0x00007ffff7cfdabb in MVM_spesh_candidate_add () from po-c-base/lib/libmoar.so
+#5  0x00007ffff7cf10f4 in ?? () from po-c-base/lib/libmoar.so
+#6  0x00007ffff7c13ac4 in ?? () from po-c-base/lib/libmoar.so
+#7  0x00007ffff7be9d67 in MVM_interp_run () from po-c-base/lib/libmoar.so

@@ -21,9 +21,15 @@
 #
 # The line numbers above are optimize.c's before f398ebefa. Since
 # 01f6c438a (a decont_X user is removed only when the box's type is
-# known), post_inline_visit_bb's box arms are 2729-2740, known_box_type
-# 2595-2604, box_keeps_value 2615-2644 and try_eliminate_box_unbox_pair
-# 2645-2673.
+# known) and 143455958 (the same, said with a flag), post_inline_visit_bb's
+# box arms are 2730-2741, known_box_type 2595-2604, box_keeps_value
+# 2617-2644 and try_eliminate_box_unbox_pair 2645-2674.
+#
+# Since 0bbe7c736 the C hooks leave the decont of a container type too
+# (po-spesh.md section 12): the decont that the elimination now leaves is
+# no longer lowered by a C hook, and all three programs read held on the
+# three prefixes. out-f398ebefa/ and out-01f6c438a/ have the outputs of
+# the steps before.
 #
 # Prefixes po-f-base, po-c-base, po-o-base; settings spesh
 # (MVM_SPESH_BLOCKING=1) and nospesh (MVM_SPESH_DISABLE=1). Outputs in

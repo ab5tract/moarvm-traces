@@ -6,6 +6,12 @@
 # and MVM_container_devirtualize_fetch_for_jit (containers.c 766) reads its
 # REPR data as a NativeRef's.
 #
+# Since 0bbe7c736 the C hooks leave that decont too (OB225 fixed in them;
+# po-spesh.md section 12), so po-f-base reaches the same code and prints
+# what po-c-base prints. out-7eecc5948/native-ref-jit/ has the outputs
+# from before, when the C hooks lowered the decont and po-f-base read the
+# box's own value.
+#
 # native-ref-on-a-box.nqp (OB227's probe, its decont once, in the
 # mainline) and native-ref-hot.nqp (the decont in a routine that is
 # specialised and compiled before the decont first runs), each case with

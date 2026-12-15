@@ -1,0 +1,87 @@
+==== decont-container-box.nqp (exit 0)
+-- decont_s_once
+   Observed type specialization of 'decont_s_once'
+      sp_getarg_o       r0(2), liti16(0)
+      sp_p6oget_s       r1(1),   r0(2), litui16(24)  # [000] decont_s a 
+      facts r0(2): usages=1, flags=9     KnTyp Concr (type: )
+-- decont_n_once
+   Observed type specialization of 'decont_n_once'
+      sp_getarg_o       r0(2), liti16(0)
+      sp_p6oget_n       r1(1),   r0(2), litui16(32)  # [000] decont_n a 
+      facts r0(2): usages=1, flags=9     KnTyp Concr (type: )
+==== decont-container-p6family.nqp (exit 0)
+-- lexical_i
+   Observed type specialization of 'lexical_i'
+      sp_getlex_o       r0(3), lex(idx=5,outers=1,$int_cont)
+      sp_guardconc      r0(2),   r0(3), sslot(0), litui32(0)
+      decont_i          r1(1),   r0(2)  # [000] JIT: devirtualized
+      facts r0(2): usages=1, deopt=0, flags=9     KnTyp Concr (type: )
+-- called_i
+   Observed type specialization of 'called_i'
+      sp_getlexvia_o    r4(1), liti16(9), liti16(1),   r1(3)
+      sp_guardconc      r4(2),   r4(1), sslot(3), litui32(6)
+      atpos_o           r1(7),   r4(2),   r8(1)  # [005] JIT: devirtualized
+      sp_guardconc      r1(4),   r1(6), sslot(1), litui32(3)
+      decont_i          r2(2),   r1(4)  # [006] JIT: devirtualized
+      facts r1(4): usages=1, deopt=6,7,4,3, flags=9     KnTyp Concr (type: )
+-- listed_i
+   Observed type specialization of 'listed_i'
+      sp_getlex_o       r0(4), lex(idx=9,outers=1,@conts)
+      sp_guardconc      r0(2),   r0(4), sslot(0), litui32(0)
+      atpos_o           r0(3),   r0(2),   r1(1)  # [000] JIT: devirtualized
+      decont_i          r1(2),   r0(3)  # [001] JIT: not devirtualized (type unknown)
+-- lexical_u
+   Observed type specialization of 'lexical_u'
+      sp_getlex_o       r0(3), lex(idx=6,outers=1,$uint_cont)
+      sp_guardconc      r0(2),   r0(3), sslot(0), litui32(0)
+      decont_u          r1(1),   r0(2)  # [000] JIT: devirtualized
+      facts r0(2): usages=1, deopt=0, flags=9     KnTyp Concr (type: )
+-- called_u
+   Observed type specialization of 'called_u'
+      sp_getlexvia_o    r5(1), liti16(9), liti16(1),   r1(3)
+      sp_guardconc      r5(2),   r5(1), sslot(3), litui32(6)
+      atpos_o           r1(7),   r5(2),   r9(1)  # [005] JIT: devirtualized
+      sp_guardconc      r1(4),   r1(6), sslot(1), litui32(3)
+      decont_u          r3(1),   r1(4)  # [006] JIT: devirtualized
+      facts r1(4): usages=1, deopt=6,7,4,3, flags=9     KnTyp Concr (type: )
+-- listed_u
+   Observed type specialization of 'listed_u'
+      sp_getlex_o       r0(4), lex(idx=9,outers=1,@conts)
+      sp_guardconc      r0(2),   r0(4), sslot(0), litui32(0)
+      atpos_o           r0(3),   r0(2),   r1(1)  # [000] JIT: devirtualized
+      decont_u          r2(1),   r0(3)  # [001] JIT: not devirtualized (type unknown)
+-- lexical_n
+   Observed type specialization of 'lexical_n'
+      sp_getlex_o       r0(3), lex(idx=7,outers=1,$num_cont)
+      sp_guardconc      r0(2),   r0(3), sslot(0), litui32(0)
+      decont_n          r1(1),   r0(2)  # [000] JIT: devirtualized
+      facts r0(2): usages=1, deopt=0, flags=9     KnTyp Concr (type: )
+-- called_n
+   Observed type specialization of 'called_n'
+      sp_getlexvia_o    r5(1), liti16(9), liti16(1),   r1(3)
+      sp_guardconc      r5(2),   r5(1), sslot(3), litui32(6)
+      atpos_o           r1(7),   r5(2),   r9(1)  # [005] JIT: devirtualized
+      sp_guardconc      r1(4),   r1(6), sslot(1), litui32(3)
+      decont_n          r3(1),   r1(4)  # [006] JIT: devirtualized
+      facts r1(4): usages=1, deopt=6,7,4,3, flags=9     KnTyp Concr (type: )
+-- listed_n
+   Observed type specialization of 'listed_n'
+      sp_getlex_o       r0(4), lex(idx=9,outers=1,@conts)
+      sp_guardconc      r0(2),   r0(4), sslot(0), litui32(0)
+      atpos_o           r0(3),   r0(2),   r1(1)  # [000] JIT: devirtualized
+      decont_n          r2(1),   r0(3)  # [001] JIT: not devirtualized (type unknown)
+-- lexical_s
+   Observed type specialization of 'lexical_s'
+      sp_getlex_o       r0(3), lex(idx=8,outers=1,$str_cont)
+      sp_guardconc      r0(2),   r0(3), sslot(0), litui32(0)
+      decont_s          r1(1),   r0(2)  # [000] JIT: devirtualized
+      facts r0(2): usages=1, deopt=0, flags=9     KnTyp Concr (type: )
+-- called_s
+   no specialization of it in the log
+-- listed_s
+   no specialization of it in the log
+==== decont-container-p6str.nqp (exit 0)
+-- decont_s_once
+   Certain specialization of 'decont_s_once'
+      sp_getarg_o       r0(2), liti16(0)
+      decont_s          r1(1),   r0(2)  # [000] JIT: not devirtualized (type unknown)
