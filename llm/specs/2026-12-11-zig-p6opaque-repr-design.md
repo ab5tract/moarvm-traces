@@ -3,7 +3,9 @@
 *   **Author:** ab5tract
 *   **Status:** Approved section by section by the author, 2026-12-11. Revised the same day after the
     consolidated Goldfish review (`traces/llm/egm/p6opaque-port/review/consolidated_review_report.md`) with
-    the author's three review rulings (R11-R13 below).
+    the author's three review rulings (R11-R13 below). Rulings R14-R35 added as the campaign went;
+    built, gated (2026-12-16) and given an Errata section (the end of this file) for what was built
+    differently from the text below, which is left as approved.
 *   **Date:** 2026-12-11
 
 Source: `traces/llm/egm/p6opaque-port/concepts_brief.md` (the 2026-12-06 brief, its author's decisions,
@@ -643,6 +645,164 @@ merged until the author says.
     of 4.1, exit 0; the census equal.
 *   **E2E/Integration**: the rows of 4.1, each with its pass condition.
 *   **Cost** (recorded, no bar): the cost row of 4.1.
+
+## Errata
+
+Written in Task 8 (2026-12-16), after the gate passed. Where the built port, its records or its C differ
+from the text above. MoarVM commits are on `zig-p6opaque`; the records are under `traces/llm/bench/`.
+The rulings table at the top already carries R14-R35; each erratum below names the ruling it follows.
+
+### E1. Text above that a ruling superseded
+
+- **X12** (Goals 1, 1.2, Target Files 2): P6bigint's `get_uint` was **not** changed. R14: roast relies on
+  the wrap of a small negative (`S02-types/signed-unsigned-native.t`), so a negative small integer still
+  wraps and a negative big one still throws (register OB212, "not a bug"). `P6bigint.c` gained no
+  `get_uint` change (it changed later for OB234, OB237 and OB238, E5).
+- **X4** (1.2): the `unbox_u`/`decont_u` arm declines only a known negative *big* value; a known small
+  negative is folded to its wrapped value, and `sp_p6oget_bu` reads as `get_uint` does (R14).
+- **OB81** (1.2, Target Files 6): the exchange's refusal rests on `stub_object` marking the type used
+  (`MVM_6model_note_type_used`, 586313d49, R23), not on P6opaque setting `type_has_been_used`, which it never
+  did. OB81 is evidenced by its unit row in every selection, not by a KB row of the gate (R32).
+- **M10, X13** (1.1, 1.2): both fixed in the interlude, M10 by a `real_data` hop in the four `sp_*_I` ops in
+  interp.c and the x64 JIT (31db690c4, R16), X13 by `optimize.c` declining the big-integer lowerings for an
+  operand not known to be concrete (ab565e0c7, R17); `src/spesh/optimize.c` joined the interlude's files.
+- **X3** (1.2): the delegates auto-vivify an unbound delegate (4e1c94243, R15); a delegate bound to a type
+  object stays open (R20), and nqp's `@!list` without an auto-viv value is refused (R21).
+- **Builds** (Detailed Implementation Plan, Verification Plan): every build went through
+  `traces/llm/bench/po-raw/build.sh`, a copy of `pb-base-raw/build.sh` that records under `po-raw/`.
+
+### E2. Where the files differ from 3.2, 3.3 and Target Files 20-21
+
+- **The declaration and the table are in `p6opaque/table.zig`**, not in the root `P6opaque.zig`
+  (`po-port.md` section 4). A test cannot import a REPR's root file, whose exported symbols the linked
+  library defines too, and the table test and every twin test need the table that ships, not a copy of its
+  declaration; P6int has the same shape (`p6/int.zig`). The root keeps the allocator line, `Source`,
+  `initialize`, the exports and `ops_table`, and takes `&Repr(Source).table`. The `spesh` slot is set in
+  `table.zig` (Task 5).
+- **`tryGetSlot`, the name lookup, is in `layout.zig`**, not `attrs.zig`: the hook calls it too (3.9), and
+  no file of the directory imports `attrs.zig` for it. `layout.zig` also holds `freeBlock`, the one free of
+  the directory (4c3ab3384, after Task 6's review), and a comptime assertion of 64-bit pointers beside the
+  layout asserts (Task 4; R35 later made 64-bit only the project's rule).
+- **The root's header states the sentinels and the owners** as well as the NULL table (b28bfe3db).
+- **`P6opaque.zig` changed in Task 6** by five comment lines naming `dump.zig`; the plan's Task 6 files do not
+  name it (`po-dump.md` section 6).
+- **`build.zig`** puts `zig_reprs` (the names `-Dzig-reprs` selected) into the options module the test roots
+  import, so that the table test can hold the linked table to the selection (0e7b92710, `po-port.md`
+  section 7, M2). Not in the spec's files.
+
+### E3. The root import of the dump is gated on the selection (3.10, Target Files 18)
+
+The line is `if (zig_options.debug_helpers and reprSelected("P6opaque")) _ = @import(...dump.zig)`, not
+`if (zig_options.debug_helpers)` (fcf2d15e0; `po-dump.md` section 6). With the spec's line a Perl
+`--debug --zig` build whose P6opaque is C would define `MVM_dump_p6opaque` twice: `P6opaque.c` defines it
+under `DEBUG_HELPERS`, which `--debug` sets for the C files. So `-Ddebug-helpers=true` adds the one symbol
+where P6opaque is Zig and none where it is C (checked with a scratch `po-c-dbgh`). The dump's unit tests
+are compiled with the option in every selection; where the library's P6opaque is C they run the Zig
+function on the C's objects. The review ruled the gating sound.
+
+### E4. The exports and the marker (3.6, Review Focus 4)
+
+- **3,050 names, not 3,049.** `src/zig/root.zig` exports `MVM_zig_repr_ops` in every build with the Zig
+  implementations, whatever the selection (8f3ef42b1, tests 2e665f7dd; the author's ruling of 2026-12-15;
+  `po-spesh.md` section 13). The head's list equals the control's at 3,050; `-Ddebug-helpers=true` makes the
+  head 3,051 (`MVM_dump_p6opaque`), `-Dgc-debug=1` both sides 3,052. Counts of 3,049 in `po-port.md`,
+  `po-dump.md` and `po-spesh.md` sections 1-12 are from before the marker.
+- **The marker** is a `repr.ZigReprOps`, an extern struct of one optional table pointer per `[zig-reprs]`
+  line: the library's Zig table where the REPR is selected, null where it is C. The tests'
+  `expectLinkedTableAsSelected` (`test/p6_support.zig`) asserts it for P6opaque and, beyond this spec, for
+  VMArray and the P6 family. Before it, Task 4's table test told the linked table by its dump (one slot
+  differed until the hook existed), and Task 5's by a behaviour of OB225 (`po-spesh.md` section 6); the
+  marker replaced both once OB225 was fixed in the C hooks.
+- **`src/zig/6model/repr.zig` changed** (the `ZigReprOps` type, 8f3ef42b1), which the plan's Global
+  Constraints said was not expected; it was done under the author's ruling. Nothing else in `repr.zig`
+  changed; the builder needed nothing for P6opaque (`po-port.md` section 3, `po-spesh.md` section 3).
+
+### E5. C changes made under rulings, beyond the interlude's list (Non-Goals, 3, Target Files)
+
+The spec put C changes in the interlude and none in port commits. Defects found later were each ruled on
+by the author and fixed in commits of their own, between the port's commits, each followed by a C reference
+run (E7). In the order they were made:
+
+| Item | Ruling | What changed | MoarVM |
+|---|---|---|---|
+| OB218, OB219 | R24 | `isrwcont` in the interpreter and the expression JIT uses `MVM_6model_container_iscont_rw`; `value_desc_cont` reads no body of a container's type object | f5e3e1b30, 4af5a87b0 |
+| OB221, OB222, OB223 | R26-R30 | the attribute atomics, the integer atomics of a positional or multidim reference (C and VMArray's Zig) and reprconv.c's multi-index positionals refuse a type object | 27e61ceb1, c4238bbb2, f95602a80 |
+| OB225 | author 2026-12-14, twice on 2026-12-15 | a `decont_*` of a type with a container spec is not lowered to a read of the type's own box target: the P6 family's Zig hooks (73015a25d); `optimize.c`'s box/unbox elimination for a known type with a container spec and for a box into an unknown type (f398ebefa, 01f6c438a, 143455958); the C hooks of P6int, P6num, P6str and P6opaque, through `MVM_6model_container_decont_is_a_fetch` in `containers.h` (0bbe7c736). The Zig P6opaque hook never had the defect (`decontIsAFetch`) | 73015a25d, f398ebefa, 01f6c438a, 0bbe7c736, 143455958, 4c15b2a89 |
+| OB228-OB231 | author 2026-12-14 | the C's dump fixed to print what the Zig dump prints: the body read after the concreteness test; a code type object or a frameless code object printed as any object; an unsigned native printed unsigned; the attribute count in 32 bits. The spec had only the leak (OB215) fixed in the C | 6a13e4869, 1adadb866, d9ba7d382, a04c326bb |
+| OB232 | author 2026-12-14, shape accepted 2026-12-15 | not C: the Zig object is built by LLVM in every mode and without stack probes in Debug (`build/zig/zigimpl.zig`), so a Perl `--debug --zig` build's `moar` links. Neither shape the ruling first named links (`po-dump.md` 8.3) | 607172f42, be0cf7b22 |
+| OB233 (a) | author 2026-12-15 | `optimize.c`'s `box_keeps_value` pairs a str box with its unbox only in a known type that boxes a str (a P6str, or a P6opaque with a str box target); CStr audited and left out (its `set_str` throws on a surrogate and on a null string). Facet (b), an unread box removed by the dead-instruction pass, is register only | d652a39bc, d82d6761b |
+| OB234 | author 2026-12-15, three rulings | P6bigint's `set_int`, `set_uint` and `copy_to` free the `mp_int` a body held, at once. A free at a safe point was made and measured, then reverted on the owner's ruling; a read that races the write can read the freed `mp_int` (accepted, recorded) | 9d6ce945b; c4e847233, 87cc76f7e, a09dc3288 reverted by c853263d2, a9b1c57f2, 52d07eb51; 8b47532f1 |
+| OB235 | author 2026-12-15 | `MVM_serialization_serialize` keeps its writer in `tc->serialization_writer`, and an ad hoc throw frees it | d362b00b2 |
+| OB237 | author 2026-12-15 | P6bigint's `set_uint` keeps 2147483647 small (`<=`), as the fast box does | ec1848876 |
+| OB238 | author 2026-12-15, 2026-12-16 twice; R35 | a P6bigint body is one 64-bit word, written with one release store and read with one acquire load by every reader of a live body, in C and in the Zig P6opaque; bigintops.c reads each operand once; `sp_p6oget_bi` has no expression template; the small arms of `sp_add_I`, `sp_sub_I`, `sp_mul_I` load each body once in the interpreter and the x64 emitter; the helpers assert 64-bit pointers | 19ac7e214, 01d8fc6c9, 59a1c0a37, b981f199a, f5457bcd1, 2683329be, 5ba35fe37, 817a08d33 |
+
+Registered and not fixed: OB203's type-object case (R20), OB209 (not reproduced), OB217 (R22), OB220 (R25),
+OB224 (R31), OB226, OB227, OB233 (b), OB236 (not ruled), OB239 (R34: the expression JIT is out of scope). Each is in `cfix-open-bugs.md`.
+
+### E6. The port's other deviations, from its records
+
+From `po-port.md` (Task 4):
+
+- The twin tests compare each side's serialized row byte for byte and each side reads its own row; no side
+  reads the other's bytes (3.8 is silent on it). The 41 older tests run on both sides as well.
+- `layout.Cursor` keeps the C's two starting points (`at_instance_start` for `deserialize_stable_size`,
+  `at_body_start` for compose and the reader), which differ only for an alignment above 8 (R33).
+
+From `po-spesh.md` (Task 5):
+
+- The hook's three commits are grouped so that each builds: `spesh.zig` alone (4b7e3a4d9, which is therefore
+  not analysed), the decision rows (4707038b4), then the slot, the emptied intended-rows list and the twin and
+  container tests (8d4f9bac0), the first commit at which the hook is compiled.
+- The arms for a big integer as a uint box target are reached by no program (compose never makes the slot;
+  X5 refuses it from a file): they are held by unit rows on each arm's decision and by a twin test of the
+  two hooks on made-up instructions, not by the census (3.9).
+- The census keeps more than section 2 says: besides `const_i64`, `const_n64`, `const_s`, `--ops=p6opaque` keeps
+  `sp_getvc_o`/`sp_getvt_o` and any instruction carrying the default arm's comment or "unboxed literal
+  string" (0e1f7633c, after Task 3's review).
+- The comment of the "unboxed literal string" fold is written without the C's unused argument; the text is
+  the same. The C's `%ld` printing of an unsigned fold is reproduced, not corrected.
+
+From `po-dump.md` (Task 6):
+
+- The record is `po-dump.md`, not a section of `po-spesh.md` as the plan's Task 6 names.
+- The dump's tests asked for the option through `@hasDecl` until the option existed; **781b57a8d is red as a
+  commit**: Zig loads every file an `@import` names, taken or not, and `dump.zig` came in 11c4e1901. The
+  history was not rewritten.
+- Three dump tests beyond the plan's one, for the port's answers to OB229-OB231; the export is left out of a
+  test binary (`builtin.is_test`); the dump's seen list is private, so the library exports one symbol where
+  the C exported four.
+- **gdb's call.** On a build with debug info (a Perl `--debug` build, the zig build with `-Doptimize=debug`
+  or `-Dstrip=false`) the plain `call MVM_dump_p6opaque(tc, obj)` works, as 3.10 assumes; without debug
+  info (a default zig build) gdb asks for `call (void)MVM_dump_p6opaque(tc, obj)`. Before OB232's fix the
+  plain call failed on the Perl build too (the self-hosted backend's debug info); the help texts say both
+  (7eecc5948).
+
+### E7. The C reference ran five times; the gate ran twice (1.2 item 3, 4.1)
+
+- **The C reference** is `817a08d33`, not the interlude's last fix. Every change to the library's C after the
+  interlude (E5) was followed by the C reference run again (KB2/KB3 rows, nqp and Rakudo `make test`, the
+  spectest at the latest roast, against `0db6c385c`): `4af5a87b0` (the second run; the first stopped on
+  `S02-names/name.t`, which R24 fixed), `f95602a80`, `d82d6761b`, `817a08d33`. Each was clean; roast
+  `9d4a9873ce59` throughout (`po-interlude.md` section 4).
+- **The gate's first pass** (at `cfff11084` + the held-back line, the library of `d82d6761b`) passed rows
+  3.1-3.8 and stopped at the ASan row on the control: OB234 and OB235, two leaks in P6bigint.c and
+  serialization.c, which are C on both sides. The author ruled both fixed in the C (E5); the valgrind
+  and cost rows were not run.
+- **The second pass** (`po-evidence.md` section 5, the library of `817a08d33` + the held-back line) ran every
+  row again: all pass. One short hunt, on the valgrind row's possibly-lost block count in
+  `p6opaque-autoviv` (8 against 9, spesh): H1, run-to-run variation of glibc's thread TLS blocks, confirmed
+  (7 to 9 on each side). The line was then committed alone (`555370bb3`), and a default build of it exports
+  the head's 3,050 names with P6opaque Zig by the marker.
+- **How rows were run, where 4.1 is not specific or differs:** the valgrind row built both sides in podman
+  from `git archive` of the tree, the held-back line as a patch, with `-Dmimalloc=false -Dstrip=false`, and
+  ran the programs with `--full-cleanup` (the host's `po-o-safe` links the host's C library and mimalloc);
+  the cost row's small-nursery kind ran on `po-c-nsml`/`po-o-nsml` (`-Dnursery-size=524288`), and the layouts
+  ran five rounds a setting where the P6 family's experiment ran ten; no KB row (R32).
+- **The cost** (no bar; `po-evidence.md` 5.12): user-space instructions per kind 0.981 to 1.038 of the
+  control's (object attributes equal to the instruction; native reads 0.5 to 2 % fewer; auto-vivification of
+  an object 1.9 % more without the specialiser and 3.8 % with it); over eight layouts a side no kind's
+  seconds or wall interval excludes 1 (the means 0.966 to 1.032); the largest resident set within 0.4 % but
+  nospesh `attr_o_bind` (0.985, the head smaller).
 
 --------------------------------------------------------------------------------
 
