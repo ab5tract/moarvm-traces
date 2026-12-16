@@ -1172,3 +1172,18 @@ Each `moar --version` "2026.11-792-g6ac64ec3b", JIT; each boots nqp (`say(42)`; 
 `po-c-base`; `po-o-dbgh` 3051 = `po-o-base` + `MVM_dump_p6opaque`; `po-c-asan` 2476. Every list is
 byte-identical to the first pass's (3.1) and to `cstr-d82d6761b`'s. **Pass condition: equal. Pass.**
 
+### 5.3 The differential and the census
+
+`stage.sh diff`, 12:53:14-13:15:24 (`evidence2/diff/`): `diff.sh --base=po-c-base --head=po-o-base
+--settings="spesh nospesh spesh-async nojit"`, three runs a side:
+
+| Set | Exit | Result |
+|---|---:|---|
+| `--programs=p6opaque` (12:53-12:59) | 0 | identical; cross-read identical; spesh census identical (attrs 1480, autoviv 60, box 523, mixin 196, errors 119 lines); the four settings print the same lines |
+| `--programs=all` (12:59-13:15) | 0 | identical (diff-nqp 11128, diff-raku 2497, serial 205, devirt 10, p6int 2684, p6num 551, p6str 195, p6-raku 956, p6-serial 178 lines); cross-read identical; spesh census identical |
+
+`census.txt` (`census-check.sh`): the 27 census files of the base equal to the head's; no stderr file
+non-empty; all 174 census files and first outputs the same bytes as `cstr-d82d6761b`'s. As in 3.2 the outputs
+stay untracked; `diff/` keeps the logs, the census and each set's `libmoar.log`, `load.log`, `sha256.txt`.
+**Pass condition: exit 0 for both sets; the census equal. Pass.**
+
