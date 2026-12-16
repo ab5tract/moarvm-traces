@@ -1187,3 +1187,21 @@ non-empty; all 174 census files and first outputs the same bytes as `cstr-d82d67
 stay untracked; `diff/` keeps the logs, the census and each set's `libmoar.log`, `load.log`, `sha256.txt`.
 **Pass condition: exit 0 for both sets; the census equal. Pass.**
 
+### 5.4 The unit tests, on `-Doptimize=safe`, and the dump's unit test
+
+`stage.sh unit`, 13:15:42-13:24:18 (`evidence2/unit/`), `po-raw/unit.sh` in the checkout's tree (2cc11ddcd +
+the held-back line; `commit.txt`):
+
+| Run | Selection | Options | Exit | Build Summary | repr-test |
+|---|---|---|---|---|---|
+| `four/` | `false` | | 0 | 93/93 steps; 411/423 tests passed (12 skipped) | 233 pass |
+| `four/` | control | | 0 | the same | 233 pass |
+| `four/` | head | | 0 | the same | 233 pass |
+| `four/` | `P6opaque` | | 0 | the same | 233 pass |
+| `safe/` | head | `-Doptimize=safe -Dstrip=false` | 0 | the same, no panic | 233 pass |
+| `dbgh/` | head | `-Ddebug-helpers=true` | 0 | 93/93 steps; 415/427 tests passed (12 skipped) | 237 pass |
+
+gc-test 62 pass, 5 skip; shim-test 13; hash-str-test 103 pass, 7 skip, in every run. repr-test has three tests
+more than in 3.3: the unit rows of 59a1c0a37 (P6bigint's bound, its free at once and its one-word body; OB237,
+OB234, OB238). **Pass conditions: every step passes; the dump's test passes. Pass (both rows).**
+
