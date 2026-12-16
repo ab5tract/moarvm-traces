@@ -1387,8 +1387,8 @@ them: attr_o_bind 2.15 s, attr_o_read 2.29, autoviv_type 2.10, autoviv_obj 1.96,
 
 **Instructions** (`po-raw/cost/instructions.sh <...>/cost/instructions 3`, 15:28:48-15:40:45; `instructions.tsv`,
 `settings.log` with each library's sha256; 384 runs, failed_runs 0): user-space instructions of the whole
-process, median of three runs a side (each side's min and max are within 0.02 % of its median in every row but
-`does` spesh, 0.13 %), in millions:
+process, median of three runs a side (each side's min and max are within 0.04 % of its median in every row but the
+starts, up to 0.09 %, and `does` spesh on the head, 0.11 %), in millions:
 
 | Kind | nospesh control (M) | nospesh head (M) | nospesh head/control | spesh control (M) | spesh head (M) | spesh head/control |
 |---|---:|---:|---:|---:|---:|---:|
