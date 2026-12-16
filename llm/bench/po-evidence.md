@@ -1325,3 +1325,53 @@ the job's scratch directory `e2/`):
 OB234's and OB235's leaks of 3.9 are gone (section 4's fixes); nothing else is reported. **Pass condition: no
 report other than those recorded on the C reference. Pass: no report at all.**
 
+### 5.11 The safe head under valgrind, in podman
+
+`po-raw/evidence/valgrind.sh evidence2/valgrind build nqp run` (`PO_EVIDENCE_NAME=evidence2`; the container
+recipe of `kb-valgrind.md`, `kb-valgrind-raw/kbv-*.sh` unchanged, image `localhost/kbv-ubuntu2404`, valgrind
+3.22.0). The host's `po-o-safe` links the host's C library and mimalloc, so the two sides are built in the
+container from `git archive` of HEAD 53703febc with the held-back line applied as a patch
+(`held-back-line.patch`), `-Doptimize=safe` and kbv-build.sh's `-Dmimalloc=false -Dstrip=false`:
+
+| Prefix | Selection | Build | nqp aedc16465 | Rakudo 96e42c25eb |
+|---|---|---|---|---|
+| `po-c-vsaf` | control (P6opaque C) | exit 0, 68 s | exit 0, 22 s | exit 0, 268 s |
+| `po-o-vsaf` | head (P6opaque Zig) | exit 0, 67 s | exit 0, 22 s | exit 0, 269 s |
+
+`moar --version` "2026.11-795-g53703febc" on both (`builds.tsv`). Each p6opaque program, spesh
+(`MVM_SPESH_BLOCKING=1`) and nospesh (`MVM_SPESH_DISABLE=1`), each side, the runner given `--full-cleanup` (both
+runners take it, section 5's header), valgrind `--leak-check=full --error-exitcode=99 --smc-check=all-non-file
+--partial-loads-ok=no` (kbv-run.sh's line), 14:59:07-15:23:27, the load under 2.0 before each (`summary.tsv`,
+one `.vg` report each):
+
+| Program | Setting | Control: exit, errors, in use at exit | Head: exit, errors, in use at exit | stdout |
+|---|---|---|---|---|
+| attrs | spesh | 0, 0, 0 bytes | 0, 0, 0 bytes | same, both |
+| attrs | nospesh | 0, 0, 0 bytes | 0, 0, 0 bytes | same, both |
+| autoviv | spesh | 99, 1 (possibly lost), 2,384 bytes in 8 blocks | 99, 1 (possibly lost), 2,688 bytes in 9 blocks | same, both |
+| autoviv | nospesh | 99, 1 (possibly lost), 2,688 bytes in 9 blocks | 99, 1 (possibly lost), 2,688 bytes in 9 blocks | same, both |
+| box | spesh | 0, 0, 0 bytes | 0, 0, 0 bytes | same, both |
+| box | nospesh | 0, 0, 0 bytes | 0, 0, 0 bytes | same, both |
+| mixin | spesh | 0, 0, 0 bytes | 0, 0, 0 bytes | same, both |
+| mixin | nospesh | 0, 0, 0 bytes | 0, 0, 0 bytes | same, both |
+| serial | spesh | 0, 0, 0 bytes | 0, 0, 0 bytes | same, both |
+| serial | nospesh | 0, 0, 0 bytes | 0, 0, 0 bytes | same, both |
+| errors | spesh | 0, 0, 0 bytes | 0, 0, 0 bytes | same, both |
+| errors | nospesh | 0, 0, 0 bytes | 0, 0, 0 bytes | same, both |
+
+**No invalid read or write, no use of an uninitialised value, no mismatched or invalid free in any of the 24
+reports** (none of valgrind's error kinds but the leak). Every run but autoviv frees every block ("All heap blocks
+were freed"). autoviv's one error, on both sides, is a leak kind `--leak-check=full` counts as an error: a
+loss record of blocks "possibly lost", allocated by glibc's `allocate_dtv` in `pthread_create` from
+`uv_thread_create` from `MVM_thread_run` (threads.c 186): the TLS vectors of the program's own threads
+(`nqp::threadrun`, four at a time, `p6opaque-autoviv.nqp` 290-295), not P6opaque.
+
+**The one-block difference (spesh, 8 against 9).** A short hunt (spec 4.2), its hypothesis written first
+(`valgrind/autoviv-repeat/hypothesis.txt`): H1, the count varies run to run on both sides with thread timing.
+Test: three more runs a side, alternating (`autoviv-repeat/run.sh`, `summary.tsv`): control 9, 9, 7 blocks,
+head 7, 8, 9 blocks, the same loss record and stack in every run, every stdout the control's. **H1 confirmed**:
+the counts overlap, 7 to 9 on each side; not a difference of the head.
+
+**Pass condition: no invalid read or write; leaks as the control's. Pass** (no invalid access; the same leak,
+the same stack, counts within the same run-to-run range).
+

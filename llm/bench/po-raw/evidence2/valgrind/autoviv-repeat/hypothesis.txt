@@ -1,0 +1,17 @@
+Written 2026-12-16 15:2x, before the probe below ran.
+
+Observation: p6opaque-autoviv under valgrind (--full-cleanup, --leak-check=full)
+reports one loss record on both sides, every run: blocks "possibly lost", allocated
+by glibc's allocate_dtv under pthread_create from uv_thread_create from
+MVM_thread_run (the program's nqp::threadrun; it starts four threads at a time).
+Counts: nospesh control 9 blocks / 2,688 bytes, head 9 / 2,688; spesh control
+8 / 2,384, head 9 / 2,688.
+
+H1: the number of such blocks varies from run to run on both sides (how many
+finished threads' DTVs are still in glibc's stack cache, and whether valgrind's
+scan finds a pointer to them, depends on thread timing), so the one-block
+difference in the spesh row is not a difference of the head.
+Test: three more runs a side of p6opaque-autoviv with MVM_SPESH_BLOCKING=1, the
+sides alternating. H1 holds if either side shows both 8 and 9 (or any spread
+covering the other side's count) and the loss record is the same on both;
+refuted if every control run gives 8 blocks and every head run 9.

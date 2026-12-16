@@ -1,0 +1,9 @@
+diff --git a/build/sources.list b/build/sources.list
+index 642af987d..a5fa2f425 100644
+--- a/build/sources.list
++++ b/build/sources.list
+@@ -242,3 +242,4 @@ src/zig/6model/reprs/VMArray.zig: src/6model/reprs/VMArray.c
+ src/zig/6model/reprs/P6int.zig: src/6model/reprs/P6int.c
+ src/zig/6model/reprs/P6num.zig: src/6model/reprs/P6num.c
+ src/zig/6model/reprs/P6str.zig: src/6model/reprs/P6str.c
++src/zig/6model/reprs/P6opaque.zig: src/6model/reprs/P6opaque.c

@@ -1,0 +1,56 @@
+2026-12-16 14:46:43 build po-c-vsaf -Dzig-reprs=VMArray,P6int,P6num,P6str start
+2026-12-16 14:47:52 build po-c-vsaf exit 0
+2026-12-16 14:47:52 build po-o-vsaf -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque start
+2026-12-16 14:49:00 build po-o-vsaf exit 0
+2026-12-16 14:49:00 nqp+rakudo po-c-vsaf start (rakudo 96e42c25eb)
+2026-12-16 14:53:50 nqp+rakudo po-c-vsaf exit 0
+2026-12-16 14:53:50 nqp+rakudo po-o-vsaf start (rakudo 96e42c25eb)
+2026-12-16 14:58:41 nqp+rakudo po-o-vsaf exit 0
+2026-12-16 14:59:07 run po-c-vsaf p6opaque-attrs spesh start; load 1.00
+2026-12-16 14:59:59 run po-c-vsaf p6opaque-attrs spesh exit 0, 52 s
+2026-12-16 14:59:59 run po-o-vsaf p6opaque-attrs spesh start; load 1.05
+2026-12-16 15:00:51 run po-o-vsaf p6opaque-attrs spesh exit 0, 52 s
+2026-12-16 15:00:51 run po-c-vsaf p6opaque-attrs nospesh start; load 1.02
+2026-12-16 15:03:45 run po-c-vsaf p6opaque-attrs nospesh exit 0, 174 s
+2026-12-16 15:03:45 run po-o-vsaf p6opaque-attrs nospesh start; load 1.04
+2026-12-16 15:06:41 run po-o-vsaf p6opaque-attrs nospesh exit 0, 176 s
+2026-12-16 15:06:41 run po-c-vsaf p6opaque-autoviv spesh start; load 1.06
+2026-12-16 15:07:01 run po-c-vsaf p6opaque-autoviv spesh exit 99, 20 s
+2026-12-16 15:07:01 run po-o-vsaf p6opaque-autoviv spesh start; load 1.04
+2026-12-16 15:07:21 run po-o-vsaf p6opaque-autoviv spesh exit 99, 20 s
+2026-12-16 15:07:21 run po-c-vsaf p6opaque-autoviv nospesh start; load 1.03
+2026-12-16 15:07:43 run po-c-vsaf p6opaque-autoviv nospesh exit 99, 22 s
+2026-12-16 15:07:43 run po-o-vsaf p6opaque-autoviv nospesh start; load 1.02
+2026-12-16 15:08:06 run po-o-vsaf p6opaque-autoviv nospesh exit 99, 23 s
+2026-12-16 15:08:06 run po-c-vsaf p6opaque-box spesh start; load 1.01
+2026-12-16 15:09:45 run po-c-vsaf p6opaque-box spesh exit 0, 99 s
+2026-12-16 15:09:45 run po-o-vsaf p6opaque-box spesh start; load 1.60
+2026-12-16 15:11:25 run po-o-vsaf p6opaque-box spesh exit 0, 100 s
+2026-12-16 15:11:25 run po-c-vsaf p6opaque-box nospesh start; load 1.22
+2026-12-16 15:13:59 run po-c-vsaf p6opaque-box nospesh exit 0, 154 s
+2026-12-16 15:13:59 run po-o-vsaf p6opaque-box nospesh start; load 1.08
+2026-12-16 15:16:34 run po-o-vsaf p6opaque-box nospesh exit 0, 155 s
+2026-12-16 15:16:34 run po-c-vsaf p6opaque-mixin spesh start; load 1.06
+2026-12-16 15:17:34 run po-c-vsaf p6opaque-mixin spesh exit 0, 60 s
+2026-12-16 15:17:34 run po-o-vsaf p6opaque-mixin spesh start; load 1.05
+2026-12-16 15:18:34 run po-o-vsaf p6opaque-mixin spesh exit 0, 60 s
+2026-12-16 15:18:34 run po-c-vsaf p6opaque-mixin nospesh start; load 1.15
+2026-12-16 15:20:01 run po-c-vsaf p6opaque-mixin nospesh exit 0, 87 s
+2026-12-16 15:20:01 run po-o-vsaf p6opaque-mixin nospesh start; load 1.03
+2026-12-16 15:21:30 run po-o-vsaf p6opaque-mixin nospesh exit 0, 89 s
+2026-12-16 15:21:30 run po-c-vsaf p6opaque-serial spesh start; load 1.01
+2026-12-16 15:21:43 run po-c-vsaf p6opaque-serial spesh exit 0, 13 s
+2026-12-16 15:21:43 run po-o-vsaf p6opaque-serial spesh start; load 1.00
+2026-12-16 15:21:56 run po-o-vsaf p6opaque-serial spesh exit 0, 13 s
+2026-12-16 15:21:56 run po-c-vsaf p6opaque-serial nospesh start; load 1.00
+2026-12-16 15:22:12 run po-c-vsaf p6opaque-serial nospesh exit 0, 16 s
+2026-12-16 15:22:12 run po-o-vsaf p6opaque-serial nospesh start; load 1.00
+2026-12-16 15:22:28 run po-o-vsaf p6opaque-serial nospesh exit 0, 16 s
+2026-12-16 15:22:28 run po-c-vsaf p6opaque-errors spesh start; load 1.00
+2026-12-16 15:22:42 run po-c-vsaf p6opaque-errors spesh exit 0, 14 s
+2026-12-16 15:22:42 run po-o-vsaf p6opaque-errors spesh start; load 1.08
+2026-12-16 15:22:56 run po-o-vsaf p6opaque-errors spesh exit 0, 14 s
+2026-12-16 15:22:56 run po-c-vsaf p6opaque-errors nospesh start; load 1.14
+2026-12-16 15:23:11 run po-c-vsaf p6opaque-errors nospesh exit 0, 15 s
+2026-12-16 15:23:11 run po-o-vsaf p6opaque-errors nospesh start; load 1.11
+2026-12-16 15:23:27 run po-o-vsaf p6opaque-errors nospesh exit 0, 16 s
