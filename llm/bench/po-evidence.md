@@ -1205,3 +1205,21 @@ gc-test 62 pass, 5 skip; shim-test 13; hash-str-test 103 pass, 7 skip, in every 
 more than in 3.3: the unit rows of 59a1c0a37 (P6bigint's bound, its free at once and its one-word body; OB237,
 OB234, OB238). **Pass conditions: every step passes; the dump's test passes. Pass (both rows).**
 
+### 5.5 The collector oracle
+
+`stage.sh oracle`, 13:24:35-13:40:12 (`evidence2/oracle/`): `po-raw/oracle-driver.sh`, group a, `po-c-orcl`
+against `po-o-orcl` (both `-Dgc-debug=1`), as 3.4:
+
+| Volume | Set | Tier | Exit | Seconds | Load before | Log lines | Raw logs (base-1 against head-1) |
+|---|---|---|---|---|---|---|---|
+| 10,000 | plain | 1 | 0 | 36 | 1.40 | 55 | same |
+| 10,000 | plain | 2 | 0 | 36 | 1.40 | 55 | same |
+| 10,000 | bad | 1 | 0 | 37 | 1.29 | 55 | same |
+| 10,000 | bad | 2 | 0 | 37 | 1.27 | 55 | same |
+| 100,000 | plain | 1 | 0 | 196 | 1.33 | 361 | same |
+| 100,000 | plain | 2 | 0 | 198 | 1.40 | 361 | same |
+| 100,000 | bad | 1 | 0 | 198 | 1.02 | 362 | same |
+| 100,000 | bad | 2 | 0 | 199 | 1.06 | 362 | same |
+
+**Pass condition: exit 0. Pass, 8 of 8.**
+
