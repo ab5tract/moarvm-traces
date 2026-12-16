@@ -18,7 +18,8 @@ Scripts:   po-raw/evidence/stage.sh (one stage of the gate at a time; master.log
            po-raw/spectest-driver.sh (PO_SPECTEST_ORDER added for six runs), po-raw/maketest-driver.sh,
            po-raw/unit.sh, po-raw/evidence/valgrind.sh, po-raw/evidence/marker.py, po-raw/cost/
 Raw:       po-raw/evidence/<stage>/, po-raw/cost/
-Status:    STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
+Status:    second pass at 817a08d33 in section 5 (2026-12-16); the first pass, below:
+           STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
            3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
            line not committed
 After:     the author ruled both fixed in the C; fixed at 9d6ce945b (OB234) and d362b00b2 (OB235), the
@@ -1123,3 +1124,51 @@ of `cfff11084`. Not rerun here: the `-Ddebug-helpers` unit row, the oracle, Raku
 spectest, the cleanup runs, the cost row (never run), a whole build with libatomic_ops, any build for ARM64
 or POWER (where the release and the acquire matter). No timing of the three ops was taken. A 32-bit build
 is no longer a thing to run: the header refuses it. Nothing runs under the expression JIT, by the ruling.
+
+## 5. Gate, second pass at `817a08d33`
+
+```
+Date:      2026-12-16 (CET)
+MoarVM:    zig-p6opaque at 6ac64ec3b and later commits that change the traces pointer only (2cc11ddcd, ...);
+           the library's source is the C reference's, 817a08d33 (po-interlude.md section 4, fifth run):
+           `git diff --stat 817a08d33 HEAD -- . ':!traces'` is empty. The tree: the held-back line in
+           build/sources.list (R11), uncommitted
+Sides:     as section 1: control po-c-base (P6opaque in C), head po-o-base (P6opaque in Zig), the same tree
+Roast:     9d4a9873ce59181809ab05b9b60995bbcb9d1430 (fetched 2026-12-16 11:59:58; po-raw/cref5/spectest-roast.txt)
+Runner:    /tmp/claude-1000/tune-zig-prefix/bin/nqp-m, <rakudo>/rakudo-m; nqp aedc16465, Rakudo 96e42c25eb.
+           Both runners take --full-cleanup as a VM option (rakudo src/vm/moar/runner/main.c 47, 328; nqp's
+           41, 239): `rakudo-m --full-cleanup -e 'say 42'` on po-o-base prints 42, exit 0
+Scripts:   section 1's; stage.sh and valgrind.sh with PO_EVIDENCE_NAME=evidence2
+Raw:       po-raw/evidence2/<stage>/ (master.log), po-raw/cost/
+```
+
+Every row of spec 4.1 is run again: the shared C changed under both sides after the first pass (section 4),
+so its results describe a different tree. The first pass (sections 1-4) is kept as it was written.
+
+### 5.1 The prefixes
+
+`stage.sh builds`, 12:00:12-12:07:20 (`evidence2/builds/`), at 6ac64ec3b + the held-back line, through
+`po-raw/build.sh` (`PB_BUILD_MAX_LOAD=12`):
+
+| Prefix | Options | Exit | Time | 1-min load before |
+|---|---|---:|---:|---:|
+| `po-c-base` | control | 0 | 47 s | 0.13 |
+| `po-c-orcl` | control, `-Dgc-debug=1` | 0 | 48 s | 0.77 |
+| `po-c-asan` | control, `-Dasan=true` | 0 | 107 s | 1.12 |
+| `po-o-base` | head | 0 | 39 s | 1.41 |
+| `po-o-orcl` | head, `-Dgc-debug=1` | 0 | 41 s | 1.26 |
+| `po-o-safe` | head, `-Doptimize=safe -Dstrip=false` | 0 | 68 s | 1.21 |
+| `po-o-dbgh` | head, `-Ddebug-helpers=true` | 0 | 39 s | 1.61 |
+| `po-f-base` | `-Dzig-reprs=false` | 0 | 39 s | 1.34 |
+
+Each `moar --version` "2026.11-792-g6ac64ec3b", JIT; each boots nqp (`say(42)`; `po-c-asan` through
+`kba-zz`'s nqp-m). The marker (`marker.py`): `po-c-base` VMArray, P6int, P6num, P6str Zig, P6opaque C;
+`po-o-base` and `po-o-dbgh` all five Zig; `po-f-base` all five C.
+
+### 5.2 The export set
+
+`stage.sh exports` (`evidence2/exports/`): `po-o-base` 3050 = `po-c-base` 3050; `po-o-orcl` 3052 = `po-c-orcl`
+3052 (`MVM_gc_debug_find_region`, `MVM_gc_debug_log_collection`); `po-o-safe` and `po-f-base` 3050 =
+`po-c-base`; `po-o-dbgh` 3051 = `po-o-base` + `MVM_dump_p6opaque`; `po-c-asan` 2476. Every list is
+byte-identical to the first pass's (3.1) and to `cstr-d82d6761b`'s. **Pass condition: equal. Pass.**
+
