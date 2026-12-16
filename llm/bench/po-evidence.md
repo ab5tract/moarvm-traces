@@ -1524,3 +1524,15 @@ One hunt, short: the valgrind row's one-block difference in autoviv's possibly-l
 first and confirmed by three more runs a side (7 to 9 blocks on each side). The C reference is `817a08d33`
 (po-interlude.md section 4, fifth run). Step 6 follows.
 
+### 5.14 Step 6: the held-back line committed
+
+The traces records committed first (the last pointer before the line: the layouts' build rows), then the line
+alone: **`555370bb3` "Build P6opaque from its Zig port by default"**, `git show --stat`: `build/sources.list | 1 +`
+and nothing else. After it `git diff --stat` prints nothing (the tree: `? traces` for the submodule's untracked
+files and the two untracked paths, as throughout).
+
+A default build of that commit, `po-d-base` (`po-raw/build.sh "po-d-base"`, no options; 16:37:47, exit 0, 46 s,
+load 0.46; `moar --version` "2026.11-799-g555370bb3"; `evidence2/default/check.txt`): the marker reads VMArray,
+P6int, P6num, P6str and **P6opaque Zig**; it boots nqp (`say(42)`); its export list, **3050** names, is
+byte-identical to `po-o-base`'s (`evidence2/default/exports-po-d-base.txt` against `evidence2/exports/`).
+

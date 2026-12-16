@@ -1,0 +1,5 @@
+po-d-base, the default options, built at 555370bb3 (the held-back line committed); tree clean
+2026-12-16 16:37:47 CET	po-d-base	exit 0	46s	load 0.46	opts 	This is MoarVM version 2026.11-799-g555370bb3 built with JIT support	555370bb3
+marker: po-d-base/lib/libmoar.so: VMArray Zig, P6int Zig, P6num Zig, P6str Zig, P6opaque Zig
+nqp-m -e 'say(42)': 42
+exports: 3050; cmp against evidence2/exports/exports-po-o-base.txt: equal
