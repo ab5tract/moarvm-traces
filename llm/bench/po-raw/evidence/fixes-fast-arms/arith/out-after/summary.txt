@@ -1,0 +1,15 @@
+2026-12-16 11:53:00 arith.raku; HEAD 817a08d33
+po-c-base: This is MoarVM version 2026.11-791-g817a08d33 built with JIT support
+po-c-base spesh (MVM_SPESH_BLOCKING=1): exit 0; 133 lines; lines not 'changed 0': 0; stderr 0 bytes; sha256 196e63453e978c6e
+po-c-base spesh-async (): exit 0; 133 lines; lines not 'changed 0': 0; stderr 0 bytes; sha256 196e63453e978c6e
+po-c-base nojit (MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1): exit 0; 133 lines; lines not 'changed 0': 0; stderr 0 bytes; sha256 196e63453e978c6e
+po-c-base nospesh (MVM_SPESH_DISABLE=1): exit 0; 133 lines; lines not 'changed 0': 0; stderr 0 bytes; sha256 196e63453e978c6e
+po-c-base spesh with MVM_SPESH_LOG: exit 0; stdout as the spesh run's; in the log: sp_add_I 15, sp_sub_I 12, sp_mul_I 9 instructions; 'JIT was successful' 517, 'JIT was not successful' 6; specialisations that hold one of the three ops: 9 JIT-compiled, 0 not; of the frames (block) 'running' 'arith' 'infix:<*>' 'infix:<->' 'infix:<+>' 
+po-o-base: This is MoarVM version 2026.11-791-g817a08d33 built with JIT support
+po-o-base spesh (MVM_SPESH_BLOCKING=1): exit 0; 133 lines; lines not 'changed 0': 0; stderr 0 bytes; sha256 196e63453e978c6e
+po-o-base spesh-async (): exit 0; 133 lines; lines not 'changed 0': 0; stderr 0 bytes; sha256 196e63453e978c6e
+po-o-base nojit (MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1): exit 0; 133 lines; lines not 'changed 0': 0; stderr 0 bytes; sha256 196e63453e978c6e
+po-o-base nospesh (MVM_SPESH_DISABLE=1): exit 0; 133 lines; lines not 'changed 0': 0; stderr 0 bytes; sha256 196e63453e978c6e
+po-o-base spesh with MVM_SPESH_LOG: exit 0; stdout as the spesh run's; in the log: sp_add_I 15, sp_sub_I 12, sp_mul_I 9 instructions; 'JIT was successful' 517, 'JIT was not successful' 6; specialisations that hold one of the three ops: 9 JIT-compiled, 0 not; of the frames (block) 'running' 'arith' 'infix:<*>' 'infix:<->' 'infix:<+>' 
+all 10 outputs identical (133 lines)
+exit 0

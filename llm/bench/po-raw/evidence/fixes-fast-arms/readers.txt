@@ -1,0 +1,108 @@
+OB238, the audit after 5ba35fe37 and 817a08d33 (MoarVM 817a08d33; it replaces
+fixes-acquire/readers.txt, the audit at 2683329be): every test of a big integer body's flag in
+src/ and src/zig, and what it reads.
+
+  grep -rn "MVM_BIGINT_IS_BIG\|smallint\.flag\|isBig(\|MVM_BIGINT_32_FLAG" src
+       (*.c *.h *.zig *.dasc *.expr), and "MVMP6bigintBody\|MVM_REPR_ID_P6bigint\|mp_int \*" for
+       code that reaches a body another way
+
+A "copy" is a local MVMP6bigintBody made by MVM_p6bigint_body_load (one acquire load of the word
+that holds the flag and the pointer; in Zig loadBigIntegerBody). A test of a copy's flag and a use
+of its pointer or value are of that one load.
+
+No reader of a live body in an object tests the flag and then loads the pointer or the value.
+What is left (C) is gc_cleanup and gc_free, on an object that no other thread has.
+
+A. Readers of a copy (the flag and the pointer or value are of one load)
+
+  src/6model/reprs/P6bigint.c
+    42   MVM_p6bigint_get_int64        held_body
+    175  get_int                       held_body
+    205  MVM_p6bigint_get_uint64       held_body (get_uint calls it)
+    265  serialize                     body = &held_body
+    332  unmanaged_size                held_body
+    101  free_held_big_integer         held_body, by value: what write_over_body loaded before its store
+  src/6model/reprs/P6opaque.c
+    2579, 2650   the spesh hook (the fold of a known object's unbox, signed and unsigned)   body = &held_body
+    3096         the dump                                                                   body = &held_body
+  src/debug/debugserver.c
+    2410  the attribute read            body = &held_body
+  src/core/interp.c
+    6255  sp_p6oget_bi                  held_body
+    6267  sp_p6oget_bu                  held_body
+    6650  sp_add_I                      a_held_body, b_held_body (5ba35fe37): the flags tested and the values
+    6684  sp_sub_I                      added, subtracted or multiplied are of one load of each operand. The
+    6718  sp_mul_I                      slow path gives the bodies in the objects to MVM_bigint_fallback_*,
+                                        which copies each once (bigintops.c below)
+    6748  sp_bool_I                     held_body
+  src/math/bigintops.c (f5457bcd1: every operand through load_bigint_body, once)
+    22    adjust_nursery                held_body (the result's body, which the thread has just stored)
+    65    force_bigint                  its parameter is a caller's copy (all 26 calls pass ba, bb or bc that
+                                        point at copies)
+    818   BIGINT_IS_NEGATIVE            its parameter is a caller's copy (MVM_bigint_shr)
+    276   MVM_bigint_abs, _neg                          source_held_body, taken after the allocation
+    302-  MVM_bigint_lcm (MVM_BIGINT_BINARY_OP)         a_held_body, b_held_body, after the allocation
+    336-  MVM_bigint_fallback_add, _sub, _mul           copies of the bodies they are given, at entry
+    369   MVM_bigint_add, _sub, _mul                    copies at entry, held across the allocation (MVMROOT2 a b)
+    418   MVM_bigint_or, _xor, _and                     after the allocation
+    467   MVM_bigint_gcd                                after the allocation
+    544   MVM_bigint_cmp                                at entry; no allocation
+    573   MVM_bigint_mod                                after the allocation
+    620-645  MVM_bigint_div                             b at entry, held across the allocation (MVMROOT2 a b);
+                                                        a after it, where it was first read
+    715   MVM_bigint_pow                                at entry; its allocations come after the last use
+    793   MVM_bigint_shl                                after the allocation
+    839   MVM_bigint_shr                                after the allocation
+    875   MVM_bigint_not                                after the allocation
+    905   MVM_bigint_expmod                          a, b, c at entry, held across the allocation (MVMROOT3)
+    1041  MVM_bigint_from_bigint                        after the allocation (19ac7e214)
+    1133  MVM_bigint_to_str                             at entry; its string is made after the last use
+    1203  MVM_bigint_to_num                             at entry
+    1511  MVM_bigint_div_num                            at entry
+    1586  MVM_bigint_rand                               the bound at entry, held across the allocation
+                                                        (MVMROOT2 type b)
+    1686  MVM_bigint_is_prime                           at entry
+    1861  MVM_bigint_is_big                             at entry
+    1877  MVM_bigint_bool                               at entry
+  src/jit/x64/emit.dasc
+    862-863   sp_p6oget_bi    one qword load; the flag is its low half, the value its high half (sar 32)
+    881-882   sp_p6oget_bu    the same
+    2571-2575 sp_add_I, sp_sub_I, sp_mul_I (5ba35fe37)   one qword load of each operand (TMP4, TMP3); the low
+                              half is compared with the flag, shr 32 gives the value, and the 32-bit add, sub
+                              or imul is on the two registers. The slow path calls MVM_bigint_fallback_*
+    2667-2668 sp_bool_I       one qword load; the low half is the flag, the word is the value or the pointer
+  src/zig/6model/reprs/p6opaque/spesh.zig
+    555-584   bigIntegerUnboxDecision   body = &held_body (loadBigIntegerBody)
+  src/zig/6model/reprs/p6opaque/dump.zig
+    195       held_big_integer_body (loadBigIntegerBody)
+
+B. Not readers of a body in an object
+
+  src/6model/reprs/P6bigint.h        nothing: the helpers' arms for 32-bit pointers, one of which tested the
+                                     value it was given, are gone (817a08d33)
+  src/6model/reprs/P6bigint.c 121    copy_to's test of its copy of the source
+  src/6model/reprs/P6bigint.c 165, 188   set_int and set_uint fill a local new value
+  src/jit/x64/emit.dasc 2510, 2529, 2612   stores of a small integer into an object the code has just made
+  src/zig/6model/test/*.zig          unit rows, one thread, their own objects
+
+C. Left: readers of a body in an object, and why each is safe or what it can give
+
+  src/6model/reprs/P6bigint.c 247 gc_cleanup, 255 gc_free
+      flag, then pointer, from the body in the object. The object is dead (gc_free), or its
+      owner is being freed (gc_cleanup, from P6opaque's gc_free of an object with a flattened
+      big integer): no other thread has it. Not ruled (the review's M2): neither tests for a
+      NULL pointer, so a body that is still zero, of an object that was allocated and never
+      given a value (a deserialization stub whose read threw before the store), is a NULL
+      mp_int there and mp_clear reads through it. Read, not run.
+
+D. Gone
+
+  src/jit/core_templates.expr sp_p6oget_bi and src/jit/macro.expr ^bigint_is_smallint (2683329be):
+      the expression JIT's flag load and value load. The emitter compiles the op (A).
+  src/core/interp.c and src/jit/x64/emit.dasc, the arm for two small integers of sp_add_I, sp_sub_I and
+      sp_mul_I (5ba35fe37): the flag and then the value, two 32-bit loads of each operand, which a write
+      between them could give a value that was not the tested flag's. Now one load of each (A).
+
+Out of scope (the author's project ruling of 2026-12-16): the expression JIT, which is on only with
+MVM_JIT_EXPR_ENABLE. The grep above finds no test of the flag in src/jit/*.expr; nothing more of it
+is looked at.

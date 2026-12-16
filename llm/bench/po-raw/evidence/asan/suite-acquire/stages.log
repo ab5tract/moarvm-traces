@@ -1,0 +1,6 @@
+2026-12-16 09:19:47 nqp-build start; load 0.90; nqp checkout aedc16465; moar This is MoarVM version 2026.11-788-g2683329be built with JIT support
+2026-12-16 09:20:33 nqp-build end exit 0; 47 s; reports 0; maps /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-asan/lib/libmoar.so;  
+2026-12-16 09:20:33 done
+2026-12-16 09:20:33 nqp-test-leaks start; load 1.27; jobs 4
+2026-12-16 09:20:52 nqp-test-leaks end exit 0; 19 s; reports 0; maps /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-asan/lib/libmoar.so; Files=150, Tests=13746, 17 wallclock secs ( 0.71 usr  0.21 sys + 58.73 cusr 20.83 csys = 80.48 CPU) Result: PASS
+2026-12-16 09:20:52 done

@@ -1,0 +1,6 @@
+2026-12-16 11:16:49 po-c-base: This is MoarVM version 2026.11-788-g2683329be built with JIT support
+arith.raku with MVM_JIT_DUMP_BYTECODE=1: exit 0; 517 frames dumped
+add: infix:<+>, moar-jit-0496.bin, 568 bytes, 142 instructions; the op's code 71 lines; lock, mfence or xchg in the frame: 1
+sub: infix:<->, moar-jit-0495.bin, 568 bytes, 142 instructions; the op's code 71 lines; lock, mfence or xchg in the frame: 1
+mul: infix:<*>, moar-jit-0494.bin, 569 bytes, 142 instructions; the op's code 71 lines; lock, mfence or xchg in the frame: 1
+exit 0

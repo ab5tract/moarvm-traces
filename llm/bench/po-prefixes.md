@@ -150,3 +150,27 @@ and `make -j12 install` (`po-raw/evidence/fixes-acquire/perl/`), as in the secti
 
 The other prefixes of the gate (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still the
 library of `cfff11084`.
+
+## After the review of the release and the acquire: three prefixes at 817a08d33 + the held-back line, and po-p-perl
+
+2026-12-16, `po-raw/build.sh` at its default load bound, after the small arms of `sp_add_I`, `sp_sub_I` and
+`sp_mul_I` came to load each operand's body once in the interpreter and the x64 emitter (`5ba35fe37`) and the
+body helpers lost their arms for 32-bit pointers (`817a08d33`), both OB238; po-evidence.md section 4.4. Rows
+in `builds.tsv` (11:22:24 to 11:23:49):
+
+| Prefix | Options | Exit | Time | 1-min load before | REPRs in Zig (the library's `MVM_zig_repr_ops`) |
+|---|---|---|---|---|---|
+| `po-c-asan` | `-Dzig-reprs=VMArray,P6int,P6num,P6str -Dasan=true` | 0 | 108 s | 0.50 | (not read) |
+| `po-c-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str` | 0 | 46 s | 1.00 | VMArray, P6int, P6num, P6str; P6opaque C |
+| `po-o-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque` | 0 | 39 s | 1.22 | all five |
+
+Every `moar --version`: "2026.11-791-g817a08d33", JIT: HEAD's library. The row of `po-o-base` before these
+three (11:19:49, "2026.11-789-gb9077e9ce", 47 s) is a trial build of the working tree before the two commits
+were made; the prefix was built again at `817a08d33`. The base pair runs nqp's stage0 (`say(6 * 7)`); exports
+3050 each, equal to the lists of the gate (`po-raw/evidence/fixes-fast-arms/exports/`).
+
+`po-p-perl` was removed and built again from a copy of the same tree by `perl Configure.pl --zig=/usr/bin/zig`
+and `make -j12 install` (`po-raw/evidence/fixes-fast-arms/perl/`), as in the sections above.
+
+The other prefixes of the gate (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still the
+library of `cfff11084`.

@@ -30,7 +30,10 @@ After:     the author ruled both fixed in the C; fixed at 9d6ce945b (OB234) and 
            and read with one load (19ac7e214): section 4.2. After the review of that (2026-12-16)
            the store is a release and the load an acquire (b981f199a), the operations of
            bigintops.c read each operand's body once (f5457bcd1), and sp_p6oget_bi has no
-           expression template (2683329be): section 4.3. The gate is not resumed here: the
+           expression template (2683329be): section 4.3. After the review of those
+           (2026-12-16) the small arms of sp_add_I, sp_sub_I and sp_mul_I load each operand's
+           body once (5ba35fe37) and the body helpers are for 64-bit pointers only
+           (817a08d33): section 4.4. The gate is not resumed here: the
            library's source changed, so the C reference runs a fifth time first
 ```
 
@@ -950,3 +953,173 @@ prefixes (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are s
 (with or without the expression JIT), the cleanup runs, the cost row (never run), a whole build with
 libatomic_ops, a 32-bit build, any build for ARM64 or POWER (where the release and the acquire matter).
 OB239 is recorded and not touched.
+
+### 4.4 After the review of 4.3: one load in the small arms of `sp_add_I`, `sp_sub_I`, `sp_mul_I`; 64-bit only (OB238)
+
+The review of 4.3's three commits found nothing critical: the three are correct. The author ruled on
+2026-12-16:
+
+- **I-a, fixed now.** The arm for two small integers of `sp_add_I`, `sp_sub_I` and `sp_mul_I` still read each
+  operand's flag and then its value, two 32-bit loads, in the interpreter and in the x64 emitter (4.3 listed
+  them as left): a racing write gives a wrong value.
+- **Project ruling: the hand-enabled JIT needs no attention.** In this tree that is the expression JIT
+  (`MVM_JIT_EXPR_ENABLE`, `src/jit/*.expr`). OB239 is out of scope and its code is left alone; no check runs
+  under the variable any more (none does below); `2683329be` stays as it is. The default x64 JIT
+  (`emit.dasc`, `graph.c`) is in scope.
+- **Project ruling: 32-bit is dropped.** New and touched code is for 64-bit pointers only.
+- Not ruled, and left: the review's other minors (`check-jit-tools.sh`, the cross-compile, the throw of
+  `MVM_bigint_pow` with the thread blocked, the wording of the template's comment).
+
+Two commits on `zig-p6opaque`, after the pointer `b9077e9ce`:
+
+- **`5ba35fe37`** (I-a; interp.c, emit.dasc). The interpreter's three ops copy each operand's body with
+  `MVM_p6bigint_body_load` (`a_held_body`, `b_held_body`) and test the flags and compute from the copies. The
+  emitter loads each body as one qword (the first operand into TMP4, the second into TMP3, which nothing
+  else in the arm holds), compares the low half with the flag, shifts right by 32 for the value, and does
+  the 32-bit `add`, `sub` or `imul` on the two registers. It is the same 32-bit operation on the same two
+  values as the one with a memory operand was, so the overflow flag that `jo` sends to the slow path is set
+  as before. The slow path is not changed: after the allocation it takes both operands again from their
+  registers (the allocation can move them), each from the body it holds (the replaced one, if there is
+  one), and passes the bodies in the objects to `MVM_bigint_fallback_add`, `_sub` or `_mul`, which copies
+  each once (`f5457bcd1`).
+- **`817a08d33`** (32-bit dropped; P6bigint.h, layout.zig). The arms for 32-bit pointers of
+  `MVM_p6bigint_body_store`, `_load` and `_store_small` are removed (`_store_big` had none), with the
+  comment's paragraph on that layout, and the same line of the Zig `loadBigIntegerBody`. Where they were:
+  `_Static_assert(sizeof(MVMP6bigintBody) == sizeof(AO_t) && sizeof(void *) == 8, ...)`, the form moar.c
+  has for `ALIGNOF` (the `MVM_STATIC_ASSERT` of jit/expr.h is a typedef of one name and is the expression
+  JIT's header), and in Zig a `comptime` assertion that `usize` is the size of the body. Nothing changes
+  in a 64-bit build, since the arms were compiled out: P6bigint.c's functions are the same instructions
+  (below). **No bytecode shape changes:** no op, operand or specialised instruction is added, removed or
+  resized. The struct's own `MVM_PTR_SIZE > 4` (which half is the flag on a big-endian machine) is upstream's
+  and not touched; no other 32-bit code was looked for.
+
+**The audit** (`fixes-fast-arms/readers.txt`, which replaces `fixes-acquire/readers.txt`: every
+`MVM_BIGINT_IS_BIG`, every test of the flag and every other way to a body in src/ and src/zig, at
+`817a08d33`). **No reader of a live body tests the flag and then loads the pointer or the value.** Left:
+`gc_free` and `gc_cleanup` (P6bigint.c), on an object that is dead or whose owner is being freed and that no
+other thread has (their missing NULL test, the first review's M2, is still not ruled: read, not run); and
+the emitter's stores of a small integer into an object it has just made, which are not reads.
+
+**The emitter's new code** (`fixes-fast-arms/disassembly/`, `emitter-arm.sh`: `arith.raku` under `po-c-base`
+with `MVM_SPESH_BLOCKING=1` and `MVM_JIT_DUMP_BYTECODE=1`; the first JIT-compiled specialisation of
+`Int`'s `infix:<+>`, `infix:<->` and `infix:<*>` that holds the op, disassembled whole
+(`emitter-after-add.s` and the two others) and the op's code cut out (`emitter-after-add-arm.s`; the same
+of the library before the change in `emitter-before-2683329be-*`). `rcx` and `rdx` are the two operands
+(each already moved to its replaced body, if it has one), `0x20` is the offset of the big integer in an
+`Int`:
+
+| Before (`2683329be`), `infix:<+>` | After (`817a08d33`) |
+|---|---|
+| `mov 0x20(%rcx),%r9d` | `mov 0x20(%rcx),%r9` |
+| `cmp $0xffffffff,%r9d` | `cmp $0xffffffff,%r9d` |
+| `jne` slow path | `jne` slow path |
+| `mov 0x20(%rdx),%r9d` | `mov 0x20(%rdx),%r8` |
+| `cmp $0xffffffff,%r9d` | `cmp $0xffffffff,%r8d` |
+| `jne` slow path | `jne` slow path |
+| `mov 0x24(%rcx),%r9d` | `shr $0x20,%r9` |
+| `add 0x24(%rdx),%r9d` | `shr $0x20,%r8` |
+|  | `add %r8d,%r9d` |
+| `jo` slow path | `jo` slow path |
+
+Four loads of 32 bits became two of 64. `infix:<->` has `sub %r8d,%r9d` and `infix:<*>` has
+`imul %r8d,%r9d` in the place of the `add`. With the addresses masked no other instruction of the three
+frames differs from before (each frame is 3 bytes longer: 571, 571 and 572 bytes for 568, 568 and 569;
+after the code comes the frame's table of addresses, which objdump prints as instructions and which is
+other addresses in every run). What follows the `jo` is as it was: the test for the cache's range on `r9d`, the
+cached object or the allocation and the two 32-bit stores into the new object, and at the slow path's
+label the allocation, both operands taken again from their registers, and the call of the fallback. No
+`lock`, `mfence` or `xchg` in the op's code. 517 frames were dumped; the three were found by the spesh log
+of the same run (`emitter-after.txt`).
+
+**The interpreter and the rest of the library** (`disassembly/compare.sh`, `compare.txt`, against round
+4's disassemblies in `round4/`):
+
+| Compiler, code | Against round 4 (`2683329be`), the addresses masked |
+|---|---|
+| clang (`po-c-base`), P6bigint.c's functions: `set_int`, `set_uint`, `copy_to`, `initialize`, `deserialize`, the getters | **identical** (963 lines): taking the 32-bit arms out changed no instruction |
+| clang, `MVM_interp_run` | 6,364 lines of diff in 22,187 (`clang-interp-run.diff`): the function's stack frame changed size (`sub $0x628,%rsp` is now `sub $0x618,%rsp`) and clang gave several registers other jobs, so most of the difference is displacements and register names all over the function, and the whole diff says little. The three ops were read instead (next rows) |
+| clang, `sp_add_I`, `sp_sub_I`, `sp_mul_I` in `MVM_interp_run` (`interp-sp_add_I-po-c-base.s` and the two others; round 4's in `round4/`) | each: round 4 had four 32-bit reads of the operands' bodies (`cmpl $0xffffffff,-0x18(%rax,%rbx,1)` and the same of the other operand, then `movslq -0x14(...)` of each value); now two 64-bit loads (`mov -0x18(%rcx,%r14,1),%rcx`, `mov -0x18(%rax,%r14,1),%rax`), then `cmp $0xffffffff,%ecx`, `cmp $0xffffffff,%edx` (a copy of `eax`), `sar $0x20` of each, and `add`, `sub` or `imul` on the two registers, with the same test that the 64-bit result fits 32 bits after it. No `lock`, `mfence` or `xchg` with memory. The slow path's block before the call of the fallback is the same instructions with other registers |
+| gcc 16.2.1, `P6bigint.o` (C11 atomics, not linked) | **identical** |
+| gcc, `interp.o` | 15,748 lines of diff in 22,089 (`gcc-interp.diff`), for the same reason: the frame is `sub $0x720,%rsp` for `sub $0x710,%rsp`, and 10,133 of the lines have a displacement from `rsp`. The file's two `lock` instructions are there in both rounds; none is new |
+
+`compare.sh` asks for identity and so ends with exit 1, as expected for `MVM_interp_run`.
+
+**The probe** (`fixes-fast-arms/arith/`: `arith.raku`, `run.sh`). `Int + Int`, `Int - Int` and
+`Int * Int` under Rakudo (`rakudo-m` with the prefix's library first and precompilation off): the
+specialiser lowers them to the three ops for `Int`, the only type with an integer cache here. 57 pairs of
+operands and 7 values taken twice as both operands, each computed 3,000 times in each of two passes and
+each result compared with the pair's first: two small integers with a result in the cache's range (-1 to
+14), just outside it, anywhere in 32 bits, and overflowing 32 bits into a big integer (2147483647 + 1,
+-2147483648 - 1, 46341 * 46341, 65536 * 32768, -2147483648 * -1, 65536 * -32768 which just fits); a big
+operand on the left, on the right and on both sides; a big result that is small again
+(2**64 - 2**64, 2**31 - 1); then a running value that goes from small to big and back with the result
+written over an operand, and three long sums. 133 lines of output. Run on the libraries before the change
+(`out-before-2683329be/`, the prefixes of 4.3) and after (`out-after/`):
+
+| Library | Setting | Before the change (`2683329be`) | After (`817a08d33`) |
+|---|---|---|---|
+| `po-c-base`, `po-o-base` | spesh, JIT (`MVM_SPESH_BLOCKING=1`) | exit 0, 133 lines, "changed 0" on every line | exit 0, the same bytes |
+| `po-c-base`, `po-o-base` | spesh, JIT, the default (no variable) | exit 0, the same bytes | exit 0, the same bytes |
+| `po-c-base`, `po-o-base` | spesh, no JIT (`MVM_SPESH_BLOCKING=1 MVM_JIT_DISABLE=1`) | exit 0, the same bytes | exit 0, the same bytes |
+| `po-c-base`, `po-o-base` | no spesh (`MVM_SPESH_DISABLE=1`) | exit 0, the same bytes | exit 0, the same bytes |
+| `po-c-base`, `po-o-base` | spesh, JIT, with `MVM_SPESH_LOG` | exit 0, the same bytes | exit 0, the same bytes |
+
+**All twenty outputs are the same 133 lines** (sha256 `196e63453e978c6e...`; `before-after.txt`: each of the ten
+outputs after identical to the one before), with no line whose count of changed results is not 0 and no
+byte on stderr. The spesh log of the fifth run says the ops were there and compiled: after the change, in
+either library, 15 `sp_add_I`, 12 `sp_sub_I` and 9 `sp_mul_I` instructions in the log, in the
+specialisations of `arith`, `running`, the mainline's blocks and `Int`'s `infix:<+>`, `infix:<->` and
+`infix:<*>`; the nine specialisations that hold one of the ops after optimisation are all JIT-compiled ("JIT
+was successful"), none refused. So the blocking run goes through the emitter's new code for small and
+small, for the overflow (the `jo` to the slow path) and for big operands (the `jne`), the no-JIT run through
+the interpreter's three ops, and the no-spesh run through `MVM_bigint_add`, `_sub` and `_mul`.
+
+**Prefixes rebuilt** at `817a08d33` + the held-back line through `po-raw/build.sh` (`builds.tsv`, 11:22:24 to
+11:23:49 on 2026-12-16): `po-c-asan` 108 s, `po-c-base` 46 s, `po-o-base` 39 s, each exit 0; `moar --version`
+"2026.11-791-g817a08d33", HEAD's library. (The row of `po-o-base` at 11:19:49, "2026.11-789-gb9077e9ce", is a
+trial build of the working tree before the two commits; the prefix was built again.)
+
+**The ASan row again** (`stage.sh asan`, the full stage, on the rebuilt `po-c-asan`: 11:23:49 to 11:27:28,
+exit 0). Round 4's run is kept as `asan/programs-acquire/` and `asan/suite-acquire/`; `asan/programs/` and
+`asan/suite/` are this run. Twelve program runs (six programs, spesh and nospesh): each exit 0, no report,
+stdout the control's of 3.2. nqp built again in the scratch directory (exit 0, 47 s, no report); `make test`
+with LeakSanitizer on: Files=150, Tests=13746, PASS, no report, the per-file verdicts those of 3.9 (`cmp`). No
+report file after the stage.
+
+The probe of the rebinds (`asan/bigint-rebind/out-fast-arms/`, `summary.txt`), on `po-c-asan` with
+LeakSanitizer, nospesh: kinds int, uint, copy, shrink at N = 1, 2, 1000, and the four at 1000 with
+`--full-cleanup`: **each exit 0, no report**, the values those of the earlier records.
+
+**The checks** (`po-raw/evidence/fixes-fast-arms/`, `checks.sh` and `checks.log`, 11:27:31 to 11:55:27 on
+2026-12-16; the gate's own directories are left as they were, but for `po-p-perl`). Libraries, unit rows
+and the Perl build are all HEAD's tree (`817a08d33` + the held-back line). None runs with
+`MVM_JIT_EXPR_ENABLE`.
+
+| Check | Result |
+|---|---|
+| exports (`exports/`) | `po-o-base` equal to `po-c-base`, **3050** names each; each equal to `cstr-d82d6761b`'s list and to 3.1's; `po-c-asan` 2476, equal to 3.1's. No new exported name |
+| `diff.sh --programs=p6opaque`, four settings, `po-c-base` against `po-o-base` (`diff/`, 11:27:31 to 11:31:50) | **exit 0**, identical, cross-read identical, spesh census identical |
+| `diff.sh --programs=all`, four settings (11:31:50 to 11:44:53) | **exit 0**, identical, cross-read identical, spesh census identical |
+| the census (`diff/census.txt`, `census-check.sh`) | the 27 census files of the base equal to the head's; no stderr file non-empty; every census file and every first output the same bytes as `cstr-d82d6761b`'s (none "NOT AS BEFORE") |
+| `unit.sh`, four selections (`unit/`, 11:44:53 to 11:49:43) | each exit 0, 93/93 steps, **411/423** tests passed (12 skipped): repr-test 233, shim-test 13, gc-test 62 pass 5 skip, hash-str-test 103 pass 7 skip |
+| `unit.sh`, the head selection with `-Doptimize=safe -Dstrip=false` (`unit-safe/`, 11:49:43 to 11:51:26) | exit 0, 93/93 steps, 411/423, the same four counts |
+| nqp `make test` (`maketest/`) | `po-o-base` and `po-c-base`: Files=150, Tests=13746, PASS; the verdict lists identical to each other and to 3.5's |
+| the add, sub and mul probe (`arith/`, 11:53:00 to 11:53:25) | above: ten outputs, each identical to the one before the change |
+| Perl `Configure.pl --zig` in a copy of the source (`perl/`; `source-copy.sh`; the checkout is not touched) | `perl Configure.pl --zig=/usr/bin/zig --prefix=<MoarVM>/.superpowers/pb/po-p-perl && make -j12 install`: exit 0 (19 s); `MVM_USE_MIMALLOC` defined; the marker reads all five REPRs Zig; exports 3050, equal to `po-o-base`'s; nqp's stage0 prints 42 under it (`perl/stage0.txt`, and under the base pair); nqp `make test` Files=150, Tests=13746, PASS, verdicts identical to `po-o-base`'s |
+| gcc 16.2.1 compile of the changed C in a copy of the source (`gcc/`, `gcc-compile.sh`, `summary.txt`), not linked | under C11 atomics (`perl Configure.pl`) and under libatomic_ops (`--no-c11-atomics --no-mimalloc`), with `-Werror` put before the Makefile's `-Wall -Wextra` (which turns `-Wclobbered` on: `gcc -Q --help=warnings`): P6bigint.o, bigintops.o, interp.o, P6opaque.o, debugserver.o and jit/x64/emit.o (emit.c made again from emit.dasc) each compile, exit 0, **0 warnings** in both; the `_Static_assert` holds in both; no `lock`, `mfence` or `xchg` with memory in P6bigint.o or bigintops.o in either |
+| the disassemblies (`disassembly/`, 11:55:20 to 11:55:27; `compare.sh` again after its window on the three ops was widened) | above: the emitter's code for the three ops; P6bigint.c's functions identical under clang and gcc; the interpreter's three ops with two 64-bit loads for four 32-bit reads |
+
+No unit row is added: in one thread nothing changes (the probe above is the check of that), and a row with
+a second thread has no power (4.2). The outputs of the two `diff.sh` runs stay in the scratch directory;
+`diff/` keeps the logs, the census and each directory's `libmoar.log`, `load.log` and `sha256.txt`.
+`po-p-perl` was removed and built again by this check: it is the library of HEAD's tree (`moar --version`
+"2026.11": the copy has no git).
+
+**What this does not do.** The gate is not resumed and the held-back line is not committed. The C reference
+must run again on the new source before the gate's rows are: since `cfff11084` the shared C has changed in
+P6bigint.c and P6bigint.h, bigintops.c, the interpreter, the x64 emitter and the expression templates. The
+gate's other prefixes (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still the library
+of `cfff11084`. Not rerun here: the `-Ddebug-helpers` unit row, the oracle, Rakudo's `make test`, the
+spectest, the cleanup runs, the cost row (never run), a whole build with libatomic_ops, any build for ARM64
+or POWER (where the release and the acquire matter). No timing of the three ops was taken. A 32-bit build
+is no longer a thing to run: the header refuses it. Nothing runs under the expression JIT, by the ruling.

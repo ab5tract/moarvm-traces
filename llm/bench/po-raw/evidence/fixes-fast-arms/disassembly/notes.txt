@@ -1,0 +1,23 @@
+The emitter (emitter-arm.sh, emitter-before-2683329be.txt, emitter-after.txt)
+  emitter-<label>-<op>.s      the whole JIT-compiled frame of Int's infix:<+>, infix:<-> or infix:<*>
+  emitter-<label>-<op>-arm.s  the op's code cut out of it
+  The before arms were cut again from the before frames with the script's final window (it took one
+  instruction less at each end when the library before the change was run); the frames are that run's.
+  With the addresses masked the frames before and after differ in the arm only:
+      mov 0x20(%rcx),%r9d  ->  mov 0x20(%rcx),%r9          the first operand: flag and value in one load
+      mov 0x20(%rdx),%r9d  ->  mov 0x20(%rdx),%r8          the second
+      cmp $0xffffffff,%r9d ->  cmp $0xffffffff,%r8d
+      mov 0x24(%rcx),%r9d; add 0x24(%rdx),%r9d  ->  shr $0x20,%r9; shr $0x20,%r8; add %r8d,%r9d
+  (sub and imul alike). After the last instruction of a frame objdump goes on through the frame's
+  table of addresses and prints it as instructions; those lines differ with every run and are not code.
+
+The interpreter and the library (compare.sh, compare.txt, round4/)
+  P6bigint.c's functions: identical to round 4 under clang, and gcc's P6bigint.o identical.
+  MVM_interp_run as a whole is not comparable line by line: its stack frame changed size (clang
+  sub $0x628,%rsp -> sub $0x618,%rsp; gcc sub $0x710,%rsp -> sub $0x720,%rsp), which moves the
+  displacements from rsp all over the function, and clang gave several registers other jobs.
+  clang-interp-run.diff and gcc-interp.diff are kept for what they are. The three ops:
+  interp-sp_<op>_I-po-c-base.s against round4/interp-sp_<op>_I-po-c-base.s, the 140 instructions
+  before the call of the fallback. Round 4: cmpl $0xffffffff,-0x18(%rax,%rbx,1) and the same of the
+  other operand, then movslq -0x14(...) of each. Now: mov -0x18(%rcx,%r14,1),%rcx and
+  mov -0x18(%rax,%r14,1),%rax, then the compares of the low halves and sar $0x20 of each.

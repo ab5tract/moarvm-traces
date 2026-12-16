@@ -63,3 +63,7 @@
 2026-12-16 09:20:33 asan nqp-build exit 0
 2026-12-16 09:20:52 asan nqp-test (leaks) exit 0
 2026-12-16 09:23:25 asan end exit 0; load 1.16 1.17 0.72
+2026-12-16 11:23:49 asan start; load 1.16 0.77 0.39; HEAD 817a08d33; diff:  2 files changed, 2 insertions(+), 1 deletion(-)
+2026-12-16 11:24:36 asan nqp-build exit 0
+2026-12-16 11:24:55 asan nqp-test (leaks) exit 0
+2026-12-16 11:27:28 asan end exit 0; load 1.64 1.31 0.70

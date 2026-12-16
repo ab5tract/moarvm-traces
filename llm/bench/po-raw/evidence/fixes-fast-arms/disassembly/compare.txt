@@ -1,0 +1,36 @@
+po-c-base: This is MoarVM version 2026.11-791-g817a08d33 built with JIT support
+
+== clang (zig cc), po-c-base, -Doptimize=fast
+P6bigint.c's functions (set_int, set_uint, copy_to, initialize, deserialize, the getters): IDENTICAL to round 4 with the addresses masked (963 lines)
+MVM_interp_run (sp_add_I, sp_sub_I, sp_mul_I): DIFFERS from round 4: 6364 lines of diff in 22187
+barrier instructions (lock, mfence, xchg with memory) in P6bigint.c's functions: 0
+
+sp_add_I in MVM_interp_run (interp-sp_add_I-po-c-base.s, round4/interp-sp_add_I-po-c-base.s: the 140 instructions before the call of MVM_bigint_fallback_add), round 4 / now: 32-bit reads of a half of an operand's body (cmpl of the flag in memory, movslq of the value) 4 / 0; 64-bit loads of an operand's body 0 / 2; lock, mfence or xchg with memory 0 / 0
+  7ffd6e:	mov    -0x18(%rcx,%r14,1),%rcx
+  7ffd73:	mov    -0x18(%rax,%r14,1),%rax
+  7ffd78:	cmp    $0xffffffff,%ecx
+  7ffd83:	cmp    $0xffffffff,%edx
+  7ffd8c:	sar    $0x20,%rcx
+  7ffd90:	sar    $0x20,%rax
+  7ffd97:	add    %rcx,%rbx
+sp_sub_I in MVM_interp_run (interp-sp_sub_I-po-c-base.s, round4/interp-sp_sub_I-po-c-base.s: the 140 instructions before the call of MVM_bigint_fallback_sub), round 4 / now: 32-bit reads of a half of an operand's body (cmpl of the flag in memory, movslq of the value) 4 / 0; 64-bit loads of an operand's body 0 / 2; lock, mfence or xchg with memory 0 / 0
+  800026:	mov    -0x18(%rcx,%r14,1),%rcx
+  80002b:	mov    -0x18(%rax,%r14,1),%rax
+  800030:	cmp    $0xffffffff,%ecx
+  80003b:	cmp    $0xffffffff,%edx
+  800044:	sar    $0x20,%rcx
+  800048:	sar    $0x20,%rax
+  80004f:	sub    %rax,%rbx
+sp_mul_I in MVM_interp_run (interp-sp_mul_I-po-c-base.s, round4/interp-sp_mul_I-po-c-base.s: the 140 instructions before the call of MVM_bigint_fallback_mul), round 4 / now: 32-bit reads of a half of an operand's body (cmpl of the flag in memory, movslq of the value) 4 / 0; 64-bit loads of an operand's body 0 / 2; lock, mfence or xchg with memory 0 / 0
+  800226:	mov    -0x18(%rcx,%r14,1),%rcx
+  80022b:	mov    -0x18(%rax,%r14,1),%rax
+  800230:	cmp    $0xffffffff,%ecx
+  80023b:	cmp    $0xffffffff,%edx
+  800244:	sar    $0x20,%rcx
+  800248:	sar    $0x20,%rax
+  80024f:	imul   %rcx,%rbx
+
+== gcc (the Perl build's compiler), C11 atomics, objects not linked
+P6bigint.o: IDENTICAL to round 4
+interp.o: 15748 lines of diff in 22089 with the addresses masked (gcc-interp.diff); of them lock, mfence or xchg with memory: 0
+barrier instructions in gcc's MVM_interp_run and P6bigint.o, round 4 / now: 2 / 2 and 0 / 0
