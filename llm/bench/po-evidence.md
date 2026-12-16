@@ -18,7 +18,8 @@ Scripts:   po-raw/evidence/stage.sh (one stage of the gate at a time; master.log
            po-raw/spectest-driver.sh (PO_SPECTEST_ORDER added for six runs), po-raw/maketest-driver.sh,
            po-raw/unit.sh, po-raw/evidence/valgrind.sh, po-raw/evidence/marker.py, po-raw/cost/
 Raw:       po-raw/evidence/<stage>/, po-raw/cost/
-Status:    second pass at 817a08d33 in section 5 (2026-12-16); the first pass, below:
+Status:    second pass at 817a08d33 in section 5 (2026-12-16): every row passes (5.13), the held-back
+           line committed (5.14); the first pass, below:
            STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
            3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
            line not committed
@@ -1500,4 +1501,26 @@ smaller); six rows' RSS intervals lie below 1 (the attribute kinds; the head sma
 above. The unpadded pair alone
 (the last column) differs from the layouts' mean by up to 16 % (spesh `attr_o_bind`, 1.162): the single-layout
 figure the eight layouts exist to avoid. Recorded; the row has no bar.
+
+### 5.13 The outcome of the second pass (Step 5)
+
+**Every row with a condition passes; the gate passes.** The tree: 817a08d33's library + the held-back line.
+
+| Row (spec 4.1) | Pass condition | Result |
+|---|---|---|
+| 5.2 the export set | equal | pass: 3050 a side (orcl 3052, dbgh 3051), every list as the first pass's |
+| 5.3 `diff.sh` all and p6opaque, four settings; the census | exit 0 for both; equal | pass |
+| 5.4 unit tests, four selections and `-Doptimize=safe`; the dump test | every step passes | pass: 411/423, 415/427 with the dump |
+| 5.5 the collector oracle | exit 0 | pass, 8/8 |
+| 5.6 nqp and Rakudo `make test` | the control's per-file verdicts | pass |
+| 5.7 the spectest (roast `9d4a9873ce59`, six runs) | zero new failures | pass: six identical lists |
+| 5.8 `cleanup.sh` plain and `--stress`, 20 runs | every run passes but OB61 | pass, 240/240 |
+| 5.9 Perl `Configure.pl --zig`, nqp `make test` | builds; the head's results | pass |
+| 5.10 ASan with LeakSanitizer on the control | no report but the recorded | pass: no report |
+| 5.11 the safe head under valgrind, in podman | no invalid read or write; leaks as the control's | pass: no invalid access; the same thread-TLS leak on both sides (H1) |
+| 5.12 cost: instructions per kind; wall and RSS over eight layouts | recorded, no bar | recorded |
+
+One hunt, short: the valgrind row's one-block difference in autoviv's possibly-lost count (5.11), H1 written
+first and confirmed by three more runs a side (7 to 9 blocks on each side). The C reference is `817a08d33`
+(po-interlude.md section 4, fifth run). Step 6 follows.
 
