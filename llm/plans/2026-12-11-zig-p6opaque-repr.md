@@ -323,21 +323,23 @@ the baseline to compare against is `po-base.md` section 10.
 
 ## Outcome
 
-Written at Task 8 Step 1 (2026-12-16). P6opaque is in Zig, the hook and the dump included, and is the
+Written at Task 8 Step 1 (2026-12-16) and brought up to date with Task 8's code fix wave (`52b1f16cd` ...
+`bce81db8a`, `po-evidence.md` section 6). P6opaque is in Zig, the hook and the dump included, and is the
 default selection since `555370bb3`; the gate passed on its second pass. Where the built port differs from
 the spec: the spec's Errata. MoarVM commits on `zig-p6opaque` (base `0db6c385c`), not counting the commits
-that only move the traces pointer; the records are under `traces/llm/bench/`.
+that only move the traces pointer (Task 1's one commit is such a pointer); the records are under
+`traces/llm/bench/`.
 
 | Task | MoarVM commits | Result |
 |---|---|---|
-| 1 Records | `073598196` (traces `c68dda3`) | prefixes `po-r-base`/`-asan`/`-dbug`, `po-f-base` at `0db6c385c` (3,047 exports); one probe per candidate under `ob-repro/P6O-*`; OB201-OB216 registered; the amendment approved with R14-R19 (`po-interlude.md` sections 1-2) |
+| 1 Records | none: `073598196` moves the traces pointer only (traces `c68dda3`) | prefixes `po-r-base`/`-asan`/`-dbug`, `po-f-base` at `0db6c385c` (`po-r-base`: 3,047 exports); one probe per candidate under `ob-repro/P6O-*`; OB201-OB216 registered; the amendment approved with R14-R19 (`po-interlude.md` sections 1-2) |
 | 2 Interlude fixes | `b6250b905` ... `f9781d4a8` (18 fixes, one per root cause; new ops 974-976); fix wave `586313d49` (R23), `07e21f294`, `5b1767821`, `6b556bd1d`; R24 `f5e3e1b30`, `4af5a87b0` | each row failed on its parent and passed on its fix; each before/after comparison as the amendment listed; Step 6 stopped once (`S02-names/name.t`, OB218/OB219, R24), then clean: C reference `4af5a87b0` (`po-interlude.md` sections 3-5) |
 | 3 C baseline | `31584addd`, `1e1430b5f`; R26-R30 `27e61ceb1`, `c4238bbb2`, `f95602a80`; review follow-ups `0e1f7633c`, `f8c28e96f`, `ac176277d` | six programs, `--settings`, `--ops=p6opaque`, the vtable dump, 31 layout probes; the old sets byte-identical; the P6opaque set repeatable on four settings; C reference `f95602a80` (third run) (`po-base.md`, section 10) |
 | 4 The port but the hook | `ee56a12f8`, `3845fb5d0`, `f31c3b2bc`, `5ee2908fd`, `b28bfe3db`; fix wave `3e08f1f5d`, `abbf7a87e`, `0e7b92710` | twin tests pass in the control selection; repr-test 221/221 in four selections and on `-Doptimize=safe`; the head boots; exports equal (3,049); nqp `make test` passes; `diff.sh --settings=nospesh` exit 0 for all and p6opaque; R33 (`po-port.md`) |
-| 5 The hook | `4b7e3a4d9`, `4707038b4`, `8d4f9bac0`, `ba87694e2`, `dbc6059c5`; P6 family siblings `fe93b36b6`, `73015a25d`; OB225 in C `f398ebefa`, `01f6c438a`, `b0d6c6d90`, `0bbe7c736`, `143455958`, `4c15b2a89`; the marker `2e665f7dd`, `8f3ef42b1`; OB233 (a) `d652a39bc`, `d82d6761b` | census equal line for line on four settings, both sets; every arm count equal to the C reference's; OB225 fixed at every site; `MVM_zig_repr_ops` (3,050 exports); C reference `d82d6761b` (fourth run) (`po-spesh.md`) |
+| 5 The hook | `4b7e3a4d9`, `4707038b4`, `8d4f9bac0`, `ba87694e2`, `dbc6059c5`; P6 family siblings `fe93b36b6` (tests), `73015a25d` (the Zig hooks); OB225 in C `f398ebefa`, `01f6c438a`, `143455958`, `0bbe7c736`, with its tests `b0d6c6d90` and the Zig hooks' comments `4c15b2a89`; the marker `2e665f7dd`, `8f3ef42b1`; OB233 (a) `d652a39bc`, `d82d6761b` | the census (of the spesh runs; census files exist for spesh only) equal line for line, both sets, and the four settings print the same lines; every arm count equal to the C reference's; OB225 fixed at every site; `MVM_zig_repr_ops` (3,050 exports) (`po-spesh.md`); C reference `d82d6761b` (fourth run, `po-interlude.md` section 4) |
 | 6 The dump | `781b57a8d` (red as a commit), `11c4e1901`, `fcf2d15e0`, `c1324b6d9`, `6c3b391cb`; fix wave `6a13e4869`, `1adadb866`, `d9ba7d382`, `a04c326bb` (OB228-OB231 in C), `607172f42`, `be0cf7b22` (OB232), `4c3ab3384`, `edc931716`, `7eecc5948` | the Zig dump prints the C's 1952 bytes under gdb; `-Ddebug-helpers=true` adds `MVM_dump_p6opaque` and nothing else; a Perl `--debug --zig` build links and exports it (`po-dump.md`) |
-| 7 The gate | OB234 `9d6ce945b` (`c4e847233`, `87cc76f7e`, `a09dc3288` reverted by `c853263d2`, `a9b1c57f2`, `52d07eb51`; `8b47532f1`), OB235 `d362b00b2`, OB237 `ec1848876`, OB238 `19ac7e214`, `01d8fc6c9`, `59a1c0a37`, `b981f199a`, `f5457bcd1`, `2683329be`, `5ba35fe37`, `817a08d33`; the line `555370bb3` | first pass stopped at the ASan row (OB234, OB235); after the fixes the fifth C reference run, clean: **C reference `817a08d33`**; second pass: every row passes (`po-evidence.md` 5.13); the held-back line committed alone; a default build exports the head's 3,050 names with P6opaque Zig |
-| 8 Docs and review | `325212caf` (docs/zig-build.md, tools/bench/repr/README.md); this Outcome and the spec's Errata in traces | Step 1 done; Steps 2-5 (the whole-branch review, the comprehension check, the fix wave, the preserved ledger and review) follow |
+| 7 The gate | OB234 `9d6ce945b` (`c4e847233`, `87cc76f7e` and `a09dc3288`, reverted: `a09dc3288` by `c853263d2`, `87cc76f7e` by `a9b1c57f2`, `c4e847233` by `52d07eb51`; `8b47532f1`), OB235 `d362b00b2`, OB237 `ec1848876`, OB238 `19ac7e214`, `01d8fc6c9`, `59a1c0a37`, `b981f199a`, `f5457bcd1`, `2683329be`, `5ba35fe37`, `817a08d33`; the line `555370bb3` | first pass stopped at the ASan row (OB234, OB235); after the fixes the fifth C reference run, clean: **C reference `817a08d33`**; second pass: every row passes (`po-evidence.md` 5.13); the held-back line committed alone; a default build exports the head's 3,050 names with P6opaque Zig |
+| 8 Docs and review | `325212caf` (docs/zig-build.md, tools/bench/repr/README.md); code fix wave `52b1f16cd` (`MIN_VERSION` 24), `7bf7c1154` (its Zig mirror), `b169c3420` (C comments), `a3d188b9d` (`repr.Ops`'s doc comment), `5bb5ebb22` (`elems` through another REPR's table, awaiting the author's ruling), `bce81db8a` (the comprehension check's findings, names, citations); this Outcome, the spec's Errata and the records' fixes in traces | Steps 1-3 done (no Critical finding); Step 4: the code fix wave (`po-evidence.md` section 6: exports 3,050 on all three bases, nqp `make test`, unit tests 411/423 and 415/427, `diff.sh` exit 0 all and p6opaque, census equal, `zig fmt`, gcc `-Werror` on the changed C, Rakudo boots; the u32 JIT probe: not real) and the records' fixes; the I2 ruling: `MIN_VERSION` 24, a version-23 file is refused; the wave changed library C (`52b1f16cd`, `b169c3420`), so a sixth C reference run follows and the C reference stands at `817a08d33` until it; Step 5 follows |
 
 **The gate's second pass** (`po-evidence.md` section 5, at the library of `817a08d33` + the held-back line,
 control `-Dzig-reprs=VMArray,P6int,P6num,P6str` against head `...,P6opaque`, roast `9d4a9873ce59`): exports
@@ -352,15 +354,22 @@ H1 confirmed: the autoviv thread-TLS count varies 7 to 9 on both sides).
 
 - *Instructions* (`perf stat` user instructions of the whole process, median of three, head over control):
   startups equal within 0.1 %; object attributes equal to the instruction; native reads 0.5 to 2 % fewer
-  (str 1.4 to 1.9 %); int binds of 8 and 16 bits 0.4 to 1.1 % more; auto-vivification of a type object 0.9 %
+  (str 1.5 to 1.9 %); int binds of 8 and 16 bits 0.4 to 1.1 % more; auto-vivification of a type object 0.9 %
   (nospesh) and 1.9 % (spesh) more, of an object 1.9 % and 3.8 % more; allocation on both nursery sizes 0.2 to
   0.3 % more; `does` and `but` 0.05 to 0.16 % more. Range 0.981 (spesh `attr_s_read`) to 1.038 (spesh
   `autoviv_obj`).
 - *Wall and RSS over eight layouts a side* (five rounds a setting, bootstrap intervals): no kind's seconds or
   wall interval excludes 1 in either setting; the head's means lie between 0.966 (nospesh `attr_s_bind`) and
-  1.032 (spesh `attr_o_bind`), intervals 4 to 10 points wide. The largest resident set is the same within
+  1.032 (spesh `attr_o_bind`), intervals 2 to 10 points wide. The largest resident set is the same within
   0.4 % for every kind but nospesh `attr_o_bind` (0.985, the head smaller); six RSS intervals lie below 1,
-  none above. The unpadded pair alone differs from the layouts' mean by up to 16 %.
+  none above. The unpadded pair alone can mislead: at spesh `attr_o_bind` seconds it reads 1.162, 16 % from
+  parity and 12.7 % from that row's layouts mean (1.032), the largest distance of any row.
 
 **Open after the campaign** (register only or not ruled): OB61, OB203's type-object case (R20), OB209 (no
-route), OB217, OB220, OB224, OB226, OB227, OB233 (b), OB236; OB239 out of scope (R34); OB234's race between a reader and the free at once, accepted.
+route), OB211's other sites without a check (R7: a check only where a probe reaches), OB217, OB220, OB224,
+OB225's case of a type given its container spec after a routine was specialised (the hooks' decline leaves
+no guard; by the code, not probed), OB226, OB227, OB233 (b), OB236, OB238's M2 (`gc_free` and `gc_cleanup`
+of P6bigint read a dead body with no NULL test; not ruled), the serialization writer of OB235's fix
+(`tc->serialization_writer` is overwritten, not saved and restored, by a nested serialize; no nested path
+found; not ruled), `5bb5ebb22` (awaiting the author's ruling); OB239 out of scope (R34); OB234's race between
+a reader and the free at once, accepted. Before Step 5: the sixth C reference run.

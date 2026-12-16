@@ -91,6 +91,9 @@ side's type, so the types are held by a rooted list.
 
 ### Step 2: the port
 
+The line counts are at b28bfe3db, the task's tip (`P6opaque.zig` has 157 lines at the measured 5ee2908fd; the
+other files are the same at both):
+
 | File | Lines | Holds |
 |---|---|---|
 | `src/zig/6model/reprs/P6opaque.zig` | 177 | header (conventions, owners, the NULL table), the allocator line, the table, `initialize`, the seven exports |
@@ -148,7 +151,8 @@ the working tree, `zig build unit-test --summary all` with the default selection
 93/93 steps, 399 of 411 tests passed and 12 skipped, repr-test 221 of 221, and the same with
 `-Doptimize=safe -Dstrip=false`.
 
-`po-raw/builds.tsv` has four rows of this task. The two of 2026-12-14 10:58 name 7c7a5a710 and were
+`po-raw/builds.tsv` had four rows of this task when this was written; the fix wave added two (12:04 and 12:05,
+0e7b92710, section 7). The two of 2026-12-14 10:58 name 7c7a5a710 and were
 development builds of the uncommitted port; the two of 11:24 and 11:25 are the builds at 5ee2908fd + the
 held-back line that everything below was measured on. The first boot of the head was clean; no debug
 build was needed.
@@ -241,7 +245,8 @@ written and not loaded again. And neither layout aligns the attribute in memory:
 the body, so the attribute lies at offset 16 of the body, which is offset 24 + 16 = **40** of the object,
 not a multiple of 16 (and an object's own address is aligned to 8 only). The port keeps the two starting
 points as they are (`Cursor.at_instance_start`, `Cursor.at_body_start`); whether this is a defect of the
-C is the author's ruling.
+C is the author's ruling. **Ruled R33**: not a bug (no alignment above 8 exists), recorded only; the Zig keeps
+both starts (spec rulings table, Errata E6).
 
 ## 6. State at hand-back
 

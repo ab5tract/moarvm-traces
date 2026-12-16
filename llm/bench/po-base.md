@@ -7,6 +7,10 @@
 > taken at `4af5a87b0`; section 10 ("After the review") re-ran Steps 4-5 on po-r-base at `f95602a80`, and the
 > vtable dump and probes are unaffected (P6opaque.c is unchanged between the two). Section 10's outputs and
 > censuses are the ones Tasks 4-7 compare against.
+>
+> **Line numbers** of the C files: sections 1-9 cite `4af5a87b0`'s source, section 10 `f95602a80`'s. The two
+> differ only in `reprconv.c` and `NativeRef.c` (OB221-OB223), so `P6opaque.c`, `interp.c` and `optimize.c`
+> lines hold for both, and the `reprconv.c` lines of section 8 (751, 769, 925-934) are `4af5a87b0`'s.
 
 ```
 Date:      2026-12-13
@@ -288,7 +292,7 @@ cached from the dump run, whose summary was 384 of 397 passed, 12 skipped, the t
 
 ## 8. Findings
 
-### 8.1 casattr of an empty slot (new; not registered here)
+### 8.1 casattr of an empty slot (new; not registered here, registered later as OB220, R25: register only)
 
 `nqp::casattr` on an object attribute of a P6opaque object that was never bound returns the slot's
 content, a C NULL, in an object register: `MVM_repr_casattr_o` (`src/6model/reprconv.c` 925-934) returns
@@ -447,7 +451,7 @@ instruction, which is the specialiser's doing, not looked into further and recor
 |---|---:|---:|---|
 | attrs | 1480 | 1480 | the same file (sha256) |
 | autoviv | 60 | 60 | the same file |
-| box | 332 | 523 | +37 from the negative loops' routines (10.3); +108 from the delegate loops' routines as the old rule would print them (23 of them `(none)`); +46 from the rule (the 23 `(none)` lines and 46 more are the 69 lines above). Most other lines changed their key, `<name>@<line>`, because the program's lines moved |
+| box | 332 | 523 | +37: 33 from the negative loops' routines (10.3, `negative_*`) and 4 more (a second specialisation, `(none)`, of `read_one` and of `uint_text`; two `const_s` lines of the block at line 221); +108 from the delegate loops' routines as the old rule would print them (23 of them `(none)`); +46 from the rule (the 23 `(none)` lines and 46 more are the 69 lines above). Of the 332 old lines 239 are unchanged and 93 changed only a line number, because the program's lines moved: 89 their key, `<name>@<line>`, and 4 the line of an inline's comment (`census_box_NumBox_literal' (208)` became `(224)`, and so on) |
 | mixin | 196 | 196 | one line replaced (`known_str`, above) |
 | errors | 119 | 119 | the same file |
 

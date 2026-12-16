@@ -172,5 +172,63 @@ were made; the prefix was built again at `817a08d33`. The base pair runs nqp's s
 `po-p-perl` was removed and built again from a copy of the same tree by `perl Configure.pl --zig=/usr/bin/zig`
 and `make -j12 install` (`po-raw/evidence/fixes-fast-arms/perl/`), as in the sections above.
 
-The other prefixes of the gate (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still the
-library of `cfff11084`.
+The other prefixes of the gate (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) were then
+still the library of `cfff11084`, until the second pass rebuilt all eight (next section).
+
+## The gate's second pass: the eight prefixes at 6ac64ec3b + the held-back line
+
+2026-12-16, `po-raw/evidence/stage.sh builds` with `PO_EVIDENCE_NAME=evidence2` (`po-raw/build.sh`, one at a
+time, `PB_BUILD_MAX_LOAD=12`); po-evidence.md 5.1. The library's source is the C reference's, `817a08d33`. Rows
+in `builds.tsv` (12:00:59 to 12:07:20) and `po-raw/evidence2/builds/builds.tsv`:
+
+| Prefix | Options | Exit | Time | 1-min load before |
+|---|---|---|---|---|
+| `po-c-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str` | 0 | 47 s | 0.13 |
+| `po-c-orcl` | the same, `-Dgc-debug=1` | 0 | 48 s | 0.77 |
+| `po-c-asan` | the same, `-Dasan=true` | 0 | 107 s | 1.12 |
+| `po-o-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque` | 0 | 39 s | 1.41 |
+| `po-o-orcl` | the same, `-Dgc-debug=1` | 0 | 41 s | 1.26 |
+| `po-o-safe` | the same, `-Doptimize=safe -Dstrip=false` | 0 | 68 s | 1.21 |
+| `po-o-dbgh` | the same, `-Ddebug-helpers=true` | 0 | 39 s | 1.61 |
+| `po-f-base` | `-Dzig-reprs=false` | 0 | 39 s | 1.34 |
+
+Every `moar --version`: "2026.11-792-g6ac64ec3b", JIT; each boots nqp (`po-raw/evidence2/builds/boot.txt`).
+Unlike the first pass, no `marker.txt` was saved: the marker of `po-c-base` and `po-o-base` is in
+`po-raw/evidence2/perl/build.txt` only. `po-p-perl` was built again for row 5.9 (`po-raw/evidence2/perl/`).
+These prefixes are also the fifth C reference run's (`po-c-base`, `po-f-base`; po-interlude.md section 4).
+
+## The cost row's prefixes at 39730a27e + the held-back line
+
+2026-12-16, at the default load bound (`build.sh`'s 2.0), po-evidence.md 5.12. `39730a27e` changes only the
+traces pointer after `6ac64ec3b`, so the library is the same.
+
+- `po-c-nsml`, `po-o-nsml`: the control and head selections with `-Dnursery-size=524288`; `builds.tsv`
+  15:27:59 and 15:28:38, exit 0, 48 s and 39 s.
+- `po-c-lay1` to `po-c-lay8`, `po-o-lay1` to `po-o-lay8`: the control and head selections, each with the
+  padding of `po-raw/cost/layouts/plan.tsv` in the working tree for its build only (`build-all.sh`); `builds.tsv`
+  15:41:48 to 15:51:09, each exit 0, 36 to 49 s. The checks of each are `po-raw/cost/layouts/builds-check.tsv`.
+
+## Step 6: `po-d-base` at 555370bb3
+
+2026-12-16 16:37:47, `po-raw/build.sh "po-d-base"`, no options: the default build of the commit that holds the
+held-back line (`555370bb3`), the tree clean; exit 0, 46 s, load 0.46, "2026.11-799-g555370bb3". Its marker
+(all five Zig), boot and exports (3050, equal to `po-o-base`'s) are in `po-raw/evidence2/default/check.txt`;
+po-evidence.md 5.14.
+
+## Task 8's code fix wave: `po-x-fixw` at bf860f1c5, and the three bases at bce81db8a
+
+- `po-x-fixw` (`builds.tsv` 17:37:29, no options, "2026.11-802-gbf860f1c5"): a scratch build made during the
+  fix wave, with HEAD at `bf860f1c5` (what the working tree held is not recorded, see the last section);
+  nothing in po-evidence.md section 6 was measured on it, and the prefix was deleted afterwards.
+- `po-c-base` (`-Dzig-reprs=VMArray,P6int,P6num,P6str`), `po-o-base` (no option: the default builds P6opaque
+  from Zig since `555370bb3`) and `po-f-base` (`-Dzig-reprs=false`) at `bce81db8a`, `builds.tsv` 17:42:42 to
+  17:44:00, exit 0, 46 s, 39 s, 39 s, "2026.11-808-gbce81db8a"; po-evidence.md section 6. The held-back line
+  is committed by then, so these builds have no uncommitted line.
+
+## What `builds.tsv` cannot show
+
+`po-raw/build.sh` records the commit as `git rev-parse --short HEAD` and nothing about the working tree. So no
+row of `builds.tsv` shows whether the held-back line (R11) was in the tree when it was built: every build from
+Task 4 to Step 6 of Task 7 (up to and with the cost row's prefixes at `39730a27e`) had it uncommitted in
+`build/sources.list`, and the records name such a build "<commit> + the held-back line". A padded layout
+build had its padding uncommitted too.

@@ -125,7 +125,7 @@ Every fix: the unit row (or, for a specialiser arm, the probe) fails on the pare
 and each of the six KB2/KB3 reports (KB2 rows, KB2 part 2, KB3, each with and without the specialiser)
 has 0 differing lines between the parent and the fix, as the amendment's "unchanged" says for every row;
 nqp `make test` under po-r-base passes (150 files, 13746 tests) after each fix from row 5 on (the op
-additions) to the last.
+additions) to the last, but row 7 (X1), which has no `maketest/` record (`po-raw/t2/x1/`).
 
 | # | Item | OB | Commit | Row (failed on the parent, then passed) | Probe on the fix (parent → fix) | Against the expected differences |
 |---|---|---|---|---|---|---|
@@ -267,11 +267,7 @@ Item 5, records:
 
 ## 4. C reference (Task 2 Step 6): the C reference is `817a08d33`
 
-> Fifth run (2026-12-16, at the end of this section): after the rulings on the gate's ASan stop (OB234, OB235,
-> OB237, OB238; po-evidence.md sections 4-4.4) the library's C changed again; the fifth run is clean against
-> `0db6c385c` and names **`817a08d33`**. The text below up to "Fourth run" was written for `d82d6761b`.
-
-Four runs. The first (at `f36b7896b`, below as "First run") stopped on a new failure against `0db6c385c`
+Five runs. The first (at `f36b7896b`, below as "First run") stopped on a new failure against `0db6c385c`
 (`S02-names/name.t`, `isrwcont` of a type object through OB67's reader); R24 and its fixes (OB218 `f5e3e1b30`,
 OB219 `4af5a87b0`; section 5) followed. The second run (at `a124b944e`, "Second run") was clean and named
 `4af5a87b0`. The library's C changed again after it (R26-R30: OB221 `27e61ceb1`, OB222 `c4238bbb2`, OB223
@@ -280,10 +276,18 @@ section): clean, no failure against `0db6c385c`, and named `f95602a80`. The libr
 (the author-ruled fixes of OB225, the box/unbox site `f398ebefa`, `01f6c438a`, `143455958` and the C REPR
 hooks `0bbe7c736`, po-spesh.md sections 11-12; OB233 (a) `d652a39bc` and a comment `d82d6761b`, po-spesh.md
 section 13; the DEBUG_HELPERS dump fixes OB228-OB231 `6a13e4869`, `1adadb866`, `d9ba7d382`, `a04c326bb`,
-po-dump.md), so the step ran a fourth time (at `9aba135de`, "Fourth run" at the end of this section): clean,
-no failure against `0db6c385c`. **The C reference commit is `d82d6761b`** (the last commit that changes the
-library's C; `9aba135de` after it changes the traces pointer only). The fourth run tested P6opaque in C on
-`po-c-base` (`-Dzig-reprs=VMArray,P6int,P6num,P6str`) in place of a default `po-r-base`: see its note.
+po-dump.md), so the step ran a fourth time (at `9aba135de` + the held-back line, "Fourth run"): clean, no
+failure against `0db6c385c`, and named `d82d6761b` (`9aba135de` after it changes the traces pointer only). The
+library's C changed again after it (the rulings on the gate's ASan stop: OB234, OB235, OB237, OB238;
+po-evidence.md sections 4-4.4), so the step ran a fifth time (at `6ac64ec3b` + the held-back line, "Fifth run"
+at the end of this section): clean, no failure against `0db6c385c`. **The C reference commit is `817a08d33`**
+(the last commit that changes the library's C before the gate's second pass; `817a08d33..6ac64ec3b` changes the
+traces pointer only). The fourth and fifth runs tested P6opaque in C on `po-c-base`
+(`-Dzig-reprs=VMArray,P6int,P6num,P6str`) in place of a default `po-r-base`: see the fourth run's note.
+
+Task 8's code fix wave (po-evidence.md section 6) changed the library's C again: `52b1f16cd` (`MIN_VERSION` 24;
+the version tests in `P6opaque.c` and `CPointer.c` removed) and `b169c3420` (comments in `P6bigint.c` and
+`P6opaque.c`). A sixth C reference run follows; until it, the C reference stands at `817a08d33`.
 
 ### First run (STOPPED)
 
@@ -528,7 +532,7 @@ every run; the 1-minute load waited below 2.0 before each run, `loads.log`):
 rows, nqp and Rakudo `make test`, or the spectest. (`po-base.md`, Task 3's record, names `4af5a87b0` as the C
 reference it was taken at; not changed here.) Superseded by the fourth run.
 
-### Fourth run (after OB225, OB233 (a) and OB228-OB231): clean
+### Fourth run (after OB225, OB233 (a) and OB228-OB231): clean (superseded by the fifth run)
 
 ```
 Date:       2026-12-15 (CET), 14:51-15:36
@@ -557,7 +561,7 @@ P6opaque Zig in a default build; the C reference must test the library with P6op
 po-r-base was built from this tree. `po-c-base` is what a default build was before the line: the four REPRs
 of the P6 family and VMArray in Zig, P6opaque in C. The library's own marker (`MVM_zig_repr_ops`, 8f3ef42b1)
 read through `ctypes` from each prefix's libmoar.so: po-c-base VMArray, P6int, P6num, P6str Zig and P6opaque
-C; po-f-base all five C. Each prefix boots nqp (`say(42)`, mapping its own libmoar.so), po-b-base too. As in
+C; po-f-base all five C (these readings were not saved: `cref4/` has no `marker.txt`). Each prefix boots nqp (`say(42)`, mapping its own libmoar.so), po-b-base too. As in
 the earlier runs, po-f-base is built and checked to boot; the checks below run on po-c-base.
 
 **KB2/KB3 rows** (`rows.sh cref4/rows po-c-base`, 14:52-14:55, load 1.1-2.2): 0 differing lines in all six
@@ -614,10 +618,11 @@ MoarVM:     zig-p6opaque at 6ac64ec3b (last commit changing the library's C: 817
 Prefixes:   po-c-base (-Dzig-reprs=VMArray,P6int,P6num,P6str, P6opaque in C), built at 6ac64ec3b + the
             held-back line with the gate's other seven (po-raw/builds.tsv row of 2026-12-16 12:00:59;
             `moar --version` "2026.11-792-g6ac64ec3b", JIT; po-raw/evidence2/builds/); marker: VMArray,
-            P6int, P6num, P6str Zig, P6opaque C; exports 3050. po-f-base (-Dzig-reprs=false) built in the same
-            batch, all five C, boots. po-b-base reused (0db6c385c: `moar --version` "2026.11", libmoar.so of
+            P6int, P6num, P6str Zig, P6opaque C (saved only in evidence2/perl/build.txt); exports 3050.
+            po-f-base (-Dzig-reprs=false) built in the same batch, all five C (a reading not saved: neither
+            cref5/ nor evidence2/ has a marker.txt), boots. po-b-base reused (0db6c385c: `moar --version` "2026.11", libmoar.so of
             2026-12-12 09:41:02)
-Roast:      9d4a9873ce59181809ab05b9b60995bbcb9d1430 again (fetched 2026-12-16 11:59:58, origin/master
+Roast:      9d4a9873ce59181809ab05b9b60995bbcb9d1430 again (fetched 2026-12-16 12:00:05 CET, origin/master
             unchanged; po-raw/cref5/spectest-roast.txt); all four runs on it
 Runner:     /tmp/claude-1000/tune-zig-prefix/bin/nqp-m (`say(42)` prints 42), <rakudo>/rakudo-m; nqp
             aedc16465, rakudo 96e42c25eb
@@ -626,7 +631,7 @@ Scripts:    the fourth run's (`rows.sh cref5/rows po-c-base`; maketest-driver.sh
 Records:    po-raw/cref5/{rows,maketest,spectest}/, cref5/spectest-roast.txt
 ```
 
-**KB2/KB3 rows** (`rows.sh cref5/rows po-c-base`, 12:07-12:10, load 0.9-1.3): 0 differing lines in all six
+**KB2/KB3 rows** (`rows.sh cref5/rows po-c-base`, 12:07-12:10, load 0.9-1.1): 0 differing lines in all six
 reports (KB2 rows 588 lines, KB2 part 2 117, KB3 357 spesh and 350 nospesh).
 
 **make test** (`po-raw/maketest-driver.sh`):

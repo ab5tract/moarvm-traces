@@ -19,7 +19,8 @@ Scripts:   po-raw/evidence/stage.sh (one stage of the gate at a time; master.log
            po-raw/unit.sh, po-raw/evidence/valgrind.sh, po-raw/evidence/marker.py, po-raw/cost/
 Raw:       po-raw/evidence/<stage>/, po-raw/cost/
 Status:    second pass at 817a08d33 in section 5 (2026-12-16): every row passes (5.13), the held-back
-           line committed (5.14); the first pass, below:
+           line committed (5.14); Task 8's code fix wave and its checks at bce81db8a in section 6
+           (MIN_VERSION 24, the u32 JIT probe, 5bb5ebb22 awaiting the author's ruling); the first pass, below:
            STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
            3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
            line not committed
@@ -140,7 +141,8 @@ them. **Pass conditions: exit 0 for both sets; census equal line for line. Pass.
 
 `stage.sh unit`, 16:09:45-16:18:55 (`po-raw/evidence/unit/`): `po-raw/unit.sh` (`zig build unit-test --summary
 all` per selection, `MemoryMax=10G`, load under 2.0 before each), in the checkout's tree (the commit then was
-aa674b11a, a traces pointer after cfff11084, + the held-back line; `commit.txt`):
+aa674b11a for `four/` and c4ea2526e for `safe/` and `dbgh/`, each a traces pointer after cfff11084, + the
+held-back line; each directory's `commit.txt`):
 
 | Run | Selection | Options | Exit | Build Summary | repr-test |
 |---|---|---|---|---|---|
@@ -1135,7 +1137,7 @@ MoarVM:    zig-p6opaque at 6ac64ec3b and later commits that change the traces po
            `git diff --stat 817a08d33 HEAD -- . ':!traces'` is empty. The tree: the held-back line in
            build/sources.list (R11), uncommitted
 Sides:     as section 1: control po-c-base (P6opaque in C), head po-o-base (P6opaque in Zig), the same tree
-Roast:     9d4a9873ce59181809ab05b9b60995bbcb9d1430 (fetched 2026-12-16 11:59:58; po-raw/cref5/spectest-roast.txt)
+Roast:     9d4a9873ce59181809ab05b9b60995bbcb9d1430 (fetched 2026-12-16 12:00:05 CET; po-raw/cref5/spectest-roast.txt)
 Runner:    /tmp/claude-1000/tune-zig-prefix/bin/nqp-m, <rakudo>/rakudo-m; nqp aedc16465, Rakudo 96e42c25eb.
            Both runners take --full-cleanup as a VM option (rakudo src/vm/moar/runner/main.c 47, 328; nqp's
            41, 239): `rakudo-m --full-cleanup -e 'say 42'` on po-o-base prints 42, exit 0
@@ -1164,14 +1166,17 @@ so its results describe a different tree. The first pass (sections 1-4) is kept 
 
 Each `moar --version` "2026.11-792-g6ac64ec3b", JIT; each boots nqp (`say(42)`; `po-c-asan` through
 `kba-zz`'s nqp-m). The marker (`marker.py`): `po-c-base` VMArray, P6int, P6num, P6str Zig, P6opaque C;
-`po-o-base` and `po-o-dbgh` all five Zig; `po-f-base` all five C.
+`po-o-base` and `po-o-dbgh` all five Zig; `po-f-base` all five C. Unlike the first pass (`evidence/exports/
+marker.txt`), `evidence2/` has no `marker.txt`: of these readings only `po-c-base`'s and `po-o-base`'s are saved
+(`evidence2/perl/build.txt`, read at the Perl build row).
 
 ### 5.2 The export set
 
 `stage.sh exports` (`evidence2/exports/`): `po-o-base` 3050 = `po-c-base` 3050; `po-o-orcl` 3052 = `po-c-orcl`
 3052 (`MVM_gc_debug_find_region`, `MVM_gc_debug_log_collection`); `po-o-safe` and `po-f-base` 3050 =
 `po-c-base`; `po-o-dbgh` 3051 = `po-o-base` + `MVM_dump_p6opaque`; `po-c-asan` 2476. Every list is
-byte-identical to the first pass's (3.1) and to `cstr-d82d6761b`'s. **Pass condition: equal. Pass.**
+byte-identical to the first pass's (3.1), and the four that 3.1 held to it (`po-c-base`, `po-o-base`,
+`po-o-dbgh`, `po-f-base`; `exports.txt`) to `cstr-d82d6761b`'s. **Pass condition: equal. Pass.**
 
 ### 5.3 The differential and the census
 
@@ -1384,7 +1389,8 @@ counts set: one run a kind on `po-c-base`, nospesh, CPU 1). `autoviv_type` 20M t
 `alloc` 20M 1.05 s, `but` 200,000 3.68 s, so they were set to 60M, 28M, 40M and 120,000; the calibration run with
 them: attr_o_bind 2.15 s, attr_o_read 2.29, autoviv_type 2.10, autoviv_obj 1.96, alloc 1.96, does 1.21, but 2.22.
 `po-c-nsml` and `po-o-nsml` (`-Dnursery-size=524288`, the control and head selections) were built at 15:27-15:28
-(`po-raw/builds.tsv`; exit 0, boot, marker P6opaque C and Zig).
+(`po-raw/builds.tsv`; exit 0, boot, marker P6opaque C and Zig; the boot and marker readings were not saved,
+`builds.tsv` holds the build rows only).
 
 **Instructions** (`po-raw/cost/instructions.sh <...>/cost/instructions 3`, 15:28:48-15:40:45; `instructions.tsv`,
 `settings.log` with each library's sha256; 384 runs, failed_runs 0): user-space instructions of the whole
@@ -1415,7 +1421,7 @@ starts, up to 0.09 %, and `does` spesh on the head, 0.11 %), in millions:
 | attr_n32_bind | 34,285.8 | 34,139.7 | 0.9957 | 28,112.5 | 27,967.5 | 0.9948 |
 | attr_n64_read | 34,949.9 | 34,669.6 | 0.9920 | 29,893.8 | 29,613.6 | 0.9906 |
 | attr_n64_bind | 36,126.1 | 35,957.5 | 0.9953 | 30,167.2 | 29,999.5 | 0.9944 |
-| attr_s_read | 37,847.2 | 37,296.3 | 0.9855 | 28,369.3 | 27,819.3 | 0.9806 |
+| attr_s_read | 37,847.2 | 37,296.3 | 0.9854 | 28,369.3 | 27,819.3 | 0.9806 |
 | attr_s_bind | 36,556.3 | 36,208.3 | 0.9905 | 28,287.0 | 27,936.9 | 0.9876 |
 | attr_o_read | 34,554.3 | 34,554.1 | 1.0000 | 21,751.2 | 21,751.0 | 1.0000 |
 | attr_o_bind | 31,830.7 | 31,830.8 | 1.0000 | 22,202.4 | 22,202.3 | 1.0000 |
@@ -1494,12 +1500,14 @@ layouts, the interval a 10,000-resample bootstrap:
 | spesh | `startup_raku` | maxrss_kb | 1.0002 | 0.9997 to 1.0007 | 0.0011 | includes 1 | 0.9994 to 1.0009 | 0.9992 to 1.0009 | 1.0068 |
 
 Read: **no kind's seconds or wall interval excludes 1**, in either setting; the head's means over layouts lie
-between 0.966 (nospesh `attr_s_bind`) and 1.032 (spesh `attr_o_bind`), with intervals 4 to 10 points wide, as
+between 0.966 (nospesh `attr_s_bind`) and 1.032 (spesh `attr_o_bind`), with intervals 2 to 10 points wide
+(0.0207, spesh `autoviv_obj` seconds, to 0.1008, nospesh `startup_raku` wall; `analysis.tsv`), as
 the P6 family's were with eight layouts (an effect of a few percent is not resolved). The largest resident set
 is the same within 0.4 % for every kind but nospesh `attr_o_bind` (0.985, interval 0.971 to 0.995, the head
 smaller); six rows' RSS intervals lie below 1 (the attribute kinds; the head smaller by 0.1 to 1.5 %), none
 above. The unpadded pair alone
-(the last column) differs from the layouts' mean by up to 16 % (spesh `attr_o_bind`, 1.162): the single-layout
+(the last column) can mislead: at spesh `attr_o_bind` seconds it reads 1.162, 16 % from parity and 12.7 % from
+that row's layouts mean (1.032), the largest distance from the layouts' mean of any row: the single-layout
 figure the eight layouts exist to avoid. Recorded; the row has no bar.
 
 ### 5.13 The outcome of the second pass (Step 5)

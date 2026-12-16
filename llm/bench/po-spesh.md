@@ -5,8 +5,10 @@ Date:      2026-12-14
 Campaign:  P6opaque in Zig, Task 5 "The hook" (plan traces/llm/plans/2026-12-11-zig-p6opaque-repr.md; spec
            traces/llm/specs/2026-12-11-zig-p6opaque-repr-design.md, section 3.9 and Review Focus 5)
 Measured:  MoarVM 8d4f9bac0 + the held-back line (branch zig-p6opaque)
-C reference: P6opaque.c of f95602a80, lines 2067-2751 (unchanged since; no C file of the library changes in
-           this task)
+C reference: P6opaque.c of f95602a80, lines 2067-2751 (unchanged by the hook's commits and the review's
+           wave, sections 1-8; no C file of the library changes there). Sections 11-13 record C changes
+           made under the author's rulings: optimize.c (f398ebefa, 01f6c438a, 143455958, d652a39bc,
+           d82d6761b) and the C hooks with containers.h (0bbe7c736)
 Prefixes:  .superpowers/pb/po-c-base  -Dzig-reprs=VMArray,P6int,P6num,P6str           (the control: the hook is C)
            .superpowers/pb/po-o-base  -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque  (the head: the hook is Zig)
            both built at 8d4f9bac0 + the held-back line (po-raw/builds.tsv, rows of 2026-12-14 13:49 and 13:50;
@@ -24,8 +26,8 @@ The siblings: MoarVM fe93b36b6 (tests), 73015a25d (the P6 family's Zig hooks lea
            ob-repro/P6O-contspec-setup/; po-c-base and po-o-base rebuilt at 73015a25d + the held-back line
 The box/unbox site: MoarVM f398ebefa (optimize.c: box_keeps_value says no for a type with a container
            spec), the author's ruling of 2026-12-15; section 11; raw po-raw/ob225-box-f398ebefa/,
-           ob-repro/P6O-decont-container/out/box-then-decont/; po-f-base, po-c-base and po-o-base rebuilt
-           at f398ebefa + the held-back line
+           ob-repro/P6O-decont-container/out-f398ebefa/box-then-decont/; po-f-base, po-c-base and po-o-base
+           rebuilt at f398ebefa + the held-back line
            then MoarVM 01f6c438a (a decont_X user is removed only when the box's type is known), the
            author's second ruling of 2026-12-15; section 11, the addendum; raw po-raw/ob225-box-01f6c438a/;
            the three prefixes rebuilt at 01f6c438a + the held-back line
@@ -68,7 +70,7 @@ its decline, and the table test keeps telling by it.
 | no `MVM_malloc`/`calloc`/`realloc`/`free` call under `src/zig/6model/reprs/` | none | `verify.log` |
 
 That po-o-base holds the Zig hook and po-c-base the C's: the probe of section 5 reads `own` once
-specialised on po-c-base and `held` on po-o-base (`ob-repro/P6O-decont-container/out/summary.tsv`), and the
+specialised on po-c-base and `held` on po-o-base (`ob-repro/P6O-decont-container/out-8d4f9bac0/summary.tsv`), and the
 string `P6opaque copy_to: no REPR data`, which only the Zig P6opaque has, is in po-o-base's `libmoar.so`
 and not in po-c-base's (`spesh-8d4f9bac0/which-p6opaque.txt`).
 
@@ -80,7 +82,7 @@ Three records under `po-raw/spesh-before-hook/`, each `po-raw/unit.sh` on the co
 
 | Record | State of the tree | Result |
 |---|---|---|
-| `vtable/` | 575413e4f with `p6opaque_vtable_intended.tsv` emptied, no hook | exit 1: the table test fails, `spesh null` where the C dump has `spesh own`; 220 of 221 pass |
+| `vtable/` | 575413e4f + the held-back line, with `p6opaque_vtable_intended.tsv` emptied, no hook | exit 1: the table test fails, `spesh null` where the C dump has `spesh own`; 220 of 221 pass |
 | `rows/` | the decision rows and the twin test written, `spesh.zig` moved away | exit 1: repr-test does not compile, `unable to load "spesh.zig": FileNotFound` (the two other errors there, a parameter and a local named `box` that shadowed the import, were the test file's own and are fixed) |
 | `container/` | everything in place, the hook's `decontIsAFetch` line switched off | exit 1: the container test fails (`expected 632, found 905`: `decont_i` expected, `sp_p6oget_bi` found); 225 of 226 pass |
 
@@ -134,7 +136,8 @@ What `p6opaque_test.zig` gained (226 tests in repr-test; 221 before):
 `src/zig/6model/reprs/p6opaque/spesh.zig`, 762 lines (the C's hook with its two helpers is 685,
 P6opaque.c 2067-2751), about 270 of them doc comments. `table.zig` declares
 `pub const spesh = spesh_file.spesh;`; `p6opaque_vtable_intended.tsv` is empty. No other file of the port
-changed but for header comments (`P6opaque.zig`, `table.zig`). `repr.zig` did not change.
+changed but for header comments (`P6opaque.zig`, `table.zig`). `repr.zig` did not change for the hook
+(section 3).
 
 The arms, and where the port has one body for several of the C's:
 
@@ -279,7 +282,7 @@ the control selection.
 
 ## 3. What `repr.zig` needed
 
-Nothing.
+Nothing for the hook (to `dbc6059c5`); the marker (section 13, `8f3ef42b1`) added `ZigReprOps`.
 
 ## 4. Built differently from the plan
 
@@ -327,7 +330,7 @@ Nothing.
   `value_desc_cont`, `$!value`, `$!descriptor` and a str and a num box target of its own; a container
   holding a box of "held" (99.5) whose own box targets are "own" (7.5). On po-c-base `decont_s` and
   `decont_n` read held and 99.5 without the specialiser and on the first call, and **own and 7.5 once
-  specialised** (`out/summary.tsv`; the same with the JIT off, in a run that was not kept).
+  specialised** (`out-8d4f9bac0/summary.tsv`; the same with the JIT off, in a run that was not kept).
 - *Reach.* A type that is a container and has a box target. Rakudo's `Scalar` has no box target and its
   box types no container spec, so nothing in Rakudo or nqp is known to reach it; a hand-made type does.
   The signed big-integer arm (`decont_i` of a container with a P6bigint box target) has the same shape and
@@ -372,9 +375,10 @@ Each failure is an assertion that fails. In none of the three does the test pass
 apart.
 
 The way that would not rest on behaviour: a table of the selected Zig REPRs' ops exported with default
-visibility from `src/zig/root.zig` (`MVM_zig_repr_ops`), about ten lines, which the test would compare the
-linked table's address with. It adds one exported name, 3050 for 3049, in both prefixes alike. The author
-ruled it out for now; it is not built.
+visibility from `src/zig/root.zig` (`MVM_zig_repr_ops`), which the test would compare the linked table's
+address with; estimated here at about ten lines, it was 75 lines in seven files when built (`8f3ef42b1`,
+section 13). It adds one exported name, 3050 for 3049, in both prefixes alike. The author ruled it out for
+now; it is not built here (the author ruled it in on 2026-12-15: section 13).
 
 ## 7. State at hand-back
 
@@ -444,7 +448,7 @@ of each that holds its "own" (7, 7, 7.5, "own"). Each `decont_*` takes its opera
 from a call's result, or from a list, 200,000 calls a round, two rounds (a routine may be specialised only
 after its first round has ended). Prefixes: `po-f-base` (every REPR is C; built at 9db531de3, and no file of
 the P6 family, of `src/spesh` or `containers.c` changed since), `po-c-base` (the P6 family is Zig, P6opaque
-C) and `po-o-base` (P6opaque Zig too), the last two at 8d4f9bac0. `MVM_SPESH_BLOCKING=1` for the specialised
+C) and `po-o-base` (P6opaque Zig too), the last two at 8d4f9bac0 + the held-back line. `MVM_SPESH_BLOCKING=1` for the specialised
 runs, `MVM_SPESH_DISABLE=1` for the others; `spesh-log.sh` reads the routines out of `MVM_SPESH_LOG`.
 
 | Operand from | Unspecialised (all three prefixes) | Specialised: `decont_i`, `decont_u`, `decont_n` | Specialised: `decont_s` | What the log shows |
@@ -454,8 +458,8 @@ runs, `MVM_SPESH_DISABLE=1` for the others; `spesh-log.sh` reads the routines ou
 | a list (`atpos`) | held | held | held | `atpos_o`, then the `decont_*` unchanged ("type unknown"); s: no specialization in the log |
 | an argument (the first probe, s only) | held | | held | "Certain specialization", `decont_s` unchanged ("type unknown") |
 
-The three prefixes print the same lines for this program in each setting (`out/<prefix>.<setting>.txt`;
-`out/spesh-log.po-f-base.txt` and `...po-c-base.txt` are equal, and `...po-o-base.txt` differs from them
+The three prefixes print the same lines for this program in each setting (`out-8d4f9bac0/<prefix>.<setting>.txt`;
+`out-8d4f9bac0/spesh-log.po-f-base.txt` and `...po-c-base.txt` are equal, and `...po-o-base.txt` differs from them
 only in the two routines of the P6opaque program). So:
 
 - **Is `decont_s` / `decont_i` specialised with KNOWN_TYPE and CONCRETE?** Yes, when the type reaches the
@@ -482,7 +486,7 @@ rules on them.
 | the table test's assertion on the linked table | holds in the four selections | the same |
 | `zig fmt --check src/zig build.zig build/zig tools/zig` | clean | `verify.log` |
 | library code changed since 8d4f9bac0 | none: `git diff 8d4f9bac0 dbc6059c5 -- src/zig/6model/reprs` has comment lines only | `verify.log` |
-| the probes of OB225 and its siblings | as above | `ob-repro/P6O-decont-container/out/` |
+| the probes of OB225 and its siblings | as above | `ob-repro/P6O-decont-container/out-8d4f9bac0/` |
 
 ### State after the wave
 
@@ -553,7 +557,8 @@ selection was run red. At 73015a25d repr-test has 229 tests and all pass.
 ### The probe again
 
 `ob-repro/P6O-decont-container/`, the same programs, after the rebuild of `po-c-base` and `po-o-base` at
-73015a25d (`out/`; the outputs of section 8, with the prefixes at 8d4f9bac0, are kept as `out-8d4f9bac0/`).
+73015a25d + the held-back line (`out/` then, kept as `out-73015a25d/` since section 12; the outputs of section 8,
+with the prefixes at 8d4f9bac0 + the held-back line, are kept as `out-8d4f9bac0/`).
 `po-f-base` is the all-C prefix, not rebuilt: no C file changed.
 
 `decont-container-p6family.nqp` (P6int, unsigned P6int, P6num and P6str types with `code_pair`):
@@ -568,10 +573,11 @@ selection was run red. At 73015a25d repr-test has 229 tests and all pass.
 - `po-f-base`: its four output files and its log extract are byte for byte what they were (12 lines read
   "own" specialised).
 - `po-c-base`, `po-o-base`: no line of the P6 family program reads "own" in either setting. In the
-  specialiser's log (`out/spesh-log.<prefix>.txt`) the routines that had `sp_get_i64`, `sp_get_u64`,
+  specialiser's log (`out-73015a25d/spesh-log.<prefix>.txt`) the routines that had `sp_get_i64`, `sp_get_u64`,
   `sp_get_n` and `sp_get_s` with the hook's comment now have `decont_i`, `decont_u`, `decont_n` and
-  `decont_s` ("JIT: devirtualized": the compiled code calls the container's fetch), nine lines in each
-  extract; the `sp_getlex_o` and the `sp_guardconc` before them are as they were, and nothing else differs
+  `decont_s` ("JIT: devirtualized": the compiled code calls the container's fetch), seven lines in each
+  extract (four from an outer lexical, i, u, n and s; three from a call's result, i, u and n; `diff` of
+  `out-8d4f9bac0/` against `out-73015a25d/`); the `sp_getlex_o` and the `sp_guardconc` before them are as they were, and nothing else differs
   but the number of a comment on three `atpos_o` lines.
 - The unspecialised outputs are the same on the three prefixes and the same as before.
 - `decont-container-box.nqp`, P6opaque's own case, is as in section 8: own / 7.5 once specialised where
@@ -623,7 +629,7 @@ the fix); `po-f-base` as it was.
 | the same with `-Doptimize=safe -Dstrip=false` | exit 0; the same counts; no "panic" in any of the eight logs | `unit-safe/` |
 | exported dynamic symbols | 3049 names in each of po-f-base, po-c-base and po-o-base; the three lists are equal | `exports-*.txt` |
 | nqp `make test` under po-o-base | PASS: 150 files, 13746 tests (the probe before it maps `po-o-base/lib/libmoar.so`) | `maketest/` |
-| the probes | as above | `ob-repro/P6O-decont-container/out/`, `ob-repro/P6O-contspec-setup/out/` |
+| the probes | as above | `ob-repro/P6O-decont-container/out-73015a25d/`, `ob-repro/P6O-contspec-setup/out/` |
 | `zig fmt --check src/zig build.zig build/zig tools/zig` | clean | `verify.log` |
 | `MVM_malloc`/`calloc`/`realloc`/`free` called under `src/zig/6model/reprs/` | none | `verify.log` |
 
@@ -644,8 +650,9 @@ before it was committed as fe93b36b6 (its `commit.txt` names 3c2252829 and the f
 
 A review of the siblings work (section 9) raised two points to probe: a site of OB225 outside the REPR hooks
 (P1), and whether the hooks' decline moved OB227 into the JIT (P2). Probes only: no code changed and nothing
-is ruled here. Prefixes as they stand (`po-f-base`: every REPR C; `po-c-base`: the P6 family Zig, P6opaque C;
-`po-o-base`: P6opaque Zig too), run 2026-12-15 with `/tmp/claude-1000/tune-zig-prefix/bin/nqp-m`.
+is ruled here. Prefixes as they stand (`po-f-base`: every REPR C, built at 9db531de3; `po-c-base`: the P6
+family Zig, P6opaque C; `po-o-base`: P6opaque Zig too; these two built at 7eecc5948 + the held-back line,
+`builds.tsv` 2026-12-14 23:36-23:37), run 2026-12-15 00:33 with `/tmp/claude-1000/tune-zig-prefix/bin/nqp-m`.
 `P6O-lib.sh` gained `P6O_OUT_DIR`, so that a second run script of a probe directory keeps its outputs apart
 from the first's (default unchanged).
 
@@ -662,7 +669,8 @@ Zig `p6opaque/box.zig` `boxKeepsValue`, 188-212, on `po-o-base`): yes for a 64-b
 so `decontIsAFetch` is not on it. Unspecialised, `decont_X` of a box of a container type is the container's
 fetch (containers.c 934-970).
 
-**The probe.** `ob-repro/P6O-decont-container/run-box-then-decont.sh` (outputs `out/box-then-decont/`):
+**The probe.** `ob-repro/P6O-decont-container/run-box-then-decont.sh` (outputs `out/box-then-decont/` then,
+kept as `out-7eecc5948/box-then-decont/` since section 11):
 one routine per op, `nqp::decont_X(nqp::box_X(own, $type))`, the type an outer lexical (logged, so the box's
 type operand has a known type), 200,000 calls a round, two rounds; the fetch gives "held".
 
@@ -671,7 +679,7 @@ type operand has a known type), 200,000 calls a round, two rounds; the fetch giv
   and `decont_u`), num, str.
 
 Each cell is "first call / after 200,000 calls", round 1 then round 2. The three prefixes print the same lines
-in each setting (`out/box-then-decont/<prefix>.<setting>.txt`, `summary.tsv`).
+in each setting (`out-7eecc5948/box-then-decont/<prefix>.<setting>.txt`, `summary.tsv`).
 
 | Routine | Unspecialised (`MVM_SPESH_DISABLE=1`), all three | Specialised (`MVM_SPESH_BLOCKING=1`), `po-f-base` | `po-c-base` | `po-o-base` |
 |---|---|---|---|---|
@@ -688,7 +696,7 @@ in each setting (`out/box-then-decont/<prefix>.<setting>.txt`, `summary.tsv`).
 value where unspecialised it reads the fetch's. The Zig hooks' decline does not reach it (`po-c-base`,
 `po-o-base`), and on `po-o-base` the Zig `boxKeepsValue` says yes as the C does.
 
-**The log** (`out/box-then-decont/spesh-log.<prefix>.txt`; the three extracts are equal but for addresses).
+**The log** (`out-7eecc5948/box-then-decont/spesh-log.<prefix>.txt`; the three extracts are equal but for addresses).
 Each routine has one "Observed type specialization"; before optimization it has the pair, after it the pair is
 gone and the decont is a `set` of the boxed native's register; the box's result register is left with no user
 and a dead writer. `box_decont_s` of the P6str program, the same shape in all eight:
@@ -718,7 +726,8 @@ STable's REPR data to `MVMNativeRefREPRData` and switches on `ref_kind`. On `po-
 concrete P6str's `decont_s` (and a P6int's of 8, 16, 32 or 64 bits) before the JIT sees it; since the Zig
 hooks decline a decont of a container type, on `po-c-base` and `po-o-base` the decont reaches the JIT.
 
-**The probe.** `ob-repro/P6O-contspec-setup/run-native-ref-jit.sh` (outputs `out/native-ref-jit/`),
+**The probe.** `ob-repro/P6O-contspec-setup/run-native-ref-jit.sh` (outputs `out/native-ref-jit/` then, kept
+as `out-7eecc5948/native-ref-jit/` since section 12),
 `MVM_SPESH_BLOCKING=1`, the JIT on (jit) or `MVM_JIT_DISABLE=1` (nojit):
 
 - `native-ref-on-a-box.nqp`, OB227's probe as it is: the decont once, in the mainline ("once").
@@ -736,7 +745,7 @@ hooks decline a decont of a container type, on `po-c-base` and `po-o-base` the d
 | hot, unsigned P6int 1 | warm-up done; SIGSEGV in `MVM_nativeref_read_lex_i` called from compiled code, 139 | warm-up done; SIGSEGV in the interpreter's fetch, 139 | the same as `po-f-base` jit | the same as `po-f-base` nojit | the same | the same |
 | hot, P6str | warm-up done; reads "own" (OB225), 0 | the same | **SIGSEGV during the warm-up, on the spesh thread, in `MVM_container_devirtualize_fetch_for_jit`**, 139 | warm-up done; SIGSEGV in the interpreter's fetch, 139 | **the same as `po-c-base` jit** | the same as `po-c-base` nojit |
 
-**Where it crashes** (`out/native-ref-jit/gdb.<prefix>.<case>.<jit|nojit>.txt`, gdb on the host; the
+**Where it crashes** (`out-7eecc5948/native-ref-jit/gdb.<prefix>.<case>.<jit|nojit>.txt`, gdb on the host; the
 libraries have no debug information, so static functions show as `??`):
 
 - P6str, jit, `po-c-base` and `po-o-base`: thread "spesh optimizer", `MVM_container_devirtualize_fetch_for_jit+20`,
@@ -826,8 +835,9 @@ second point is ruled and fixed since (01f6c438a, the addendum at the end of thi
 
 ### The probe, before and after
 
-`ob-repro/P6O-decont-container/run-box-then-decont.sh` on the three prefixes rebuilt at f398ebefa
-(`out/box-then-decont/`; the outputs of section 10 are kept as `out-7eecc5948/box-then-decont/`).
+`ob-repro/P6O-decont-container/run-box-then-decont.sh` on the three prefixes rebuilt at f398ebefa + the
+held-back line (`out/box-then-decont/` then, kept as `out-f398ebefa/box-then-decont/` since the addendum; the
+outputs of section 10 are kept as `out-7eecc5948/box-then-decont/`).
 Unspecialised (`MVM_SPESH_DISABLE=1`) every routine reads held/held in both rounds on all three prefixes,
 before and after. Specialised (`MVM_SPESH_BLOCKING=1`), each cell "first call / after 200,000 calls", round 1
 then round 2:
@@ -845,7 +855,7 @@ then round 2:
 
 **The site is fixed on all three prefixes.** In every one of the eight routines the log now has, after
 optimization, the box and the decont (or what a hook made of each) and no `set`; the box's result register
-has its user and no dead writer (`out/box-then-decont/spesh-log.<prefix>.txt`). `box_decont_s` of the P6str
+has its user and no dead writer (`out-f398ebefa/box-then-decont/spesh-log.<prefix>.txt`). `box_decont_s` of the P6str
 program:
 
     before:               box_s             r1(3),   r0(1),   r1(2)
@@ -913,7 +923,7 @@ Zig hooks or C.
 
 | Check | Result | Raw |
 |---|---|---|
-| the probe | the table above; all 18 cases exit 0 | `ob-repro/P6O-decont-container/out/box-then-decont/` |
+| the probe | the table above; all 18 cases exit 0 | `ob-repro/P6O-decont-container/out-f398ebefa/box-then-decont/` |
 | `diff.sh --programs=p6opaque --settings="spesh nospesh spesh-async nojit"`, po-c-base against po-o-base, 3 runs a side | exit 0: identical; cross-read identical; spesh census identical (attrs 1480, autoviv 60, box 523, mixin 196, errors 119 lines); the four settings print the same lines | `diff-p6opaque.log`, `diff-p6opaque/` |
 | `diff.sh --programs=all`, the same settings and prefixes | exit 0: identical; cross-read identical; spesh census identical (p6int 1855, p6num 178, p6str 133, p6-raku 490 lines); the four settings print the same lines | `diff-all.log`, `diff-all/` |
 | `diff.sh --programs=all`, the same settings, po-f-base against po-c-base | exit 0: identical; cross-read identical; spesh census identical (the same line counts); the four settings print the same lines | `diff-all-f-c.log`, `diff-all-f-c/` |
@@ -965,8 +975,9 @@ by it and stays register only.
 - The commit was first made as 520b7c48b and amended in its message only (the same tree); the `builds.tsv`
   rows of 08:47 and 08:48 name 520b7c48b, the measured prefixes are the rows of 08:50 and 08:51, at 01f6c438a.
 
-**The probe** (`run-box-then-decont.sh`, the three programs, the three prefixes rebuilt at 01f6c438a;
-`out/box-then-decont/`; the outputs at f398ebefa are kept as `out-f398ebefa/box-then-decont/`). Specialised,
+**The probe** (`run-box-then-decont.sh`, the three programs, the three prefixes rebuilt at 01f6c438a + the
+held-back line; `out/box-then-decont/` then, kept as `out-01f6c438a/box-then-decont/` since section 12; the
+outputs at f398ebefa are kept as `out-f398ebefa/box-then-decont/`). Specialised,
 "first call / after 200,000 calls", round 1 then round 2; unspecialised all held/held as before:
 
 | Routine, the type not known | At f398ebefa, all three prefixes | At 01f6c438a, `po-f-base` | `po-c-base` | `po-o-base` |
@@ -1007,7 +1018,7 @@ probe of this shape from nqp: `nqp::unbox_s` deconts its operand first, so with 
 | Check | Result | Raw |
 |---|---|---|
 | the builds through `po-raw/build.sh`, `po-f-base` with `-Dzig-reprs=false` | exit 0, three times | `build.tsv` |
-| the probe | above; all 18 cases exit 0 | `ob-repro/P6O-decont-container/out/box-then-decont/` |
+| the probe | above; all 18 cases exit 0 | `ob-repro/P6O-decont-container/out-01f6c438a/box-then-decont/` |
 | `diff.sh --programs=p6opaque --settings="spesh nospesh spesh-async nojit"`, po-c-base against po-o-base, 3 runs a side | exit 0: identical; cross-read identical; spesh census identical (attrs 1480, autoviv 60, box 523, mixin 196, errors 119 lines); the four settings print the same lines | `diff-p6opaque.log`, `diff-p6opaque/` |
 | `diff.sh --programs=all`, the same settings and prefixes | exit 0: identical; cross-read identical; spesh census identical (p6int 1855, p6num 178, p6str 133, p6-raku 490 lines); the four settings print the same lines | `diff-all.log`, `diff-all/` |
 | `diff.sh --programs=all`, the same settings, po-f-base against po-c-base | exit 0: identical; cross-read identical; spesh census identical (the same line counts); the four settings print the same lines | `diff-all-f-c.log`, `diff-all-f-c/` |
@@ -1070,7 +1081,8 @@ not ruled; and OB227's compile-time crash is now what the all-C build does too.
 
 ### The tests (b0d6c6d90, first)
 
-The hook tests of `p6int_test.zig`, `p6num_test.zig`, `p6str_test.zig` and `p6opaque_test.zig` held the
+The hook tests of `p6int_test.zig`, `p6num_test.zig`, `p6str_test.zig` and `p6opaque_test.zig` (and a doc
+comment of `p6_support.zig`, the fifth file of the commit) held the
 library's hook to the decline only where it was Zig and expected the rewrite where it was C. They now hold
 it to the decline in every selection (the `libraryHasZig` conditions are gone; in `p6opaque_test.zig` the
 test "the hook leaves the decont of a container type to the container's fetch, and lowers its unbox" runs
@@ -1257,7 +1269,8 @@ The raw outputs of the three `diff.sh` runs are not kept, as before (`sha256.txt
    two places section 12 named, only when it cannot throw.
 
 **In short.** The marker is in and the tests hold every linked table to it; libmoar exports 3050 names, the
-same list on every selection (3051 with `-Ddebug-helpers`). Facet (a) is fixed: every pair of the probe
+same list on `po-f-base`, `po-c-base` and `po-o-base` (the selections `false`, the control and the head; 3051
+with `-Ddebug-helpers`). Facet (a) is fixed: every pair of the probe
 throws when specialised as it does unspecialised, on the three prefixes, and no census line moved. **Facet
 (b) is not fixed and is back with the author**: the two places the ruling names are not what deletes the
 box. Section 12's account of (b) was incomplete, and that was this record's error: `box_i`, `box_n`, `box_s`
@@ -1321,7 +1334,7 @@ fix that works reaches a general pass, which is a wider shape than was ruled (be
 - The P6int arm said yes for any kind but a num, a str included; only the shortcut above it kept a str from
   reaching it. It now names int and uint.
 
-**The probe** (`ob-repro/P6O-box-s-no-str-target/`, the three prefixes at d652a39bc; `out/`; the outputs of
+**The probe** (`ob-repro/P6O-box-s-no-str-target/`, the three prefixes at d652a39bc + the held-back line; `out/`; the outputs of
 section 12 kept as `out-4c15b2a89/`). Four control routines were added: the same pair into a type that does
 box a string. The lines are the same on `po-f-base`, `po-c-base` and `po-o-base` (outputs and log extracts
 compared file by file):
@@ -1483,7 +1496,7 @@ again for those.
 | Malformed or invalid encodings | Not a case on this path: the box encodes a string, it decodes nothing. A string made by decoding malformed bytes as utf8-c8 holds synthetics, which the codepoint iterator hands the encoder as their codepoints (0x10FFFD, `x` and two hex digits), all of which it can encode (read, not probed) |
 
 **The probe** (`ob-repro/P6O-box-s-no-str-target/`, seven routines added, 21 in all; the three prefixes at
-d82d6761b; the lines are the same on `po-f-base`, `po-c-base` and `po-o-base`, outputs and log extracts
+d82d6761b + the held-back line; the lines are the same on `po-f-base`, `po-c-base` and `po-o-base`, outputs and log extracts
 compared file by file):
 
 | Routine | Unspecialised, every call | Specialised, every call |
