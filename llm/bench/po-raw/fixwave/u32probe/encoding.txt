@@ -1,0 +1,54 @@
+== src/jit/x64/emit.dasc
+892:        } else if (op == MVM_OP_sp_p6oget_i32) {
+893-            | movsxd TMP3, dword [TMP2];
+894-        } else if (op == MVM_OP_sp_p6oget_u32) {
+895-            | mov TMP3d, [TMP2d];
+896-        }
+897-        else {
+898-            /* the regular case */
+899-            | mov TMP3, [TMP2];
+900-        }
+== bracketed 32-bit registers in emit.dasc: 1 line(s)
+895:            | mov TMP3d, [TMP2d];
+== address-size prefix in 3rdparty/dynasm/dasm_x86.lua: 0 line(s) with addr32 or 0x67
+== the action list of /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.zig-cache/o/7da5b803dbf89480d85cebcae07575c7/emit.c (bytes up to the 0xff stop)
+mov TMP3, [TMP2];                dasm_put(Dst,  646): 4c 8b 02
+movsxd TMP3, dword [TMP2];       dasm_put(Dst,  867): 4c 63 02
+mov TMP3d, [TMP2d];              dasm_put(Dst,  871): 44 8b 02
+mov TMP3, [TMP2];                dasm_put(Dst,  646): 4c 8b 02
+== jit-po-o-base/moar-jit-0106.bin: '44 8b 02' 1, '67 44 8b 02' 0
+  be:	48 8b 0b             	mov    rcx,QWORD PTR [rbx]
+  c1:	48 8d 51 28          	lea    rdx,[rcx+0x28]
+  c5:	4c 8b 49 18          	mov    r9,QWORD PTR [rcx+0x18]
+  c9:	4d 8d 51 10          	lea    r10,[r9+0x10]
+  cd:	4d 85 c9             	test   r9,r9
+  d0:	49 0f 45 d2          	cmovne rdx,r10
+  d4:	44 8b 02             	mov    r8d,DWORD PTR [rdx]
+  d7:	4c 89 43 10          	mov    QWORD PTR [rbx+0x10],r8
+== jit-po-o-base/moar-jit-0107.bin: '44 8b 02' 1, '67 44 8b 02' 0
+ 162:	48 8b 4b 40          	mov    rcx,QWORD PTR [rbx+0x40]
+ 166:	48 8d 51 28          	lea    rdx,[rcx+0x28]
+ 16a:	4c 8b 49 18          	mov    r9,QWORD PTR [rcx+0x18]
+ 16e:	4d 8d 51 10          	lea    r10,[r9+0x10]
+ 172:	4d 85 c9             	test   r9,r9
+ 175:	49 0f 45 d2          	cmovne rdx,r10
+ 179:	44 8b 02             	mov    r8d,DWORD PTR [rdx]
+ 17c:	4c 89 43 50          	mov    QWORD PTR [rbx+0x50],r8
+== jit-po-c-base/moar-jit-0106.bin: '44 8b 02' 1, '67 44 8b 02' 0
+  be:	48 8b 0b             	mov    rcx,QWORD PTR [rbx]
+  c1:	48 8d 51 28          	lea    rdx,[rcx+0x28]
+  c5:	4c 8b 49 18          	mov    r9,QWORD PTR [rcx+0x18]
+  c9:	4d 8d 51 10          	lea    r10,[r9+0x10]
+  cd:	4d 85 c9             	test   r9,r9
+  d0:	49 0f 45 d2          	cmovne rdx,r10
+  d4:	44 8b 02             	mov    r8d,DWORD PTR [rdx]
+  d7:	4c 89 43 10          	mov    QWORD PTR [rbx+0x10],r8
+== jit-po-c-base/moar-jit-0107.bin: '44 8b 02' 1, '67 44 8b 02' 0
+ 162:	48 8b 4b 40          	mov    rcx,QWORD PTR [rbx+0x40]
+ 166:	48 8d 51 28          	lea    rdx,[rcx+0x28]
+ 16a:	4c 8b 49 18          	mov    r9,QWORD PTR [rcx+0x18]
+ 16e:	4d 8d 51 10          	lea    r10,[r9+0x10]
+ 172:	4d 85 c9             	test   r9,r9
+ 175:	49 0f 45 d2          	cmovne rdx,r10
+ 179:	44 8b 02             	mov    r8d,DWORD PTR [rdx]
+ 17c:	4c 89 43 50          	mov    QWORD PTR [rbx+0x50],r8

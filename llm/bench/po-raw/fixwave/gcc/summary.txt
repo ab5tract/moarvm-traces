@@ -1,0 +1,9 @@
+arm libatomic_ops: perl Configure.pl --no-c11-atomics --no-mimalloc (exit 0); make of 4 objects: exit 0; warnings 0
+  config.h: #if 0 #define MVM_USE_MIMALLOC #if 0 #define MVM_USE_C11_ATOMICS 
+  CFLAGS begin: CFLAGS    = -Werror -fwrapv -std=gnu99 -Wextra -Wall -Wno-un; -W flags of the Makefile: -Wall -Werror -Werror=pointer-arith -Wextra -Wl -Wno-missing-braces -Wno-unused-function -Wno-unused-parameter 
+arm c11: perl Configure.pl  (exit 0); make of 4 objects: exit 0; warnings 0
+  config.h: #if 1 #define MVM_USE_MIMALLOC #if 1 #define MVM_USE_C11_ATOMICS 
+  CFLAGS begin: CFLAGS    = -Werror -fwrapv -std=gnu99 -Wextra -Wall -Wno-un; -W flags of the Makefile: -Wall -Werror -Werror=pointer-arith -Wextra -Wl -Wno-missing-braces -Wno-unused-function -Wno-unused-parameter 
+objects: src/6model/serialization.o src/6model/reprs/P6opaque.o src/6model/reprs/CPointer.o src/6model/reprs/P6bigint.o
+gcc (GCC) 16.2.1 20260810
+Neither copy was linked or run.

@@ -1,0 +1,8 @@
+Serialization format version of every bytecode file found (scversion.py: the int32 at the start of the file's serialized data); 'not bytecode' counts the caches' lock, repo-id and tag files and the installs' other files.
+nqp stage0 (nqp/src/vm/moar/stage0/*.moarvm): {24: 11}
+nqp checkout, built (nqp/*.moarvm and one level down): {24: 12}
+the diff.sh nqp runner /tmp/claude-1000/tune-zig-prefix/share/nqp: {24: 12, 'not bytecode': 3}
+the installed runner .superpowers/p6/runner/share (nqp and perl6): {'not bytecode': 109, 24: 51}
+Rakudo in-tree bytecode (rakudo.moarvm, rakudo-debug.moarvm, blib): {24: 22}
+Rakudo in-tree precompilation caches (.precomp, lib/.precomp, t/09-moar/.precomp, t/04-nativecall/.precomp): {'not bytecode': 68, 24: 28}
+the user's cache (~/.raku): {'not bytecode': 848, 24: 59}

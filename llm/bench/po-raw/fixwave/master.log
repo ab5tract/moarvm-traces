@@ -1,0 +1,13 @@
+2026-12-16 17:45:09 exports start; load 0.38 0.68 0.46; HEAD bce81db8a; diff:  1 file changed, 0 insertions(+), 0 deletions(-)
+2026-12-16 17:45:09 exports end; exit 0; load 0.38 0.68 0.46
+2026-12-16 17:45:13 maketest start; load 0.43 0.68 0.47; HEAD bce81db8a; diff:  1 file changed, 0 insertions(+), 0 deletions(-)
+2026-12-16 17:45:47 maketest end; exit 0; load 0.86 0.77 0.50
+2026-12-16 17:45:47 unit start; load 0.86 0.77 0.50; HEAD bce81db8a; diff:  1 file changed, 0 insertions(+), 0 deletions(-)
+2026-12-16 17:51:34 unit four selections exit 0
+2026-12-16 17:53:19 unit safe exit 0
+2026-12-16 17:54:35 unit dbgh exit 0
+2026-12-16 17:54:35 unit end; exit 0; load 1.82 1.63 1.08
+2026-12-16 17:54:35 diff start; load 1.82 1.63 1.08; HEAD bce81db8a; diff:  1 file changed, 0 insertions(+), 0 deletions(-)
+2026-12-16 18:00:09 diff-p6opaque exit 0
+2026-12-16 18:14:44 diff-all exit 0
+2026-12-16 18:14:45 diff end; exit 0; load 1.37 1.40 1.32

@@ -1536,3 +1536,118 @@ load 0.46; `moar --version` "2026.11-799-g555370bb3"; `evidence2/default/check.t
 P6int, P6num, P6str and **P6opaque Zig**; it boots nqp (`say(42)`); its export list, **3050** names, is
 byte-identical to `po-o-base`'s (`evidence2/default/exports-po-d-base.txt` against `evidence2/exports/`).
 
+
+## 6. Task 8 code fix wave
+
+```
+Date:      2026-12-16 (CET)
+MoarVM:    zig-p6opaque at bce81db8a (six commits after bf860f1c5: 52b1f16cd, 7bf7c1154, b169c3420, a3d188b9d,
+           5bb5ebb22, bce81db8a); the tree clean but for the traces pointer
+Sides:     control po-c-base (-Dzig-reprs=VMArray,P6int,P6num,P6str), head po-o-base (no option: the default
+           builds P6opaque from Zig since 555370bb3), and po-f-base (-Dzig-reprs=false), all three rebuilt at
+           bce81db8a through po-raw/build.sh (builds.tsv, 17:42:42 to 17:44:00; exit 0; 46 s, 39 s, 39 s)
+Runner:    as section 5
+Scripts:   po-raw/fixwave/verify.sh (the gate's stages exports, maketest, unit and diff, cut down; master.log)
+Raw:       po-raw/fixwave/
+```
+
+What the fix wave changed, in the order of its commits: `MIN_VERSION` 24 and the dead version tests in the C
+(52b1f16cd) and in the Zig mirror (7bf7c1154); two comments in the C (b169c3420); `repr.Ops`'s doc comment
+(a3d188b9d); the two `elems` calls through another REPR's table (5bb5ebb22); the comprehension review's
+findings, the names and the citations (bce81db8a).
+
+### 6.1 `MIN_VERSION` 24
+
+The sites that tested the format version, all removed. What `grep -rn 'root\.version' src` still finds is
+serialization.c alone: the writer's `root.version = CURRENT_VERSION` (1399) and the reader's read of the
+version and its range check with the message (2131-2135); "Pick header size by version" (2137) is a comment
+with no branch under it. No REPR other than P6opaque and CPointer tested a version:
+
+| Site | What it was |
+|---|---|
+| `src/6model/serialization.c` | `#define MIN_VERSION 23` -> 24 |
+| `P6opaque.c` `serialize_repr_data` | `if (writer->root.version >= 24)` before the uint box slot is written |
+| `P6opaque.c` `deserialize_repr_data`, first pass | `if (reader->root.version >= 24)` before the uint box slot is checked |
+| `P6opaque.c` `deserialize_repr_data`, second pass | `if (>= 24) ... else repr_data->unbox_uint_slot = -1` |
+| `CPointer.c` `deserialize` | `if (reader->root.version >= 19) ... else MVM_serialization_read_int64` (left behind by upstream e80869eb6) |
+| `p6opaque/serial.zig` | the three mirrors of the P6opaque.c tests (writer, `checkRow`, second pass) |
+
+`MVM_serialization_read_int64` has no caller left and stays (declared in serialization.h, exported: the export
+set is unchanged, 6.3). The message for a file that is too old is the one a version outside the range already
+had. `minver/min-version-probe.nqp` gives `nqp::deserialize` a blob that holds only a version:
+
+| Version | Before (`po-o-base` at 6ac64ec3b) | After (`po-c-base`, `po-o-base`, `po-f-base` at bce81db8a, the same lines) |
+|---|---|---|
+| 22 | Unsupported serialization format version 22 (current version is 24) | the same |
+| 23 | Serialized data shorter than header (< 72 bytes): past the version check | **Unsupported serialization format version 23 (current version is 24)** |
+| 24 | Serialized data shorter than header (< 72 bytes) | the same |
+| 25 | Unsupported serialization format version 25 (current version is 24) | the same |
+
+What this MoarVM writes (`minver/written-version-probe.nqp`: `nqp::serialize`'s text begins `GAAAAEgA` on all
+three prefixes): **version 24**. What is on disk (`precomp/versions.txt`, made by `precomp/scversion.py`, read
+only): every bytecode file found is version 24 and none is 23: nqp's stage0 (11), nqp's built files (12), the
+nqp runner's (12), the installed runner's nqp and Rakudo files (51), Rakudo's in-tree bytecode (22), Rakudo's
+four in-tree precompilation caches (28) and `~/.raku` (59). So nothing built here is refused, and no cache
+has to be made again.
+
+### 6.2 The u32 JIT probe: not real, nothing changed
+
+The question: `sp_p6oget_u32` in `src/jit/x64/emit.dasc` (895) is `| mov TMP3d, [TMP2d];`, a 32-bit register
+as the base of the address. With the address-size prefix (`67 44 8b 02`, `mov r8d,[edx]`) the read would go
+through the low 32 bits of the pointer and fail for an object above 4 GiB.
+
+DynASM does not emit the prefix (`u32probe/encoding.txt`, made by `u32probe/encoding.sh`):
+
+- the action list of the generated emit.c has, for the three arms, `4c 8b 02` (`mov TMP3, [TMP2]`),
+  `4c 63 02` (`movsxd TMP3, dword [TMP2]`) and **`44 8b 02`** (`mov TMP3d, [TMP2d]`): `mov r8d, DWORD PTR
+  [rdx]`, a 32-bit read through the full 64-bit pointer, zero-extended into r8;
+- the bundled `3rdparty/dynasm/dasm_x86.lua` has no address-size prefix at all (no `addr32`, no `0x67`): it
+  takes a 32-bit register as a valid base and uses only its number;
+- line 895 is the only bracketed 32-bit register in emit.dasc;
+- the JIT's own dumps of the probe (`MVM_JIT_DUMP_BYTECODE=1`; the two frames with the read are kept,
+  `u32probe/jit-<side>/moar-jit-0106.bin` and `-0107.bin`): `lea rdx,[rcx+0x28]; mov r9,[rcx+0x18]; lea
+  r10,[r9+0x10]; test r9,r9; cmovne rdx,r10; 44 8b 02 mov r8d,DWORD PTR [rdx]; mov [rbx+0x10],r8`; one
+  `44 8b 02` in each frame and no `67 44 8b 02`, the same bytes on `po-o-base` and `po-c-base`.
+
+The probe (`u32probe/u32-probe.nqp`; types made by hand, since NQP's `has uint32` gives `sp_p6oget_u`; the reads
+in subs of their own, so that the type is known and the hook lowers them: `sp_p6oget_u32` and `sp_p6oget_i32`
+three times each in the spesh log) reads a uint32 and an int32 attribute 300000 times from an object whose
+address is above 4 GiB (2417803758432) and from one with a replaced body, with `MVM_SPESH_BLOCKING=1`, the JIT
+on and `MVM_JIT_DISABLE=1`, on `po-o-base` and `po-c-base` (both at 6ac64ec3b; the JIT's source is unchanged
+since): the four outputs are the same bytes (u32 sums 1200000036900000 = 4000000123 x 300000 and
+1288490188500000 = 4294967295 x 300000; i32 sums -600000036900000 and -300000). **No fix, no OB row.** The
+`d` on the base register is misleading to a reader and harmless.
+
+### 6.3 The checks, at bce81db8a
+
+| Check | Result |
+|---|---|
+| `verify.sh exports` (`fixwave/exports/`) | `po-c-base`, `po-o-base`, `po-f-base`: **3050** names each, every list byte-identical to the second pass's (`evidence2/exports/`) |
+| `verify.sh maketest`, nqp `make test` (`fixwave/maketest/`, 17:45:13 to 17:45:47) | `po-c-base` and `po-o-base`: exit 0, Files=150, Tests=13746, Result: PASS; each probe maps the side's libmoar.so. nqp loads its own precompiled files (version 24) |
+| `verify.sh unit` (`fixwave/unit/`, 17:45:47 to 17:54:35) | the four selections: exit 0, 93/93 steps, **411/423** tests (12 skipped) each; the head with `-Doptimize=safe -Dstrip=false`: exit 0, 411/423; the head with `-Ddebug-helpers=true`: exit 0, **415/427** |
+| `verify.sh diff`, `diff.sh --programs=p6opaque`, `--settings="spesh nospesh spesh-async nojit"`, `po-c-base` against `po-o-base` (`fixwave/diff/`, 17:54:35 to 18:00:09) | **exit 0**: identical, cross-read identical, spesh census identical (attrs 1480, autoviv 60, box 523, mixin 196, errors 119 lines), the four settings print the same lines |
+| the same with `--programs=all` (18:00:09 to 18:14:44) | **exit 0**: identical, cross-read identical, spesh census identical (p6int 1855, p6num 178, p6str 133, p6-raku 490 lines) |
+| `census.txt` (`dump-fix/census-check.sh` against `evidence2/diff/`) | the 27 census files of the base equal to the head's; no stderr file non-empty; all 174 census files and first outputs the same bytes as the second pass's (so the serialized bytes of `p6opaque-serial`, `p6-serial` and `serial` are unchanged) |
+| `zig fmt --check src/zig build.zig build/zig tools/zig` | exit 0 |
+| gcc 16.2.1 on the changed C, in a copy of the source, not linked (`fixwave/gcc/`: `gcc-compile.sh`, `summary.txt`) | under libatomic_ops (`--no-c11-atomics --no-mimalloc`) and under C11 atomics, `-Werror` before the Makefile's `-Wall -Wextra`: serialization.o, P6opaque.o, CPointer.o and P6bigint.o compile, exit 0, **0 warnings** in both (the copy was made of the tree that the six commits then recorded) |
+| Rakudo, in-tree `./rakudo-m -e 'say 42; ...'` (`fixwave/rakudo/`) | `po-o-base` and `po-c-base`: prints 42, exit 0, maps the side's libmoar.so, `$*VM.version` v2026.11.808.gbce.81.db.8.a. The 1003 files of Rakudo's four in-tree precompilation caches and `~/.raku` have the same times and sizes after the two runs as before: nothing was written |
+
+The Raku programs of `diff.sh` (`p6opaque-mixin`, `diff-raku`, `p6-raku`) run Rakudo's CORE setting on both
+sides with `RAKUDO_NO_PRECOMPILATION=1`, so the rows above also hold Rakudo's own bytecode to the new minimum.
+Not run in the fix wave: Rakudo's `make test`, the spectest, the oracle, the full-cleanup runs, ASan and
+valgrind (no change of the fix wave reaches them that the checks above do not: the C change is two dead
+branches and a constant, the Zig changes are comments, names and the two `elems` calls of 6.4).
+
+### 6.4 Beyond the listed findings
+
+`5bb5ebb22`: while writing down which spelling stands where for a call through another REPR's table (the
+comprehension review's F11), `elems` turned out to be a slot a REPR may leave NULL: `MVMContinuation.c` (94)
+has NULL there. P6opaque calls it for a delegate (`delegate.zig` `elems`) and for the lists of the attribute
+protocol (`layout.zig` `elemsOf`); the C calls through the NULL pointer at both, which faults, and the Zig
+unwrapped the slot (`.?`), illegal behaviour in a release build. Both now go through `moar.nullDeref(0)`, as
+the other slots a REPR may leave NULL do. Not registered: whether a P6opaque whose delegate, or whose
+attribute protocol's list, is an MVMContinuation is an OB row is the author's ruling (the C's call through
+NULL is the same before and after).
+
+`layout.zig` asserts more than it did (all three slot lists and all six slot fields are signed 16 bits), so
+that its comment (F6) claims nothing the compiler does not check.
