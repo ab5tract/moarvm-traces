@@ -157,7 +157,7 @@ sub run_kind(str $kind, int $count) {
 # Name, then the iteration count (a multiple of 1,000).
 my @kinds := nqp::list(
     'attr_o_bind', 60000000, 'attr_o_read', 60000000,
-    'autoviv_type', 20000000, 'autoviv_obj', 8000000, 'alloc', 20000000,
+    'autoviv_type', 60000000, 'autoviv_obj', 28000000, 'alloc', 40000000,
 );
 
 sub MAIN(*@ARGS) {

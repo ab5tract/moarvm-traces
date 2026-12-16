@@ -1,0 +1,11 @@
+calibration 2026-12-16T15:26:49+01:00; MoarVM 39730a27e +  1 file changed, 1 insertion(+); po-c-base; MVM_SPESH_DISABLE=1; CPU 1
+159:    'attr_o_bind', 60000000, 'attr_o_read', 60000000,
+160:    'autoviv_type', 60000000, 'autoviv_obj', 28000000, 'alloc', 40000000,
+41:my %counts = does => 200_000, but => 120_000;
+attr_o_bind: exit 0; attr_o_bind 2.1499
+attr_o_read: exit 0; attr_o_read 2.2873
+autoviv_type: exit 0; autoviv_type 2.0998
+autoviv_obj: exit 0; autoviv_obj 1.9639
+alloc: exit 0; alloc 1.9599
+does: exit 0; does 1.2055
+but: exit 0; but 2.2166

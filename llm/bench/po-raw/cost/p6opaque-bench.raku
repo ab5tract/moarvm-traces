@@ -38,7 +38,7 @@ sub but-loop(int $count) {
     $sum
 }
 
-my %counts = does => 200_000, but => 200_000;
+my %counts = does => 200_000, but => 120_000;
 sub MAIN(*@kinds) {
     for @kinds -> $kind {
         my $count = %counts{$kind} // die "p6opaque-bench.raku: no kind $kind (kinds: does but)";

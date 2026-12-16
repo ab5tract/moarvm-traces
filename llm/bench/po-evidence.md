@@ -1375,3 +1375,60 @@ the counts overlap, 7 to 9 on each side; not a difference of the head.
 **Pass condition: no invalid read or write; leaks as the control's. Pass** (no invalid access; the same leak,
 the same stack, counts within the same run-to-run range).
 
+### 5.12 The cost row (recorded; no bar)
+
+The method is 3.C's, fixed before its data. Since then, before the first cost run: the iteration counts were
+calibrated (`po-raw/cost/calibrate.sh`; `calibration-run1.txt` with the planned counts, `calibration.txt` with the
+counts set: one run a kind on `po-c-base`, nospesh, CPU 1). `autoviv_type` 20M took 0.67 s, `autoviv_obj` 8M 0.57 s,
+`alloc` 20M 1.05 s, `but` 200,000 3.68 s, so they were set to 60M, 28M, 40M and 120,000; the calibration run with
+them: attr_o_bind 2.15 s, attr_o_read 2.29, autoviv_type 2.10, autoviv_obj 1.96, alloc 1.96, does 1.21, but 2.22.
+`po-c-nsml` and `po-o-nsml` (`-Dnursery-size=524288`, the control and head selections) were built at 15:27-15:28
+(`po-raw/builds.tsv`; exit 0, boot, marker P6opaque C and Zig).
+
+**Instructions** (`po-raw/cost/instructions.sh <...>/cost/instructions 3`, 15:28:48-15:40:45; `instructions.tsv`,
+`settings.log` with each library's sha256; 384 runs, failed_runs 0): user-space instructions of the whole
+process, median of three runs a side (each side's min and max are within 0.02 % of its median in every row but
+`does` spesh, 0.13 %), in millions:
+
+| Kind | nospesh control (M) | nospesh head (M) | nospesh head/control | spesh control (M) | spesh head (M) | spesh head/control |
+|---|---:|---:|---:|---:|---:|---:|
+| startup_nqp | 117.0 | 117.1 | 1.0008 | 156.0 | 156.0 | 0.9999 |
+| startup_raku | 794.4 | 794.4 | 1.0000 | 826.6 | 827.3 | 1.0008 |
+| attr_i8_read | 33,165.9 | 33,014.9 | 0.9954 | 19,324.6 | 19,174.4 | 0.9922 |
+| attr_i8_bind | 34,992.0 | 35,218.9 | 1.0065 | 19,940.6 | 20,165.5 | 1.0113 |
+| attr_i16_read | 29,682.7 | 29,496.0 | 0.9937 | 18,237.6 | 18,051.7 | 0.9898 |
+| attr_i16_bind | 31,186.8 | 31,310.3 | 1.0040 | 18,750.9 | 18,875.0 | 1.0066 |
+| attr_i32_read | 34,191.0 | 33,958.2 | 0.9932 | 23,486.6 | 23,254.7 | 0.9901 |
+| attr_i32_bind | 35,599.6 | 35,656.8 | 1.0016 | 23,968.4 | 24,026.6 | 1.0024 |
+| attr_i64_read | 31,792.8 | 31,566.9 | 0.9929 | 23,487.8 | 23,263.1 | 0.9904 |
+| attr_i64_bind | 32,882.5 | 32,887.5 | 1.0002 | 23,866.9 | 23,867.3 | 1.0000 |
+| attr_u8_read | 34,152.3 | 33,853.6 | 0.9913 | 23,120.5 | 22,820.4 | 0.9870 |
+| attr_u8_bind | 34,059.9 | 34,009.0 | 0.9985 | 23,387.7 | 23,337.9 | 0.9979 |
+| attr_u16_read | 34,603.4 | 34,325.5 | 0.9920 | 25,778.3 | 25,498.2 | 0.9891 |
+| attr_u16_bind | 34,526.9 | 34,446.0 | 0.9977 | 25,997.0 | 25,916.6 | 0.9969 |
+| attr_u32_read | 32,426.9 | 32,162.1 | 0.9918 | 25,145.7 | 24,881.6 | 0.9895 |
+| attr_u32_bind | 32,360.3 | 32,263.3 | 0.9970 | 25,330.0 | 25,231.0 | 0.9961 |
+| attr_u64_read | 34,981.1 | 34,692.6 | 0.9918 | 27,920.5 | 27,632.3 | 0.9897 |
+| attr_u64_bind | 34,916.0 | 34,787.1 | 0.9963 | 28,099.8 | 27,971.9 | 0.9954 |
+| attr_n32_read | 33,066.9 | 32,804.6 | 0.9921 | 27,830.0 | 27,569.3 | 0.9906 |
+| attr_n32_bind | 34,285.8 | 34,139.7 | 0.9957 | 28,112.5 | 27,967.5 | 0.9948 |
+| attr_n64_read | 34,949.9 | 34,669.6 | 0.9920 | 29,893.8 | 29,613.6 | 0.9906 |
+| attr_n64_bind | 36,126.1 | 35,957.5 | 0.9953 | 30,167.2 | 29,999.5 | 0.9944 |
+| attr_s_read | 37,847.2 | 37,296.3 | 0.9855 | 28,369.3 | 27,819.3 | 0.9806 |
+| attr_s_bind | 36,556.3 | 36,208.3 | 0.9905 | 28,287.0 | 27,936.9 | 0.9876 |
+| attr_o_read | 34,554.3 | 34,554.1 | 1.0000 | 21,751.2 | 21,751.0 | 1.0000 |
+| attr_o_bind | 31,830.7 | 31,830.8 | 1.0000 | 22,202.4 | 22,202.3 | 1.0000 |
+| autoviv_type | 32,247.0 | 32,547.9 | 1.0093 | 15,427.7 | 15,728.2 | 1.0195 |
+| autoviv_obj | 31,457.7 | 32,045.6 | 1.0187 | 17,657.9 | 18,330.2 | 1.0381 |
+| alloc | 34,642.5 | 34,722.2 | 1.0023 | 24,628.0 | 24,707.9 | 1.0032 |
+| alloc_small | 34,850.0 | 34,928.6 | 1.0023 | 24,962.4 | 25,043.0 | 1.0032 |
+| does | 18,120.9 | 18,149.3 | 1.0016 | 12,125.5 | 12,131.5 | 1.0005 |
+| but | 22,607.4 | 22,632.3 | 1.0011 | 10,337.1 | 10,352.7 | 1.0015 |
+
+Read: the whole process's count, startup included (117 M for nqp, 794 M for Rakudo nospesh), so a kind's ratio
+is the ratio of its loop with the start beside it. Object attributes (`attr_o_*`) are the same on both sides to
+the instruction; every native read is 0.5 to 2 % fewer on the head, the int binds of 8 and 16 bits 0.4 to 1.1 %
+more, str 1 to 2 % fewer; auto-viv of a type object 0.9 % (nospesh) and 1.9 % (spesh) more, of an object 1.9 % and
+3.8 % more; allocation (both nursery sizes) 0.2 to 0.3 % more; `does` and `but` 0.05 to 0.16 % more; the starts
+equal within 0.1 %.
+

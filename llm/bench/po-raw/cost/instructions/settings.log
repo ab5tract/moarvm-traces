@@ -1,0 +1,9 @@
+runs_per_side 3 settings nospesh spesh pin_cpu 1
+kinds startup_nqp startup_raku attr_i8_bind attr_i8_read attr_i16_bind attr_i16_read attr_i32_bind attr_i32_read attr_i64_bind attr_i64_read attr_u8_bind attr_u8_read attr_u16_bind attr_u16_read attr_u32_bind attr_u32_read attr_u64_bind attr_u64_read attr_n32_bind attr_n32_read attr_n64_bind attr_n64_read attr_s_bind attr_s_read attr_o_bind attr_o_read autoviv_type autoviv_obj alloc alloc_small does but
+started 2026-12-16T15:28:48+01:00; MoarVM 39730a27e;  1 file changed, 1 insertion(+)
+perf version 7.3.4-1
+ed2eb386b5ef59573e62b79dcc9a2ac4267398aa711e75a0c0f41b5ee805b796  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-base/lib/libmoar.so
+e86cbcc334b49209583e1c7087cd4dbb65020b48ff5d5b7b6841db1a529590f3  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+ba91216e1e3a5d306c6b3545b06e7a37ffa7d2709129e25e39c22d4228bcc4b7  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-nsml/lib/libmoar.so
+f1f6c12f0d62c9819bed6ef2b2043344c9813e2a45a3c0d895845ab1ebebe72d  /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-nsml/lib/libmoar.so
+ended 2026-12-16T15:40:45+01:00 failed_runs 0
