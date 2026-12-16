@@ -18,3 +18,8 @@
 2026-12-16 13:48:38 spectest start; load 4.68 4.53 3.37; HEAD 0dd2f68e3; diff:  2 files changed, 1 insertion(+)
 2026-12-16 14:35:59 spectest end exit 0; load 14.01 22.02 20.32
 2026-12-16 14:36:37 cleanup start; load 7.88 19.60 19.57; HEAD 0dd2f68e3; diff:  2 files changed, 2 insertions(+), 1 deletion(-)
+2026-12-16 14:39:49 cleanup end exit 0; load 1.26 10.51 15.97
+2026-12-16 14:40:05 perl start; load 1.05 10.01 15.72; HEAD 0dd2f68e3; diff:  2 files changed, 2 insertions(+), 1 deletion(-)
+2026-12-16 14:40:05 perl build start; load 1.05
+2026-12-16 14:40:23 perl build exit 0
+2026-12-16 14:41:40 perl end exit 0; load 1.02 7.61 14.31

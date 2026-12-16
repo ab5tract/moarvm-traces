@@ -1268,3 +1268,37 @@ base `po-c-base`, head `po-o-base`, as 3.6 (peak 5.94-6.22 GB, `oom` and `oom_ki
 
 **Pass condition: zero new failures against the control. Pass.**
 
+### 5.8 The full-cleanup runs
+
+`stage.sh cleanup`, 14:36:37-14:39:49 (`evidence2/cleanup/`; the stage waited for the load to fall under 2.0
+after the spectest), as 3.7: `tools/bench/gc/cleanup.sh --runs=20`, then `--stress --runs=20`, on `po-c-base` and
+`po-o-base`:
+
+| Side | Programs | Total | Exit | Load before |
+|---|---|---:|---:|---:|
+| po-c-base | plain | 60/60 | 0 | 1.18 |
+| po-o-base | plain | 60/60 | 0 | 1.06 |
+| po-c-base | `--stress` | 60/60 | 0 | 1.12 |
+| po-o-base | `--stress` | 60/60 | 0 | 1.08 |
+
+(running.nqp, blocked.nqp and three.nqp, 20 runs each per row.) No run failed; OB61's signature was not seen,
+0 of 120 a side. **Pass condition: every run passes, apart from OB61's signature. Pass.**
+
+### 5.9 The Perl `Configure.pl --zig` build
+
+`stage.sh perl`, 14:40:05-14:41:40 (`evidence2/perl/`): a copy of the source (HEAD 0dd2f68e3 + the held-back
+line, `source-copy.txt`) in the scratch directory, `po-p-perl` removed first, then `perl Configure.pl
+--zig=/usr/bin/zig --prefix=.superpowers/pb/po-p-perl && make -j12 install` under `MemoryMax=10G`: exit 0, 18 s;
+the copy removed after; the checkout not touched. `ZIG_BUILD_FLAGS` without `-Dzig-reprs` (the default
+selection, which with the held-back line holds P6opaque).
+
+| Check | Result |
+|---|---|
+| `moar --version` | `This is MoarVM version 2026.11 built with JIT support` (the copy has no git) |
+| `nqp-m -e 'say(42)'` | `42` |
+| `MVM_zig_repr_ops` | all five Zig, as `po-o-base` (`po-c-base`: P6opaque C) |
+| Exports | 3050, equal to `po-o-base`'s (diff exit 0) |
+| nqp `make test` | Files=150, Tests=13746, PASS; per-file verdicts identical to `po-o-base`'s of 5.6 |
+
+**Pass condition: builds, and the same results as the zig build's head. Pass.**
+
