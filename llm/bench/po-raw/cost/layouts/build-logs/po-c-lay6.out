@@ -1,0 +1,45 @@
+== the change built into po-c-lay6
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..39aa87179 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_po_cost_pad,\"axR\",@progbits\n.skip 2576, 0x90\n.popsection\n"); /* po cost: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/debug/debugserver.c b/src/debug/debugserver.c
+index 719e46895..9e9c8c151 100644
+--- a/src/debug/debugserver.c
++++ b/src/debug/debugserver.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 4047, 0x90"); } /* po cost: diagnostic, never committed */
+ #include <string.h>
+ 
+ #define DEBUGSERVER_MAJOR_PROTOCOL_VERSION 1
+diff --git a/src/profiler/instrument.c b/src/profiler/instrument.c
+index c40a7016f..3213964c9 100644
+--- a/src/profiler/instrument.c
++++ b/src/profiler/instrument.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 3951, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ typedef struct {
+     MVMuint32 items;
+diff --git a/src/spesh/disp.c b/src/spesh/disp.c
+index 6e795e499..4144bba6e 100644
+--- a/src/spesh/disp.c
++++ b/src/spesh/disp.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 927, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ #define GET_UI16(pc, idx)   *((MVMuint16 *)((pc) + (idx)))
+ 
+2026-12-16 15:44:52 CET	po-c-lay6	exit 0	37s	load 1.43	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-796-g39730a27e built with JIT support	39730a27e
+== git status --short -- src build build.zig after the build (the held-back line alone is right):
+ M build/sources.list
+== end of status; build exit 0

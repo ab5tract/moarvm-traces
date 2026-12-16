@@ -1,0 +1,45 @@
+== the change built into po-o-lay7
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..650557a8d 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_po_cost_pad,\"axR\",@progbits\n.skip 3168, 0x90\n.popsection\n"); /* po cost: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/platform/sys.c b/src/platform/sys.c
+index 8d9a86a2d..cded4db87 100644
+--- a/src/platform/sys.c
++++ b/src/platform/sys.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 2911, 0x90"); } /* po cost: diagnostic, never committed */
+ #include "platform/sys.h"
+ 
+ MVMint64 MVM_platform_cpu_count(void) {
+diff --git a/src/spesh/plan.c b/src/spesh/plan.c
+index 917822fd9..884184351 100644
+--- a/src/spesh/plan.c
++++ b/src/spesh/plan.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 2847, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ /* Checks if we have any existing specialization of this. */
+ static MVMint32 have_existing_specialization(MVMThreadContext *tc, MVMStaticFrame *sf,
+diff --git a/src/strings/shiftjis.c b/src/strings/shiftjis.c
+index 6cc0b1a95..ff9c8e114 100644
+--- a/src/strings/shiftjis.c
++++ b/src/strings/shiftjis.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 1647, 0x90"); } /* po cost: diagnostic, never committed */
+ #include "shiftjis_codeindex.h"
+ static MVMint16 shift_jis_index_to_cp_array_offset (MVMThreadContext *tc, MVMint16 index) {
+     MVMuint16 offset = 0;
+2026-12-16 15:50:28 CET	po-o-lay7	exit 0	40s	load 1.28	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-796-g39730a27e built with JIT support	39730a27e
+== git status --short -- src build build.zig after the build (the held-back line alone is right):
+ M build/sources.list
+== end of status; build exit 0

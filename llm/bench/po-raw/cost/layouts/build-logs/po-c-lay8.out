@@ -1,0 +1,45 @@
+== the change built into po-c-lay8
+diff --git a/src/6model/reprs/MVMTracked.c b/src/6model/reprs/MVMTracked.c
+index 0825da6ef..71469651f 100644
+--- a/src/6model/reprs/MVMTracked.c
++++ b/src/6model/reprs/MVMTracked.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 3375, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps MVMTracked_this_repr;
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..f37a0831b 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_po_cost_pad,\"axR\",@progbits\n.skip 4032, 0x90\n.popsection\n"); /* po cost: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/core/validation.c b/src/core/validation.c
+index 69243d506..4a23583e1 100644
+--- a/src/core/validation.c
++++ b/src/core/validation.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 495, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ /* TODO: validate
+  * - args of prepargs, getcode
+diff --git a/src/strings/normalize.c b/src/strings/normalize.c
+index 7087c2f1c..8f69ce1af 100644
+--- a/src/strings/normalize.c
++++ b/src/strings/normalize.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 1087, 0x90"); } /* po cost: diagnostic, never committed */
+ #define UNI_CP_MALE_SIGN             0x2642
+ #define UNI_CP_FEMALE_SIGN           0x2640
+ #define UNI_CP_ZERO_WIDTH_JOINER     0x200D
+2026-12-16 15:46:06 CET	po-c-lay8	exit 0	37s	load 1.30	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-796-g39730a27e built with JIT support	39730a27e
+== git status --short -- src build build.zig after the build (the held-back line alone is right):
+ M build/sources.list
+== end of status; build exit 0

@@ -1,0 +1,45 @@
+== the change built into po-o-lay3
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..668ccd6bf 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_po_cost_pad,\"axR\",@progbits\n.skip 1152, 0x90\n.popsection\n"); /* po cost: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/platform/sys.c b/src/platform/sys.c
+index 8d9a86a2d..4b13bb564 100644
+--- a/src/platform/sys.c
++++ b/src/platform/sys.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 2975, 0x90"); } /* po cost: diagnostic, never committed */
+ #include "platform/sys.h"
+ 
+ MVMint64 MVM_platform_cpu_count(void) {
+diff --git a/src/spesh/disp.c b/src/spesh/disp.c
+index 6e795e499..e538c7941 100644
+--- a/src/spesh/disp.c
++++ b/src/spesh/disp.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 1439, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ #define GET_UI16(pc, idx)   *((MVMuint16 *)((pc) + (idx)))
+ 
+diff --git a/src/strings/ascii.c b/src/strings/ascii.c
+index b139eec6f..e391dfb3f 100644
+--- a/src/strings/ascii.c
++++ b/src/strings/ascii.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 847, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ /* Decodes the specified number of bytes of ASCII into an NFG string, creating
+  * a result of the specified type. The type must have the MVMString REPR. */
+2026-12-16 15:47:58 CET	po-o-lay3	exit 0	37s	load 1.14	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-796-g39730a27e built with JIT support	39730a27e
+== git status --short -- src build build.zig after the build (the held-back line alone is right):
+ M build/sources.list
+== end of status; build exit 0

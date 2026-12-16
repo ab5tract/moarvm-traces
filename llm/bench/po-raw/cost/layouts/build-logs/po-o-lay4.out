@@ -1,0 +1,45 @@
+== the change built into po-o-lay4
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..2c1ab6df0 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_po_cost_pad,\"axR\",@progbits\n.skip 3248, 0x90\n.popsection\n"); /* po cost: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/core/exceptions.c b/src/core/exceptions.c
+index e9e6911cb..6002c8bf7 100644
+--- a/src/core/exceptions.c
++++ b/src/core/exceptions.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 1695, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ #ifdef _MSC_VER
+ #define snprintf _snprintf
+diff --git a/src/core/hll.c b/src/core/hll.c
+index 72c4cc3a7..c5f35e4fb 100644
+--- a/src/core/hll.c
++++ b/src/core/hll.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 2031, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ MVMHLLConfig *MVM_hll_get_config_for(MVMThreadContext *tc, MVMString *name) {
+     MVMHLLConfig *entry;
+diff --git a/src/spesh/disp.c b/src/spesh/disp.c
+index 6e795e499..19cd0968d 100644
+--- a/src/spesh/disp.c
++++ b/src/spesh/disp.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 1775, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ #define GET_UI16(pc, idx)   *((MVMuint16 *)((pc) + (idx)))
+ 
+2026-12-16 15:48:34 CET	po-o-lay4	exit 0	36s	load 1.07	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-796-g39730a27e built with JIT support	39730a27e
+== git status --short -- src build build.zig after the build (the held-back line alone is right):
+ M build/sources.list
+== end of status; build exit 0

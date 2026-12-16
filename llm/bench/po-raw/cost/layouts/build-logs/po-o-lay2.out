@@ -1,0 +1,45 @@
+== the change built into po-o-lay2
+diff --git a/src/6model/6model.c b/src/6model/6model.c
+index e0baa2042..bfff1c0df 100644
+--- a/src/6model/6model.c
++++ b/src/6model/6model.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 335, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ /* Gets the HOW (meta-object), which may be lazily deserialized. */
+ MVMObject * MVM_6model_get_how(MVMThreadContext *tc, MVMSTable *st) {
+diff --git a/src/6model/reprs/P6bigint.c b/src/6model/reprs/P6bigint.c
+index 707851aa6..ee39b6d7a 100644
+--- a/src/6model/reprs/P6bigint.c
++++ b/src/6model/reprs/P6bigint.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 3743, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ #ifndef MIN
+    #define MIN(x,y) ((x)<(y)?(x):(y))
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..8db4e94ca 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_po_cost_pad,\"axR\",@progbits\n.skip 2944, 0x90\n.popsection\n"); /* po cost: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/io/syncfile.c b/src/io/syncfile.c
+index bd80705a3..9650bce86 100644
+--- a/src/io/syncfile.c
++++ b/src/io/syncfile.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 2367, 0x90"); } /* po cost: diagnostic, never committed */
+ #include "platform/io.h"
+ 
+ #ifndef _WIN32
+2026-12-16 15:47:21 CET	po-o-lay2	exit 0	36s	load 1.08	opts -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	This is MoarVM version 2026.11-796-g39730a27e built with JIT support	39730a27e
+== git status --short -- src build build.zig after the build (the held-back line alone is right):
+ M build/sources.list
+== end of status; build exit 0

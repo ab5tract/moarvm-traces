@@ -1,0 +1,45 @@
+== the change built into po-c-lay5
+diff --git a/src/6model/reprs/CArray.c b/src/6model/reprs/CArray.c
+index 5bcec8873..343297390 100644
+--- a/src/6model/reprs/CArray.c
++++ b/src/6model/reprs/CArray.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 1535, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ /* This representation's function pointer table. */
+ static const MVMREPROps CArray_this_repr;
+diff --git a/src/core/callsite.c b/src/core/callsite.c
+index 0a3571f30..565f019cc 100644
+--- a/src/core/callsite.c
++++ b/src/core/callsite.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__asm__(".pushsection .text.mvm_po_cost_pad,\"axR\",@progbits\n.skip 2992, 0x90\n.popsection\n"); /* po cost: diagnostic, never committed */
+ 
+ /* Some callsites used in the VM are interned at startup from static memory. */
+ 
+diff --git a/src/io/eventloop.c b/src/io/eventloop.c
+index b62d7a72a..c69e5b697 100644
+--- a/src/io/eventloop.c
++++ b/src/io/eventloop.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 1823, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ /* Asynchronous I/O, timers, file system notifications and signal handlers
+  * have their callbacks processed by this event loop. Its job is mostly to
+diff --git a/src/spesh/arg_guard.c b/src/spesh/arg_guard.c
+index 4ac83e1e4..dba812b1a 100644
+--- a/src/spesh/arg_guard.c
++++ b/src/spesh/arg_guard.c
+@@ -1,4 +1,5 @@
+ #include "moar.h"
++__attribute__((used, retain, noinline)) static void mvm_po_cost_layout_pad(void) { __asm__ volatile(".skip 1951, 0x90"); } /* po cost: diagnostic, never committed */
+ 
+ /* Per-callsite candidate information, used during tree construction. */
+ typedef struct {
+2026-12-16 15:44:15 CET	po-c-lay5	exit 0	36s	load 1.48	opts -Dzig-reprs=VMArray,P6int,P6num,P6str	This is MoarVM version 2026.11-796-g39730a27e built with JIT support	39730a27e
+== git status --short -- src build build.zig after the build (the held-back line alone is right):
+ M build/sources.list
+== end of status; build exit 0
