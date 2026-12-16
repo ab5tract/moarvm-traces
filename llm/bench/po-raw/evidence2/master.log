@@ -14,3 +14,7 @@
 2026-12-16 13:24:35 oracle start; load 1.40 1.72 3.51; HEAD 2cc11ddcd; diff:  2 files changed, 2 insertions(+), 1 deletion(-)
 2026-12-16 13:40:12 oracle end exit 0; load 1.25 1.19 2.00
 2026-12-16 13:40:19 maketest start; load 1.15 1.17 1.98; HEAD 2cc11ddcd; diff:  2 files changed, 2 insertions(+), 1 deletion(-)
+2026-12-16 13:48:16 maketest end exit 0; load 7.01 4.91 3.46
+2026-12-16 13:48:38 spectest start; load 4.68 4.53 3.37; HEAD 0dd2f68e3; diff:  2 files changed, 1 insertion(+)
+2026-12-16 14:35:59 spectest end exit 0; load 14.01 22.02 20.32
+2026-12-16 14:36:37 cleanup start; load 7.88 19.60 19.57; HEAD 0dd2f68e3; diff:  2 files changed, 2 insertions(+), 1 deletion(-)

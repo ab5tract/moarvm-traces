@@ -1239,3 +1239,32 @@ The per-file verdict lists are byte-identical between the sides (nqp 150, rakudo
 failing file on both is `t/04-nativecall/02-simple-args.t` 17-18, TODO passed `xx-fixed-in-rakuast.rakutest`
 71-72 on both. **Pass condition: the control's per-file verdicts. Pass.**
 
+### 5.7 The spectest
+
+Roast fetched at 13:48:29 and detached at `origin/master`: **9d4a9873ce59181809ab05b9b60995bbcb9d1430**
+(`evidence2/spectest-roast.txt`; unchanged since the fifth C reference run); all six runs on it. `stage.sh
+spectest`, 13:48:38-14:35:59: `po-raw/spectest-driver.sh`, `PO_SPECTEST_ORDER="base head head base base head"`,
+base `po-c-base`, head `po-o-base`, as 3.6 (peak 5.94-6.22 GB, `oom` and `oom_kill` 0 in every run; the
+1-minute load waited below 2.0; no `raku` or `moar` process before any run):
+
+| Run | Side | Start | Load before (1, 5, 15) | Exit | Files / tests | Failing files | Wall | Peak RSS |
+|---|---|---|---|---|---|---|---|---|
+| 1 | base | 13:49:38 | 1.75 3.72 3.16 | 2 | 1365 / 138712 | S03-sequence/misc.t | 358.41 s | 791,752 kB |
+| 2 | head | 13:57:40 | 1.85 12.31 9.40 | 2 | 1365 / 138712 | S03-sequence/misc.t | 362.43 s | 786,508 kB |
+| 3 | head | 14:05:47 | 1.82 14.04 13.11 | 2 | 1365 / 138712 | S03-sequence/misc.t | 361.93 s | 794,396 kB |
+| 4 | base | 14:13:53 | 1.77 14.37 15.34 | 2 | 1365 / 138712 | S03-sequence/misc.t | 357.07 s | 783,204 kB |
+| 5 | base | 14:21:55 | 1.78 14.07 16.44 | 2 | 1365 / 138712 | S03-sequence/misc.t | 359.11 s | 786,896 kB |
+| 6 | head | 14:29:57 | 1.85 14.04 17.04 | 2 | 1365 / 138712 | S03-sequence/misc.t | 360.31 s | 791,112 kB |
+
+- **The six verdict lists are byte-identical** (`lists-summary.txt`) and equal to the first pass's run 1 and to
+  the fifth C reference run's. No file fails on one side only, so none was run again.
+- `S03-sequence/misc.t` (planned 33, ran 32), the known newer-roast-than-Rakudo file, every run; TODO passed
+  `S02-types/native.rakudo.moar` 50, every run.
+- One SIGSEGV per run in `coredumpctl` (13:54:56, 14:03:03, 14:11:09, 14:19:11, 14:27:13, 14:35:19), each the
+  NativeCall test's own `rakudo -e 'use NativeCall; sub strdup(int64) ...` child, on both sides alike.
+- Wall medians: base 358.41 s, head 361.93 s (head/base 1.010); peak RSS 1.005; user 1.016, system 1.013
+  (`analysis.txt`; not a timing comparison: the runs after the first start with the 5- and 15-minute loads
+  high from the run before).
+
+**Pass condition: zero new failures against the control. Pass.**
+
