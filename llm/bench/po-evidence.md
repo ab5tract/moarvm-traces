@@ -21,8 +21,10 @@ Raw:       po-raw/evidence/<stage>/, po-raw/cost/
 Status:    second pass at 817a08d33 in section 5 (2026-12-16): every row passes (5.13), the held-back
            line committed (5.14); Task 8's code fix wave and its checks at bce81db8a in section 6
            (MIN_VERSION 24, the u32 JIT probe, 5bb5ebb22); the author ruled on 5bb5ebb22 on 2026-12-16,
-           "Keep, fix C too": OB240, fixed in the C at d66b807a7 (6.5; OB241 registered as a candidate);
-           the gate's rows at the final tree, a24d8401c, in section 7; the first pass, below:
+           "Keep, fix C too": OB240, fixed in the C at d66b807a7 (6.5; OB241 registered as a candidate,
+           author's ruling 2026-12-16: reproduce, then fix in the C if real; in progress);
+           the gate's rows at the final tree are held for OB241's fix and will be section 7, with
+           the seventh C reference run; the first pass, below:
            STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
            3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
            line not committed
@@ -1700,7 +1702,7 @@ left, and a unit row holds the whole statement (`repr_ops_test.zig`). The table'
 without a default, whose callers test them, with one exception: repossession's `change_type`
 (`serialization.c` `repossess`, 3785), called without a test of the slot when the STable read from the file is
 not the object's, while 46 of the 47 tables (all but P6opaque's) leave it NULL. Registered as **OB241**, a
-candidate: read only, not run and not reproduced, the author's ruling pending.
+candidate: read only, not run and not reproduced; author's ruling 2026-12-16: reproduce, then fix in the C if real; in progress.
 
 Three unit rows fail without the C change (`unit-red/`: `590e944be` with the Zig changes of `a24d8401c` in the tree, before `d66b807a7`;
 411/426, 3 failed, `signal .SEGV`, "REPR 25 (MVMContinuation) elems: null"): `reprconv_test.zig`,

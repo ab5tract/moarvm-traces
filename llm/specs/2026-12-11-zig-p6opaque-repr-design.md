@@ -756,9 +756,9 @@ the code, not probed), OB226, OB227, OB233 (b), OB236 (not ruled), OB239 (R34: t
 scope). Each is in `cfix-open-bugs.md`. Not registered and not ruled: OB238's M2 (`gc_free` and `gc_cleanup`
 of P6bigint read a dead body with no NULL test; `po-evidence.md` 4.3-4.4), and the writer of OB235's fix
 (`tc->serialization_writer` is overwritten by a nested serialize, not saved and restored; no nested path
-found). Accepted: OB234's race between a reader and the free at once. Awaiting the author's ruling: OB241
-(repossession calls `change_type` without testing the slot, which 46 of the 47 tables leave NULL; found by
-OB240's survey, read only, not reproduced; `po-evidence.md` 6.5).
+found). Accepted: OB234's race between a reader and the free at once. OB241 (repossession calls
+`change_type` without testing the slot, which 46 of the 47 tables leave NULL; found by OB240's survey, read
+only, not reproduced; `po-evidence.md` 6.5): author's ruling 2026-12-16: reproduce, then fix in the C if real; in progress.
 
 ### E6. The port's other deviations, from its records
 
@@ -813,7 +813,7 @@ From `po-evidence.md` section 6 (Task 8's code fix wave):
   fixed in the C (`d66b807a7`, E5); since then no core table leaves `elems` NULL, and the Zig's fault stays for
   a table that would (`po-evidence.md` 6.5).
 
-### E7. The C reference ran six times; the gate ran twice, and its rows again at the final tree (1.2 item 3, 4.1)
+### E7. The C reference ran six times; the gate ran twice (1.2 item 3, 4.1)
 
 - **The C reference** is `d66b807a7`, not the interlude's last fix. Every change to the library's C after the
   interlude (E5), up to the gate's second pass, was followed by the C reference run again (KB2/KB3 rows, nqp
