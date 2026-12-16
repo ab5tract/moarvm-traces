@@ -1223,3 +1223,19 @@ against `po-o-orcl` (both `-Dgc-debug=1`), as 3.4:
 
 **Pass condition: exit 0. Pass, 8 of 8.**
 
+### 5.6 nqp and Rakudo `make test`
+
+`stage.sh maketest`, 13:40:19-13:48:16 (`evidence2/maketest/`), `po-raw/maketest-driver.sh` (`MemoryMax=10G`,
+the mapped libmoar.so probed before each run):
+
+| Project | Prefix | Exit | Time | Load | Files / tests | Result |
+|---|---|---|---|---|---|---|
+| nqp | po-c-base | 0 | 17 s | 1.15 | 150 / 13746 | PASS |
+| nqp | po-o-base | 0 | 17 s | 1.01 | 150 / 13746 | PASS |
+| rakudo | po-c-base | 2 | 157 s | 1.00 | 600 / 11182 | FAIL (1 file) |
+| rakudo | po-o-base | 2 | 165 s | 1.01 | 600 / 11182 | FAIL (1 file) |
+
+The per-file verdict lists are byte-identical between the sides (nqp 150, rakudo 600) and to 3.5's; Rakudo's one
+failing file on both is `t/04-nativecall/02-simple-args.t` 17-18, TODO passed `xx-fixed-in-rakuast.rakutest`
+71-72 on both. **Pass condition: the control's per-file verdicts. Pass.**
+
