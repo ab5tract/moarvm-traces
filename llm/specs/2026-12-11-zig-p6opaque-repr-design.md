@@ -49,6 +49,8 @@ review the same day. R8 is the controller's mechanical decision, not the author'
 | R31 | OB224 (P6bigint -2**31 small or big by origin) | a bug, register only |
 | R32 | OB81 in the gate | its unit row in every selection is enough; no KB row |
 | R33 | the two layout starts (stable_size from the object, compose/reader from the body; differ only for an alignment above 8, none exists) | not a bug; recorded only; the Zig keeps both starts |
+| R34 | the hand-enabled (expression) JIT | project ruling 2026-12-16: needs no attention, ever; findings only under it (OB239) are out of scope; no checks under MVM_JIT_EXPR_ENABLE |
+| R35 | 32-bit support | project ruling 2026-12-16: dropped; new and touched code is 64-bit only with a compile-time assertion; where removing 32-bit affects bytecode shapes, matching C's bytecode shape is waived |
 
 Task split: one task for everything but the hook (the author, 2026-12-11). Hunt bound: three hypotheses
 (the author, 2026-12-11).
