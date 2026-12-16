@@ -1,0 +1,12 @@
+arm libatomic_ops: perl Configure.pl --no-c11-atomics --no-mimalloc (exit 0); make of 6 objects: exit 0; warnings 0
+  config.h: #if 0 #define MVM_USE_MIMALLOC #if 0 #define MVM_USE_C11_ATOMICS 
+  warning flags of the Makefile: -Wall -Werror -Wextra -Wl -Wno-missing-braces -Wno-unused-function -Wno-unused-parameter 
+  lock, mfence or xchg with memory in P6bigint.o, bigintops.o: 0
+arm c11: perl Configure.pl  (exit 0); make of 6 objects: exit 0; warnings 0
+  config.h: #if 1 #define MVM_USE_MIMALLOC #if 1 #define MVM_USE_C11_ATOMICS 
+  warning flags of the Makefile: -Wall -Werror -Wextra -Wl -Wno-missing-braces -Wno-unused-function -Wno-unused-parameter 
+  lock, mfence or xchg with memory in P6bigint.o, bigintops.o: 0
+objects: src/6model/reprs/P6bigint.o src/math/bigintops.o src/core/interp.o src/6model/reprs/P6opaque.o src/debug/debugserver.o src/jit/expr.o
+gcc -Q --help=warnings -Wextra:  -Wclobbered [enabled]
+gcc (GCC) 16.2.1 20260810
+Neither copy was linked or run.

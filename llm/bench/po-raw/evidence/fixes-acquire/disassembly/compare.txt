@@ -1,0 +1,32 @@
+po-c-base: This is MoarVM version 2026.11-788-g2683329be built with JIT support
+
+== clang (zig cc), po-c-base, -Doptimize=fast
+P6bigint.c's functions (set_int, set_uint, copy_to, initialize, deserialize, the getters): IDENTICAL to round 3 with the addresses masked (963 lines)
+MVM_interp_run (sp_p6oget_bi, sp_p6oget_bu, sp_bool_I, the fast boxes, sp_add_I): DIFFERS from round 3: 363 lines of diff in 22155
+barrier instructions (lock, mfence, xchg with memory) in P6bigint.c's functions: 0
+
+sp_p6oget_bi in MVM_interp_run (the arm that ends in the jump to the call of MVM_p6bigint_get_int64):
+  7fe82b:	mov    (%rax,%rcx,1),%rax
+  7fe82f:	mov    %rax,0x3c0(%rsp)
+  7fe837:	cmp    $0xffffffff,%eax
+  7fe83a:	jne    7fe842 <MVM_interp_run@@Base+0x14be2>
+  7fe83c:	sar    $0x20,%rax
+  7fe840:	jmp    7fe855 <MVM_interp_run@@Base+0x14bf5>
+  7fe842:	lea    0x3c0(%rsp),%rsi
+
+== gcc (the Perl build's compiler), C11 atomics, objects not linked
+P6bigint.o: differs from round 3 (the functions do not move in an object, so no masking):
+522,523c522,523
+<  7ad:	mov    (%rcx),%rdi
+<  7b0:	mov    0x10(%rsp),%rax
+---
+>  7ad:	mov    0x10(%rsp),%rax
+>  7b2:	mov    (%rcx),%rdi
+597,598c597,598
+<  8ba:	mov    (%rcx),%rdi
+<  8bd:	mov    0x10(%rsp),%rax
+---
+>  8ba:	mov    0x10(%rsp),%rax
+>  8bf:	mov    (%rcx),%rdi
+interp.o: 33 lines of diff in 22087 with the addresses masked (gcc-interp.diff); of them lock, mfence or xchg with memory: 0
+barrier instructions in gcc's MVM_interp_run and P6bigint.o, round 3 / now: 2 / 2 and 0 / 0

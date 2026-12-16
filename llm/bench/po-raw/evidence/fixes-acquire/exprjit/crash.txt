@@ -1,0 +1,42 @@
+OB239 (found 2026-12-16 by this check; open, not ruled): tools/bench/repr/p6opaque-box.nqp dies with
+SIGSEGV when the expression JIT is on. It is not of this round: every library tried dies the same way.
+
+  LD_LIBRARY_PATH=<prefix>/lib MVM_SPESH_BLOCKING=1 MVM_JIT_EXPR_ENABLE=1 \
+      /tmp/claude-1000/tune-zig-prefix/bin/nqp-m tools/bench/repr/p6opaque-box.nqp
+
+Without MVM_JIT_EXPR_ENABLE the program ends with exit 0 and 719 lines. With it, in each library
+below: exit 139 after 529 lines, and those 529 lines are the first 529 of the run without it
+(box-plain.out, box-exprjit.out). The line that does not come is "BigBoxExtra.typeobject: ...": the
+reads of a type object whose box target is a P6bigint attribute.
+
+  library                                   MoarVM       REPRs in Zig                 exit  lines
+  po-o-base                                 2683329be    all five                     139   529
+  po-c-base                                 2683329be    all but P6opaque             139   529
+  a copy's build, zig-reprs as po-c-base    b981f199a    all but P6opaque             139   529
+  a copy's build, zig-reprs as po-c-base    01d8fc6c9    all but P6opaque (round 3)   139   529
+  po-f-base (the gate's)                    cfff11084    none (-Dzig-reprs=false)     139   529
+  po-r-base (the C reference, third run)    9db531de3    the default of that commit   139   529
+  po-b-base (the baseline)                  0db6c385c    the default of that commit   139   529
+  kbt-c4, kbt-zz (known-bugs campaign)      584e20e69    none / the default           139   529
+  kb1-c4                                    7e465eaca    (its c4 selection)           139   529
+  pb2-c4 (ported-bugs interlude)            e866e80ad    (its c4 selection)           139   529
+
+So it is older than the P6opaque campaign, and does not depend on which REPRs are Zig. nqp's make
+test passes with the expression JIT on (verdicts.txt), and exprjit/unbox-big.raku, which reaches
+sp_p6oget_bi in a frame the expression JIT compiles, gives the same output with it and without, on
+po-o-base and po-c-base (unbox.txt).
+
+What is known of the cause (gdb on po-c-base, 2683329be; read, not reduced):
+  - the fault is the load of the body in P6bigint.c's get_int (mov (%rcx),%r15: the data pointer,
+    rcx = 0xe00000015, not an address), called from JIT-compiled code;
+  - the expression JIT's templates of unbox_i and unbox_u (src/jit/core_templates.expr) call the
+    REPR's box_funcs.get_int and get_uint on the object with no test that it is concrete. The
+    interpreter tests (interp.c, "Cannot unbox a type object (%s) to an int."), and the JIT without
+    expressions calls MVM_repr_get_int and MVM_repr_get_uint, which test. For a type object the
+    template gives P6opaque's get_int a body that is not there. The templates are upstream's text
+    (origin/main has the same two); no upstream build was run;
+  - that the missing test is the cause is not shown: two small programs (a hot nqp::unbox_i of an
+    argument, and of a lexical in a closure, then one call with a type object) did not die; the
+    specialised code they got turned the type object away before the unbox.
+
+The expression JIT is off unless MVM_JIT_EXPR_ENABLE is set; no row of the gate sets it.

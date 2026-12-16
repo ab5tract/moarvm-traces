@@ -1,0 +1,268 @@
+519,521d518
+< mov    0x30(%rsp),%rcx
+< mov    0x28(%rsp),%rdx
+< movzwl (%rdx),%edx
+637c634
+< data16 cs nopw 0x0(%rax,%rax,1)
+---
+> nopl   0x0(%rax,%rax,1)
+1646,1648c1643,1645
+< cqto
+< idiv   %r8
+< mov    %rdx,%rax
+---
+> xor    %edx,%edx
+> div    %r8d
+> mov    %edx,%eax
+1657,1660c1654,1657
+< jne    <target>
+< xor    %edx,%edx
+< div    %r8d
+< mov    %edx,%eax
+---
+> je     <target>
+> cqto
+> idiv   %r8
+> mov    %rdx,%rax
+4305d4301
+< lea    -<rip>(%rip),%rcx        # <target>
+4308a4305
+> lea    -<rip>(%rip),%rcx        # <target>
+7993a7991,7994
+> cmp    $0x1,%r14d
+> jne    <target>
+> lea    -<rip>(%rip),%rsi        # <target>
+> jmp    <target>
+8004,8007d8004
+< cmp    $0x1,%r14d
+< jne    <target>
+< lea    -<rip>(%rip),%rsi        # <target>
+< jmp    <target>
+16590a16588,16596
+> movzwl 0x4(%r12),%ecx
+> mov    (%rax,%rcx,8),%rsi
+> movzwl 0x2(%r12),%ecx
+> mov    (%rax,%rcx,8),%rdx
+> mov    %r15,%rdi
+> vzeroupper
+> call   <target>
+> jmp    <target>
+> mov    0x30(%rsp),%rax
+16639c16645
+< data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+---
+> nopw   0x0(%rax,%rax,1)
+17110,17120c17116
+< je     <target>
+< movzwl (%rdx),%edx
+< mov    %rax,(%rcx,%rdx,8)
+< mov    0x28(%rsp),%rax
+< lea    0x6(%rax),%rcx
+< add    $0x8,%rax
+< mov    %rax,%r12
+< movzwl (%rcx),%eax
+< mov    %r12,0x28(%rsp)
+< mov    %eax,%r13d
+< jmp    *0x0(%rbp,%r13,8)
+---
+> jne    <target>
+17131a17128,17137
+> movzwl (%rdx),%edx
+> mov    %rax,(%rcx,%rdx,8)
+> mov    0x28(%rsp),%rax
+> lea    0x6(%rax),%rcx
+> add    $0x8,%rax
+> mov    %rax,%r12
+> movzwl (%rcx),%eax
+> mov    %r12,0x28(%rsp)
+> mov    %eax,%r13d
+> jmp    *0x0(%rbp,%r13,8)
+18627,18647c18633
+< mov    0x30(%rsp),%rax
+< movzwl 0x4(%r12),%ecx
+< mov    (%rax,%rcx,8),%rsi
+< movzwl 0x2(%r12),%ecx
+< mov    (%rax,%rcx,8),%rdx
+< mov    %r15,%rdi
+< vzeroupper
+< call   <target>
+< mov    0x30(%rsp),%rcx
+< mov    0x28(%rsp),%rdx
+< movzwl (%rdx),%edx
+< mov    %rax,(%rcx,%rdx,8)
+< mov    0x28(%rsp),%rax
+< lea    0x6(%rax),%rcx
+< add    $0x8,%rax
+< mov    %rax,%r12
+< movzwl (%rcx),%eax
+< mov    %r12,0x28(%rsp)
+< mov    %eax,%r13d
+< jmp    *0x0(%rbp,%r13,8)
+< data16 data16 cs nopw 0x0(%rax,%rax,1)
+---
+> data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+19609,19617c19595,19603
+< mov    (%rax,%rcx,8),%rcx
+< mov    0x18(%rcx),%rdx
+< add    $0x18,%rcx
+< test   %rdx,%rdx
+< cmovne %rdx,%rcx
+< movzwl 0x4(%r12),%edx
+< mov    (%rcx,%rdx,1),%rcx
+< mov    %rcx,0x3c0(%rsp)
+< cmp    $0xffffffff,%ecx
+---
+> mov    (%rax,%rcx,8),%rax
+> mov    0x18(%rax),%rcx
+> add    $0x18,%rax
+> test   %rcx,%rcx
+> cmovne %rcx,%rax
+> movzwl 0x4(%r12),%ecx
+> mov    (%rax,%rcx,1),%rax
+> mov    %rax,0x3c0(%rsp)
+> cmp    $0xffffffff,%eax
+19619,19629c19605,19606
+< sar    $0x20,%rcx
+< movzwl (%r12),%edx
+< mov    %rcx,(%rax,%rdx,8)
+< mov    0x28(%rsp),%rax
+< lea    0x6(%rax),%rcx
+< add    $0x8,%rax
+< mov    %rax,%r12
+< movzwl (%rcx),%eax
+< mov    %r12,0x28(%rsp)
+< mov    %eax,%r13d
+< jmp    *0x0(%rbp,%r13,8)
+---
+> sar    $0x20,%rax
+> jmp    <target>
+19634,19646c19611,19613
+< mov    %rax,%rcx
+< mov    0x30(%rsp),%rax
+< mov    0x28(%rsp),%r12
+< movzwl (%r12),%edx
+< mov    %rcx,(%rax,%rdx,8)
+< mov    0x28(%rsp),%rax
+< lea    0x6(%rax),%rcx
+< add    $0x8,%rax
+< mov    %rax,%r12
+< movzwl (%rcx),%eax
+< mov    %r12,0x28(%rsp)
+< mov    %eax,%r13d
+< jmp    *0x0(%rbp,%r13,8)
+---
+> mov    0x30(%rsp),%rcx
+> mov    0x28(%rsp),%rdx
+> jmp    <target>
+19649,19657c19616,19624
+< mov    (%rax,%rcx,8),%rcx
+< mov    0x18(%rcx),%rdx
+< add    $0x18,%rcx
+< test   %rdx,%rdx
+< cmovne %rdx,%rcx
+< movzwl 0x4(%r12),%edx
+< mov    (%rcx,%rdx,1),%rcx
+< mov    %rcx,0x3b8(%rsp)
+< cmp    $0xffffffff,%ecx
+---
+> mov    (%rax,%rcx,8),%rax
+> mov    0x18(%rax),%rcx
+> add    $0x18,%rax
+> test   %rcx,%rcx
+> cmovne %rcx,%rax
+> movzwl 0x4(%r12),%ecx
+> mov    (%rax,%rcx,1),%rax
+> mov    %rax,0x3b8(%rsp)
+> cmp    $0xffffffff,%eax
+19659,19669c19626,19627
+< sar    $0x20,%rcx
+< movzwl (%r12),%edx
+< mov    %rcx,(%rax,%rdx,8)
+< mov    0x28(%rsp),%rax
+< lea    0x6(%rax),%rcx
+< add    $0x8,%rax
+< mov    %rax,%r12
+< movzwl (%rcx),%eax
+< mov    %r12,0x28(%rsp)
+< mov    %eax,%r13d
+< jmp    *0x0(%rbp,%r13,8)
+---
+> sar    $0x20,%rax
+> jmp    <target>
+19674,19684c19632,19633
+< mov    %r14,%rcx
+< movzwl (%r12),%edx
+< mov    %rcx,(%rax,%rdx,8)
+< mov    0x28(%rsp),%rax
+< lea    0x6(%rax),%rcx
+< add    $0x8,%rax
+< mov    %rax,%r12
+< movzwl (%rcx),%eax
+< mov    %r12,0x28(%rsp)
+< mov    %eax,%r13d
+< jmp    *0x0(%rbp,%r13,8)
+---
+> mov    %r14,%rax
+> jmp    <target>
+19694,19706c19643,19646
+< mov    %rax,%rcx
+< mov    0x30(%rsp),%rax
+< mov    0x28(%rsp),%r12
+< movzwl (%r12),%edx
+< mov    %rcx,(%rax,%rdx,8)
+< mov    0x28(%rsp),%rax
+< lea    0x6(%rax),%rcx
+< add    $0x8,%rax
+< mov    %rax,%r12
+< movzwl (%rcx),%eax
+< mov    %r12,0x28(%rsp)
+< mov    %eax,%r13d
+< jmp    *0x0(%rbp,%r13,8)
+---
+> mov    0x30(%rsp),%rcx
+> mov    0x28(%rsp),%rdx
+> movzwl (%rdx),%edx
+> jmp    <target>
+21361,21368c21301,21308
+< mov    (%rax,%rcx,8),%rcx
+< mov    0x18(%rcx),%rdx
+< add    $0x18,%rcx
+< test   %rdx,%rdx
+< cmovne %rdx,%rcx
+< movzwl 0x4(%r12),%edx
+< mov    -0x18(%rcx,%rdx,1),%rcx
+< cmp    $0xffffffff,%ecx
+---
+> mov    (%rax,%rcx,8),%rax
+> mov    0x18(%rax),%rcx
+> add    $0x18,%rax
+> test   %rcx,%rcx
+> cmovne %rcx,%rax
+> movzwl 0x4(%r12),%ecx
+> mov    -0x18(%rax,%rcx,1),%rax
+> cmp    $0xffffffff,%eax
+21370c21310
+< shr    $0x20,%rcx
+---
+> shr    $0x20,%rax
+21372,21385c21312,21316
+< cmpl   $0x0,(%rcx)
+< setne  %cl
+< movzbl %cl,%ecx
+< movzwl (%r12),%edx
+< mov    %rcx,(%rax,%rdx,8)
+< mov    0x28(%rsp),%rax
+< lea    0x6(%rax),%rcx
+< add    $0x8,%rax
+< mov    %rax,%r12
+< movzwl (%rcx),%eax
+< mov    %r12,0x28(%rsp)
+< mov    %eax,%r13d
+< jmp    *0x0(%rbp,%r13,8)
+< nop
+---
+> cmpl   $0x0,(%rax)
+> setne  %al
+> movzbl %al,%eax
+> jmp    <target>
+> nopl   0x0(%rax,%rax,1)

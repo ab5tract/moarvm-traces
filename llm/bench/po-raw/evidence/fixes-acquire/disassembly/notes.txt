@@ -1,0 +1,26 @@
+compare.sh and compare.txt: the rebuilt po-c-base (2683329be) and gcc's objects against round 3
+(01d8fc6c9), the addresses masked by normalize.sh. checks.sh's step ends with exit 1 because
+MVM_interp_run is not identical; what differs is read below and in i1-alone/.
+
+clang (zig cc), po-c-base:
+  P6bigint.c's functions: IDENTICAL to round 3 (set_int, set_uint, copy_to, initialize,
+      deserialize, the getters). p6bigint-po-c-base.s; the addresses of 4.2's notes moved, the
+      instructions did not.
+  MVM_interp_run: 55 hunks, 363 lines of diff in 22,155 (clang-interp-run.diff). Two causes:
+      - I1 alone, 23 hunks: block placement around sp_p6oget_bi, sp_p6oget_bu and sp_bool_I and in
+        a few other places; the loads are the same plain moves (i1-alone/notes.txt, where the
+        release and the acquire are built without the rest);
+      - I2: MVM_bigint_bool, MVM_bigint_to_num, MVM_bigint_is_big and others of bigintops.c are
+        inlined into MVM_interp_run in this build, and now read a copy: where round 3 had
+        cmpl $0xffffffff,(%rax) and then a second load of the value at 0x4(%rax), there is one
+        mov of the word, cmp $0xffffffff of its low half and shr $0x20.
+      sp_p6oget_bi-po-c-base.s is the op's arm now: one mov (%rax,%rcx,1),%rax, cmp, jne, sar.
+  No lock, mfence or xchg with memory in P6bigint.c's functions or in the diff.
+
+gcc 16.2.1 (objects of ../gcc/, C11 atomics, not linked):
+  P6bigint.o: set_int and set_uint each have two adjacent instructions in the other order (the
+      load of the held body and the reload of the local new value: gcc-p6bigint.diff); every
+      other function identical. One load and one store of the body, plain moves, as in round 3.
+  interp.o: 33 lines of diff in 22,087 (gcc-interp.diff): register choices and the order of
+      a few moves; no barrier instruction among them (the two lock instructions of the file are
+      there in both rounds).

@@ -1,0 +1,23 @@
+2026-12-16 09:23:28 exports start; load 1.23 1.19 0.73; HEAD 2683329be; diff:  1 file changed, 1 insertion(+)
+2026-12-16 09:23:28 exports end exit 0; load 1.23 1.19 0.73
+2026-12-16 09:23:28 diff start; load 1.23 1.19 0.73; HEAD 2683329be; diff:  1 file changed, 1 insertion(+)
+2026-12-16 09:27:49 diff-p6opaque exit 0
+2026-12-16 09:39:58 diff-all exit 0
+2026-12-16 09:39:58 diff end exit 0; load 1.13 1.09 1.00
+2026-12-16 09:39:58 unit start; load 1.13 1.09 1.00; HEAD 2683329be; diff:  1 file changed, 1 insertion(+)
+2026-12-16 09:44:49 unit four selections exit 0
+2026-12-16 09:46:31 unit safe exit 0
+2026-12-16 09:46:31 unit end exit 0; load 1.79 1.58 1.26
+2026-12-16 09:46:31 maketest start; load 1.79 1.58 1.26; HEAD 2683329be; diff:  1 file changed, 1 insertion(+)
+2026-12-16 09:47:06 maketest end exit 0; load 1.47 1.53 1.26
+2026-12-16 09:47:06 exprjit start; load 1.47 1.53 1.26; HEAD 2683329be; diff:  1 file changed, 1 insertion(+)
+2026-12-16 09:47:28 exprjit end exit 1; load 1.29 1.49 1.25
+2026-12-16 09:47:28 perl start; load 1.29 1.49 1.25; HEAD 2683329be; diff:  1 file changed, 1 insertion(+)
+2026-12-16 09:47:46 perl build exit 0
+2026-12-16 09:49:03 perl end exit 0; load 1.49 1.59 1.32
+2026-12-16 09:49:04 gcc start; load 1.49 1.59 1.32; HEAD 2683329be; diff:  1 file changed, 1 insertion(+)
+2026-12-16 09:49:21 gcc end exit 0; load 1.51 1.59 1.33
+2026-12-16 09:49:21 disassembly start; load 1.51 1.59 1.33; HEAD 2683329be; diff:  1 file changed, 1 insertion(+)
+2026-12-16 09:49:21 disassembly end exit 1; load 1.51 1.59 1.33
+2026-12-16 09:55:49 exprjit start; load 0.29 1.45 1.45; HEAD 2683329be; diff:  1 file changed, 1 insertion(+)
+2026-12-16 09:56:14 exprjit end exit 0; load 0.80 1.48 1.46

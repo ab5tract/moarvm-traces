@@ -1,0 +1,7 @@
+p6opaque-box.nqp, po-o-base, MVM_SPESH_BLOCKING=1: exit 0
+traces/llm/bench/po-raw/evidence/fixes-acquire/checks.sh: line 45: 254521 Segmentation fault         env $scrub LD_LIBRARY_PATH=$P/po-o-base/lib MVM_SPESH_BLOCKING=1 MVM_JIT_EXPR_ENABLE=1 systemd-run --user --scope -q -p MemoryMax=8G timeout 900 $nqp_binary tools/bench/repr/p6opaque-box.nqp > "$R/box-exprjit.out" 2> "$R/box-exprjit.err"
+the same with MVM_JIT_EXPR_ENABLE=1: exit 139
+cmp: EOF on ‘/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/traces/llm/bench/po-raw/evidence/fixes-acquire/exprjit/box-exprjit.out’ after byte 120359, line 529
+traces/llm/bench/po-raw/evidence/fixes-acquire/checks.sh: line 45: 254546 Segmentation fault         env $scrub LD_LIBRARY_PATH=$P/po-o-base/lib MVM_SPESH_BLOCKING=1 MVM_JIT_EXPR_ENABLE=1 MVM_SPESH_LOG=$spesh_log systemd-run --user --scope -q -p MemoryMax=8G timeout 900 $nqp_binary tools/bench/repr/p6opaque-box.nqp > "$R/box-exprjit-logged.out" 2>&1
+the same with MVM_SPESH_LOG: exit 139; stdout DIFFERS
+in that spesh log: 'start of exprjit tree' 10151; lines with sp_p6oget_bi 0; with sp_p6oget_bu 0; 'expr bail' for sp_p6oget_bi 0

@@ -127,3 +127,26 @@ and `make -j12 install` (`po-raw/evidence/fixes-single-store/perl/`), as in the 
 
 The other prefixes of the gate (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still the
 library of `cfff11084`.
+
+## After the review of the one-word body: three prefixes at 2683329be + the held-back line, and po-p-perl
+
+2026-12-16, `po-raw/build.sh` at its default load bound, after the body's store became a release and its load
+an acquire (`b981f199a`), bigintops.c's operations came to read each operand's body once (`f5457bcd1`) and
+`sp_p6oget_bi` lost its expression template (`2683329be`), all OB238; po-evidence.md section 4.3. Rows in
+`builds.tsv` (09:17:19 to 09:19:46):
+
+| Prefix | Options | Exit | Time | 1-min load before | REPRs in Zig (the library's `MVM_zig_repr_ops`) |
+|---|---|---|---|---|---|
+| `po-c-asan` | `-Dzig-reprs=VMArray,P6int,P6num,P6str -Dasan=true` | 0 | 108 s | 0.12 | (not read) |
+| `po-c-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str` | 0 | 49 s | 1.17 | VMArray, P6int, P6num, P6str; P6opaque C |
+| `po-o-base` | `-Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque` | 0 | 38 s | 0.81 | all five |
+
+Every `moar --version`: "2026.11-788-g2683329be", JIT: HEAD's library. The base pair runs nqp's stage0
+(`say(6 * 7)`); exports 3050 each, equal to the lists of the gate
+(`po-raw/evidence/fixes-acquire/exports/`).
+
+`po-p-perl` was removed and built again from a copy of the same tree by `perl Configure.pl --zig=/usr/bin/zig`
+and `make -j12 install` (`po-raw/evidence/fixes-acquire/perl/`), as in the sections above.
+
+The other prefixes of the gate (`po-c-orcl`, `po-o-orcl`, `po-o-safe`, `po-o-dbgh`, `po-f-base`) are still the
+library of `cfff11084`.

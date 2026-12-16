@@ -1,0 +1,5 @@
+unbox-big.raku, po-o-base, MVM_SPESH_BLOCKING=1 : exit 0; stderr 0 bytes; spesh log: sp_p6oget_bi instructions 1, 'expr bail: Cannot get template for: sp_p6oget_bi' 0, 'start of exprjit tree' 0
+unbox-big.raku, po-o-base, MVM_SPESH_BLOCKING=1 MVM_JIT_EXPR_ENABLE=1: exit 0; stderr 0 bytes; spesh log: sp_p6oget_bi instructions 1, 'expr bail: Cannot get template for: sp_p6oget_bi' 1, 'start of exprjit tree' 3526
+unbox-big.raku, po-c-base, MVM_SPESH_BLOCKING=1 : exit 0; stderr 0 bytes; spesh log: sp_p6oget_bi instructions 1, 'expr bail: Cannot get template for: sp_p6oget_bi' 0, 'start of exprjit tree' 0
+unbox-big.raku, po-c-base, MVM_SPESH_BLOCKING=1 MVM_JIT_EXPR_ENABLE=1: exit 0; stderr 0 bytes; spesh log: sp_p6oget_bi instructions 1, 'expr bail: Cannot get template for: sp_p6oget_bi' 1, 'start of exprjit tree' 3526
+the four outputs identical (5 lines)

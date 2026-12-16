@@ -1,0 +1,62 @@
+4957a4958
+> pop    %rsi
+4959d4959
+< pop    %r8
+4986c4986
+< pop    %r9
+---
+> pop    %r8
+4988c4988
+< pop    %r10
+---
+> pop    %r9
+5542c5542
+< nop
+---
+> xchg   %ax,%ax
+14904,14906c14904,14905
+< mov    (%rax),%esi
+< mov    %rcx,%rax
+< test   %esi,%esi
+---
+> mov    (%rax),%ecx
+> test   %ecx,%ecx
+14908c14907
+< movzwl (%rax),%esi
+---
+> mov    0x398(%rsp),%rax
+14910a14910
+> movzwl (%rax),%esi
+17533a17534
+> data16 cs nopw 0x0(%rax,%rax,1)
+19365a19367
+> pop    %r10
+19367d19368
+< pop    %rbp
+19663a19665
+> pop    %rbp
+19665d19666
+< pop    %r14
+19826c19827,19828
+< nopl   0x0(%rax,%rax,1)
+---
+> cs nopw 0x0(%rax,%rax,1)
+> data16 cs nopw 0x0(%rax,%rax,1)
+19843d19844
+< mov    %rcx,%rax
+21172d21172
+< mov    0x378(%rsp),%rdx
+21182a21183
+> mov    0x378(%rsp),%rdx
+21825c21826
+< mov    0x338(%rsp),%r10d
+---
+> mov    0x32c(%rsp),%edx
+21829c21830
+< mov    0x33c(%rsp),%r9d
+---
+> mov    0x338(%rsp),%r10d
+21831c21832
+< mov    0x32c(%rsp),%edx
+---
+> mov    0x33c(%rsp),%r9d

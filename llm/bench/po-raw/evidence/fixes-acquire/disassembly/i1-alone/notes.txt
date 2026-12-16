@@ -1,0 +1,30 @@
+What the release store and the acquire load alone (b981f199a, I1) do to clang's x86-64 code, apart
+from f5457bcd1 (I2, whose operations are inlined into MVM_interp_run in these builds and change it
+too).
+
+Two builds in copies of the source (source-copy.sh <dir> <commit>, the working tree's
+build/sources.list put in), each `zig build install --prefix <scratch> -Dzig-reprs=VMArray,P6int,P6num,P6str`
+(po-c-base's options), 2026-12-16:
+  01d8fc6c9   round 3: relaxed store and load
+  b981f199a   I1 alone: release store, acquire load
+The copy's build at 01d8fc6c9 gives the same MVM_interp_run as the checkout's po-c-base of round 3
+(../round3/interp-run-po-c-base.s) with the addresses masked, so a copy's build stands for a prefix.
+
+  P6bigint.c's functions (MVM_p6bigint_get_int64 to the end of the file: set_int, set_uint,
+  copy_to, initialize, deserialize, get_int, get_uint, serialize)
+      IDENTICAL, 968 lines with the addresses masked. Each store of a body is one plain mov, each
+      load one plain mov.
+
+  MVM_interp_run
+      DIFFERS in 23 hunks, 229 lines of diff in 22,156 (clang-interp-run.diff). No instruction
+      that reads or writes a body changed: sp_p6oget_bi and sp_p6oget_bu are still one
+      mov (reg,reg,1),reg of the word, cmp $0xffffffff of its low half, sar $0x20; sp_bool_I one mov,
+      cmp, shr $0x20. No lock, mfence or xchg with memory in the diff. What changed is where clang
+      puts the blocks: with the relaxed load each arm of the three ops ended in its own copy of the
+      store of the result and the dispatch of the next op; with the acquire load the arms jump to
+      one copy. The small integer's arm of sp_p6oget_bi is now load, cmp, jne,
+      sar, jmp to the shared store and dispatch: one direct jump more than in round 3. The other
+      hunks move or merge blocks, swap the order of two arms (one is a division's) or change
+      padding.
+
+The interpreter's sp_ ops run only where the JIT has not compiled the frame.
