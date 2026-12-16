@@ -1,0 +1,19 @@
+2026-12-16 18:31:51 builds start; load 0.62 0.96 0.97; HEAD a24d8401c; diff: 
+2026-12-16 18:33:54 builds end; exit 0; load 1.32 1.22 1.07
+2026-12-16 18:33:54 repro start; load 1.32 1.22 1.07; HEAD a24d8401c; diff: 
+2026-12-16 18:33:58 repro end; exit 0; load 1.46 1.25 1.09
+2026-12-16 18:33:58 exports start; load 1.46 1.25 1.09; HEAD a24d8401c; diff: 
+2026-12-16 18:33:58 exports end; exit 0; load 1.46 1.25 1.09
+2026-12-16 18:33:58 maketest start; load 1.46 1.25 1.09; HEAD a24d8401c; diff: 
+2026-12-16 18:34:33 maketest end; exit 0; load 1.22 1.22 1.08
+2026-12-16 18:34:33 unit start; load 1.22 1.22 1.08; HEAD a24d8401c; diff: 
+2026-12-16 18:39:22 unit end; exit 0; load 1.95 1.60 1.27
+2026-12-16 18:39:22 diff start; load 1.95 1.60 1.27; HEAD a24d8401c; diff: 
+2026-12-16 18:43:45 diff-p6opaque exit 0
+2026-12-16 18:56:03 diff-all exit 0
+2026-12-16 18:56:03 diff end; exit 0; load 1.10 1.16 1.17
+2026-12-16 18:56:03 gcc start; load 1.10 1.16 1.17; HEAD a24d8401c; diff: 
+2026-12-16 18:56:06 gcc end; exit 0; load 1.09 1.16 1.17
+2026-12-16 18:56:06 fmt start; load 1.09 1.16 1.17; HEAD a24d8401c; diff: 
+2026-12-16 18:56:07 fmt end; exit 0; load 1.09 1.16 1.17
+2026-12-16 18:56:07 verify.sh builds repro exports maketest unit diff gcc fmt exit 0

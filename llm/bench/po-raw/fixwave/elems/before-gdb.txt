@@ -1,0 +1,105 @@
+== po-c-base direct
+This GDB supports auto-downloading debuginfo from the following URLs:
+Debuginfod has been disabled.
+warning: File "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-base/lib/libmoar.so-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-base/lib/libmoar.so-gdb.py
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+continuation: concrete MVMContinuation
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000000000 in ?? ()
+pc=(nil) fault=(nil)
+#0  0x0000000000000000 in ?? ()
+#1  0x00007ffff7bf129d in MVM_interp_run () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-base/lib/libmoar.so
+#2  0x0000000001002c9a in ?? ()
+#3  0x00007ffff7027781 in ?? () from /usr/lib/libc.so.6
+== po-c-base delegate.positional
+This GDB supports auto-downloading debuginfo from the following URLs:
+Debuginfod has been disabled.
+warning: File "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-base/lib/libmoar.so-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-base/lib/libmoar.so-gdb.py
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+continuation: concrete MVMContinuation
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000000000 in ?? ()
+pc=(nil) fault=(nil)
+#0  0x0000000000000000 in ?? ()
+#1  0x00007ffff7bf129d in MVM_interp_run () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-base/lib/libmoar.so
+#2  0x0000000001002c9a in ?? ()
+#3  0x00007ffff7027781 in ?? () from /usr/lib/libc.so.6
+== po-o-base direct
+This GDB supports auto-downloading debuginfo from the following URLs:
+Debuginfod has been disabled.
+warning: File "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so-gdb.py
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+continuation: concrete MVMContinuation
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000000000 in ?? ()
+pc=(nil) fault=(nil)
+#0  0x0000000000000000 in ?? ()
+#1  0x00007ffff7bfd85d in MVM_interp_run () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+#2  0x0000000001002c9a in ?? ()
+#3  0x00007ffff7027781 in ?? () from /usr/lib/libc.so.6
+== po-o-base delegate.positional
+This GDB supports auto-downloading debuginfo from the following URLs:
+Debuginfod has been disabled.
+warning: File "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so-gdb.py
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+continuation: concrete MVMContinuation
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7bb1a21 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+pc=0x7ffff7bb1a21 fault=(nil)
+#0  0x00007ffff7bb1a21 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+#1  0x00007ffff7bacbc3 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+#2  0x00007ffff7bfd85d in MVM_interp_run () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+#3  0x0000000001002c9a in ?? ()
+== po-o-base compose.protocol
+This GDB supports auto-downloading debuginfo from the following URLs:
+Debuginfod has been disabled.
+warning: File "/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so-gdb.py
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/home/longwalker/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+continuation: concrete MVMContinuation
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7bb1a21 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+pc=0x7ffff7bb1a21 fault=(nil)
+#0  0x00007ffff7bb1a21 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+#1  0x00007ffff7bb15d5 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+#2  0x00007ffff7bfd8af in MVM_interp_run () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+#3  0x0000000001002c9a in ?? ()

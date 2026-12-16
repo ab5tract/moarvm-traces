@@ -20,7 +20,9 @@ Scripts:   po-raw/evidence/stage.sh (one stage of the gate at a time; master.log
 Raw:       po-raw/evidence/<stage>/, po-raw/cost/
 Status:    second pass at 817a08d33 in section 5 (2026-12-16): every row passes (5.13), the held-back
            line committed (5.14); Task 8's code fix wave and its checks at bce81db8a in section 6
-           (MIN_VERSION 24, the u32 JIT probe, 5bb5ebb22 awaiting the author's ruling); the first pass, below:
+           (MIN_VERSION 24, the u32 JIT probe, 5bb5ebb22); the author ruled on 5bb5ebb22 on 2026-12-16,
+           "Keep, fix C too": OB240, fixed in the C at d66b807a7 (6.5; OB241 registered as a candidate);
+           the gate's rows at the final tree, a24d8401c, in section 7; the first pass, below:
            STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
            3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
            line not committed
@@ -1659,3 +1661,62 @@ NULL is the same before and after).
 
 `layout.zig` asserts more than it did (all three slot lists and all six slot fields are signed 16 bits), so
 that its comment (F6) claims nothing the compiler does not check.
+
+### 6.5 OB240: MVMContinuation's `elems`, fixed in the C
+
+```
+Date:      2026-12-16 (CET)
+MoarVM:    zig-p6opaque at a24d8401c (d66b807a7, the C; a24d8401c, the Zig comments and the three unit rows)
+Prefixes:  po-c-base, po-o-base, po-f-base rebuilt at a24d8401c through a copy of po-raw/build.sh that logs
+           outside traces (fixwave/elems/builds/build.sh.diff; rows appended to po-raw/builds.tsv), 18:31:51
+           to 18:33:54
+Scripts:   fixwave/elems/verify.sh (master.log), run-repro.sh, null-slots.sh, gcc-compile.sh
+Raw:       po-raw/fixwave/elems/ (the diff outputs and the gcc copy of the source are not kept)
+```
+
+The author's ruling on 6.4 (2026-12-16): keep the Zig's fault, fix the C too; registered as **OB240**
+(`cfix-open-bugs.md`). `d66b807a7` puts `MVM_REPR_DEFAULT_ELEMS` in the `elems` slot of `MVMContinuation.c`
+(94), as every other table without elements has; `a24d8401c` brings the Zig comments that named the table up
+to it (comments only: `layout.zig`, `delegate.zig`, `repr.zig`, `vmarray/elements.zig`) and adds the three
+unit rows. The two `moar.nullDeref(0)` calls of `5bb5ebb22` stay: a table without `elems` still faults there
+as the C's call through NULL does, and no core table is one.
+
+Repro (`fixwave/elems/continuation-elems.nqp`, one case per process, `run-repro.sh`; spesh and nospesh):
+`nqp::elems` of a continuation; of a P6opaque whose positional or associative delegate is one;
+`nqp::composetype` with one as the class list, a parent list or an attribute list; `nqp::splice` with one as
+the source.
+
+- Before, at `bce81db8a` (`before.tsv`): 48 of 48 runs exit 139 on `po-o-base`, `po-c-base` and `po-f-base`;
+  under gdb (`before-gdb.txt`) the C faults with pc 0 from `MVM_interp_run`, the Zig P6opaque in libmoar
+  reading address 0 (`moar.nullDeref`).
+- After, at `a24d8401c` (`after.tsv`): 48 of 48 exit 0; every case prints `DIED This representation
+  (MVMContinuation) does not support elems (for type BOOTContinuation)`.
+
+Other NULL slots (`null-slots.sh`, `null-slots-before.txt`, `null-slots-after.txt`): of the slots `reprs.c`
+has a default function for (`elems` and the attribute, box, positional and associative groups, 38 a table),
+`elems` was the only NULL in MVMContinuation's table. Over the 47 core tables, one other is NULL: P6opaque's
+`ass_funcs.get_value_storage_spec`, in the C and the Zig table alike, which nothing in `src` calls. It is
+left, and a unit row holds the whole statement (`repr_ops_test.zig`). The table's other 13 NULLs are slots
+without a default, whose callers test them, with one exception: repossession's `change_type`
+(`serialization.c` `repossess`, 3785), called without a test of the slot when the STable read from the file is
+not the object's, while 46 of the 47 tables (all but P6opaque's) leave it NULL. Registered as **OB241**, a
+candidate: read only, not run and not reproduced, the author's ruling pending.
+
+Three unit rows fail without the C change (`unit-red/`: `590e944be` with the Zig changes of `a24d8401c` in the tree, before `d66b807a7`;
+411/426, 3 failed, `signal .SEGV`, "REPR 25 (MVMContinuation) elems: null"): `reprconv_test.zig`,
+`p6opaque_test.zig` and `repr_ops_test.zig`.
+
+Checks at `a24d8401c` (`verify.sh`, `master.log`, 18:31:51 to 18:56:07):
+
+| Check | Result |
+|---|---|
+| builds (`builds/builds.tsv`) | `po-c-base`, `po-o-base`, `po-f-base`: exit 0 (47 s, 38 s, 38 s); `moar --version` "2026.11-812-ga24d8401c" |
+| exports (`exports/`) | **3050** names each, byte-identical to the fix wave's (6.3) |
+| nqp `make test` (`maketest/`) | `po-c-base` and `po-o-base`: PASS, Files=150, Tests=13746 |
+| `unit.sh`, four selections (`unit/`) | 93/93 steps, **414/426** each (12 skipped; the three new rows) |
+| `diff.sh` p6opaque and all, four settings, c vs o (`diff/`) | exit 0 both; census 27 equal, 174/174 the same bytes as the fix wave's (`census.txt`) |
+| gcc `-Werror -Wall -Wextra` on `MVMContinuation.o`, both atomics settings (`gcc/out/summary.txt`) | 0 warnings, not linked |
+| `zig fmt --check` (`fmt/`) | exit 0 |
+
+Not run at this point: Rakudo `make test`, the spectest, the oracle, the full-cleanup runs, ASan and
+valgrind (see section 7).

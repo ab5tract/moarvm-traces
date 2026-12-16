@@ -747,6 +747,7 @@ run (E7; the run after Task 8's fix wave is still to come). In the order they we
 | OB238 | author 2026-12-15, 2026-12-16 twice; R35 | a P6bigint body is one 64-bit word, written with one release store and read with one acquire load by every reader of a live body, in C and in the Zig P6opaque; bigintops.c reads each operand once; `sp_p6oget_bi` has no expression template; the small arms of `sp_add_I`, `sp_sub_I`, `sp_mul_I` load each body once in the interpreter and the x64 emitter; the helpers assert 64-bit pointers | 19ac7e214, 01d8fc6c9, 59a1c0a37, b981f199a, f5457bcd1, 2683329be, 5ba35fe37, 817a08d33 |
 | I2 (the whole-branch review: a version-23 row whose int box target is an unsigned P6int was refused by X5's check) | author 2026-12-16 | `MIN_VERSION` 24 in serialization.c: a file of version 23 is refused ("Unsupported serialization format version 23 (current version is 24)"). The version tests went with it: P6opaque.c's writer and both reader passes (the uint box slot is written and read in every row) and `CPointer.c`'s `deserialize` arm for a version below 19 (left by upstream e80869eb6); `MVM_serialization_read_int64` keeps no caller and stays exported. Every bytecode file found here is version 24 (`po-evidence.md` 6.1) | 52b1f16cd (Zig mirror 7bf7c1154) |
 | the review's minors | none (comments) | who calls `MVM_p6bigint_get_uint64` (P6bigint.c); the hook's P6bigint arms of the uint box slot marked unreachable through compose and the reader, kept by R4 (P6opaque.c) | b169c3420 |
+| OB240 (found by `5bb5ebb22`, E6) | author 2026-12-16, "Keep, fix C too" | MVMContinuation's table holds `MVM_REPR_DEFAULT_ELEMS` in its `elems` slot, which was NULL: an `elems` of a continuation (directly, through a P6opaque delegate, as a list of the attribute protocol or as a splice's source) throws the default function's text where it called through NULL. The Zig's `moar.nullDeref(0)` calls of `5bb5ebb22` stay; the Zig comments follow in `a24d8401c`, with three unit rows (`po-evidence.md` 6.5) | d66b807a7 (Zig comments and tests a24d8401c) |
 
 Registered and not fixed: OB61, OB203's type-object case (R20), OB209 (not reproduced), OB211's other sites
 without a check (R7: a check only where a probe reaches), OB217 (R22), OB220 (R25), OB224 (R31), OB225's case
@@ -755,8 +756,9 @@ the code, not probed), OB226, OB227, OB233 (b), OB236 (not ruled), OB239 (R34: t
 scope). Each is in `cfix-open-bugs.md`. Not registered and not ruled: OB238's M2 (`gc_free` and `gc_cleanup`
 of P6bigint read a dead body with no NULL test; `po-evidence.md` 4.3-4.4), and the writer of OB235's fix
 (`tc->serialization_writer` is overwritten by a nested serialize, not saved and restored; no nested path
-found). Accepted: OB234's race between a reader and the free at once. Awaiting the author's ruling:
-`5bb5ebb22` (E6).
+found). Accepted: OB234's race between a reader and the free at once. Awaiting the author's ruling: OB241
+(repossession calls `change_type` without testing the slot, which 46 of the 47 tables leave NULL; found by
+OB240's survey, read only, not reproduced; `po-evidence.md` 6.5).
 
 ### E6. The port's other deviations, from its records
 
@@ -803,11 +805,13 @@ From `po-evidence.md` section 6 (Task 8's code fix wave):
   02`, `mov r8d, DWORD PTR [rdx]`, a 32-bit read through the full pointer, in the generated action list and
   in the JIT's own dumps of a probe on both sides; a probe that reads a uint32 and an int32 attribute 300,000
   times from an object above 4 GiB prints the same on `po-o-base` and `po-c-base`. No fix, no OB row.
-- **`5bb5ebb22`, beyond the listed findings, awaiting the author's ruling.** P6opaque calls another REPR's
+- **`5bb5ebb22`, beyond the listed findings.** P6opaque calls another REPR's
   `elems` for a delegate (`delegate.zig`) and for the attribute protocol's lists (`layout.zig` `elemsOf`); a
   REPR may leave the slot NULL (`MVMContinuation`). The C calls through NULL and faults; the Zig unwrapped the
   slot (`.?`), illegal behaviour in a release build. Both now go through `moar.nullDeref(0)`, as the other
-  slots a REPR may leave NULL do. Not registered.
+  slots a REPR may leave NULL do. The author ruled on 2026-12-16, "Keep, fix C too": registered as OB240 and
+  fixed in the C (`d66b807a7`, E5); since then no core table leaves `elems` NULL, and the Zig's fault stays for
+  a table that would (`po-evidence.md` 6.5).
 
 ### E7. The C reference ran five times, a sixth to come; the gate ran twice (1.2 item 3, 4.1)
 

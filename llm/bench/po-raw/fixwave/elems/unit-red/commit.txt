@@ -1,0 +1,9 @@
+590e944be
+ src/zig/6model/repr.zig                    |  7 +--
+ src/zig/6model/reprs/p6opaque/delegate.zig |  4 +-
+ src/zig/6model/reprs/p6opaque/layout.zig   | 25 +++++----
+ src/zig/6model/reprs/vmarray/elements.zig  |  6 ++-
+ src/zig/6model/test/p6opaque_test.zig      | 83 ++++++++++++++++++++++++++++++
+ src/zig/6model/test/repr_ops_test.zig      | 47 ++++++++++++++++-
+ src/zig/6model/test/reprconv_test.zig      | 27 +++++++++-
+ 7 files changed, 180 insertions(+), 19 deletions(-)
