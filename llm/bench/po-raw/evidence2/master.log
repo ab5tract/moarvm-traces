@@ -23,3 +23,7 @@
 2026-12-16 14:40:05 perl build start; load 1.05
 2026-12-16 14:40:23 perl build exit 0
 2026-12-16 14:41:40 perl end exit 0; load 1.02 7.61 14.31
+2026-12-16 14:42:19 asan start; load 0.52 6.66 13.70; HEAD 53703febc; diff:  1 file changed, 1 insertion(+)
+2026-12-16 14:43:07 asan nqp-build exit 0
+2026-12-16 14:43:26 asan nqp-test (leaks) exit 0
+2026-12-16 14:45:59 asan end exit 0; load 1.13 3.96 11.14

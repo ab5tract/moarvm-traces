@@ -1302,3 +1302,26 @@ selection, which with the held-back line holds P6opaque).
 
 **Pass condition: builds, and the same results as the zig build's head. Pass.**
 
+### 5.10 ASan with LeakSanitizer on the control
+
+`stage.sh asan`, 14:42:19-14:45:59 (`evidence2/asan/`), as 3.9, in a fresh scratch work tree (`<scratch>` =
+the job's scratch directory `e2/`):
+
+- **nqp's suite** (`suite/`): nqp `aedc16465` built against `po-c-asan` (exit 0, 48 s, no report); its `make test`
+  with `ASAN_OPTIONS=detect_leaks=1:allocator_may_return_null=1:exitcode=66`: Files=150, Tests=13746, PASS, **no
+  report**.
+- **The p6opaque programs** (`programs/`; `probe.txt`: both runners map `po-c-asan`'s libmoar.so), LeakSanitizer
+  on, spesh and nospesh:
+
+| Program | spesh | nospesh | stdout (against 5.3's control output) | Reports |
+|---|---|---|---|---|
+| p6opaque-attrs | exit 0 | exit 0 | same | none |
+| p6opaque-autoviv | exit 0 | exit 0 | same | none |
+| p6opaque-box | exit 0 | exit 0 | same | none |
+| p6opaque-mixin | exit 0 | exit 0 | same | none |
+| p6opaque-serial | exit 0 | exit 0 | same | none |
+| p6opaque-errors | exit 0 | exit 0 | same | none |
+
+OB234's and OB235's leaks of 3.9 are gone (section 4's fixes); nothing else is reported. **Pass condition: no
+report other than those recorded on the C reference. Pass: no report at all.**
+
