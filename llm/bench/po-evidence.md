@@ -1495,8 +1495,9 @@ layouts, the interval a 10,000-resample bootstrap:
 Read: **no kind's seconds or wall interval excludes 1**, in either setting; the head's means over layouts lie
 between 0.966 (nospesh `attr_s_bind`) and 1.032 (spesh `attr_o_bind`), with intervals 4 to 10 points wide, as
 the P6 family's were with eight layouts (an effect of a few percent is not resolved). The largest resident set
-is the same within 0.2 % for every kind but nospesh `attr_o_bind` (0.985, interval 0.971 to 0.995, the head
-smaller); five rows' RSS intervals lie just below 1 (the head smaller by 0.1 to 1.5 %). The unpadded pair alone
+is the same within 0.4 % for every kind but nospesh `attr_o_bind` (0.985, interval 0.971 to 0.995, the head
+smaller); six rows' RSS intervals lie below 1 (the attribute kinds; the head smaller by 0.1 to 1.5 %), none
+above. The unpadded pair alone
 (the last column) differs from the layouts' mean by up to 16 % (spesh `attr_o_bind`, 1.162): the single-layout
 figure the eight layouts exist to avoid. Recorded; the row has no bar.
 
