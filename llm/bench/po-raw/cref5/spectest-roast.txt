@@ -1,0 +1,8 @@
+fetched 2026-12-16 12:00:05 CET (git fetch origin; git checkout --detach origin/master)
+rev-parse HEAD: 9d4a9873ce59181809ab05b9b60995bbcb9d1430
+rev-parse origin/master: 9d4a9873ce59181809ab05b9b60995bbcb9d1430
+ls-remote origin master: 9d4a9873ce59181809ab05b9b60995bbcb9d1430	refs/heads/master
+log -1: 9d4a9873ce59181809ab05b9b60995bbcb9d1430 2026-12-06 20:29:52 +0100 Add test for https://github.com/rakudo/rakudo/issues/6972
+status, first line: HEAD detached at origin/master
+status --short:
+ M packages/RT128156/lib/RT128156/Needed.rakumod

@@ -265,7 +265,11 @@ Item 5, records:
 - **States**: OB203's remainder and OB217 are register only (R20, R22); OB81 stays "fixed in the port", now with
   `586313d49` (item 1's row passed).
 
-## 4. C reference (Task 2 Step 6): the C reference is `d82d6761b`
+## 4. C reference (Task 2 Step 6): the C reference is `817a08d33`
+
+> Fifth run (2026-12-16, at the end of this section): after the rulings on the gate's ASan stop (OB234, OB235,
+> OB237, OB238; po-evidence.md sections 4-4.4) the library's C changed again; the fifth run is clean against
+> `0db6c385c` and names **`817a08d33`**. The text below up to "Fourth run" was written for `d82d6761b`.
 
 Four runs. The first (at `f36b7896b`, below as "First run") stopped on a new failure against `0db6c385c`
 (`S02-names/name.t`, `isrwcont` of a type object through OB67's reader); R24 and its fixes (OB218 `f5e3e1b30`,
@@ -597,6 +601,69 @@ any run):
 **C reference commit: `d82d6761b`.** Against `0db6c385c` (po-b-base): no new failure in the KB2/KB3 rows, nqp
 and Rakudo `make test`, or the spectest, with P6opaque in C (po-c-base). `po-base.md`'s header note now names
 it; its baseline was not re-run here.
+
+### Fifth run (after OB234, OB235, OB237 and OB238): clean
+
+```
+Date:       2026-12-16 (CET), 12:00-12:52
+MoarVM:     zig-p6opaque at 6ac64ec3b (last commit changing the library's C: 817a08d33; `git log --format=%h
+            d82d6761b..6ac64ec3b -- '*.c' '*.h' '*.dasc' '*.expr' src/core/oplist` lists 817a08d33 5ba35fe37
+            2683329be f5457bcd1 b981f199a 01d8fc6c9 19ac7e214 8b47532f1 52d07eb51 a9b1c57f2 87cc76f7e ec1848876
+            c4e847233 d362b00b2 9d6ce945b; `git diff --stat 817a08d33 6ac64ec3b -- . ':!traces'` is empty);
+            the tree: the held-back line in build/sources.list (R11), `? traces` and the two untracked paths
+Prefixes:   po-c-base (-Dzig-reprs=VMArray,P6int,P6num,P6str, P6opaque in C), built at 6ac64ec3b + the
+            held-back line with the gate's other seven (po-raw/builds.tsv row of 2026-12-16 12:00:59;
+            `moar --version` "2026.11-792-g6ac64ec3b", JIT; po-raw/evidence2/builds/); marker: VMArray,
+            P6int, P6num, P6str Zig, P6opaque C; exports 3050. po-f-base (-Dzig-reprs=false) built in the same
+            batch, all five C, boots. po-b-base reused (0db6c385c: `moar --version` "2026.11", libmoar.so of
+            2026-12-12 09:41:02)
+Roast:      9d4a9873ce59181809ab05b9b60995bbcb9d1430 again (fetched 2026-12-16 11:59:58, origin/master
+            unchanged; po-raw/cref5/spectest-roast.txt); all four runs on it
+Runner:     /tmp/claude-1000/tune-zig-prefix/bin/nqp-m (`say(42)` prints 42), <rakudo>/rakudo-m; nqp
+            aedc16465, rakudo 96e42c25eb
+Scripts:    the fourth run's (`rows.sh cref5/rows po-c-base`; maketest-driver.sh with the four
+            project:prefix pairs; spectest-driver.sh `po-b-base po-c-base`, four runs)
+Records:    po-raw/cref5/{rows,maketest,spectest}/, cref5/spectest-roast.txt
+```
+
+**KB2/KB3 rows** (`rows.sh cref5/rows po-c-base`, 12:07-12:10, load 0.9-1.3): 0 differing lines in all six
+reports (KB2 rows 588 lines, KB2 part 2 117, KB3 357 spesh and 350 nospesh).
+
+**make test** (`po-raw/maketest-driver.sh`):
+
+| Project | Prefix | Exit | Time | Load | Files / tests | Result |
+|---|---|---|---|---|---|---|
+| nqp | po-b-base | 0 | 18 s | 0.95 | 150 / 13746 | PASS |
+| nqp | po-c-base | 0 | 17 s | 1.02 | 150 / 13746 | PASS |
+| rakudo | po-b-base | 2 | 150 s | 1.07 | 600 / 11182 | FAIL (1 file) |
+| rakudo | po-c-base | 2 | 151 s | 1.27 | 600 / 11182 | FAIL (1 file) |
+
+The verdict lists are byte-identical between the sides (nqp 150 lines, rakudo 600) and to the fourth run's;
+Rakudo's one failing file on both is `t/04-nativecall/02-simple-args.t` 17-18.
+
+**The spectest** (`po-raw/spectest-driver.sh`; `MemoryMax=10G`: peak 6.03-6.17 GB, `oom` and `oom_kill` 0 in
+every run; the 1-minute load waited below 2.0 before each run; no `raku` or `moar` process before any run; a
+first start at 12:16 was refused by the driver for a relative output path and ran nothing):
+
+| Run | Side | Start | Load before (1, 5, 15) | Exit | Files / tests | Failing files | Wall | Peak RSS |
+|---|---|---|---|---|---|---|---|---|
+| 1 | base | 12:19:48 | 1.35 3.96 2.94 | 2 | 1365 / 138712 | S03-sequence/misc.t | 355.00 s | 788,600 kB |
+| 2 | head | 12:28:45 | 0.98 10.29 8.73 | 2 | 1365 / 138712 | S03-sequence/misc.t | 353.63 s | 787,336 kB |
+| 3 | head | 12:36:42 | 1.86 13.33 12.49 | 2 | 1365 / 138712 | S03-sequence/misc.t | 355.61 s | 793,756 kB |
+| 4 | base | 12:45:39 | 0.75 11.83 14.06 | 2 | 1365 / 138712 | S03-sequence/misc.t | 360.23 s | 791,252 kB |
+
+- **The four verdict lists are byte-identical** (`cref5/spectest/lists-summary.txt`), and equal to the fourth
+  run's (`cref4/spectest/run1-base.list`). No file fails on one side only, so none was run again.
+- The one failing file, `S03-sequence/misc.t` (planned 33, ran 32), is the known newer-roast-than-Rakudo file,
+  on every run. TODO passed: `S02-types/native.rakudo.moar` 50, every run.
+- One SIGSEGV per run in `coredumpctl` (12:25:03, 12:33:58, 12:41:57, 12:50:57), each the NativeCall test's own
+  `rakudo -e 'use NativeCall; sub strdup(int64) ...` child, on both sides alike, as in the earlier runs.
+- Wall medians: base 357.62 s, head 354.62 s (head/base 0.992); peak RSS 1.001; user 0.988, system 0.987
+  (`cref5/spectest/analysis.txt`; not a timing comparison).
+
+**C reference commit: `817a08d33`.** Against `0db6c385c` (po-b-base): no new failure in the KB2/KB3 rows, nqp
+and Rakudo `make test`, or the spectest, with P6opaque in C (po-c-base). `817a08d33..6ac64ec3b` changes the
+traces pointer only. `po-base.md`'s header note now names it; its baseline was not re-run here.
 
 ## 5. R24: `isrwcont` of a type object (OB218, OB219)
 

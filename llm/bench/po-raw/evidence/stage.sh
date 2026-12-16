@@ -27,7 +27,10 @@
 ulimit -c 0
 M=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM
 B=$M/traces/llm/bench
-E=$B/po-raw/evidence
+# PO_EVIDENCE_NAME names the record directory under po-raw (default
+# evidence, the first pass; evidence2 for the second pass of 2026-12-16).
+evidence_name=${PO_EVIDENCE_NAME:-evidence}
+E=$B/po-raw/$evidence_name
 P=$M/.superpowers/pb
 stage=${1:?usage: stage.sh <stage> [<scratch directory>]}
 scratch=${2:-/home/longwalker/.claude/jobs/141b3e12/tmp}
@@ -89,13 +92,13 @@ case $stage in
         [ $diff_p6opaque = 0 ] && [ $diff_all = 0 ] || status=1
         ;;
     unit)
-        sh $B/po-raw/unit.sh evidence/unit/four > $R/four.out 2>&1 < /dev/null
+        sh $B/po-raw/unit.sh $evidence_name/unit/four > $R/four.out 2>&1 < /dev/null
         unit_four=$?
         note "unit four selections exit $unit_four"
-        PO_UNIT_SELECTIONS="VMArray,P6int,P6num,P6str,P6opaque" sh $B/po-raw/unit.sh evidence/unit/safe -Doptimize=safe -Dstrip=false > $R/safe.out 2>&1 < /dev/null
+        PO_UNIT_SELECTIONS="VMArray,P6int,P6num,P6str,P6opaque" sh $B/po-raw/unit.sh $evidence_name/unit/safe -Doptimize=safe -Dstrip=false > $R/safe.out 2>&1 < /dev/null
         unit_safe=$?
         note "unit safe exit $unit_safe"
-        PO_UNIT_SELECTIONS="VMArray,P6int,P6num,P6str,P6opaque" sh $B/po-raw/unit.sh evidence/unit/dbgh -Ddebug-helpers=true > $R/dbgh.out 2>&1 < /dev/null
+        PO_UNIT_SELECTIONS="VMArray,P6int,P6num,P6str,P6opaque" sh $B/po-raw/unit.sh $evidence_name/unit/dbgh -Ddebug-helpers=true > $R/dbgh.out 2>&1 < /dev/null
         unit_dbgh=$?
         note "unit dbgh exit $unit_dbgh"
         [ $unit_four = 0 ] && [ $unit_safe = 0 ] && [ $unit_dbgh = 0 ] || status=1
@@ -143,7 +146,7 @@ case $stage in
             grep -n '^ZIG_BUILD_FLAGS\|^CC \|^LDFLAGS' "$copy/Makefile"
             echo "moar --version: $($perl_prefix/bin/moar --version 2>&1)"
             echo "nqp-m -e 'say(42)': $(LD_LIBRARY_PATH=$perl_prefix/lib /tmp/claude-1000/tune-zig-prefix/bin/nqp-m -e 'say(42)' 2>&1 | tr '\n' ' ')"
-            python3 -I $E/marker.py $perl_prefix/lib/libmoar.so $P/po-o-base/lib/libmoar.so $P/po-c-base/lib/libmoar.so 2>&1 | sed "s|$P/||g"
+            python3 -I $B/po-raw/evidence/marker.py $perl_prefix/lib/libmoar.so $P/po-o-base/lib/libmoar.so $P/po-c-base/lib/libmoar.so 2>&1 | sed "s|$P/||g"
         } > $R/build.txt 2>&1
         note "perl build exit $build_status"
         nm -D --defined-only "$perl_prefix/lib/libmoar.so" | awk '{print $3}' | sort > $R/exports-po-p-perl.txt

@@ -30,7 +30,7 @@ ulimit -c 0
 M=/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM
 B=$M/traces/llm/bench
 K=$B/kb-valgrind-raw
-E=$B/po-raw/evidence
+E=$B/po-raw/${PO_EVIDENCE_NAME:-evidence}
 kbv_root=$M/.superpowers/kbv
 out_dir=${1:?usage: valgrind.sh OUT_DIR STEP...}
 shift

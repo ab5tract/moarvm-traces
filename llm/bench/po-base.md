@@ -1,10 +1,12 @@
 # P6opaque: what the C REPR prints (the C baseline)
 
-> **Current C reference: `d82d6761b`** (po-interlude.md section 4, fourth run, 2026-12-15, with P6opaque in C on po-c-base; the
-> third run of 2026-12-13 named `f95602a80`). The library's C changed between the two (OB225, OB233 (a), the DEBUG_HELPERS dump
-> fixes OB228-OB231); the baseline below was not re-run at `d82d6761b` by the fourth run. The baseline below was first taken at
-> `4af5a87b0`; section 10 ("After the review") re-ran Steps 4-5 on po-r-base at `f95602a80`, and the vtable dump and probes are
-> unaffected (P6opaque.c is unchanged between the two). Section 10's outputs and censuses are the ones Tasks 4-7 compare against.
+> **Current C reference: `817a08d33`** (po-interlude.md section 4, fifth run, 2026-12-16, with P6opaque in C on po-c-base;
+> the fourth run of 2026-12-15 named `d82d6761b`, the third `f95602a80`). The library's C changed between
+> `d82d6761b` and `817a08d33` (the rulings on the gate's ASan stop: OB234, OB235, OB237, OB238; po-evidence.md
+> sections 4-4.4); the baseline below was not re-run at `d82d6761b` or `817a08d33`. The baseline below was first
+> taken at `4af5a87b0`; section 10 ("After the review") re-ran Steps 4-5 on po-r-base at `f95602a80`, and the
+> vtable dump and probes are unaffected (P6opaque.c is unchanged between the two). Section 10's outputs and
+> censuses are the ones Tasks 4-7 compare against.
 
 ```
 Date:      2026-12-13
