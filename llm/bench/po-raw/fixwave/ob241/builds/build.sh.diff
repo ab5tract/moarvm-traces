@@ -1,0 +1,8 @@
+17c17
+< log_dir=$moarvm_dir/traces/llm/bench/po-raw; mkdir -p "$log_dir"; mkdir -p "$prefix_root"
+---
+> log_dir=/home/longwalker/.claude/jobs/141b3e12/tmp/ob241/builds; mkdir -p "$log_dir"
+34c34
+<   systemd-run --user --scope -q -p MemoryMax=10G zig build install --prefix "$prefix" $build_options > "$log_dir/$name.out" 2>&1
+---
+>   systemd-run --user --scope -q -p MemoryMax=6G zig build install --prefix "$prefix" $build_options > "$log_dir/$name.out" 2>&1

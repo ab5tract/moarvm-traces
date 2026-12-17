@@ -1,0 +1,20 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+taker repossessed the VMArray target: yes
+owner slot 1 before the taker is read: REPR VMArray, of the original type: no
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000000000 in ?? ()
+#0  0x0000000000000000 in ?? ()
+#1  0x00007ffff7ca9fb3 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+#2  0x00007ffff7ca97a4 in MVM_serialization_deserialize () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+#3  0x00007ffff7bff8e2 in MVM_interp_run () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+#4  0x00000000010022fd in main (argc=<optimized out>, argv=0x7fffffffd868) at src/vm/moar/runner/main.c:369
+#1  0x00007ffff7ca9fb3 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-base/lib/libmoar.so
+   0x7ffff7ca9f9d:	je     0x7ffff7ca9fb3
+   0x7ffff7ca9f9f:	mov    0x10(%rcx),%rcx
+   0x7ffff7ca9fa3:	mov    0x60(%rax),%rdx
+   0x7ffff7ca9fa7:	mov    %r14,%rdi
+   0x7ffff7ca9faa:	mov    %r12,%rsi
+   0x7ffff7ca9fad:	call   *0x158(%rcx)
+No symbol matches $pc.

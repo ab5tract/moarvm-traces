@@ -1,0 +1,23 @@
+2026-12-16 20:46:25 builds start; load 0.73 1.01 1.24; HEAD d248b4d82; diff: 
+2026-12-16 20:47:51 builds end; exit 0; load 1.02 1.04 1.24
+2026-12-16 20:47:51 repro start; load 1.02 1.04 1.24; HEAD d248b4d82; diff: 
+2026-12-16 20:47:54 repro end; exit 0; load 1.02 1.04 1.24
+2026-12-16 20:47:54 probes start; load 1.02 1.04 1.24; HEAD d248b4d82; diff: 
+2026-12-16 20:47:56 probes end; exit 0; load 1.02 1.04 1.24
+2026-12-16 20:47:56 mixin start; load 1.02 1.04 1.24; HEAD d248b4d82; diff: 
+2026-12-16 20:47:57 mixin end; exit 0; load 1.02 1.04 1.24
+2026-12-16 20:47:57 exports start; load 1.02 1.04 1.24; HEAD d248b4d82; diff: 
+2026-12-16 20:47:57 exports end; exit 0; load 1.02 1.04 1.24
+2026-12-16 20:47:57 maketest start; load 1.02 1.04 1.24; HEAD d248b4d82; diff: 
+2026-12-16 20:48:31 maketest end; exit 0; load 0.86 1.00 1.21
+2026-12-16 20:48:32 unit start; load 0.86 1.00 1.21; HEAD d248b4d82; diff: 
+2026-12-16 20:53:23 unit end; exit 0; load 1.88 1.52 1.37
+2026-12-16 20:53:23 gcc start; load 1.88 1.52 1.37; HEAD d248b4d82; diff: 
+2026-12-16 20:53:27 gcc end; exit 0; load 1.81 1.51 1.37
+2026-12-16 20:53:27 fmt start; load 1.81 1.51 1.37; HEAD d248b4d82; diff: 
+2026-12-16 20:53:27 fmt end; exit 0; load 1.81 1.51 1.37
+2026-12-16 20:53:27 diff start; load 1.81 1.51 1.37; HEAD d248b4d82; diff: 
+2026-12-16 20:57:46 diff-p6opaque exit 0
+2026-12-16 21:09:49 diff-all exit 0
+2026-12-16 21:09:50 diff end; exit 0; load 1.53 1.33 1.28
+2026-12-16 21:09:50 verify.sh builds repro probes mixin exports maketest unit gcc fmt diff exit 0

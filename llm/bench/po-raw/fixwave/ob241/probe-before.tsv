@@ -1,0 +1,10 @@
+# po-c-base: This is MoarVM version 2026.11-812-ga24d8401c built with JIT support
+po-c-base	holder	read	exit 139	slot object before the taker is read: 123456789012345678901234567890|refused: New type OriginalOpaque for BigHolder is not a mixin type|timeout: the monitored command dumped core
+po-c-base	holder	exit	exit 0	slot object before the taker is read: 123456789012345678901234567890|refused: New type OriginalOpaque for BigHolder is not a mixin type|done
+po-c-base	bigint	read	exit 139	slot object before the taker is read: 123456789012345678901234567890|timeout: the monitored command dumped core
+po-c-base	bigint	exit	exit 139	slot object before the taker is read: 123456789012345678901234567890|timeout: the monitored command dumped core
+# po-o-base: This is MoarVM version 2026.11-812-ga24d8401c built with JIT support
+po-o-base	holder	read	exit 139	slot object before the taker is read: 123456789012345678901234567890|refused: New type OriginalOpaque for BigHolder is not a mixin type|timeout: the monitored command dumped core
+po-o-base	holder	exit	exit 0	slot object before the taker is read: 123456789012345678901234567890|refused: New type OriginalOpaque for BigHolder is not a mixin type|done
+po-o-base	bigint	read	exit 139	slot object before the taker is read: 123456789012345678901234567890|timeout: the monitored command dumped core
+po-o-base	bigint	exit	exit 139	slot object before the taker is read: 123456789012345678901234567890|timeout: the monitored command dumped core

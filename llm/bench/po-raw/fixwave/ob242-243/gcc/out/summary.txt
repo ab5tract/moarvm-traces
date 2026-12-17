@@ -1,0 +1,13 @@
+copy: /home/longwalker/.claude/jobs/141b3e12/tmp/fixwave-gcc/src, then rsync -a --exclude gen/ of the checkout's src/ at d248b4d82
+C and header files of src/ that differ between the checkout and the copy (gen/ apart): 0
+arm libatomic_ops: perl Configure.pl --no-c11-atomics --no-mimalloc (exit 0); make of 1 object: exit 0; warnings 0
+  config.h: #if 0 #define MVM_USE_MIMALLOC #if 0 #define MVM_USE_C11_ATOMICS 
+  CFLAGS begin: CFLAGS    = -Werror -fwrapv -std=gnu99 -Wextra -Wall -Wno-un; -W flags of the Makefile: -Wall -Werror -Werror=pointer-arith -Wextra -Wl -Wno-missing-braces -Wno-unused-function -Wno-unused-parameter 
+  the refusal in the object: 3 strings
+arm c11: perl Configure.pl  (exit 0); make of 1 object: exit 0; warnings 0
+  config.h: #if 1 #define MVM_USE_MIMALLOC #if 1 #define MVM_USE_C11_ATOMICS 
+  CFLAGS begin: CFLAGS    = -Werror -fwrapv -std=gnu99 -Wextra -Wall -Wno-un; -W flags of the Makefile: -Wall -Werror -Werror=pointer-arith -Wextra -Wl -Wno-missing-braces -Wno-unused-function -Wno-unused-parameter 
+  the refusal in the object: 3 strings
+objects: src/6model/serialization.o
+gcc (GCC) 16.2.1 20260810
+Neither arm was linked or run.

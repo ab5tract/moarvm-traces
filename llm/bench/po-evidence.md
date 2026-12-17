@@ -21,10 +21,11 @@ Raw:       po-raw/evidence/<stage>/, po-raw/cost/
 Status:    second pass at 817a08d33 in section 5 (2026-12-16): every row passes (5.13), the held-back
            line committed (5.14); Task 8's code fix wave and its checks at bce81db8a in section 6
            (MIN_VERSION 24, the u32 JIT probe, 5bb5ebb22); the author ruled on 5bb5ebb22 on 2026-12-16,
-           "Keep, fix C too": OB240, fixed in the C at d66b807a7 (6.5; OB241 registered as a candidate,
-           author's ruling 2026-12-16: reproduce, then fix in the C if real; in progress);
-           the gate's rows at the final tree are held for OB241's fix and will be section 7, with
-           the seventh C reference run; the first pass, below:
+           "Keep, fix C too": OB240, fixed in the C at d66b807a7 (6.5); OB241, found by OB240's survey,
+           reproduced and fixed in the C at ea0aff227 (6.6); OB242 and OB243, found beside it, fixed in
+           the C at 335804518 and e35468d15, OB242's remainder registered open (6.7); the gate's rows at
+           the final tree, d248b4d82, with the seventh C reference run, in section 7; the first pass,
+           below:
            STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
            3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
            line not committed
@@ -1702,7 +1703,8 @@ left, and a unit row holds the whole statement (`repr_ops_test.zig`). The table'
 without a default, whose callers test them, with one exception: repossession's `change_type`
 (`serialization.c` `repossess`, 3785), called without a test of the slot when the STable read from the file is
 not the object's, while 46 of the 47 tables (all but P6opaque's) leave it NULL. Registered as **OB241**, a
-candidate: read only, not run and not reproduced; author's ruling 2026-12-16: reproduce, then fix in the C if real; in progress.
+candidate: read only, not run and not reproduced. The author ruled (2026-12-16): reproduce, then fix in the
+C if real; it was real, and is fixed in the C at `ea0aff227` (6.6).
 
 Three unit rows fail without the C change (`unit-red/`: `590e944be` with the Zig changes of `a24d8401c` in the tree, before `d66b807a7`;
 411/426, 3 failed, `signal .SEGV`, "REPR 25 (MVMContinuation) elems: null"): `reprconv_test.zig`,
@@ -1722,3 +1724,102 @@ Checks at `a24d8401c` (`verify.sh`, `master.log`, 18:31:51 to 18:56:07):
 
 Not run at this point: Rakudo `make test`, the spectest, the oracle, the full-cleanup runs, ASan and
 valgrind (see section 7).
+
+### 6.6 OB241: repossession's `change_type`, reproduced and fixed in the C
+
+```
+Date:      2026-12-16 (CET)
+MoarVM:    zig-p6opaque at ea0aff227 (the C and the unit row)
+Prefixes:  po-c-o241 (-Dzig-reprs=VMArray,P6int,P6num,P6str) and po-o-o241 (default), built at ea0aff227
+           through a copy of po-raw/build.sh that logs outside traces and runs under MemoryMax=6G
+           (fixwave/ob241/builds/build.sh.diff), 20:03:39 to 20:05:04; "before" on po-c-base and po-o-base
+           at a24d8401c, not rebuilt
+Scripts:   fixwave/ob241/verify.sh and verify-diff.sh (master.log), run-repro.sh, run-probe.sh, gcc-compile.sh
+Raw:       po-raw/fixwave/ob241/ (the diff outputs and the gcc copy of the source are not kept)
+```
+
+The author's ruling on OB241 (2026-12-16): reproduce, then fix in the C if real. It is real. No op changes the STable of an object whose REPR has no `change_type` (`rebless` and `sp_rebless` test the slot; the repro's `rebless.guard` case throws "This REPR cannot change type"), and the writer writes the object's own STable, so no consistent set of files holds such a row. But a row names its target by the owning context's handle and an index, and the reader takes whatever the context of that handle holds there: a dependency built again under the same handle with an object of another type at the index reaches the call.
+
+Repro (`fixwave/ob241/repossess-change-type.nqp`, one case per process, `run-repro.sh`; spesh and nospesh): a context repossesses an object of its owner; a mutant of the owner is read under the owner's handle; the repossessing blob is read.
+
+- Before, at `a24d8401c` (`before.tsv`): the five cases with a VMArray, VMHash, P6int or P6bigint object under a VMArray row and a VMArray object under a P6opaque row exit 139 in 20 of 20 runs on `po-c-base` and `po-o-base`; under gdb (`before-gdb-po-c-base.txt`, `before-gdb-po-o-base.txt`) pc 0, called by `call *0x158(%rcx)` in a static function of libmoar under `MVM_serialization_deserialize` (0x158 is the offset of `change_type`, `offset/offset.txt`). The two controls with a P6opaque object in the slot are refused by P6opaque's `change_type`, and the unmutated case repossesses the VMArray object.
+- After, at `ea0aff227` (`after.tsv`): 36 of 36 runs without a signal; the five cases throw "Object type conflict detected during deserialization: repossession slot 0 gives an object of type ArrayOne (VMArray) the type OriginalArray, and that REPR cannot change type." with the hint of the STable layout conflict; the controls and the unmutated case are as before.
+
+`ea0aff227` reads the STable and refuses the row through `fail_deserialize` before the body is cleared, where the call was made after it. A refusal after the clear leaves a zeroed body, and a zeroed P6bigint body is a big integer with a null pointer: `after-clear-probe.nqp` reads a P6bigint target after the refusal (`probe-after.tsv`, target `bigint`: the value is read back; `probe-before.tsv`: exit 139 in the call itself). The same program shows the state with P6opaque's own refusal, which at `ea0aff227` still came after the clear (target `holder`: exit 139 on the read, before and after); that is OB242, fixed in 6.7. The Zig is unchanged but for the unit row: repossession is not ported, and nothing in the Zig calls `change_type` through a table.
+
+One unit row fails without the C change (`unit-red/`: `9f1acb3dd` with the row in the tree; 414/427, 1 failed, `signal .SEGV`): `serialization_demand_test.zig`, an array of another VMArray type or a boxed integer at the owner's index is refused, keeps its elements or its value, and the reader is removed; the array written is repossessed as before.
+
+Checks at `ea0aff227` (`verify.sh`, `verify-diff.sh`, `master.log`, 20:03:39 to 20:27:26):
+
+| Check | Result |
+|---|---|
+| builds (`builds/builds.tsv`) | `po-c-o241`, `po-o-o241`: exit 0 (46 s, 39 s); `moar --version` "2026.11-816-gea0aff227" |
+| exports (`exports/`) | **3050** names each, byte-identical to the fix wave's of `po-c-base` and `po-o-base` (6.3) |
+| nqp `make test` (`maketest/`) | `po-c-o241` and `po-o-o241`: PASS, Files=150, Tests=13746 |
+| `unit.sh`, four selections (`unit/`) | 93/93 steps, **415/427** each (12 skipped; the new row) |
+| `diff.sh` p6opaque and all, four settings, c vs o (`diff/`) | exit 0 both; census 27 equal, 174/174 the same bytes as the fix wave's (`census.txt`) |
+| gcc `-Werror -Wall -Wextra` on `serialization.o`, both atomics settings (`gcc/out/summary.txt`) | 0 warnings, not linked |
+| `zig fmt --check` (`fmt/`) | exit 0 |
+
+Not run at this point: Rakudo `make test`, the spectest, the oracle, the full-cleanup runs, ASan and valgrind.
+
+### 6.7 OB242 and OB243: what `repossess` refuses, before the clear
+
+```
+Date:      2026-12-16 (CET)
+MoarVM:    zig-p6opaque at d248b4d82 (the C: 335804518, e35468d15; the unit rows: d248b4d82)
+Prefixes:  po-c-o241 (-Dzig-reprs=VMArray,P6int,P6num,P6str) and po-o-o241 (default), rebuilt at d248b4d82
+           through a copy of po-raw/build.sh that logs outside traces (fixwave/ob242-243/builds/build.sh.diff);
+           "before" on the same two at ea0aff227
+Scripts:   fixwave/ob242-243/verify.sh (master.log, 20:46:25 to 21:09:50), run-probes.sh, run-mixin.sh,
+           run-repro.sh, gcc-compile.sh
+Raw:       po-raw/fixwave/ob242-243/ (the diff outputs and the gcc copy of the source are not kept)
+```
+
+The author's rulings (2026-12-16): the move of OB241's read is accepted; the two candidates found beside it are fixed in the C; OB242's remainder is registered as open. Both are reached as OB241 is: the row was written for another object than the reader finds at the handle and index.
+
+OB242. `repossess` cleared the object (`gc_free`, memset) and then called `change_type`. P6opaque's refusal therefore left the zeroed body, and a zeroed flattened P6bigint is a big integer without its digits.
+- The fix: `335804518` calls `change_type` before the clear.
+- P6opaque is unchanged: both `change_type` functions (C and Zig) test everything before they change anything.
+- The cost: for a taken row whose type grows, the clear frees the replaced body `change_type` made, and the object's deserialize makes it again.
+- `after-clear-probe.nqp`, target `holder` (`before.tsv`, `after.tsv`): before, "New type OriginalOpaque for BigHolder is not a mixin type" and exit 139 on the read; after, the same refusal and the value read back, on both prefixes.
+- `mixin-taken.nqp` (a taken row that changes the type to a larger mixin, with big integers in both parts) prints the same lines before and after (`mixin-before.tsv`, `mixin-after.tsv`).
+
+Every refusal `repossess` makes for an object row now comes before that row's clear:
+- the slot range;
+- `install_object_repos`;
+- the unexpected object;
+- OB243's two;
+- `read_object_table_entry`;
+- OB241's;
+- `change_type`.
+
+After the clear only `worklist_add_index` runs, and it does not throw.
+
+What remains: a cleared object waits on the worklist, and it is still found cleared if the load stops before its turn. That happens on a refusal of a later row (target `later-row`: exit 139 on the read, before and after), on a throw in the work loop before its turn, or on a throw in its own deserialize. The author ruled this registered as open (OB242's state row).
+
+OB243. The clear ran `gc_free` on whatever the slot held, and on a type object it reads past the header. `e35468d15` refuses a type object in the slot, and a type object's row over an object, before anything is cleared.
+- `type-object-in-slot.nqp`, before (`before.tsv`): exit 139 in 16 of 16 runs with a type object of a VMArray, VMHash or P6opaque type of the row's type, or of a P6opaque type of another, in the slot (the four runs with a VMArray type object of another type exit 1: OB241's test refused them). gdb shows `mi_free` of the next cell's context tag, or `MVM_str_hash_demolish` (`before-gdb-typeobject.*.txt`).
+- After: exit 1 with "repossession slot 0 targets a type object (...)" in 20 of 20 runs. The case OB241 refused before is now refused by this test, which comes first.
+- A type object's row over an object is made by no writer. A unit child with a hand-made table shows it (before: "Read past end of serialization data buffer", the array emptied; `unit-ob243-before-each/`).
+- That the writer makes no row for a type object is established by reading the write barrier's sites.
+
+Two unit rows fail without the C changes (`unit-red/`: the C of `ea0aff227` with the rows, 415/429, 2 failed):
+- OB242's: the attribute reads "something else";
+- OB243's: the first child is not refused.
+
+Checks at `d248b4d82` (`verify.sh`, exit 0):
+
+| Check | Result |
+|---|---|
+| builds (`builds/builds.tsv`) | `po-c-o241`, `po-o-o241`: exit 0 (47 s, 39 s); "2026.11-819-gd248b4d82" |
+| OB241's repro (`ob241-after.tsv`) | 36 runs, no signal, as in 6.6 |
+| probes (`after.tsv`), mixin (`mixin-after.tsv`) | as above |
+| exports (`exports/`) | **3050** names each, byte-identical to the fix wave's (6.3) |
+| nqp `make test` (`maketest/`) | both PASS, Files=150, Tests=13746 |
+| `unit.sh`, four selections (`unit/four/`) | 93/93 steps, **417/429** each (12 skipped; the two new rows) |
+| `diff.sh` p6opaque and all, four settings, c vs o (`diff/`) | exit 0 both; census 27 equal, 174/174 the same bytes as the fix wave's |
+| gcc `-Werror -Wall -Wextra` on `serialization.o`, both atomics settings | 0 warnings, not linked |
+| `zig fmt --check` | exit 0 |
+
+Rakudo's three settings load on both prefixes (`rakudo-load-smoke.tsv`). Rakudo `make test`, the spectest, the oracle, the full-cleanup runs and ASan were not run at this point; they run in §7.

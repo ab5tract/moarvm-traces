@@ -1,0 +1,2 @@
+VMArray,P6int,P6num,P6str,P6opaque	 -Dzig-reprs=VMArray,P6int,P6num,P6str,P6opaque	exit 1	84s	load 0.27	Build Summary: 91/93 steps succeeded (1 failed); 415/429 tests passed (12 skipped, 2 failed)	run test gc-test 62 pass, 5 skip (67 total) 378ms MaxRSS:64M	run test repr-test 237 pass, 2 fail (239 total)	run test shim-test 13 pass (13 total) 46ms MaxRSS:55M	run test hash-str-test 103 pass, 7 skip (110 total) 797ms MaxRSS:58M
+unit.sh exit 1

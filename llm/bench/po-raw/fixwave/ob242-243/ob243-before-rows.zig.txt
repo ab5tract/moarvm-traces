@@ -1,0 +1,19 @@
+
+// Scratch row, never committed: what each OB243 child prints without the C
+// change (run with the C of ea0aff227).
+test "OB243 scratch: what each child does" {
+    const instance = c.MVM_vm_create_instance();
+    defer c.MVM_vm_destroy_instance(instance);
+    const tc: *c.MVMThreadContext = instance.*.main_thread;
+    const Case = struct { written_at_write: WrittenAtWrite, held_at_read: HeldAtRead };
+    const cases = [_]Case{
+        .{ .written_at_write = .an_array, .held_at_read = .a_type_object },
+        .{ .written_at_write = .a_type_object, .held_at_read = .an_array_of_the_type_written },
+        .{ .written_at_write = .a_type_object, .held_at_read = .what_was_written },
+    };
+    for (cases) |case| {
+        const result = try childRun(repossessObjectInChild, .{ tc, case.written_at_write, case.held_at_read });
+        std.debug.print("OB243-SCRATCH written {s}, held {s}: signal {?}, exit {?}:\n{s}\n", .{ @tagName(case.written_at_write), @tagName(case.held_at_read), result.signal, result.exit_code, result.text() });
+    }
+    return error.ScratchRowShowsItsOutput;
+}

@@ -1,0 +1,99 @@
+diff --git a/src/6model/serialization.c b/src/6model/serialization.c
+index ca4a1bd54..c58290cab 100644
+--- a/src/6model/serialization.c
++++ b/src/6model/serialization.c
+@@ -3451,7 +3451,7 @@ MVMObject * MVM_serialization_demand_object(MVMThreadContext *tc, MVMSerializati
+      * destination of a pending object repossession. Install orig now
+      * instead of stubbing. The main repossess loop will see the slot
+      * already populated. It will skip the install half but still run
+-     * the body clear, change_type, and worklist add. This runs before
++     * change_type, the body clear, and the worklist add. This runs before
+      * the parameterization intern lookup because a repossession target
+      * must resolve to the repossessed object, not to an interned
+      * parameterization. The conflicts list is captured once. Finding
+@@ -3752,6 +3752,7 @@ static void repossess(MVMThreadContext *tc, MVMSerializationReader *reader, MVMi
+     if (repo_type == 0) {
+         MVMSTable *updated_st;
+         MVMObject *orig_obj;
++        MVMint32   row_is_concrete;
+ 
+         slot = read_int32(table_row, 4);
+         if (slot >= reader->root.sc->body->num_objects)
+@@ -3769,6 +3770,21 @@ static void repossess(MVMThreadContext *tc, MVMSerializationReader *reader, MVMi
+                     slot);
+         }
+ 
++        /* Only an object is repossessed: every place that hits the write
++         * barrier has tested that what it wrote to is concrete, so the
++         * writer makes no row for a type object. A type object found in the
++         * slot is there because the row was written for another object than
++         * the one found (as below). It has no body: the clear further down
++         * ran the REPR's gc_free on it, which read past it and freed what it
++         * read (OB243). The row is refused. */
++        if (!IS_CONCRETE(orig_obj)) {
++            const char *held_type_name = MVM_6model_get_debug_name(tc, orig_obj);
++            fail_deserialize(tc, NULL, reader,
++                "Object type conflict detected during deserialization: repossession slot %u targets a type object (%s), and only an object can be repossessed.\n"
++                "(Probable attempt to load a module that was compiled against another build of a module it depends on).",
++                slot, *held_type_name ? held_type_name : "<anon>");
++        }
++
+         /* The object's STable may have changed as a result of the
+          * repossession (perhaps due to mixing in to it): this is the STable
+          * it should now have. Only a REPR with a change_type function can
+@@ -3779,7 +3795,19 @@ static void repossess(MVMThreadContext *tc, MVMSerializationReader *reader, MVMi
+          * under the same handle and holds something else at the index. Such a
+          * row is refused, here, before the body is cleared, so that the
+          * object keeps what it holds. */
+-        updated_st = read_object_table_entry(tc, reader, slot, NULL);
++        updated_st = read_object_table_entry(tc, reader, slot, &row_is_concrete);
++
++        /* Nor is the row of a type object a repossession of an object: such
++         * a row has no data, and its offset is where the next row's data
++         * begins, which the object's deserialize would read as its own. */
++        if (!row_is_concrete) {
++            const char *held_type_name = MVM_6model_get_debug_name(tc, orig_obj);
++            fail_deserialize(tc, NULL, reader,
++                "Object type conflict detected during deserialization: repossession slot %u is the row of a type object and targets an object of type %s.\n"
++                "(Probable attempt to load a module that was compiled against another build of a module it depends on).",
++                slot, *held_type_name ? held_type_name : "<anon>");
++        }
++
+         if (updated_st != orig_obj->st && !REPR(orig_obj)->change_type) {
+             const char *held_type_name = MVM_6model_get_debug_name(tc, orig_obj);
+             const char *row_type_name  = MVM_6model_get_stable_debug_name(tc, updated_st);
+@@ -3790,18 +3818,29 @@ static void repossess(MVMThreadContext *tc, MVMSerializationReader *reader, MVMi
+                 *row_type_name ? row_type_name : "<anon>");
+         }
+ 
++        /* Put the STable it should now have in place, while the object still
++         * holds what it held: change_type refuses a type the object cannot
++         * take (P6opaque's: one that is not a mixin type, is not composed,
++         * or lays a class of the object's type out differently), and it
++         * throws before it changes anything. Cleared first, a refused
++         * object was left with a zeroed body, which for a flattened
++         * P6bigint is a big integer without its digits (OB242). On an
++         * object that holds something, change_type is what rebless runs;
++         * a body it replaces for the larger type is freed by the clear
++         * below, and the object's deserialize allocates it again. */
++        if (updated_st != orig_obj->st)
++            REPR(orig_obj)->change_type(tc, orig_obj, updated_st->WHAT);
++
+         /* Clear it up, since we'll re-allocate all the bits inside
+-         * it on deserialization. */
++         * it on deserialization. No refusal of this row comes after this;
++         * what is refused later in the load (a later row, or anything the
++         * work loop reads before this object) finds it cleared. */
+         if (REPR(orig_obj)->gc_free) {
+             REPR(orig_obj)->gc_free(tc, orig_obj);
+             /* Ensure the object is clean in case the deserialization never happens */
+             memset(OBJECT_BODY(orig_obj), 0, orig_obj->header.size - sizeof(MVMObject));
+         }
+ 
+-        /* Put the STable it should now have in place. */
+-        if (updated_st != orig_obj->st)
+-            REPR(orig_obj)->change_type(tc, orig_obj, updated_st->WHAT);
+-
+         /* Put this on the list of things we should deserialize right away. */
+         worklist_add_index(tc, &(reader->wl_objects), slot);
+     }

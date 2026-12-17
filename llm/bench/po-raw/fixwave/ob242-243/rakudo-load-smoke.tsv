@@ -1,0 +1,4 @@
+po-c-o241	exit 0	say "/proc/self/maps".IO.lines.first(*.contains("libmoar")).words[*-1]; say 42	/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so|42
+po-c-o241	exit 0	use v6.e.PREVIEW; say $*RAKU.version; say 42	v6.e|42
+po-o-o241	exit 0	say "/proc/self/maps".IO.lines.first(*.contains("libmoar")).words[*-1]; say 42	/home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-o-o241/lib/libmoar.so|42
+po-o-o241	exit 0	use v6.e.PREVIEW; say $*RAKU.version; say 42	v6.e|42

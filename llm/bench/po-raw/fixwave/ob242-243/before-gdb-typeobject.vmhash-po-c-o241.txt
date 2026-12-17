@@ -1,0 +1,15 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+taker repossessed the VMHash target: yes
+owner slot 1 before the taker is read: REPR VMHash, concrete: no, of the original type: yes
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7bdcc97 in MVM_str_hash_demolish () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so
+#0  0x00007ffff7bdcc97 in MVM_str_hash_demolish () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so
+#1  0x00007ffff7ca8b75 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so
+#2  0x00007ffff7ca8384 in MVM_serialization_deserialize () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so
+#3  0x00007ffff7bf3462 in MVM_interp_run () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so
+#4  0x00000000010022fd in main (argc=<optimized out>, argv=0x7fffffffd868) at src/vm/moar/runner/main.c:369
+=> 0x7ffff7bdcc97 <MVM_str_hash_demolish+23>:	cmpb   $0x0,0x3(%r15)
+rdi            0x228000c0500       2370822735104
+rax            0x228001d0eb0       2370823851696

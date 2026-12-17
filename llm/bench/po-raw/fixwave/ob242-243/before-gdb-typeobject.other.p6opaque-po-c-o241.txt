@@ -1,0 +1,15 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/libthread_db.so.1".
+taker repossessed the P6opaque target: yes
+owner slot 1 before the taker is read: REPR P6opaque, concrete: no, of the original type: no
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7d936e4 in mi_free () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so
+#0  0x00007ffff7d936e4 in mi_free () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so
+#1  0x00007ffff7ca8b75 in ?? () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so
+#2  0x00007ffff7ca8384 in MVM_serialization_deserialize () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so
+#3  0x00007ffff7bf3462 in MVM_interp_run () from /home/longwalker/code/raku/x.core/zmoarz/rakudo/nqp/MoarVM/.superpowers/pb/po-c-o241/lib/libmoar.so
+#4  0x00000000010022fd in main (argc=<optimized out>, argv=0x7fffffffd858) at src/vm/moar/runner/main.c:369
+=> 0x7ffff7d936e4 <mi_free+36>:	mov    (%rax),%rdi
+rdi            0x20000000e         8589934606
+rax            0x200000000         8589934592
