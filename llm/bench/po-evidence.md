@@ -24,8 +24,8 @@ Status:    second pass at 817a08d33 in section 5 (2026-12-16): every row passes 
            "Keep, fix C too": OB240, fixed in the C at d66b807a7 (6.5); OB241, found by OB240's survey,
            reproduced and fixed in the C at ea0aff227 (6.6); OB242 and OB243, found beside it, fixed in
            the C at 335804518 and e35468d15, OB242's remainder registered open (6.7); the gate's rows at
-           the final tree, d248b4d82, with the seventh C reference run, in section 7; the first pass,
-           below:
+           the final tree, d248b4d82, with the seventh C reference run, in section 7: every row passes,
+           ASan on both sides included (7.8); the first pass, below:
            STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
            3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
            line not committed
@@ -1823,3 +1823,166 @@ Checks at `d248b4d82` (`verify.sh`, exit 0):
 | `zig fmt --check` | exit 0 |
 
 Rakudo's three settings load on both prefixes (`rakudo-load-smoke.tsv`). Rakudo `make test`, the spectest, the oracle, the full-cleanup runs and ASan were not run at this point; they run in §7.
+
+## 7. Final tree: the gate's rows at `d248b4d82`
+
+```
+Date:      2026-12-17 (CET), 13:08-14:25
+MoarVM:    zig-p6opaque at 419bae1b7 and 1bd77f5e4, two commits that move the traces pointer after d248b4d82:
+           `git diff --stat d248b4d82 1bd77f5e4 -- . ':!traces'` is empty. The library's C is e35468d15's (the
+           seventh C reference, po-interlude.md section 4); since the second pass (section 5) the fix waves
+           changed it by 52b1f16cd, b169c3420, d66b807a7, ea0aff227, 335804518, e35468d15 (sections 6-6.7)
+Sides:     control po-c-base (-Dzig-reprs=VMArray,P6int,P6num,P6str, P6opaque in C), head po-o-base
+           (-Dzig-reprs=...,P6opaque, the default selection since 555370bb3); the same tree
+Roast:     9d4a9873ce59181809ab05b9b60995bbcb9d1430 (fetched 2026-12-17 13:08:09 CET, unchanged since the fifth
+           C reference run; evidence3/spectest-roast.txt)
+Runner:    as section 5
+Scripts:   po-raw/evidence3/stage.sh (a copy of evidence/stage.sh; its header lists the changes: six prefixes,
+           a head ASan twin po-o-asan, PO_SPECTEST_ORDER base head head base, the ASan programs' stdout compared
+           with PO_ASAN_REFERENCE = the diff.sh outputs of 6.7 at d248b4d82, kept outside traces), run stage by
+           stage with PO_EVIDENCE_NAME=evidence3
+Raw:       po-raw/evidence3/<stage>/ (master.log)
+```
+
+The library changed after the second pass, so the rows that the fix waves' checks (6.3, 6.5-6.7: exports,
+`diff.sh` and the census, unit tests, nqp `make test`) did not run are run again here. A first start of the
+builds stage at a24d8401c (2026-12-16 19:46) was stopped on the hold for OB241 after one build (`po-c-orcl`,
+its row in builds.tsv); none of its records are used. Nothing else ran beside these stages: the zig build
+processes were sampled every 30 s during the spectest, and there were none.
+
+### 7.1 The prefixes
+
+`stage.sh builds`, 13:08:28-13:14:25 (`evidence3/builds/`), through `po-raw/build.sh`, at 419bae1b7:
+
+| Prefix | Options | Exit | Time | 1-min load before |
+|---|---|---|---:|---:|
+| `po-c-base` | control | 0 | 49 s | 0.07 |
+| `po-o-base` | head | 0 | 38 s | 0.56 |
+| `po-c-orcl` | control, `-Dgc-debug=1` | 0 | 48 s | 0.83 |
+| `po-c-asan` | control, `-Dasan=true` | 0 | 108 s | 1.29 |
+| `po-o-orcl` | head, `-Dgc-debug=1` | 0 | 40 s | 1.07 |
+| `po-o-asan` | head, `-Dasan=true` | 0 | 72 s | 1.19 |
+
+Each `moar --version` "2026.11-820-g419bae1b7", JIT; each boots nqp (`say(42)`; the two ASan prefixes through
+`kba-zz`'s nqp-m). The marker (`marker.txt`): `po-c-base` and `po-c-orcl` P6opaque C, `po-o-base` and `po-o-orcl`
+all five Zig. `po-c-base` and `po-o-base` export 3050 names each, byte-identical to 6.5's lists
+(`builds/exports.txt`).
+
+### 7.2 The collector oracle
+
+`stage.sh oracle`, 13:17:06-13:32:40 (`evidence3/oracle/`), `po-c-orcl` against `po-o-orcl`, group a:
+
+| Volume | Set | Tier | Exit | Seconds | Load before | Log lines | Raw logs |
+|---|---|---|---|---|---|---|---|
+| 10,000 | plain | 1 | 0 | 36 | 1.08 | 55 | same |
+| 10,000 | plain | 2 | 0 | 37 | 1.17 | 55 | same |
+| 10,000 | bad | 1 | 0 | 36 | 1.45 | 55 | same |
+| 10,000 | bad | 2 | 0 | 37 | 1.25 | 55 | same |
+| 100,000 | plain | 1 | 0 | 196 | 1.20 | 361 | same |
+| 100,000 | plain | 2 | 0 | 197 | 1.05 | 361 | same |
+| 100,000 | bad | 1 | 0 | 197 | 1.08 | 362 | same |
+| 100,000 | bad | 2 | 0 | 198 | 1.05 | 362 | same |
+
+**Pass condition: exit 0. Pass, 8 of 8.**
+
+### 7.3 nqp and Rakudo `make test`
+
+`stage.sh maketest`, 13:32:40-13:40:45 (`evidence3/maketest/`):
+
+| Project | Prefix | Exit | Time | Load | Files / tests | Result |
+|---|---|---|---|---|---|---|
+| nqp | po-c-base | 0 | 18 s | 1.09 | 150 / 13746 | PASS |
+| nqp | po-o-base | 0 | 17 s | 1.12 | 150 / 13746 | PASS |
+| rakudo | po-c-base | 2 | 164 s | 1.28 | 600 / 11182 | FAIL (1 file) |
+| rakudo | po-o-base | 2 | 166 s | 1.19 | 600 / 11182 | FAIL (1 file) |
+
+The per-file verdict lists are byte-identical between the sides (nqp 150, rakudo 600), and `po-c-base`'s to the
+sixth C reference run's `po-b-base` lists (the seventh run); Rakudo's one failing file on both is
+`t/04-nativecall/02-simple-args.t` 17-18, TODO passed `xx-fixed-in-rakuast.rakutest` 71-72 on both.
+**Pass condition: the control's per-file verdicts. Pass.**
+
+### 7.4 The spectest
+
+`stage.sh spectest`, 13:40:45-14:12:52, base `po-c-base`, head `po-o-base`, base head head base (peak 5.87-6.15
+GB, `oom` and `oom_kill` 0; the 1-minute load waited below 2.0; no `raku` or `moar` process before any run):
+
+| Run | Side | Start | Load before (1, 5, 15) | Exit | Files / tests | Failing files | Wall | Peak RSS |
+|---|---|---|---|---|---|---|---|---|
+| 1 | base | 13:42:45 | 1.05 3.56 2.64 | 2 | 1365 / 138712 | S03-sequence/misc.t | 360.90 s | 781,264 kB |
+| 2 | head | 13:50:47 | 1.89 12.22 8.99 | 2 | 1365 / 138712 | S03-sequence/misc.t | 360.80 s | 784,156 kB |
+| 3 | head | 13:58:49 | 1.94 14.01 12.81 | 2 | 1365 / 138712 | S03-sequence/misc.t | 360.08 s | 780,052 kB |
+| 4 | base | 14:06:51 | 1.79 14.13 15.02 | 2 | 1365 / 138712 | S03-sequence/misc.t | 360.45 s | 781,084 kB |
+
+- **The four verdict lists are byte-identical** (`lists-summary.txt`), and equal to the sixth C reference run's
+  `po-b-base` list. No file fails on one side only.
+- `S03-sequence/misc.t` (planned 33, ran 32), every run; TODO passed `S02-types/native.rakudo.moar`, every run.
+- One SIGSEGV per run in `coredumpctl` (13:48:07, 13:56:07, 14:04:10, 14:12:11), each the NativeCall test's own
+  `strdup(int64)` child, on both sides alike.
+- Wall medians: base 360.67 s, head 360.44 s (head/base 0.999); peak RSS 1.001; user 0.999, system 0.997
+  (`analysis.txt`; not a timing comparison).
+
+**Pass condition: zero new failures against the control. Pass.**
+
+### 7.5 The full-cleanup runs
+
+`stage.sh cleanup`, 14:12:52-14:16:04 (`evidence3/cleanup/runs.tsv`): `tools/bench/gc/cleanup.sh --runs=20`,
+then `--stress --runs=20`:
+
+| Side | Programs | Total | Exit | Load before |
+|---|---|---:|---:|---:|
+| po-c-base | plain | 60/60 | 0 | 1.91 |
+| po-o-base | plain | 60/60 | 0 | 1.81 |
+| po-c-base | `--stress` | 60/60 | 0 | 1.72 |
+| po-o-base | `--stress` | 60/60 | 0 | 1.80 |
+
+No run failed; OB61's signature was not seen, 0 of 120 a side. **Pass condition: every run passes, apart from
+OB61's signature. Pass.**
+
+### 7.6 The Perl `Configure.pl --zig` build
+
+`stage.sh perl`, 14:16:04-14:17:40 (`evidence3/perl/`): a source copy (`git archive` of 1bd77f5e4, no working
+tree change; `source-copy.txt`) in the scratch directory, `po-p-perl` removed first, `perl Configure.pl
+--zig=/usr/bin/zig --prefix=.superpowers/pb/po-p-perl && make -j12 install` under `MemoryMax=10G`: exit 0,
+17 s; the copy removed after; the checkout not touched.
+
+| Check | Result |
+|---|---|
+| `moar --version` | `This is MoarVM version 2026.11 built with JIT support` (the copy has no git) |
+| `nqp-m -e 'say(42)'` | `42` |
+| `MVM_zig_repr_ops` | all five Zig, as `po-o-base` (`po-c-base`: P6opaque C) |
+| Exports | 3050, equal to `po-o-base`'s (diff exit 0) |
+| nqp `make test` | Files=150, Tests=13746, PASS; per-file verdicts identical to `po-o-base`'s of 7.3 |
+
+**Pass condition: builds, and the same results as the zig build's head. Pass.**
+
+### 7.7 ASan with LeakSanitizer, both sides
+
+`stage.sh asan` with `PO_ASAN_PREFIX=po-c-asan` (14:17:40-14:21:20) and `po-o-asan` (14:21:20-14:24:48)
+(`evidence3/asan/<prefix>/`), each in a fresh scratch work tree:
+
+| Side | nqp built against it | nqp `make test`, leaks on | The p6opaque programs, spesh and nospesh (12 runs) | Reports |
+|---|---|---|---|---|
+| `po-c-asan` | exit 0, 47 s | Files=150, Tests=13746, PASS | exit 0 each; stdout the same as 6.7's control output | none |
+| `po-o-asan` | exit 0, 46 s | Files=150, Tests=13746, PASS | exit 0 each; stdout the same | none |
+
+`probe.txt` on each side: both runners map that side's libmoar.so. **Pass condition: no report other than those
+recorded on the C reference. Pass: no report on either side.** This is the first ASan row on the head: the
+gate's passes ran it on the control only (3.9, 5.10).
+
+### 7.8 The outcome at the final tree
+
+**Every row passes.** The tree: `d248b4d82` (library C `e35468d15`).
+
+| Row | Pass condition | Result |
+|---|---|---|
+| 7.1 the prefixes | build and boot | pass: six prefixes; `po-c-base`, `po-o-base` 3050 exports, as 6.5's |
+| 7.2 the collector oracle | exit 0 | pass, 8/8 |
+| 7.3 nqp and Rakudo `make test` | the control's per-file verdicts | pass; the control's equal to `0db6c385c`'s (seventh C reference) |
+| 7.4 the spectest (roast `9d4a9873ce59`, four runs) | zero new failures | pass: four identical lists, equal to `0db6c385c`'s |
+| 7.5 `cleanup.sh` plain and `--stress`, 20 runs | every run passes but OB61 | pass, 240/240 |
+| 7.6 Perl `Configure.pl --zig`, nqp `make test` | builds; the head's results | pass |
+| 7.7 ASan with LeakSanitizer, control and head | no report but the recorded | pass: no report |
+
+The rows not repeated here hold from the fix waves' checks at `d248b4d82` or at an earlier commit of the same
+Zig: the export set, `diff.sh` all and p6opaque on four settings with the census, and the unit tests in four
+selections (6.7); valgrind and the cost row were not run again (not required at the final tree). No hunt.

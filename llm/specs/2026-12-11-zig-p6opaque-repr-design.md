@@ -843,6 +843,11 @@ From `po-evidence.md` section 6 (Task 8's code fix wave):
   p6opaque on four settings exit 0, census equal; gcc with `-Werror` on the changed C, both atomics
   settings; Rakudo boots and writes no precompiled file. Rakudo's `make test`, the spectest, the oracle, the
   full-cleanup runs, ASan and valgrind were not run again.
+- **The gate's rows at the final tree** (`po-evidence.md` section 7, at `d248b4d82`, 2026-12-17): the fix
+  waves changed the library after the second pass, so the rows their checks did not run were run again: the
+  oracle 8/8; nqp and Rakudo `make test` with the control's verdicts; four spectest runs with byte-identical
+  lists; `cleanup.sh` 240/240; the Perl `--zig` build; ASan with LeakSanitizer on the control and, for the first
+  time, on the head (`po-o-asan`), no report on either. All pass; valgrind and the cost row were not repeated.
 - **How rows were run, where 4.1 is not specific or differs:** the valgrind row built both sides in podman
   from `git archive` of the tree, the held-back line as a patch, with `-Dmimalloc=false -Dstrip=false`, and
   ran the programs with `--full-cleanup` (the host's `po-o-safe` links the host's C library and mimalloc);
