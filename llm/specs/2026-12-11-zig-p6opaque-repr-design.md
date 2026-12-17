@@ -649,7 +649,8 @@ merged until the author says.
 ## Errata
 
 Written in Task 8 (2026-12-16), after the gate passed, and brought up to date with Task 8's code fix wave
-(`52b1f16cd` ... `bce81db8a`; `po-evidence.md` section 6). Where the built port, its records or its C differ
+(`52b1f16cd` ... `bce81db8a`; `po-evidence.md` section 6), the fixes of OB240-OB243 and the scoped re-review
+(2026-12-17; `po-final-review.md`). Where the built port, its records or its C differ
 from the text above. MoarVM commits are on `zig-p6opaque`; the records are under `traces/llm/bench/`.
 The rulings table at the top already carries R14-R35; each erratum below names the ruling it follows.
 
@@ -724,8 +725,10 @@ function on the C's objects. The review ruled the gating sound.
 - **`src/zig/6model/repr.zig` changed** (the `ZigReprOps` type, 8f3ef42b1), which the plan's Global
   Constraints said was not expected; it was done under the author's ruling. Beyond it, `a3d188b9d` gave
   `repr.Ops` back its doc comment, which 8f3ef42b1 had left attached to `ZigReprOps` (the whole-branch
-  review's I1; no code). The builder needed nothing for P6opaque (`po-port.md` section 3, `po-spesh.md`
-  section 3).
+  review's I1; no code), and `a24d8401c` changed its file comment: MVMContinuation.c's `elems` is no longer
+  named as a C table's null slot beside P6opaque.c's `ass_funcs.get_value_storage_spec`, since OB240 gave it
+  the default function (comments only; E5). The builder needed nothing for P6opaque (`po-port.md` section 3,
+  `po-spesh.md` section 3).
 
 ### E5. C changes made under rulings, beyond the interlude's list (Non-Goals, 3, Target Files)
 
@@ -749,17 +752,24 @@ run (E7; the seventh, after Task 8's fix waves and OB240-OB243, names `e35468d15
 | the review's minors | none (comments) | who calls `MVM_p6bigint_get_uint64` (P6bigint.c); the hook's P6bigint arms of the uint box slot marked unreachable through compose and the reader, kept by R4 (P6opaque.c) | b169c3420 |
 | OB240 (found by `5bb5ebb22`, E6) | author 2026-12-16, "Keep, fix C too" | MVMContinuation's table holds `MVM_REPR_DEFAULT_ELEMS` in its `elems` slot, which was NULL: an `elems` of a continuation (directly, through a P6opaque delegate, as a list of the attribute protocol or as a splice's source) throws the default function's text where it called through NULL. The Zig's `moar.nullDeref(0)` calls of `5bb5ebb22` stay; the Zig comments follow in `a24d8401c`, with three unit rows (`po-evidence.md` 6.5) | d66b807a7 (Zig comments and tests a24d8401c) |
 | OB241 (found by OB240's survey) | author 2026-12-16: reproduce, then fix in the C if real; on the fix, "Accept the move" | `repossess` called `change_type` through a slot 46 of the 47 tables leave NULL, for an object whose REPR is not P6opaque under a row of another STable (a dependency built again under the same handle): reproduced, SIGSEGV through NULL. It now reads the row's STable and refuses such a row through `fail_deserialize` before the body is cleared, so the object keeps what it held; unit row in `serialization_demand_test.zig` (`po-evidence.md` 6.6) | ea0aff227 |
-| OB242 (found beside OB241) | author 2026-12-16: fix both in C; the remainder registered open | `repossess` cleared the object and then called `change_type`, so a refusal of P6opaque's `change_type` left a zeroed body (a flattened P6bigint a NULL big integer, a crash on read). `change_type` now runs before the clear, and every refusal `repossess` makes for an object row comes before that row's clear. Open: an object cleared by its row and still waiting on the worklist when a later row is refused, the work loop throws or its own deserialize throws (`po-evidence.md` 6.7) | 335804518 (unit row d248b4d82) |
+| OB242 (found beside OB241) | author 2026-12-16: fix both in C; the remainder registered open | `repossess` cleared the object and then called `change_type`, so a refusal of P6opaque's `change_type` left a zeroed body (a flattened P6bigint a NULL big integer, a crash on read). `change_type` now runs before the clear, and every refusal `repossess` makes for an object row comes before that row's clear. Open: an object cleared by its row and still waiting on the worklist when a later row is refused, the work loop throws or its own deserialize throws (`po-evidence.md` 6.7); and, recorded in Task 8 Step 4 and not ruled, the object of an empty slot that `install_object_repos` re-homed to the context before the row was refused, which keeps it claimed after the load | 335804518 (unit row d248b4d82) |
 | OB243 (found beside OB241) | author 2026-12-16: fix both in C | `repossess` ran the REPR's `gc_free` on whatever its slot held, a type object included (reproduced, SIGSEGV in `mi_free`), and did not compare the row's concreteness flag with the object's. Both are refused through `fail_deserialize` before anything is cleared (`po-evidence.md` 6.7) | e35468d15 (unit row d248b4d82) |
 
 Registered and not fixed: OB61, OB203's type-object case (R20), OB209 (not reproduced), OB211's other sites
 without a check (R7: a check only where a probe reaches), OB217 (R22), OB220 (R25), OB224 (R31), OB225's case
 of a type given its container spec after a routine was specialised (the hooks' decline leaves no guard; by
 the code, not probed), OB226, OB227, OB233 (b), OB236 (not ruled), OB239 (R34: the expression JIT is out of
-scope). Each is in `cfix-open-bugs.md`. Not registered and not ruled: OB238's M2 (`gc_free` and `gc_cleanup`
-of P6bigint read a dead body with no NULL test; `po-evidence.md` 4.3-4.4), and the writer of OB235's fix
-(`tc->serialization_writer` is overwritten by a nested serialize, not saved and restored; no nested path
-found). Accepted: OB234's race between a reader and the free at once. Open by ruling: OB242's remainder (an object cleared by its row is still found cleared when a later row is refused, when the work loop throws before the object's turn, or when its own deserialize throws; the author's ruling 2026-12-16: register the rest as open; `po-evidence.md` 6.7).
+scope). Each is in `cfix-open-bugs.md`. Registered in OB238's row, not ruled: OB238's M2 (`gc_free` and
+`gc_cleanup` of P6bigint read a dead body with no NULL test; `po-evidence.md` 4.3-4.4). Not registered and
+not ruled: the writer of OB235's fix (`tc->serialization_writer` is overwritten by a nested serialize, not
+saved and restored; no nested path found). Accepted: OB234's race between a reader and the free at once.
+Open by ruling: OB242's remainder (an object cleared by its row is still found cleared when a later row is
+refused, when the work loop throws before the object's turn, or when its own deserialize throws; the
+author's ruling 2026-12-16: register the rest as open; `po-evidence.md` 6.7). Recorded beside it in Task 8
+Step 4, not ruled: on a refusal of the row, `install_object_repos` has already re-homed the object of an
+empty slot (its context and index set to the failing context's, a backup pushed onto `repo_conflicts` when
+another context had re-homed it already), so after the refused load the dependency's object stays claimed by a context whose
+reader is gone; not new (P6opaque's own refusal in `change_type` did the same before OB242's fix).
 
 ### E6. The port's other deviations, from its records
 

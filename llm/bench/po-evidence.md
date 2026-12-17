@@ -25,7 +25,8 @@ Status:    second pass at 817a08d33 in section 5 (2026-12-16): every row passes 
            reproduced and fixed in the C at ea0aff227 (6.6); OB242 and OB243, found beside it, fixed in
            the C at 335804518 and e35468d15, OB242's remainder registered open (6.7); the gate's rows at
            the final tree, d248b4d82, with the seventh C reference run, in section 7: every row passes,
-           ASan on both sides included (7.8); the first pass, below:
+           ASan on both sides included, and the head's unit tests on safe and with the dump run again
+           at the final tree in Task 8 Step 4 (7.8); the first pass, below:
            STOPPED at 3.9 (ASan on the control: OB234, OB235, shared C), for the author's ruling; rows
            3.1-3.8 pass; valgrind and cost not run (valgrind.sh and cost/ written, never run); held-back
            line not committed
@@ -1785,18 +1786,24 @@ OB242. `repossess` cleared the object (`gc_free`, memset) and then called `chang
 - `after-clear-probe.nqp`, target `holder` (`before.tsv`, `after.tsv`): before, "New type OriginalOpaque for BigHolder is not a mixin type" and exit 139 on the read; after, the same refusal and the value read back, on both prefixes.
 - `mixin-taken.nqp` (a taken row that changes the type to a larger mixin, with big integers in both parts) prints the same lines before and after (`mixin-before.tsv`, `mixin-after.tsv`).
 
-Every refusal `repossess` makes for an object row now comes before that row's clear:
-- the slot range;
-- `install_object_repos`;
-- the unexpected object;
-- OB243's two;
-- `read_object_table_entry`;
-- OB241's;
-- `change_type`.
+Every refusal `repossess` makes for an object row now comes before that row's clear, in this order
+(`serialization.c` `repossess`; corrected in Task 8 Step 4, the list first written here had OB243's two
+together before `read_object_table_entry`):
+1. the slot range;
+2. `install_object_repos` for an empty slot, or the unexpected object for a filled one;
+3. a type object in the slot (OB243);
+4. `read_object_table_entry`;
+5. the row of a type object (OB243), which needs the flag that read returns;
+6. OB241's;
+7. `change_type`.
 
 After the clear only `worklist_add_index` runs, and it does not throw.
 
-What remains: a cleared object waits on the worklist, and it is still found cleared if the load stops before its turn. That happens on a refusal of a later row (target `later-row`: exit 139 on the read, before and after), on a throw in the work loop before its turn, or on a throw in its own deserialize. The author ruled this registered as open (OB242's state row).
+What remains: a cleared object waits on the worklist, and it is still found cleared if the load stops before its turn. That happens on a refusal of a later row (target `later-row`: exit 139 on the read, before and after), on a throw in the work loop before its turn, or on a throw in its own deserialize. The author ruled this registered as open (OB242's state row). Recorded beside it in Task 8 Step 4 (the
+scoped re-review's M-2, not ruled): a refusal at step 3 or later finds the object of an empty slot already
+re-homed by `install_object_repos` (its context and index the failing context's, a backup on
+`repo_conflicts` if another context had re-homed it), so it stays claimed by a context whose reader is gone;
+P6opaque's own refusal did the same before.
 
 OB243. The clear ran `gc_free` on whatever the slot held, and on a type object it reads past the header. `e35468d15` refuses a type object in the slot, and a type object's row over an object, before anything is cleared.
 - `type-object-in-slot.nqp`, before (`before.tsv`): exit 139 in 16 of 16 runs with a type object of a VMArray, VMHash or P6opaque type of the row's type, or of a P6opaque type of another, in the slot (the four runs with a VMArray type object of another type exit 1: OB241's test refused them). gdb shows `mi_free` of the next cell's context tag, or `MVM_str_hash_demolish` (`before-gdb-typeobject.*.txt`).
@@ -1982,7 +1989,25 @@ gate's passes ran it on the control only (3.9, 5.10).
 | 7.5 `cleanup.sh` plain and `--stress`, 20 runs | every run passes but OB61 | pass, 240/240 |
 | 7.6 Perl `Configure.pl --zig`, nqp `make test` | builds; the head's results | pass |
 | 7.7 ASan with LeakSanitizer, control and head | no report but the recorded | pass: no report |
+| the head's unit tests on `-Doptimize=safe` and with `-Ddebug-helpers=true` (run in Task 8 Step 4, below) | exit 0 | pass: 417/429 and 421/433 |
 
-The rows not repeated here hold from the fix waves' checks at `d248b4d82` or at an earlier commit of the same
-Zig: the export set, `diff.sh` all and p6opaque on four settings with the census, and the unit tests in four
-selections (6.7); valgrind and the cost row were not run again (not required at the final tree). No hunt.
+The rows not repeated here hold from the fix waves' checks at `d248b4d82`: the export set, `diff.sh` all and
+p6opaque on four settings with the census, and the unit tests in four selections (6.7). The unit tests of the
+head on `-Doptimize=safe` and with `-Ddebug-helpers=true` had last run at `bce81db8a` (6.3), before the six
+new unit rows and the C of 6.5-6.7, which the first wording of this paragraph did not say (the scoped
+re-review's M-5); they were run again at the final tree in Task 8 Step 4 (below). Valgrind and the cost row
+were not run again (not required at the final tree). No hunt.
+
+**The head's unit tests on safe and with the dump, at the final tree** (2026-12-17 14:36:44-14:39:54,
+`po-raw/evidence3/unit-safe-dbgh/`, `master.log`): `po-raw/unit.sh` as in 6.3, with
+`PO_UNIT_SELECTIONS="VMArray,P6int,P6num,P6str,P6opaque"`, each zig build under `systemd-run --user --scope
+-p MemoryMax=10G` (unit.sh's own), `ulimit -c 0`, the 1-minute load below 2.0 before each; nothing else ran.
+
+| Selection | Options | Tree (`commit.txt`) | Exit | Time | Load before | Build Summary | repr-test |
+|---|---|---|---|---:|---:|---|---|
+| head | `-Doptimize=safe -Dstrip=false` | `ecd9a58e0`, no diff: the code of `d248b4d82` | 0 | 104 s | 0.20 | 93/93 steps; **417/429** (12 skipped) | 239/239 |
+| head | `-Ddebug-helpers=true` | `ecd9a58e0` + the uncommitted `docs/zig-build.md` and `serialization.c` comment of Step 4 (`013ea0d97`, `849f6949b`; the C change is comment lines only) | 0 | 86 s | 1.97 | 93/93 steps; **421/433** (12 skipped) | 243/243 |
+
+Both as expected: the safe head equals the four default selections' 417/429 of 6.7, and the dump adds its
+four tests (415/427 at `bce81db8a` + the six rows). gc-test 62 pass, 5 skip; shim-test 13; hash-str-test 103
+pass, 7 skip, in both. **Pass.**
