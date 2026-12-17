@@ -731,7 +731,7 @@ function on the C's objects. The review ruled the gating sound.
 
 The spec put C changes in the interlude and none in port commits. Defects found later were each ruled on
 by the author and fixed in commits of their own, between the port's commits, each followed by a C reference
-run (E7; the sixth, after Task 8's fix wave and OB240, names `d66b807a7`). In the order they were made:
+run (E7; the seventh, after Task 8's fix waves and OB240-OB243, names `e35468d15`). In the order they were made:
 
 | Item | Ruling | What changed | MoarVM |
 |---|---|---|---|
@@ -814,17 +814,20 @@ From `po-evidence.md` section 6 (Task 8's code fix wave):
   fixed in the C (`d66b807a7`, E5); since then no core table leaves `elems` NULL, and the Zig's fault stays for
   a table that would (`po-evidence.md` 6.5).
 
-### E7. The C reference ran six times; the gate ran twice (1.2 item 3, 4.1)
+### E7. The C reference ran seven times; the gate ran twice, and its rows again at the final tree (1.2 item 3, 4.1)
 
-- **The C reference** is `d66b807a7`, not the interlude's last fix. Every change to the library's C after the
+- **The C reference** is `e35468d15`, not the interlude's last fix. Every change to the library's C after the
   interlude (E5), up to the gate's second pass, was followed by the C reference run again (KB2/KB3 rows, nqp
   and Rakudo `make test`, the spectest at the latest roast, against `0db6c385c`): `4af5a87b0` (the second
   run; the first stopped on `S02-names/name.t`, which R24 fixed), `f95602a80`, `d82d6761b`, `817a08d33`. Each was clean; roast
   `9d4a9873ce59` throughout (`po-interlude.md` section 4). Task 8's code fix wave changed the library's C
   again (`52b1f16cd`, `MIN_VERSION` 24; `b169c3420`, comments; `d66b807a7`, OB240), and the sixth run (at
   `a24d8401c`, 2026-12-16, roast `9d4a9873ce59` again) was clean: KB2/KB3 rows equal, nqp and Rakudo `make
-  test` with `0db6c385c`'s verdicts, four spectest runs with byte-identical lists. It names `d66b807a7`
-  (`d66b807a7..a24d8401c` changes Zig comments and unit tests only).
+  test` with `0db6c385c`'s verdicts, four spectest runs with byte-identical lists, and named `d66b807a7`. OB241,
+  OB242 and OB243 then changed `serialization.c` (`ea0aff227`, `335804518`, `e35468d15`), and the seventh run (at
+  `d248b4d82`, 2026-12-17, roast `9d4a9873ce59` again, its `make test` and spectest shared with the gate's rows
+  at the final tree, compared with the sixth run's `0db6c385c` lists) was clean: it names `e35468d15`
+  (`e35468d15..d248b4d82` changes a Zig unit test only).
 - **The gate's first pass** (at `cfff11084` + the held-back line, the library of `d82d6761b`) passed rows
   3.1-3.8 and stopped at the ASan row on the control: OB234 and OB235, two leaks in P6bigint.c and
   serialization.c, which are C on both sides. The author ruled both fixed in the C (E5); the valgrind

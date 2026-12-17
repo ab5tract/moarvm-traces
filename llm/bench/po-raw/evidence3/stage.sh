@@ -4,9 +4,10 @@
 # changes listed below; one heavy job at a time. The held-back line is
 # committed (555370bb3), so the tree is the checked-out commit.
 # Changes from evidence/stage.sh:
-#   builds    only the four prefixes the fix waves did not rebuild:
-#             po-c-orcl, po-o-orcl, po-c-asan and its head twin po-o-asan
-#             (head options, -Dasan=true; a name of po-c-asan's length)
+#   builds    six prefixes: po-c-base, po-o-base, po-c-orcl, po-o-orcl,
+#             po-c-asan and its head twin po-o-asan (head options,
+#             -Dasan=true; a name of po-c-asan's length); po-p-perl is
+#             built by the perl stage
 #   spectest  PO_SPECTEST_ORDER may be given (default here: base head head
 #             base, two runs a side)
 #   perl      the exports compared with po-o-base's of fixwave/elems/exports/
@@ -67,17 +68,18 @@ status=0
 case $stage in
     builds)
         PB_BUILD_MAX_LOAD=${PB_BUILD_MAX_LOAD:-12} sh "$B/po-raw/build.sh" \
+            "po-c-base $control" "po-o-base $head" \
             "po-c-orcl $control -Dgc-debug=1" "po-c-asan $control -Dasan=true" \
             "po-o-orcl $head -Dgc-debug=1" "po-o-asan $head -Dasan=true" > "$R/build.out" 2>&1 < /dev/null
         status=$?
-        tail -4 "$B/po-raw/builds.tsv" > "$R/builds.tsv"
+        tail -6 "$B/po-raw/builds.tsv" > "$R/builds.tsv"
         for prefix in po-c-base po-c-orcl po-o-base po-o-orcl; do
             echo "$prefix: $(LD_LIBRARY_PATH=$P/$prefix/lib /tmp/claude-1000/tune-zig-prefix/bin/nqp-m -e 'say(42)' 2>&1 | tr '\n' ' ')"
         done > "$R/boot.txt"
         for prefix in po-c-asan po-o-asan; do
             echo "$prefix (the kba-zz nqp-m): $(env ASAN_OPTIONS=detect_leaks=0 LD_LIBRARY_PATH=$P/$prefix/lib $P/kba-zz/bin/nqp-m -e 'say(42)' 2>&1 | tr '\n' ' ')"
         done >> "$R/boot.txt"
-        python3 -I $B/po-raw/evidence/marker.py $P/po-c-orcl/lib/libmoar.so $P/po-o-orcl/lib/libmoar.so 2>&1 | sed "s|$P/||g" > "$R/marker.txt"
+        python3 -I $B/po-raw/evidence/marker.py $P/po-c-base/lib/libmoar.so $P/po-o-base/lib/libmoar.so $P/po-c-orcl/lib/libmoar.so $P/po-o-orcl/lib/libmoar.so 2>&1 | sed "s|$P/||g" > "$R/marker.txt"
         ;;
     exports)
         for prefix in po-c-base po-c-orcl po-c-asan po-o-base po-o-orcl po-o-safe po-o-dbgh po-f-base; do
